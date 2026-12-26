@@ -33,7 +33,7 @@ Knot sequence from a breakpoint list and per-breakpoint multiplicities.
 brk2knt([0, 1, 2], [3, 1, 3]); // => [0, 0, 0, 1, 2, 2, 2]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 `augknt` with a full-length multiplicity array forwards here:
 

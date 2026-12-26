@@ -51,7 +51,7 @@ log10(10000); // => 4
 log10([1, 10]); // => [0, 1]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 log10(0.001); // => -3

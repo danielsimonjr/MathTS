@@ -29,7 +29,7 @@ Exponentially scaled modified Bessel (SciPy [`ive`](../../special/i-2/ive.md)).
 
 ## Details
 
-- `v`, `x` — Order and argument.
+- The factor `exp(−|Re(x)|)` offsets the exponential growth of `Iᵥ(x)`. The scaled result remains useful when the unscaled value would overflow.
 
 ## Examples
 

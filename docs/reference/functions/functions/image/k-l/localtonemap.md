@@ -35,7 +35,7 @@ Local HDR tone mapping to an LDR `[0, 1]` image, color-preserving (MATLAB `local
 localtonemap([[0.5, 0.5]]); // => [[0.5,0.5]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 The output is always a positive LDR image in `[0, 1]`.
 

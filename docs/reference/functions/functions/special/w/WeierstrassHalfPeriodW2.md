@@ -26,6 +26,8 @@ Second half-period `w2 = -w1 - w3`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 WeierstrassHalfPeriodW2([1, 0]).re; // => -1.8540746773013717
 WeierstrassHalfPeriodW2([1, 0]).im; // => -1.8540746773013717

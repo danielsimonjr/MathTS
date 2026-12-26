@@ -32,8 +32,7 @@ const r = anovan([1, 2, 5, 6], [[0, 0, 1, 1]]);
 [
   Math.round(margmean(r, 0)[0].mean * 1e12) / 1e12,
   Math.round(margmean(r, 0)[1].mean * 1e12) / 1e12,
-];
-// => [1.5, 5.5]
+]; // => [1.5, 5.5]
 ```
 
 ## See Also

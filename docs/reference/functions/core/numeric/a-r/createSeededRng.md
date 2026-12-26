@@ -27,10 +27,6 @@ A forkable, serializable seeded random stream.
 - A number seed and the plain `mulberry32` of the same value start their sequences identically.
 - Not cryptographically secure.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

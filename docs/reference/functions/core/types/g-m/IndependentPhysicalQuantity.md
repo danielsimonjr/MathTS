@@ -39,10 +39,8 @@ currency.dimensions; // => [["CurrencyUnit", 1]]
 
 ```ts
 IndependentPhysicalQuantity('Currency2', IndependentUnitDimension('MoneyUnit'), 'USD')
-  .canonicalUnit;
-// => "USD"
-IndependentPhysicalQuantity('Duty', 'W').dimensions;
-// => [["LengthUnit", 2], ["MassUnit", 1], ["TimeUnit", -3]]
+  .canonicalUnit; // => "USD"
+IndependentPhysicalQuantity('Duty', 'W').dimensions; // => [["LengthUnit", 2], ["MassUnit", 1], ["TimeUnit", -3]]
 ```
 
 ## See Also

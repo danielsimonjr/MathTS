@@ -21,7 +21,7 @@ Far-field (absorbing) boundary condition descriptor for exterior problems.
 
 ## Details
 
-- `farFieldBC(options?)` builds a frozen descriptor with `kind: 'farFieldBC'` for the asymptotic condition `∂u/∂n + (α / r) u = 0` on the outer boundary of an exterior acoustic, electromagnetic or electrostatic domain.
+- `farFieldBC(options?)` builds a descriptor with `kind: 'farFieldBC'` for the asymptotic condition `∂u/∂n + (α / r) u = 0` on the outer boundary of an exterior acoustic, electromagnetic or electrostatic domain.
 - `options.WaveNumber` is the exterior wave number `k`; `options.DecayRate` is `α` (default `1` in 3-D, `0.5` in 2-D); `options.Origin` is the reference point `[x0, y0, z0?]` for the radial distance `r` (default `[0, 0, 0]`).
 - Omitted options keep only the defaults: `{ kind: 'farFieldBC', DecayRate: 1 }` with no wave number.
 

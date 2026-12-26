@@ -21,7 +21,7 @@ Vertex boundary condition descriptor for an `FEModel` (MATLAB `vertexBC`).
 
 ## Details
 
-- `vertexBC(options)` validates condition fields such as `Constraint` (`'fixed'`), displacement components and `Temperature`, and returns a frozen descriptor with `kind: 'vertexBC'`.
+- `vertexBC(options)` validates condition fields such as `Constraint` (`'fixed'`), displacement components and `Temperature`, and returns a descriptor with `kind: 'vertexBC'`.
 - The descriptor carries values only — attach it to vertex IDs through the model API.
 
 ## Examples

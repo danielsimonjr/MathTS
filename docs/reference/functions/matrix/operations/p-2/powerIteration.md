@@ -27,7 +27,7 @@ Dominant eigenvalue and eigenvector of a square matrix by power iteration.
 
 ## Examples
 
-Basic Examples
+### Basic Examples
 
 ```ts
 Math.abs(

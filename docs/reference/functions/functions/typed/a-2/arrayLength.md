@@ -27,7 +27,7 @@ Number of elements along the first non-singleton dimension (MATLAB `length`).
 
 ## Examples
 
-### Basic Example
+### Basic Examples
 
 ```ts
 arrayLength([1, 2, 3]); // => 3

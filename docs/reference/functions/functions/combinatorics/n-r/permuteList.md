@@ -39,6 +39,16 @@ permuteList(['a', 'b', 'c'], cycles([[0, 2]])); // => ["c", "b", "a"]
 permuteList(['a', 'b', 'c'], [1, 0]); // => ["b", "a", "c"]
 ```
 
+### Properties and Relations
+
+Apply the inverse permutation to put the elements back in their original positions.
+
+```ts
+const p = [1, 2, 0];
+const moved = permuteList(['a', 'b', 'c'], p);
+permuteList(moved, inversePermutation(p)); // => ['a', 'b', 'c']
+```
+
 ## See Also
 
 [`permutationProduct`](permutationProduct.md) for the composition and [`findPermutation`](../f-g/findPermutation.md) for a sorting permutation.

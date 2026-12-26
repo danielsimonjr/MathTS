@@ -31,8 +31,7 @@ Transposes a 3x3 column-major matrix in place.
 ### Basic Examples
 
 ```ts
-mat3Transpose([0, 0, 0, 0, 0, 0, 0, 0, 0], [1, 2, 3, 4, 5, 6, 7, 8, 10]);
-// => [1, 4, 7, 2, 5, 8, 3, 6, 10]
+mat3Transpose([0, 0, 0, 0, 0, 0, 0, 0, 0], [1, 2, 3, 4, 5, 6, 7, 8, 10]); // => [1, 4, 7, 2, 5, 8, 3, 6, 10]
 ```
 
 ### Scope
@@ -43,7 +42,7 @@ mat3Transpose(m, m); // in place
 m; // => [1, 4, 7, 2, 5, 8, 3, 6, 10]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const m = [1, 2, 3, 4, 5, 6, 7, 8, 10];

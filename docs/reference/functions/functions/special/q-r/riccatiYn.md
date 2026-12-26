@@ -27,6 +27,8 @@ Riccati-Bessel functions of the second kind `x y_k(x)` and their derivatives for
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 riccatiYn(1, 1)[0][0]; // => -0.5403023058681398
 riccatiYn(1, 1)[0][1]; // => -1.3817732906760363

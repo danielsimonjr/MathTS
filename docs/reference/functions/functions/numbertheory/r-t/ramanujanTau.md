@@ -43,7 +43,7 @@ ramanujanTau(3); // => 252
 ramanujanTau(4); // => -1472
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 ramanujanTau(6) === ramanujanTau(2) * ramanujanTau(3); // => true

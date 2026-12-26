@@ -23,7 +23,7 @@ Fit a named MATLAB model to curve data (MATLAB `fit`).
 
 - `fitCurve(x, y, type, options?)` fits the model `type` — a library string such as `'poly2'` or `'exp1'`, or a [`fittype`](fittype.md) object — to the data `(x, y)` and returns a `CurveFitObject` with the `coefficients` and full `statistics` (goodness of fit, covariance, residuals, Jacobian).
 - One independent variable is required; two variables belong to `fitSurface`, and the model must match that shape.
-- `options.exclude` drops points (see [`excludedata`(../e/excludedata.md)), and the weighting, bounds and solver settings follow the MATLAB fit options.
+- `options.exclude` drops points (see [`excludedata`](../e/excludedata.md)), and the weighting, bounds and solver settings follow the MATLAB fit options.
 
 ## Examples
 
@@ -35,7 +35,7 @@ Fit `y = x^2` with a quadratic and read the coefficients:
 fitCurve([0, 1, 2, 3], [0, 1, 4, 9], 'poly2').coefficients; // => [1, 0, 0]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 The fit object evaluates outside the data:
 

@@ -23,10 +23,6 @@ Apply a function to the stored nonzeros only.
 
 - `spfun(fn, A)` maps `fn(value, row, col)` over the stored nonzero entries and drops the results that are `0`, keeping the sparsity pattern elsewhere unchanged; a non-numeric callback result throws.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

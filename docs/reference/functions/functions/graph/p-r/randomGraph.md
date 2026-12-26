@@ -39,7 +39,7 @@ numNodes(g); // => 6
 numEdges(g); // => 5
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 The same seed returns the same edge list:
 

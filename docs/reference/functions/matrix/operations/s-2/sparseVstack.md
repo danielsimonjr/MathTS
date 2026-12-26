@@ -23,10 +23,6 @@ Concatenate sparse matrices column-wise (one on top of the other).
 
 - `sparseVstack(blocks)` builds the sparse vertical concatenation of a non-empty list sharing one column count; the row offsets shift each block's pointers.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

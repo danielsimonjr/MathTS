@@ -27,7 +27,7 @@ Convert any accepted decomposition input to a nested `number[][]`.
 
 ## Examples
 
-Basic Examples
+### Basic Examples
 
 ```ts
 decompositionInputToNestedArray([

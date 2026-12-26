@@ -21,7 +21,7 @@ Least-squares polynomial fit.
 
 ## Details
 
-- `poly_fit_f64(xs, ys, degree)` solves the Vandermonde least-squares system of the `degree + 1` monomial columns through the Householder QR of the file header, and returns the coefficients `[a0 .. a_d]` (constant term first).
+- `poly_fit_f64(xs, ys, degree)` solves the Vandermonde least-squares system of the `degree + 1` monomial columns through Householder QR, and returns the coefficients `[a0 .. a_d]` (constant term first).
 - A negative `degree`, fewer points than columns, an `xs`/`ys` length mismatch, or a rank-deficient column returns the one-element array `[NaN]`.
 
 ## Examples

@@ -50,7 +50,7 @@ floatPower(-2, 0.5); // => NaN
 floatPower([2, 3], [2, 3]); // => [4, 27]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 floatPower(2, -1); // => 0.5

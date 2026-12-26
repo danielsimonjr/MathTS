@@ -33,19 +33,23 @@ Normalizes a quaternion to unit length, in place.
 quatNormalize([0, 0, 0, 0], [1, 1, 1, 1]); // => [0.5, 0.5, 0.5, 0.5]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const unit = quatNormalize([0, 0, 0, 0], [1, 2, 3, 4]);
-vec2Length([unit[0], unit[1]]); // any pair: components of a unit quaternion are ≤ 1 in magnitude
-// => 0.4082482904638631
+Math.hypot(...unit); // => 1
 ```
 
 The four components of a unit quaternion satisfy `w² + x² + y² + z² = 1`.
 
 ### Possible Issues
 
-- The zero quaternion yields NaN components rather than an error.
+The zero quaternion has no direction. Dividing its components by zero gives `NaN` in all four slots.
+
+```ts
+const q = [0, 0, 0, 0];
+quatNormalize(q, q).every(Number.isNaN); // => true
+```
 
 ## See Also
 

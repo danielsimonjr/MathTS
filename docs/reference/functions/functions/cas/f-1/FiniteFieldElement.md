@@ -29,7 +29,9 @@ An element of a finite field with its arithmetic.
 ### Basic Examples
 
 ```ts
-FiniteField(2, 3).element(2).pow(3).toString(); // => 'g + 1'
+const F = FiniteField(2, 3);
+FiniteFieldElement(F, [0, 1]).toString(); // => 'g'
+FiniteFieldElement(F, 2).pow(3).toString(); // => 'g + 1'
 ```
 
 ## See Also

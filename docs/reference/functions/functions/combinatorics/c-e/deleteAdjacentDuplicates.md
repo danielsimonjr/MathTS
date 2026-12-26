@@ -40,6 +40,14 @@ deleteAdjacentDuplicates([]); // => []
 deleteAdjacentDuplicates(['a', 'A', 'b'], (x, y) => x.toLowerCase() === y.toLowerCase()); // => ["a", "b"]
 ```
 
+### Applications
+
+Compress repeated sensor states while keeping each return to a previous state.
+
+```ts
+deleteAdjacentDuplicates(['off', 'on', 'on', 'off']); // => ['off', 'on', 'off']
+```
+
 ## See Also
 
 [`deleteDuplicates`](deleteDuplicates.md) for duplicates anywhere in the list.

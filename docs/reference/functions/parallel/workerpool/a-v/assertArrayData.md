@@ -34,10 +34,18 @@ Checks that a data argument of a worker-pool operation is array-like.
 assertArrayData('sum', [1, 2]); // => undefined
 ```
 
-A string is not array-like data, and the error names the operation:
+### Possible Issues
+
+Passing a string raises an error that names the operation.
 
 ```ts
-// assertArrayData('sum', 'oops'); // TypeError: sum: expects an array, got a string
+let message;
+try {
+  assertArrayData('sum', 'oops');
+} catch (e) {
+  message = e.message;
+}
+message; // => 'sum: expects an array, got a string'
 ```
 
 ## See Also

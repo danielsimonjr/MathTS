@@ -21,9 +21,8 @@ Euclidean length of a 3-vector.
 
 ## Details
 
-- Returns `sqrt(a0² + a1² + a2²)`, read at `aOff` (default `0`).
-- A plain `Math.sqrt` of the sum of squares serves the normal range; extreme magnitudes fall back to `Math.hypot`, which never overflows or underflows.
-- The kernel takes no `out` array — the scalar result is the return value.
+- Read 3 components starting at `aOff` (default `0`) and return the square root of their sum of squares.
+- For very small or large components the kernel uses `Math.hypot` to avoid losing the result when intermediate squares underflow or overflow. A length beyond the finite range still gives `Infinity`.
 
 ## Examples
 
@@ -33,11 +32,20 @@ Euclidean length of a 3-vector.
 vec3Length([2, 3, 6]); // => 7
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const v = [2, 3, 6];
-vec3Dot(v, v); // equals vec3Length(v) squared: 49
+vec3Dot(v, v); // => 49
+vec3Length(v) ** 2; // => 49
+```
+
+### Scope
+
+Scaling the answer back makes it easy to check a length whose intermediate squares exceed the floating-point range.
+
+```ts
+vec3Length([2e200, 3e200, 6e200]) / 1e200; // => 7
 ```
 
 ## See Also

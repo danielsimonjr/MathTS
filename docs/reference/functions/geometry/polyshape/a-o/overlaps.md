@@ -50,8 +50,7 @@ const sq = polyshape([
   [4, 3],
   [0, 3],
 ]);
-overlaps([sq, translate(sq, 2, 1), translate(sq, 10, 0)]);
-// => [[true, true, false], [true, true, false], [false, false, true]]
+overlaps([sq, translate(sq, 2, 1), translate(sq, 10, 0)]); // => [[true, true, false], [true, true, false], [false, false, true]]
 ```
 
 ## See Also

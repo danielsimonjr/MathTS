@@ -27,6 +27,8 @@ Shifted Chebyshev polynomial of the second kind on `[0, 1]`: `U_n(2x - 1)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 evalShChebyu(2, 0.25); // => 0
 ```

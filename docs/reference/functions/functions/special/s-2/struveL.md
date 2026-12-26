@@ -25,6 +25,8 @@ Modified Struve function `L_v(z)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 struveL(0, 1); // => 0.7102431859378909
 ```

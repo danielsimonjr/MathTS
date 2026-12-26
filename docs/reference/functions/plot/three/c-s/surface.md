@@ -40,7 +40,9 @@ const svg = surface([
 (svg.match(/<polygon/g) || []).length; // => 4
 ```
 
-### Wireframe
+### Options
+
+A two-by-two grid draws two row lines and two column lines in wireframe mode.
 
 ```ts
 const svg = surface(
@@ -51,6 +53,14 @@ const svg = surface(
   { kind: 'wireframe' }
 );
 (svg.match(/<polyline/g) || []).length; // => 4
+```
+
+### Possible Issues
+
+A single row cannot span a surface patch. The rendered chart reports the missing grid dimension as empty data.
+
+```ts
+surface([[1, 2, 3]]).includes('no data'); // => true
 ```
 
 ## See Also

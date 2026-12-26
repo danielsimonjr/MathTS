@@ -8,11 +8,15 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-lsolve(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-lsolve(...args: unknown[]): unknown
+```text
+lsolve(SparseMatrix, Array)
+lsolve(SparseMatrix, Matrix)
+lsolve(DenseMatrix, Array)
+lsolve(DenseMatrix, Matrix)
+lsolve(Array, Array)
+lsolve(Array, Matrix)
 ```
 
 **See Also:** [`concat`](../a-c/concat.md) · [`csAmd`](../a-c/csAmd.md) · [`csCounts`](../a-c/csCounts.md) · [`csSqr`](../a-c/csSqr.md) · [`csSymperm`](../a-c/csSymperm.md) · [`inv`](inv.md) · [`isInteger`](isInteger.md) · [`lsolveAll`](lsolveAll.md)

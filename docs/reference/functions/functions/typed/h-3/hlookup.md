@@ -17,7 +17,7 @@ hlookup(z: LookupKey, a: ArrayOpsInput, row: number, options?: LookupOptions): u
 **See Also:** [`lookup`](../l-4/lookup.md) · [`match`](../m-1/match.md) · [`vlookup`](../u-v/vlookup.md)
 <!-- END GENERATED -->
 
-Search the first row of a matrix and return another row in the same columns (Mathcad [`hlookup`](hlookup.md)).
+Search the first row of a matrix and return another row in the same columns (Mathcad `hlookup`).
 
 ## Details
 

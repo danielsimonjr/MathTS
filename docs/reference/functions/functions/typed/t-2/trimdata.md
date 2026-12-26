@@ -17,7 +17,7 @@ trimdata(a: ArrayManipulationInput, m: number | readonly number[] | NumericTyped
 **See Also:** [`pad`](../p-1/pad.md) · [`paddata`](../p-1/paddata.md) · [`resizeArray`](../r-1/resizeArray.md) · [`trimZeros`](trimZeros.md)
 <!-- END GENERATED -->
 
-Trim an array down to a target length (MATLAB [`trimdata`](trimdata.md)).
+Trim an array down to a target length (MATLAB `trimdata`).
 
 ## Details
 

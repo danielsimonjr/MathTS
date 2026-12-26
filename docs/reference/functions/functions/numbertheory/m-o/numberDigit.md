@@ -41,7 +41,7 @@ numberDigit(1234.56, -2); // => 6
 numberDigit(-1234, 1); // => 3
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 numberDigit(1234, 5); // => 0

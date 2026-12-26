@@ -22,7 +22,7 @@ Write rows of values as CSV text.
 ## Details
 
 - Each number keeps all its digits, so `readCsv` gives the same numbers back.
-- A text that contains the delimiter, a quote, a line end, or leading/trailing spaces is quoted.
+- The writer quotes strings that look numeric or contain the delimiter, a quote, a line break, or leading or trailing spaces.
 
 ## Examples
 
@@ -33,6 +33,18 @@ writeCsv([
   ['t', 'x, m'],
   [0, 1.5],
 ]); // => 't,"x, m"\n0,1.5\n'
+```
+
+### Properties and Relations
+
+Numeric identifiers stored as strings keep their leading zeros on a round trip.
+
+```ts
+const text = writeCsv([
+  ['001', 5],
+  ['002', 8],
+]);
+readCsv(text); // => [['001', 5], ['002', 8]]
 ```
 
 ## See Also

@@ -41,7 +41,7 @@ narayana(1, 1); // => 1
 narayana(5, 4); // => 10
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 narayana(3, 0); // => 0

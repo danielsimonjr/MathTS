@@ -8,11 +8,22 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-isNumeric(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-isNumeric(...args: unknown[]): unknown
+```text
+isNumeric(number)
+isNumeric(BigNumber)
+isNumeric(bigint)
+isNumeric(Fraction)
+isNumeric(boolean)
+isNumeric(Complex)
+isNumeric(Unit)
+isNumeric(string)
+isNumeric(null)
+isNumeric(undefined)
+isNumeric(Node)
+isNumeric(Array)
+isNumeric(Matrix)
 ```
 
 **See Also:** [`acoth`](../a-c/acoth.md) · [`acsch`](../a-c/acsch.md) · [`addScalar`](../a-c/addScalar.md) · [`asech`](../a-c/asech.md) · [`clone`](../a-c/clone.md) · [`coth`](../a-c/coth.md) · [`csch`](../a-c/csch.md) · [`erf`](../d-h/erf.md)

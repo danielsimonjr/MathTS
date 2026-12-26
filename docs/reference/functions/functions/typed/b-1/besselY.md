@@ -34,7 +34,7 @@ Bessel function of the second kind `Y_v(x)`.
 
 ## Details
 
-- `v`, `x` — Order and (positive) argument.
+- Supply the order `v` and argument `x`. A third argument of `true` scales by `exp(−|Im(x)|)` to limit growth away from the real axis.
 
 ## Examples
 

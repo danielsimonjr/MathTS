@@ -23,10 +23,6 @@ Oriented edge-node incidence structure of a mesh.
 
 - `unmesh(...)` — read the source for the accepted input forms; the result carries `{ L, M }`, with `M` the oriented edge-node incidence matrix (one row per edge) and `L = Mᵀ·M` the symmetric graph Laplacian, both sparse.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

@@ -19,15 +19,29 @@ ramp(...args: unknown[]): unknown
 **See Also:** [`dirac`](../d/dirac.md) · [`diracComb`](../d/diracComb.md) · [`diracDelta`](../d/diracDelta.md) · [`discreteIndicator`](../d/discreteIndicator.md) · [`heavisideLambda`](../h-1/heavisideLambda.md) · [`heavisidePi`](../h-1/heavisidePi.md) · [`heavisideTheta`](../h-1/heavisideTheta.md) · [`rectangularPulse`](rectangularPulse.md)
 <!-- END GENERATED -->
 
-Ramp function: `x` above 0, `0` below.
+Keep the positive part of a real value.
 
 ## Details
 
-- Wolfram `Ramp`. Accepts a number, an array or a matrix.
+- `ramp(x)` returns `max(0, x)`. For arrays and matrices, the same rule applies to each element and preserves the shape.
 
 ## Examples
+
+### Basic Examples
 
 ```ts
 ramp(2); // => 2
 ramp(-2); // => 0
 ```
+
+### Applications
+
+Measure only the amount by which each reading exceeds a limit of 10.
+
+```ts
+ramp([7, 10, 14].map((x) => x - 10)); // => [0, 0, 4]
+```
+
+## See Also
+
+[`softplus`](../s-2/softplus.md) gives a smooth approximation to the positive part.

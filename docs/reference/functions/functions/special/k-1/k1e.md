@@ -26,6 +26,8 @@ Exponentially scaled modified Bessel function of the second kind of order 1: `ex
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 k1e(1); // => 1.6361534862632563
 ```

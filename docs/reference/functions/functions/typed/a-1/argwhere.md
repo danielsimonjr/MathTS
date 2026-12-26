@@ -17,11 +17,11 @@ argwhere(a: ArrayOpsInput): number[][]
 **See Also:** [`applyAlongAxis`](applyAlongAxis.md) · [`applyOverAxes`](applyOverAxes.md) · [`arrayExtract`](arrayExtract.md) · [`arrayPiecewise`](../a-2/arrayPiecewise.md) · [`arrayPlace`](../a-2/arrayPlace.md) · [`compress`](../c-3/compress.md) · [`fillDiagonal`](../f-1/fillDiagonal.md) · [`flatnonzero`](../f-1/flatnonzero.md)
 <!-- END GENERATED -->
 
-Coordinates of the truthy elements, one pair per element (`numpy.argwhere`).
+Return the coordinates of truthy elements in row-major order.
 
 ## Details
 
-- `a` — Array input.
+- Each output row holds one zero-based index per input axis. A matrix therefore gives pairs of row and column indices. A vector gives rows of length one.
 
 ## Examples
 
@@ -32,6 +32,15 @@ argwhere([
   [0, 1],
   [2, 0],
 ]); // => [[0, 1], [1, 0]]
+```
+
+### Scope
+
+A scalar has no axes, so a truthy scalar produces a single empty coordinate.
+
+```ts
+argwhere(5); // => [[]]
+argwhere(0); // => []
 ```
 
 ## See Also

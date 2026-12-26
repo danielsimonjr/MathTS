@@ -21,7 +21,7 @@ Wolfram-style dilute mass-transport component for one species concentration.
 
 ## Details
 
-- `MassTransportPDEComponent(vars, pars?)` builds a frozen `PDEComponentDescriptor` with `kind: 'MassTransportPDEComponent'`.
+- `MassTransportPDEComponent(vars, pars?)` builds a `PDEComponentDescriptor` with `kind: 'MassTransportPDEComponent'`.
 - Parameters: `DiffusionCoefficient` `D` (default `1`), `MassConvectionVelocity` `v` (no convection by default), `MassReactionRate` `R` (default `0`, positive values consume the species), `MassSource` `S` (default `0`), and `ModelForm` (`'NonConservative'` default, `'Conservative'`).
 - Non-conservative form: `∂c/∂t - ∇·(D ∇c) + v·∇c + R c - S = 0`; conservative form: `∂c/∂t + ∇·(-D ∇c + v c) + R c - S = 0`, with the corresponding flux boundary handling.
 

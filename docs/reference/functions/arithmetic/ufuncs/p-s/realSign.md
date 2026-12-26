@@ -46,7 +46,7 @@ realSign(0); // => 0
 realSign([-2, 0, 3]); // => [-1, 0, 1]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 realSign(-3n); // => -1n

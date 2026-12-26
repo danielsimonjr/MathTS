@@ -34,7 +34,7 @@ integerNthRoot(1001n, 3); // => 10n
 integerNthRoot(10n ** 30n, 3); // => 10000000000n
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 integerNthRoot(15n, 2); // => 3n

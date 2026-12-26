@@ -30,8 +30,7 @@ Combines independent p-values of a common null hypothesis.
 
 ```ts
 const r = combinePvalues([0.01, 0.2, 0.4]);
-[Math.round(r.statistic * 1e12) / 1e12, Math.round(r.pValue * 1e12) / 1e12];
-// => [14.261797660593, 0.026844606315]
+[Math.round(r.statistic * 1e12) / 1e12, Math.round(r.pValue * 1e12) / 1e12]; // => [14.261797660593, 0.026844606315]
 ```
 
 ## See Also

@@ -21,9 +21,11 @@ Jacobi elliptic function `cn(u, m)`, parameter convention `m = k^2`.
 
 ## Details
 
-- `cn^2 = 1 - sn^2`; any real `m`, SciPy/MATLAB convention.
+- The parameter is `m = k²` for modulus `k`. For real arguments the identity `cn² + sn² = 1` holds. At `m = 0`, the function reduces to `cos(u)`.
 
 ## Examples
+
+### Basic Examples
 
 ```ts
 jacobiCN(0.5, 0.3); // => 0.8804087364264624

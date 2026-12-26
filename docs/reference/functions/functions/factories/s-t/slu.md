@@ -8,11 +8,10 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-slu(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-slu(...args: unknown[]): unknown
+```text
+slu(SparseMatrix, number, number)
 ```
 
 **See Also:** [`column`](../a-c/column.md) · [`cross`](../a-c/cross.md) · [`csChol`](../a-c/csChol.md) · [`csLu`](../a-c/csLu.md) · [`csSpsolve`](../a-c/csSpsolve.md) · [`diff`](../d-h/diff.md) · [`freqz`](../d-h/freqz.md) · [`indexFn`](../i-l/indexFn.md)
@@ -43,4 +42,4 @@ slu(
 
 ## See Also
 
-[`csLu`](../a-c/csLu.md) is the numeric core [`slu`](slu.md) drives, and [`lup`](../i-l/lup.md) is the dense variant of the same decomposition.
+[`csLu`](../a-c/csLu.md) computes a sparse LU factorization. [`lup`](../i-l/lup.md) provides a dense factorization.

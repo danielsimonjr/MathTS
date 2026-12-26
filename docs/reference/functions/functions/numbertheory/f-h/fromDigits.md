@@ -45,7 +45,7 @@ fromDigits([1n, 0n, 1n], 2n); // => 5n
 fromDigits('ff', 16); // => 255
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 fromDigits('-101.1', 2); // => -5.5

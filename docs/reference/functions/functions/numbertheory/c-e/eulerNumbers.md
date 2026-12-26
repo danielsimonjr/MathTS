@@ -34,7 +34,7 @@ eulerNumbers(6); // => [1, 0, -1, 0, 5, 0, -61]
 eulerNumbers(0); // => [1]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 eulerNumbers(1); // => [1, 0]

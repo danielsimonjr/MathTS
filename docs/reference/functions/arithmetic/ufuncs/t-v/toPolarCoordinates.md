@@ -43,7 +43,7 @@ toPolarCoordinates([
 ]); // => [[1, 0], [2, 1.5707963267948966]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const p = toPolarCoordinates([3, 4]);

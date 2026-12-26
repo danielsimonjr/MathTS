@@ -43,4 +43,4 @@ splev(3, s); // => 8.999999999999996
 
 ## See Also
 
-[`make_interp_spline`](make_interp_spline.md) interpolates instead, [`generate_knots`](../g-h/generate_knots.md) searches knots, and [`spap2`(../s-2/spap2.md) is the FITPACK sibling.
+[`make_interp_spline`](make_interp_spline.md) interpolates instead, [`generate_knots`](../g-h/generate_knots.md) searches knots, and [`spap2`](../s-2/spap2.md) is the FITPACK sibling.

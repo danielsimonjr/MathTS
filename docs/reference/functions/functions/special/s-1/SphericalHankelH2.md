@@ -26,6 +26,8 @@ Spherical Hankel function of the second kind `h_n^(2)(z) = j_n(z) - i y_n(z)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 SphericalHankelH2(0, 1).re; // => 0.8414709848078965
 SphericalHankelH2(0, 1).im; // => 0.5403023058681398

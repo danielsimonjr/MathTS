@@ -28,8 +28,11 @@ Digital frequency response of a zero-pole-gain filter.
 
 ### Basic Examples
 
+Evaluate the response at DC and Nyquist in radians per sample. A zero at 1 makes the DC response vanish.
+
 ```ts
-freqzZpk([], [-0.5], 1, 3).w.length; // => 3
+const response = freqzZpk([1], [0.5], 2, [0, Math.PI]);
+response.h.map((z) => z.re); // => [0, 2.6666666666666665]
 ```
 
 ## See Also

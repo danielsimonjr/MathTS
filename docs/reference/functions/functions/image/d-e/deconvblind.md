@@ -45,7 +45,7 @@ const r = deconvblind(
 r.psf; // => [[0,1,0]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 When `initPsf` already holds the PSF and needs no estimation, [`deconvlucy`](deconvlucy.md) is the fixed-PSF variant of the same loop.
 

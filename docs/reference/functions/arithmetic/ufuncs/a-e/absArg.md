@@ -45,7 +45,7 @@ absArg(new Complex(0, 2)); // => [2, 1.5707963267948966]
 absArg([1, -1]); // => [[1, 0], [1, 3.141592653589793]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 absArg(new Complex(3, 4))[0]; // => 5

@@ -25,6 +25,8 @@ Characteristic values of the oblate functions for the degrees `m..n`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 oblCvSeq(0, 1, 1)[0]; // => -0.34860239947026905
 oblCvSeq(0, 1, 1)[1]; // => 1.393206310448419

@@ -21,7 +21,8 @@ Two-sample test with the squared maximum mean discrepancy.
 ## Details
 
 - The null hypothesis is that the rows of `X` and `Y` have the same distribution. `X` is the reference sample: each continuous variable is standardized with its mean and standard deviation in `X`; a categorical variable adds 1 to the squared distance of two rows with different labels.
-- `alpha` (default 0.05) sets the level, `numPermutations` (default 1,000) the share of random permutations of the rows, the given order included, whose statistic is at least as large; `seed` makes the run repeat; `stream` accepts a generator.
+- `numPermutations` sets the number of random label shuffles (default 1,000). If `b` shuffles give a statistic at least as large as the observed one, the p-value is `(b + 1) / (numPermutations + 1)`, including the observed ordering. Set `seed` for a repeatable sequence or pass a generator as `stream`.
+- The decision `h` is true when `pValue <= alpha` (default level 0.05).
 - `kernelScale` scales the Gaussian kernel (default the median heuristic).
 
 ## Examples
@@ -32,6 +33,7 @@ Two-sample test with the squared maximum mean discrepancy.
 const r = mmdtest([[0], [1], [2]], [[5], [6], [7]], { kernelScale: 1, seed: 1 });
 r.statistic; // => 1.2633337940194085
 r.pValue; // => 0.0979020979020979
+r.h; // => false
 ```
 
 ## See Also

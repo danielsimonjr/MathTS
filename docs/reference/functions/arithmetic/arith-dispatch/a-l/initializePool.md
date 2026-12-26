@@ -17,33 +17,26 @@ function initializePool(): Promise<void>;
 **See Also:** [`getComputePool`](getComputePool.md) · [`shouldParallelize`](../m-s/shouldParallelize.md) · [`terminatePool`](../t-v/terminatePool.md)
 <!-- END GENERATED -->
 
-Initialize the shared compute pool.
+Prepare the shared compute pool for parallel work.
 
 ## Details
 
-- `initializePool()` asynchronously calls `computePool.initialize()` and resolves when the pool is ready.
-- Call it before using parallel operations that require workers.
+- Await `initializePool()` before submitting work. After a shutdown, call it again to re-enable the pool.
+- Initialization starts the configured minimum number of workers. Further workers can start on demand.
+- Finish pending tasks before calling `terminatePool()` at the end of the batch.
 
 ## Examples
 
 ### Basic Examples
 
+Check dispatch at the configured threshold with parallel execution enabled.
+
 ```ts
 await initializePool();
+const threshold = getComputePool().getConfig().thresholdElements;
+const eligible = shouldParallelize(threshold);
 await terminatePool();
-```
-
-### Scope
-
-```ts
-const pool = getComputePool();
-pool !== undefined; // => true
-```
-
-### Properties & Relations
-
-```ts
-initializePool.constructor.name; // => 'AsyncFunction'
+eligible; // => true
 ```
 
 ## See Also

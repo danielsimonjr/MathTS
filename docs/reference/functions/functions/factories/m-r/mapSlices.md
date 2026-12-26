@@ -8,11 +8,13 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-mapSlices(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-mapSlices(...args: unknown[]): unknown
+```text
+mapSlices(Array, number, function)
+mapSlices(Array, BigNumber, function)
+mapSlices(Matrix, number, function)
+mapSlices(Matrix, BigNumber, function)
 ```
 
 **Aliases:** `apply`

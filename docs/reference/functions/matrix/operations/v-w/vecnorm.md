@@ -23,10 +23,6 @@ Vector `p`-norm along a dimension.
 
 - `vecnorm(A, p?, dim?)` returns the scalar `p`-norm (default `2`) of a vector, or for a matrix the norms of each column (`dim = 1` default) or row (`dim = 2`); `'fro'` reads as `2`.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

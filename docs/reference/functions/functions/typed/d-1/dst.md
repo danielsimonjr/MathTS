@@ -25,7 +25,7 @@ Discrete Sine Transform, Types I-IV, default orthonormal Type II.
 
 ## Details
 
-- `x` — Input; options match SciPy [`dst`](dst.md).
+- `x` — Input; options match SciPy `dst`.
 
 ## Examples
 

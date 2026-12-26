@@ -33,7 +33,7 @@ RGB to YIQ (NTSC) with the BT.601 luma row and the standard I/Q rows (Mathcad `r
 rgbToYiq([1, 0, 0]); // => [0.299,0.59590059,0.21153661]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 [`yiqToRgb`](../w-y/yiqToRgb.md) is its matrix inverse, so the round trip is exact to float rounding.
 

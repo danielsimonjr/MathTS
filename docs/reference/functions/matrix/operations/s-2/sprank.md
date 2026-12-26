@@ -23,10 +23,6 @@ Structural rank of a sparse pattern.
 
 - `sprank(A)` returns the size of the maximum bipartite matching of the nonzero pattern (the Hopcroft-Karp count) — how many rows can pair distinct columns structurally, independent of the values.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

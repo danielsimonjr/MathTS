@@ -21,7 +21,7 @@ Geometric distribution function of the failures before a success: `geocdf(x, p)`
 
 ## Details
 
-- The last argument `'upper'` gives the upper tail `P(X > x)`.
+- The first attempt has zero previous failures, so `geocdf(0, p)` equals `p`. The final argument `'upper'` selects the strict upper tail `P(X > x)`.
 
 ## Examples
 
@@ -29,6 +29,14 @@ Geometric distribution function of the failures before a success: `geocdf(x, p)`
 
 ```ts
 geocdf(0, 0.25); // => 0.24999999999999997
+```
+
+### Applications
+
+With independent attempts and a success probability of one half, the chance of still waiting after three attempts is the probability of more than two failures.
+
+```ts
+geocdf([0, 1, 2], 0.5, 'upper'); // => [0.5, 0.25, 0.125]
 ```
 
 ## See Also

@@ -25,10 +25,6 @@ Print an exact scale as text.
 - The names are the registry keys `pi` and `ln2`; the output is the same shape the scale-expression parser (`readScaleExpression`) reads back.
 - The text is diagnostic output, not a parse target for units: `readUnitScale` reads the unit-table expressions.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

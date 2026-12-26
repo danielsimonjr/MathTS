@@ -24,15 +24,19 @@ Zero-phase bandstop filter from one call.
 
 ## Details
 
-- `bandstop(x, fstop, fs?, opts?)` filters the signal with a steepness-controlled bandstop that removes the band of the two edges `fstop = [f1, f2]` in Hz, matching MATLAB `bandstop`.
+- `bandstop(x, fstop, fs?, opts?)` filters the signal with a steepness-controlled bandstop that removes the band of the two edges `fstop = [f1, f2]` in Hz when `fs` is specified. Without `fs`, the edges are fractions of Nyquist and must satisfy `0 < f1 < f2 < 1`.
 - Options: `impulseResponse`, `steepness`, `stopbandAttenuation` and `returnFilter` as for `lowpass`.
 
 ## Examples
 
 ### Basic Examples
 
+The chosen band includes a cosine at half the Nyquist frequency. Check how the filter suppresses that tone at its central peak.
+
 ```ts
-bandstop([0, 1, 0, -1], [0.3, 0.7], 2).length; // => 4
+const tone = Array.from({ length: 256 }, (_, i) => Math.cos((Math.PI * i) / 2));
+const filtered = bandstop(tone, [0.25, 0.6]);
+Math.abs(filtered[128]) < 0.01; // => true
 ```
 
 ## See Also

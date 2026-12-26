@@ -63,7 +63,7 @@ const f = [
 polyhedronAngle(v, f)[0].angle; // => 1.5707963267948966
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const v = [

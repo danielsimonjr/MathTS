@@ -38,6 +38,22 @@ choleskyUpdate(
 ); // => [[1.4142135623730951, 0], [0, 1]]
 ```
 
+### Properties and Relations
+
+Downdating by the same vector recovers the original factor.
+
+```ts
+const x = [1, 0];
+const updated = choleskyUpdate(
+  [
+    [1, 0],
+    [0, 1],
+  ],
+  x
+);
+choleskyDowndate(updated, x); // => [[1, 0], [0, 1]]
+```
+
 ## See Also
 
 [`choleskyDowndate`](choleskyDowndate.md), [`cholesky`](../../../matrix/bridge/c/cholesky.md), and [`fractionalMatrixPower`](fractionalMatrixPower.md).

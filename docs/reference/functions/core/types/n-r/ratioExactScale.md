@@ -25,10 +25,6 @@ An exact scale from a ratio of integers.
 - The fraction is reduced to lowest terms with a positive denominator, so two calls spelling the same value give equal scales.
 - The ratio carries no irrational factor; combine it with [`namedIrrationalScale`](namedIrrationalScale.md) to attach one.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

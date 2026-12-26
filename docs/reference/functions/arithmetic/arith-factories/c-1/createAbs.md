@@ -40,7 +40,7 @@ const abs = createAbs({ typed });
 abs([-1, 2]); // => [1, 2]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const abs = createAbs({ typed });

@@ -33,6 +33,20 @@ Kronecker product of two arrays or matrices.
 kron([[1, 2]], [[3], [4]]); // => [[3,6],[4,8]]
 ```
 
+### Applications
+
+Repeat a linear measurement on two independent pairs of inputs by taking the product with the identity.
+
+```ts
+kron(
+  [
+    [1, 0],
+    [0, 1],
+  ],
+  [[2, 3]]
+); // => [[2, 3, 0, 0], [0, 0, 2, 3]]
+```
+
 ## See Also
 
 [`dotMultiply`](../d-h/dotMultiply.md) is the entry-wise product at the same shapes, and [`matrixFromRows`](../m-r/matrixFromRows.md) assembles rows of a product directly.

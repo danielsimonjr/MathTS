@@ -31,8 +31,7 @@ The stable structural key of a scalar tree: `JSON.stringify` of the canonical fo
 
 ```ts
 const b = createScalarBuilder();
-scalarCanonicalKey(b.op('^', [b.number(2), b.number(3)]));
-// => '{"k":"^","b":{"k":"n","v":"2"},"e":{"k":"n","v":"3"}}'
+scalarCanonicalKey(b.op('^', [b.number(2), b.number(3)])); // => '{"k":"^","b":{"k":"n","v":"2"},"e":{"k":"n","v":"3"}}'
 scalarCanonicalKey(b.number(-0)); // => '{"k":"n","v":"-0"}'
 ```
 

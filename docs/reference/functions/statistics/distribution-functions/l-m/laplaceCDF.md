@@ -21,7 +21,7 @@ Laplace (double-exponential) CDF with location `mu` (default `0`) and scale `b` 
 
 ## Details
 
-- A non-positive scale returns NaN.
+- The law is symmetric about `mu`, so the probability there is one half. The positive scale `b` gives standard deviation `sqrt(2) * b`. A nonpositive scale gives NaN.
 
 ## Examples
 

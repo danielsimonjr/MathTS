@@ -34,7 +34,7 @@ ramanujanTauZ(0); // => 0.7921228386460293
 ramanujanTauZ(5); // => 1.3732343891477488
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 ramanujanTauZ(-5) === ramanujanTauZ(5); // => true

@@ -21,7 +21,7 @@ Complete elliptic integral of the second kind over an array.
 
 ## Details
 
-- `elliptic_e_f64(ms)` returns a fresh `Float64Array` with `E(m)` for every parameter `m` in `[-Inf, 1]`, computed by the Carlson-Bulirsch AGM iteration of the file header.
+- `elliptic_e_f64(ms)` returns a fresh `Float64Array` with `E(m)` for every parameter `m` in `[-Inf, 1]`, computed by the Carlson-Bulirsch AGM iteration.
 - `E(0)` gives `π/2`, `E(1)` gives `1`, and an `m` above `1` gives `NaN`.
 
 ## Examples

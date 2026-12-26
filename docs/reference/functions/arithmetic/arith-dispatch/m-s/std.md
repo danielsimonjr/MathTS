@@ -74,7 +74,7 @@ std(
 ); // => [1.4142135623730951, 1.4142135623730951]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 std([1, 2, 3], { ddof: 0 }); // => 0.816496580927726

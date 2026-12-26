@@ -24,10 +24,6 @@ Build a sparse matrix from an m × n grid of diagonals.
 - `spdiags(data, offsets, m?, n?)` fills diagonal `k` from `data` row `d` (offsets `[k...]`), placing `data[d][j]` at the entry with column `j` and row `j - k` (the SciPy convention); the shape defaults to `min(rows of data, length)`-style square when `m`, `n` are omitted.
 - Stored zeros drop, and the data row count must match the offsets count.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

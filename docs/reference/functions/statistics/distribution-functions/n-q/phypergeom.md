@@ -22,7 +22,7 @@ Hypergeometric cumulative probability of at most `m` successes in a sample of `n
 
 ## Details
 
-- Mathcad argument order `(m, a, b, n)`; `m` also accepts an array.
+- Draw `n` items without replacement from a population of size `a + b`. A vector of cutoffs `m` gives one cumulative probability per cutoff for the same population.
 
 ## Examples
 

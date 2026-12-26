@@ -45,7 +45,7 @@ signbit(0); // => false
 signbit([0, -1]); // => [false, true]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 signbit(-3.5); // => true

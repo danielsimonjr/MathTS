@@ -17,11 +17,11 @@ unmkpp(pp: PPForm | PPoly): UnmkppResult
 **See Also:** [`mkpp`](../m/mkpp.md) · [`ppmak`](../p/ppmak.md) · [`ppval`](../p/ppval.md)
 <!-- END GENERATED -->
 
-Take a pp form apart (MATLAB `unmkpp`).
+Extract the coefficients and breakpoints of a piecewise polynomial.
 
 ## Details
 
-- `unmkpp(pp)` returns the `{ breaks, coefs, pieces, order, dim }` parts of the piecewise-polynomial form — the inverse of `mkpp`.
+- The result contains `breaks` and `coefs` along with the number of pieces (`pieces`), polynomial order (`order`) and output dimension (`dim`). Each coefficient row describes one interval in the scalar case.
 
 ## Examples
 
@@ -36,35 +36,7 @@ unmkpp(
       [1, 0, 1],
     ]
   )
-);
-// => { breaks: [0, 1, 2], coefs: [[1, 0, 0], [1, 0, 1]], pieces: 2, order: 3, dim: 1 }
-```
-
-## See Also
-
-[`mkpp`](../m/mkpp.md) assembles the form, and [`fnbrk`](../f-2/fnbrk.md) reads one part at a time.
-
-Take a pp form apart (MATLAB [`unmkpp`](unmkpp.md)).
-
-## Details
-
-- `unmkpp(pp)` returns the `{ breaks, coefs, pieces, order, dim }` parts of the piecewise-polynomial form — the inverse of `mkpp`.
-
-## Examples
-
-### Basic Examples
-
-```ts
-unmkpp(
-  mkpp(
-    [0, 1, 2],
-    [
-      [1, 0, 0],
-      [1, 0, 1],
-    ]
-  )
-);
-// => { breaks: [0, 1, 2], coefs: [[1, 0, 0], [1, 0, 1]], pieces: 2, order: 3, dim: 1 }
+); // => { breaks: [0, 1, 2], coefs: [[1, 0, 0], [1, 0, 1]], pieces: 2, order: 3, dim: 1 }
 ```
 
 ## See Also

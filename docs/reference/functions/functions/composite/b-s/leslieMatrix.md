@@ -32,6 +32,15 @@ Leslie matrix from fecundities `f` and survival rates `s`.
 leslieMatrix([0, 4], [0.5]); // => [[0, 4], [0.5, 0]]
 ```
 
+### Applications
+
+Project a population of 100 juveniles and 20 adults forward one period. Each adult produces four juveniles, and half the juveniles survive to adulthood.
+
+```ts
+const projection = leslieMatrix([0, 4], [0.5]);
+multiply(projection, [100, 20]); // => [80, 50]
+```
+
 ## See Also
 
 [`fiedlerMatrix`](fiedlerMatrix.md), [`blockDiag`](blockDiag.md), and [`helmertMatrix`](helmertMatrix.md).

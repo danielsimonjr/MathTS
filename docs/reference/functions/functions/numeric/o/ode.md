@@ -31,13 +31,12 @@ Stateful ODE integrator in the SciPy style, or a MATLAB ODE problem builder.
 
 ### Basic Examples
 
-Advance the exponential from 1 to unit time:
+Integrate `y′ = y` from `y(0) = 1` to time `1`.
 
 ```ts
-ode((t, y) => y)
-  .setInitialValue([1], 0)
-  .integrate(1)
-  .map((v) => +v.toFixed(6)); // => [2.718282]
+const solver = ode((t, y) => y).setInitialValue([1], 0);
+const final = solver.integrate(1);
+final.map((v) => +v.toFixed(6)); // => [2.718282]
 ```
 
 ## See Also

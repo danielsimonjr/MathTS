@@ -23,20 +23,27 @@ polyfit(x: NumericOrUnitVector, y: NumericOrUnitVector, deg: number, options?: U
 
 <!-- END GENERATED -->
 
-Least-squares polynomial fit (MATLAB [`polyfit`](polyFit.md) spelling), ascending coefficients.
+Fit a polynomial by least squares.
 
 ## Details
 
-- `xs`, `ys`, [`degree`](../d-1/degree.md) — Samples and degree.
+- `polyfit(x, y, degree)` fits the paired samples `(x[i], y[i])`. The default coefficient order begins with the constant term. For a line the result is `[intercept, slope]`.
+- Use `{ order: 'descending' }` for the highest-power-first order used by MATLAB and NumPy’s `polyfit`.
 
 ## Examples
 
 ### Basic Examples
 
 ```ts
-polyfit([0, 1, 2], [1, 3, 5], 1); // => [1.0000000000000002, 1.9999999999999991]
+polyfit([0, 1, 2], [1, 3, 5], 1); // => [1, 2]
+```
+
+### Options
+
+```ts
+polyfit([0, 1, 2], [1, 3, 5], 1, { order: 'descending' }); // => [2, 1]
 ```
 
 ## See Also
 
-[`polyFit`](polyFit.md) is the camelCase surface.
+[`polyFit`](polyFit.md) also accepts a coefficient order.

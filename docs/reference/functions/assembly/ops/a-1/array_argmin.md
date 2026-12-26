@@ -32,6 +32,15 @@ Index of the smallest element.
 array_argmin(new Float64Array([3, 9, 1])); // => 2
 ```
 
+### Possible Issues
+
+Indices start at zero. A tie keeps the earlier index, and an empty buffer has no valid index.
+
+```ts
+array_argmin(Float64Array.of(4, 1, 6, 1)); // => 1
+array_argmin(new Float64Array(0)); // => -1
+```
+
 ## See Also
 
 [array_min](array_min.md) gives the minimum itself, and [array_argmax](array_argmax.md) mirrors it for the maximum.

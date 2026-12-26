@@ -34,7 +34,7 @@ zeckendorf(100); // => [89, 8, 3]
 zeckendorf(0); // => []
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 zeckendorf(12); // => [8, 3, 1]

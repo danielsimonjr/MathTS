@@ -25,10 +25,6 @@ Drop the memo table of rounded exact scales.
 - The per-object cache (`roundExactScale`) is untouched: a scale object whose rounded value was already computed keeps it.
 - The table is for the repeated unit readings of the unit table; a test calls this to count roundings from a clean state.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples
@@ -38,7 +34,7 @@ clearExactScaleNumberCache();
 exactScaleNumberCacheSize(); // => 0
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 clearExactScaleNumberCache();

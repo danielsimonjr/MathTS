@@ -25,10 +25,6 @@ pairwiseDotChecked(a: ArrayLike<unknown>, b: ArrayLike<unknown>): number | undef
 - The type check runs inside the multiply-add loop, so no second pass is needed.
 - The two arrays are assumed to have the same length; calls guard the length.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

@@ -17,7 +17,7 @@ isempty(x: ArrayOpsInput): boolean
 **See Also:** [`allunique`](../a-1/allunique.md) · [`arrayLength`](../a-2/arrayLength.md) · [`iscolumn`](iscolumn.md) · [`iscomplex`](iscomplex.md) · [`iscomplexobj`](iscomplexobj.md) · [`ismatrix`](ismatrix.md) · [`isneginf`](isneginf.md) · [`isposinf`](isposinf.md)
 <!-- END GENERATED -->
 
-Whether the array has zero elements (MATLAB [`isempty`](isempty.md)).
+Whether the array has zero elements (MATLAB `isempty`).
 
 ## Details
 

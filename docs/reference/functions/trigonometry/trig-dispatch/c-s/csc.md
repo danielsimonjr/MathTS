@@ -46,7 +46,7 @@ csc(Math.PI / 2); // => 1
 csc(Math.PI / 6); // => 2
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 1 / sin(0.5) === csc(0.5); // => true

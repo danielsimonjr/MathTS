@@ -21,7 +21,7 @@ Edge load, flux or traction descriptor for an `FEModel` (MATLAB `edgeLoad`).
 
 ## Details
 
-- `edgeLoad(options)` builds a frozen descriptor with `kind: 'edgeLoad'`; the load fields are `Heat` (flux), `Pressure`, `SurfaceTraction`, `Force`, `Gravity`, `ChargeDensity`, `CurrentSource` and `Value` — a field outside this list is ignored.
+- `edgeLoad(options)` builds a descriptor with `kind: 'edgeLoad'`; the load fields are `Heat` (flux), `Pressure`, `SurfaceTraction`, `Force`, `Gravity`, `ChargeDensity`, `CurrentSource` and `Value` — a field outside this list is ignored.
 - The descriptor carries values only; attach it to region IDs through the model API.
 
 ## Examples

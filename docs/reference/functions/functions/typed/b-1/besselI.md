@@ -34,7 +34,7 @@ Modified Bessel function of the first kind `I_v(x)`.
 
 ## Details
 
-- `v`, `x` — Order and argument.
+- For fixed order `v`, this function grows exponentially along the positive real axis. A third argument of `true` scales the value by `exp(−|Re(x)|)`.
 
 ## Examples
 

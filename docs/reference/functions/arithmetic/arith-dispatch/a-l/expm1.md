@@ -44,7 +44,7 @@ expm1(1e-8); // => 1.0000000050000001e-8
 expm1([0, 1]); // => [0, 1.718281828459045]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 expm1(0); // => 0

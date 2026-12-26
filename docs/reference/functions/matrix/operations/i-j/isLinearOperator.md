@@ -23,10 +23,6 @@ Test whether a value carries the `LinearOperator` brand.
 
 - `isLinearOperator(value)` returns `true` for objects created by the `LinearOperator` class (a `matvec` plus brand marker), `false` for plain matrices and callback objects.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

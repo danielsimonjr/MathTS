@@ -23,10 +23,6 @@ Factor a sparse matrix once and reuse the LU solve.
 
 - `factorized(A, opts?)` returns the LU factor solve function of `splu`, so `solve(b)` solves `A·x = b` reusing the factorization (the SciPy `splu(...).solve` idiom).
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

@@ -25,10 +25,6 @@ Wrap a matrix or operator in a `LinearOperator` object.
 - A `LinearOperator` input returns unchanged; a `DenseMatrix` converts through its flat row-major buffer; other inputs parse as sparse CSR components.
 - [`isLinearOperator`](../i-j/isLinearOperator.md) is the matching brand test.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

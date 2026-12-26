@@ -28,7 +28,7 @@ Eigendecomposition of a square matrix: values, vectors and their imaginary parts
 
 ## Examples
 
-Basic Examples
+### Basic Examples
 
 ```ts
 eig(

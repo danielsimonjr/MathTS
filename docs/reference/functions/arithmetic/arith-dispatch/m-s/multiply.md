@@ -58,7 +58,7 @@ multiply([1, 2], [3, 4]); // => 11
 multiply(2, [3, 4]); // => [6, 8]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 multiply(

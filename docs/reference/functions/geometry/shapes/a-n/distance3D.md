@@ -33,7 +33,7 @@ Euclidean distance between two 3-D points.
 distance3D([0, 0, 0], [1, 2, 2]); // => 3
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const a = [1, 2, 2];

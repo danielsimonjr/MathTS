@@ -25,10 +25,6 @@ Raise an exact scale to an integer power.
 - A fractional `n` has no exact form and throws a `RangeError`.
 - A negative `n` is the reciprocal (`1/a^|n|`), so `1/16` is an exact scale of `4^-2`.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

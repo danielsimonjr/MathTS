@@ -21,7 +21,7 @@ Weibull random numbers with scale `a` and shape `b`: `wblrnd(a, b, ...size)`.
 
 ## Details
 
-- `a` is the scale and `b` the shape, as MATLAB takes them.
+- The scale `a` and shape `b` must be positive. Shape 1 gives exponential waiting times with mean `a`, while shape 2 gives the Rayleigh law with scale `a / sqrt(2)`.
 
 ## Examples
 

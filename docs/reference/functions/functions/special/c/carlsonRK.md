@@ -27,6 +27,8 @@ Complete elliptic integral of the first kind in Carlson's form, `RK(x, y) = 2/pi
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 carlsonRK(4, 4); // => 0.5000000000000001
 ```

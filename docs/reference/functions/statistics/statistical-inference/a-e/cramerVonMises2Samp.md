@@ -31,8 +31,7 @@ Two-sample Cramer-von Mises test.
 
 ```ts
 const r = cramerVonMises2Samp([1, 2, 3, 4], [5, 6, 7, 8]);
-[Math.round(r.statistic * 1e12) / 1e12, Math.round(r.pValue * 1e12) / 1e12];
-// => [0.6875, 0.028571428571]
+[Math.round(r.statistic * 1e12) / 1e12, Math.round(r.pValue * 1e12) / 1e12]; // => [0.6875, 0.028571428571]
 ```
 
 ## See Also

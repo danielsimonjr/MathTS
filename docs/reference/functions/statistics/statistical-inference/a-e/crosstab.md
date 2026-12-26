@@ -31,13 +31,11 @@ Frequency cross-tabulation of one or more label sequences.
 ### Basic Examples
 
 ```ts
-crosstab(['a', 'a', 'b'], ['x', 'y', 'y']);
-// => { table: [[1, 1], [0, 1]], chi2: 0.75, pValue: 0.38647623077123217, labels: [['a', 'b'], ['x', 'y']] }
+crosstab(['a', 'a', 'b'], ['x', 'y', 'y']); // => { table: [[1, 1], [0, 1]], chi2: 0.75, pValue: 0.38647623077123217, labels: [['a', 'b'], ['x', 'y']] }
 crosstab([
   ['a', 'a', 'b'],
   ['x', 'y', 'y'],
-]);
-// => { elements: [['a', 'b'], ['x', 'y']], count: [[1, 1], [0, 1]] }
+]); // => { elements: [['a', 'b'], ['x', 'y']], count: [[1, 1], [0, 1]] }
 ```
 
 ## See Also

@@ -36,7 +36,7 @@ DirichletConvolve('eulerPhi(n)', '1', 'n', 'm'); // => 'm'
 DirichletConvolve('moebiusMu(n)', 'n', 'n', 12); // => 4
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 DirichletConvolve('1', '1', 'n', 12); // => 6

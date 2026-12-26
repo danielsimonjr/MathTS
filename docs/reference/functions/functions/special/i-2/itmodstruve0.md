@@ -26,6 +26,8 @@ Integral of the modified Struve function of order 0: `\u222b_0^x L_0(t) dt`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 itmodstruve0(1); // => 0.3364726286440384
 ```

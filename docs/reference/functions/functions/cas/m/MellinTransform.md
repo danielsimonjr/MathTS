@@ -34,7 +34,7 @@ The Mellin transform of an expression.
 MellinTransform('exp(-x)', 'x', 's'); // => 'gamma(s)'
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 InverseMellinTransform(MellinTransform('exp(-x)', 'x', 's'), 's', 'x'); // => 'exp(-x)'

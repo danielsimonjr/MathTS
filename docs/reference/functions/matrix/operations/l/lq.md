@@ -27,7 +27,7 @@ LQ decomposition: `A = L · Q` with lower-triangular `L` and orthonormal-row `Q`
 
 ## Examples
 
-Basic Examples
+### Basic Examples
 
 ```ts
 const r = lq(

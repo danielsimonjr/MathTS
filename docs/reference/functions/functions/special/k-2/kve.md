@@ -34,6 +34,8 @@ Exponentially scaled modified Bessel function of the second kind: `exp(z) K_nu(z
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 kve(1, 10); // => 0.4107665705957887
 ```

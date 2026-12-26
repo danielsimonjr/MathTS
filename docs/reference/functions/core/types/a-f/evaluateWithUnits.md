@@ -38,8 +38,7 @@ String(evaluateWithUnits('m * c^2', { m: '1 kg' })); // => "89.87551787368176 PJ
 ### Scope
 
 ```ts
-String(evaluateWithUnits('m * c^2', { m: '1 kg' }, { targetUnit: 'kWh' }));
-// => "24965421631.578266 kWh"
+String(evaluateWithUnits('m * c^2', { m: '1 kg' }, { targetUnit: 'kWh' })); // => "2.4965421631578266e+10 kWh"
 ```
 
 ## See Also

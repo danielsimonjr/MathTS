@@ -46,7 +46,7 @@ smaller(2, 1); // => false
 smaller([1, 2], [2, 1]); // => [true, false]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 smaller(1 + 1e-13, 1); // => false

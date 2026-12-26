@@ -46,7 +46,7 @@ lcm(6, 21, 5); // => 210
 lcm([4, 6], [6, 21]); // => [12, 42]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 lcm(4n, 6n); // => 12n

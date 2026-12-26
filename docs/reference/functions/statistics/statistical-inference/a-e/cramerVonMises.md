@@ -30,8 +30,7 @@ One-sample Cramer-von Mises goodness-of-fit test.
 
 ```ts
 const r = cramerVonMises([1, 2, 3, 4, 5]);
-[Math.round(r.statistic * 1e12) / 1e12, Math.round(r.pValue * 1e12) / 1e12];
-// => [1.373558948087, 0]
+[Math.round(r.statistic * 1e12) / 1e12, Math.round(r.pValue * 1e12) / 1e12]; // => [1.373558948087, 0]
 ```
 
 ## See Also

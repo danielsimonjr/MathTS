@@ -21,9 +21,11 @@ Jacobi elliptic function `cd(u, m) = cn(u, m) / dn(u, m)`.
 
 ## Details
 
-- MATLAB `jacobiCD(m)`-convention: any real parameter `m`.
+- The parameter is `m = k²` for modulus `k`. The ratio is even in `u`. At `m = 0`, the denominator is one and the result reduces to `cos(u)`.
 
 ## Examples
+
+### Basic Examples
 
 ```ts
 jacobiCD(0.5, 0.3); // => 0.9116991966974018

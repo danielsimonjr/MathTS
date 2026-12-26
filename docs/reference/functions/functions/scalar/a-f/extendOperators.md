@@ -36,7 +36,7 @@ r.unary.join(','); // => 'sin,cos,exp,ln'
 r.descriptors.length; // => 1
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const r = extendOperators({ binary: ['+'], unary: ['sin'] }, []);

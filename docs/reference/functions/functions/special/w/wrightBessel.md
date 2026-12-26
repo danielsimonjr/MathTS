@@ -38,8 +38,12 @@ wrightBessel(1, 1, 1); // => 2.279585302336068
 wrightBessel(0, 2, 3); // => 20.085536923187668
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 wrightBessel(0, 2, 3) === Math.exp(3) / 1; // => true
 ```
+
+## See Also
+
+[`logWrightBessel`](../l/logWrightBessel.md) returns the logarithm of the same series.

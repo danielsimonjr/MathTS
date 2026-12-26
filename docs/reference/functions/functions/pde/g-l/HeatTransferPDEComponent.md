@@ -21,7 +21,7 @@ Wolfram-style heat-transfer component `ρ c_p ∂T/∂t + ρ c_p (v · ∇T) - �
 
 ## Details
 
-- `HeatTransferPDEComponent(vars, pars?)` builds a frozen `PDEComponentDescriptor` with `kind: 'HeatTransferPDEComponent'`.
+- `HeatTransferPDEComponent(vars, pars?)` builds a `PDEComponentDescriptor` with `kind: 'HeatTransferPDEComponent'`.
 - Parameters: `ThermalConductivity` `k` (default `1`), `MassDensity` `ρ` (default `1`), `SpecificHeatCapacity` `c_p` (default `1`), an optional advecting velocity `HeatTransferVelocity` `v`, `Conservative` (default `false`, choosing the convection form) and the volumetric `HeatSource` `Q` (default `0`).
 - The descriptor carries the term list (diffusion, optional convection, source) and the mapped assembly coefficients.
 

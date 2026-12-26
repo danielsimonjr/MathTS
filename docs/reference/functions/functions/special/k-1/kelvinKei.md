@@ -27,6 +27,8 @@ Kelvin function `kei(x)`, or `kei_nu(x)` at an arbitrary order.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 kelvinKei(1); // => -0.49499463651871983
 ```

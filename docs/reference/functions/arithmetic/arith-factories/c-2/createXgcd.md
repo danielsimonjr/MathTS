@@ -41,7 +41,7 @@ const xgcd = createXgcd({ typed, config: { ...config(), matrix: 'Array' }, matri
 xgcd(36163, 21199); // => [1247, -7, 12]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const xgcd = createXgcd({ typed, config: { ...config(), matrix: 'Array' }, matrix });

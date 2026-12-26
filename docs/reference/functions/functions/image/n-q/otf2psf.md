@@ -37,7 +37,7 @@ The all-ones OTF is the spectrum of a centered unit impulse.
 otf2psf([[1, 1, 1]]); // => [[0,1,0]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 The round trip through [`psf2otf`](psf2otf.md) is exact.
 

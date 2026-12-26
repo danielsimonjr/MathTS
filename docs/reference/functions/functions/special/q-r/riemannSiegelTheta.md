@@ -27,6 +27,8 @@ Riemann-Siegel theta function.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 riemannSiegelTheta(1); // => -1.76754795281229
 ```

@@ -25,6 +25,8 @@ Normalisation constant of the ellipsoidal harmonic `E^p_n`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 ellipNormal(5, 8, 2, 1); // => 347.51444661931555
 ```

@@ -24,10 +24,6 @@ Generalized singular value decomposition of a matrix pair.
 - `gsvd(A, B)` factors the stacked system: with `A` being `m × n` and `B` being `p × n`, it returns `{ U, V, X, C, S, generalizedSingularValues }` such that `A = U·C·Xᵀ` and `B = V·S·Xᵀ`, with `C` and `S` holding nonnegative diagonals and the generalized singular values `C[i]/S[i]`.
 - The pair must share the column count; the generalized values come out in descending order.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

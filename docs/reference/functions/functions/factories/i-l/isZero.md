@@ -8,11 +8,17 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-isZero(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-isZero(...args: unknown[]): unknown
+```text
+isZero(number)
+isZero(BigNumber)
+isZero(Complex)
+isZero(Fraction)
+isZero(bigint)
+isZero(Unit)
+isZero(Array)
+isZero(Matrix)
 ```
 
 **See Also:** [`divideScalar`](../d-h/divideScalar.md) · [`hasNumericValue`](../d-h/hasNumericValue.md) · [`isFinite`](isFinite.md) · [`parseNumberWithConfig`](../m-r/parseNumberWithConfig.md)

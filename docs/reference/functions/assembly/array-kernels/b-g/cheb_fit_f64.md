@@ -21,7 +21,7 @@ Least-squares fit in the Chebyshev basis.
 
 ## Details
 
-- `cheb_fit_f64(xs, ys, degree)` builds the Chebyshev Vandermonde `T_0, T_1, ..., T_degree` by the three-term recurrence and solves it with the Householder QR of the file header; the result is the Chebyshev coefficients `[c0 .. c_d]`.
+- `cheb_fit_f64(xs, ys, degree)` builds the Chebyshev Vandermonde `T_0, T_1, ..., T_degree` by the three-term recurrence and solves it with Householder QR; the result is the Chebyshev coefficients `[c0 .. c_d]`.
 - The basis recursions only stay stable on a well-scaled `x` range, so a fit on `[-1, 1]` is the intended shape; the same rank rules as [poly_fit_f64](../l-w/poly_fit_f64.md) return `[NaN]`.
 
 ## Examples

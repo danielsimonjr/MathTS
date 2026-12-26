@@ -27,10 +27,6 @@ Place a value, vector, sequence of blocks, or single block along a matrix diagon
 - The two-argument form `Band(start, values)` without `shape` returns a `BandSpec` descriptor `{ kind: 'Band', start, values }` for the symbolic-array algebra, not a matrix.
 - `start` must be a pair of non-negative integers, and `shape` a pair of non-negative integers.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

@@ -22,7 +22,8 @@ Cox proportional hazards fit in the MATLAB list form.
 ## Details
 
 - `coxphfit(X, times, opts)` returns `{ beta, logL, H, stats, model }`: the coefficients, the log-likelihood, `[time, cumulativeHazard]` pairs and the statistics `beta/se/z/p/covb`.
-- `opts` takes `censoring` or `event`, `ties` ('efron' or 'breslow'), `predictorNames`, `maxIter` and `tol`.
+- Use at most one indicator vector. A 1 in `event` marks an observed event, while a 1 in `censoring` marks a right-censored time.
+- Other options include `ties` ('efron' or 'breslow'), `predictorNames`, `maxIter` and `tol`.
 
 ## Examples
 

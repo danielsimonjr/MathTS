@@ -29,8 +29,12 @@ Drop the cached GPU device resources of the element-wise chain path.
 
 ### Basic Examples
 
+A reset leaves the size threshold in effect. A small input still signals a CPU fallback, even with GPU dispatch enabled.
+
 ```ts
 resetGpuElementwise();
+const result = await elementwiseChainGpuDispatch(['sin'], Float32Array.of(0), { gpu: true });
+result; // => null
 ```
 
 ## See Also

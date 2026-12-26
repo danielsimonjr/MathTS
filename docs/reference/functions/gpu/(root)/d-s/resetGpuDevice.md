@@ -26,10 +26,6 @@ Clears the cached device promise so the next device request re-initializes.
 - Call it between tests, or when a device-lost event needs a manual retry (the device layer resets itself on loss).
 - When nothing was cached, the call changes nothing.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

@@ -41,7 +41,7 @@ signature([1, 2, 1]); // => 0
 signature([]); // => 1
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 signature(

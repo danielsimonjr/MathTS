@@ -17,12 +17,13 @@ bessel_y_f64(order: i32, xs: Float64Array): Float64Array
 **See Also:** [`bessel_j0_f64`](bessel_j0_f64.md) · [`bessel_j1_f64`](bessel_j1_f64.md) · [`bessel_j_f64`](bessel_j_f64.md) · [`bessel_jn_f64`](bessel_jn_f64.md) · [`bessel_y0_f64`](bessel_y0_f64.md) · [`bessel_y1_f64`](bessel_y1_f64.md) · [`bessel_yn_f64`](bessel_yn_f64.md)
 <!-- END GENERATED -->
 
-Bessel function `Y_ν` of a real order over an array.
+Bessel function `Y_ν` of fixed integer order over an array.
 
 ## Details
 
-- `bessel_y_f64(order, xs)` returns a fresh `Float64Array` with `Y_ν(x)` for every element, with the scalar `order` read once per call; the regimes of the file header cover the series, the Steed fraction and the Hankel expansion.
-- The order reaches the non-integer values the recurrence of the file builds.
+- `bessel_y_f64(order, xs)` evaluates `Y_order(x)` at every entry of `xs` and returns a fresh `Float64Array`.
+- The WebAssembly parameter `order` is a signed 32-bit integer. The same order applies to the entire input.
+- Nonpositive entries give `NaN`.
 
 ## Examples
 

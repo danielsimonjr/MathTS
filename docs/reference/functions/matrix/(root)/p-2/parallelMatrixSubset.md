@@ -21,7 +21,8 @@ One entry of a matrix, at a row and a column.
 
 ## Details
 
-- `parallelMatrixSubset(A, row, col)` returns a number.
+- `parallelMatrixSubset(A, row, col)` reads one number synchronously from a `DenseMatrix`. Both indices start at zero.
+- Use integer indices with `0 <= row < A.rows` and `0 <= col < A.cols`. A negative index or one past the last entry raises a `RangeError`.
 
 ## Examples
 
@@ -36,6 +37,19 @@ parallelMatrixSubset(
   1,
   1
 ); // => 4
+```
+
+### Applications
+
+To read the last entry of a nonempty rectangular matrix, subtract one from both dimensions.
+
+```ts
+const A = parallelMatrix([
+  [1, 2, 3],
+  [4, 5, 6],
+]);
+const [rows, cols] = parallelMatrixSize(A);
+parallelMatrixSubset(A, rows - 1, cols - 1); // => 6
 ```
 
 ## See Also

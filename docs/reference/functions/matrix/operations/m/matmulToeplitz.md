@@ -27,10 +27,6 @@ Multiply a Toeplitz matrix by a vector or matrix without building it.
 - The two-vector form `matmulToeplitz([c, r], x)` gives column and row separately (`r[0]` is ignored, the corner follows `c[0]`).
 - `x` may be a vector or a matrix of stacked right-hand sides (rows).
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

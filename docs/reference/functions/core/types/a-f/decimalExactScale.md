@@ -26,10 +26,6 @@ The exact value of a decimal literal.
 - The exponent may shift the value up to 10,000 decimal places either way; larger inputs return `null` so no unbounded power of 10 is built.
 - Every nonzero result is reduced to lowest terms with a positive denominator.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples
@@ -39,7 +35,7 @@ formatExactScale(decimalExactScale('0.0254')); // => '127/5000'
 formatExactScale(decimalExactScale('4')); // => '4'
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 A name parses as `null` here, because a name is not a decimal literal:
 

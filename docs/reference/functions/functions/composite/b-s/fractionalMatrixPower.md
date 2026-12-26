@@ -21,7 +21,7 @@ Fractional matrix power `A^t = expm(t · logm(A))` for a matrix with a principal
 
 ## Details
 
-- An integer `t` is computed exactly by repeated squaring (negative powers through the inverse).
+- For integer `t`, the algorithm uses repeated squaring and takes the inverse for negative powers. Floating-point rounding still applies.
 - A non-integer `t` uses `expm(t · logm(A))`.
 - Throws a `RangeError` when an integer power needs the inverse of a singular matrix.
 

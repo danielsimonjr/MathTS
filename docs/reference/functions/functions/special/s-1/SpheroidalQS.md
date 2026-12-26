@@ -25,6 +25,8 @@ Angular spheroidal function of the second kind `QS_{n,m}(gamma, z)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 SpheroidalQS(2, 0, 1, 0.5); // => -0.813660861047352
 ```

@@ -40,7 +40,7 @@ booleanFunction(30, 3).index; // => 30n
 booleanFunction([true, false, false, true]).truthTable(); // => [true, false, false, true]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 booleanFunction(30, 3).arity; // => 3

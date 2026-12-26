@@ -24,10 +24,6 @@ Solve `A·x = b` for stacks of square matrices.
 
 - `solveBatched(A, b)` solves page by page with the batch broadcast like NumPy's `linalg.solve`: `b` may be a vector per page (`(..., n)`), a matrix per page (`(..., n, k)`), or share the rank of `A`.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

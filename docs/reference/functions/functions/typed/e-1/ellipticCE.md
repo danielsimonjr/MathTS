@@ -23,7 +23,7 @@ Complementary complete elliptic integral of the second kind, `E(1 - m)` (MATLAB 
 
 ## Details
 
-- `m` — Parameter.
+- The input is the parameter `m = k²` for modulus `k`. The complementary parameter is `1 − m`, so the endpoint values are `E(1) = 1` and `E(0) = π/2`.
 
 ## Examples
 
@@ -31,6 +31,14 @@ Complementary complete elliptic integral of the second kind, `E(1 - m)` (MATLAB 
 
 ```ts
 ellipticCE(0.5); // => 1.3506438810476753
+```
+
+### Properties and Relations
+
+Evaluate the complementary integral using the ordinary second-kind function.
+
+```ts
+ellipticCE(0.25) - ellipticE(0.75); // => 0
 ```
 
 ## See Also

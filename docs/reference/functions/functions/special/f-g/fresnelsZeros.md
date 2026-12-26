@@ -25,6 +25,8 @@ First `nt` complex zeros of the Fresnel sine integral `S` in the first quadrant.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 fresnelsZeros(1)[0].re; // => 2.009257011822007
 ```

@@ -23,10 +23,6 @@ Sort the columns of a sparse matrix by nonzero counts.
 
 - `colperm(A)` returns the column indices ordered by increasing count of stored nonzeros, ties broken by ascending column index.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

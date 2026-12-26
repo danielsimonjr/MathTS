@@ -25,6 +25,8 @@ Shifted Chebyshev polynomial of the second kind `U_n(2x - 1)` as a `Poly1d`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 shChebyu(2).coeffs; // => [16, -16, 3]
 ```

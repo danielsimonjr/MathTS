@@ -40,7 +40,7 @@ const asec = createAsec({ typed, config: config(), Complex, BigNumber });
 asec(0.5).im; // => 1.3169578969248166
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const asec = createAsec({ typed, config: config(), Complex, BigNumber });

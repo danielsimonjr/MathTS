@@ -34,7 +34,7 @@ AlternatingHarmonicNumber(4); // => 0.5833333333333333
 AlternatingHarmonicNumber(4, 2); // => 0.7986111111111112
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 AlternatingHarmonicNumber(Infinity) === Math.LN2; // => true

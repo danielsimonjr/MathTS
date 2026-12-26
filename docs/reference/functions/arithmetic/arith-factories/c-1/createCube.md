@@ -40,7 +40,7 @@ const cube = createCube({ typed });
 cube(3); // => 27
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const cube = createCube({ typed });

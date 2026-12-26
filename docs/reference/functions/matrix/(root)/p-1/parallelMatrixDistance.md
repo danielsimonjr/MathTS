@@ -29,8 +29,14 @@ Euclidean distance between two flat matrices (the 2-norm of the difference).
 ### Basic Examples
 
 ```ts
-// const d = await parallelMatrixDistance(Float64Array.of(0, 0), Float64Array.of(3, 4));
-// d; // 5
+await initializeParallelMatrix();
+let result;
+try {
+  result = await parallelMatrixDistance(Float64Array.of(0, 0), Float64Array.of(3, 4));
+} finally {
+  await terminateParallelMatrix();
+}
+result; // => 5
 ```
 
 ## See Also

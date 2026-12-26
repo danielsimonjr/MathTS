@@ -73,7 +73,7 @@ deconvlucy(
 ); // => [[1.5,1],[0.5,0]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 The same loop with a PSF updated alongside the image is [`deconvblind`](deconvblind.md); both share `numit`, `dampar` and `weight`.
 

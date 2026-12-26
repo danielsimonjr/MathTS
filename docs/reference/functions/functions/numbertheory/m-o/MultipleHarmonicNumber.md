@@ -34,7 +34,7 @@ MultipleHarmonicNumber(3, [1, 1]); // => 1
 MultipleHarmonicNumber(4, [1]); // => 2.0833333333333335
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 MultipleHarmonicNumber(3, []); // => 1

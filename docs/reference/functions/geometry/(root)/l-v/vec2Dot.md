@@ -39,11 +39,12 @@ vec2Dot([1, 2], [3, 4]); // => 11
 vec2Dot([1, 0], [0, 1]); // => 0
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const v = [3, 4];
-vec2Dot(v, v); // equals vec2Length(v) squared
+vec2Dot(v, v); // => 25
+vec2Length(v) ** 2; // => 25
 ```
 
 `vec2Dot(v, v)` returns `25`, and `vec2Length(v)` returns `5`.

@@ -25,6 +25,8 @@ Bernoulli polynomial `B_n(x)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 bernoulliPolynomial(2, 0.5); // => -0.08333333333333334
 bernoulliPolynomial(1, 0); // => -0.5

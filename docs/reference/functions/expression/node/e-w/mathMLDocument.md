@@ -30,8 +30,7 @@ Wrap a rendered MathML fragment in a self-contained `<math>` element.
 
 ```ts
 const mnode = parse('2 + 3');
-mathMLDocument(mnode);
-// => '<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>2</mn><mo>+</mo><mn>3</mn></mrow></math>'
+mathMLDocument(mnode); // => '<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>2</mn><mo>+</mo><mn>3</mn></mrow></math>'
 ```
 
 ## See Also

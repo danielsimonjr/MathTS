@@ -28,7 +28,7 @@ Balance a square matrix before its eigendecomposition (EISPACK `balanc`).
 
 ## Examples
 
-Basic Examples
+### Basic Examples
 
 ```ts
 const b = balanceForEig([

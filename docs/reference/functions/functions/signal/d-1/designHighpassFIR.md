@@ -21,14 +21,19 @@ Highpass FIR filter by the MATLAB one-call design.
 
 ## Details
 
-- `designHighpassFIR(opts)` designs the FIR highpass of the `cutoffFrequency` edge, with the window-method options of `designLowpassFIR`.
+- `designHighpassFIR(opts)` designs the FIR highpass of the `cutoffFrequency` edge, with the window-method options of `designLowpassFIR`. Passing the Nyquist frequency requires an even `filterOrder`, which produces an odd number of taps.
 
 ## Examples
 
 ### Basic Examples
 
+The alternating sum of taps gives the response at Nyquist. Its magnitude is one.
+
 ```ts
-designHighpassFIR({ cutoffFrequency: 0.4 }).length; // => 51
+const taps = designHighpassFIR({ cutoffFrequency: 0.4 });
+taps.length; // => 51
+const nyquist = taps.reduce((sum, value, i) => sum + (-1) ** i * value, 0);
+Math.abs(nyquist); // => 1
 ```
 
 ## See Also

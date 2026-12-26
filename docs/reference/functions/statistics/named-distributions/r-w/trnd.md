@@ -21,7 +21,7 @@ Student t random numbers: `trnd(nu, ...size)`.
 
 ## Details
 
-- `nu` is the degrees of freedom.
+- The degrees of freedom `nu` must be positive. At `nu = 1` the draws follow the standard Cauchy law. As `nu` grows the law approaches the standard normal.
 
 ## Examples
 

@@ -41,7 +41,7 @@ r.values[0]; // => 5
 [...r.grad]; // => [3, 1]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const node = scalar.op('*', [scalar.symbol('x'), scalar.symbol('x')]);

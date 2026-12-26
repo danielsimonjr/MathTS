@@ -21,7 +21,7 @@ Spearman rank correlation with a two-tailed t-test p-value (the SciPy name).
 
 ## Details
 
-- `spearmanr(x, y)` returns `{ coefficient, pValue }`.
+- The `coefficient` is the Pearson correlation of the ranks. A strictly increasing transformation preserves the ranks and therefore the coefficient. The `pValue` tests for rank association.
 
 ## Examples
 

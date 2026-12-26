@@ -26,10 +26,6 @@ A Mulberry32 uniform sample for a seed.
 - Separate calls with the same seed do not share state, so two closures start from the same sequence.
 - The generator is fast and reproducible, not cryptographically secure — use it for simulation and sampling, never for secrets.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples
@@ -40,7 +36,7 @@ rng(); // => 0.6011037519201636
 rng(); // => 0.44829055899754167
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 mulberry32(42)() === mulberry32(42)(); // => true

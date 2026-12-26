@@ -21,9 +21,11 @@ Jacobi elliptic function `nd(u, m) = 1 / dn(u, m)`.
 
 ## Details
 
-- MATLAB `jacobiND`.
+- The parameter is `m = k²` for modulus `k`. At `m = 0` the result is one for all real `u`. For `m = 1`, the reciprocal of `dn` becomes `cosh(u)`.
 
 ## Examples
+
+### Basic Examples
 
 ```ts
 jacobiND(0.5, 0.3); // => 1.03554083345191

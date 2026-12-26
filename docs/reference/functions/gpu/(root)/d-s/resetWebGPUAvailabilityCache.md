@@ -25,10 +25,6 @@ Clears the recorded adapter availability so the next availability check re-deriv
 - [`destroyGlobalGPU`](destroyGlobalGPU.md) and [`resetGpuDevice`](resetGpuDevice.md) clear the cache themselves, so a reset of the GPU world never leaves a stale availability answer behind.
 - The call is safe at any time; when nothing was recorded, it changes nothing.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

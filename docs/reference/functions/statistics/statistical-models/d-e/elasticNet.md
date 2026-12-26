@@ -30,8 +30,7 @@ Elastic-net regression: mixed L1 and L2 penalties.
 
 ```ts
 const r = elasticNet([[1], [2], [3], [4]], [2, 3.9, 6, 8.2], 0.1, 0.5);
-[Math.round(r.coefficients[0] * 1e12) / 1e12, Math.round(r.intercept * 1e12) / 1e12];
-// => [2.033402133444, -0.0585053336111]
+[Math.round(r.coefficients[0] * 1e12) / 1e12, Math.round(r.intercept * 1e12) / 1e12]; // => [2.033402133444, -0.0585053336111]
 ```
 
 ## See Also

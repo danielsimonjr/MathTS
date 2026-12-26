@@ -48,7 +48,7 @@ sinh(0.5); // => 0.5210953054937474
 sinh([0, 1]); // => [0, 1.1752011936438014]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 sinh(0); // => 0

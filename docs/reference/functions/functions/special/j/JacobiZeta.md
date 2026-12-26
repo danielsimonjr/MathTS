@@ -31,7 +31,7 @@ Jacobi zeta function of the amplitude: `Z(phi | m) = E(phi | m) - F(phi | m) E(m
 JacobiZeta(0.5, 0.3); // => 0.06715126391766502
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 JacobiZeta(jacobiAM(0.5, 0.3), 0.3); // => 0.06660805121586583

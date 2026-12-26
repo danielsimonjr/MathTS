@@ -55,7 +55,7 @@ cos(Math.PI); // => -1
 cos([0, 1, 2]); // => [1, 0.5403023058681398, -0.4161468365471424]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 Math.cos(0.5) === cos(0.5); // => true

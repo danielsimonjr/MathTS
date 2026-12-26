@@ -27,6 +27,8 @@ Neville theta function `theta_s(z | m)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 NevilleThetaS(1, 1); // => 1.1752011936438014
 ```

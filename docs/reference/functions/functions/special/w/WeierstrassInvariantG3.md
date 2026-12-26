@@ -25,6 +25,8 @@ The invariant `g3` of the lattice with half-periods `w1` and `w3`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 WeierstrassInvariantG3([1.8540746773013717, new Complex(0, 1.8540746773013717)]); // => -4.865778909958339e-17
 ```

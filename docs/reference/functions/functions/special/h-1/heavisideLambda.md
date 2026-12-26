@@ -28,6 +28,8 @@ Heaviside triangle `1 - abs(x)` for `abs(x) <= 1`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 heavisideLambda(0.5); // => 0.5
 ```

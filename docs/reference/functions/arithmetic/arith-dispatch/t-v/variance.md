@@ -68,7 +68,7 @@ variance([1, 2, 3], 'uncorrected'); // => 0.6666666666666666
 variance([1, 2, 3], 'biased'); // => 0.5
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 variance(

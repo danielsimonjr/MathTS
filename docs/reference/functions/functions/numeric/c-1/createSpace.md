@@ -20,7 +20,7 @@ createSpace(f: MeshFunction | MeshFunctionTuple, s0: NumericOrUnit, s1: NumericO
 **See Also:** [`createMesh`](createMesh.md)
 <!-- END GENERATED -->
 
-`{ X, Y, Z }` coordinates for a parametric 3-D space curve (Mathcad `CreateSpace`).
+Sample a parametric curve or surface in three dimensions.
 
 ## Details
 
@@ -41,12 +41,13 @@ s.Y; // => [0, 0.25, 1]
 s.Z; // => [0, 1, 2]
 ```
 
-### Curve Input
+### Scope
+
+For the surface `z = st`, rows vary with `s` and columns with `t`.
 
 ```ts
-const s = createSpace((t) => [t, t * t, 2 * t], { t0: 0, t1: 1, tGrid: 3 });
-s.X.length; // => 3
-s.Z[2]; // => 2
+const surface = createSpace((s, t) => [s, t, s * t], 0, 1, 0, 2, 2, 3);
+surface.Z; // => [[0, 0, 0], [0, 1, 2]]
 ```
 
 ## See Also

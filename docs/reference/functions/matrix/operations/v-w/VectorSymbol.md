@@ -23,10 +23,6 @@ Build a named symbolic vector expression node.
 
 - `VectorSymbol(name, d, domain?)` wraps `ArraySymbol` for a 1-D shape: the node carries the non-negative dimension `d` and the domain (`'Reals'`, `'Integers'`, or `'Complexes'`); an invalid `d` throws.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

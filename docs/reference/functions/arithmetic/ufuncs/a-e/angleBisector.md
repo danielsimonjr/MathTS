@@ -40,7 +40,7 @@ angleBisector([1, 0], [0, 0], [0, 1]).direction; // => [0.7071067811865475, 0.70
 angleBisector([1, 0], [0, 0], [0, 1], 'exterior').direction; // => [0.7071067811865475, -0.7071067811865475]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const r = angleBisector([1, 0], [0, 0], [0, 1]);

@@ -41,7 +41,7 @@ pell(0); // => 0
 pell(1); // => 1
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 pell(10); // => 2378

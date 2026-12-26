@@ -27,6 +27,8 @@ Kummer's confluent hypergeometric function `1F1(a; b; z)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 hyp1f1(1, 2, 0.5); // => 1.2974425414002562
 ```

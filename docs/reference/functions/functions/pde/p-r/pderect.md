@@ -37,11 +37,13 @@ s.gd[0]; // => 3
 ### Possible Issues
 
 ```ts
+let rejected = false;
 try {
   pderect([0, 0, 1, 1]);
 } catch (e) {
-  e instanceof RangeError; // => true
+  rejected = e instanceof RangeError;
 }
+rejected; // => true
 ```
 
 ## See Also

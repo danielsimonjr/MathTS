@@ -40,7 +40,7 @@ const atan = createAtan({ typed });
 atan(2); // => 1.1071487177940904
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const atan = createAtan({ typed });

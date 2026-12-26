@@ -25,6 +25,8 @@ Modified Mathieu function of the first kind `Mc_m^(1)(x, q)` with its derivative
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 mathieuModcem1(0, 1, 1)[0]; // => -0.10932055554864918
 ```

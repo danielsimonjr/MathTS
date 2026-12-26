@@ -8,11 +8,23 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-divideScalar(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-divideScalar(...args: unknown[]): unknown
+```text
+divideScalar(number, number)
+divideScalar(Complex, Complex)
+divideScalar(BigNumber, BigNumber)
+divideScalar(bigint, bigint)
+divideScalar(Fraction, Fraction)
+divideScalar(Unit, number)
+divideScalar(Unit, Complex)
+divideScalar(Unit, Fraction)
+divideScalar(Unit, BigNumber)
+divideScalar(Unit, Unit)
+divideScalar(number, Unit)
+divideScalar(Fraction, Unit)
+divideScalar(Complex, Unit)
+divideScalar(BigNumber, Unit)
 ```
 
 **See Also:** [`hasNumericValue`](hasNumericValue.md) · [`isFinite`](../i-l/isFinite.md) · [`isZero`](../i-l/isZero.md) · [`parseNumberWithConfig`](../m-r/parseNumberWithConfig.md)

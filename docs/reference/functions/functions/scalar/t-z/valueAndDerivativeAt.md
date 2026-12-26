@@ -38,11 +38,19 @@ valueAndDerivativeAt((x) => multiply(x, x), 3); // => { value: 9, deriv: 6 }
 valueAndDerivativeAt((x) => add(x, 1), 2).value; // => 3
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const both = valueAndDerivativeAt((x) => multiply(x, x), 3);
 both.deriv === derivativeAt((x) => multiply(x, x), 3); // => true
+```
+
+### Applications
+
+Find the position and instantaneous velocity of a particle following `s(t) = 3t²`.
+
+```ts
+valueAndDerivativeAt((t) => multiply(3, multiply(t, t)), 2); // => { value: 12, deriv: 12 }
 ```
 
 ## See Also

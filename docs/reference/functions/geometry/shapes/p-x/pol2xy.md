@@ -44,11 +44,10 @@ pol2xy([1, Math.PI / 4]); // => [0.7071067811865476, 0.7071067811865475]
 pol2xy([
   [0, 0],
   [1, Math.PI / 2],
-]);
-// => [[0, 0], [6.123233995736766e-17, 1]]
+]); // => [[0, 0], [6.123233995736766e-17, 1]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 `xy2pol` inverts the up to floating-point error at the axes:
 

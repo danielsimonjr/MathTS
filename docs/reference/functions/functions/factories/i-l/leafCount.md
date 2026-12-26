@@ -8,11 +8,11 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-leafCount(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-leafCount(...args: unknown[]): unknown
+```text
+leafCount(string)
+leafCount(Node)
 ```
 
 **See Also:** [`fft`](../d-h/fft.md) · [`resolve`](../m-r/resolve.md) · [`simplifyConstant`](../s-t/simplifyConstant.md) · [`splitUnit`](../s-t/splitUnit.md) · [`substitute`](../s-t/substitute.md)

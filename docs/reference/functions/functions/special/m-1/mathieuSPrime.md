@@ -25,6 +25,8 @@ Derivative with respect to `z` of the odd Mathieu function of a general characte
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 mathieuSPrime(1, 1, 0.5).re; // => 0
 mathieuSPrime(1, 1, 0.5).im; // => 2.0938395484347554

@@ -46,7 +46,7 @@ log1p(1e-8); // => 9.999999950000001e-9
 log1p([0, 1]); // => [0, 0.6931471805599453]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 log1p(0); // => 0

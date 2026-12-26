@@ -27,7 +27,7 @@ Type guard for the explicit `{ data, rows, cols }` row-major matrix descriptor.
 
 ## Examples
 
-Basic Examples
+### Basic Examples
 
 ```ts
 isPackedMatrixDescriptor({ data: Float64Array.of(1, 2, 3, 4), rows: 2, cols: 2 }); // => true

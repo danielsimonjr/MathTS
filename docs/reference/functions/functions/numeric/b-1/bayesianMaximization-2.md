@@ -44,6 +44,19 @@ r.maximumPoint; // => [0.03800183717766714, 0.014922654166625637]
 r.maximumValue; // => 3.9983331747637454
 ```
 
+### Options
+
+Budget five objective evaluations by combining three initial samples with two search iterations.
+
+```ts
+const fit = bayesianMaximization((x) => x[0] ** 2, [[-1, 1]], {
+  initialPoints: 3,
+  maxIterations: 2,
+  seed: 1,
+});
+fit.evaluationValues.length; // => 5
+```
+
 ## See Also
 
 [`bayesianMinimization`](bayesianMinimization-2.md) is the minimization mirror; [`NMaxValue`](../n/NMaxValue.md) and [`NArgMax`](../n/NArgMax.md) maximize by evaluation instead of by surrogate.

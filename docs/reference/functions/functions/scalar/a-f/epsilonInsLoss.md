@@ -37,7 +37,7 @@ epsilonInsLoss(0.5).value(2.5, 0); // => 2
 epsilonInsLoss().value(0.5, 0); // => 0
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 epsilonInsLoss().deriv(2.5, 0); // => 1

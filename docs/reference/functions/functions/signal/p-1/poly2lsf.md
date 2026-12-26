@@ -33,7 +33,7 @@ Line spectral frequencies of a prediction polynomial.
 poly2lsf([1, 0.5]); // => [2.0943951023931957]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 lsf2poly(poly2lsf([1, 0.5])); // => [1, 0.5]

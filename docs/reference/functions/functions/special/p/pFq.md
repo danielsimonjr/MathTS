@@ -26,6 +26,8 @@ Generalized hypergeometric function `pFq(a; b; z)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 pFq([1, 1], [2], 0.25); // => 1.1507282898071234
 ```

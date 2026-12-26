@@ -43,7 +43,7 @@ realIfClose(new Complex(1, 1e-14)); // => 1
 realIfClose([new Complex(2, 1e-14), new Complex(3, 0)]); // => [2, 3]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 realIfClose(new Complex(1, 0.1)).im; // => 0.1

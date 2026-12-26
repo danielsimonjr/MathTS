@@ -37,7 +37,7 @@ modifiedHuberLoss().value(-0.5, 1); // => 2.25
 modifiedHuberLoss().value(-2, 1); // => 8
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 modifiedHuberLoss().deriv(0.5, 1); // => -1

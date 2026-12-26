@@ -25,6 +25,8 @@ Odd angular Mathieu function and its derivative `[se_n, se'_n]`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 mathieuSem(1, 1, 0.5)[0]; // => 0.36986839755591117
 ```

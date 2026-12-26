@@ -27,6 +27,8 @@ Normalised spherical Legendre function `sqrt((2n+1)/(4 pi)) P_n^m(cos theta)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 sphLegendreP(1, 0, Math.PI / 2); // => 2.991827511286337e-17
 ```

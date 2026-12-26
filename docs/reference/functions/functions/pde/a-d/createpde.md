@@ -38,11 +38,13 @@ createpde(3).PDESystemSize; // => 3
 ### Possible Issues
 
 ```ts
+let rejected = false;
 try {
   createpde(0);
 } catch (e) {
-  e instanceof RangeError; // => true
+  rejected = e instanceof RangeError;
 }
+rejected; // => true
 ```
 
 ## See Also

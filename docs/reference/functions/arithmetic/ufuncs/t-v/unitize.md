@@ -46,7 +46,7 @@ unitize(3.5); // => 1
 unitize([0, -2, 3]); // => [0, 1, 1]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 unitize(new Complex(0, 1)); // => 1

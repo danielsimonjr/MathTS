@@ -29,7 +29,7 @@ Exponentially scaled second-kind Bessel (SciPy `yve`).
 
 ## Details
 
-- `v`, `x` — Order and argument.
+- The scale factor `exp(−|Im(x)|)` reduces growth along the imaginary axis. For positive real `x` the result equals `Yᵥ(x)`.
 
 ## Examples
 

@@ -21,7 +21,7 @@ Initialize the signal-processing worker pool.
 
 ## Details
 
-- Returns a `Promise<void>`; call it before parallel signal functions for explicit warm-up.
+- Await initialization before the first signal-processing job to warm up the shared worker pool. Await all outstanding jobs before shutting it down.
 
 ## Examples
 
@@ -29,6 +29,8 @@ Initialize the signal-processing worker pool.
 
 ```ts
 await initializeSignal();
+const spectrum = await parallelFFT(Float64Array.of(1, 0));
+Array.from(spectrum.real); // => [1, 1]
 await terminateSignal();
 ```
 

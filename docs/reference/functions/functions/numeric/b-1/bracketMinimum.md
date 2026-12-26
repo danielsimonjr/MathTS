@@ -36,7 +36,7 @@ r.bracket; // => [[0], [1], [3]]
 r.success; // => [true]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 The returned bracket feeds a 1-D minimizer:
 

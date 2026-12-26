@@ -22,7 +22,7 @@ Discretize a bounded region into a mesh (Mathematica `DiscretizeRegion` parity).
 ## Details
 
 - Bounded region specifications are meshed directly (a cuboid becomes a structured lattice: 8 vertices, 12 edges, 6 faces, 1 hexahedral cell); polyhedra and meshes pass through canonicalization.
-- `opts.resolution` scales mesh density for curved shapes.
+- `opts.resolution` controls sampling density. Supply an integer from `3` through `256`. The default is `24` in two dimensions and `10` in three.
 - RegionObject-family values and unbounded regions are rejected; the result passes `meshRegionQ`.
 
 ## Examples

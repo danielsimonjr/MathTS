@@ -21,7 +21,7 @@ Cell initial condition descriptor for an `FEModel` (MATLAB `cellIC`).
 
 ## Details
 
-- `cellIC(options)` builds a frozen descriptor with `kind: 'cellIC'`; a plain number or number array is read as the value (`Value`), and an object form carries `Temperature` or a function of the location.
+- `cellIC(options)` builds a descriptor with `kind: 'cellIC'`; a plain number or number array is read as the value (`Value`), and an object form carries `Temperature` or a function of the location.
 
 ## Examples
 

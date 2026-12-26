@@ -25,6 +25,8 @@ Oblate spheroidal angular function of the first kind with its derivative.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 oblAng1(0, 0, 1, 0.5)[0]; // => 1.044133696954228
 ```

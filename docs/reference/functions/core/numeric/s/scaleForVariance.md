@@ -26,10 +26,6 @@ The power-of-2 scale for a statistic that squares its variance.
 - Constant data then gets its scale too, and its scaled variance is `0` again, so the statistic's result is the same.
 - The caller divides the data, recomputes and scales the result back; the scale is exact, so only the exponent changes.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

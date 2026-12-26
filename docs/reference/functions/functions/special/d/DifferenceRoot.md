@@ -27,6 +27,8 @@ Holonomic linear-recurrence sequence object and evaluator.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 DifferenceRoot({ coeffs: [1, 1], initial: [1] }, 5); // => -1
 ```

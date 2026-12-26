@@ -44,7 +44,7 @@ cholFlag([
 ]).R; // => [[2, 1], [0, 1.4142135623730951]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 cholFlag([

@@ -35,7 +35,7 @@ Pure red.
 hlsToRgb([0, 0.5, 1]); // => [1,0,0]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 Zero saturation is a gray of lightness `l`.
 

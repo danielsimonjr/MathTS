@@ -43,6 +43,15 @@ convert_temperature(32, 'F', 'K'); // => 273.15
 convert_temperature([100, 200], 'C', 'K'); // => [373.15, 473.15]
 ```
 
+### Applications
+
+```ts
+const samples = new Float64Array([32, 212]);
+const celsius = convert_temperature(samples, 'F', 'C');
+celsius instanceof Float64Array; // => true
+Array.from(celsius); // => [0, 100]
+```
+
 ## See Also
 
 [`Quantity`](../n-r/Quantity.md), [`toSI`](../s-v/toSI.md), and [`lambda2nu`](../g-m/lambda2nu.md).

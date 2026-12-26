@@ -41,7 +41,7 @@ Disk().dimension; // => 2
 Disk([1, 2], 2).signedDistance([2, 2]); // => -1
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 surfaceArea(Disk()); // => 3.141592653589793

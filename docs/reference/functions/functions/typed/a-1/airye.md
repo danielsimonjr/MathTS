@@ -22,7 +22,7 @@ airye(...args: unknown[]): [number, number, number, number] | [Complex, Complex,
 **See Also:** [`airy`](airy.md) · [`airyAi`](airyAi.md) · [`airyAiPrime`](airyAiPrime.md) · [`airyBi`](airyBi.md) · [`airyBiPrime`](airyBiPrime.md) · [`cosIntegral`](../c-4/cosIntegral.md) · [`expIntegralEi`](../e-1/expIntegralEi.md) · [`fresnelC`](../f-1/fresnelC.md)
 <!-- END GENERATED -->
 
-Exponentially scaled Airy functions `[e^(2/3 x^1.5) Ai, ..., e^(-(...) ) Bi', ...]` (SciPy [`airye`](airye.md)).
+Exponentially scaled Airy functions `[e^(2/3 x^1.5) Ai, ..., e^(-(...) ) Bi', ...]` (SciPy `airye`).
 
 ## Details
 

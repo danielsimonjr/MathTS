@@ -43,7 +43,7 @@ haversineFn(0); // => 0
 haversineFn(Math.PI); // => 1
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 haversineFn(Math.PI) === 1; // => true

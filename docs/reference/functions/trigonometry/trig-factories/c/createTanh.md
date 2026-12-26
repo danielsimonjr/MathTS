@@ -40,7 +40,7 @@ const tanh = createTanh({ typed });
 tanh(0); // => 0
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const tanh = createTanh({ typed });

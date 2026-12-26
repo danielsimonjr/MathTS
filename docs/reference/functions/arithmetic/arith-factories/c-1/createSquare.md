@@ -40,7 +40,7 @@ const square = createSquare({ typed });
 square(3n); // => 9n
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const square = createSquare({ typed });

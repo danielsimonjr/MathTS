@@ -22,7 +22,7 @@ Two-sample test with nearest neighbors.
 
 - The rows of both samples are joined and the statistic is the share of the `k` nearest neighbors of every row that come from the same sample as the row; it is large when the samples differ.
 - `numNeighbors` defaults to `min(5, m+n-1)`; `distance` defaults to `'seuclidean'` for continuous variables, `'hamming'` for fully categorical data and `'goodall3'` for a mix; mixed distances need `'hamming'` or `'goodall3'`.
-- `alpha` (default 0.05), `numPermutations` (default 1,000), `seed` and `stream` shape the permutation p-value.
+- By default a normal approximation uses the exact permutation mean and variance. Set `numPermutations` to estimate the p-value by shuffling labels. A `seed` makes those shuffles repeatable. The test level `alpha` defaults to 0.05.
 
 ## Examples
 

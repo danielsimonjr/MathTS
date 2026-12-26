@@ -23,10 +23,6 @@ Stack matrices into one sparse block-diagonal matrix.
 
 - `sparseBlockDiag(matrices)` builds the sparse block-diagonal matrix with each input along the diagonal in order; `null` and empty inputs are not allowed here (unlike `sparseBmat`), and an empty list gives a 0 × 0 matrix.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

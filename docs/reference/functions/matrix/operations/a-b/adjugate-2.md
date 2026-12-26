@@ -23,10 +23,6 @@ The transpose of the cofactor (classical adjoint) of a square numeric matrix.
 
 - `adjugate(A)` is identical to [`Adjugate`](Adjugate.md); see that page for the details.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

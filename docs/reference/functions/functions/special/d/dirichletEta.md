@@ -25,6 +25,8 @@ Dirichlet eta function `eta(s) = (1 - 2^(1-s)) zeta(s)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 dirichletEta(1); // => 0.6931471805599453
 dirichletEta(2); // => 0.8224670334241134

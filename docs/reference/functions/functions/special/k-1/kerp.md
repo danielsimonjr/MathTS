@@ -25,6 +25,8 @@ Derivative `ker'(x)` of order 0.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 kerp(1); // => -0.6946038911006903
 ```

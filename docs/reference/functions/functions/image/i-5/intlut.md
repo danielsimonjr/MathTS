@@ -34,7 +34,7 @@ Remaps integer pixel intensities through a 1-D lookup table (MATLAB `intlut`).
 intlut([[0, 10, 254, 300]], [0, 50, 100]); // => [[0,100,100,100]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 Rounding happens before clamping, so `1.4` rounds to index `1` and `1.6` to index `2`.
 

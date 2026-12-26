@@ -40,7 +40,7 @@ const cot = createCot({ typed, BigNumber });
 cot(1); // => 0.6420926159343306
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const cot = createCot({ typed, BigNumber });

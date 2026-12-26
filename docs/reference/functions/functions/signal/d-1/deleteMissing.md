@@ -21,14 +21,29 @@ Delete missing entries from a list.
 
 ## Details
 
-- `deleteMissing(data)` returns the list with the missing entries (`Missing`, `null`, `undefined`, `NaN`) removed, as an iterable list object (Wolfram `DeleteMissing`).
+- `deleteMissing(data)` returns the list with the missing entries (`Missing`, `null`, `undefined`, `NaN`) removed, preserving the order of the remaining values.
+- The default cleans only the outer list. Use `level: Infinity` to clean nested lists recursively. Set `treatNaNAsMissing: false` to retain NaN.
 
 ## Examples
 
 ### Basic Examples
 
 ```ts
-Array.from(deleteMissing([1, null, 3])).length; // => 2
+deleteMissing([1, null, 3, NaN]); // => [1, 3]
+```
+
+### Options
+
+Cleaning nested lists can leave rows of different lengths.
+
+```ts
+deleteMissing(
+  [
+    [1, null],
+    [2, 3],
+  ],
+  { level: Infinity }
+); // => [[1], [2, 3]]
 ```
 
 ## See Also

@@ -25,6 +25,8 @@ Characteristic values of the prolate spheroidal functions for the degrees `m..n`
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 proCvSeq(0, 1, 1)[0]; // => 0.3190000551468927
 proCvSeq(0, 1, 1)[1]; // => 2.5930845799771443

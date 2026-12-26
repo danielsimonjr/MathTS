@@ -25,6 +25,8 @@ Survival function of the two-sided Kolmogorov-Smirnov distribution.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 kolmogorov(1); // => 0.26999967167735456
 ```

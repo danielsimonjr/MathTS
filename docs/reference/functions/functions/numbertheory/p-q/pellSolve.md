@@ -41,7 +41,7 @@ pellSolve(61); // => {"x":1766319049n,"y":226153980n}
 pellSolve(4); // => null
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 pellSolve(2).x ** 2n - 2n * pellSolve(2).y ** 2n; // => 1n

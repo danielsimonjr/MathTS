@@ -246,6 +246,11 @@ function pageScopeFor(rel) {
  * other packages export in the base scope.
  */
 const packageSurfaces = {
+  arithmetic,
+  core,
+  expression: expr,
+  trigonometry: trig,
+  packages: typedFunction,
   algebra,
   plot,
   knots: { ...algebra, ...knots },
@@ -469,12 +474,18 @@ export async function runBlock(block, label, failures, pageScope = scope) {
 
   const AsyncFunction = Object.getPrototypeOf(async () => {}).constructor;
   const runner = new AsyncFunction('__scope', '__check', `with (__scope) {\n${body.join('\n')}\n}`);
+  let checks = 0;
   await runner(pageScope, (actual, expectedLiteral, loc) => {
+    checks++;
     const expected = parseExpected(expectedLiteral);
     if (!approxEqual(actual, expected)) {
       failures.push(`${loc}: ${format(actual)} !== ${format(expected)}`);
     }
   });
+  const expectedChecks = block.match(/\/\/\s*=>/g)?.length ?? 0;
+  if (checks === 0) failures.push(`${label}: no // => assertion ran in this example`);
+  else if (checks !== expectedChecks)
+    failures.push(`${label}: ran ${checks} of ${expectedChecks} // => assertions`);
 }
 
 async function runPageBlock(block, rel, failures) {
@@ -504,6 +515,7 @@ test('every function-page example matches its // => value', async () => {
     const md = readFileSync(page, 'utf8');
     const rel = relative(PAGES_ROOT, page).replace(/\\/g, '/');
     const blocks = extractTsBlocks(md);
+    assert.ok(blocks.length > 0, `${rel}: expected a runnable example`);
     if (/\):\s*Promise</.test(md.split(END, 1)[0])) {
       const name = md.split('\n', 1)[0].slice(2).trim();
       const call = new RegExp(`\\bawait\\s+${name}\\s*\\(`);
@@ -535,6 +547,12 @@ test('every documented function name resolves in the doc-test scope', () => {
       `${name} is documented but missing from the doc-test scope`
     );
   }
+});
+
+test('core examples distinguish the base dispatcher from the MathTS instance', () => {
+  const local = scopeFor('core/typed-function/c-t/typed.md');
+  assert.strictEqual(local.typed, core.typed);
+  assert.notStrictEqual(local.typed, local.mathTyped);
 });
 
 test('a workbook page and a functions page resolve addCell to different declarations', () => {
@@ -626,6 +644,18 @@ test('a Prettier-wrapped operator continues on the next line', async () => {
   const failures = [];
   await runBlock('const x = [1, 2];\nx[0] + x[1] ===\n  3; // => true', 'wrap-test', failures);
   assert.deepEqual(failures, []);
+});
+
+test('setup alone and unreachable assertions do not verify an example', async () => {
+  const failures = [];
+  await runBlock('await Promise.resolve(2);', 'setup', failures);
+  await runBlock('return;\n1; // => 1', 'unreachable', failures);
+  await runBlock('1; // => 1\n2;\n// => 2', 'detached', failures);
+  assert.deepEqual(failures, [
+    'setup: no // => assertion ran in this example',
+    'unreachable: no // => assertion ran in this example',
+    'detached: ran 1 of 2 // => assertions',
+  ]);
 });
 
 test('async examples await setup and check the resolved value', async () => {

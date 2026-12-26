@@ -25,10 +25,6 @@ Dot product along one axis of two arrays (conjugating the first).
 - `vecdot(a, b, axis?)` sums `conj(a)·b` along the named axis (default `-1`); vectors give a scalar (`Complex` for complex entries) and the remaining axes broadcast.
 - Vector lengths along the axis must agree.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

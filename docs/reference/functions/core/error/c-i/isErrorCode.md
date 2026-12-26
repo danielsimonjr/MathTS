@@ -21,13 +21,8 @@ Test whether a value is an error code.
 
 ## Details
 
-- `isErrorCode(value)` is `true` exactly when `value` is one of the 15 catalog codes, and the TypeScript type predicate then narrows to `ErrorCode`.
-- The catalog is fixed: the code names `MATH_ERROR`, `FACTORY_MISSING_DEPENDENCIES`, `ARGUMENTS_COUNT`, `DIMENSION_MISMATCH`, `INDEX_OUT_OF_RANGE`, `DOMAIN_ERROR`, `NUMERIC_ERROR`, `SINGULAR_MATRIX`, `NO_CONVERGENCE`, `NUMERIC_OVERFLOW`, `PRECISION_LOSS`, `PARSE_ERROR`, `UNIT_PARSE`, `UNIT_DIMENSION_MISMATCH` and `UNIT_AMBIGUOUS`.
-- A non-string value fails, and an unknown string fails; `isErrorCode` is the guard the other checks build on.
-
-## Options
-
-- None.
+- The guard checks for an exact string match in the error catalog and narrows the value to `ErrorCode` in TypeScript. Matching is case-sensitive.
+- Check the `code` field of an exception with this function. To check the exception itself, use `isMathError`.
 
 ## Examples
 
@@ -35,11 +30,12 @@ Test whether a value is an error code.
 
 ```ts
 isErrorCode('INDEX_OUT_OF_RANGE'); // => true
+isErrorCode('index_out_of_range'); // => false
 isErrorCode('NOT_A_CODE'); // => false
 isErrorCode(7); // => false
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const e = createIndexError(2, 0, 3);

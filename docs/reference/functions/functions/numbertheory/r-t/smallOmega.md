@@ -34,7 +34,7 @@ smallOmega(12); // => 2
 smallOmega(30); // => 3
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 smallOmega(1); // => 0

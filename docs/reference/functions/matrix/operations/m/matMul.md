@@ -26,7 +26,7 @@ Dense nested-array matrix product `C = A × B`.
 
 ## Examples
 
-Basic Examples
+### Basic Examples
 
 ```ts
 matMul(

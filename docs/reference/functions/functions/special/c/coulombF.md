@@ -25,6 +25,8 @@ Regular Coulomb wave function `F_L(eta, rho)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 coulombF(0, 0, 1); // => 0.8414709848078965
 ```

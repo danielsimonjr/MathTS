@@ -21,7 +21,7 @@ Multiset intersection: minimum multiplicity per value.
 
 ## Details
 
-- `a`, `b` — Two arrays.
+- Each matching pair contributes one copy to the result. For example, two copies in one input and three in the other produce two copies.
 
 ## Examples
 
@@ -29,6 +29,12 @@ Multiset intersection: minimum multiplicity per value.
 
 ```ts
 setIntersect([1, 2], [2, 3]); // => [2]
+```
+
+### Scope
+
+```ts
+setIntersect([1, 1], [1, 1, 1]); // => [1, 1]
 ```
 
 ## See Also

@@ -27,10 +27,6 @@ The numerically stable sum of squared deviations from the mean.
 - Non-finite values keep the unshifted path, so `NaN` propagates (the variance stays NaN, as in NumPy) and genuinely infinite spreads return `Infinity`.
 - Fewer than two elements give `0`; divide by `n`, `n − 1` or `n + 1` for the uncorrected, unbiased or biased variance.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

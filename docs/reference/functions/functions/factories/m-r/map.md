@@ -8,11 +8,15 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-map(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-map(...args: unknown[]): unknown
+```text
+map(Array, function)
+map(Matrix, function)
+map(Array, Array, ...Array|Matrix|function)
+map(Array, Matrix, ...Array|Matrix|function)
+map(Matrix, Array, ...Array|Matrix|function)
+map(Matrix, Matrix, ...Array|Matrix|function)
 ```
 
 **See Also:** [`acoth`](../a-c/acoth.md) · [`acsch`](../a-c/acsch.md) · [`addScalar`](../a-c/addScalar.md) · [`asech`](../a-c/asech.md) · [`clone`](../a-c/clone.md) · [`coth`](../a-c/coth.md) · [`csch`](../a-c/csch.md) · [`erf`](../d-h/erf.md)

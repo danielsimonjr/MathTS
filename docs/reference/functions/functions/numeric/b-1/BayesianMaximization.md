@@ -32,7 +32,7 @@ Bayesian optimization for the maximum of an expensive objective (Mathematica-sty
 Maximize `4 - x0^2 - x1^2` over the box `[-2, 2]^2`:
 
 ```ts
-const r = bayesianMaximization(
+const r = BayesianMaximization(
   (x) => 4 - (x[0] * x[0] + x[1] * x[1]),
   [
     [-2, 2],
@@ -42,6 +42,19 @@ const r = bayesianMaximization(
 );
 r.maximumPoint; // => [0.03800183717766714, 0.014922654166625637]
 r.maximumValue; // => 3.9983331747637454
+```
+
+### Options
+
+Budget five objective evaluations by combining three initial samples with two search iterations.
+
+```ts
+const fit = BayesianMaximization((x) => x[0] ** 2, [[-1, 1]], {
+  initialPoints: 3,
+  maxIterations: 2,
+  seed: 1,
+});
+fit.evaluationValues.length; // => 5
 ```
 
 ## See Also

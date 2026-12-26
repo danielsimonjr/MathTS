@@ -27,6 +27,8 @@ Tangent of an angle in degrees.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 tandg(45); // => 1
 tandg(-90); // => Infinity

@@ -29,6 +29,8 @@ Sign of the gamma function: `1` or `-1`, NaN at the negative integers.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 gammasgn(-0.5); // => -1
 gammasgn(-1.5); // => 1
@@ -36,3 +38,7 @@ gammasgn(-1); // => NaN
 gammasgn(0); // => 1
 gammasgn(-0); // => -1
 ```
+
+## See Also
+
+[`gamma`](../../../statistics/api-bindings/b-s/gamma.md) evaluates the full gamma function.

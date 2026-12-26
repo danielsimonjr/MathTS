@@ -21,7 +21,8 @@ Removes every hole from a polyshape.
 
 ## Details
 
-- `rmholes(ps)` keeps only the solid outer boundaries and re-simplifies; the holes disappear and the enclosed area grows back.
+- `rmholes(ps)` copies the outer boundaries into a new `Polyshape` and simplifies them. The original shape retains its holes.
+- Filling a hole adds its enclosed area to the solid region. A shape with no holes keeps its area.
 
 ## Examples
 
@@ -39,7 +40,10 @@ const withHole = polyshape([
   [3, 2],
   [1, 2],
 ]);
-rmholes(withHole).area(); // => 12
+const filled = rmholes(withHole);
+filled.area(); // => 12
+withHole.area(); // => 10
+filled.area() - withHole.area(); // => 2
 ```
 
 ## See Also

@@ -36,7 +36,7 @@ centsmooth([
 ]); // => [[10,10,10],[10,20,10],[10,10,10]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 [`matconv`](../m/matconv.md) with the same kernel reproduces this exactly.
 

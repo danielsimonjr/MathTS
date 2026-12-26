@@ -40,3 +40,7 @@ voigtProfile(0, 1, 0.5); // => 0.27895547038929436
 ```ts
 voigtProfile(0, -1, 0.5); // => NaN
 ```
+
+## See Also
+
+[`wofz`](../../../statistics/probability-laws/b-w/wofz.md) evaluates the Faddeeva function in the profile formula.

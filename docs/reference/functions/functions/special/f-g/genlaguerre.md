@@ -25,6 +25,8 @@ Generalized Laguerre polynomial `L_n^(alpha)` as a `Poly1d`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 genlaguerre(2, 1).coeffs; // => [0.5, -3, 3]
 ```

@@ -25,6 +25,8 @@ Lame function `Es_nu^j(z, m)` of order `j`, odd about `z = K(m)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 LameS(2, 1, 0.5, 0.5); // => 0.8893950424349435
 ```

@@ -40,7 +40,7 @@ const unaryPlus = createUnaryPlus({ typed, config: config(), numeric });
 unaryPlus('-2.5'); // => -2.5
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const unaryPlus = createUnaryPlus({ typed, config: config(), numeric });

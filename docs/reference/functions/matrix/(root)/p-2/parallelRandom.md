@@ -21,14 +21,17 @@ Create a `rows x cols` matrix of uniform random entries.
 
 ## Details
 
-- Every entry lies in `[0, 1)`; the distribution shape is the only contract, so a page holds no fixed expected values.
+- `parallelRandom(rows, cols)` fills a new dense matrix with successive values from `Math.random()`. Each entry is at least zero and strictly less than one.
+- The two dimensions must be nonnegative integers. The result is available synchronously.
 
 ## Examples
 
 ### Basic Examples
 
 ```ts
-parallelMatrixSize(parallelRandom(2, 3)); // => [2, 3]
+const A = parallelRandom(2, 3);
+parallelMatrixSize(A); // => [2, 3]
+A.toFloat64Array().every((x) => x >= 0 && x < 1); // => true
 ```
 
 ## See Also

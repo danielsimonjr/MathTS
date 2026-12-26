@@ -42,4 +42,4 @@ fnzeros(csape([0, 1, 2, 3, 4], [1, 0, 1, 0, 1], 'not-a-knot')); // => [0.3819660
 
 ## See Also
 
-[`fnmin`](fnzeros.md) finds extrema instead of zeros, and [`fnval`](fnval.md) checks the values.
+[`fnmin`](fnmin.md) finds extrema instead of zeros, and [`fnval`](fnval.md) checks the values.

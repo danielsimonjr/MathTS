@@ -17,11 +17,11 @@ unifrnd(...args: RandomFunctionArg[]) => NumericResult
 **See Also:** [`betarnd`](../b-h/betarnd.md) · [`binornd`](../b-h/binornd.md) · [`chi2inv`](../b-h/chi2inv.md) · [`chi2rnd`](../b-h/chi2rnd.md) · [`evrnd`](../b-h/evrnd.md) · [`exprnd`](../b-h/exprnd.md) · [`frnd`](../b-h/frnd.md) · [`gamrnd`](../b-h/gamrnd.md)
 <!-- END GENERATED -->
 
-Uniform random numbers on `(a, b)`: `unifrnd(a, b, ...size)`.
+Draws uniform random numbers between the bounds `a` and `b`.
 
 ## Details
 
-- The sizes and the stream work as in `rand`.
+- For finite bounds with `a < b`, the generator scales a unit-uniform draw by `b - a` and adds `a`. When the two bounds coincide every draw equals that bound.
 
 ## Examples
 

@@ -26,6 +26,8 @@ The first `nt` positive zeros of the derivative `Y_n'(x)`, in ascending order.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 ynpZeros(0, 1)[0]; // => 2.1971413260310166
 ```

@@ -22,7 +22,7 @@ Survival probability `P(X > x)` of `dist`.
 
 ## Details
 
-- `ccdf(dist, x)` is the complement of the cdf, evaluated as the survival function for full tail accuracy.
+- `ccdf(dist, x)` calls the distribution’s survival function. Where the distribution implements a direct upper tail, this avoids subtracting a probability close to 1 from 1.
 
 ## Examples
 
@@ -30,6 +30,14 @@ Survival probability `P(X > x)` of `dist`.
 
 ```ts
 ccdf(normalDist(0, 1), 1.96); // => 0.02499789514822065
+```
+
+### Scope
+
+For a count of heads in two fair coin flips, exceeding one head requires two heads. A vector of thresholds gives one probability per threshold.
+
+```ts
+ccdf(binomialDist(2, 0.5), [0, 1, 2]); // => [0.75, 0.25, 0]
 ```
 
 ## See Also

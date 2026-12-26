@@ -25,10 +25,6 @@ Diagonalize a diagonalizable square matrix as `S·D·S⁻¹`.
 - For a repeated real eigenvalue, the routine re-derives an orthonormal eigenbasis for the eigenspace from the singular vectors of `A - λI`, so a complete eigenbasis is required; a diagonalization of a defective matrix throws instead of returning an approximate one.
 - The eigenvector columns are normalized to unit length and ordered by eigenvalue magnitude, descending.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

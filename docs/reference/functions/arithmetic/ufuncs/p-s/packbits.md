@@ -39,7 +39,7 @@ Array.from(packbits([1, 0, 1])); // => [160]
 Array.from(packbits([1, 0, 1, 1, 0, 0, 0, 0], { bitorder: 'little' })); // => [13]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 packbits([[1, 0]], { axis: 1 }); // => [[128]]

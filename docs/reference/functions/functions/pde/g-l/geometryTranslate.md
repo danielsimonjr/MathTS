@@ -21,7 +21,7 @@ Translates a geometry by a displacement vector.
 
 ## Details
 
-- `geometryTranslate(gm, displacement)` shifts every coordinate by the vector (2 or 3 components); the input is never modified and areas and volumes are preserved.
+- `geometryTranslate(gm, displacement)` shifts every coordinate by the specified vector. Supply one finite component per dimension. The original geometry, areas and volumes are preserved.
 
 ## Examples
 
@@ -30,6 +30,17 @@ Translates a geometry by a displacement vector.
 ```ts
 const g = fegeometry({ shape: 'rectangle', x: [0, 2], y: [0, 1] });
 geometryArea(geometryTranslate(g, [1, 1])); // => 2
+```
+
+### Properties and Relations
+
+Compare the first vertex before and after moving the rectangle.
+
+```ts
+const original = fegeometry({ shape: 'rectangle', x: [0, 2], y: [0, 1] });
+const moved = geometryTranslate(original, [5, -1]);
+moved.Vertices[0]; // => [5, -1]
+original.Vertices[0]; // => [0, 0]
 ```
 
 ## See Also

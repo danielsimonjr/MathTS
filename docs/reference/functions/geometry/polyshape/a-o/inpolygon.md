@@ -31,8 +31,7 @@ MATLAB-parity `[in, on]` point-in-polygon test over raw vertices.
 ### Basic Examples
 
 ```ts
-inpolygon([0.5, 3, 9], [0.5, 1, 0], [0, 4, 4, 0], [0, 0, 3, 3]);
-// => { in: [true, true, false], on: [false, false, false] }
+inpolygon([0.5, 3, 9], [0.5, 1, 0], [0, 4, 4, 0], [0, 0, 3, 3]); // => { in: [true, true, false], on: [false, false, false] }
 ```
 
 Two points inside the rectangle, one outside.
@@ -51,8 +50,7 @@ inpolygon(
     [4, 3],
     [0, 3],
   ]
-);
-// => { in: [true, true], on: [false, false] }
+); // => { in: [true, true], on: [false, false] }
 ```
 
 ### Possible Issues

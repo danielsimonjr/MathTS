@@ -36,7 +36,7 @@ The companion matrix of `x^2 - 2`:
 companion([1, 0, -2]); // => [[0, 2], [1, 0]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 The trace of the companion matrix is `-a[1] / a[0]`, the coefficient sum of the roots:
 

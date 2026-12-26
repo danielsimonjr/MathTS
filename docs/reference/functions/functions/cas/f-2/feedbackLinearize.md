@@ -29,8 +29,8 @@ The feedback-linearized coordinates and control law of an affine model.
 ### Basic Examples
 
 ```ts
-feedbackLinearize(affineStateSpaceModel({ a: ['-x^2'], b: [['1']], c: ['x'] }, ['x']))
-  .relativeOrders; // => [1]
+const model = affineStateSpaceModel({ a: ['-x^2'], b: [['1']], c: ['x'] }, ['x']);
+feedbackLinearize(model).relativeOrders; // => [1]
 ```
 
 ## See Also

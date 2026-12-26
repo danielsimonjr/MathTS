@@ -33,11 +33,10 @@ Nonlinear regression with inference outputs (MATLAB `nlinfit`).
 The line through `y = x^2` samples:
 
 ```ts
-nlinfit([0, 1, 2, 3], [0, 1, 4, 9], (b, x) => b[0] * x + b[1], [1, 0]).beta;
-// => [2.999999999998694, -0.9999999999972201]
+nlinfit([0, 1, 2, 3], [0, 1, 4, 9], (b, x) => b[0] * x + b[1], [1, 0]).beta; // => [2.999999999998694, -0.9999999999972201]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 The covariance matches the parameter covariance of the same fit:
 

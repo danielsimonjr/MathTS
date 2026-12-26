@@ -8,11 +8,15 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-ones(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-ones(...args: unknown[]): unknown
+```text
+ones()
+ones(...number|bigint|BigNumber|string)
+ones(Array)
+ones(Matrix)
+ones(Array, string)
+ones(Matrix, string)
 ```
 
 **See Also:** [`count`](../a-c/count.md) · [`det`](../d-h/det.md) · [`diag`](../d-h/diag.md) · [`identity`](../i-l/identity.md) · [`kron`](../i-l/kron.md) · [`matrixFromColumns`](matrixFromColumns.md) · [`matrixFromFunction`](matrixFromFunction.md) · [`matrixFromRows`](matrixFromRows.md)

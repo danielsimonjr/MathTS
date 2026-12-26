@@ -25,10 +25,6 @@ Expand a symbolic array expression and apply the symmetry rules.
 - Dot products drop an identity literal operand and cancel nested scale factors; sums collect like terms through a structural key and drop those whose scalar cancels to `0`.
 - Zero nodes absorb, single-term sums unwrap, and a lone scalar factor 1 drops.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

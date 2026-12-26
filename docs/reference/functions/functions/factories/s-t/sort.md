@@ -8,11 +8,15 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-sort(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-sort(...args: unknown[]): unknown
+```text
+sort(Array)
+sort(Matrix)
+sort(Array, function)
+sort(Matrix, function)
+sort(Array, string)
+sort(Matrix, string)
 ```
 
 <!-- END GENERATED -->
@@ -21,8 +25,8 @@ Sort the entries of an array or one-dimensional matrix.
 
 ## Details
 
-- `sort(x)` orders ascending by the natural comparison; `sort(x, 'desc')` reverses, and a comparator function names the ordering for non-numeric entries.
-- Returns a new array; the input is not reordered.
+- `sort(x)` sorts in ascending order. Use `sort(x, 'desc')` for descending order or pass a comparator to define the ordering.
+- Sorting a plain array changes its entries in place. Pass a copy such as `[...x]` to keep the original order.
 
 ## Examples
 
@@ -31,6 +35,25 @@ Sort the entries of an array or one-dimensional matrix.
 ```ts
 sort([3, 1, 2]); // => [1,2,3]
 sort([3, 1, 2], 'desc'); // => [3,2,1]
+```
+
+### Options
+
+Order a copy by distance from zero.
+
+```ts
+const readings = [-4, 2, -1];
+sort([...readings], (a, b) => Math.abs(a) - Math.abs(b)); // => [-1, 2, -4]
+readings; // => [-4, 2, -1]
+```
+
+### Possible Issues
+
+```ts
+const values = [3, 1, 2];
+const result = sort(values);
+result === values; // => true
+values; // => [1, 2, 3]
 ```
 
 ## See Also

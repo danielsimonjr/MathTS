@@ -39,3 +39,7 @@ leviCivita(1, 1, 3); // => 0
 ```ts
 leviCivita([2, 1, 3]); // => -1
 ```
+
+## See Also
+
+[`signature`](../../combinatorics/s-u/signature.md) gives the sign of a permutation.

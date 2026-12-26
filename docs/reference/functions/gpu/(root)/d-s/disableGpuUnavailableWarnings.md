@@ -25,16 +25,15 @@ Turns the missing-adapter console warning back off.
 - The flag is process-global mutable state; a bundle of callers that touch it must agree on the final value, each call last-write-wins.
 - The call is silent even when a warning was never armed: it changes flags, not state of the device.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples
 
 ```ts
+enableGpuUnavailableWarnings();
+const before = isGpuEnabled();
 disableGpuUnavailableWarnings();
+isGpuEnabled() === before; // => true
 ```
 
 ## See Also

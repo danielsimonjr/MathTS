@@ -21,7 +21,7 @@ Welch averaged power spectral density.
 
 ## Details
 
-- `welch_psd_f64(samples, frameLength, overlap, windowType)` windows each frame, transforms it with the radix-2 FFT of the file, accumulates `|X[k]|²` over the frames, and divides by `numFrames * frameLength * windowPower`; the one-sided form doubles every bin except DC and Nyquist.
+- `welch_psd_f64(samples, frameLength, overlap, windowType)` windows each frame, transforms it with the radix-2 FFT, accumulates `|X[k]|²` over the frames, and divides by `numFrames * frameLength * windowPower`; the one-sided form doubles every bin except DC and Nyquist.
 - `frameLength` must be a power of two at least `2`, `overlap` must lie in `0 … frameLength-1`, and the buffer must hold at least one full frame; every other shape returns the empty array.
 - The result holds `frameLength / 2 + 1` bins, and the window-type codes are `0` Hann, `1` Hamming, `2` Blackman, `3` rectangular.
 

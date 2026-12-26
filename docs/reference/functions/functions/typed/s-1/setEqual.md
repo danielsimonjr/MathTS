@@ -21,7 +21,7 @@ Whether two multisets have equal length and mutual inclusion.
 
 ## Details
 
-- `a`, `b` — Two arrays with equal length.
+- The order of entries does not matter, but each value must occur the same number of times in both inputs. Equal lengths alone are insufficient.
 
 ## Examples
 
@@ -30,6 +30,12 @@ Whether two multisets have equal length and mutual inclusion.
 ```ts
 setEqual([1, 2, 2], [2, 1, 2]); // => true
 setEqual([1, 2], [1, 2, 2]); // => false
+```
+
+### Scope
+
+```ts
+setEqual([1, 1, 2], [1, 2, 2]); // => false
 ```
 
 ## See Also

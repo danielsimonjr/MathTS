@@ -26,6 +26,8 @@ Lattice root `e3 = P(w3)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 WeierstrassE3([1, 0]); // => -0.5
 ```

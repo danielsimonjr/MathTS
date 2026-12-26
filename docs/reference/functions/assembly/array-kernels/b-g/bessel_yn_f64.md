@@ -21,7 +21,7 @@ Bessel function `Y_n` of an integer order over an array.
 
 ## Details
 
-- `bessel_yn_f64(n, xs)` returns a fresh `Float64Array` with `Y_n(x)` for every element, with the integer order read once per call; the regimes of the file header cover the series, the Steed fraction and the Hankel expansion.
+- `bessel_yn_f64(n, xs)` returns a fresh `Float64Array` with `Y_n(x)` for every element, with the integer order read once per call. The kernel selects a series, a Steed continued fraction or a Hankel expansion according to the argument.
 
 ## Examples
 
@@ -33,4 +33,4 @@ Array.from(bessel_yn_f64(3, new Float64Array([1]))); // => [-5.821517605964729]
 
 ## See Also
 
-[bessel_jn_f64](bessel_jn_f64.md) is the first-kind pair, and [bessel_y_f64](bessel_y_f64.md) takes the real order.
+[bessel_jn_f64](bessel_jn_f64.md) is the first-kind pair, and [bessel_y_f64](bessel_y_f64.md) accepts the same integer order.

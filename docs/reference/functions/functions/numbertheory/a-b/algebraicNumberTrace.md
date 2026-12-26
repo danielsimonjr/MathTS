@@ -34,7 +34,7 @@ algebraicNumberTrace(algebraicNumber([-2, 0, 1], [3, 2])).toString(); // => "6"
 algebraicNumberTrace(new Fraction(5, 3)).toString(); // => "1.(6)"
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 algebraicNumberTrace(algebraicNumber([-2, 0, 1], [1, 1])).toString(); // => "2"

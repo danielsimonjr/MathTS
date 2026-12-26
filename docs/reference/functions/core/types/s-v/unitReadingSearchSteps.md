@@ -24,10 +24,6 @@ How many steps the unit reading search has done.
 - The count only goes up; it is a diagnostic surface for the combinatorial unit-factor search, whose guard skips tokens longer than 64 characters.
 - A caller that parses a unit between two calls measures the search cost of that parse.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

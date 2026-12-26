@@ -28,6 +28,8 @@ The first `nt` zeros of `Y_1` with the derivative value at each.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 y1Zeros(1).zeros[0]; // => 2.197141326031017
 y1Zeros(1).values[0]; // => 0.5207864124022675

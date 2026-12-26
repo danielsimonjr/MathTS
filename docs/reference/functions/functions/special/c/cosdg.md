@@ -37,6 +37,8 @@ Cosine of an angle given in degrees.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 cosdg(60); // => 0.5
 cosdg(90); // => 0

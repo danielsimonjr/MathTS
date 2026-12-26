@@ -50,7 +50,7 @@ fix(-4.7); // => -4
 fix([-3.7, 3.7]); // => [-3, 3]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 fix(3.212, 2); // => 3.21

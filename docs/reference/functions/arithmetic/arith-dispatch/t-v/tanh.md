@@ -48,7 +48,7 @@ tanh(0.5); // => 0.46211715726000974
 tanh([0, 1]); // => [0, 0.7615941559557649]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 tanh(0); // => 0

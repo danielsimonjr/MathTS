@@ -33,7 +33,7 @@ sphericalBesselJ(0, 1); // => 0.8414709848078965
 sphericalBesselJ(1, 1); // => 0.3011686789397568
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 sphericalBesselJ(0, 1) === Math.sin(1); // => true

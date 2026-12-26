@@ -48,7 +48,7 @@ Unsharp with alpha 0.5.
 fspecial('unsharp', 0.5); // => [[-0.3333333333333333,-0.3333333333333333,-0.3333333333333333],[-0.3333333333333333,3.6666666666666665,-0.3333333333333333],[-0.3333333333333333,-0.3333333333333333,-0.3333333333333333]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 The Gaussian kernel is normalized.
 

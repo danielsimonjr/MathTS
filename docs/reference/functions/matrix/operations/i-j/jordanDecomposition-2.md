@@ -23,10 +23,6 @@ Lower-case spelling of `JordanDecomposition`.
 
 - `jordanDecomposition(A)` is identical to [`JordanDecomposition`](JordanDecomposition.md); see that page for details.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

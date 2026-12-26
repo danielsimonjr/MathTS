@@ -21,13 +21,11 @@ ellipticPi(...args: unknown[]): number | Float64Array<ArrayBufferLike>
 **See Also:** [`carlsonRC`](../c-1/carlsonRC.md) · [`carlsonRD`](../c-1/carlsonRD.md) · [`carlsonRF`](../c-1/carlsonRF.md) · [`carlsonRJ`](../c-1/carlsonRJ.md) · [`ellipticEIncomplete`](ellipticEIncomplete.md) · [`ellipticF`](ellipticF.md)
 <!-- END GENERATED -->
 
-Incomplete elliptic integral of the third kind `Pi(n, phi, m)`.
+Evaluate a complete or incomplete elliptic integral of the third kind.
 
 ## Details
 
-- `n` — Characteristic.
-- `phi` — Amplitude.
-- `m` — Parameter.
+- The two-argument form `ellipticPi(n, m)` uses characteristic `n` and parameter `m`. The three-argument form `ellipticPi(n, phi, m)` inserts the amplitude in radians.
 
 ## Examples
 
@@ -35,6 +33,14 @@ Incomplete elliptic integral of the third kind `Pi(n, phi, m)`.
 
 ```ts
 ellipticPi(0.5, 0.5, 0.5); // => 0.5326042322277694
+```
+
+### Properties and Relations
+
+With zero characteristic the complete integral reduces to the first kind.
+
+```ts
+ellipticPi(0, 0.5) - ellipticK(0.5); // => 0
 ```
 
 ## See Also

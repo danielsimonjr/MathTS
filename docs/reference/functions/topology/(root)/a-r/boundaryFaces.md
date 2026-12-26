@@ -21,12 +21,13 @@ Delete each vertex in turn. The position of a deletion determines its boundary s
 
 ## Details
 
-The function preserves the order of the remaining vertices. In the oriented boundary, deletion at zero-based index i has coefficient `(-1)^i`. Deleting the only vertex returns an empty face, which ordinary simplicial chains omit.
+The result contains one face per input vertex, in deletion order. Each face preserves the order of the remaining vertices. In the oriented boundary, deletion at zero-based index i has coefficient `(-1)^i`. Deleting the only vertex returns an empty face, which ordinary simplicial chains omit.
 
 ## Examples
 
 ### Basic Examples
 
 ```ts
-boundaryFaces([1, 2, 3]); // => [[2,3],[1,3],[1,2]]
+boundaryFaces([1, 2, 3]); // => [[2, 3], [1, 3], [1, 2]]
+boundaryFaces([4]); // => [[]]
 ```

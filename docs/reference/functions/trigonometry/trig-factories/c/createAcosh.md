@@ -40,7 +40,7 @@ const acosh = createAcosh({ typed, config: config(), Complex });
 acosh(1); // => 0
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const acosh = createAcosh({ typed, config: config(), Complex });

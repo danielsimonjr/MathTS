@@ -34,7 +34,7 @@ vonMangoldt(8); // => 0.6931471805599453
 vonMangoldt(6); // => 0
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 vonMangoldt(1); // => 0

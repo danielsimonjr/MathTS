@@ -39,7 +39,7 @@ circlePoints(4, { startAngle: 0 }); // => [[1, 0], [0, 1], [-1, 0], [0, -1]]
 circlePoints(4, { radius: 2, startAngle: 0, center: [1, -1] }); // => [[3, -1], [1.0000000000000002, 1], [-1, -0.9999999999999998], [0.9999999999999997, -3]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 circlePoints(0); // => []

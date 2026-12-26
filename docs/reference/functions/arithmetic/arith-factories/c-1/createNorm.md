@@ -68,7 +68,7 @@ const norm = createNorm({
 norm([1, 2, -3], Infinity); // => 3
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const norm = createNorm({

@@ -29,8 +29,14 @@ Outer product of two vectors.
 ### Basic Examples
 
 ```ts
-// const O = await parallelMatrixOuter(Float64Array.of(1, 2), Float64Array.of(3, 4, 5));
-// O.toArray(); // [[3, 4, 5], [6, 8, 10]]
+await initializeParallelMatrix();
+let result;
+try {
+  result = await parallelMatrixOuter(Float64Array.of(1, 2), Float64Array.of(3, 4, 5));
+} finally {
+  await terminateParallelMatrix();
+}
+result.toArray(); // => [[3, 4, 5], [6, 8, 10]]
 ```
 
 ## See Also

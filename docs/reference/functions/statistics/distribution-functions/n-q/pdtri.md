@@ -17,11 +17,11 @@ pdtri(k: number, y: number): number
 **See Also:** [`nbdtrc`](nbdtrc.md) · [`nbdtri`](nbdtri.md) · [`nbdtrik`](nbdtrik.md) · [`nbdtrin`](nbdtrin.md) · [`ncfdtri`](ncfdtri.md) · [`ncfdtridfd`](ncfdtridfd.md) · [`ncfdtridfn`](ncfdtridfn.md) · [`ncfdtrinc`](ncfdtrinc.md)
 <!-- END GENERATED -->
 
-Inverse of the Poisson CDF with respect to the mean: solves `P(X ≤ k) = p` for `m` (`scipy.special.pdtri` parity).
+Finds the Poisson mean `m` for which the cumulative probability through count `k` equals `y`.
 
 ## Details
 
-- A probability outside `[0, 1]` gives NaN.
+- The first argument is a nonnegative count threshold rounded down to an integer. At threshold zero the recovered mean is `-log(y)`, since the probability of zero events is `exp(-m)`.
 
 ## Examples
 
@@ -29,6 +29,14 @@ Inverse of the Poisson CDF with respect to the mean: solves `P(X ≤ k) = p` for
 
 ```ts
 pdtri(2, 0.5); // => 2.6740603137235626
+```
+
+### Applications
+
+For a probability of one half of observing no events, the expected count is the natural logarithm of 2.
+
+```ts
+pdtri(0, 0.5); // => 0.6931471805599453
 ```
 
 ## See Also

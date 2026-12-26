@@ -30,11 +30,9 @@ Test whether a value is an expression-tree node of any kind.
 ### Basic Examples
 
 ```ts
-const node = {
-  isNode: true,
-  constructor: { prototype: { isNode: true } },
-};
+const node = parse('x + 2');
 isNode(node); // => true
+isOperatorNode(node); // => true
 ```
 
 ### Scope

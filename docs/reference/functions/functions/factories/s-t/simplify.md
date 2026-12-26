@@ -8,11 +8,15 @@
 
 **Surfaces:** functions export
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-simplify(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-simplify(...args: unknown[]): unknown
+```text
+simplify(Node)
+simplify(Node, Map)
+simplify(Node, Map, Object)
+simplify(Node, Array)
+simplify(Node, Array, Map)
+simplify(Node, Array, Map, Object)
 ```
 
 **See Also:** [`eigs`](../d-h/eigs.md) · [`lusolve`](../i-l/lusolve.md) · [`nodeToScalar`](../m-r/nodeToScalar.md) · [`scalarToNode`](scalarToNode.md) · [`scalarToTex`](scalarToTex.md) · [`simplifyScalar`](simplifyScalar.md)

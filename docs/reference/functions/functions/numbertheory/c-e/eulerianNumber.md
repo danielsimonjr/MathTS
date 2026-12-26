@@ -41,7 +41,7 @@ eulerianNumber(4, 2); // => 11
 eulerianNumber(0, 0); // => 1
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 eulerianNumber(1024, 1); // => Infinity

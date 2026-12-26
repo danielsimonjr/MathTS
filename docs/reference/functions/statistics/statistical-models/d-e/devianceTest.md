@@ -34,8 +34,7 @@ const m = GeneralizedLinearModel([[1], [2], [3], [4]], [0, 0, 1, 1]);
 [
   Math.round(devianceTest(m).devianceDiff * 1e12) / 1e12,
   Math.round(devianceTest(m).pValue * 1e12) / 1e12,
-];
-// => [0.8, 0.105572809]
+]; // => [0.8, 0.105572809]
 ```
 
 ## See Also

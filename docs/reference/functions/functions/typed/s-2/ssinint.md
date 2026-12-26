@@ -19,7 +19,7 @@ ssinint(...args: unknown[]): number | Float64Array<ArrayBufferLike>
 **See Also:** [`ChebyshevU`](../c-1/ChebyshevU.md) · [`DAi`](../d-1/DAi.md) · [`DBi`](../d-1/DBi.md) · [`InverseEllipticNomeQ`](../i-1/InverseEllipticNomeQ.md) · [`Ucheb`](../u-v/Ucheb.md) · [`betaln`](../b-1/betaln.md) · [`binom`](../b-1/binom.md) · [`ellipticCE`](../e-1/ellipticCE.md)
 <!-- END GENERATED -->
 
-Shifted sine integral `Si(x) - pi/2` (MATLAB [`ssinint`](ssinint.md)).
+Shifted sine integral `Si(x) - pi/2` (MATLAB `ssinint`).
 
 ## Details
 

@@ -17,7 +17,7 @@ cohensD(a: Vec, b: Vec): number
 **See Also:** [`etaSquared`](etaSquared.md) · [`glassDelta`](../f-q/glassDelta.md) · [`hedgesG`](../f-q/hedgesG.md) · [`rankBiserial`](../r-w/rankBiserial.md)
 <!-- END GENERATED -->
 
-Cohen's d: the pooled standardized mean difference of two samples.
+Cohen’s d measures the difference in sample means in units of the pooled standard deviation.
 
 ## Details
 
@@ -33,6 +33,21 @@ Cohen's d: the pooled standardized mean difference of two samples.
 ```ts
 cohensD([1, 2, 3, 4], [3, 4, 5, 6]); // => -1.5491933384829668
 cohensD([10, 12, 14], [10, 12, 14]); // => 0
+```
+
+### Properties and Relations
+
+Changing both groups from hours to minutes leaves the effect size unchanged. Reversing the order of the groups changes its sign.
+
+```ts
+const a = [1, 2, 3];
+const b = [2, 3, 4];
+cohensD(a, b); // => -1
+cohensD(
+  a.map((t) => 60 * t),
+  b.map((t) => 60 * t)
+); // => -1
+cohensD(b, a); // => 1
 ```
 
 ## See Also

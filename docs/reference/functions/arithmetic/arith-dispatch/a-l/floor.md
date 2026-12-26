@@ -51,7 +51,7 @@ floor(-4.2); // => -5
 floor([3.2, 3.8, -4.7]); // => [3, 3, -5]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 floor(3.288, 2); // => 3.28

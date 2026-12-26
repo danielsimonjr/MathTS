@@ -21,7 +21,7 @@ Wolfram-style `PeriodicBoundaryCondition[relation, predicate, mapping]` descript
 
 ## Details
 
-- Builds a frozen descriptor with `kind: 'PeriodicBoundaryCondition'` enforcing `u(x) = relation(u(mapping(x))) + offset` on the boundary where `predicate(x)` holds.
+- Builds a descriptor with `kind: 'PeriodicBoundaryCondition'` enforcing `u(x) = relation(u(mapping(x))) + offset` on the boundary where `predicate(x)` holds.
 - `relation` is a number or a function of the source value, `predicate` selects the boundary points, `mapping` maps a boundary point to its partner, and `offset` (default `0`) shifts the relation.
 - Function-valued arguments are held by reference, so the serialized descriptor shows `kind` and `offset` alone.
 

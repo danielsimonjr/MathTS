@@ -25,6 +25,8 @@ Shifted Jacobi polynomial `G_n^(p, q)` as a `Poly1d`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 shJacobi(1, 3, 2).coeffs; // => [1, -0.5]
 ```

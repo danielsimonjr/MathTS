@@ -49,7 +49,7 @@ const out = crossoverSubtrees(
 scalarToEquationString(out); // => '(x + (x * 3))'
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const g = {

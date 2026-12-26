@@ -8,11 +8,12 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-isFinite(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-isFinite(...args: unknown[]): unknown
+```text
+isFinite(Array)
+isFinite(Matrix)
+isFinite(any)
 ```
 
 **See Also:** [`divideScalar`](../d-h/divideScalar.md) · [`hasNumericValue`](../d-h/hasNumericValue.md) · [`isZero`](isZero.md) · [`parseNumberWithConfig`](../m-r/parseNumberWithConfig.md)

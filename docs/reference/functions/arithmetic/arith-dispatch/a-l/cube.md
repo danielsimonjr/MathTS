@@ -45,7 +45,7 @@ cube(2); // => 8
 cube([-1, 2]); // => [-1, 8]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 cube(3n); // => 27n

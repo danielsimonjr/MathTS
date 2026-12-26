@@ -21,7 +21,7 @@ Cancel adjacent inverse letters in a group word.
 
 ## Details
 
-Signed nonzero integers identify generators and their inverses. Cancellation can expose new adjacent pairs. No defining relations are used.
+Use nonzero safe integers. The letters `k` and `-k` are inverses. Removing an adjacent inverse pair can expose a second pair. The algorithm preserves the order of the surviving letters, so a commutator such as `[1, 2, -1, -2]` remains unchanged.
 
 ## Examples
 
@@ -29,6 +29,7 @@ Signed nonzero integers identify generators and their inverses. Cancellation can
 
 ```ts
 freeReduce([1, -2, 2, -1, 3]); // => [3]
+freeReduce([1, 2, -2, -1]); // => []
 freeReduce([1, 2, -1, -2]); // => [1, 2, -1, -2]
 ```
 

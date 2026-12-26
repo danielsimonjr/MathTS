@@ -25,10 +25,6 @@ Build a Dimensions record from a partial spec.
 - `dim({ length: 1 })` is the dimension vector of length; `dim({})` is the dimensionless vector.
 - The result is the record the `Unit` methods read; `DIMENSIONLESS` is the frozen all-zero value.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples
@@ -37,7 +33,7 @@ Build a Dimensions record from a partial spec.
 dim({ length: 1 }); // => { length: 1, mass: 0, time: 0, current: 0, temperature: 0, amount: 0, luminosity: 0 }
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 dim({ mass: 2 }).mass; // => 2

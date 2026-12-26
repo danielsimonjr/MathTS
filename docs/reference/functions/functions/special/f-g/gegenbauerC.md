@@ -29,6 +29,8 @@ Gegenbauer (ultraspherical) polynomial `C_n^(alpha)(x)` by the three-term recurr
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 gegenbauerC(2, 0.5, 0.3); // => -0.365
 ```

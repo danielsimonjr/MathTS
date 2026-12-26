@@ -25,6 +25,8 @@ Angular spheroidal function of the first kind `PS_{n,m}(gamma, z)`, Wolfram conv
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 SpheroidalPS(2, 0, 1, 0.5); // => -0.09620732102974394
 ```

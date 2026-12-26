@@ -23,10 +23,6 @@ Singular values of a matrix or a batched stack.
 
 - `svdvals(A)` returns the descending singular values of a 2-D matrix (length `min(m, n)`); a batched `(..., m, n)` nested input returns a `(..., min(m, n))` array of per-page lists.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

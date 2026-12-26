@@ -44,11 +44,13 @@ selectFrontModel(scored, 'score').item; // => 'B'
 ### Possible Issues
 
 ```ts
+let rejected = false;
 try {
   selectFrontModel([]);
 } catch (e) {
-  e instanceof ParetoFrontError; // => true
+  rejected = e instanceof ParetoFrontError;
 }
+rejected; // => true
 ```
 
 ## See Also

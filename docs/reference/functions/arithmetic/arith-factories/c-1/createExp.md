@@ -40,7 +40,7 @@ const exp = createExp({ typed });
 exp(0); // => 1
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const exp = createExp({ typed });

@@ -23,10 +23,6 @@ Test whether a sparse matrix's stored pattern is triangular.
 
 - `isSptriangular(A)` reads only the stored structure (no densification): `true` when no stored entry sits strictly below the diagonal (upper) or strictly above it (lower).
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

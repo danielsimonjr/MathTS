@@ -33,7 +33,7 @@ Unsigned shoelace area of a triangle from its three 2-D vertices.
 triangleArea([0, 0], [4, 0], [0, 3]); // => 6
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 `polygonArea` with three vertices gives the same value:
 

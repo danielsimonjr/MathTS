@@ -8,11 +8,13 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-gamma(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-gamma(...args: unknown[]): unknown
+```text
+gamma(number)
+gamma(bigint)
+gamma(Complex)
+gamma(BigNumber)
 ```
 
 **See Also:** [`corr`](corr.md) · [`kldivergence`](kldivergence.md) · [`mad`](mad.md) · [`median`](median.md) · [`mode`](mode.md) · [`prod`](prod.md) · [`quantileSeq`](quantileSeq.md)

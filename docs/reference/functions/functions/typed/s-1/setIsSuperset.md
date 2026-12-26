@@ -21,7 +21,7 @@ Whether `a` contains every multiplicity of `b`.
 
 ## Details
 
-- `a`, `b` — Two arrays; the flip of `setIsSubset(b, a)`.
+- The first multiset must contain at least as many copies of each value as the second. Swapping the arguments gives the corresponding subset test.
 
 ## Examples
 
@@ -29,6 +29,12 @@ Whether `a` contains every multiplicity of `b`.
 
 ```ts
 setIsSuperset([1, 2], [1]); // => true
+```
+
+### Scope
+
+```ts
+setIsSuperset([1, 2], [2, 2]); // => false
 ```
 
 ## See Also

@@ -19,11 +19,11 @@ logit(...args: unknown[]): number | Float64Array<ArrayBufferLike>
 **See Also:** [`ChebyshevU`](../c-1/ChebyshevU.md) · [`DAi`](../d-1/DAi.md) · [`DBi`](../d-1/DBi.md) · [`InverseEllipticNomeQ`](../i-1/InverseEllipticNomeQ.md) · [`Ucheb`](../u-v/Ucheb.md) · [`betaln`](../b-1/betaln.md) · [`binom`](../b-1/binom.md) · [`ellipticCE`](../e-1/ellipticCE.md)
 <!-- END GENERATED -->
 
-Log-odds `ln(p / (1 - p))` (SciPy [`logit`](logit.md)).
+Convert a probability to log odds using `ln(p / (1 − p))`.
 
 ## Details
 
-- `p` — Probability in `(0, 1)`. The inverse is [`expit`](../e-2/expit.md).
+- The log odds are finite for `0 < p < 1`. At the endpoints the result is infinite, and probabilities outside the interval give `NaN`.
 
 ## Examples
 
@@ -31,6 +31,16 @@ Log-odds `ln(p / (1 - p))` (SciPy [`logit`](logit.md)).
 
 ```ts
 logit(0.8); // => 1.3862943611198908
+```
+
+### Possible Issues
+
+Distinguish certainty from an invalid probability.
+
+```ts
+logit(0); // => -Infinity
+logit(1); // => Infinity
+logit(-0.1); // => NaN
 ```
 
 ## See Also

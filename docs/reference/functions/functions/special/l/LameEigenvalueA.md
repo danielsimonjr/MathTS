@@ -25,6 +25,8 @@ Eigenvalue `a_nu^j(m)` of the even Lame function `Ec_nu^j`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 LameEigenvalueA(1, 1, 0.5); // => 1.5000000000000002
 ```

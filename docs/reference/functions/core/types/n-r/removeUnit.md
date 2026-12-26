@@ -33,7 +33,7 @@ Remove a user-defined unit from the unit registry.
 Check a temporary registration before and after removal. Here `typed` is the core package’s `mathTyped`.
 
 ```ts
-const register = createCreateUnit({ typed, Unit });
+const register = createCreateUnit({ typed: mathTyped, Unit });
 register('docteststep', '3 m');
 Object.hasOwn(Unit.UNITS, 'docteststep'); // => true
 removeUnit('docteststep');

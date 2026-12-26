@@ -8,11 +8,22 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-cumsum(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-cumsum(...args: unknown[]): unknown
+```text
+cumsum(Array)
+cumsum(Matrix)
+cumsum(Array, number)
+cumsum(Array, BigNumber)
+cumsum(Matrix, number)
+cumsum(Matrix, BigNumber)
+cumsum(...any)
+cumsum(Array, Object)
+cumsum(Matrix, Object)
+cumsum(Array, number, Object)
+cumsum(Array, BigNumber, Object)
+cumsum(Matrix, number, Object)
+cumsum(Matrix, BigNumber, Object)
 ```
 
 **See Also:** [`ctranspose`](ctranspose.md)

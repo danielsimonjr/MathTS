@@ -26,10 +26,6 @@ Read one built-in unit-table row.
 - An unknown name returns `undefined`; a lookup must not read a prototype property, only own keys.
 - The row's `scale` is the exact expression the scale readers of this category parse; every double of a row comes from that one expression.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples
@@ -39,7 +35,7 @@ getUnitRow('psi').base; // => 'PRESSURE'
 getUnitRow('inch').scale; // => 'inch'
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 getUnitRow('nope') === undefined; // => true

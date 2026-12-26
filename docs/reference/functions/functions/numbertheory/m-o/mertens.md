@@ -34,7 +34,7 @@ mertens(10); // => -1
 mertens(1); // => 1
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 mertens(100); // => 1

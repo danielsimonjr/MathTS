@@ -46,7 +46,7 @@ nanstd(
 ); // => [1, 0]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 nanstd([1, NaN, 3], 0); // => 1

@@ -32,3 +32,15 @@ const result = valueAndGrad((x) => x.mul(x).sum(), [3, 4]);
 result.value; // => 25
 Array.from(result.grad); // => [6,8]
 ```
+
+### Applications
+
+Take one gradient descent step on the sum of squares using a learning rate of `0.25`.
+
+```ts
+const loss = (x) => x.mul(x).sum();
+const start = [3, 4];
+const result = valueAndGrad(loss, start);
+const next = start.map((x, i) => x - 0.25 * result.grad[i]);
+valueAndGrad(loss, next).value; // => 6.25
+```

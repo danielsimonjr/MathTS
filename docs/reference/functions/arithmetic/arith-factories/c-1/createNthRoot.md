@@ -40,7 +40,7 @@ const nthRoot = createNthRoot({ typed, matrix, BigNumber });
 nthRoot(9, 2); // => 3
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const nthRoot = createNthRoot({ typed, matrix, BigNumber });

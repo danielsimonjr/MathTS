@@ -41,7 +41,7 @@ isZeroExact(0n); // => true
 isZeroExact(1n); // => false
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 isZeroExact(1e-20, { tolerance: 1e-12 }); // => true

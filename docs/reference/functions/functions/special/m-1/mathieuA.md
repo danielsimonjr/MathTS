@@ -25,6 +25,8 @@ Characteristic value `a_n(q)` of the even Mathieu solutions.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 mathieuA(2, 1); // => 4.371300982735085
 ```

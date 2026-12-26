@@ -41,7 +41,7 @@ const acot = createAcot({ typed, BigNumber });
 acot(1); // => 0.7853981633974483
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const acot = createAcot({ typed, BigNumber });

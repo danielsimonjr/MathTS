@@ -74,7 +74,7 @@ add(0.1, 0.2); // => 0.30000000000000004
 add([1, 2], [3, 4]); // => [4, 6]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 add(1, 2, 3, 4); // => 10

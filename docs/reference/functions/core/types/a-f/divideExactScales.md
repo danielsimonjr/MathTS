@@ -25,10 +25,6 @@ Divide two exact scales.
 - A zero denominator throws a `RangeError`; dividing by the scale 1 returns `a` itself.
 - The quotient stays reduced to lowest terms with a positive denominator, so `foot / inch` is exactly `12`.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

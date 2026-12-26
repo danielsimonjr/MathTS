@@ -32,6 +32,22 @@ Distribution function of a copula at the rows of `u`.
 copulacdf('Clayton', [[0.5, 0.5]], 1); // => [0.33333333333333337]
 ```
 
+### Properties and Relations
+
+Each row contains marginal probabilities. Setting one coordinate to 1 leaves the other marginal. For this Clayton copula the joint probability exceeds the independent value `0.4 × 0.6 = 0.24`.
+
+```ts
+copulacdf(
+  'Clayton',
+  [
+    [0.4, 1],
+    [1, 0.6],
+    [0.4, 0.6],
+  ],
+  1
+); // => [0.4, 0.6, 0.31578947368421056]
+```
+
 ## See Also
 
 [`copulapdf`](copulapdf.md) is the density; [`copulaDist`](copulaDist.md) builds the joint law.

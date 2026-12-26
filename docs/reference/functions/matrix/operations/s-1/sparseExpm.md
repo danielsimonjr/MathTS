@@ -24,10 +24,6 @@ Sparse matrix exponential by Padé scaling-and-squaring.
 - `sparseExpm(A)` computes the exponential of a square sparse matrix with the order-13 Padé approximant, scaling-and-squaring driven by the 1-norm, and a sparse LU for the Padé denominator; the result is a `SparseMatrix`.
 - A zero matrix returns the identity and a `NaN` or non-finite norm throws.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

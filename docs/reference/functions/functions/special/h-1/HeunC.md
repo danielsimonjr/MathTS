@@ -25,6 +25,8 @@ Confluent Heun function, the regular-at-0 solution of the two-singular-point ODE
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 HeunC(1, 1, 2, 0.5, 1, 0.3); // => 0.8600977256111285
 ```

@@ -27,6 +27,8 @@ Legendre functions of the second kind `Q_0..Q_n` and their derivatives.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 lqn(1, 0.5)[0][0]; // => 0.5493061443340549
 lqn(1, 0.5)[0][1]; // => -0.7253469278329725

@@ -8,11 +8,11 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-concat(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-concat(...args: unknown[]): unknown
+```text
+concat(...Array|Matrix|number|BigNumber)
+concat(...string)
 ```
 
 **See Also:** [`csAmd`](csAmd.md) · [`csCounts`](csCounts.md) · [`csSqr`](csSqr.md) · [`csSymperm`](csSymperm.md) · [`inv`](../i-l/inv.md) · [`isInteger`](../i-l/isInteger.md) · [`lsolve`](../i-l/lsolve.md) · [`lsolveAll`](../i-l/lsolveAll.md)

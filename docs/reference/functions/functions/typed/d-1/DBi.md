@@ -23,7 +23,7 @@ Derivative of the Airy function of the second kind, `Bi'(x)` (Mathcad `DBi`).
 
 ## Details
 
-- `x` — Real argument.
+- For a real argument `x`, the result equals the fourth entry of `airy(x)`. A zero of this derivative locates a stationary point of `Bi`.
 
 ## Examples
 

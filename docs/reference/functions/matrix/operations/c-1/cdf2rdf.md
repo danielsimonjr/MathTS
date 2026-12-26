@@ -25,10 +25,6 @@ Convert a complex diagonalization into real block-diagonal form.
 - `V` is the complex eigenvector matrix (as `{ re, im }` parts or a real matrix with zero imaginary parts), and `D` is the eigenvalue list, a complex diagonal matrix (`{ re, im }`), or a real diagonal matrix.
 - Complex eigenvalues must arrive in adjacent conjugate pairs; an unmatched pair throws.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

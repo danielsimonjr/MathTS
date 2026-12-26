@@ -36,4 +36,4 @@ shortCircuitOr(true, () => {
 
 ## See Also
 
-`arrayAny`.
+[`or`](../o/or.md) combines already evaluated operands.

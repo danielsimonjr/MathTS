@@ -21,7 +21,7 @@ Wolfram-style magnetostatic scalar potential component.
 
 ## Details
 
-- `MagnetostaticPDEComponent(vars, pars?)` builds a frozen `PDEComponentDescriptor` with `kind: 'MagnetostaticPDEComponent'` for the magnetic scalar potential of a current-free region, `H = -∇V_m`: `-∇·(μ₀ μr ∇V_m) - ρ_m = 0`.
+- `MagnetostaticPDEComponent(vars, pars?)` builds a `PDEComponentDescriptor` with `kind: 'MagnetostaticPDEComponent'` for the magnetic scalar potential of a current-free region, `H = -∇V_m`: `-∇·(μ₀ μr ∇V_m) - ρ_m = 0`.
 - Parameters: `RelativePermeability` `μr` (default `1`), `VacuumPermeability` `μ₀` (H/m, default `1.25663706212e-6`) and `MagneticChargeDensity` `ρ_m = -μ₀ ∇·M` of a magnetization `M` (default `0`).
 
 ## Examples

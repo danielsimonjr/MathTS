@@ -25,10 +25,6 @@ Whether two exact scales are the same number.
 - Two rational scales with equal `num` and `den` are equal whatever object holds them; the comparison is by value, not identity.
 - A zero `num` compares equal to any other zero scale (the irrational powers of a zero scale do not separate two zeros).
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples
@@ -38,7 +34,7 @@ exactScalesEqual(ratioExactScale(22, 7), ratioExactScale(22, 7)); // => true
 exactScalesEqual(ratioExactScale(1, 3), ratioExactScale(2, 6)); // => true
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 exactScalesEqual(ratioExactScale(1, 3), ratioExactScale(1, 2)); // => false

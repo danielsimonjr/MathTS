@@ -23,10 +23,6 @@ Build a permutation matrix from a permutation list.
 
 - `PermutationMatrix(perm)` builds the `n × n` 0-1 orthogonal matrix with a `1` at row `i`, column according to the entry: a list of `{1, …, n}` entries (Wolfram convention) puts `1` at `P[i][perm[i]-1]`, and a list of `{0, …, n-1}` entries at `P[i][perm[i]]`, detected from the value range.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

@@ -35,7 +35,7 @@ The logistic-adjacent map `f(x) = 1 - x^2` has the golden-ratio fixed point in `
 dFixedPoints((x) => 1 - x * x, [0, 1]); // => [0.6180339887498948]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 The result feeds the stability analysis directly:
 

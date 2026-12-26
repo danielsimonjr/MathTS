@@ -24,10 +24,6 @@ Dulmage-Mendelsohn decomposition of a sparse matrix's structural pattern.
 - `dmperm(A)` returns `{ p, q, r, s, cc, rr }`: row and column permutations `p`, `q` put the maximum matching on the diagonal and expose the coarse (`cc`, `rr`) and fine (`r`, `s`) block structure of the nonzero pattern.
 - A full structural rank gives square diagonal blocks; unmatched rows/columns separate into the underdetermined and overdetermined boundary blocks that `cc` and `rr` bound.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

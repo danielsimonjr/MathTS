@@ -30,7 +30,7 @@ Matrix power `A^p` for a scalar, a `DenseMatrix`, or any accepted matrix input.
 
 ## Examples
 
-Basic Examples
+### Basic Examples
 
 ```ts
 mpower(2, 10); // => 1024

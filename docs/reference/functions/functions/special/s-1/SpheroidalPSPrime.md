@@ -25,6 +25,8 @@ Derivative with respect to `z` of `SpheroidalPS`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 SpheroidalPSPrime(2, 0, 1, 0.5); // => 1.5361910990545735
 ```

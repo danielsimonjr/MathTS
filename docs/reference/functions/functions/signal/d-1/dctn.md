@@ -36,7 +36,7 @@ dctn([
 ]); // => [[40, -5.656854249492378], [-11.313708498984756, 0]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 idctn(

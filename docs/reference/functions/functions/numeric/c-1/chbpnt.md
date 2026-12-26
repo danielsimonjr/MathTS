@@ -22,7 +22,7 @@ Chebyshev-Demko points of a spline space (MATLAB `chbpnt`).
 ## Details
 
 - `chbpnt(t, k)` computes for the spline space `S(k, t)` (order `k`, knots `t`) the `n = t.length - k` sites where the Chebyshev spline of that space equioscillates, by a Remez exchange started from the [`aveknt`](../a/aveknt.md) abscissae.
-- The sites are the good interpolation sites for the space; with them, [`spapi`(../s-2/spapi.md) reproduces polynomials of degree up to `n - 1` without oscillation.
+- The sites are the good interpolation sites for the space; with them, [`spapi`](../s-2/spapi.md) reproduces polynomials of degree up to `n - 1` without oscillation.
 - `t` must be a clamped non-decreasing knot sequence; `tol` (default `1e-10`) stops the alternation loop.
 
 ## Examples
@@ -43,4 +43,4 @@ chbpnt([0, 0, 0.25, 0.5, 0.75, 1, 1], 4); // => [0.25, 0.7499999999911171, 0.75]
 
 ## See Also
 
-[`optknt`](../o/optknt.md) gives the alternative good-interpolation sites, and [`spapi`(../s-2/spapi.md) consumes either set.
+[`optknt`](../o/optknt.md) gives the alternative good-interpolation sites, and [`spapi`](../s-2/spapi.md) consumes either set.

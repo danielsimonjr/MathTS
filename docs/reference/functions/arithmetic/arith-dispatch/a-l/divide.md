@@ -53,7 +53,7 @@ divide(2, 3); // => 0.6666666666666666
 divide([1, 2], 2); // => [0.5, 1]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 divide(3n, 2n).toString(); // => '1.5'

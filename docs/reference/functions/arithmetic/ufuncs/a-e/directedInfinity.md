@@ -41,7 +41,7 @@ directedInfinity(-3).toNumber(); // => -Infinity
 directedInfinity().toString(); // => 'ComplexInfinity'
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 directedInfinity(new Complex(0, 4)).toString(); // => 'DirectedInfinity(i)'

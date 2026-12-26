@@ -27,6 +27,12 @@ Cumulative distribution function of the Tukey lambda distribution.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 tklmbda(0.5, 1); // => 0.75
 ```
+
+## See Also
+
+[`tukeyLambdaDist`](../../../statistics/families/t-v/tukeyLambdaDist.md) constructs the distribution from its quantile function.

@@ -21,7 +21,7 @@ F random numbers: `frnd(nu1, nu2, ...size)`.
 
 ## Details
 
-- `nu1` and `nu2` are the numerator and denominator degrees of freedom.
+- The positive degrees of freedom `nu1` and `nu2` correspond to the numerator and denominator of the variance ratio. Swapping them gives the distribution of the reciprocal.
 
 ## Examples
 

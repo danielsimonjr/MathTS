@@ -33,7 +33,7 @@ Partial fractions of a rational expression over the square-free factors of its d
 ApartSquareFree('(x^3 + 1)/((x^2 - 2)^2*x)'); // => '(1 - x/4)/(x^2 - 2) + (x/2 + 2)/(x^2 - 2)^2 + 1/(4*x)'
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 ApartSquareFree('(x^2 + 1)/(x*(x - 1)^2)'); // => '2/(x - 1)^2 + 1/x'

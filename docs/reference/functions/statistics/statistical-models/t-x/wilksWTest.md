@@ -40,8 +40,7 @@ const r = wilksWTest([
     [5.5, 6],
   ],
 ]);
-[Math.round(r.statistic * 1e12) / 1e12, Math.round(r.pValue * 1e12) / 1e12];
-// => [0.039215686275, 0.007765863082]
+[Math.round(r.statistic * 1e12) / 1e12, Math.round(r.pValue * 1e12) / 1e12]; // => [0.039215686275, 0.007765863082]
 ```
 
 ## See Also

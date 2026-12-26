@@ -26,6 +26,8 @@ Chebyshev polynomial of the first kind `T_n` as a `Poly1d`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 chebyt(3).coeffs; // => [4, 0, -3, 0]
 ```

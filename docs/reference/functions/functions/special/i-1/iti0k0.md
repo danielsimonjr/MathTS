@@ -27,6 +27,8 @@ Integrals of the modified Bessel functions of order 0 over `(0, x)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 iti0k0(1)[0]; // => 1.0865210970235897
 iti0k0(1)[1]; // => 1.2425098486237782

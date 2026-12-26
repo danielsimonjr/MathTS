@@ -28,7 +28,17 @@ Toeplitz convolution matrix of an impulse response.
 ### Basic Examples
 
 ```ts
-convmtx([1, 2], 3).length; // => 4
+convmtx([1, 2], 3); // => [[1, 0, 0], [2, 1, 0], [0, 2, 1], [0, 0, 2]]
+```
+
+### Applications
+
+Apply a first-difference filter by multiplying the convolution matrix by a column of three samples. The last entry reflects the return to zero beyond the signal.
+
+```ts
+const data = [2, 5, 9];
+const matrix = convmtx([1, -1], data.length);
+matrix.map((row) => row.reduce((sum, c, i) => sum + c * data[i], 0)); // => [2, 3, 4, -9]
 ```
 
 ## See Also

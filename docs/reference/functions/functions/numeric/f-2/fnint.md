@@ -36,7 +36,7 @@ const F = fnint(spline([0, 1, 2, 3], [0, 1, 4, 9]));
 fnval(F, 3); // => 9
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 Two thirds of the way to 3, the antiderivative sits at `x^3/3`:
 

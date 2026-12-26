@@ -47,4 +47,4 @@ conicOptimization([-1, -1], []).status; // => 'unbounded'
 
 ## See Also
 
-[`coneprog`](coneprog.md) is the MATLAB-style quadratic-cone solver, [`secondordercone`(../s-1/secondordercone.md) its constraint builder, and [`convexOptimization`](convexOptimization.md) handles quadratic objectives.
+[`coneprog`](coneprog.md) is the MATLAB-style quadratic-cone solver, [`secondordercone`](../s-1/secondordercone.md) its constraint builder, and [`convexOptimization`](convexOptimization.md) handles quadratic objectives.

@@ -26,10 +26,6 @@ Create a new typed-function instance pre-configured with the MathTS types.
 - The instance dispatches on `number`, `bigint`, `boolean`, `string`, `Complex`, `BigNumber`, `Fraction` and the numeric typed arrays, and accepts automatic conversions between them (`mathTyped` is the shared instance with exactly this configuration).
 - Isolated instances let code test signatures without touching the shared `mathTyped` instance.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples
@@ -40,10 +36,13 @@ const sub = myTyped('sub', { 'number, number': (a, b) => a - b });
 sub(9, 4); // => 5
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
-typeof createMathTSTyped(); // => 'function'
+const local = createMathTSTyped();
+local === mathTyped; // => false
+const real = local('realPart', { Complex: (z) => z.re });
+real(new Complex(2, 3)); // => 2
 ```
 
 ## See Also

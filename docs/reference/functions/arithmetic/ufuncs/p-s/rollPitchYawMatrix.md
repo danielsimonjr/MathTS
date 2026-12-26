@@ -39,7 +39,7 @@ rollPitchYawMatrix([0, 0, 0]); // => [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
 rollPitchYawMatrix([0, 0, Math.PI / 2]); // => [[6.123233995736766e-17, -1, 0], [1, 6.123233995736766e-17, 0], [0, 0, 1]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const r = rollPitchYawMatrix([0.1, 0.2, 0.3]);

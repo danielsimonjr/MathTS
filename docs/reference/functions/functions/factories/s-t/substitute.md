@@ -8,11 +8,10 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-substitute(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-substitute(...args: unknown[]): unknown
+```text
+substitute(string, Object)
 ```
 
 **See Also:** [`fft`](../d-h/fft.md) · [`leafCount`](../i-l/leafCount.md) · [`resolve`](../m-r/resolve.md) · [`simplifyConstant`](simplifyConstant.md) · [`splitUnit`](splitUnit.md)

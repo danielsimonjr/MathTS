@@ -25,10 +25,6 @@ Contract the last `depth` axes of one array with the first `depth` axes of anoth
 - `depth` defaults to `1`, so plain matrix multiplication is `ArrayDot(a, b)`; `depth = 0` gives the outer product; when no axis survives, a scalar number returns.
 - Inputs are read as real arrays; zero entries of `a` are skipped in the inner loop. Contracted dimensions must agree, and `depth` cannot exceed either operand's rank.
 
-## Options
-
-- None; `depth` is a positional argument.
-
 ## Examples
 
 ### Basic Examples
@@ -64,4 +60,4 @@ ArrayDot(
 
 ## See Also
 
-[`tensorinv`](../t-u/tensorinv.md) and [`tensorsolve`](../t-u/tensorsolve.md) invert and solve linear systems over tensors, and [`dot`](../../../arithmetic/arith-dispatch/a-l/dot.md) in the `functions` package computes related products.
+[`tensorinv`](../t-u/tensorinv.md) and [`tensorsolve`](../t-u/tensorsolve.md) invert and solve linear systems over tensors, and [`dot`](../../../arithmetic/arith-dispatch/a-l/dot.md) computes related vector products.

@@ -23,8 +23,7 @@ Inverse of the F CDF with respect to the second degrees of freedom: solves `CDF(
 
 ## Details
 
-- Arguments in the scipy order `(dfn, p, x)`.
-- No solution gives NaN.
+- The numerator degrees of freedom and observed ratio `x` stay fixed. The F CDF need not be monotone in the denominator degrees of freedom, so a solution need not be unique.
 
 ## Examples
 

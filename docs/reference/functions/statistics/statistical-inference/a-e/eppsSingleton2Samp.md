@@ -30,8 +30,7 @@ Epps-Singleton two-sample test on the empirical characteristic function.
 
 ```ts
 const r = eppsSingleton2Samp([1, 2, 3, 4, 5], [6, 7, 8, 9, 10]);
-[Math.round(r.statistic * 1e12) / 1e12, Math.round(r.pValue * 1e12) / 1e12];
-// => [27.52572124753, 0.00001556095]
+[Math.round(r.statistic * 1e12) / 1e12, Math.round(r.pValue * 1e12) / 1e12]; // => [27.52572124753, 0.00001556095]
 ```
 
 ## See Also

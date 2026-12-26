@@ -39,7 +39,7 @@ brute((x) => (x[0] - 2) * (x[0] - 2) + 1, [[-3, 3]]).x; // => [2.000000003137086
 brute((x) => (x[0] - 2) * (x[0] - 2) + 1, [[-3, 3]]).fun; // => 1
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 The grid itself is available for inspection:
 

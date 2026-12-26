@@ -27,7 +27,7 @@ Complete elliptic integral of the first kind `K(m)`.
 
 ## Details
 
-- `m` — Parameter.
+- Pass the parameter `m = k²` for modulus `k`. The real integral is finite for `m < 1`, including negative parameters, and diverges at `m = 1`.
 
 ## Examples
 
@@ -35,6 +35,15 @@ Complete elliptic integral of the first kind `K(m)`.
 
 ```ts
 ellipticK(0.5); // => 1.8540746773013717
+```
+
+### Possible Issues
+
+The endpoint `m = 1` is singular.
+
+```ts
+ellipticK(0); // => 1.5707963267948966
+ellipticK(1); // => Infinity
 ```
 
 ## See Also

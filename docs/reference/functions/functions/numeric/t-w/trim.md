@@ -35,4 +35,4 @@ trim([10, 20, 30, 40], [1, 3]); // => [10, 30]
 
 ## See Also
 
-[`markNaN`](../m/markNaN.md) masks instead of removing, and [`matchNaN`](../m/matchNaN.md) names the rows [`trim`](trim.md) drops.
+[`markNaN`](../m/markNaN.md) masks instead of removing, and [`matchNaN`](../m/matchNaN.md) identifies the rows to remove.

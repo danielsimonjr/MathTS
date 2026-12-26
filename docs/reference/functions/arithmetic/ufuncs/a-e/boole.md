@@ -41,7 +41,7 @@ boole(false); // => 0
 boole([true, false]); // => [1, 0]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 boole([true, true, false]).reduce((a, b) => a + b, 0); // => 2

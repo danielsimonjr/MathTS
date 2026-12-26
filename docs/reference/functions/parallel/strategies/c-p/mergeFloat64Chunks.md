@@ -32,3 +32,14 @@ const parts = [Float64Array.of(1, 2), Float64Array.of(3)];
 Array.from(mergeFloat64Chunks(parts)); // => [1,2,3]
 mergeFloat64Chunks([]).length; // => 0
 ```
+
+### Possible Issues
+
+Merging a single chunk returns that same object. Call `slice()` on the result to get an independent copy.
+
+```ts
+const part = Float64Array.of(3, 4);
+const merged = mergeFloat64Chunks([part]);
+merged === part; // => true
+merged.slice() === part; // => false
+```

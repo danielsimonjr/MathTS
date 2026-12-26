@@ -50,7 +50,7 @@ acos(0.5); // => 1.0471975511965979
 acos(2).im; // => 1.3169578969248166
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 Math.acos(0.5) === acos(0.5); // => true

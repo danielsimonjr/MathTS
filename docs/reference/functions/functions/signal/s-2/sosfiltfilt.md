@@ -24,15 +24,25 @@ Zero-phase filter with second-order sections.
 
 ## Details
 
-- `sosfiltfilt(sos, x, padtype?, padlen?)` runs the SOS cascade forward and backward, matching `scipy.signal.sosfiltfilt`.
-- The pad options are those of `filtfilt`, and the signal must be longer than the padding.
+- `sosfiltfilt(sos, x, opts?)` runs the SOS cascade forward and backward, matching `scipy.signal.sosfiltfilt`.
+- Each section is a row `[b0, b1, b2, a0, a1, a2]`. Filtering runs along the last axis unless `axis` selects another.
+- Pass `padtype` and `padlen` in the options object. The signal must be longer than the padding. Use `padtype: null` to disable the default odd extension.
 
 ## Examples
 
 ### Basic Examples
 
 ```ts
-sosfiltfilt([[1, 1, 0, 1, -0.5, 0]], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]).length; // => 10
+const sections = [[0.5, 0.5, 0, 1, 0, 0]];
+sosfiltfilt(sections, [0, 0, 0, 1, 0, 0, 0]); // => [0, 0, 0.25, 0.5, 0.25, 0, 0]
+```
+
+### Options
+
+On a short signal, disabling padding can produce an asymmetric endpoint response.
+
+```ts
+sosfiltfilt([[0.5, 0.5, 0, 1, 0, 0]], [0, 1, 0], { padtype: null }); // => [0.25, 0.5, 0.5]
 ```
 
 ## See Also

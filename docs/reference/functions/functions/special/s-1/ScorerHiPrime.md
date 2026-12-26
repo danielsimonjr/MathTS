@@ -27,6 +27,8 @@ Derivative `Hi'(z)` of the Scorer function.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 ScorerHiPrime(0); // => 0.29885890490255074
 ```

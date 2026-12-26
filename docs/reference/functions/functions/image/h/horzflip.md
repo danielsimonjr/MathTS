@@ -21,7 +21,7 @@ Mirrors an image left to right (Mathcad `horzflip`, `fliplr`).
 
 ## Details
 
-- `horzflip(M)` reverses the columns of each row.
+- `horzflip(M)` reverses the columns within each row. The original rows keep their order and contents.
 
 ## Examples
 
@@ -32,6 +32,17 @@ horzflip([
   [1, 2],
   [3, 4],
 ]); // => [[2,1],[4,3]]
+```
+
+### Scope
+
+A flipped copy can be edited without changing the source pixels.
+
+```ts
+const image = [[1, 2, 3]];
+const copy = horzflip(image);
+copy[0][0] = 0;
+image; // => [[1, 2, 3]]
 ```
 
 ## See Also

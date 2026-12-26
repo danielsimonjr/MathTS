@@ -32,6 +32,15 @@ Index of the largest element.
 array_argmax(new Float64Array([3, 9, 1])); // => 1
 ```
 
+### Possible Issues
+
+Indices start at zero. A tie keeps the earlier index, and an empty buffer has no valid index.
+
+```ts
+array_argmax(Float64Array.of(4, 9, 6, 9)); // => 1
+array_argmax(new Float64Array(0)); // => -1
+```
+
 ## See Also
 
 [array_max](array_max.md) gives the maximum itself, and [array_argmin](array_argmin.md) mirrors it for the minimum.

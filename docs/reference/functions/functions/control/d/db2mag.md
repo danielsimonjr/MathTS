@@ -23,7 +23,7 @@ Convert decibels to magnitude: `10^(dB / 20)`.
 
 ## Details
 
-- A scalar returns a scalar and an array returns an array of the same shape.
+- A single number gives a number. A flat array of numbers or a `Float64Array` gives a plain `number[]` with one entry per input.
 - Twenty decibels is a magnitude of ten, so `db2mag(20)` reports `10`.
 - [`mag2db`](../l-m/mag2db.md) is the inverse conversion.
 
@@ -33,6 +33,16 @@ Convert decibels to magnitude: `10^(dB / 20)`.
 
 ```ts
 db2mag(20); // => 10
+```
+
+### Applications
+
+Convert attenuation, unity gain and amplification in one call.
+
+```ts
+const gains = db2mag(Float64Array.of(-20, 0, 20));
+gains; // => [0.1, 1, 10]
+mag2db(gains); // => [-20, 0, 20]
 ```
 
 ## See Also

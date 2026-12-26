@@ -33,8 +33,7 @@ Needleman-Wunsch global alignment score of two sequences (Wolfram name).
 ```ts
 NeedlemanWunschSimilarity('GATTACA', 'GCATGCU'); // => 0
 NeedlemanWunschSimilarity([1, 2, 3], [1, 3]); // => 1
-NeedlemanWunschSimilarity('AC', 'ABC', { returnAlignment: true });
-// => { score: 1, alignA: ['A', null, 'C'], alignB: ['A', 'B', 'C'] }
+NeedlemanWunschSimilarity('AC', 'ABC', { returnAlignment: true }); // => { score: 1, alignA: ['A', null, 'C'], alignB: ['A', 'B', 'C'] }
 ```
 
 ## See Also

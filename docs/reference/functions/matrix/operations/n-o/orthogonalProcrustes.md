@@ -24,10 +24,6 @@ Solve the orthogonal Procrustes problem `min ‖A·R - B‖` over orthogonal `R`
 - `orthogonalProcrustes(A, B)` returns `{ R, scale }` for two equal-shape matrices: `R` is the orthogonal (unitary for complex inputs) factor from the SVD of `Aᵀ·B`, minimizing `‖A·R − B‖_F`, and `scale` is `trace(Aᵀ·B·R)` — the best scalar multiple of the alignment.
 - Shape mismatch throws; complex inputs promote `R` to `Complex` entries.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

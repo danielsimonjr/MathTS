@@ -21,15 +21,27 @@ Lists the parameter conditions of a point-process kind.
 
 ## Details
 
-- `PointProcessParameterAssumptions(procOrKind)` accepts a point-process spec or its kind name and returns `{ kind, conditions, valid }`: `conditions` lists the required parameter constraints as strings and `valid` states whether the inspected object meets them (`true` for a kind string).
+- `PointProcessParameterAssumptions(process)` returns the process `kind`, a list of `conditions`, a `check(params)` function for testing candidate parameters and a `valid` flag for the supplied object.
+- Passing a kind name alone omits the `valid` flag because there is no object to inspect. An unknown kind raises a `TypeError`.
 
 ## Examples
 
 ### Basic Examples
 
 ```ts
-PointProcessParameterAssumptions(PoissonPointProcess(1));
-// => { kind: 'PoissonPointProcess', conditions: ['mu > 0', 'd is a positive integer'], valid: true }
+const rule = PointProcessParameterAssumptions(PoissonPointProcess(1));
+rule.valid; // => true
+rule.conditions; // => ['mu > 0', 'd is a positive integer']
+```
+
+### Applications
+
+Check an intensity and dimension before constructing a process. The intensity must be strictly positive.
+
+```ts
+const rule = PointProcessParameterAssumptions('PoissonPointProcess');
+rule.check({ mu: 2, d: 3 }); // => true
+rule.check({ mu: 0, d: 3 }); // => false
 ```
 
 ## See Also

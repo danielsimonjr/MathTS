@@ -24,10 +24,6 @@ Return the Hermite normal form of an integer matrix.
 - `HermiteReduce(A)` returns the row Hermite normal form `H` with `U·A = H` for a unimodular `U`; see [`HermiteDecomposition`](HermiteDecomposition.md) for the transformation itself.
 - Integer input required; exact big-int arithmetic keeps every entry a `bigint`.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

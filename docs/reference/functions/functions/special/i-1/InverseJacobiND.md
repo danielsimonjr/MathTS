@@ -21,12 +21,22 @@ Inverse Jacobi elliptic function `nd^-1(v | m)`.
 
 ## Details
 
-- Wolfram `InverseJacobiND`.
+- The result solves `1 / dn(u, m) = v`. The parameter is `m = k²`. Because the forward function is periodic, the inverse selects one branch and can return a complex value.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 InverseJacobiND(0.5, 0.3).re; // => 0
+```
+
+### Properties and Relations
+
+Recover an argument on the principal branch.
+
+```ts
+InverseJacobiND(jacobiND(0.5, 0.3), 0.3); // => 0.5
 ```
 
 ## See Also

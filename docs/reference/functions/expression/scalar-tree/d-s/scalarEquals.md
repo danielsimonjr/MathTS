@@ -30,8 +30,7 @@ Structural equality of two scalar trees, through their canonical keys.
 
 ```ts
 const b = createScalarBuilder();
-scalarEquals(b.op('*', [b.symbol('a'), b.symbol('a')]), b.op('^', [b.symbol('a'), b.number(2)]));
-// => true
+scalarEquals(b.op('*', [b.symbol('a'), b.symbol('a')]), b.op('^', [b.symbol('a'), b.number(2)])); // => true
 scalarEquals(b.symbol('a'), b.symbol('b')); // => false
 ```
 

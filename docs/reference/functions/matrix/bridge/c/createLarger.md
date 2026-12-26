@@ -28,6 +28,8 @@ Factory that creates the `larger` typed function (strict greater-than test).
 ### Basic Examples
 
 ```ts
+const config = { relTol: 1e-12, absTol: 1e-15 };
+const larger = createLarger({ typed, config, bignumber, matrix, DenseMatrix, SparseMatrix });
 larger(6, 1); // => true
 larger(2, 3); // => false
 ```

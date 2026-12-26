@@ -33,7 +33,7 @@ Subtracts `b` from `a` component-wise, in 3-D, with an out-first kernel signatur
 vec3Sub([0, 0, 0], [1, 2, 3], [1, 1, 1]); // => [0, 1, 2]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const a = [1, 2, 3];

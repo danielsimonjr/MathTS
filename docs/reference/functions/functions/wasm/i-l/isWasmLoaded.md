@@ -29,8 +29,13 @@ Whether the AssemblyScript WASM module is loaded.
 
 ### Basic Examples
 
+The readiness flag agrees with the result of a completed load, including a retry.
+
 ```ts
-isWasmLoaded(); // => false
+const first = await loadWasm();
+const second = await loadWasm();
+isWasmLoaded() === second; // => true
+!first || second; // => true
 ```
 
 ## See Also

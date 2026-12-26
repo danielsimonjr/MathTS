@@ -34,6 +34,15 @@ normalDist(0, 1).cdf(0); // => 0.5
 normalDist(0, 1).mean; // => 0
 ```
 
+### Applications
+
+Assume fill weights are normal with mean 500 g and standard deviation 2 g. The probability of a package weighing between 498 g and 502 g is the difference of the two cumulative probabilities.
+
+```ts
+const fill = normalDist(500, 2);
+fill.cdf(502) - fill.cdf(498); // => 0.6826894921370859
+```
+
 ## See Also
 
 [`logNormalDist`](../k-l/logNormalDist.md), [`halfNormalDist`](../h-j/halfNormalDist.md), [`truncatedNormalDist`](../t-v/truncatedNormalDist.md), and [`skewNormalDist`](../s/skewNormalDist.md).

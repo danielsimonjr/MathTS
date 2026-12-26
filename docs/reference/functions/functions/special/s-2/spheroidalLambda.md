@@ -25,6 +25,8 @@ Angular characteristic value `lambda_mn(c)` of the prolate spheroidal equation.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 spheroidalLambda(0, 0, 1); // => 0.31900005514689267
 ```

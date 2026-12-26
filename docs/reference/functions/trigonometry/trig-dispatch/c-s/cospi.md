@@ -43,7 +43,7 @@ cospi(0); // => 1
 cospi(1); // => -1
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 cospi(0.5); // => 0

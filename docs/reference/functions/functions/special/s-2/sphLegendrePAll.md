@@ -27,6 +27,8 @@ All spherical Legendre functions of degrees `0..n` and orders `0..m, -m..-1`, wi
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 sphLegendrePAll(1, 1, Math.PI / 2, 0)[0][0]; // => 0.28209479177387814
 sphLegendrePAll(1, 1, Math.PI / 2, 1)[1][1][1]; // => -2.115541521371041e-17

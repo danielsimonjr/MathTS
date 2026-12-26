@@ -23,10 +23,6 @@ Build the `n × n` Wilkinson W+ test matrix.
 
 - `wilkinson(n)` returns the symmetric tridiagonal matrix with diagonal `|mid - i|` (`mid = (n-1)/2`) and off-diagonal `1`s — the classic paired-eigenvalue test of Wilkinson (`W21+` for `n = 21`).
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

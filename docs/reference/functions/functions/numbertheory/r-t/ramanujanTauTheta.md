@@ -34,7 +34,7 @@ ramanujanTauTheta(0); // => 0
 ramanujanTauTheta(5); // => -0.09796566631114878
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 ramanujanTauTheta(-5) === -ramanujanTauTheta(5); // => true

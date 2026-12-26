@@ -26,10 +26,6 @@ Parse a scale expression exactly.
 - Names resolve through `resolve`; the default resolver accepts none, so an unknown name throws — `readUnitScale` supplies the `NAMED_SCALES` resolver.
 - Whitespace between tokens is ignored, and an unparseable expression throws a `RangeError` naming the text.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

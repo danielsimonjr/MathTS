@@ -34,7 +34,7 @@ kochCurve(1).length; // => 5
 kochCurve(0).length; // => 2
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 kochCurve(2).length - kochCurve(1).length; // => 12

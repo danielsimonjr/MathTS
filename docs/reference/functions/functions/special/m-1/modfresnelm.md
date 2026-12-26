@@ -25,6 +25,8 @@ Modified Fresnel integrals with the negative sign: `[F-(x), K-(x)]`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 modfresnelm(0)[0].re; // => 0.6266570686577502
 modfresnelm(0)[0].im; // => -0.6266570686577502

@@ -26,7 +26,7 @@ Rank-revealing QR with Businger-Golub column pivoting: `A[:, P] = Q · R`.
 
 ## Examples
 
-Basic Examples
+### Basic Examples
 
 ```ts
 const r = qrPivoted(

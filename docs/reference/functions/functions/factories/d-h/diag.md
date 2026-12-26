@@ -8,11 +8,21 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-diag(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-diag(...args: unknown[]): unknown
+```text
+diag(Array)
+diag(Array, number)
+diag(Array, BigNumber)
+diag(Array, string)
+diag(Array, number, string)
+diag(Array, BigNumber, string)
+diag(Matrix)
+diag(Matrix, number)
+diag(Matrix, BigNumber)
+diag(Matrix, string)
+diag(Matrix, number, string)
+diag(Matrix, BigNumber, string)
 ```
 
 **See Also:** [`count`](../a-c/count.md) · [`det`](det.md) · [`identity`](../i-l/identity.md) · [`kron`](../i-l/kron.md) · [`matrixFromColumns`](../m-r/matrixFromColumns.md) · [`matrixFromFunction`](../m-r/matrixFromFunction.md) · [`matrixFromRows`](../m-r/matrixFromRows.md) · [`ones`](../m-r/ones.md)

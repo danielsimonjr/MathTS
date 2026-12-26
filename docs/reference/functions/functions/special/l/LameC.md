@@ -25,6 +25,8 @@ Lame function `Ec_nu^j(z, m)` of order `j`, even about `z = K(m)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 LameC(2, 0, 0.5, 0.5); // => 0.8454651764124202
 ```

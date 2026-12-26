@@ -41,7 +41,7 @@ bunchKaufman([
 ]).D; // => [[4, 0], [0, 2]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 typeof bunchKaufman([

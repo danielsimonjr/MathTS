@@ -44,7 +44,7 @@ generalizedEig(
 ).values; // => [1, 3]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 The paired form exposes the vectors:
 

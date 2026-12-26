@@ -25,6 +25,8 @@ First `nt` complex zeros of the Fresnel cosine integral `C` in the first quadran
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 fresnelcZeros(1)[0].re; // => 1.743667486182003
 ```

@@ -22,7 +22,7 @@ Log survival probability `log P(X > x)` (the SciPy `logccdf` name).
 
 ## Details
 
-- `logccdf(dist, x)` is the survival function in the log space.
+- Use the natural log of the upper tail to combine independent exceedance probabilities by addition. A direct log-tail calculation can stay finite after the CDF has rounded to 1.
 
 ## Examples
 

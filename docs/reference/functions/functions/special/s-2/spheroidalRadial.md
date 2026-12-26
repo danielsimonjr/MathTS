@@ -25,6 +25,8 @@ Continuation of the angular function `S_mn(c, x)` to `x >= 1`, satisfying the ra
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 spheroidalRadial(0, 0, 1, 1.5); // => 0.6786954773816843
 ```

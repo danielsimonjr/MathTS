@@ -45,7 +45,7 @@ logaddexp2(1, 2); // => 2.584962500721156
 logaddexp2([0, 1], [0, 1]); // => [1, 2]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 logaddexp2(3, 3) === 4; // => true

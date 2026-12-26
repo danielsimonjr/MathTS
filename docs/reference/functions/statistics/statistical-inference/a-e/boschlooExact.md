@@ -33,8 +33,7 @@ const r = boschlooExact([
   [8, 2],
   [1, 5],
 ]);
-[Math.round(r.statistic * 1e12) / 1e12, Math.round(r.pValue * 1e12) / 1e12];
-// => [0.024475524476, 0.024384872264]
+[Math.round(r.statistic * 1e12) / 1e12, Math.round(r.pValue * 1e12) / 1e12]; // => [0.024475524476, 0.024384872264]
 ```
 
 ## See Also

@@ -40,7 +40,7 @@ const cos = createCos({ typed });
 cos(Math.PI / 3); // => 0.5000000000000001
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const cos = createCos({ typed });

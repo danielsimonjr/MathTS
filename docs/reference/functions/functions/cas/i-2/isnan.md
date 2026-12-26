@@ -19,11 +19,11 @@ isnan(x: unknown): unknown
 **See Also:** [`all`](../a-1/all.md) · [`any`](../a-1/any.md) · [`colon`](../c-1/colon.md) · [`eq`](../e/eq.md) · [`ge`](../g-h/ge.md) · [`gt`](../g-h/gt.md) · [`isequaln`](isequaln.md) · [`isfinite`](isfinite.md)
 <!-- END GENERATED -->
 
-NaN-ness of numeric entries.
+Test numeric entries for `NaN`.
 
 ## Details
 
-- `isnan(x)` is true for entries that are NaN; arrays map elementwise.
+- The scalar result is a boolean. For an array, each entry becomes a boolean at the same position. Infinite values give `false`.
 
 ## Examples
 
@@ -31,6 +31,14 @@ NaN-ness of numeric entries.
 
 ```ts
 isnan(NaN); // => true
+```
+
+### Scope
+
+Locate missing numeric entries without flagging infinities.
+
+```ts
+isnan([0, NaN, Infinity]); // => [false, true, false]
 ```
 
 ## See Also

@@ -17,13 +17,13 @@ CosineDistance(u: ScientificVector, v: ScientificVector): number
 **See Also:** [`BrayCurtisDistance`](BrayCurtisDistance.md) · [`CanberraDistance`](CanberraDistance.md) · [`CorrelationDistance`](CorrelationDistance.md)
 <!-- END GENERATED -->
 
-Cosine distance: `1 − `cosine similarity of the two vectors.
+Compute the cosine distance `1 − (u · v) / (‖u‖ ‖v‖)` between two vectors.
 
 ## Details
 
-- Matches `scipy.spatial.distance.cosine` and Mathematica `CosineDistance`.
+- Supply two nonempty vectors of equal length. An empty vector or a length mismatch raises a `RangeError`.
 - The cosine is clamped to `[-1, 1]` before the `1 −` step; the result lies in `[0, 2]`.
-- A zero-norm vector has no direction: the result is `NaN`. A NaN component short-circuits to `NaN`.
+- A zero norm or a `NaN` entry gives `NaN`. For extreme magnitudes, first rescale each vector by a positive factor to keep the squared norms and their product within range.
 
 ## Examples
 
@@ -49,6 +49,14 @@ Positively parallel vectors give distance `0`.
 
 ```ts
 CosineDistance([0, 0], [1, 1]); // => NaN
+```
+
+### Properties and Relations
+
+Reversing the direction of one vector gives the largest possible distance, regardless of the difference in lengths.
+
+```ts
+CosineDistance([1, 2], [-3, -6]); // => 2
 ```
 
 ## See Also

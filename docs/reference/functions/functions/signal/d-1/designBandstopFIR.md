@@ -27,8 +27,13 @@ Bandstop FIR filter by the MATLAB one-call design.
 
 ### Basic Examples
 
+The center of the band is at 0.3 times Nyquist. Evaluate the response around the middle tap to check that this frequency has gain below 0.01.
+
 ```ts
-designBandstopFIR({ cutoffFrequency: [0.2, 0.4] }).length; // => 51
+const taps = designBandstopFIR({ cutoffFrequency: [0.2, 0.4] });
+const middle = (taps.length - 1) / 2;
+const gain = taps.reduce((sum, t, i) => sum + t * Math.cos(0.3 * Math.PI * (i - middle)), 0);
+Math.abs(gain) < 0.01; // => true
 ```
 
 ## See Also

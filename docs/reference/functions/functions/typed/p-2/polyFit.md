@@ -25,21 +25,27 @@ polyFit(xs: unknown, ys: unknown, degree: number, options: Record<string, unknow
 **See Also:** [`chebyshevFit`](../c-2/chebyshevFit.md) · [`cubicSpline`](../c-4/cubicSpline.md) · [`hermiteInterp`](../h-2/hermiteInterp.md) · [`lagrangeInterp`](../l-1/lagrangeInterp.md) · [`legendreFit`](../l-2/legendreFit.md) · [`linearInterp`](../l-3/linearInterp.md) · [`newtonInterp`](../n-1/newtonInterp.md) · [`pchipInterp`](../p-1/pchipInterp.md)
 <!-- END GENERATED -->
 
-Least-squares polynomial fit returning ascending coefficients (`numpy.polyfit`).
+Fit a polynomial by least squares.
 
 ## Details
 
-- `xs`, `ys` — Sample abscissae and values.
-- [`degree`](../d-1/degree.md) — Polynomial degree.
+- `polyFit(x, y, degree)` fits the paired samples `(x[i], y[i])`. The default coefficient order begins with the constant term. For a line the result is `[intercept, slope]`.
+- Use `{ order: 'descending' }` for the highest-power-first order used by MATLAB and NumPy’s `polyfit`.
 
 ## Examples
 
 ### Basic Examples
 
 ```ts
-polyfit([0, 1, 2], [1, 3, 5], 1); // => [1.0000000000000002, 1.9999999999999991]
+polyFit([0, 1, 2], [1, 3, 5], 1); // => [1, 2]
+```
+
+### Options
+
+```ts
+polyFit([0, 1, 2], [1, 3, 5], 1, { order: 'descending' }); // => [2, 1]
 ```
 
 ## See Also
 
-[`polyFit`](polyFit.md) is the camelCase surface with options.
+[`polyfit`](polyfit-2.md) also accepts a coefficient order.

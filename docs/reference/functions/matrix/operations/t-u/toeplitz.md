@@ -28,10 +28,6 @@ Build a Toeplitz matrix from column (and optionally row) vectors.
 - `toeplitz(c, r?)` returns the `m × n` matrix with `c[i - j]` below the diagonal and `r[j - i]` above it; omitting `r` mirrors `c` (Hermitian for complex, `r[0]` ignored as the corner takes `c[0]`).
 - Real inputs give a real matrix; matrix-class inputs (`DenseMatrix`, sparse, boxed) return the same container class when both inputs carry no complex values.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

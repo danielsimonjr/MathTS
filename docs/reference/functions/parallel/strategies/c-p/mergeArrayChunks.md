@@ -31,3 +31,14 @@ The function flattens one level. Restore the original chunk order first when wor
 mergeArrayChunks([[1], [], [2, 3]]); // => [1,2,3]
 mergeArrayChunks([]); // => []
 ```
+
+### Possible Issues
+
+Merging a single chunk returns that same object. Call `slice()` on the result to get an independent copy.
+
+```ts
+const part = [3, 4];
+const merged = mergeArrayChunks([part]);
+merged === part; // => true
+merged.slice() === part; // => false
+```

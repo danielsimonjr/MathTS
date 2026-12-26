@@ -21,7 +21,7 @@ Noncentral t density: `nctpdf(x, nu, delta)`.
 
 ## Details
 
-- `delta` shifts the law away from symmetry.
+- The signed noncentrality `delta` shifts the normal numerator before division by a random scale. Changing its sign reflects the density about zero.
 
 ## Examples
 

@@ -25,6 +25,8 @@ Derivative `d/dx ce_n(x, q)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 mathieuCePrime(0, 1, 0.5); // => 0.44815428144199443
 ```

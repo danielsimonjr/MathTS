@@ -29,8 +29,14 @@ Standard deviation of all elements of a matrix.
 ### Basic Examples
 
 ```ts
-// const s = await parallelMatrixStd(parallelMatrix([[2, 4]]));
-// s; // 1
+await initializeParallelMatrix();
+let result;
+try {
+  result = await parallelMatrixStd(parallelMatrix([[2, 4]]));
+} finally {
+  await terminateParallelMatrix();
+}
+result; // => 1
 ```
 
 ## See Also

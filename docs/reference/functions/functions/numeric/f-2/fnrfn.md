@@ -34,7 +34,7 @@ Split both intervals at their midpoints, same function, more pieces:
 fnrfn(csapi([0, 1, 2], [0, 1, 4]), [0.5, 1.5]).breaks; // => [0, 0.5, 1, 1.5, 2]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 Refinement keeps the values exact:
 

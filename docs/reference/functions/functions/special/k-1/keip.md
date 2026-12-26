@@ -25,6 +25,8 @@ Derivative `kei'(x)` of order 0.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 keip(1); // => 0.3523699133361705
 ```

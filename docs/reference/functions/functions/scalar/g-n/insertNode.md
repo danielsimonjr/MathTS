@@ -45,7 +45,7 @@ const out = insertNode(b.op('+', [b.symbol('x'), b.number(2)]), createSeededRng(
 scalarToEquationString(out); // => '(x + (2 + 1))'
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const g = {

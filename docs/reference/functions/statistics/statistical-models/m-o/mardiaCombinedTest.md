@@ -34,8 +34,7 @@ const r = mardiaCombinedTest([
   [3, 3],
   [4, 4],
 ]);
-[Math.round(r.statistic * 1e12) / 1e12, Math.round(r.pValue * 1e12) / 1e12];
-// => [2.5281, 0.772257336873]
+[Math.round(r.statistic * 1e12) / 1e12, Math.round(r.pValue * 1e12) / 1e12]; // => [2.5281, 0.772257336873]
 ```
 
 ## See Also

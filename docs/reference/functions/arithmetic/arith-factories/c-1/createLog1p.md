@@ -31,6 +31,8 @@ Factory that creates the `log1p` typed function.
 ```ts
 const log1p = createLog1p({ typed, config: config(), divideScalar, log, Complex });
 log1p(2.5); // => 1.252762968495368
+Math.log(1 + 1e-16); // => 0
+log1p(1e-16) > 0; // => true
 ```
 
 ### Scope
@@ -40,7 +42,7 @@ const log1p = createLog1p({ typed, config: config(), divideScalar, log, Complex 
 log1p([0, 1]); // => [0, 0.6931471805599453]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const log1p = createLog1p({ typed, config: config(), divideScalar, log, Complex });

@@ -23,7 +23,7 @@ Convert magnitude to decibels: `20 log10(mag)`.
 
 ## Details
 
-- A scalar returns a scalar and an array returns an array of the same shape.
+- A single number gives a number. A flat array of numbers or a `Float64Array` gives a plain `number[]` with one entry per input.
 - A magnitude of zero gives `-Infinity`, and a negative magnitude gives `NaN`, as in MATLAB.
 - [`db2mag`](../d/db2mag.md) is the inverse conversion.
 
@@ -33,6 +33,14 @@ Convert magnitude to decibels: `20 log10(mag)`.
 
 ```ts
 mag2db(10); // => 20
+```
+
+### Possible Issues
+
+A zero magnitude corresponds to complete attenuation. Negative values lie outside the real logarithm’s domain.
+
+```ts
+mag2db([0, -1, 1]); // => [-Infinity, NaN, 0]
 ```
 
 ## See Also

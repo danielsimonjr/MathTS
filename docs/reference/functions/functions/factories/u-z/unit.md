@@ -8,11 +8,24 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-unit(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-unit(...args: unknown[]): unknown
+```text
+unit(Unit)
+unit(string)
+unit(number, string)
+unit(number, Unit)
+unit(BigNumber, string)
+unit(BigNumber, Unit)
+unit(Fraction, string)
+unit(Fraction, Unit)
+unit(Complex, string)
+unit(Complex, Unit)
+unit(number)
+unit(BigNumber)
+unit(Fraction)
+unit(Array)
+unit(Matrix)
 ```
 
 **See Also:** [`ifft`](../i-l/ifft.md)
@@ -38,4 +51,4 @@ unit('m').toString(); // => "m"
 
 ## See Also
 
-[`splitUnit`](../s-t/splitUnit.md) divides one unit across parts, and [`unit`](unit.md) conversions ([`to`](../../typed/t-1/to.md), `in`) live in the unit registry.
+[`splitUnit`](../s-t/splitUnit.md) splits a quantity into parts. [`to`](../../typed/t-1/to.md) converts it to another unit.

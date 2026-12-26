@@ -29,7 +29,7 @@ Exponentially scaled modified Bessel of the second kind (SciPy [`kve`](../../spe
 
 ## Details
 
-- `v`, `x` — Order and argument.
+- The factor `exp(x)` offsets the exponential decay of `Kᵥ(x)`. Use this form for large positive arguments to avoid underflow.
 
 ## Examples
 

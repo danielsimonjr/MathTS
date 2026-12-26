@@ -21,12 +21,22 @@ Inverse Jacobi elliptic function `dc^-1(v | m)`.
 
 ## Details
 
-- Wolfram `InverseJacobiDC`.
+- The result solves `dn(u, m) / cn(u, m) = v`. The parameter is `m = k²`. Because the forward function is periodic, the inverse selects one branch and can return a complex value.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 InverseJacobiDC(0.5, 0.3).re; // => 0.49669710813845547
+```
+
+### Properties and Relations
+
+Recover an argument on the principal branch.
+
+```ts
+InverseJacobiDC(jacobiDC(0.5, 0.3), 0.3); // => 0.5
 ```
 
 ## See Also

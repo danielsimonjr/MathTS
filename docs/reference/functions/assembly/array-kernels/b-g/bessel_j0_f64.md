@@ -21,7 +21,7 @@ Bessel function `J_0` over an array.
 
 ## Details
 
-- `bessel_j0_f64(xs)` returns a fresh `Float64Array` with `J_0(x)` for every element: the ascending series to `4`, the Steed continued fraction to `17`, and the Hankel asymptotic expansion above, with the optimal-truncation guard of the file header.
+- `bessel_j0_f64(xs)` returns a fresh `Float64Array` with `J_0(x)` for every element: the ascending series to `4`, the Steed continued fraction to `17`, and the Hankel asymptotic expansion above, stopping the asymptotic series near its smallest term.
 - `J_0` is even, so the sign of the input does not enter.
 
 ## Examples

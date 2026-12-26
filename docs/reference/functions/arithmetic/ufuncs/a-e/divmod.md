@@ -29,7 +29,7 @@ Return the floored quotient and remainder of two values.
 ## Details
 
 - `divmod(x1, x2)` returns `[q, r]` with `x1 = q * x2 + r`.
-- The remainder has the sign of `x2`, and the quotient is floored.
+- For a nonzero divisor, a nonzero remainder has the sign of `x2`. The quotient rounds toward negative infinity.
 - `bigint` and `Fraction` division by zero throws `RangeError`; collections broadcast element-wise.
 
 ## Examples
@@ -47,10 +47,19 @@ divmod(7, -2); // => [-4, -1]
 divmod([7, -7], 2); // => [[3, -4], [1, 1]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 divmod(-7n, 2n); // => [-4n, 1n]
+```
+
+### Applications
+
+```ts
+const [week, day] = divmod(-1, 7);
+week; // => -1
+day; // => 6
+7 * week + day; // => -1
 ```
 
 ## See Also

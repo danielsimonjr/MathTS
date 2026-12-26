@@ -33,7 +33,7 @@ Trimmed mean over the values inside explicit `[lower, upper]` limits (`scipy.sta
 tmean([1, 2, 3, 4, 5], [2, 4]); // => 3
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 `tmean` filters by value bounds; [`trimmedMean`](trimmedMean.md) drops a tail proportion instead.
 

@@ -41,7 +41,7 @@ rootOfUnityQ(-1); // => true
 rootOfUnityQ(2); // => false
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 rootOfUnityQ(algebraicNumber([1, 1, 1])); // => true

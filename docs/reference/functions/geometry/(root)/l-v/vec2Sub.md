@@ -33,7 +33,7 @@ Subtracts `b` from `a` component-wise, in 2-D, with an out-first kernel signatur
 vec2Sub([0, 0], [5, 7], [2, 3]); // => [3, 4]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const restored = vec2Sub([0, 0], vec2Add([0, 0], [5, 7], [2, 3]), [2, 3]);

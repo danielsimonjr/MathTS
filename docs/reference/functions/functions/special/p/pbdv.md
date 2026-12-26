@@ -25,6 +25,8 @@ Parabolic cylinder function `D_v(x)` with its derivative.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 pbdv(0.5, 1)[0]; // => 0.8422032440698394
 pbdv(0.5, 1)[1]; // => -0.09456560868523882

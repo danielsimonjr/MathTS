@@ -27,6 +27,8 @@ Complete elliptic integral of the second kind in Carlson's form, `RE(x, y) = 4/p
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 carlsonRE(1, 1); // => 0.9999999999999999
 ```

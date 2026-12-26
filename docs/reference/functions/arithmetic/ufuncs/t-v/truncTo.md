@@ -49,7 +49,7 @@ truncTo(-5.7, 0.5); // => -5.5
 truncTo([-1.8, 1.8], 1); // => [-1, 1]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 truncTo(5.7) === Math.trunc(5.7); // => true

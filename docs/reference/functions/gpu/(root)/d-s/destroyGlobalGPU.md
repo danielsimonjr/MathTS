@@ -25,10 +25,6 @@ Drops the process-wide GPU context and releases its device.
 - A fresh context again stands at `status 'uninitialized'`, so after this call every initialize call re-runs the full detection path.
 - The call is safe when no context exists: there is nothing to destroy and nothing recorded.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

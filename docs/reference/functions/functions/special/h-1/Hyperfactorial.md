@@ -25,6 +25,8 @@ The hyperfactorial `H(z)`, continued off the non-negative integers.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 Hyperfactorial(3); // => 108
 Hyperfactorial(4); // => 27648

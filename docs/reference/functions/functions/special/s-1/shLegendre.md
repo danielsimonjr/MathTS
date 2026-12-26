@@ -25,6 +25,8 @@ Shifted Legendre polynomial `P_n(2x - 1)` as a `Poly1d`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 shLegendre(2).coeffs; // => [6, -6, 1]
 ```

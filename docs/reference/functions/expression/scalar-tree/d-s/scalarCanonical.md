@@ -31,12 +31,9 @@ Canonical form of a scalar tree: only `+`, `*` and `^` remain.
 
 ```ts
 const b = createScalarBuilder();
-scalarCanonicalKey(scalarCanonical(b.op('-', [b.symbol('a'), b.number(2)])));
-// => '{"k":"+","a":[{"k":"n","v":"-2"},{"k":"s","v":"a"}]}'
-scalarCanonicalKey(scalarCanonical(b.op('/', [b.symbol('q'), b.symbol('r')])));
-// => '{"k":"*","a":[{"k":"^","b":{"k":"s","v":"r"},"e":{"k":"n","v":"-1"}},{"k":"s","v":"q"}]}'
-scalarCanonicalKey(scalarCanonical(b.op('-', [b.symbol('a'), b.symbol('a')])));
-// => '{"k":"+","a":[{"k":"*","a":[{"k":"n","v":"-1"},{"k":"s","v":"a"}]},{"k":"s","v":"a"}]}'
+scalarCanonicalKey(scalarCanonical(b.op('-', [b.symbol('a'), b.number(2)]))); // => '{"k":"+","a":[{"k":"n","v":"-2"},{"k":"s","v":"a"}]}'
+scalarCanonicalKey(scalarCanonical(b.op('/', [b.symbol('q'), b.symbol('r')]))); // => '{"k":"*","a":[{"k":"^","b":{"k":"s","v":"r"},"e":{"k":"n","v":"-1"}},{"k":"s","v":"q"}]}'
+scalarCanonicalKey(scalarCanonical(b.op('-', [b.symbol('a'), b.symbol('a')]))); // => '{"k":"+","a":[{"k":"*","a":[{"k":"n","v":"-1"},{"k":"s","v":"a"}]},{"k":"s","v":"a"}]}'
 ```
 
 ## See Also

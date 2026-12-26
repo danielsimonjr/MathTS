@@ -21,7 +21,7 @@ Airy function of the first kind over an array.
 
 ## Details
 
-- `airy_ai_f64(xs)` returns a fresh `Float64Array` with `Ai(x)` for every element: the convergent power series at small magnitude and the asymptotic expansion above the switch magnitude, with the optimal-truncation guard of the file header.
+- `airy_ai_f64(xs)` returns a fresh `Float64Array` with `Ai(x)` for every element: the convergent power series at small magnitude and the asymptotic expansion above the switch magnitude, stopping the asymptotic series near its smallest term.
 - `Ai(0)` gives the constant `0.3550280538878172`, and large negative inputs keep the oscillatory form.
 
 ## Examples

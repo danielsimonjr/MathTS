@@ -47,7 +47,7 @@ interp2(
 ); // => 2
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 Matrix queries keep the matrix shape:
 

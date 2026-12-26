@@ -26,10 +26,6 @@ A Box–Muller normal pair from two uniforms.
 - The transform is the classical Box–Muller: `sqrt(-2 ln u1) * cos(2π u2)` and its sine twin, independent N(0, 1) samples when the inputs are uniform.
 - The `normal()` method of a seeded stream (`createSeededRng`) consumes this transform over its own uniform draws and caches the second sample of each pair.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

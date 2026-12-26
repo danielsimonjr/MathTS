@@ -33,7 +33,7 @@ Bayesian optimization of an expensive objective over a box (Mathematica-style).
 Minimize the parabola `x0^2 + x1^2` over the box `[-2, 2]^2`:
 
 ```ts
-const r = bayesianMinimization(
+const r = BayesianMinimization(
   (x) => x[0] * x[0] + x[1] * x[1],
   [
     [-2, 2],
@@ -48,7 +48,7 @@ r.minimumValue; // => 0.001666825236254634
 The surrogate predicts mean and uncertainty at any query point:
 
 ```ts
-const r = bayesianMinimization(
+const r = BayesianMinimization(
   (x) => x[0] * x[0] + x[1] * x[1],
   [
     [-2, 2],
@@ -57,6 +57,19 @@ const r = bayesianMinimization(
   { initialPoints: 5, maxIterations: 2, seed: 1 }
 );
 r.predictor([0, 0]).mean; // => 0.010144259048146864
+```
+
+### Options
+
+Budget five objective evaluations by combining three initial samples with two search iterations.
+
+```ts
+const fit = BayesianMinimization((x) => x[0] ** 2, [[-1, 1]], {
+  initialPoints: 3,
+  maxIterations: 2,
+  seed: 1,
+});
+fit.evaluationValues.length; // => 5
 ```
 
 ## See Also

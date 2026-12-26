@@ -23,10 +23,6 @@ Infinity norm of a vector or matrix.
 
 - `normi(x)` returns the maximum absolute entry for a vector and the maximum absolute row sum for a matrix; a `Unit` input keeps its unit.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

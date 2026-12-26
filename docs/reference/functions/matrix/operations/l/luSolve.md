@@ -26,7 +26,7 @@ Solve `A x = b` from the LU factors of `lu`.
 
 ## Examples
 
-Basic Examples
+### Basic Examples
 
 ```ts
 (() => {

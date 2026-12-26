@@ -24,10 +24,6 @@ Fraction of stored nonzero entries in a sparse matrix.
 - `density(A)` returns `nnz(A) / (rows · cols)`; a `DenseMatrix` input counts its nonzero entries directly, a sparse input its stored structure.
 - An empty matrix returns `0`.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

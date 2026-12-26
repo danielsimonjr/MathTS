@@ -36,7 +36,7 @@ With seed 1 and the uniform distribution.
 getnoise([[1, 2, 3, 4]], 4, { seed: 1, distribution: 'uniform' }); // => [[0.24607762781744982,-0.9629481352664335,0.053150964333792246,0.9315511928473799]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 A zero-variance image (all equal pixels) yields an all-zero noise array.
 

@@ -33,7 +33,7 @@ YCbCr to RGB, the exact inverse of [`rgbToYcbcr`](../r/rgbToYcbcr.md) (Mathcad `
 ycbcrToRgb(rgbToYcbcr([0.2, 0.55, 0.9])); // => [0.2,0.55,0.9]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 The full-range white `[1, 0.5, 0.5]` returns to `[1, 1, 1]`.
 

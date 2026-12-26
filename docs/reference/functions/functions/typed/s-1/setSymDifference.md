@@ -21,7 +21,7 @@ Multiset symmetric difference of two arrays.
 
 ## Details
 
-- `a`, `b` — Two arrays; elements kept in exactly one of them.
+- Matching occurrences cancel in pairs. Each value appears as many times as the absolute difference between its two occurrence counts.
 
 ## Examples
 
@@ -29,6 +29,12 @@ Multiset symmetric difference of two arrays.
 
 ```ts
 setSymDifference([1, 2], [2, 3]); // => [1, 3]
+```
+
+### Scope
+
+```ts
+setSymDifference([1, 1, 1, 2], [1, 2, 2]); // => [1, 1, 2]
 ```
 
 ## See Also

@@ -46,4 +46,4 @@ filterNaN([
 
 ## See Also
 
-[`markNaN`](../m/markNaN.md) flags the positions, [`matchNaN`](../m/matchNaN.md) lists them, and [`excludedata`(../e/excludedata.md) drops points by a rule.
+[`markNaN`](../m/markNaN.md) flags the positions, [`matchNaN`](../m/matchNaN.md) lists them, and [`excludedata`](../e/excludedata.md) drops points by a rule.

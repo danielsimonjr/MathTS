@@ -24,10 +24,6 @@ Build the `n × n` magic square with equal row, column, and diagonal sums.
 - `magic(n)` builds the classic magic square: the Siamese construction for odd orders, the Strachey scheme for singly even, and complement pairs for doubly even orders. The row, column, and both diagonal sums are equal (`n·(n²+1)/2`).
 - The 2 × 2 case is the special rotation `[[1, 3], [4, 2]]` (rows and columns still sum, diagonals do not).
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

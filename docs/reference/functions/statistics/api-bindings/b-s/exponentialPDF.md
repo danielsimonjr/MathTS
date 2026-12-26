@@ -23,7 +23,7 @@ Exponential density `PDF(x; lambda) = lambda * exp(-lambda * x)` for `x >= 0`.
 
 ## Details
 
-- `lambda` is the rate (positive); a Float64Array maps element-wise.
+- The positive rate `lambda` is the reciprocal of the mean waiting time. The density is highest at zero, where it equals `lambda`. A `Float64Array` maps elementwise.
 
 ## Examples
 

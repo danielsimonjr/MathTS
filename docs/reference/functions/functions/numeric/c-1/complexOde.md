@@ -33,11 +33,10 @@ Integrate `dz/dt = i` from `z(0) = 1` to `t = 1`, which lands on `1 + i`:
 
 ```ts
 const iv = complexOde((t, z) => [new Complex(0, 1)]).setInitialValue([new Complex(1, 0)]);
-iv.integrate(1).map((c) => [c.re, c.im]);
-// => [[1, 1]]
+iv.integrate(1).map((c) => [c.re, c.im]); // => [[1, 1]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 The stateful handle reports its current state:
 
@@ -49,4 +48,4 @@ iv.integrate(0.5).map((c) => +c.im.toFixed(9)); // => [0.5]
 
 ## See Also
 
-[`solveIvp`(../s-2/solveIvp.md) integrates real systems, and [`odeint`](../o/odeint.md) exposes the SciPy LSODA form of the same engine.
+[`solveIvp`](../s-2/solveIvp.md) integrates real systems, and [`odeint`](../o/odeint.md) exposes the SciPy LSODA form of the same engine.

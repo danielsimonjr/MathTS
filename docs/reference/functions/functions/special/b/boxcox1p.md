@@ -28,6 +28,8 @@ Elementwise Box-Cox transform of `1 + x`, accurate for `x` near 0.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 boxcox1p(1e-12, 0.5); // => 9.9999999999975e-13
 boxcox1p(1, 0); // => 0.6931471805599453

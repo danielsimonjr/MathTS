@@ -34,7 +34,7 @@ isPrimePower(27); // => {"p":3,"k":3}
 isPrimePower(12); // => null
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 isPrimePower(7); // => {"p":7,"k":1}

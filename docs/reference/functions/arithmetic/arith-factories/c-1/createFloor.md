@@ -41,7 +41,7 @@ const floor = createFloor({ typed, config: config(), round, matrix, isZero, zero
 floor([3.2, 3.8, -4.7]); // => [3, 3, -5]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const floor = createFloor({ typed, config: config(), round, matrix, isZero, zeros, DenseMatrix });

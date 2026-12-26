@@ -25,10 +25,6 @@ Compute the Jordan form `A = P·J·P⁻¹` of a square matrix.
 - The clustering is defective-aware: the tolerance scales with the perturbation `O(eps^(1/m))` of a multiplicity-`m` block, clusters refine to their arithmetic mean, and integer-entry matrices snap eigenvalues to exact integers when `A - λ·I` loses rank.
 - The input must be square and finite.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

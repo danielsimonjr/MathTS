@@ -39,6 +39,16 @@ permutationList([1, 2, 0]); // => [1, 2, 0]
 permutationList(cycles([[0, 2]])); // => [2, 1, 0]
 ```
 
+### Properties and Relations
+
+Cycle notation drops trailing fixed points. Supply the original length to restore them.
+
+```ts
+const swap = permutationCycles([1, 0, 2]);
+permutationList(swap); // => [1, 0]
+permutationList(swap, 3); // => [1, 0, 2]
+```
+
 ## See Also
 
 [`permutationCycles`](permutationCycles.md) for the inverse conversion and [`permutationListQ`](permutationListQ.md) for validation.

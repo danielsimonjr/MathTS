@@ -25,10 +25,6 @@ Report whether typed-function WASM dispatch is active.
 - The check reads typed-function's own `isWasmEnabled` when it exists and the tracked state of `initTypedWasm` otherwise, so the answer reflects the live engine state.
 - WASM dispatch is opt-in: the value is `false` until something calls `initTypedWasm` successfully, and dispatch then stays on the pure JavaScript path.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

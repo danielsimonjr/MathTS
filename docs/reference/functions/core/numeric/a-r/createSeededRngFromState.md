@@ -26,10 +26,6 @@ Rebuild a seeded stream from a state snapshot.
 - The snapshot's `seed` is fixed: `restore` on the rebuilt stream still refuses a snapshot of a different seed.
 - The state fields are validated strictly — a non-plain object, a wrong version, a non-int32 field or a non-finite spare throws, before a stream exists.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

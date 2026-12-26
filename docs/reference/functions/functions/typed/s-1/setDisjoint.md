@@ -21,7 +21,7 @@ Whether two multisets share no element.
 
 ## Details
 
-- `a`, `b` — Two arrays.
+- A single shared value makes the test false regardless of multiplicity. The empty multiset is disjoint from every multiset.
 
 ## Examples
 
@@ -30,6 +30,12 @@ Whether two multisets share no element.
 ```ts
 setDisjoint([1, 2], [3]); // => true
 setDisjoint([1, 2], [2, 3]); // => false
+```
+
+### Scope
+
+```ts
+setDisjoint([], [1, 1]); // => true
 ```
 
 ## See Also

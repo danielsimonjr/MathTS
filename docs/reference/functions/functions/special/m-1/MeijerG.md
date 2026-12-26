@@ -26,6 +26,8 @@ Alias for `meijerG` (Mathematica name).
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 MeijerG([[], []], [[0], []], 2); // => 0.1353352832366128
 ```

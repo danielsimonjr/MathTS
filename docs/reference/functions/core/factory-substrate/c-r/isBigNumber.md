@@ -22,7 +22,7 @@ Test whether a value is a `BigNumber`.
 ## Details
 
 - True when the value and its constructor prototype both carry `isBigNumber === true`, or when its constructor's `isDecimal` predicate accepts it.
-- A plain object with the flag but without the prototype flag returns `false`, so fake instances cannot pass.
+- The instance flag alone is insufficient. This is a structural check and relies on the constructor supplying accurate type information.
 - `number`, `bigint`, `Complex` and `Fraction` values return `false`.
 - The stricter factory-substrate guard narrows the value to the `toNumber()`-carrying shape.
 
@@ -33,6 +33,7 @@ Test whether a value is a `BigNumber`.
 ```ts
 isBigNumber(BigNumber.parse('1.5')); // => true
 isBigNumber(1.5); // => false
+isBigNumber({ isBigNumber: true }); // => false
 ```
 
 ### Scope

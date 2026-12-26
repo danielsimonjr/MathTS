@@ -24,6 +24,8 @@ Goncharov's generalized polylogarithm `G(a1,...,an; z)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 GeneralizedPolyLog([1], 0.5); // => -0.6931471805599453
 ```

@@ -49,7 +49,7 @@ const out = swapOperands(
 scalarToEquationString(out); // => '(x * (2 + x))'
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const g = {

@@ -21,7 +21,7 @@ Face boundary condition descriptor for an `FEModel` (MATLAB `faceBC`).
 
 ## Details
 
-- `faceBC(options)` validates the condition fields and returns a frozen descriptor with `kind: 'faceBC'`; a scalar `u` is stored as `Value`, and `g`/`q` (Neumann/Robin), `Temperature`, `HeatFlux`, `Constraint`, displacement and `ElectricPotential` fields are validated the same way.
+- `faceBC(options)` validates the condition fields and returns a descriptor with `kind: 'faceBC'`; a scalar `u` is stored as `Value`, and `g`/`q` (Neumann/Robin), `Temperature`, `HeatFlux`, `Constraint`, displacement and `ElectricPotential` fields are validated the same way.
 - The descriptor carries values only — attach it to a 3-D model region through the model API.
 
 ## Examples

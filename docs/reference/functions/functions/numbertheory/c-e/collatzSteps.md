@@ -34,7 +34,7 @@ collatzSteps(27); // => 111
 collatzSteps(1); // => 0
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 collatzSteps(2 ** 20); // => 20

@@ -33,8 +33,7 @@ const r = pageTrendTest([
   [4, 5, 6],
   [7, 8, 9],
 ]);
-[Math.round(r.statistic * 1e12) / 1e12, Math.round(r.pValue * 1e12) / 1e12];
-// => [42, 0.00462962963]
+[Math.round(r.statistic * 1e12) / 1e12, Math.round(r.pValue * 1e12) / 1e12]; // => [42, 0.00462962963]
 ```
 
 ## See Also

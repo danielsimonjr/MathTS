@@ -46,6 +46,18 @@ formatResult(new Complex(1, 2)); // => '1 + 2i'
 formatResult(new Fraction(1, 3)); // => '1/3'
 ```
 
+### Possible Issues
+
+A shared object prints at each occurrence. A cycle uses a marker at the recursive reference.
+
+```ts
+const item = { value: 2 };
+formatResult([item, item]); // => '[{"value":2},{"value":2}]'
+const cycle = [];
+cycle.push(cycle);
+formatResult(cycle); // => '["[Circular]"]'
+```
+
 ## See Also
 
 [`toTeX`](toTeX.md) renders a render document to LaTeX. [`mathMLToSVG`](mathMLToSVG.md) typesets a MathML fragment as SVG.

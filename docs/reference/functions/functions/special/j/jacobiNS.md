@@ -21,9 +21,11 @@ Jacobi elliptic function `ns(u, m) = 1 / sn(u, m)`.
 
 ## Details
 
-- MATLAB `jacobiNS`. `+-Infinity` at the poles where `sn = 0`.
+- The parameter is `m = k²` for modulus `k`. Poles occur at the zeros of `sn`, including `u = 0`. At `m = 0` the result is `1 / sin(u)`.
 
 ## Examples
+
+### Basic Examples
 
 ```ts
 jacobiNS(0.5, 0.3); // => 2.108745372582752

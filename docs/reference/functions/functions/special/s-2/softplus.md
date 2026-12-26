@@ -40,3 +40,15 @@ softplus(100); // => 100
 ```ts
 softplus(-100); // => 3.720075976020836e-44
 ```
+
+### Properties and Relations
+
+The logarithm of a logistic probability equals the negative softplus of the negated input.
+
+```ts
+softplus(3) + logExpit(-3); // => 0
+```
+
+## See Also
+
+[`logExpit`](../l/logExpit.md) evaluates the related log probability.

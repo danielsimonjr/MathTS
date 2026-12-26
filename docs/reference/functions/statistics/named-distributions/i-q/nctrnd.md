@@ -21,7 +21,7 @@ Noncentral t random numbers: `nctrnd(nu, delta, ...size)`.
 
 ## Details
 
-- `delta` is the non-centrality.
+- The numerator is a unit-variance normal draw with mean `delta`. The independent denominator is `sqrt(V / nu)`, where `V` has a chi-square law with `nu` degrees of freedom.
 
 ## Examples
 

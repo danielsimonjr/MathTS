@@ -52,6 +52,25 @@ numEdges(g); // => 3
 isDirectedGraph(g); // => false
 ```
 
+### Options
+
+Discard loops while preserving repeated undirected edges and an isolated vertex.
+
+```ts
+const g = graph({
+  numNodes: 3,
+  edges: [
+    [0, 1],
+    [1, 0],
+    [2, 2],
+  ],
+  omitSelfLoops: true,
+});
+numNodes(g); // => 3
+numEdges(g); // => 2
+isMultigraph(g); // => true
+```
+
 ## See Also
 
 [`digraph`](../d/digraph.md), [`numNodes`](../m-o/numNodes.md), [`numEdges`](../m-o/numEdges.md), [`edgeList`](../e/edgeList.md).

@@ -43,6 +43,14 @@ quotientRemainder(17, -5); // => [-4, -3]
 quotientRemainder(-17n, 5n); // => [-4n, 3n]
 ```
 
+### Applications
+
+Convert a signed offset from midnight into a day offset and an hour on a 24-hour clock.
+
+```ts
+quotientRemainder(-5, 24); // => [-1, 19]
+```
+
 ## See Also
 
 [`divisible`](../c-e/divisible.md) for an exact-division test, [`gcdExtended`](../f-h/gcdExtended.md) for the Euclidean algorithm, and [`integerExponent`](../i-l/integerExponent.md) for repeated division.

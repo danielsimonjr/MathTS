@@ -37,4 +37,4 @@ lsqlin([[1], [2]], [3, 5], { lb: [0] }).x; // => [2.5999999999999996]
 
 ## See Also
 
-[`lsqLinear`](lsqLinear.md) bounds only, and [`lsqnonlin`(../l-2/lsqnonlin.md) extends to nonlinear residuals.
+[`lsqLinear`](lsqLinear.md) bounds only, and [`lsqnonlin`](../l-2/lsqnonlin.md) extends to nonlinear residuals.

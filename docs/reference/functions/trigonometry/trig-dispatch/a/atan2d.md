@@ -43,6 +43,7 @@ Four-quadrant inverse tangent in degrees (MATLAB `atan2d`).
 ```ts
 atan2d(1, 1); // => 45
 atan2d(0, -1); // => 180
+atan2d(-0, -1); // => -180
 ```
 
 ### Scope
@@ -52,7 +53,7 @@ atan2d(1, 0); // => 90
 atan2d(-1, 0); // => -90
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 atan2d(1, 1) === atan2(1, 1) * (180 / Math.PI); // => true

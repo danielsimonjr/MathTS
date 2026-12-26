@@ -21,7 +21,7 @@ Least-squares fit in the Legendre basis.
 
 ## Details
 
-- `legendre_fit_f64(xs, ys, degree)` builds the Legendre Vandermonde `P_0, P_1, ..., P_degree` by the three-term recurrence `(k+1) P_(k+1) = (2k+1) x P_k - k P_(k-1)` and solves it with the Householder QR of the file header; the result is the Legendre coefficients `[c0 .. c_d]`.
+- `legendre_fit_f64(xs, ys, degree)` builds the Legendre Vandermonde `P_0, P_1, ..., P_degree` by the three-term recurrence `(k+1) P_(k+1) = (2k+1) x P_k - k P_(k-1)` and solves it with Householder QR; the result is the Legendre coefficients `[c0 .. c_d]`.
 - The same rank rules as [poly_fit_f64](poly_fit_f64.md) return the one-element array `[NaN]`.
 
 ## Examples

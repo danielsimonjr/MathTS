@@ -25,10 +25,6 @@ The exact factor of a unit prefix.
 - An SI prefix carries radix `10` and an IEC binary prefix radix `1024`; the power may be negative (milli) or up to 30 (quetta).
 - The result composes with the unit scales: a prefixed unit's exact scale is the row scale times this one.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

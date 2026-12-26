@@ -27,10 +27,6 @@ Apply a matrix (or a stack of them) to a vector.
 - The flat-buffer form `matvec(data, rows, cols, vector)` applies a row-major `Float64Array`.
 - The vector's trailing length must match the column count.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

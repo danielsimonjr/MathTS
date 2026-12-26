@@ -44,7 +44,7 @@ hypotElementwise(3, 4); // => 5
 hypotElementwise([3, 5], [4, 12]); // => [5, 13]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 hypotElementwise(1e200, 1e200) / 1e200; // => 1.4142135623730951

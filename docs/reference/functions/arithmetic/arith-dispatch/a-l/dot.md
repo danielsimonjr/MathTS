@@ -40,7 +40,7 @@ dot([1, 2, 3], [4, 5, 6]); // => 32
 dot([1, 2], [3, 4]); // => 11
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 dot([1, 0], [0, 1]); // => 0

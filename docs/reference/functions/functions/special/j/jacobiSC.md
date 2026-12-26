@@ -21,9 +21,11 @@ Jacobi elliptic function `sc(u, m) = sn(u, m) / cn(u, m)`.
 
 ## Details
 
-- MATLAB `jacobiSC`. `+-Infinity` at the poles where `cn = 0`.
+- The parameter is `m = k²` for modulus `k`. Zeros of `cn` produce poles. The limiting functions are `tan(u)` at `m = 0` and `sinh(u)` at `m = 1`.
 
 ## Examples
+
+### Basic Examples
 
 ```ts
 jacobiSC(0.5, 0.3); // => 0.5386312096772682

@@ -21,7 +21,7 @@ Edge boundary condition descriptor for an `FEModel` (MATLAB `edgeBC`).
 
 ## Details
 
-- `edgeBC(options)` validates the condition fields (`u`, `h`, `g`, `q`, `Constraint`, `XDisplacement`/`YDisplacement`/`ZDisplacement`, `ElectricPotential`, `Temperature`, `HeatFlux`, `Emissivity`) and returns a frozen descriptor with `kind: 'edgeBC'`; a scalar `u` is stored as `Value`.
+- `edgeBC(options)` validates the condition fields (`u`, `h`, `g`, `q`, `Constraint`, `XDisplacement`/`YDisplacement`/`ZDisplacement`, `ElectricPotential`, `Temperature`, `HeatFlux`, `Emissivity`) and returns a descriptor with `kind: 'edgeBC'`; a scalar `u` is stored as `Value`.
 - The descriptor only carries the values — attach it to a 2-D model region through the model API; the regions come from the model, not from the descriptor.
 - The sibling descriptors [`faceBC`](faceBC.md) (3-D faces) and [`vertexBC`](../s-w/vertexBC.md) validate the same fields.
 

@@ -36,7 +36,7 @@ perceptronLoss().value(0.5, 1); // => 0
 perceptronLoss().value(-0.5, 1); // => 0.5
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 perceptronLoss().deriv(-0.5, 1); // => -1

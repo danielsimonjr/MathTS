@@ -44,7 +44,7 @@ reciprocal(4); // => 0.25
 reciprocal([2, 4]); // => [0.5, 0.25]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 reciprocal(8) * 8; // => 1

@@ -35,7 +35,7 @@ ToRadicals('x^3 - 2').length; // => 3
 ToRadicals('x^3 - 2')[0]; // => '2^(1/3)'
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 toRadicals('x^2 - 2'); // => ['-sqrt(2)', 'sqrt(2)']

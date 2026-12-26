@@ -41,7 +41,7 @@ finiteGroupCount(1); // => 1n
 finiteGroupCount(48); // => 52n
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 finiteGroupCount(512); // => 10494213n

@@ -21,7 +21,7 @@ Scale of Rayleigh data, with exact chi-square limits.
 
 ## Details
 
-- The observations must be positive.
+- For complete positive observations the fitted scale is `sqrt(mean(x²) / 2)`. The result pairs that estimate with the lower and upper confidence limits for the scale.
 
 ## Examples
 

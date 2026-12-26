@@ -41,7 +41,7 @@ The full result reports the error estimate:
 dblquad((y, x) => x * y, 0, 1, 0, 1).converged; // => true
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 A triangular region with a variable inner limit:
 

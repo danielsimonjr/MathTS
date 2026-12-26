@@ -24,10 +24,7 @@ Runs one GPU task serialized behind every in-flight GPU dispatch in the process.
 - The queue is one promise per process, shared by every GPU entry point in the monorepo: the hazard belongs to the device, not to any one module.
 - The queue never stays poisoned: a previous dispatch's failure runs this task anyway, and the chain swallows its own rejections, so the promise of a later call resolves normally.
 - The cost is close to nothing: the work serialises on a single hardware queue anyway, and the queue also stops the `BufferPool` from allocating a duplicate buffer set per concurrent caller.
-
-## Options
-
-- None. The one argument is the task, `() => Promise<T>`.
+- The one argument is the task, `() => Promise<T>`.
 
 ## Examples
 

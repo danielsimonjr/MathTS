@@ -24,10 +24,6 @@ Test whether a real symmetric matrix has both positive and negative eigenvalues.
 - `IndefiniteMatrixQ(A)` returns `true` when `A` is symmetric and its eigenvalues include both a positive and a negative one (semidefinite matrices return `false`).
 - The result is `false` for a non-symmetric input, a non-square one, or one holding `NaN`.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

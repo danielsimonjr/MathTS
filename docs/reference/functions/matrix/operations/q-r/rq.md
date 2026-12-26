@@ -26,7 +26,7 @@ RQ decomposition: `A = R · Q` with upper-triangular `R` and orthonormal-row `Q`
 
 ## Examples
 
-Basic Examples
+### Basic Examples
 
 ```ts
 (() => {

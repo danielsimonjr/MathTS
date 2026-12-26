@@ -24,10 +24,6 @@ Frobenius-norm condition number of a square matrix.
 - `conde(A)` returns the condition number in the Frobenius norm: `‖A‖_F · ‖A⁻¹‖_F` computed through the LU factors.
 - Square and finite input required; a singular or non-finite matrix returns `Infinity` (or `NaN` for `NaN` entries).
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

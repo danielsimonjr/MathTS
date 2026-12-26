@@ -34,6 +34,7 @@ Parses a signature string into its type names.
 parseSignature('number, number'); // => ['number', 'number']
 parseSignature(' Complex ,Matrix '); // => ['Complex', 'Matrix']
 parseSignature(''); // => []
+parseSignature('number,, Matrix,'); // => ['number', 'Matrix']
 ```
 
 ## See Also

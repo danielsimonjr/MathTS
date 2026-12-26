@@ -30,8 +30,7 @@ Likelihood evaluation of a multivariate regression at fixed parameters.
 
 ```ts
 const r = mvregresslike([[1], [2], [3]], [[2], [4], [5]], [[2]], [[1]]);
-[Math.round(r.nlogl * 1e12) / 1e12, Math.round(r.covb[0][0] * 1e12) / 1e12];
-// => [3.256815599614, 0.071428571429]
+[Math.round(r.nlogl * 1e12) / 1e12, Math.round(r.covb[0][0] * 1e12) / 1e12]; // => [3.256815599614, 0.071428571429]
 ```
 
 ## See Also

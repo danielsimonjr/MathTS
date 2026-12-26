@@ -48,3 +48,7 @@ besselpoly(0, 1, 0); // => 0.5
 ```ts
 besselpoly(1, -2, 0); // => NaN
 ```
+
+## See Also
+
+[`besselJ`](../../typed/b-1/besselJ.md) evaluates the Bessel factor in the integrand.

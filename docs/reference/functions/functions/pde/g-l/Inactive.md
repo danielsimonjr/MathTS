@@ -21,25 +21,30 @@ Inert operator wrapper `Inactive[head, ...args]` for formal PDE structure.
 
 ## Details
 
-- `Inactive(head, ...args)` builds a frozen descriptor with `kind: 'Inactive'` holding the `head` and its `args` without expanding any derivative: the symbolic pipeline carries divergence/gradient structure formally, as in Wolfram's `Inactive`.
-- `head` must be a string (an operator name such as `'Div'`) or a function; anything else throws `TypeError`.
+- `Inactive(head, ...args)` records an operator name and a copy of the argument list. It leaves nested operators unevaluated.
+- With a function as `head`, `activate()` calls the function with those arguments. A string head produces an `{ activated, args }` record on activation. Other head types raise a `TypeError`.
 
 ## Examples
 
 ### Basic Examples
 
 ```ts
-Inactive('Div', Inactive('Grad', 'u'));
+const expression = Inactive('Div', Inactive('Grad', 'u'));
+expression.head; // => 'Div'
+expression.args[0].head; // => 'Grad'
+expression.args[0].args; // => ['u']
 ```
 
 ### Possible Issues
 
 ```ts
+let rejected = false;
 try {
   Inactive(42);
 } catch (e) {
-  e instanceof TypeError; // => true
+  rejected = e instanceof TypeError;
 }
+rejected; // => true
 ```
 
 ## See Also

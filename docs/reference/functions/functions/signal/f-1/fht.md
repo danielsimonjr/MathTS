@@ -37,7 +37,7 @@ const F = fht([1, 2, 3, 4], Math.log(4) / 4, 0);
 F; // => [1.0559682312925953, 2.532417374164851, 3.884390587811739, 2.527223806730815]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const F = fht([1, 2, 3, 4], Math.log(4) / 4, 0);

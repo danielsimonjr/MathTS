@@ -35,7 +35,7 @@ m.callback(1, [2, 3], { step: 1, stage: 2 });
 m.records[0]; // => { t: 1, y: [2, 3], step: 1, stage: 2 }
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 `clear()` empties the record list:
 

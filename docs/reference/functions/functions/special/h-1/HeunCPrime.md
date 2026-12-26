@@ -25,6 +25,8 @@ Derivative with respect to `z` of the confluent Heun function `HeunC`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 HeunCPrime(1, 1, 2, 0.5, 1, 0.3); // => -0.4366938518741642
 ```

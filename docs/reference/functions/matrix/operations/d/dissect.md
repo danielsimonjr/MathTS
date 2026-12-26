@@ -24,10 +24,6 @@ Nested-dissection ordering of a symmetric sparse pattern.
 - `dissect(A)` returns the column permutation of the nested-dissection ordering: it recursively splits the adjacency graph of `A` with separators, orders the leaves first, and puts each separator last, which keeps fill-in small for a later sparse factorization.
 - The input is a sparse or dense pattern; the permutation is an integer list.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

@@ -23,10 +23,6 @@ Compute the permanent of a square matrix.
 
 - `permanent(A)` computes the matrix permanent (the determinant with the sign pattern removed) by Ryser's Gray-code formula in `O(n·2ⁿ)`; the exact routine handles orders up to `24` and throws beyond.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

@@ -34,7 +34,7 @@ MinLimit('sin(x)^2 + 3', 'x', 'Infinity'); // => '3'
 MinLimit('abs(x)/x', 'x', 0); // => '-1'
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 MaxLimit('abs(x)/x', 'x', 0); // => '1'

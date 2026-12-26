@@ -31,7 +31,7 @@ Jacobi zeta of the argument `u`: `zn(u | m) = epsilon(u | m) - u E(m)/K(m)`.
 JacobiZN(0.5, 0.3); // => 0.0666080512158658
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 JacobiZN(0.5, 0.3) === jacobiZeta(0.5, 0.3); // => true

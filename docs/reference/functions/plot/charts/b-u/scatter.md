@@ -21,9 +21,9 @@ Scatter plot of one or many series.
 
 ## Details
 
-- `scatter(x, y, opts?)` draws one 3-pixel point per `(x, y)` pair, without connecting lines.
+- `scatter(x, y, opts?)` draws one point of radius 3 pixels per `(x, y)` pair, without connecting lines.
 - Pairs with a non-finite coordinate are omitted. The function warns when it drops a pair this way.
-- The series data accepts number arrays, `Float64Array`, `Matrix` inputs and `Unit` value arrays. When `x` is omitted, the series index supplies the x-coordinates.
+- The series data accepts number arrays, `Float64Array`, `Matrix` inputs and `Unit` value arrays. Pass `undefined` for `x` to use the zero-based sample indices.
 - The output is SVG text (default) or TikZ (`format: 'tikz'`).
 
 ## Examples
@@ -38,7 +38,9 @@ const svg = scatter([0, 1, 2], [1, 4, 9]);
 ### Options
 
 ```ts
-scatter([0, 1, 2], [1, 4, 9], { title: 'points' }).startsWith('<svg'); // => true
+const svg = scatter(undefined, [1, 4, 9], { title: 'Squared values' });
+svg.includes('Squared values'); // => true
+(svg.match(/<circle/g) || []).length; // => 3
 ```
 
 ## See Also

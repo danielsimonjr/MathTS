@@ -21,10 +21,9 @@ Discretize the boundary of a region into a surface `BoundaryMeshRegion` (Mathema
 
 ## Details
 
-- Produces a `(d - 1)`-dimensional boundary mesh: triangles for a 3-D solid, segments for a 2-D region.
-- Built-ins use analytic meshes (UV sphere for an ellipsoid surface, lattice segments for a cuboid); other bounded regions triangulate their boundary.
-- `opts` accepts a resolution knob for mesh density (an ellipsoid with default settings yields 1250 vertices and 1248 triangles).
-- The result passes `boundaryMeshRegionQ`; volume queries are not available on the boundary mesh, only surface measures.
+- The boundary of a 2-D region consists of edges. For a 3-D solid, the result contains faces. The boundary mesh has one fewer dimension than the solid.
+- Existing polygon edges and polyhedron faces can be used directly. A cuboid, for example, has six quadrilateral boundary faces.
+- `opts.resolution` controls sampling where needed. Supply an integer from `3` through `512`. The default is `32` in two dimensions and `16` in three.
 
 ## Examples
 
@@ -33,6 +32,17 @@ Discretize the boundary of a region into a surface `BoundaryMeshRegion` (Mathema
 ```ts
 boundaryDiscretizeRegion(cuboid([0, 0, 0], [1, 1, 1])).kind; // => "boundaryMesh"
 meshCellCount(boundaryDiscretizeRegion(ellipsoid([0, 0, 0], [2, 1, 1]))); // => [1250, 2496, 1248]
+```
+
+### Options
+
+Compare vertex counts at two resolutions for the same curved surface.
+
+```ts
+const sphere = ellipsoid([0, 0, 0], [1, 1, 1]);
+const coarse = boundaryDiscretizeRegion(sphere, { resolution: 4 });
+const fine = boundaryDiscretizeRegion(sphere, { resolution: 8 });
+meshCellCount(coarse, 0) < meshCellCount(fine, 0); // => true
 ```
 
 ## See Also

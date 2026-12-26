@@ -28,6 +28,8 @@ Heaviside step with the full value at 0.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 unitStep(-1); // => 0
 unitStep(0); // => 1

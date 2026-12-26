@@ -28,6 +28,12 @@ Associated Legendre functions `P_n^m(z)` for all degrees `n = 0..N` and orders `
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 assocLegendrePAll(2, 1, 0.3)[0][2][2]; // => -0.8585452812752511
 ```
+
+## See Also
+
+[`assocLegendreP`](../../typed/a-2/assocLegendreP.md) evaluates one degree and order.

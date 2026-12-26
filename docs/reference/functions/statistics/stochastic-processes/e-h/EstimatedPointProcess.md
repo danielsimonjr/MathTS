@@ -41,8 +41,7 @@ const data = RandomFunction(
 [
   EstimatedPointProcess(data.points, 'PoissonPointProcess').mu,
   EstimatedPointProcess(data.points, 'PoissonPointProcess').kind,
-];
-// => [30.69075261644699, 'PoissonPointProcess']
+]; // => [30.69075261644699, 'PoissonPointProcess']
 ```
 
 ## See Also

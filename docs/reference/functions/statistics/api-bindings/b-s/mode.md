@@ -30,7 +30,8 @@ Most frequent value(s) of a sample.
 
 ## Details
 
-- `mode(a)` returns one mode or several (an array when ties exist); options extend it with an `opts` object.
+- `mode(a)` returns an array of the most frequent values in a nonempty sample, even when one value occurs most often.
+- Set `single: true` to return the smallest mode alone. Use `matlab: true` for the smallest mode, its count and the sorted list of modes.
 
 ## Examples
 
@@ -40,6 +41,15 @@ Most frequent value(s) of a sample.
 mode([1, 2, 2, 3]); // => [2]
 ```
 
+### Options
+
+Read the shared frequency and the values tied for first place.
+
+```ts
+mode([3, 1, 1, 3], { matlab: true }); // => { value: 1, frequency: 2, ties: [1, 3] }
+mode([3, 1, 1, 3], { single: true }); // => 1
+```
+
 ## See Also
 
-[`median`](median.md) needs an order instead of counts; [`parallelStatMode`](../../parallel-summaries/i-p/parallelStatMode.md) is the worker form.
+[`median`](median.md) needs an order instead of counts; [`parallelStatMode`](../../parallel-summaries/i-p/parallelStatMode.md) returns the sorted list of modes for a numeric array.

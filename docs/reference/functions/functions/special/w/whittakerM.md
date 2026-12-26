@@ -25,6 +25,8 @@ Whittaker function of the first kind `M_{kappa, mu}(z)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 whittakerM(1, 0.5, 1); // => 0.6065306597126334
 ```

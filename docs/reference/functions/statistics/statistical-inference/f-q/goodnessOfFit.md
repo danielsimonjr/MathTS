@@ -29,10 +29,12 @@ General goodness-of-fit test with a named or custom distribution.
 
 ### Basic Examples
 
+Fix the seed to reproduce the Monte Carlo p-value. Different simulations can give different p-values for the same observed statistic.
+
 ```ts
-const r = goodnessOfFit('norm', [1.1, 0.9, 1.0, 1.2, 0.8]);
-[Math.round(r.statistic * 1e12) / 1e12, Math.round(r.pValue * 1e12) / 1e12];
-// => [0.1795814079646325, 0.977]
+const r = goodnessOfFit('norm', [1.1, 0.9, 1.0, 1.2, 0.8], { seed: 42 });
+r.statistic; // => 0.1795814079646325
+r.pValue; // => 0.973
 ```
 
 ## See Also

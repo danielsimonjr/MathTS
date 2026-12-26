@@ -42,7 +42,7 @@ Clamping at both ends:
 interp([-1, 0.5, 9], [0, 1, 2, 4, 7], [0, 2, 3, 3.5, 9]); // => [0, 1, 9]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 The Mathcad form reads a spline evaluator:
 

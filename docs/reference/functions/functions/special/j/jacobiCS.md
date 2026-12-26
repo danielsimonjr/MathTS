@@ -21,9 +21,11 @@ Jacobi elliptic function `cs(u, m) = cn(u, m) / sn(u, m)`.
 
 ## Details
 
-- MATLAB `jacobiCS`. `+-Infinity` at the poles where `sn = 0`.
+- The parameter is `m = k²` for modulus `k`. Zeros of `sn` produce poles, including at `u = 0`. At `m = 0`, the ratio reduces to `cot(u)`.
 
 ## Examples
+
+### Basic Examples
 
 ```ts
 jacobiCS(0.5, 0.3); // => 1.8565578489207306

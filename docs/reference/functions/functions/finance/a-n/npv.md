@@ -32,6 +32,14 @@ Net present value of a series of regular periodic cash flows discounted at `rate
 npv(0.1, [-1000, 500, 600, 400]); // => 228.1264940919335
 ```
 
+### Applications
+
+Pay 1,000 today and receive 500, 600 and 400 at the next three year ends. At a 10% annual discount rate, subtract today’s payment separately because it needs no discount.
+
+```ts
+npv(0.1, [500, 600, 400]) - 1000; // => 250.93914350112686
+```
+
 ## See Also
 
 [`irr`](irr.md), [`mirr`](mirr.md), and [`fvc`](fvc.md).

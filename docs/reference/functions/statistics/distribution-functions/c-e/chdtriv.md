@@ -19,11 +19,11 @@ chdtriv(p: RealUfuncArg, x: RealUfuncArg): number[]
 **See Also:** [`bdtrc`](../a-b/bdtrc.md) · [`bdtri`](../a-b/bdtri.md) · [`bdtrik`](../a-b/bdtrik.md) · [`bdtrin`](../a-b/bdtrin.md) · [`betainccinv`](../a-b/betainccinv.md) · [`btdtria`](../a-b/btdtria.md) · [`btdtrib`](../a-b/btdtrib.md) · [`chndtridf`](chndtridf.md)
 <!-- END GENERATED -->
 
-Inverse of the chi-squared survival function with respect to the degrees of freedom: solves `Q(v/2, x/2) = p` for `v` (`chdtriv` parity).
+Finds the degrees of freedom `v` for which the chi-square CDF at `x` is `p`, solving `P(v/2, x/2) = p`.
 
 ## Details
 
-- Bracketed root finding over positive `v`; no solution gives NaN.
+- The first argument is the lower-tail probability at fixed `x`. Increasing the degrees of freedom moves probability to the right. For positive `x`, probabilities 0 and 1 give Infinity and 0 respectively.
 
 ## Examples
 
@@ -33,6 +33,15 @@ Inverse of the chi-squared survival function with respect to the degrees of free
 chdtriv(0.9167354833364509, 3); // => 1
 ```
 
+### Properties and Relations
+
+The lower-tail probability at 3 for one degree of freedom recovers the same degrees of freedom when inverted.
+
+```ts
+const p = chiSquaredCDF(3, 1);
+chdtriv(p, 3); // => 1
+```
+
 ## See Also
 
-[`chdtri`](chdtri.md).
+[`chdtri`](chdtri.md) takes the degrees of freedom and an upper-tail probability to find the threshold.

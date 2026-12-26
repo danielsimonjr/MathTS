@@ -22,20 +22,19 @@ Normalize an ODE mass-matrix spec (MATLAB `odeMassMatrix`).
 ## Details
 
 - `odeMassMatrix(specOrMatrix, opts?)` normalizes the mass matrix of `M(t, y) y' = f(t, y)`: a constant matrix, a callable `M(t, y)`, or the MATLAB options object; the flags mark state dependence and the singular (DAE) case.
-- The normalized spec rides on `options.massMatrix` of the implicit solvers.
+- Pass the result to an implicit solver as `options.massMatrix`.
 
 ## Examples
 
 ### Basic Examples
 
-A constant diagonal mass matrix normalizes in place:
+Use the identity matrix when each derivative has coefficient one.
 
 ```ts
 odeMassMatrix([
   [1, 0],
   [0, 1],
-]);
-// => { massMatrix: [[1, 0], [0, 1]], stateDependence: 'none', singular: 'maybe', constant: true }
+]); // => { massMatrix: [[1, 0], [0, 1]], stateDependence: 'none', singular: 'maybe', constant: true }
 ```
 
 ## See Also

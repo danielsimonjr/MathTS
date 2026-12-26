@@ -21,7 +21,7 @@ Generalized extreme value quantile: `gevinv(p, k, sigma, mu)`.
 
 ## Details
 
-- The parameters default to `k = 0, sigma = 1, mu = 0`, the Gumbel law.
+- The defaults `k = 0`, `sigma = 1`, `mu = 0` give the Gumbel law. With negative shape `k` the upper endpoint is finite and equals `mu - sigma / k`.
 
 ## Examples
 

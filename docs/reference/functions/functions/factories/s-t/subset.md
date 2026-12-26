@@ -8,11 +8,20 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-subset(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-subset(...args: unknown[]): unknown
+```text
+subset(Matrix, Index)
+subset(Array, Index)
+subset(Object, Index)
+subset(string, Index)
+subset(Matrix, Index, any, any)
+subset(Array, Index, any, any)
+subset(Array, Index, any)
+subset(Matrix, Index, any)
+subset(string, Index, string)
+subset(string, Index, string, string)
+subset(Object, Index, any)
 ```
 
 **See Also:** [`concat`](../a-c/concat.md) · [`csAmd`](../a-c/csAmd.md) · [`csCounts`](../a-c/csCounts.md) · [`csSqr`](../a-c/csSqr.md) · [`csSymperm`](../a-c/csSymperm.md) · [`inv`](../i-l/inv.md) · [`isInteger`](../i-l/isInteger.md) · [`lsolve`](../i-l/lsolve.md)

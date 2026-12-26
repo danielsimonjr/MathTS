@@ -43,6 +43,14 @@ digitSum(123456789012345678901n); // => 91n
 digitSum(255n, 16); // => 30n
 ```
 
+### Applications
+
+Test decimal divisibility by nine. The digit sum has the same remainder modulo nine as the original number.
+
+```ts
+digitSum(729) % 9; // => 0
+```
+
 ## See Also
 
 [`digitalRoot`](digitalRoot.md) for repeated summation, [`digitCount`](digitCount.md) for the digit count, and [`integerLength`](../i-l/integerLength.md) for the same count in another name.

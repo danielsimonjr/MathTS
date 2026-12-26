@@ -41,7 +41,7 @@ isElementOf(new Fraction(2, 3), 'Rationals'); // => true
 isElementOf(new Complex(1, 2), 'Reals'); // => false
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 isElementOf(new Complex(3, 0), 'Reals'); // => true

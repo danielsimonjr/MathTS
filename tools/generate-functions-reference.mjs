@@ -17,6 +17,7 @@
 import { mkdirSync, existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
+import { registeredArguments } from './function-pages/typed-usage.mjs';
 import { listFunctionPages } from './site-function-pages.mjs';
 import {
   referenceNavigation,
@@ -154,9 +155,12 @@ export function formatInventorySurfaces(surfaces) {
  * Constants and unresolved names have no signature.
  *
  * @param {{signatures?: string[]}|null} record
+ * @param {object} mod - Built exports for functions with typed dispatch.
  * @returns {string} the escaped first signature, or an empty string
  */
-export function formatInventorySignature(record) {
+export function formatInventorySignature(record, mod) {
+  const patterns = registeredArguments(record, mod);
+  if (patterns) return escapeMarkdownTableCell(patterns[0]);
   const first = Array.isArray(record?.signatures) ? record.signatures[0] : '';
   return escapeMarkdownTableCell(first ?? '');
 }
@@ -3774,7 +3778,7 @@ function buildIndexBlock(mod, pkg, domains, inventory = null) {
       cells.push(
         formatInventoryClassification(record),
         formatInventorySurfaces(record?.surfaces),
-        formatInventorySignature(record)
+        formatInventorySignature(record, mod)
       );
       return cells;
     });

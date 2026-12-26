@@ -27,6 +27,8 @@ Neville theta function `theta_n(z | m)`, the common denominator of `sn`, `cn` an
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 NevilleThetaN(1, 1); // => 1.5430806348152437
 ```

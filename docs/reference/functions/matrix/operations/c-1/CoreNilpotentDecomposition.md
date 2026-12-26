@@ -23,10 +23,6 @@ Split a matrix into its core (nonzero eigenvalue) and nilpotent parts.
 
 - `CoreNilpotentDecomposition(A, tol?)` is the same implementation as `coreNilpotentDecomposition`: see the page [`coreNilpotentDecomposition`](../c-2/coreNilpotentDecomposition-2.md).
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

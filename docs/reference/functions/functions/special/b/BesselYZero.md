@@ -33,7 +33,7 @@ BesselYZero(0, 1); // => 0.8935769662791675
 BesselYZero(0.5, 1); // => 1.5707963267948963
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 BesselYZero(0, 1) === y0Zeros(1).zeros[0]; // => true

@@ -23,10 +23,6 @@ norm1(x: unknown): number | Unit
 
 - `norm1(x)` returns the sum of absolute values for a vector and the maximum absolute column sum for a matrix; a `Unit` input keeps its unit.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

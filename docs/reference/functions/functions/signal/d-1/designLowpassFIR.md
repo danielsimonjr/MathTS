@@ -22,8 +22,8 @@ Lowpass FIR filter by the MATLAB one-call design.
 ## Details
 
 - `designLowpassFIR(opts)` designs the FIR lowpass with the MATLAB `Name = Value` options.
-- With `cutoffFrequency` the window method makes a filter of `filterOrder` (default 50) taps, which gives `filterOrder + 1` coefficients.
-- With `passbandFrequency` and `stopbandFrequency` the filter is equiripple; without `filterOrder` it has the smallest order that meets `passbandRipple` and `stopbandAttenuation`.
+- The window method takes `cutoffFrequency` and produces `filterOrder + 1` taps. The default order is 50. Give the cutoff in Hz when supplying `sampleRate`, or as a fraction of Nyquist otherwise.
+- With `passbandFrequency` and `stopbandFrequency` the default design is equiripple. Without `filterOrder` it has the smallest order that meets `passbandRipple` and `stopbandAttenuation`.
 - An option that the design does not use throws.
 
 ## Examples
@@ -31,7 +31,9 @@ Lowpass FIR filter by the MATLAB one-call design.
 ### Basic Examples
 
 ```ts
-designLowpassFIR({ cutoffFrequency: 0.4, filterOrder: 30 }).length; // => 31
+const taps = designLowpassFIR({ cutoffFrequency: 0.4, filterOrder: 30 });
+taps.length; // => 31
+taps.reduce((sum, value) => sum + value, 0); // => 1
 ```
 
 ## See Also

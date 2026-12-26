@@ -32,6 +32,14 @@ Read a time from `hours:minutes:seconds` or `minutes:seconds`.
 parseClockTime('1:30:15.5').toString(); // => '5.4155 ks'
 ```
 
+### Scope
+
+A two-part value gives minutes and seconds. The minus sign applies to the whole duration.
+
+```ts
+parseClockTime('-1:30').toNumeric('s'); // => -90
+```
+
 ## See Also
 
 [`formatClockTime`](formatClockTime.md), [`parseFeetInches`](parseFeetInches.md), and [`formatDMS`](formatDMS.md).

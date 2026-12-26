@@ -26,10 +26,6 @@ Reduce a rational matrix to block diagonal companion (Frobenius) form.
 - The arithmetic runs on exact rationals, so integer or rational inputs are fine; integer entries give integer results when they are exact.
 - The blocks follow the cyclic (rational canonical) decomposition: the minimal polynomial divides the characteristic one, and each block holds one invariant factor.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

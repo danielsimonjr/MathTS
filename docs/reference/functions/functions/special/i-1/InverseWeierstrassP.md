@@ -27,11 +27,13 @@ The `z` with `WeierstrassP(z | g2, g3) = x`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 InverseWeierstrassP(1.4999999999999991, 1, 0); // => 0.8260178762492453
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 WeierstrassP(InverseWeierstrassP(1.4999999999999991, 1, 0), 1, 0); // => 1.4999999999999991

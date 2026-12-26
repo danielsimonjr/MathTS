@@ -40,7 +40,7 @@ const mod = createMod({ typed, config: config(), round, matrix, isZero, zeros, D
 mod([8, 11], 3); // => [2, 2]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const mod = createMod({ typed, config: config(), round, matrix, isZero, zeros, DenseMatrix });

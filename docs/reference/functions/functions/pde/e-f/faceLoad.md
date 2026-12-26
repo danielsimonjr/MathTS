@@ -21,7 +21,7 @@ Face load, flux or traction descriptor for an `FEModel` (MATLAB `faceLoad`).
 
 ## Details
 
-- `faceLoad(options)` builds a frozen descriptor with `kind: 'faceLoad'`; the load fields are `Heat`, `Pressure`, `SurfaceTraction`, `Force`, `Gravity`, `ChargeDensity`, `CurrentSource` and `Value`.
+- `faceLoad(options)` builds a descriptor with `kind: 'faceLoad'`; the load fields are `Heat`, `Pressure`, `SurfaceTraction`, `Force`, `Gravity`, `ChargeDensity`, `CurrentSource` and `Value`.
 
 ## Examples
 

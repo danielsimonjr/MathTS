@@ -40,7 +40,7 @@ const acos = createAcos({ typed, config: config(), Complex });
 acos(2).im; // => 1.3169578969248166
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const acos = createAcos({ typed, config: config(), Complex });

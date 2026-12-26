@@ -25,10 +25,6 @@ Multiply exact scales.
 - The fraction is reduced to lowest terms with a positive denominator, so the product of `pi/180` and `180/1` is exactly the scale π again.
 - The scale 1 (the empty product) is the identity: a one-argument call returns the argument, and the two-argument fast path returns the other operand when one factor is 1.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

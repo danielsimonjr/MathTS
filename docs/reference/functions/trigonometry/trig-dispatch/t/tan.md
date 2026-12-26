@@ -52,7 +52,7 @@ tan(Math.PI / 4); // => 1
 tan([0, 1]); // => [0, 1.5574077246549023]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 Math.tan(0.5) === tan(0.5); // => true

@@ -25,8 +25,8 @@ Parallel variance with Welford accumulation; unbiased by default.
 
 ## Details
 
-- The pool computes the population variance and the wrapper converts to the sample variance (n-1 denominator); the second argument is the normalization: 'unbiased' (default), 'uncorrected' or 'biased'.
-- The result is a promise for a number.
+- For a sample of size `n > 1`, the second argument selects the divisor for the sum of squared deviations. The default `'unbiased'` uses `n - 1`, `'uncorrected'` uses `n` and `'biased'` uses `n + 1`.
+- An array or `Float64Array` returns a promise. Two or three scalar arguments return the sample variance synchronously.
 
 ## Examples
 
@@ -37,7 +37,15 @@ const variance = await parallelStatVariance([1, 2, 3, 4]);
 variance; // => 1.6666666666666667
 ```
 
-The default gives the sample variance 1.6666666666666667 of that sample; `{ normalization: 'biased' }` would give the population one.
+### Options
+
+These four values have a sum of squared deviations of 5. To treat them as the whole population, divide by 4.
+
+```ts
+const data = new Float64Array([1, 2, 3, 4]);
+await parallelStatVariance(data, 'uncorrected'); // => 1.25
+await parallelStatVariance(data, 'biased'); // => 1
+```
 
 ## See Also
 

@@ -28,6 +28,8 @@ The `n`-th derivative of the Hankel function of the second kind `H2_nu` with res
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 h2vp(0, 1).re; // => -0.44005058574493344
 h2vp(0, 1).im; // => -0.7812128213002882

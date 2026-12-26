@@ -44,7 +44,7 @@ unaryMinus(3.5); // => -3.5
 unaryMinus([1, -2]); // => [-1, 2]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 unaryMinus(new Complex(1, -2)).toString(); // => '-1 + 2i'

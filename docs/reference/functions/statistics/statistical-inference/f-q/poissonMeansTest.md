@@ -31,8 +31,7 @@ Conditionally exact test of two Poisson rates.
 
 ```ts
 const r = poissonMeansTest(6, 10, 2, 10);
-[Math.round(r.statistic * 1e12) / 1e12, Math.round(r.pValue * 1e12) / 1e12];
-// => [1.414213562373, 0.174874820944]
+[Math.round(r.statistic * 1e12) / 1e12, Math.round(r.pValue * 1e12) / 1e12]; // => [1.414213562373, 0.174874820944]
 ```
 
 ## See Also

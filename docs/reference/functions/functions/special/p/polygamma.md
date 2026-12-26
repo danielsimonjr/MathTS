@@ -34,7 +34,7 @@ polygamma(1, 2); // => 0.6449340668482265
 polygamma(2, 1); // => -2.404113806319188
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 polygamma(1, 2) === trigamma(2); // => true

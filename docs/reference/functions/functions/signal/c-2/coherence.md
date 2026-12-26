@@ -22,14 +22,25 @@ Magnitude-squared coherence of two signals.
 ## Details
 
 - `coherence(x, y, opts?)` computes `|Pxy|² / (Pxx · Pyy)` per Welch frequency bin, in `[0, 1]`, with the cross-spectrum conventions of `csd` (SciPy `coherence`).
-- The segment options are those of `pwelch`.
+- The segment options are those of `pwelch`. Bins with zero power in either signal return 0.
+- A single segment can give coherence near 1 even for unrelated signals. Use multiple segments when estimating the strength of a relationship.
 
 ## Examples
 
 ### Basic Examples
 
 ```ts
-coherence([1, 2, 1, 2], [1, 2, 1, 2]).coherence.length; // => 3
+const result = coherence([1, 2, 1, 2], [1, 2, 1, 2]);
+result.frequencies; // => [0, 0.25, 0.5]
+result.coherence; // => [0, 1, 1]
+```
+
+### Possible Issues
+
+An all-zero channel contributes no power at any frequency.
+
+```ts
+coherence([0, 0, 0, 0], [1, 2, 1, 2]).coherence; // => [0, 0, 0]
 ```
 
 ## See Also

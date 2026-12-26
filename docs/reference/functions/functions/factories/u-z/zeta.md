@@ -8,11 +8,13 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-zeta(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-zeta(...args: unknown[]): unknown
+```text
+zeta(number)
+zeta(bigint)
+zeta(BigNumber)
+zeta(Complex)
 ```
 
 **See Also:** [`column`](../a-c/column.md) · [`cross`](../a-c/cross.md) · [`csChol`](../a-c/csChol.md) · [`csLu`](../a-c/csLu.md) · [`csSpsolve`](../a-c/csSpsolve.md) · [`diff`](../d-h/diff.md) · [`freqz`](../d-h/freqz.md) · [`indexFn`](../i-l/indexFn.md)
@@ -38,4 +40,4 @@ zeta(1); // => NaN
 
 ## See Also
 
-The Bernoulli numbers this function reads at the negative integers are the exact counting helpers of `functions/numbertheory`.
+[`bernoulliNumbers`](../../../statistics/counting/b-s/bernoulliNumbers.md) generates the sequence used to evaluate zeta at negative integers.

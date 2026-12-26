@@ -35,7 +35,7 @@ Lerch transcendent `Phi(z, s, a) = sum_{k>=0} z^k / (a + k)^s`.
 lerchPhi(0.5, 1, 1); // => 1.38629436111989
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 lerchPhi(0.5, 1, 1) === -Math.log(1 - 0.5) / (1 - 0) + 0; // => false

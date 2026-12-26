@@ -21,10 +21,9 @@ Report the policy one evaluate or compile call will run under.
 
 ## Details
 
-- Returns `'skip'` under `{ unsafe: true }`, `{ policy: 'compat' }` or both; returns `'validate'` otherwise; and returns `'define'` instead of `'validate'` when `{ definitions: true }` stands and `{ safe: true }` does not force the safe policy.
-- `'validate'` and `'define'` validate the AST pre-compile and sanitize the result; under `'define'` the validator also takes named definitions (`x = 2`, `A[1] = 2`, `f(x) = x^2`). `'skip'` runs neither the validator nor the sanitizer.
-- `{ safe: true }` forces the safe policy and makes `{ unsafe: true }` in the same options throw a `TypeError` before any parse.
-- Hosts that pick a runner call this with the same rule the runner applies.
+- The default mode is `'validate'`. Setting `definitions: true` selects `'define'`, which also accepts named definitions. Both modes validate the syntax tree and sanitize the result.
+- The compatibility policy and `unsafe: true` select `'skip'`, bypassing both checks. Use this mode only with trusted inputs.
+- `safe: true` takes precedence over the compatibility policy and still respects `definitions`. Passing both `safe: true` and `unsafe: true` throws a `TypeError`.
 
 ## Examples
 
@@ -35,6 +34,8 @@ resolveMode(); // => 'validate'
 resolveMode({ unsafe: true }); // => 'skip'
 resolveMode({ definitions: true }); // => 'define'
 resolveMode({ policy: 'compat' }); // => 'skip'
+resolveMode({ policy: 'compat', safe: true }); // => 'validate'
+resolveMode({ safe: true, definitions: true }); // => 'define'
 ```
 
 ## See Also

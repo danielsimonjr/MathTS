@@ -37,8 +37,7 @@ const r = oddsRatio(
   ],
   { kind: 'sample' }
 );
-[r.statistic, r.confidenceInterval().low, r.confidenceInterval().high];
-// => [20, 1.4161851393939535, 282.4489460263487]
+[r.statistic, r.confidenceInterval().low, r.confidenceInterval().high]; // => [20, 1.4161851393939535, 282.4489460263487]
 ```
 
 ## See Also

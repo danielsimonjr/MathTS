@@ -26,6 +26,8 @@ WeierstrassEta2(g2: WeierstrassScalar, g3: WeierstrassScalar): WeierstrassScalar
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 WeierstrassEta2([1, 0]).re; // => -0.4236065423969896
 ```

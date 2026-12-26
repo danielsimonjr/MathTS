@@ -41,6 +41,15 @@ combinationsWithRep(7, 5); // => 462
 combinationsWithRep(5, 2); // => 15
 ```
 
+### Applications
+
+Choose two scoops from three flavors. Three pairs use different flavors and three more use the same flavor twice.
+
+```ts
+combinations(3, 2); // => 3
+combinationsWithRep(3, 2); // => 6
+```
+
 ## See Also
 
 [`combinations`](combinations.md) excludes repetition; [`multinomial`](multinomial.md) is the split into groups.

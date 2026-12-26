@@ -32,7 +32,7 @@ hurwitzZeta(2, 1); // => 1.6449340668482264
 hurwitzZeta(2, 2); // => 0.6449340668482265
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 hurwitzZeta(2, 1) === zetac(4); // => false

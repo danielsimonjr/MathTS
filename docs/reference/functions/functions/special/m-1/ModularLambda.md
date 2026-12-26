@@ -25,6 +25,8 @@ Modular lambda function `lambda(tau) = theta_2(0, q)^4 / theta_3(0, q)^4`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 ModularLambda(new Complex(0, 2)).re; // => 0.029437251522859385
 ModularLambda(new Complex(0, 2)).im; // => 0

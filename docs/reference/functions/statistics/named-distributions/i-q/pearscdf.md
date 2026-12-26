@@ -21,7 +21,7 @@ Distribution function of the Pearson system: `pearscdf(x, mu, sigma, skew, kurt)
 
 ## Details
 
-- `kurt` is the kurtosis (3 for the normal law), above `skew^2 + 1`.
+- Supply ordinary kurtosis, which is 3 for the normal law. Add 3 to an excess kurtosis before passing it here. The required inequality is `kurt > skew² + 1`.
 
 ## Examples
 

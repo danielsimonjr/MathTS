@@ -186,6 +186,21 @@ test('formatInventorySurfaces maps record objects and gap arrays to short labels
   assert.equal(formatInventorySurfaces({ functionsExport: false }), 'none');
 });
 
+test('factory products show registered input types instead of the builder overload', () => {
+  const record = {
+    name: 'sample',
+    surfaces: { functionsExport: true },
+    signatures: [
+      '(name: string, signatures: object): TypedFunction',
+      '(...args: unknown[]): unknown',
+    ],
+  };
+  const mod = { sample: { signatures: { 'Array,number': () => 0, Matrix: () => 0 } } };
+  assert.equal(formatInventorySignature(record, mod), '(Array, number)');
+  assert.throws(() => formatInventorySignature(record, {}), /Missing typed dispatch signatures/);
+  assert.equal(formatInventorySignature({ ...record, surfaces: {} }, mod), record.signatures[0]);
+});
+
 test('formatInventorySignature uses only the first signature and escapes it', () => {
   assert.equal(
     formatInventorySignature({

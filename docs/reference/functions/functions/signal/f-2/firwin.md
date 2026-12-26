@@ -22,16 +22,30 @@ FIR filter design by the window method.
 ## Details
 
 - `firwin(numtaps, cutoff, opts?)` designs the FIR filter of `numtaps` taps (`1` or more) at the cutoff frequency or band edges, matching `scipy.signal.firwin`.
-- The cutoff is one value or a strictly increasing array of edges in `(0, fs/2)`; a single value designs a lowpass, two edges a bandpass, and more edges give the multiband design.
-- Options: `window` (name, `[name, param]`, or numeric array; default Hamming), `pass_zero` (boolean or band-type string; the 2-argument call keeps the DC gain at 1 for a lowpass), `width` (Kaiser transition width, which chooses the `beta` of `kaiserBeta`), `scale` (default `true`) and `fs`.
-- The result is the coefficient array.
+- Use one cutoff or a strictly increasing array of edges in `(0, fs/2)`. The default `fs` is 2, so frequencies are fractions of Nyquist.
+- By default `pass_zero` is true. One edge gives a lowpass and two edges give a bandstop. Set `pass_zero: false` for a highpass or bandpass, respectively. A passband containing Nyquist requires an odd number of taps.
+- `window` accepts a name, a `[name, parameter]` pair or an array of window samples. The default is Hamming. Specifying a transition `width` selects a Kaiser window.
+- By default `scale` normalizes the gain at DC for a lowpass, at Nyquist for a highpass or at the center of the first interior passband. The result is the array of filter coefficients.
 
 ## Examples
 
 ### Basic Examples
 
+Check that a scaled lowpass passes a constant signal with unit gain. The DC gain is the sum of the taps.
+
 ```ts
-firwin(7, 0.4).length; // => 7
+const taps = firwin(7, 0.4);
+taps.length; // => 7
+taps.reduce((sum, tap) => sum + tap, 0); // => 1
+```
+
+### Options
+
+Pass frequencies from 1 to 2 kHz at a sample rate of 8 kHz. Check that the DC gain is below 0.01.
+
+```ts
+const band = firwin(31, [1000, 2000], { fs: 8000, pass_zero: 'bandpass' });
+Math.abs(band.reduce((sum, tap) => sum + tap, 0)) < 0.01; // => true
 ```
 
 ## See Also

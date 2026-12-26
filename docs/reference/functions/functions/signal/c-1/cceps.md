@@ -34,7 +34,7 @@ const c = cceps([1, 2, 3, 4]);
 c.nd; // => -1
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const c = cceps([1, 2, 3, 4]);

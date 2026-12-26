@@ -25,6 +25,8 @@ Whittaker function of the second kind `W_{kappa, mu}(z)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 whittakerW(1, 0.5, 1); // => 0.6065306597126334
 ```

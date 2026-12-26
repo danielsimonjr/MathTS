@@ -44,7 +44,7 @@ factorInteger(360n); // => [[2n, 3], [3n, 2], [5n, 1]]
 factorInteger(1); // => [[1, 1]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 factorInteger(0); // => [[0, 1]]

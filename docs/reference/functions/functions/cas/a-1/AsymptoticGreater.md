@@ -33,7 +33,7 @@ True when f grows strictly faster than g at a point, f = ω(g).
 AsymptoticGreater('exp(x)', 'x^100', 'x'); // => true
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 AsymptoticGreater('x^3', 'x^2', 'x'); // => true

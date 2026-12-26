@@ -25,6 +25,8 @@ Prime zeta function `P(s) = sum over the primes p of p^(-s)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 PrimeZetaP(2); // => 0.45224742004106555
 PrimeZetaP(3); // => 0.17476263929944355

@@ -25,10 +25,6 @@ Parse a unit-table scale expression.
 - A unit defined in terms of others cites its definition instead of a decimal, so no hand-rounded literal can drift from its definition.
 - An unknown name or an unparseable expression throws; [`namedExactScale`](namedExactScale.md) is the forgiving single-name form.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

@@ -28,7 +28,7 @@ SVD of each 2-D page.
 
 - `opts.computeUv` / `opts.compute_uv` — return only `S` when `false`.
 - `opts.fullMatrices` — full-size `U` and `V` when `true`.
-- `opts.pageOrder` — page-axis selection.
+- `opts.pageOrder` — `'last'` (default) treats the final two axes as matrix rows and columns. Use `'first'` for arrays shaped `(rows, columns, ...batch)`.
 
 ## Examples
 

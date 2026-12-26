@@ -34,7 +34,7 @@ AsymptoticEqual('3*x^2 + x', 'x^2', 'x'); // => true
 AsymptoticEqual('(2 + sin(x))*x', 'x', 'x'); // => true
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 AsymptoticEqual('x^2', 'x^3', 'x'); // => false

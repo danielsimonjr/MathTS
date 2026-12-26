@@ -39,7 +39,7 @@ Array.from(unpackbits([160])); // => [1, 0, 1, 0, 0, 0, 0, 0]
 Array.from(unpackbits([160], { count: 3 })); // => [1, 0, 1]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 Array.from(unpackbits(packbits([1, 0, 1]))); // => [1, 0, 1, 0, 0, 0, 0, 0]

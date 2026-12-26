@@ -26,7 +26,8 @@ Diagonal (Smith) form of a polynomial matrix with both transformations.
 
 ## Options
 
-- `options.variable` — the polynomial variable (default `'x'`).
+- `options.variable` names the variable (default `'x'`).
+- `options.output: 'coefficients'` gives the coefficients of each entry in ascending order of degree.
 
 ## Examples
 
@@ -36,7 +37,7 @@ Diagonal (Smith) form of a polynomial matrix with both transformations.
 PolynomialSmithDecomposition([
   ['x', 0],
   [0, 'x'],
-]).S;
+]).S; // => [['x', '0'], ['0', 'x']]
 ```
 
 ## See Also

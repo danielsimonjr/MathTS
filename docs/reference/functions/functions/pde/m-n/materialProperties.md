@@ -21,7 +21,7 @@ Validated material properties descriptor for a physics model (MATLAB `materialPr
 
 ## Details
 
-- Returns a frozen descriptor with `kind: 'MaterialProperties'`; any of the physics fields may be set: `ThermalConductivity`, `MassDensity`, `SpecificHeat`, `YoungsModulus`, `PoissonsRatio`, `PlaneType`, `CTE`, `RelativePermittivity`, `VacuumPermittivity` (default `8.8541878128e-12`), `RelativePermeability` and `ElectricConductivity`.
+- Returns a descriptor with `kind: 'MaterialProperties'`; any of the physics fields may be set: `ThermalConductivity`, `MassDensity`, `SpecificHeat`, `YoungsModulus`, `PoissonsRatio`, `PlaneType`, `CTE`, `RelativePermittivity`, `VacuumPermittivity` (default `8.8541878128e-12`), `RelativePermeability` and `ElectricConductivity`.
 - `PlaneType` defaults to `'planeStress'`; a numeric positive field (`ThermalConductivity`, `MassDensity`, `SpecificHeat`, `RelativePermittivity`, `ElectricConductivity`, `VacuumPermittivity`) must be `> 0`.
 - `YoungsModulus` must be a positive number and `PoissonsRatio` must lie in `(-1, 0.5)`; violations throw `RangeError`.
 - `options.Face` (2-D) or `options.Cell` (3-D) scopes the descriptor to subdomain IDs; the default scope is `All` with `RegionID: []`.
@@ -39,11 +39,13 @@ d.PlaneType; // => 'planeStress'
 ### Possible Issues
 
 ```ts
+let rejected = false;
 try {
   materialProperties({ PoissonsRatio: 0.7 });
 } catch (e) {
-  e instanceof RangeError; // => true
+  rejected = e instanceof RangeError;
 }
+rejected; // => true
 ```
 
 ## See Also

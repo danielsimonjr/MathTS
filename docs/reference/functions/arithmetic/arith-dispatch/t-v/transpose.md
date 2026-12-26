@@ -45,7 +45,7 @@ transpose([
 Array.from(transpose(new Float64Array([1, 2, 3, 4]), 2, 2)); // => [1, 3, 2, 4]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 transpose([

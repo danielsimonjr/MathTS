@@ -35,7 +35,7 @@ Root of a nonlinear system by Good Broyden's first (rank-1 Jacobian) approximati
 broyden1((x) => [2 * x[0] - 4, 3 * x[1] - 6], [0, 0], { fTol: 1e-12 }); // => [2, 2]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 `broyden2` updates the inverse Jacobian instead of the Jacobian:
 
@@ -45,4 +45,4 @@ broyden2((x) => [2 * x[0] - 4, 3 * x[1] - 6], [0, 0], { fTol: 1e-12 }); // => [2
 
 ## See Also
 
-[`broyden2`](broyden2.md), [`anderson`(../a/anderson.md) and [`diagbroyden`](../d/diagbroyden.md) are the sibling quasi-Newton mixings, and [`fsolve`](../f-2/fsolve.md) dispatches the family from one entry point.
+[`broyden2`](broyden2.md), [`anderson`](../a/anderson.md) and [`diagbroyden`](../d/diagbroyden.md) are the sibling quasi-Newton mixings, and [`fsolve`](../f-2/fsolve.md) dispatches the family from one entry point.

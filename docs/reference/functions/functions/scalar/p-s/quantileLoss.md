@@ -22,8 +22,8 @@ Quantile (pinball) distance loss as a `ScalarLossDescriptor` (`LossFunctions.Qua
 ## Details
 
 - `L(r) = r * ((pred > obs ? 1 : 0) - tau)` for `r = pred - obs` and `tau ∈ (0, 1)`. Default `tau = 0.5`.
-- The loss is asymmetric: `tau < 0.5` penalizes under-prediction, `tau > 0.5` penalizes over-prediction, and `tau = 0.5` becomes `|r| / 2`, the [`l1DistLoss`](../g-n/l1DistLoss.md) value scaled by `0.5`.
-- The descriptor is `{ name: 'quantile', kind: 'distance', differentiable: true, value, deriv }`; the derivative is `1 - tau` above the observation and `-tau` below, so it is piecewise constant.
+- For equal errors, `tau < 0.5` penalizes overprediction more heavily and `tau > 0.5` penalizes underprediction more heavily. At `tau = 0.5` the loss is `|r| / 2`, the [`l1DistLoss`](../g-n/l1DistLoss.md) value scaled by `0.5`.
+- The descriptor is `{ name: 'quantile', kind: 'distance', differentiable: true, value, deriv }`; the derivative is `1 - tau` above the observation and `-tau` below. The loss has a kink at equality.
 - `tau` must be a finite number in the open interval `(0, 1)`; `0`, `1` or anything non-number throws.
 
 ## Examples
@@ -37,11 +37,21 @@ quantileLoss(0.75).value(2, 1); // => 0.25
 quantileLoss(0.6).value(1, 2); // => 0.6
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 quantileLoss(0.75).deriv(2, 1); // => 0.25
 quantileLoss(0.25).deriv(2, 1); // => 0.75
+```
+
+### Applications
+
+For a 90th-percentile demand forecast, predicting two units too few costs nine times as much as predicting two too many.
+
+```ts
+const demand = quantileLoss(0.9);
+demand.value(8, 10); // => 1.8
+demand.value(12, 10); // => 0.2
 ```
 
 ## See Also

@@ -24,7 +24,7 @@ Numerator of a `Fraction` as a bigint.
 
 ## Details
 
-- `f` — `Fraction` input (a [`num`](num.md)/[`den`](../d-1/den.md) pair also builds exact rationals in the CAS layer).
+- `f` — `Fraction` input (a `num`/[`den`](../d-1/den.md) pair also builds exact rationals in the CAS layer).
 
 ## Examples
 

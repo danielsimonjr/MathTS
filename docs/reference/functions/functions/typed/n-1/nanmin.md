@@ -21,7 +21,7 @@ Smallest value with `NaN` left out (`numpy.nanmin`).
 
 ## Details
 
-- `a` — Array input; the options are those of [`nanmax`](nanmax.md).
+- The minimum is taken over the remaining entries in each slice. An all-missing slice gives `NaN`, while a negative infinity remains a valid minimum.
 
 ## Examples
 
@@ -29,6 +29,13 @@ Smallest value with `NaN` left out (`numpy.nanmin`).
 
 ```ts
 nanmin([1, NaN, 3]); // => 1
+```
+
+### Scope
+
+```ts
+nanmin([NaN, NaN]); // => NaN
+nanmin([NaN, -Infinity]); // => -Infinity
 ```
 
 ## See Also

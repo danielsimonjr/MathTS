@@ -44,6 +44,21 @@ kdTreeRadius(
 ); // => [0, 1]
 ```
 
+### Scope
+
+Every point on the circle counts. Repeated coordinates retain their distinct input indices, even at radius zero.
+
+```ts
+const points = [
+  [3, 4],
+  [0, 0],
+  [6, 0],
+  [0, 0],
+];
+kdTreeRadius(points, [0, 0], 5); // => [0, 1, 3]
+kdTreeRadius(points, [0, 0], 0); // => [1, 3]
+```
+
 ## See Also
 
 [`kdTreeKNN`](kdTreeKNN.md) selects by count; [`nearestNeighbor`](../../shapes/a-n/nearestNeighbor.md) (shapes) is the single-nearest wrapper.

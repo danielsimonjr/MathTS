@@ -41,3 +41,7 @@ TimeObject([12, 15, 30]).toSeconds(); // => 44130
 TimeObject('10:00').add(1800).toString(); // => '10:30:00'
 TimeObject([12, 15, 30]).compare(TimeObject([12, 15, 31])); // => -1
 ```
+
+## See Also
+
+[`TimeSeries`](../../statistical-models/t-x/TimeSeries.md) pairs observations with their observation times.

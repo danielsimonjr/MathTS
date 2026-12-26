@@ -27,7 +27,7 @@ Type guard for the duck-typed `Tensor` shape (`shape` plus `data` or `toArray`).
 
 ## Examples
 
-Basic Examples
+### Basic Examples
 
 ```ts
 isTensorBoxLike({ shape: [2, 2], data: Float64Array.of(1, 2, 3, 4) }); // => true

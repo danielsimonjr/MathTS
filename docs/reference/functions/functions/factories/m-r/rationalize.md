@@ -8,11 +8,13 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-rationalize(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-rationalize(...args: unknown[]): unknown
+```text
+rationalize(Node)
+rationalize(Node, boolean)
+rationalize(Node, Object)
+rationalize(Node, Object, boolean)
 ```
 
 **See Also:** [`derivative`](../d-h/derivative.md) · [`symbolicEqual`](../s-t/symbolicEqual.md)

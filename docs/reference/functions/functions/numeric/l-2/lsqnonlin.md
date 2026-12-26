@@ -17,7 +17,7 @@ lsqnonlin(fun: (x: number[]) => number[], x0: readonly number[], lb?: readonly (
 **See Also:** [`curveFit`](../c-2/curveFit.md) · [`leastSquaresNonlinear`](../l-1/leastSquaresNonlinear.md) · [`lsqLinear`](../l-1/lsqLinear.md) · [`lsqcurvefit`](../l-1/lsqcurvefit.md) · [`lsqlin`](../l-1/lsqlin.md) · [`minerr`](../m/minerr.md)
 <!-- END GENERATED -->
 
-ast squares over residual vectors (MATLAB `lsqnonlin`).
+Minimize the sum of squared residuals for a nonlinear model.
 
 ## Details
 
@@ -35,4 +35,4 @@ lsqnonlin((x) => [x[0] - 1, x[0] + x[1] - 3], [0, 0]).x; // => [1.00000000029480
 
 ## See Also
 
-[`lsqcurvefit`(../l-1/lsqcurvefit.md) adds the data model, and [`lsqLinear`(../l-1/lsqLinear.md) is the linear special case.
+[`lsqcurvefit`](../l-1/lsqcurvefit.md) adds the data model, and [`lsqLinear`](../l-1/lsqLinear.md) is the linear special case.

@@ -41,7 +41,7 @@ lahNumber(4, 2); // => 36
 lahNumber(5, 5); // => 1
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 lahNumber(3, 4); // => 0

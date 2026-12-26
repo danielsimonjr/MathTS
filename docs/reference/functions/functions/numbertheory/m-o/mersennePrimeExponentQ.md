@@ -41,7 +41,7 @@ mersennePrimeExponentQ(31); // => true
 mersennePrimeExponentQ(127); // => true
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 mersennePrimeExponentQ(1); // => false

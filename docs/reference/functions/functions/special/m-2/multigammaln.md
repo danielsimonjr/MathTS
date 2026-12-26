@@ -28,7 +28,13 @@ Logarithm of the multivariate gamma function `Gamma_d(a) = pi^(d(d-1)/4) prod_{j
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 multigammaln(5, 1); // => 3.1780538303479458
 multigammaln(3, 2); // => 1.5501949939575645
 ```
+
+## See Also
+
+[`loggamma`](../../../statistics/probability-laws/b-w/loggamma.md) evaluates the logarithm of a single gamma function.

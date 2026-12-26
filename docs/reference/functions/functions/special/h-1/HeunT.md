@@ -25,6 +25,8 @@ Triconfluent Heun function, entire in `z`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 HeunT(1, 1, 2, 0.5, 1, 0.3); // => 1.033201407334426
 ```

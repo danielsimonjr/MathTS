@@ -34,7 +34,7 @@ DiscreteLimit('(1 + 1/n)^n', 'n'); // => 'e'
 DiscreteLimit('(-1)^n', 'n'); // => 'Indeterminate'
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 DiscreteLimit('sin(pi*n)', 'n'); // => '0'

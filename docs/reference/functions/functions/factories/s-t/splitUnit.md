@@ -8,11 +8,10 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-splitUnit(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-splitUnit(...args: unknown[]): unknown
+```text
+splitUnit(Unit, Array)
 ```
 
 **See Also:** [`fft`](../d-h/fft.md) · [`leafCount`](../i-l/leafCount.md) · [`resolve`](../m-r/resolve.md) · [`simplifyConstant`](simplifyConstant.md) · [`substitute`](substitute.md)

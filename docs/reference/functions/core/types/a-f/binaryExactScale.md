@@ -26,10 +26,6 @@ The exact value a finite double holds.
 - Zero returns the scale 0; a non-finite input throws a `RangeError`.
 - Subnormals, the integer and fraction bit patterns are all covered: the mantissa is read with the hidden bit and the exponent from the biased field.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples
@@ -38,7 +34,7 @@ The exact value a finite double holds.
 formatExactScale(binaryExactScale(0.1)); // => '3602879701896397/36028797018963968'
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 formatExactScale(binaryExactScale(0)); // => '0'

@@ -27,6 +27,8 @@ Degrees of freedom of Student's t from a probability.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 stdtridf(0.75, 1); // => 0.9999999999999987
 ```

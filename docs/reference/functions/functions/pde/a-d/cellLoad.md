@@ -21,7 +21,7 @@ Cell load or source descriptor for an `FEModel` (MATLAB `cellLoad`).
 
 ## Details
 
-- `cellLoad(options)` builds a frozen descriptor with `kind: 'cellLoad'`; the load fields are `Heat` (volumetric source), `Pressure`, `SurfaceTraction`, `Force`, `Gravity`, `ChargeDensity`, `CurrentSource` and `Value`.
+- `cellLoad(options)` builds a descriptor with `kind: 'cellLoad'`; the load fields are `Heat` (volumetric source), `Pressure`, `SurfaceTraction`, `Force`, `Gravity`, `ChargeDensity`, `CurrentSource` and `Value`.
 
 ## Examples
 

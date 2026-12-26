@@ -21,7 +21,7 @@ Type I (minimum) extreme value random numbers: `evrnd(mu, sigma, ...size)`.
 
 ## Details
 
-- `mu` is the location and `sigma` the scale of the law of minima.
+- The scale `sigma` must be positive. This is the minimum convention for the Gumbel law. Negating a draw gives the corresponding maximum convention with location `-mu`.
 
 ## Examples
 

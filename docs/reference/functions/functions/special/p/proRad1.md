@@ -25,6 +25,8 @@ Prolate spheroidal radial function of the first kind with its derivative.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 proRad1(0, 0, 1, 1.5)[0]; // => 0.7589013136491579
 ```

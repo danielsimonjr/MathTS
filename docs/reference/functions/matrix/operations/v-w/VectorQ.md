@@ -23,10 +23,6 @@ Test whether a value is a 1-D vector (optionally of entries passing a predicate)
 
 - `VectorQ(expr, test?)` returns `true` for a 1-D array, numeric typed array of the accepted kinds, or single-axis boxed matrix; a nested container inside rejects the input. A `test` function must hold for every entry when given.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

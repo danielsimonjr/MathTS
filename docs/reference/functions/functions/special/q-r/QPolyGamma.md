@@ -29,6 +29,8 @@ q-polygamma function `psi_q(z)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 QPolyGamma(0, 0.5, 1.5); // => -2.1736544155855206
 ```

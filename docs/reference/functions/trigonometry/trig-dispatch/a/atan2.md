@@ -23,7 +23,7 @@ Two-argument arc tangent `atan2(y, x)` in radians.
 
 ## Details
 
-- Returns the angle in `(-pi, pi]` between the positive x-axis and the point `(x, y)`, as `Math.atan2`.
+- For number inputs, the angle ranges from `-π` to `π`, including both endpoints. On the negative x-axis the sign of zero in `y` selects the endpoint.
 - `BigNumber` arguments use `y.atan2(x)` at the configured precision.
 - Arrays and matrices are supported with scalar broadcasting.
 
@@ -34,9 +34,10 @@ Two-argument arc tangent `atan2(y, x)` in radians.
 ```ts
 atan2(1, 1); // => 0.7853981633974483
 atan2(0, -1); // => 3.141592653589793
+atan2(-0, -1); // => -3.141592653589793
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 atan2(1, 0) === Math.PI / 2; // => true

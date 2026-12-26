@@ -21,7 +21,7 @@ Wolfram-style conservative convection term descriptor `∇·(v u)`.
 
 ## Details
 
-- `ConservativeConvectionPDETerm(vars, velocity)` builds a frozen descriptor with `kind: 'ConservativeConvectionPDETerm'`; the advection is in divergence form, against [`ConvectionPDETerm`](ConvectionPDETerm.md)'s non-conservative `v · ∇u`.
+- `ConservativeConvectionPDETerm(vars, velocity)` builds a descriptor with `kind: 'ConservativeConvectionPDETerm'`; the advection is in divergence form, against [`ConvectionPDETerm`](ConvectionPDETerm.md)'s non-conservative `v · ∇u`.
 - The descriptor carries the normalized `variables`, the `coefficient` and the `symbolicForm` `Inactive[Div][1 * ...]`.
 - `vars` accepts the `{ dependent, independent, time? }` object or the Wolfram tuple; a missing `velocity` throws `TypeError`.
 

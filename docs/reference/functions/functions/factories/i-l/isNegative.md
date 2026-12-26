@@ -8,11 +8,16 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-isNegative(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-isNegative(...args: unknown[]): unknown
+```text
+isNegative(number)
+isNegative(BigNumber)
+isNegative(bigint)
+isNegative(Fraction)
+isNegative(Unit)
+isNegative(Array)
+isNegative(Matrix)
 ```
 
 **See Also:** [`acoth`](../a-c/acoth.md) · [`acsch`](../a-c/acsch.md) · [`addScalar`](../a-c/addScalar.md) · [`asech`](../a-c/asech.md) · [`clone`](../a-c/clone.md) · [`coth`](../a-c/coth.md) · [`csch`](../a-c/csch.md) · [`erf`](../d-h/erf.md)

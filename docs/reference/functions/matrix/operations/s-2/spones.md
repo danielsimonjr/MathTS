@@ -23,10 +23,6 @@ Replace stored nonzeros with ones.
 
 - `spones(A)` returns the sparse matrix of the same pattern with every stored nonzero set to `1`.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

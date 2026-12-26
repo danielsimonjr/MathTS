@@ -25,6 +25,8 @@ Prolate angular spheroidal function `S_mn(c, eta)` of the first kind.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 spheroidalAngular(0, 0, 1, 0.5); // => 0.9606110837921178
 ```

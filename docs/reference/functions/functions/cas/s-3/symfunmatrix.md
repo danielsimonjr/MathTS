@@ -17,7 +17,7 @@ symfunmatrix(formula: SymMatrixOperand, inputs: SymMatrixExpr | readonly SymMatr
 **See Also:** [`symfunmatrix2symfun`](../s-4/symfunmatrix2symfun.md) · [`symmatrix`](../s-4/symmatrix-2.md) · [`symmatrix2sym`](../s-4/symmatrix2sym.md)
 <!-- END GENERATED -->
 
-A function of matrix variables.
+Build a symbolic function whose inputs are matrix variables.
 
 ## Details
 
@@ -28,8 +28,17 @@ A function of matrix variables.
 
 ### Basic Examples
 
+A scalar determinant is stored as a one-by-one array of symbolic expressions.
+
 ```ts
-symfunmatrix(symmatrix('A', 2).det(), [symmatrix('A', 2)]);
+const A = symmatrix('A', 2);
+const determinant = symfunmatrix(A.det(), [A]);
+determinant
+  .call([
+    [2, 0],
+    [0, 3],
+  ])
+  .toArray(); // => [['6']]
 ```
 
 ## See Also

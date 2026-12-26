@@ -57,7 +57,7 @@ deconvwnr(
 ); // => [[0.888888888888889,1.77777777777778],[2.66666666666667,3.555555555555555]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 With `noisePower` left at `0`, [`deconvreg`](deconvreg.md) keeps `lagra` at the lower end of `lrRange` (`1e-9`), so it is nearly the pure inverse filter.
 

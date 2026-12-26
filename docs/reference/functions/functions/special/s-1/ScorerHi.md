@@ -28,11 +28,13 @@ Scorer function `Hi(z) = (1/pi) integral_0^inf exp(z t - t^3/3) dt`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 ScorerHi(0); // => 0.4099510849640006
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 ScorerGi(0) + ScorerHi(0); // => 0.6149266274460009

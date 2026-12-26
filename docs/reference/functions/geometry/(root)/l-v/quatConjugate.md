@@ -23,8 +23,8 @@ Conjugates a quaternion: negates the vector part, keeps the scalar part.
 
 - Quaternions are `[w, x, y, z]` in Hamilton order; writes `out[outOff..outOff+3]`.
 - `out` can be the same array as `q`.
-- For a unit quaternion the conjugate is the inverse rotation: `quatRotate(out, quatConjugate(g, q), quatRotate(g, q, v))` restores `v`.
-- The conjugate changes no lengths: `quatNormalize` is unaffected by it.
+- For a unit quaternion, rotating by its conjugate undoes the original rotation.
+- Conjugation preserves the length and commutes with normalization.
 
 ## Examples
 
@@ -34,12 +34,12 @@ Conjugates a quaternion: negates the vector part, keeps the scalar part.
 quatConjugate([0, 0, 0, 0], [0.5, 0.5, 0.5, 0.5]); // => [0.5, -0.5, -0.5, -0.5]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
-const q = quatNormalize([0, 0, 0, 0], [1, 2, 3, 4]);
-quatConjugate([0, 0, 0, 0], quatConjugate([0, 0, 0, 0], q)); // conjugation is an involution
-// same as q
+const q = [1, 2, 3, 4];
+const conjugate = quatConjugate([0, 0, 0, 0], q);
+quatConjugate(conjugate, conjugate); // => [1, 2, 3, 4]
 ```
 
 Conjugating twice returns the original quaternion.

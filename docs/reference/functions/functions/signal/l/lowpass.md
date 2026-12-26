@@ -25,15 +25,19 @@ Zero-phase lowpass filter from one call.
 ## Details
 
 - `lowpass(x, fpass, fs?, opts?)` filters the signal with a steepness-controlled lowpass and undoes the phase (the MATLAB one-call band filters).
-- `fpass` is the passband edge in Hz (with the sample rate `fs`, default 1) and must lie between 0 and `fs / 2`.
+- With sample rate `fs` in Hz, the edge `fpass` must lie strictly between 0 and `fs / 2`. Omit `fs` to give the edge as a fraction of Nyquist between 0 and 1.
 - Options: `impulseResponse` `'auto'` (default), `'fir'` or `'iir'`; `steepness` in `[0.5, 1)` (default 0.85); `stopbandAttenuation` in dB (default 60); and `returnFilter: true` to get `{ y, filter }`.
 
 ## Examples
 
 ### Basic Examples
 
+A cosine at half the Nyquist frequency lies above the passband. Check the attenuation near the middle of the record to avoid edge effects.
+
 ```ts
-lowpass([0, 1, 0, -1, 0, 1, 0, -1], 0.2, 2).length; // => 8
+const tone = Array.from({ length: 256 }, (_, i) => Math.cos((Math.PI * i) / 2));
+const filtered = lowpass(tone, 0.3);
+Math.abs(filtered[128]) < 0.01; // => true
 ```
 
 ### Scope
@@ -41,6 +45,7 @@ lowpass([0, 1, 0, -1, 0, 1, 0, -1], 0.2, 2).length; // => 8
 ```ts
 const r = lowpass([0, 1, 0, -1], 0.2, 2, { returnFilter: true });
 r.y.length; // => 4
+r.filter.sampleRate; // => 2
 ```
 
 ## See Also

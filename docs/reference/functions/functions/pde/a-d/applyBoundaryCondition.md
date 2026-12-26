@@ -51,11 +51,13 @@ m.BoundaryConditions.length; // => 1
 
 ```ts
 const m = createpde(1);
+let rejected = false;
 try {
   applyBoundaryCondition(m, 'robin', 'Edge', 1, { g: 1, q: 1 });
 } catch (e) {
-  e instanceof TypeError; // => true
+  rejected = e instanceof TypeError;
 }
+rejected; // => true
 ```
 
 ## See Also

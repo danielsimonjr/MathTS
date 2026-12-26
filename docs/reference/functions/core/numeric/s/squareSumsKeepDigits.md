@@ -26,10 +26,6 @@ Test whether two sums of squares keep every digit.
 - `false` is the signal to recompute each variable on its own exact power-of-2 scale: divide each variable by `powerOfTwoScaleOf` of its data, form the sums again, and use the scale for the root.
 - The floor 2^-800 bounds the rounding error of a subnormal square, so the test is the whole decision, not a heuristic.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

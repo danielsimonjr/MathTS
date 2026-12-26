@@ -21,8 +21,8 @@ Carlson degenerate symmetric integral `RC` over arrays.
 
 ## Details
 
-- `carlson_rc_f64(xs, ys)` returns a fresh `Float64Array` with `RC(x, y)` for each pair, the degenerate case of `RF` with two equal arguments, computed by the duplication theorem with the Taylor correction of the file header.
-- A negative first argument or a non-positive second gives `NaN`.
+- `carlson_rc_f64(xs, ys)` evaluates `RC(x, y) = RF(x, y, y)` at matching indices. Supply arrays of equal length.
+- Each result goes into a fresh `Float64Array`. An entry is `NaN` if `x < 0` or `y <= 0`.
 
 ## Examples
 

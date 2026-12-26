@@ -21,6 +21,8 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import * as functionExports from '@danielsimonjr/mathts-functions';
+import { registeredArguments } from './typed-usage.mjs';
 import { dispatchReader } from './dispatch.mjs';
 import { usageReader, declarationPath } from './usage.mjs';
 
@@ -980,8 +982,19 @@ export function simplifyType(text) {
  *   `function runScalarSearch(problem: ScalarSearchRunProblem, options: ScalarSearchRunOptions): Promise<ScalarSearchResult>;`.
  */
 export function usageLines(record) {
+  const patterns = registeredArguments(record, functionExports);
+  if (patterns) return patterns.map((args) => record.name + args);
   const signatures = pageSignatures(record);
-  return signatures.map((sig) => {
+  // A product with its own declared overloads can still inherit the two
+  // TypedFunction signatures. Preserve the precise declarations in front.
+  const concrete =
+    record.surfaces?.functionsExport &&
+    signatures.length > 2 &&
+    signatures.at(-2).startsWith('(name: string, signatures: TypedSignatureMap') &&
+    signatures.at(-1) === '(...args: unknown[]): unknown'
+      ? signatures.slice(0, -2)
+      : signatures;
+  return concrete.map((sig) => {
     const line = `${record.name}${simplifyType(sig)}`;
     // A Promise-returning signature is written as a declaration, `function name(...): Promise<T>`,
     // so the Usage fence does not read as an unawaited call (tests/docs/async-samples.test.ts).
@@ -1148,9 +1161,10 @@ export function renderFactsBlock(record, ctx) {
     );
     lines.push('');
   }
-  lines.push('**Usage**');
+  const typed = registeredArguments(record, functionExports);
+  lines.push(typed ? '**Usage** (registered argument types)' : '**Usage**');
   lines.push('');
-  lines.push('```ts');
+  lines.push(typed ? '```text' : '```ts');
   lines.push(...usageLines(record));
   lines.push('```');
   if (aliases.length > 0) {

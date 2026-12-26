@@ -32,7 +32,7 @@ Histogram equalization of an integer gray image (Mathcad `equalize`).
 equalize([[0, 0, 3, 3]], 4); // => [[2,2,3,3]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 [`histeq`](../h/histeq.md) is the MATLAB counterpart on `[0, 1]` floating-point images.
 

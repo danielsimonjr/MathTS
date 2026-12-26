@@ -55,7 +55,7 @@ sin(Math.PI / 2); // => 1
 sin([0, 1, 2]); // => [0, 0.8414709848078965, 0.9092974268256817]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 Math.sin(0.5) === sin(0.5); // => true

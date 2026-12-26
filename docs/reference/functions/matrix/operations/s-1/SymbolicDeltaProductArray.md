@@ -23,10 +23,6 @@ Build the delta array of grouped equal-index patterns.
 
 - `SymbolicDeltaProductArray(dims, groups)` returns the `{ kind: 'ArrayDelta', dims, groups }` node holding `1` exactly where, inside every group, all axes carry one index; empty groups drop out and every axis may sit in one group only.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

@@ -27,12 +27,14 @@ medfilt2d(input: readonly (readonly number[])[], kernelSize?: number | readonly 
 
 ### Basic Examples
 
+The center is the median of all nine observations. Each corner sees five padding zeros in the 3 × 3 window.
+
 ```ts
 medfilt2d([
   [1, 50, 2],
   [3, 4, 5],
   [6, 7, 8],
-]).length; // => 3
+]); // => [[0, 2, 0], [3, 5, 4], [0, 4, 0]]
 ```
 
 ## See Also

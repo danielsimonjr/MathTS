@@ -45,7 +45,7 @@ Reflection across the y-axis (`normal = [1, 0]`) negates the `x` component.
 reflectVector([1, 2], [0, 1]); // => [1, -2]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 Reflecting twice restores `v`:
 

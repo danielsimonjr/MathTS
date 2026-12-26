@@ -34,11 +34,22 @@ frobeniusNumber([3, 5]); // => 7
 frobeniusNumber([6, 9, 20]); // => 43
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 frobeniusNumber([2, 3]); // => 1
 frobeniusNumber([1, 5]); // => -1
+```
+
+### Applications
+
+With boxes of 6, 9 and 20 items, check the largest impossible order and the next size.
+
+```ts
+const sizes = [6, 9, 20];
+const gap = frobeniusNumber(sizes);
+FrobeniusSolve(sizes, gap); // => []
+FrobeniusSolve(sizes, gap + 1); // => [[1, 2, 1], [4, 0, 1]]
 ```
 
 ## See Also

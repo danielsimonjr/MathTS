@@ -24,10 +24,6 @@ Antisymmetrize the product of arrays (the wedge / exterior product).
 - `TensorWedge(...tensors)` flattens each operand, multiplies them out, and projects the result to the `'Antisymmetric'` symmetry class with the factorial normalization; a plain number multiplies the running product.
 - The result is a `SymmetrizedArray` object; fully antisymmetrized arrays collapse when their dimension is too small to hold a nonzero value.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

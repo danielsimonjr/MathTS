@@ -44,7 +44,7 @@ const mutate = weightedMutation();
 scalarToEquationString(mutate(createScalarBuilder().symbol('x'), createSeededRng(3), ctx)); // => 'sin(x)'
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 Object.keys(DEFAULT_MUTATION_WEIGHTS).length; // => 11

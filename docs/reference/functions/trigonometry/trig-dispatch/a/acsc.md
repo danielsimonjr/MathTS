@@ -43,7 +43,7 @@ acsc(2); // => 0.5235987755982989
 acsc(1); // => 1.5707963267948966
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 asin(1 / 2) === acsc(2); // => true

@@ -25,6 +25,8 @@ First `nt` positive zeros of `kei`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 keiZeros(1)[0]; // => 3.9146676068432456
 ```

@@ -45,7 +45,7 @@ ln0(Math.E); // => 1
 ln0([0, 1]); // => [0, 0]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 ln0(Math.exp(2)); // => 2

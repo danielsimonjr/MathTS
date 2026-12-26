@@ -25,6 +25,8 @@ Hankel function of the first kind `H1_nu(x) = J_nu(x) + i Y_nu(x)`, real order a
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 hankelH1(0, 1).re; // => 0.7651976865579666
 hankelH1(0, 1).im; // => 0.088256964215677

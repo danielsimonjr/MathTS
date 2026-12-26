@@ -25,6 +25,8 @@ Inverse Box-Cox transform `(lmbda y + 1)^(1/lmbda)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 invBoxcox(1.5, 2); // => 2
 ```

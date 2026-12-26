@@ -22,7 +22,7 @@ Accurately summed values using Neumaier compensation.
 
 ## Details
 
-- `fsum(array)` returns a sum that recovers low-order bits lost to cancellation.
+- `fsum(array)` tracks a correction for low-order bits lost to cancellation. The correction can itself round, so the result can still differ from the mathematical sum.
 - `fsum([1e16, 1, -1e16])` is `1`, while pairwise `sum` returns `0`.
 - `Float64Array` inputs are supported; the operation is opt-in because it costs more than `sum`.
 
@@ -40,10 +40,12 @@ fsum([1e16, 1, -1e16]); // => 1
 fsum([0.1, 0.2, 0.3]); // => 0.6
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
-fsum([1, 2, 3]); // => 6
+const terms = new Float64Array([1e16, 1, -1e16]);
+sum(terms); // => 0
+fsum(terms); // => 1
 ```
 
 ## See Also

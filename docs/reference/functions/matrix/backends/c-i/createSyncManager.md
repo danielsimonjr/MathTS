@@ -20,17 +20,22 @@ Create a `SyncManager` for CPU-GPU transfers with a fixed strategy.
 
 ## Details
 
-- The manager stages uploads and downloads between CPU arrays and GPU buffers; `strategy` picks among `"immediate"`, `"lazy"` (the default), `"double-buffer"` and `"streaming"`.
-- `context` and `bufferPool` are the WebGPU foundation objects that the transfers move data between; the manager keeps per-strategy statistics (uploads, downloads, bytes moved).
-- The `"double-buffer"` and `"streaming"` strategies overlap transfer and compute with chunked staging buffers.
+- Supply a `GPUContext` and a `BufferPool` for the same context. You can inspect the manager before initializing a device.
+- Choose `'immediate'`, `'lazy'` (default), `'double-buffer'` or `'streaming'`. An immediate upload waits for the device queue to finish submitted work.
+- `getStats()` reports the strategy and transfer counts. Use `destroy()` to release staging buffers when finished.
 
 ## Examples
 
 ### Basic Examples
 
 ```ts
-// const sm = createSyncManager(getGlobalGPUContext(), bufferPool, 'double-buffer');
-// await sm.upload(cpuData, gpuBuffer);
+const ctx = new GPUContext();
+const pool = new BufferPool(ctx);
+const manager = createSyncManager(ctx, pool, 'double-buffer');
+manager.getStats().strategy; // => 'double-buffer'
+manager.getStats().pendingTransfers; // => 0
+manager.destroy();
+pool.destroy();
 ```
 
 ## See Also

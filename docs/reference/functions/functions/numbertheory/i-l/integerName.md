@@ -41,7 +41,7 @@ integerName(-17); // => "negative seventeen"
 integerName(22, 'Ordinal'); // => "twenty-second"
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 integerName(0, 'Ordinal'); // => "zeroth"

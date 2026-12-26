@@ -40,7 +40,7 @@ const sqrt = createSqrt({ Complex, config: config(), typed });
 sqrt(2.25); // => 1.5
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const sqrt = createSqrt({ Complex, config: config(), typed });

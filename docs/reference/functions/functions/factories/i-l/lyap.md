@@ -8,11 +8,13 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-lyap(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-lyap(...args: unknown[]): unknown
+```text
+lyap(Matrix, Matrix)
+lyap(Array, Matrix)
+lyap(Matrix, Array)
+lyap(Array, Array)
 ```
 
 <!-- END GENERATED -->

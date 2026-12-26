@@ -21,7 +21,7 @@ Inverse of the normal CDF with respect to the mean: solves `Φ((x − μ)/σ) = 
 
 ## Details
 
-- Arguments in the scipy order `(p, std, x)`.
+- Subtract `std` times the standard normal quantile at `p` from `x`. The probability must be strictly between 0 and 1 and the standard deviation finite and positive.
 
 ## Examples
 

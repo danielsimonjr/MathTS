@@ -28,6 +28,8 @@ Sine of an angle in degrees.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 sindg(90); // => 1
 sindg(180); // => 0

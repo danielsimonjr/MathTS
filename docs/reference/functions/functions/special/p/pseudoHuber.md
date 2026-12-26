@@ -29,6 +29,12 @@ Pseudo-Huber loss `delta^2 (sqrt(1 + (r/delta)^2) - 1)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 pseudoHuber(1, 2); // => 1.2360679774997896
 ```
+
+## See Also
+
+[`huberLoss`](../../scalar/g-n/huberLoss.md) uses a piecewise quadratic and linear penalty.

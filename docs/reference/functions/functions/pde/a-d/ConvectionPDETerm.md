@@ -21,7 +21,7 @@ Wolfram-style convection (advection) term descriptor `v · ∇u`.
 
 ## Details
 
-- `ConvectionPDETerm(vars, velocity)` builds a frozen descriptor with `kind: 'ConvectionPDETerm'`; the advection is non-conservative, against [`ConservativeConvectionPDETerm`](ConservativeConvectionPDETerm.md)'s divergence form `∇·(v u)`.
+- `ConvectionPDETerm(vars, velocity)` builds a descriptor with `kind: 'ConvectionPDETerm'`; the advection is non-conservative, against [`ConservativeConvectionPDETerm`](ConservativeConvectionPDETerm.md)'s divergence form `∇·(v u)`.
 - `velocity` is required and may be a constant vector, a function of the location, or an interpolation handle; a function value serializes as `'<fn>'` in the `symbolicForm`.
 - `vars` accepts the `{ dependent, independent, time? }` object or the Wolfram tuple.
 
@@ -37,11 +37,13 @@ d.kind; // => 'ConvectionPDETerm'
 ### Possible Issues
 
 ```ts
+let rejected = false;
 try {
   ConvectionPDETerm(['u', ['x']]);
 } catch (e) {
-  e instanceof TypeError; // => true
+  rejected = e instanceof TypeError;
 }
+rejected; // => true
 ```
 
 ## See Also

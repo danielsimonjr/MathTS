@@ -41,7 +41,7 @@ const unaryMinus = createUnaryMinus({ typed, config: config() });
 unaryMinus([1, -2]); // => [-1, 2]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const unaryMinus = createUnaryMinus({ typed, config: config() });

@@ -36,7 +36,7 @@ FiniteField(2, 3).modulus; // => [1n, 1n, 0n, 1n]
 FiniteField(3, 'x^2 + 1').order; // => 9n
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 FiniteField(2, 3).element(2).pow(3).toString(); // => 'g + 1'

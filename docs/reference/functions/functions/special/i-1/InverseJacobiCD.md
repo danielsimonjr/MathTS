@@ -25,6 +25,8 @@ Inverse Jacobi elliptic function `cd^-1(v | m)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 InverseJacobiCD(0.5, 0.3); // => 1.1832525486389238
 ```

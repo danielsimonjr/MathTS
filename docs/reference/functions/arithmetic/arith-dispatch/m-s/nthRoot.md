@@ -47,7 +47,7 @@ nthRoot(9); // => 3
 nthRoot([8, 27], 3); // => [2, 3]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 nthRoot(16, 4); // => 2

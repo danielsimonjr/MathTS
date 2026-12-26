@@ -25,10 +25,6 @@ Evaluate a symbolic array expression into explicit nested arrays or indexed labe
 - A pure unbound `ArraySymbol` returns string labels `name[i,j,...]` instead of numbers — the Mathematica indexed-component view.
 - Nodes are simplified first (`ArraySimplify`), so identity products and symmetric transposes collapse before evaluation; shapes must agree where the algebra requires it.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

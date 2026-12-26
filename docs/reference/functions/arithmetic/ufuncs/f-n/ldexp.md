@@ -44,7 +44,7 @@ ldexp(0.5, 4); // => 8
 ldexp([1, 2], 3); // => [8, 16]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 ldexp(1, -3); // => 0.125

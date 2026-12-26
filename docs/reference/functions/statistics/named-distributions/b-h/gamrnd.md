@@ -21,7 +21,7 @@ Gamma random numbers with shape `a` and scale `b`: `gamrnd(a, b, ...size)`.
 
 ## Details
 
-- `b` is the scale, as MATLAB's `gamrnd` takes it.
+- Both parameters must be positive. Shape `a` and scale `b` give mean `a * b` and variance `a * b²`. For a model specified by rate, set `b` to its reciprocal.
 
 ## Examples
 

@@ -50,6 +50,18 @@ tocsr(
 ).toArray(); // => [[4, 0], [0, 3]]
 ```
 
+### Properties and Relations
+
+An empty row and a column of zeros still contribute to the shape when changing sparse formats.
+
+```ts
+const rows = tocsr([
+  [0, 7, 0],
+  [0, 0, 0],
+]);
+tocsc(rows).toArray(); // => [[0, 7, 0], [0, 0, 0]]
+```
+
 ## See Also
 
 [`tocsc`](tocsc.md), [`tocoo`](tocoo.md), [`todok`](todok.md), [`tolil`](tolil.md), [`todia`](todia.md), and [`tobsr`](tobsr.md).

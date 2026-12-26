@@ -25,10 +25,6 @@ Factor a symmetric or Hermitian matrix as `L·D·Lᵀ` with exact arithmetic.
 - `LDLDecomposition(A)` returns `{ L, D }` with unit-diagonal lower triangular `L` and diagonal `D`, so `L·D·Lᵀ = A`; the arithmetic runs on exact rationals for integer/rational inputs and stays in floats otherwise.
 - A non-symmetric (or non-Hermitian) input throws.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

@@ -31,7 +31,7 @@ Oblate spheroidal radial function of the first kind with its derivative.
 oblRad1(0, 0, 1, 1)[0]; // => 0.7472999495632598
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 oblRad1Cv(0, 0, 1, oblCv(0, 0, 1), 1)[0]; // => 0.7472999495632598

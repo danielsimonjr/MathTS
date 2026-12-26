@@ -25,10 +25,6 @@ Assemble a block upper-triangular matrix from a grid of blocks.
 - Diagonal blocks are required; heights and widths must be consistent across each block row and column, as in [`BlockLowerTriangularMatrix`](BlockLowerTriangularMatrix.md).
 - Real blocks give a real result; any complex block promotes the whole result to `Complex` entries.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

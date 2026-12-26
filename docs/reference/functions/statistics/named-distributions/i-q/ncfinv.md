@@ -21,7 +21,7 @@ Noncentral F quantile: `ncfinv(p, nu1, nu2, delta)`.
 
 ## Details
 
-- `delta` is the non-centrality.
+- The positive numerator and denominator degrees of freedom are `nu1` and `nu2`. Setting the nonnegative noncentrality `delta` to zero recovers the central F quantile.
 
 ## Examples
 

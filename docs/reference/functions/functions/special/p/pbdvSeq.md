@@ -25,6 +25,8 @@ Parabolic cylinder functions `D_v` and derivatives over the orders `v0, v0+1, ..
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 pbdvSeq(1, 0)[0][0]; // => 0.9999999999999999
 pbdvSeq(1, 0)[0][1]; // => 0

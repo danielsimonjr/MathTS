@@ -31,8 +31,21 @@ Matrix exponential by Padé-13 scaling-and-squaring (Higham 2005), in the class 
 ### Basic Examples
 
 ```ts
-// matrixExpm([[0, 0], [0, 0]]) gives [[1, 0], [0, 1]].
-// A DenseMatrix argument gives a DenseMatrix, a boxed matrix a boxed matrix, a sparse matrix a sparse matrix.
+matrixExpm([
+  [0, 0],
+  [0, 0],
+]); // => [[1, 0], [0, 1]]
+```
+
+### Properties and Relations
+
+If `A² = 0`, the power series stops at `I + A`.
+
+```ts
+matrixExpm([
+  [0, 2],
+  [0, 0],
+]); // => [[1, 2], [0, 1]]
 ```
 
 ## See Also

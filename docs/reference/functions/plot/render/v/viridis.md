@@ -33,11 +33,22 @@ viridis(0.5); // => "#26828e"
 viridis(1); // => "#fde725"
 ```
 
-### Clamping
+### Scope
+
+Values outside the unit interval use the nearest endpoint color.
 
 ```ts
 viridis(2); // => "#fde725"
 viridis(-1); // => "#440154"
+```
+
+### Applications
+
+Map temperatures to a common color scale spanning 10 to 30 degrees. The last reading exceeds the range and receives the warmest color.
+
+```ts
+const readings = [10, 20, 30, 35];
+readings.map((value) => viridis((value - 10) / 20)); // => ["#440154", "#26828e", "#fde725", "#fde725"]
 ```
 
 ## See Also

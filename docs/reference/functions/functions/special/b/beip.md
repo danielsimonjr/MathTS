@@ -27,6 +27,8 @@ Derivative `bei'(x)` of the Kelvin function of order 0.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 beip(1); // => 0.4973965114680977
 ```

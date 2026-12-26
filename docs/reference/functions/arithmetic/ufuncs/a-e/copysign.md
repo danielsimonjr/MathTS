@@ -47,7 +47,7 @@ copysign(1, -0); // => -1
 copysign([-1, 2], -1); // => [-1, -2]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 Object.is(copysign(0, -1), -0); // => true

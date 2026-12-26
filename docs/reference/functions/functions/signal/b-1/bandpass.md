@@ -24,15 +24,19 @@ Zero-phase bandpass filter from one call.
 
 ## Details
 
-- `bandpass(x, fpass, fs?, opts?)` filters the signal with a steepness-controlled bandpass of the two edges `fpass = [f1, f2]` in Hz, matching MATLAB `bandpass`.
+- `bandpass(x, fpass, fs?, opts?)` filters the signal with a steepness-controlled bandpass of the two edges `fpass = [f1, f2]` in Hz when `fs` is specified. Without `fs`, the edges are fractions of Nyquist and must satisfy `0 < f1 < f2 < 1`.
 - Options: `impulseResponse`, `steepness`, `stopbandAttenuation` and `returnFilter` as for `lowpass`.
 
 ## Examples
 
 ### Basic Examples
 
+The chosen band includes a cosine at half the Nyquist frequency. Check how the filter passes that tone at its central peak.
+
 ```ts
-bandpass([0, 1, 0, -1], [0.2, 0.6], 2).length; // => 4
+const tone = Array.from({ length: 256 }, (_, i) => Math.cos((Math.PI * i) / 2));
+const filtered = bandpass(tone, [0.25, 0.6]);
+Math.abs(filtered[128]) > 0.95; // => true
 ```
 
 ## See Also

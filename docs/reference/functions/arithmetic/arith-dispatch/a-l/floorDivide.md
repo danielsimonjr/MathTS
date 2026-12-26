@@ -50,7 +50,7 @@ floorDivide(-7, 2); // => -4
 floorDivide([7, -7], 2); // => [3, -4]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 floorDivide(7n, 2n); // => 3n

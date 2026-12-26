@@ -27,6 +27,8 @@ Confluent hypergeometric function of the second kind `U(a, b, z)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 HypergeometricU(1, 1, 1); // => 0.596347362323195
 kummerU(1, 1, 1); // => 0.596347362323195

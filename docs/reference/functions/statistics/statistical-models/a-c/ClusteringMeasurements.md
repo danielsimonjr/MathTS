@@ -37,8 +37,7 @@ const r = ClusteringMeasurements(
   ],
   [0, 0, 1]
 );
-[Math.round(r.silhouette * 1e12) / 1e12, Math.round(r.wcss * 1e12) / 1e12];
-// => [0.567468293958, 0.5]
+[Math.round(r.silhouette * 1e12) / 1e12, Math.round(r.wcss * 1e12) / 1e12]; // => [0.567468293958, 0.5]
 ```
 
 ## See Also

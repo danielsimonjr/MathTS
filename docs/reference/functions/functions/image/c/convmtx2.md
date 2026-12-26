@@ -40,7 +40,7 @@ convmtx2(
 ); // => [[1,0],[1,0],[1,1],[1,1],[0,1],[0,1]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 The matrix shape is `((p + m - 1)(q + n - 1)) x (m * n)`.
 

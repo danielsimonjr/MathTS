@@ -32,7 +32,7 @@ Manhattan (L1) distance between two points.
 manhattanDistance([1, 5, 2], [4, 1, 8]); // => 13
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const a = [1, 5, 2];

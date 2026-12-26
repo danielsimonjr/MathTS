@@ -27,6 +27,8 @@ Associated Legendre functions of the second kind `Q_j^i`, orders `i = 0..m`, deg
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 lqmn(1, 1, 0.5)[0][0][0]; // => 0.5493061443340549
 lqmn(1, 1, 0.5)[0][1][0]; // => -1.1547005383792515

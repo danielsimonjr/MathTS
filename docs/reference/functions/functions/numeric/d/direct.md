@@ -38,7 +38,7 @@ direct(
 ).x; // => [0.9999981183235773, -0.4999990591617882]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 The 1-D search lands at the bottom of the parabola to its tolerance:
 

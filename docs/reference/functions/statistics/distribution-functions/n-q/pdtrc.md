@@ -21,7 +21,7 @@ Poisson tail probability `P(X > k)` with mean `m` (`scipy.special.pdtrc` parity)
 
 ## Details
 
-- The complement of [`pdtr`](pdtr.md), computed in the tail for precision.
+- Use `pdtrc(k - 1, m)` for at least `k` events when `k` is a positive integer. Direct tail evaluation avoids loss of precision when the lower-tail probability is near 1.
 
 ## Examples
 

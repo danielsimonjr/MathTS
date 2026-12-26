@@ -36,7 +36,7 @@ Area(Disk([0, 0], 2)); // => 12.566370614359172
 Area({ r: ['r*cos(t)', 'r*sin(t)'], u: ['r', 0, 'R'], v: ['t', 0, '2*pi'] }); // => 'pi * R^2'
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 Area(

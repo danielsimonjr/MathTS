@@ -40,7 +40,7 @@ const cosh = createCosh({ typed });
 cosh(0); // => 1
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const cosh = createCosh({ typed });

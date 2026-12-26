@@ -50,7 +50,7 @@ floorTo(-5.6, 0.5); // => -6
 floorTo([1.2, 1.8], 1); // => [1, 1]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 floorTo(5.7) === Math.floor(5.7); // => true

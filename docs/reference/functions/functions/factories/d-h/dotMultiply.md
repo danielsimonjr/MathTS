@@ -8,11 +8,38 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-dotMultiply(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-dotMultiply(...args: unknown[]): unknown
+```text
+dotMultiply(DenseMatrix, DenseMatrix)
+dotMultiply(Array, Array)
+dotMultiply(Array, DenseMatrix)
+dotMultiply(DenseMatrix, Array)
+dotMultiply(SparseMatrix, SparseMatrix)
+dotMultiply(DenseMatrix, SparseMatrix)
+dotMultiply(Array, SparseMatrix)
+dotMultiply(SparseMatrix, DenseMatrix)
+dotMultiply(SparseMatrix, Array)
+dotMultiply(DenseMatrix, any)
+dotMultiply(any, DenseMatrix)
+dotMultiply(Array, any)
+dotMultiply(any, Array)
+dotMultiply(SparseMatrix, any)
+dotMultiply(any, SparseMatrix)
+dotMultiply(number, number)
+dotMultiply(Complex, Complex)
+dotMultiply(BigNumber, BigNumber)
+dotMultiply(bigint, bigint)
+dotMultiply(Fraction, Fraction)
+dotMultiply(number, Unit)
+dotMultiply(Fraction, Unit)
+dotMultiply(BigNumber, Unit)
+dotMultiply(Complex, Unit)
+dotMultiply(Unit, number)
+dotMultiply(Unit, Fraction)
+dotMultiply(Unit, BigNumber)
+dotMultiply(Unit, Complex)
+dotMultiply(Unit, Unit)
 ```
 
 **See Also:** [`dotDivide`](dotDivide.md)

@@ -21,7 +21,7 @@ Cartesian product of two multisets as pairs.
 
 ## Details
 
-- `a`, `b` — Two arrays; each pair lists one from `a` and one from `b`.
+- Each occurrence in the first multiset pairs with every occurrence in the second. Equal inputs at different positions can produce repeated pairs.
 
 ## Examples
 
@@ -29,6 +29,12 @@ Cartesian product of two multisets as pairs.
 
 ```ts
 setCartesian([1, 2], [3, 4]); // => [[1, 3], [1, 4], [2, 3], [2, 4]]
+```
+
+### Scope
+
+```ts
+setCartesian([1, 1], [2]); // => [[1, 2], [1, 2]]
 ```
 
 ## See Also

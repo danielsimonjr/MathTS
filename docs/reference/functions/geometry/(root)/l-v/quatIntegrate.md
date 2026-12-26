@@ -32,8 +32,8 @@ Steps a quaternion forward over a time step with a world-frame angular velocity,
 
 ```ts
 const half = Math.PI / 2;
-quatIntegrate([0, 0, 0, 0], [1, 0, 0, 0], [0, 0, half], 1); // ω = π/2 rad/s about z, 1 s
-// => [0.7071067811865476, 0, 0, 0.7071067811865475]
+// ω = π/2 rad/s about z, 1 s
+quatIntegrate([0, 0, 0, 0], [1, 0, 0, 0], [0, 0, half], 1); // => [0.7071067811865476, 0, 0, 0.7071067811865475]
 ```
 
 A 90°/s angular velocity over one second is the 90° quaternion about `z`.
@@ -41,8 +41,8 @@ A 90°/s angular velocity over one second is the 90° quaternion about `z`.
 ### Scope
 
 ```ts
-quatIntegrate([0, 0, 0, 0], [1, 0, 0, 0], [0, 0, 0], 0.016); // no motion
-// => [1, 0, 0, 0]
+// no motion
+quatIntegrate([0, 0, 0, 0], [1, 0, 0, 0], [0, 0, 0], 0.016); // => [1, 0, 0, 0]
 ```
 
 ### Possible Issues

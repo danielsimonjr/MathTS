@@ -30,7 +30,14 @@ Add two matrices, a matrix and a scalar, or two numbers.
 ### Basic Examples
 
 ```ts
-parallelMatrix(1, 1, 5).toArray(); // => [[5]]
+await initializeParallelMatrix();
+let result;
+try {
+  result = await parallelMatrixAdd(parallelMatrix([[3, 4]]), 5);
+} finally {
+  await terminateParallelMatrix();
+}
+result.toArray(); // => [[8, 9]]
 ```
 
 ## See Also

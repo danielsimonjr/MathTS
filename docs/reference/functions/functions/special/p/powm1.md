@@ -25,12 +25,26 @@ powm1(x: number, y: readonly number[]): number[]
 
 ## Details
 
-- Uses `expm1(y ln x)`-style evaluation, so `powm1(2, 1e-20)` is exactly the expansion coefficient where `2 ** 1e-20 - 1` rounds to `0` (`scipy.special.powm1`).
-- A negative `x` with a non-integer `y` gives `NaN`.
+- The computation uses `expm1(y ln x)` for positive bases near the cancellation region. This preserves small nonzero results when `x^y` alone rounds to one.
 
 ## Examples
+
+### Basic Examples
 
 ```ts
 powm1(2, 1e-20); // => 6.931471805599452e-21
 powm1(2, 0.5); // => 0.41421356237309503
 ```
+
+### Possible Issues
+
+For tiny exponents the direct power can round to one before subtraction.
+
+```ts
+2 ** 1e-20 - 1; // => 0
+powm1(2, 1e-20) > 0; // => true
+```
+
+## See Also
+
+[`xlog1py`](../../typed/w-z/xlog1py.md) also preserves small differences near one.

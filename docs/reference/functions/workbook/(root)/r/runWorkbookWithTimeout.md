@@ -23,15 +23,25 @@ Run a workbook from its `.mtsw` source in a worker thread with a hard wall-clock
 
 ## Details
 
-- `runWorkbookWithTimeout(source, options)` parses and runs the workbook in a `worker_threads` worker, exactly like `WorkbookExecutor#runReport`: the run is a continue-on-error report.
-- `options.timeoutMs` is the wall-clock budget in milliseconds. It must be an integer from 1 to 2147483647; any other value rejects with a `RangeError` before the worker starts.
-- A run that exceeds the budget rejects with a `WorkbookTimeoutError`, and the worker is terminated. Termination kills the worker's V8 isolate, so it interrupts a synchronous, CPU-bound cell that a timer on the calling thread could never stop.
-- The worker is terminated before the promise settles, on timeout, on success, and on error, so no open worker handle keeps the process alive.
-- The serialized result carries plain data only: see `SerializedRunResult`.
+- Pass the workbook source text and a wall-clock budget in milliseconds. The returned report records each cell’s status and serializes its output as text.
+- `options.timeoutMs` must be an integer from `1` through `2147483647`. An invalid budget rejects with a `RangeError` before starting a worker.
+- The budget includes startup and parsing. Exceeding it rejects with a `WorkbookTimeoutError`. A separate Node worker allows the caller to interrupt even a synchronous calculation.
+- The runner requests worker termination on success, failure or timeout.
 
 ## Examples
 
 ### Basic Examples
+
+Run a single calculation with a 30-second budget.
+
+```ts
+const source = 'version: "1.0"\ncells:\n  - id: total\n    code: 2 + 3';
+const report = await runWorkbookWithTimeout(source, { timeoutMs: 30000 });
+report.ok; // => true
+report.cells[0].output; // => '5'
+```
+
+### Possible Issues
 
 ```ts
 const invalid = await runWorkbookWithTimeout('', { timeoutMs: 0 }).catch(

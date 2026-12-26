@@ -25,6 +25,8 @@ Jacobi elliptic function `dn(u, m)`, parameter convention `m = k^2`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 jacobiDN(0.5, 0.3); // => 0.9656789647459513
 ```

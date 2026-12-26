@@ -23,10 +23,6 @@ Lower and upper half-bandwidth of a sparse matrix's stored structure.
 
 - `spbandwidth(A)` returns `{ lower, upper }` from the stored nonzeros: `lower` the largest `i - j` and `upper` the largest `j - i`; stored zeros skip out.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

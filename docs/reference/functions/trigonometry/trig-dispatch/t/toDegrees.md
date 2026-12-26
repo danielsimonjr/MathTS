@@ -42,7 +42,7 @@ toDegrees(Math.PI); // => 180
 toDegrees(Math.PI / 2); // => 90
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 toDegrees(toRadians(45)) === 45; // => true

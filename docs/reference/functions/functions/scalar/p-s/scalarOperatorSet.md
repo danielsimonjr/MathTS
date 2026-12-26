@@ -30,13 +30,14 @@ Turns operators keyed by arity into the grammar fields of a `ScalarGrammar`.
 ### Basic Examples
 
 ```ts
-scalarOperatorSet({ 1: ['sin'], 2: ['+', 'max'], 3: ['clamp'] });
+const ops = scalarOperatorSet({ 1: ['sin'], 2: ['+', 'max'], 3: ['clamp'] });
+ops.nary; // => ['clamp']
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
-const s = scalarOperatorSet({ 1: ['cos'], 2: ['+'] });
+const s = scalarOperatorSet({ 1: ['cos', 'cos'], 2: ['+'] });
 s.unary; // => ['cos']
 s.binary; // => ['+']
 s.nary; // => []

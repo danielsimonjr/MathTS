@@ -34,7 +34,7 @@ multiplicativeOrder(2, 7); // => 3
 multiplicativeOrder(2, 8); // => -1
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 multiplicativeOrder(3, 7); // => 6

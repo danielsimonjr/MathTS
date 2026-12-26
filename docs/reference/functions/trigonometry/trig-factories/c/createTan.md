@@ -40,7 +40,7 @@ const tan = createTan({ typed });
 tan(Math.PI / 4); // => 0.9999999999999999
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const tan = createTan({ typed });

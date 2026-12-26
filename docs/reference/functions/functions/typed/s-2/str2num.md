@@ -17,7 +17,7 @@ str2num(str: string): number
 **See Also:** [`getVariables`](../g/getVariables.md) · [`hasVariables`](../h-1/hasVariables.md) · [`num2str`](../n-2/num2str.md) · [`search`](../s-1/search.md) · [`str2vec`](str2vec.md) · [`strConcat`](strConcat.md) · [`strlen`](strlen.md) · [`substr`](../s-3/substr.md)
 <!-- END GENERATED -->
 
-Parse a numeric string to a `number`, throwing on blank or non-numeric input (PTC Mathcad [`str2num`](str2num.md)).
+Parse a numeric string to a `number`, throwing on blank or non-numeric input (PTC Mathcad `str2num`).
 
 ## Details
 

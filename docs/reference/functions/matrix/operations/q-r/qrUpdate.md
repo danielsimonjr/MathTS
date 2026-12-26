@@ -24,10 +24,6 @@ Apply a rank-1 (or column block) update to a QR factorization.
 - `qrUpdate(Q, R, u, v)` refactors `Q·R + u·vᵀ` (vectors) or `+ u·vᵀ` blockwise (2-D `u`, `v` with equal column counts) by Givens rotations, returning the new `{ Q, R }`.
 - `u` must have one entry per row of `Q` and `v` one per column of `R`.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

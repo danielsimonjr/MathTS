@@ -21,7 +21,7 @@ Upper-triangle indices from the shape of an array (`numpy.triu_indices_from`).
 
 ## Details
 
-- `a` — 2-D array.
+- The result is a pair of zero-based row and column index arrays for entries on or above the chosen diagonal. The offset `k` is zero on the main diagonal, positive above it and negative below it.
 
 ## Examples
 
@@ -32,6 +32,20 @@ triuIndicesFrom([
   [1, 2],
   [3, 4],
 ]); // => [[0, 0, 1], [0, 1, 1]]
+```
+
+### Options
+
+Exclude the main diagonal.
+
+```ts
+triuIndicesFrom(
+  [
+    [1, 2],
+    [3, 4],
+  ],
+  1
+); // => [[0], [1]]
 ```
 
 ## See Also

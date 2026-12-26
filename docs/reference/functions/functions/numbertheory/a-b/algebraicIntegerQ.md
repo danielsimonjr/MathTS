@@ -41,7 +41,7 @@ algebraicIntegerQ(5); // => true
 algebraicIntegerQ(new Fraction(3, 2)); // => false
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 algebraicIntegerQ(new Complex(1, 2)); // => true

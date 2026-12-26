@@ -46,7 +46,7 @@ realpow(-2, 3); // => -8
 realpow([2, -2], 3); // => [8, -8]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 realpow(2, 0.5) === Math.SQRT2; // => true

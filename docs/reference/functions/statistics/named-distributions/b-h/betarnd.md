@@ -21,7 +21,7 @@ Beta random numbers: `betarnd(a, b, ...size)`.
 
 ## Details
 
-- The shapes are `a` and `b`; both must be positive.
+- The positive shapes `a` and `b` set the mean to `a / (a + b)`. Equal shapes give a distribution symmetric about one half. Two unit shapes give the uniform law on the unit interval.
 
 ## Examples
 

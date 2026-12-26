@@ -21,7 +21,7 @@ Inverse of the noncentral F CDF with respect to the noncentrality: solves `CDF(x
 
 ## Details
 
-- Arguments in the scipy order `(dfn, dfd, p, f)`.
+- Both degrees of freedom and the observed ratio must be positive. Increasing the noncentrality decreases the CDF at fixed `f`, so a probability above the central F CDF gives NaN.
 
 ## Examples
 

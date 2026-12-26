@@ -25,10 +25,6 @@ The exact additive offset of a built-in affine unit.
 - The offset units are degrees Fahrenheit and Celsius: `degF` carries `459.67` (`109934/200`) and `degC` carries `273.15` (`5463/20`).
 - A unit with no offset returns the exact scale 0, so the answer distinguishes unaffine (zero) from unknown (`undefined`).
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

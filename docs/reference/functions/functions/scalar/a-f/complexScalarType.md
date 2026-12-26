@@ -36,11 +36,13 @@ complexScalarType().name; // => 'complex128'
 ### Scope
 
 ```ts
+let rejected = false;
 try {
   complexScalarType({ precision: 48 });
 } catch (e) {
-  e instanceof RangeError; // => true
+  rejected = e instanceof RangeError;
 }
+rejected; // => true
 ```
 
 ## See Also

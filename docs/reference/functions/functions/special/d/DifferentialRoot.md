@@ -27,6 +27,8 @@ Holonomic linear-ODE function object and evaluator.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 DifferentialRoot({ coeffs: [0, 1, 1], initial: [1, 0] }, 1); // => 1
 ```

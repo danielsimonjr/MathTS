@@ -17,11 +17,11 @@ has(expr: SymInput, subexpr: SymInput | readonly SymInput[]): boolean
 **See Also:** [`argnames`](../a-1/argnames.md) · [`findSymType`](../f-2/findSymType.md) · [`floatDigits`](../f-2/floatDigits.md) · [`formula`](../f-2/formula.md) · [`hasSymType`](hasSymType.md) · [`isSymType`](../i-2/isSymType.md) · [`mapSymType`](../m/mapSymType.md) · [`sym`](../s-2/sym.md)
 <!-- END GENERATED -->
 
-Whether an expression holds a symbol.
+Test whether a symbol occurs in an expression.
 
 ## Details
 
-- `has(expr, name)` is true when the expression holds the name anywhere.
+- `has(expr, name)` searches the expression for the whole symbol. A match can occur inside a function argument or in an exponent.
 
 ## Examples
 
@@ -29,6 +29,15 @@ Whether an expression holds a symbol.
 
 ```ts
 has('x^2 + 1', 'x'); // => true
+```
+
+### Possible Issues
+
+A longer identifier can contain the same letters without using the symbol.
+
+```ts
+has('sin(x)', 'x'); // => true
+has('xy + 2', 'x'); // => false
 ```
 
 ## See Also

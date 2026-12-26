@@ -21,7 +21,7 @@ Mirrors an image top to bottom (Mathcad `vertflip`, `flipud`).
 
 ## Details
 
-- `vertflip(M)` reverses the row order.
+- `vertflip(M)` reverses the row order and copies each row. Values within a row keep their column indices.
 
 ## Examples
 
@@ -32,6 +32,18 @@ vertflip([
   [1, 2],
   [3, 4],
 ]); // => [[3,4],[1,2]]
+```
+
+### Properties and Relations
+
+Reflect across both axes to rotate an image by half a turn.
+
+```ts
+const image = [
+  [1, 2, 3],
+  [4, 5, 6],
+];
+horzflip(vertflip(image)); // => [[6, 5, 4], [3, 2, 1]]
 ```
 
 ## See Also

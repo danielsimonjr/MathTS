@@ -21,7 +21,7 @@ Second-order cone programming (MATLAB `coneprog`).
 
 ## Details
 
-- `coneprog(f, cones)` minimizes `f^T x` subject to the second-order cone constraints `‖A_i x - b_i‖ <= d_i^T x - gamma_i` built with [`secondordercone`(../s-1/secondordercone.md), plus optional linear constraints and bounds in `opts` (`A`, `b`, `Aeq`, `beq`, `lb`, `ub`).
+- `coneprog(f, cones)` minimizes `f^T x` subject to the second-order cone constraints `‖A_i x - b_i‖ <= d_i^T x - gamma_i` built with [`secondordercone`](../s-1/secondordercone.md), plus optional linear constraints and bounds in `opts` (`A`, `b`, `Aeq`, `beq`, `lb`, `ub`).
 - The result `{ x, fun, success, status, exitflag, lambda, nit }` reports the solution and the multipliers; an infeasible problem has `exitflag: -2` and an unbounded one `-3`, and `NaN` in the solution fields.
 - All problem vectors must be finite; an empty `cones` list means an unbounded problem from the objective alone.
 
@@ -55,4 +55,4 @@ coneprog([1, 0], []).exitflag; // => -3
 
 ## See Also
 
-[`secondordercone`(../s-1/secondordercone.md) builds the constraints, [`conicOptimization`](conicOptimization.md) and [`semidefiniteOptimization`](../s-1/semidefiniteOptimization.md) are the Wolfram-style front ends, and [`fmincon`](../f-2/fmincon.md) handles general nonlinear programs.
+[`secondordercone`](../s-1/secondordercone.md) builds the constraints, [`conicOptimization`](conicOptimization.md) and [`semidefiniteOptimization`](../s-1/semidefiniteOptimization.md) are the Wolfram-style front ends, and [`fmincon`](../f-2/fmincon.md) handles general nonlinear programs.

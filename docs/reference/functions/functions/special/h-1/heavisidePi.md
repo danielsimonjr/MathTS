@@ -28,6 +28,8 @@ Heaviside box: the box with the value `1/2` at the edges.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 heavisidePi(0); // => 1
 heavisidePi(0.5); // => 0.5

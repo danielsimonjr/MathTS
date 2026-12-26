@@ -48,7 +48,7 @@ larger(1, 2); // => false
 larger([1, 2], [2, 1]); // => [false, true]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 larger(1 + 1e-13, 1); // => false

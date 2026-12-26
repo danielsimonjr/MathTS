@@ -41,7 +41,7 @@ algebraicUnitQ(-1); // => true
 algebraicUnitQ(2); // => false
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 algebraicUnitQ(algebraicNumber([-2, 0, 1], [1, 1])); // => true

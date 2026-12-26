@@ -58,7 +58,7 @@ const hypot = createHypot({
 hypot([3, 4, 5]); // => 7.0710678118654755
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const hypot = createHypot({

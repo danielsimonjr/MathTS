@@ -23,10 +23,6 @@ Sparse inverse of a square matrix through its LU factors.
 
 - `sparseInv(A)` inverts a square sparse matrix column by column through `splu` and returns the `SparseMatrix` of the nonzero result entries; a singular input throws from the factorization.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

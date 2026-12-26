@@ -21,8 +21,8 @@ Tetrahedron region (Mathematica `Tetrahedron` parity).
 
 ## Details
 
-- `tetrahedron()` is the standard unit tetrahedron; four explicit vertices build any tetrahedron.
-- The measure is the exact simplex volume `|det| / 6`.
+- `tetrahedron()` builds a regular tetrahedron centered at the origin with unit edge length and volume `√2 / 12`. Pass four vertices to define a different tetrahedron.
+- The volume is one sixth of the absolute determinant of the three edge vectors from the first vertex.
 
 ## Examples
 

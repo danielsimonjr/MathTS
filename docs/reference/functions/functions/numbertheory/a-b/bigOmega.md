@@ -34,7 +34,7 @@ bigOmega(12); // => 3
 bigOmega(1); // => 0
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 bigOmega(1024); // => 10

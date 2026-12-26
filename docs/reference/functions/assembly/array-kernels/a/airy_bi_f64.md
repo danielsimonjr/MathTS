@@ -21,7 +21,7 @@ Airy function of the second kind over an array.
 
 ## Details
 
-- `airy_bi_f64(xs)` returns a fresh `Float64Array` with `Bi(x)` for every element: the convergent power series at small magnitude and the asymptotic expansion above the switch magnitude, with the optimal-truncation guard of the file header.
+- `airy_bi_f64(xs)` returns a fresh `Float64Array` with `Bi(x)` for every element: the convergent power series at small magnitude and the asymptotic expansion above the switch magnitude, stopping the asymptotic series near its smallest term.
 - `Bi(0)` gives the constant `0.6149266274460007`, and large positive inputs grow like `exp(x^(3/2))`.
 
 ## Examples

@@ -35,7 +35,7 @@ One-variable minimization on a bounded interval (MATLAB `fminbnd`).
 fminbnd((x) => (x - 3) * (x - 3) - 1, 0, 5); // => 3
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 The full output reports the iteration budget:
 
@@ -45,4 +45,4 @@ fminbnd((x) => (x - 3) * (x - 3) - 1, 0, 5, { fullOutput: true }).exitflag; // =
 
 ## See Also
 
-[`fminsearch`](../f-2/fminsearch.md) frees the variables, [`golden`](../g-h/golden.md) is the fixed-ratio fallback, and [`fminbnd`](fminbnd.md)'s vectorized twin is [`findMinimum`](findMinimum.md).
+[`fminsearch`](../f-2/fminsearch.md) frees the variables, [`golden`](../g-h/golden.md) is the fixed-ratio fallback, and [`findMinimum`](findMinimum.md) handles multiple variables.

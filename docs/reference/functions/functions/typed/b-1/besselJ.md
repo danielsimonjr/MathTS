@@ -34,8 +34,7 @@ Bessel function of the first kind `J_v(x)`.
 
 ## Details
 
-- `v` — Order (number).
-- `x` — Argument (number or array).
+- Pass the order `v` first and the argument `x` second. A third argument of `true` multiplies the result by `exp(−|Im(x)|)`, which is one on the real axis.
 
 ## Examples
 

@@ -37,8 +37,7 @@ const r = ppca(
   ],
   1
 );
-[Math.round(r.pcvar * 1e12) / 1e12, Math.round(r.score[2][0] * 1e12) / 1e12];
-// => [5.333333333333, 2.828427124746]
+[Math.round(r.pcvar * 1e12) / 1e12, Math.round(r.score[2][0] * 1e12) / 1e12]; // => [5.333333333333, 2.828427124746]
 ```
 
 ## See Also

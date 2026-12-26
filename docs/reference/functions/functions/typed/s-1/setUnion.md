@@ -21,7 +21,7 @@ Multiset union: maximum of the two multiplicities per value.
 
 ## Details
 
-- `a`, `b` — Two arrays.
+- For each value, the result keeps the larger of its two occurrence counts. A value present twice in both inputs appears twice in the union.
 
 ## Examples
 
@@ -29,6 +29,12 @@ Multiset union: maximum of the two multiplicities per value.
 
 ```ts
 setUnion([1, 2], [2, 3]); // => [1, 2, 3]
+```
+
+### Scope
+
+```ts
+setUnion([1, 1, 2], [1, 2, 2]); // => [1, 1, 2, 2]
 ```
 
 ## See Also

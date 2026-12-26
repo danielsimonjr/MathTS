@@ -57,7 +57,7 @@ integralBoxFilter(
 ); // => [[9,12]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 Over a constant image the mean filter reproduces that constant, whatever the window size.
 

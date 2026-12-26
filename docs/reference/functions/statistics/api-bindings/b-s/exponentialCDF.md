@@ -23,7 +23,7 @@ Exponential cumulative probability `P(X <= x) = 1 - exp(-lambda * x)`.
 
 ## Details
 
-- `lambda` is the rate (positive); a Float64Array maps element-wise.
+- For a waiting time with positive rate `lambda`, the mean is `1 / lambda`. At one mean waiting time the cumulative probability is `1 - exp(-1)`. A `Float64Array` maps elementwise.
 
 ## Examples
 

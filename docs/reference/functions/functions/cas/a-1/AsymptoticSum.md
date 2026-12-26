@@ -34,7 +34,7 @@ Asymptotic expansion of a finite sum for a large bound.
 AsymptoticSum('exp(-k/s)', 'k', 1, 'Infinity', 's', 3); // => 's - 1/2 + 1/(12*s) - 1/(720*s^3)'
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 AsymptoticSum('k', 'k', 1, 'n', 'n'); // => 'n^2/2 + n/2'

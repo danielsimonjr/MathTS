@@ -36,7 +36,7 @@ NorlundB(2, 1); // => 0.16666666666666666
 NorlundB(2, 'a'); // => 'a^2/4 - a/12'
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 `NorlundB(2n, 1)` are the classical Bernoulli numbers, and `NorlundB(n+1, n+1)` are the Bernoulli polynomials of degree n at 1.
 

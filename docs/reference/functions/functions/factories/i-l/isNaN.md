@@ -8,11 +8,17 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-isNaN(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-isNaN(...args: unknown[]): unknown
+```text
+isNaN(number)
+isNaN(BigNumber)
+isNaN(bigint)
+isNaN(Fraction)
+isNaN(Complex)
+isNaN(Unit)
+isNaN(Array)
+isNaN(Matrix)
 ```
 
 **Aliases:** `IsNaN`

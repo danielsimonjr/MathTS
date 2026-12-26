@@ -48,7 +48,7 @@ sec(0); // => 1
 sec(Math.PI / 3); // => 2
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 1 / cos(0.5) === sec(0.5); // => true

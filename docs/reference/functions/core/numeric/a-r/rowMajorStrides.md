@@ -24,10 +24,6 @@ Row-major strides of a tensor shape.
 - The shape may have any rank, including rank 0, where the result is `[]`.
 - The result is a plain array, so a caller can pass it to any consumer without a copy.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

@@ -36,4 +36,4 @@ eval_chebyu(2, 0.5); // => 0
 
 ## See Also
 
-[`chebyshevU`](../c-1/ChebyshevU.md).
+[`chebyshevU`](../c-2/chebyshevU-2.md).

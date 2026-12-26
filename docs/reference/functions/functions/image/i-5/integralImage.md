@@ -48,7 +48,7 @@ integralImage(
 ); // => [[0,0,0,0],[0,1,0,0],[0,3,2,0]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 The last corner of the integral image is the total sum of the input.
 

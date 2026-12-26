@@ -27,10 +27,6 @@ Build the human-readable message of an error code.
 - A function name in the params appends ` in function <fn>` for the numeric failures (`SINGULAR_MATRIX`, `NO_CONVERGENCE`, `NUMERIC_OVERFLOW`, `PRECISION_LOSS`).
 - Every canonical error class of `core/src/error/` builds its `message` here and exposes the same code as its machine-readable `code` property.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples
@@ -40,7 +36,7 @@ formatErrorMessage('INDEX_OUT_OF_RANGE', { index: 5, min: 0, max: 3 }); // => 'I
 formatErrorMessage('ARGUMENTS_COUNT', { fn: 'add', count: 1, min: 2, max: 3 }); // => 'Wrong number of arguments in function add (1 provided, 2-3 expected)'
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 formatErrorMessage('MATH_ERROR', { message: 'bad input' }); // => 'bad input'

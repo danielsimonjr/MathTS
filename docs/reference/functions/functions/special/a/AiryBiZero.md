@@ -27,6 +27,8 @@ The `k`-th real zero of the Airy function `Bi`, or the `k`-th real zero below `x
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 AiryBiZero(1); // => -1.173713222709128
 AiryBiZero(2); // => -3.271093302836353

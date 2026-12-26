@@ -37,7 +37,7 @@ expLoss().value(2, 1); // => 0.1353352832366127
 expLoss().value(0, 1); // => 1
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 expLoss().deriv(0.5, 1); // => -0.6065306597126334

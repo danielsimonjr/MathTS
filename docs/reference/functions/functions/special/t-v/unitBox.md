@@ -28,6 +28,8 @@ Unit box: `1` for `abs(x) <= 1/2`, edges included, `0` elsewhere.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 unitBox(0.5); // => 1
 unitBox(0.6); // => 0

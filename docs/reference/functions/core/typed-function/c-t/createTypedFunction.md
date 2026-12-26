@@ -25,10 +25,6 @@ Create a typed function on the shared MathTS instance.
 - The signature map keys are the signature strings (`'number, number'`, `'Complex, Complex'`) and each value is the implementation for that signature; implementations declared with concrete parameter types are accepted.
 - The returned callable dispatches on the MathTS types of the instance, including the automatic conversions between the numeric types.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

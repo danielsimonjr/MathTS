@@ -8,11 +8,23 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-prod(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-prod(...args: unknown[]): unknown
+```text
+prod(string)
+prod(Array)
+prod(Matrix)
+prod(Array, number)
+prod(Array, BigNumber)
+prod(Matrix, number)
+prod(Matrix, BigNumber)
+prod(...any)
+prod(Array, Object)
+prod(Matrix, Object)
+prod(Array, number, Object)
+prod(Array, BigNumber, Object)
+prod(Matrix, number, Object)
+prod(Matrix, BigNumber, Object)
 ```
 
 **See Also:** [`corr`](corr.md) · [`gamma`](gamma.md) · [`kldivergence`](kldivergence.md) · [`mad`](mad.md) · [`median`](median.md) · [`mode`](mode.md) · [`quantileSeq`](quantileSeq.md)

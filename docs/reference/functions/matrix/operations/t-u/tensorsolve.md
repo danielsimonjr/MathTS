@@ -24,10 +24,6 @@ Solve `tensordot(a, x, axes) = b` for the array `x`.
 - `tensorsolve(a, b, axes?)` treats `a` as the `b.shape + x.shape` coefficient array (after `axes` move to the end) and solves the flattened square system; the solution carries the free trailing shape of `a`.
 - A shape mismatch or a singular system throws.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

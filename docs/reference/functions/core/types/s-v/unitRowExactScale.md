@@ -25,10 +25,6 @@ The exact scale of a built-in unit's row.
 - The value is exact: `psi` is `8896443230521/1290320000`, the double nearest `0.45359237 × 9.80665 / 0.0254²`, rounded once at the end, never in three float steps.
 - The evaluation is memoized by name; `readUnitScale` parses the expression on the first call and `namedExactScale` reads its registry names.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

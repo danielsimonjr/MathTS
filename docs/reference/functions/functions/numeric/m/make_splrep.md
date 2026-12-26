@@ -38,4 +38,4 @@ make_splrep([0, 1, 2, 3], [0, 1, 4, 9]).t; // => [0, 0, 0, 0, 3, 3, 3, 3]
 
 ## See Also
 
-[`make_splprep`](make_splprep.md) is the parametric-curve sibling, [`spap2`(../s-2/spap2.md) takes given knots, and [`generate_knots`](../g-h/generate_knots.md) returns every knot vector tried.
+[`make_splprep`](make_splprep.md) is the parametric-curve sibling, [`spap2`](../s-2/spap2.md) takes given knots, and [`generate_knots`](../g-h/generate_knots.md) returns every knot vector tried.

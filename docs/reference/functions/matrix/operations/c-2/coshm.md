@@ -25,10 +25,6 @@ Matrix hyperbolic cosine, `cosh(A)`.
 - `coshm(A)` computes the matrix function `cosh(A) = (exp(A) + exp(-A))/2` by scaling-and-squaring of the exponential, real or complex.
 - A diagonalizable-check routes complex inputs through their real form; the result shape matches the input.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

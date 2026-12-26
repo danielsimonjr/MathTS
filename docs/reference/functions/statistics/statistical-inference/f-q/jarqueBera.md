@@ -31,8 +31,7 @@ Jarque-Bera test of normality from sample skewness and kurtosis.
 
 ```ts
 const r = jarqueBera([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
-[Math.round(r.statistic * 1e12) / 1e12, Math.round(r.skewness * 1e12) / 1e12];
-// => [0.624487297215, 0]
+[Math.round(r.statistic * 1e12) / 1e12, Math.round(r.skewness * 1e12) / 1e12]; // => [0.624487297215, 0]
 r.pValue; // => 0.731803203673548
 ```
 

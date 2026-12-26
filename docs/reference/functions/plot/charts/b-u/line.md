@@ -21,7 +21,7 @@ Line chart of one or many series.
 
 ## Details
 
-- `line(x, y, opts?)` draws one polyline per series on shared axes. When `x` is omitted, the series index `0, 1, …` supplies the x-coordinates.
+- `line(x, y, opts?)` draws one polyline per series on shared axes. Pass `undefined` for `x` to use the zero-based sample indices.
 - The series data accepts plain number arrays, `Float64Array` and `Matrix` inputs, and `Unit` value arrays (the y-axis then carries the series unit). Non-finite coordinates break the polyline instead of plotting a point.
 - The mark draws one point marker per vertex, so the polyline is always visible.
 - Supported options include `title`, `xLabel`, `yLabel`, `width`, `height`, `theme`, `legend` and logarithmic axes through `x.scale: 'log'` and `y.scale: 'log'`. All of them belong to [`PlotOptions`](https://github.com/danielsimonjr/MathTS/blob/main/plot/src/render/types.ts).

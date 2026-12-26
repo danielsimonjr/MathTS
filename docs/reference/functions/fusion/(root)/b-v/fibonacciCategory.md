@@ -21,14 +21,16 @@ Construct the even subcategory of SU(2) at level three.
 
 ## Details
 
-The labels are the unit and τ. A cyclotomic basis keeps the F-symbols exact without requiring a square root of the golden ratio.
+The labels at indices 0 and 1 are the unit and τ. Each vector `N[i][j]` lists their multiplicities in the product of labels i and j. In particular, τ times itself contains one copy of each label. A cyclotomic basis keeps the F-symbols exact without requiring a square root of the golden ratio.
 
 ## Examples
 
 ### Basic Examples
 
 ```ts
-fibonacciCategory().N[1][1]; // => [1, 1]
+const category = fibonacciCategory();
+category.N[0][1]; // => [0, 1]
+category.N[1][1]; // => [1, 1]
 ```
 
 ### Properties and Relations

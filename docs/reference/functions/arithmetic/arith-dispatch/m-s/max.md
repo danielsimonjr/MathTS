@@ -58,7 +58,7 @@ max(
 ); // => [5, 4]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 max([5, 1, 4]); // => 5

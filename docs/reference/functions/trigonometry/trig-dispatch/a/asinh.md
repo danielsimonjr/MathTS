@@ -44,7 +44,7 @@ asinh(0); // => 0
 asinh(1); // => 0.881373587019543
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 Math.asinh(1) === asinh(1); // => true

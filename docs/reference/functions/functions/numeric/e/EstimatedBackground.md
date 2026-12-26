@@ -38,10 +38,9 @@ EstimatedBackground([1, 1, 1, 10, 1, 1, 1], 2); // => [1, 1, 1, 1, 1, 1, 1]
 The ALS estimate rides slightly above the baseline near the spike:
 
 ```ts
-EstimatedBackground([1, 1, 1, 10, 1, 1, 1], 2, { method: 'als' }).map((v) => +v.toFixed(9));
-// => [1.01512505, 1.015126098, 1.015126996, 1.015127446, 1.015126996, 1.015126098, 1.01512505]
+EstimatedBackground([1, 1, 1, 10, 1, 1, 1], 2, { method: 'als' }).map((v) => +v.toFixed(9)); // => [1.01512505, 1.015126098, 1.015126996, 1.015127446, 1.015126996, 1.015126098, 1.01512505]
 ```
 
 ## See Also
 
-[`csaps`(../c-1/csaps.md) smooths without peak asymmetry, and [`pspline`](../p/pspline.md) fits the smoother that ALS approximates.
+[`csaps`](../c-1/csaps.md) smooths without peak asymmetry, and [`pspline`](../p/pspline.md) fits the smoother that ALS approximates.

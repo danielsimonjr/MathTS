@@ -29,8 +29,7 @@ Runs a named request against a built-in or custom service.
 ### Basic Examples
 
 ```ts
-ServiceExecute('Statistics', 'Summary', { data: [1, 2, 3] });
-// => { count: 3, min: 1, max: 3, mean: 2, median: 2 }
+ServiceExecute('Statistics', 'Summary', { data: [1, 2, 3] }); // => { count: 3, min: 1, max: 3, mean: 2, median: 2 }
 ```
 
 ## See Also

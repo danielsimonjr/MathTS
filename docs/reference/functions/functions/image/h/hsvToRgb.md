@@ -33,7 +33,7 @@ HSV to RGB, the inverse of [`rgbToHsv`](../r/rgbToHsv.md) (Mathcad `hsv_to_rgb`)
 hsvToRgb([1 / 3, 1, 1]); // => [0,1,0]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 Saturation 0 returns the value on every channel.
 

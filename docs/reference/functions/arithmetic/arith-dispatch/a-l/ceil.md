@@ -51,7 +51,7 @@ ceil(-4.2); // => -4
 ceil([3.2, 3.8, -4.7]); // => [4, 4, -4]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 ceil(3.212, 2); // => 3.22

@@ -23,10 +23,6 @@ Concatenate sparse matrices row-wise (side by side).
 
 - `sparseHstack(blocks)` builds the sparse horizontal concatenation of a non-empty list sharing one row count; the column offsets shift each block's indices.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

@@ -26,10 +26,6 @@ Add two exact scales when they carry the same irrational powers.
 - When the two scales carry different irrational powers (π and ln 2 count as algebraically independent), the sum has no exact form and the result is `null`.
 - The result is reduced to lowest terms with `den > 0`.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples
@@ -38,7 +34,7 @@ Add two exact scales when they carry the same irrational powers.
 formatExactScale(addExactScales(ratioExactScale(1, 2), ratioExactScale(1, 3))); // => '5/6'
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 addExactScales(namedIrrationalScale('pi'), ratioExactScale(1)) === null; // => true

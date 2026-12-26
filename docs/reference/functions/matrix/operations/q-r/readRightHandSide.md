@@ -27,7 +27,7 @@ Read the right-hand side `b` of a linear solve as a vector or a matrix record.
 
 ## Examples
 
-Basic Examples
+### Basic Examples
 
 ```ts
 readRightHandSide('solve', [1, 2], 2).kind; // => 'vector'

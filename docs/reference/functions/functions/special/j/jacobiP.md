@@ -29,6 +29,8 @@ Jacobi polynomial `P_n^(alpha, beta)(x)` by the three-term recurrence.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 jacobiP(2, 0.5, 0.5, 0.3); // => -0.4
 ```

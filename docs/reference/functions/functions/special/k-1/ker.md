@@ -25,6 +25,8 @@ Kelvin function `ker(x)` of order 0.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 ker(1); // => 0.2867062087283159
 ```

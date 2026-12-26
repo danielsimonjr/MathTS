@@ -25,10 +25,6 @@ Build a Cauchy matrix `1 / (x[i] + y[j])` from two vectors.
 - A zero denominator `x[i] + y[j] = 0` throws; any complex entry promotes the whole result to `Complex` entries.
 - Both vectors must hold finite numbers.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

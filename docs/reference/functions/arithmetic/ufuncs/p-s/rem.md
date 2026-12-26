@@ -47,7 +47,7 @@ rem(-7, 3); // => -1
 rem([7, -7], [3, -3]); // => [1, -1]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 rem(7n, -3n); // => 1n

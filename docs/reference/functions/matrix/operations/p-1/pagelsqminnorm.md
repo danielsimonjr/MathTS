@@ -26,7 +26,7 @@ Minimum-norm least-squares solve per page.
 ## Options
 
 - `options.tolerance` — pseudoinverse singular-value cutoff.
-- `options.pageOrder` — page-axis selection.
+- `options.pageOrder` — `'last'` (default) treats the final two axes as matrix rows and columns. Use `'first'` for arrays shaped `(rows, columns, ...batch)`.
 
 ## Examples
 

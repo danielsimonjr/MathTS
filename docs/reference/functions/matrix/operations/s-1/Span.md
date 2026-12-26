@@ -24,10 +24,6 @@ Build a slice specification `start ;; end` with a step.
 - `Span(start?, end?, step?)` returns the `{ kind: 'Span', ... }` slice object with an `indices(length)` indexing method and a `take(list)` shortcut; `'All'` stands for the full extent and negative indices count from the end.
 - `step = 0` throws, and the empty range `i ;; i-1` gives an empty selection.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

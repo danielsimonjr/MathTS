@@ -25,6 +25,8 @@ Derivative with respect to `z` of the triconfluent Heun function `HeunT`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 HeunTPrime(1, 1, 2, 0.5, 1, 0.3); // => 0.1868130041728016
 ```

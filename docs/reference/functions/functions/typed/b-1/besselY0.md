@@ -27,7 +27,7 @@ Bessel `Y_0(x)`.
 
 ## Details
 
-- `x` — Positive argument.
+- The order-zero solution of Bessel’s equation has a logarithmic singularity at the origin. Use positive arguments for real finite values.
 
 ## Examples
 

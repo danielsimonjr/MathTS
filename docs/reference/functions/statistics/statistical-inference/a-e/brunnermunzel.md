@@ -29,8 +29,7 @@ Brunner-Munzel test of one-sided stochastic dominance.
 
 ```ts
 const r = brunnermunzel([1, 2, 3, 4], [4, 5, 6, 7]);
-[Math.round(r.statistic * 1e12) / 1e12, Math.round(r.pValue * 1e12) / 1e12];
-// => [10.606601717798, 0.000041359213]
+[Math.round(r.statistic * 1e12) / 1e12, Math.round(r.pValue * 1e12) / 1e12]; // => [10.606601717798, 0.000041359213]
 ```
 
 ## See Also

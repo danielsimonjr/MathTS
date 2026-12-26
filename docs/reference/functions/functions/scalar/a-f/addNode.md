@@ -44,7 +44,7 @@ const out = addNode(createScalarBuilder().symbol('x'), createSeededRng(3), ctx);
 scalarToEquationString(out); // => 'sin(x)'
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const g = { variables: ['x'], parameters: [], literals: [1], binary: [], unary: [], maxSize: 12 };

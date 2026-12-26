@@ -17,7 +17,7 @@ sub2ind(dims: readonly number[], ...subscripts: readonly ArrayOpsInput[]): Neste
 **See Also:** [`diagIndices`](../d-1/diagIndices.md) · [`diagIndicesFrom`](../d-1/diagIndicesFrom.md) · [`ind2sub`](../i-1/ind2sub.md) · [`ix`](../i-2/ix.md) · [`maskIndices`](../m-1/maskIndices.md) · [`ravelMultiIndex`](../r-1/ravelMultiIndex.md) · [`trilIndices`](../t-1/trilIndices.md) · [`trilIndicesFrom`](../t-1/trilIndicesFrom.md)
 <!-- END GENERATED -->
 
-Subscripts to a 1-based linear index (MATLAB [`sub2ind`](sub2ind.md)).
+Subscripts to a 1-based linear index (MATLAB `sub2ind`).
 
 ## Details
 

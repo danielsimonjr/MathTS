@@ -25,10 +25,6 @@ The power of one named irrational in a scale.
 - The exponent is nonzero only for a scale that carries the irrational — a product such as `pi/180` carries `pi` with power 1.
 - Combined with `formatExactScale`, it reads back what a scale holds without rounding anything.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

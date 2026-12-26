@@ -47,7 +47,7 @@ unaryPlus('-2.5'); // => -2.5
 unaryPlus([1, -2]); // => [1, -2]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 unaryPlus(true); // => 1

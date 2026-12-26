@@ -22,7 +22,7 @@ Box-and-whisker summary of one or more series (Mathcad `boxplot` parity).
 
 ## Details
 
-- One series returns one summary; an array of series returns an array.
+- A single series gives one summary. An array of series gives one summary per series.
 - The summary holds `label, count, min, q1, median, q3, max, mean, iqr, lowerWhisker, upperWhisker, notch, outliers`. The quartiles use linear interpolation, and the notch is `median ± 1.57·iqr/√n`.
 - `whis` is the whisker reach in IQR multiples (default `1.5`) or `'range'` to span min/max; whiskers stop at the most extreme datum inside the fences `q1 − whis·iqr` and `q3 + whis·iqr`.
 - Non-finite observations are ignored; a series with none throws.
@@ -38,6 +38,17 @@ b.median; // => 3.5
 b.q3; // => 4.75
 b.lowerWhisker; // => 1
 b.outliers; // => [100]
+```
+
+### Options
+
+Extending the whiskers to the full range changes which observations are flagged. The quartiles stay fixed.
+
+```ts
+const full = boxplot([1, 2, 3, 4, 5, 100], { whis: 'range' });
+full.upperWhisker; // => 100
+full.outliers; // => []
+full.q3; // => 4.75
 ```
 
 ## See Also

@@ -37,7 +37,7 @@ l2MarginLoss().value(1, 1); // => 0
 l2MarginLoss().value(-1, 1); // => 4
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 l2MarginLoss().deriv(0.5, 1); // => -1

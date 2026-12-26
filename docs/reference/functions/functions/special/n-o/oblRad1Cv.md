@@ -25,6 +25,8 @@ Oblate radial function of the first kind for a precomputed characteristic value.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 oblRad1Cv(0, 0, 1, oblCv(0, 0, 1), 1)[0]; // => 0.7472999495632598
 ```

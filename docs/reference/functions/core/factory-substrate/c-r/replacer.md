@@ -30,8 +30,7 @@ replacer(_key: string, value: unknown): unknown
 ### Basic Examples
 
 ```ts
-JSON.stringify({ finite: 1.5, infinite: Infinity, big: 10n }, replacer);
-// => "{\"finite\":1.5,\"infinite\":{\"mathts\":\"number\",\"value\":\"Infinity\"},\"big\":{\"mathts\":\"bigint\",\"value\":\"10\"}}"
+JSON.stringify({ finite: 1.5, infinite: Infinity, big: 10n }, replacer); // => "{\"finite\":1.5,\"infinite\":{\"mathts\":\"number\",\"value\":\"Infinity\"},\"big\":{\"mathts\":\"bigint\",\"value\":\"10\"}}"
 ```
 
 ### Scope

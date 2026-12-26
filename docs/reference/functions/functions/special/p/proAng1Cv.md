@@ -25,6 +25,8 @@ Prolate angular function of the first kind for a precomputed characteristic valu
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 proAng1Cv(0, 0, 1, spheroidalLambda(0, 0, 1), 0.5)[0]; // => 0.9606110837921173
 ```

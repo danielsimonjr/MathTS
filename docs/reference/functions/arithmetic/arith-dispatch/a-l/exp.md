@@ -48,7 +48,7 @@ exp(2); // => 7.38905609893065
 exp([0, 1]); // => [1, 2.718281828459045]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 exp(0); // => 1

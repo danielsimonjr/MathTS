@@ -32,7 +32,7 @@ Factory that builds the `createUnit` typed function for a given function scope.
 Use `mathTyped` from the core package as `typed` alongside its `Unit` class. Remove the temporary unit after checking the scale.
 
 ```ts
-const register = createCreateUnit({ typed, Unit });
+const register = createCreateUnit({ typed: mathTyped, Unit });
 register('doctestspan', '2 m');
 unitInfo('doctestspan').scale; // => 2
 removeUnit('doctestspan');

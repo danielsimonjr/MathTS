@@ -44,3 +44,7 @@ factorialk(100, 3, { exact: true }); // => 1745488670154377397414943478973600699
 factorialk(1.5, 2.7, { extend: 'complex' }); // => 1.2019432583989635
 factorialk(-0.5, 1, { extend: 'complex' }); // => 1.772453850905515
 ```
+
+## See Also
+
+[`factorial`](../../../statistics/counting/b-s/factorial.md) uses a step size of one.

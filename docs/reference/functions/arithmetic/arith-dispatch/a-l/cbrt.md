@@ -46,7 +46,7 @@ cbrt(-64); // => -4
 cbrt([-8, 27]); // => [-2, 3]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const roots = cbrt(8, true);

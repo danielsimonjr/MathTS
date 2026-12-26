@@ -21,7 +21,7 @@ Vertex initial condition descriptor for an `FEModel` (MATLAB `vertexIC`).
 
 ## Details
 
-- `vertexIC(options)` builds a frozen descriptor with `kind: 'vertexIC'`; an object form carries `Temperature` or `Velocity` (the initial `ut0` for the waveform term), and a plain number or array is read as the value (`Value`).
+- `vertexIC(options)` builds a descriptor with `kind: 'vertexIC'`; an object form carries `Temperature` or `Velocity` (the initial `ut0` for the waveform term), and a plain number or array is read as the value (`Value`).
 
 ## Examples
 

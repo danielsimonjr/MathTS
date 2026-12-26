@@ -25,6 +25,8 @@ First `nt` positive zeros of `bei'`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 beipZeros(1)[0]; // => 3.7726733049349526
 ```

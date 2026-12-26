@@ -24,10 +24,6 @@ Infinity-norm condition number of a square matrix.
 - `condi(A)` returns the condition number in the infinity norm: `‖A‖_∞ · ‖A⁻¹‖_∞` computed through the LU factors.
 - Square and finite input required; a singular or non-finite matrix returns `Infinity` (or `NaN` for `NaN` entries).
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

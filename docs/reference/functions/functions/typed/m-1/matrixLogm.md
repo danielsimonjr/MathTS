@@ -17,19 +17,34 @@ matrixLogm(...args: unknown[]): DenseMatrix | SparseMatrix | number[][] | Bridge
 **See Also:** [`matrixExpm`](matrixExpm.md) · [`matrixSqrtm`](matrixSqrtm.md)
 <!-- END GENERATED -->
 
-Matrix logarithm in the class of the argument.
+Compute the matrix logarithm of a square matrix.
 
 ## Details
 
-- `A` — Square matrix of any matrix kind.
+- The result preserves the input storage format. For a diagonal matrix with positive entries, the matrix logarithm takes the natural logarithm of each diagonal entry and leaves off-diagonal zeros in place.
 
 ## Examples
 
 ### Basic Examples
 
 ```ts
-// matrixLogm([[e, 0], [0, e]]) gives [[1, 0], [0, 1]], in the class of the argument.
-// A DenseMatrix argument gives a DenseMatrix, a boxed matrix a boxed matrix, a sparse matrix a sparse matrix.
+matrixLogm([
+  [Math.E, 0],
+  [0, 1],
+]); // => [[1, 0], [0, 0]]
+```
+
+### Properties and Relations
+
+Exponentiate the logarithm to recover a shear matrix.
+
+```ts
+matrixExpm(
+  matrixLogm([
+    [1, 2],
+    [0, 1],
+  ])
+); // => [[1, 2], [0, 1]]
 ```
 
 ## See Also

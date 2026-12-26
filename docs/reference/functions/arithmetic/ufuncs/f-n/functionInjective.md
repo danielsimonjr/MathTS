@@ -40,7 +40,7 @@ functionInjective((x) => x * x, [-2, 2]); // => false
 functionInjective((x) => Math.sin(x), [0, Math.PI]); // => false
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 functionInjective((x) => -2 * x + 1, [-5, 5]); // => true

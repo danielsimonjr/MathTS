@@ -24,7 +24,7 @@ Ray↔plane intersection: hit point and ray parameter, or `null`.
 - `rayPlaneIntersect(origin, dir, planePoint, planeNormal)` solves `t = (planePoint − origin)·n / (dir·n)`; the result is `{ point, t }` with `point = origin + t·dir`.
 - A ray parallel to the plane (`|dir·n| < 1e-12`) returns `null`.
 - No near/far clipping: a hit behind the origin (negative `t`) is still reported.
-- Points and vectors are length-3 number arrays; a matrix-shaped input gets a matrix-shaped result back.
+- Supply three coordinates per point or vector. The returned `point` is a plain array, including for vector matrix inputs.
 
 ## Examples
 
@@ -40,6 +40,18 @@ rayPlaneIntersect([0, 0, -1], [0, 0, 1], [0, 0, 0], [0, 0, 1]); // => { point: [
 
 ```ts
 rayPlaneIntersect([0, 0, -1], [1, 0, 0], [0, 0, 0], [0, 0, 1]); // => null
+```
+
+### Properties and Relations
+
+The plane calculation reports signed parameters. Check `t >= 0` to restrict the intersection to the forward ray, as the triangle test does.
+
+```ts
+const origin = [0.25, 0.25, 1];
+const direction = [0, 0, 2];
+const hit = rayPlaneIntersect(origin, direction, [0, 0, 0], [0, 0, 1]);
+hit.t; // => -0.5
+rayTriangleIntersect(origin, direction, [0, 0, 0], [1, 0, 0], [0, 1, 0]); // => null
 ```
 
 ## See Also

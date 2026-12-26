@@ -28,6 +28,8 @@ Basic hypergeometric series `rphis(a; b; q; z)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 QHypergeometricPFQ([1], [2], 0.5, 0.25); // => 1
 ```

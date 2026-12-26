@@ -24,10 +24,6 @@ Build a rectangular diagonal matrix from singular values.
 - `diagsvd(s, M, N)` returns the `M × N` matrix with `s[i]` at `(i, i)` and 0 elsewhere; `s.length` must equal `min(M, N)`.
 - Pair with `U` and `V` from an SVD to reassemble `U · diagsvd(s, m, n) · Vᵀ`.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

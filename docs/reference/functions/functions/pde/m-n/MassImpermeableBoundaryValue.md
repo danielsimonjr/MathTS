@@ -21,7 +21,7 @@ Wolfram-style no-flux boundary condition `n · (-D ∇c + v c) = 0`.
 
 ## Details
 
-- `MassImpermeableBoundaryValue(predicate, vars, pars?)` builds a frozen `PDENeumannDescriptor` with `kind: 'MassImpermeableBoundaryValue'`: no mass crosses the boundary.
+- `MassImpermeableBoundaryValue(predicate, vars, pars?)` builds a `PDENeumannDescriptor` with `kind: 'MassImpermeableBoundaryValue'`: no mass crosses the boundary.
 - `predicate` selects the boundary subset, `vars` carries the transported species, and `pars` may refine `MassConvectionVelocity` and `ModelForm` (`'NonConservative'` default, `'Conservative'`).
 - In the conservative form this is the natural zero-flux condition; in the non-conservative form the natural flux is `n · D ∇c`, so the descriptor fixes the convection part instead.
 

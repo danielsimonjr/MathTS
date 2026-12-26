@@ -17,7 +17,7 @@ strlen(str: string): number
 **See Also:** [`getVariables`](../g/getVariables.md) · [`hasVariables`](../h-1/hasVariables.md) · [`num2str`](../n-2/num2str.md) · [`search`](../s-1/search.md) · [`str2num`](str2num.md) · [`str2vec`](str2vec.md) · [`strConcat`](strConcat.md) · [`substr`](../s-3/substr.md)
 <!-- END GENERATED -->
 
-Length of a string in UTF-16 code units (PTC Mathcad [`strlen`](strlen.md)).
+Length of a string in UTF-16 code units (PTC Mathcad `strlen`).
 
 ## Details
 

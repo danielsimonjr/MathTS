@@ -53,7 +53,7 @@ subtract(5, 2); // => 3
 subtract([5, 7, 4], 4); // => [1, 3, 0]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 subtract(1, new Complex(2, 3)).toString(); // => '-1 - 3i'

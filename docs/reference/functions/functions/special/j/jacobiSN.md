@@ -25,6 +25,8 @@ Jacobi elliptic function `sn(u, m)`, parameter convention `m = k^2`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 jacobiSN(0.5, 0.3); // => 0.4742156227118206
 ```

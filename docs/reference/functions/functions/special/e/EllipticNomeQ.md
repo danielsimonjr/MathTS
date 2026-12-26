@@ -25,6 +25,8 @@ Elliptic nome `q(m) = exp(-pi K(1 - m)/K(m))`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 EllipticNomeQ(0.5); // => 0.04321391826377226
 ```

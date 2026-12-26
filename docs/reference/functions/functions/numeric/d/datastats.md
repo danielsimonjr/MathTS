@@ -37,8 +37,7 @@ datastats([1, 2, 3], [0.5, 1.5, 2.5]).xdata.mean; // => 2
 Full summaries of both series:
 
 ```ts
-datastats([1, 2, 3], [0.5, 1.5, 2.5]);
-// => { xdata: { num: 3, min: 1, max: 3, mean: 2, median: 2, mode: 1, range: 2, std: 1 }, ydata: { num: 3, min: 0.5, max: 2.5, mean: 1.5, median: 1.5, mode: 0.5, range: 2, std: 1 } }
+datastats([1, 2, 3], [0.5, 1.5, 2.5]); // => { xdata: { num: 3, min: 1, max: 3, mean: 2, median: 2, mode: 1, range: 2, std: 1 }, ydata: { num: 3, min: 0.5, max: 2.5, mean: 1.5, median: 1.5, mode: 0.5, range: 2, std: 1 } }
 ```
 
 ## See Also

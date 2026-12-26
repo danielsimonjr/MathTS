@@ -28,6 +28,8 @@ Factory that creates the `smaller` typed function (strict less-than test).
 ### Basic Examples
 
 ```ts
+const config = { relTol: 1e-12, absTol: 1e-15 };
+const smaller = createSmaller({ typed, config, bignumber, matrix, DenseMatrix, SparseMatrix });
 smaller(2, 3); // => true
 smaller(6, 1); // => false
 ```

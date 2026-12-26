@@ -37,11 +37,13 @@ geometryVolume(multicylinder(1, [1, 2])).toFixed(4); // => '6.2832'
 ### Possible Issues
 
 ```ts
+let rejected = false;
 try {
   multicylinder([1, 2], [1, 2]);
 } catch (e) {
-  e instanceof RangeError; // => true
+  rejected = e instanceof RangeError;
 }
+rejected; // => true
 ```
 
 ## See Also

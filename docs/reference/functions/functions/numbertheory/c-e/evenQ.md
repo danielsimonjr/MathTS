@@ -40,7 +40,7 @@ evenQ(-2n); // => true
 evenQ(2.5); // => false
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 evenQ(0); // => true

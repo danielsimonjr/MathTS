@@ -25,6 +25,8 @@ Derivative with respect to `z` of the Lame function `LameC`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 LameCPrime(2, 0, 0.5, 0.5); // => -0.48846948903353143
 ```

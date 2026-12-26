@@ -31,8 +31,7 @@ Prediction intervals of a fit (MATLAB `predint`).
 Prediction band at `x = 3.5` from the `x^2` fit:
 
 ```ts
-predint(fitCurve([0, 1, 2, 3], [0, 1, 4, 9], 'poly2'), [3.5]);
-// => [[12.24999999999995, 12.250000000000057]]
+predint(fitCurve([0, 1, 2, 3], [0, 1, 4, 9], 'poly2'), [3.5]); // => [[12.24999999999995, 12.250000000000057]]
 ```
 
 ## See Also

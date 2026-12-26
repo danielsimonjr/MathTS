@@ -21,7 +21,7 @@ Sorted symmetric difference of two arrays (`numpy.setxor1d`).
 
 ## Details
 
-- `a`, `b` — Input arrays.
+- Only values present in exactly one input survive. Repeated entries in one input produce a single copy in the sorted result.
 
 ## Examples
 
@@ -29,6 +29,12 @@ Sorted symmetric difference of two arrays (`numpy.setxor1d`).
 
 ```ts
 setxor([1, 2], [2, 3]); // => [1, 3]
+```
+
+### Scope
+
+```ts
+setxor([3, 3, 2, 1], [1, 4]); // => [2, 3, 4]
 ```
 
 ## See Also

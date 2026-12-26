@@ -35,17 +35,14 @@ Propagate first-order Gaussian uncertainty through an expression or function (Wo
 ### Basic Examples
 
 ```ts
-AroundReplace((x, y) => x + y, VectorAround([1, 2], [0.1, 0.2])).uncertainty;
-// => 0.22360679775284875
+AroundReplace((x, y) => x + y, VectorAround([1, 2], [0.1, 0.2])).uncertainty; // => 0.22360679775284875
 ```
 
 ### Scope
 
 ```ts
-AroundReplace('x * y', VectorAround([1, 2], [0.1, 0.2]), ['x', 'y']).uncertainty;
-// => 0.28284271247461906
-AroundReplace('x^2 * sin(y)', { x: Around(2, 0.1), y: Around(1, 0.05) }).uncertainty;
-// => 0.35350927879490057
+AroundReplace('x * y', VectorAround([1, 2], [0.1, 0.2]), ['x', 'y']).uncertainty; // => 0.28284271247461906
+AroundReplace('x^2 * sin(y)', { x: Around(2, 0.1), y: Around(1, 0.05) }).uncertainty; // => 0.35350927879490057
 ```
 
 ## See Also

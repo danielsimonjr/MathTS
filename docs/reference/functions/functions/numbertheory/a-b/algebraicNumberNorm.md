@@ -34,7 +34,7 @@ algebraicNumberNorm(algebraicNumber([-2, 0, 1], [1, 1])).toString(); // => "-1"
 algebraicNumberNorm(7).toString(); // => "7"
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 algebraicNumberNorm(algebraicNumber([-2, 0, 1], [3, 2])).toString(); // => "1"

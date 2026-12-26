@@ -37,6 +37,16 @@ const r0 = ksdensity([1, 2, 5, 6, 9]);
 r0.xi.length; // => 100
 ```
 
+### Options
+
+Evaluate the smoothed CDF at the center of a symmetric sample. With a fixed bandwidth, the density contributions on either side of 2 balance.
+
+```ts
+const center = ksdensity([1, 2, 3], [2], { function: 'cdf', bandwidth: 0.5 });
+center.xi; // => [2]
+center.f; // => [0.5]
+```
+
 ## See Also
 
 [`mvksdensity`](mvksdensity.md) is the multivariate form; [`icdf`](../../named-distributions/i-q/icdf.md) inverts a fitted distribution; [`expectation`](../../distribution-api/b-i/expectation.md) integrates one.

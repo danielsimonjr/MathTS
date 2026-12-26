@@ -25,6 +25,8 @@ Derivative of the radial spheroidal continuation `spheroidalRadial`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 spheroidalRadialPrime(0, 0, 1, 1.5); // => -0.38094222072181955
 ```

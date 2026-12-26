@@ -30,8 +30,7 @@ Alexander-Govern test of equal means across samples.
 
 ```ts
 const r = alexandergovern([1, 2, 3], [4, 5, 6]);
-[Math.round(r.statistic * 1e12) / 1e12, Math.round(r.pValue * 1e12) / 1e12];
-// => [4.801213913409, 0.028439691681]
+[Math.round(r.statistic * 1e12) / 1e12, Math.round(r.pValue * 1e12) / 1e12]; // => [4.801213913409, 0.028439691681]
 ```
 
 ## See Also

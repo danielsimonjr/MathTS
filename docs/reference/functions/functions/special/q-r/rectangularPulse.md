@@ -29,6 +29,8 @@ Rectangular pulse of heights 1 on `[a, b]`, edges included at `1/2`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 rectangularPulse(0, 1, 0.5); // => 1
 rectangularPulse(0, 1, 0); // => 0.5

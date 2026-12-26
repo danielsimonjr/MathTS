@@ -34,7 +34,7 @@ radical(360); // => 30
 radical(12); // => 6
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 radical(1); // => 1

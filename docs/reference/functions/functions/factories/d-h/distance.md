@@ -8,11 +8,14 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-distance(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-distance(...args: unknown[]): unknown
+```text
+distance(Array, Array, Array)
+distance(Object, Object, Object)
+distance(Array, Array)
+distance(Object, Object)
+distance(Array)
 ```
 
 **See Also:** [`dotPow`](dotPow.md) · [`partitionSelect`](../m-r/partitionSelect.md) · [`qr`](../m-r/qr.md) · [`range`](../m-r/range.md)

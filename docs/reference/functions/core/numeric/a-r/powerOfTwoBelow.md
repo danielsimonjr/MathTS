@@ -23,11 +23,7 @@ The power of 2 at or below a finite positive number.
 
 - `powerOfTwoBelow(max)` returns the power of 2 with `p <= max < 2 * p`.
 - The exponent is corrected after `Math.log2`, which can round up to the next integer for values just below a power of 2.
-- The result is exact, including in the subnormal range, so dividing by it changes only the exponent of a value — an exact `2^-k` division that loses no digits.
-
-## Options
-
-- None.
+- Use a finite, positive `max`. Even the smallest positive subnormal is a power of two. For an entire dataset, `powerOfTwoScaleOf` also handles zeros and nonfinite values.
 
 ## Examples
 

@@ -17,11 +17,11 @@ quantilePlan<T>(method: NumpyQuantileMethod, n: number, p: T, ar: QuantileArith<
 **See Also:** [`assertNumpyQuantileMethod`](assertNumpyQuantileMethod.md) · [`assertQuantileParams`](assertQuantileParams.md) · [`blendNumber`](blendNumber.md) · [`harrellDavisQuantile`](harrellDavisQuantile.md) · [`orderStatistics`](orderStatistics.md) · [`parseQuantileThirdArg`](parseQuantileThirdArg.md) · [`quantileOfSorted`](quantileOfSorted.md) · [`quantileOfUnsorted`](quantileOfUnsorted.md)
 <!-- END GENERATED -->
 
-Turns one method name, a sample size and a probability into the two order statistics that the quantile reads, following the NumPy 2.x and SciPy 1.18 `method=` recipes (Hyndman–Fan types and the legacy, Harrell–Davis and winsorizing names).
+Finds the order statistics and interpolation weight for a quantile of a sample of size `n` under a named NumPy or SciPy method.
 
 ## Details
 
-- The result { leftIdx, rightIdx, gamma } names 0-based indexes into an ascending sample and the weight of the right observation. When `leftIdx === rightIdx` the quantile is one observation and gamma is 0.
+- The result `{ leftIdx, rightIdx, gamma }` names 0-based indexes into an ascending sample and the weight of the right observation. When `leftIdx === rightIdx`, the quantile is one observation and `gamma` is 0.
 - Works through a `QuantileArith` (`NUMBER_ARITH` or a BigNumber arithmetic), so a `number` probability gives the float indexes of NumPy and a BigNumber probability the exact decimal indexes from the same recipe.
 - Throws `Cannot calculate quantile of an empty sequence` when `n` is 0 and `N/prob must be non-negative` when the probability is outside `[0, 1]`. A NaN probability is the caller's to handle.
 - Discrete methods (`lower`, `higher`, `nearest`, `midpoint`, `inverted_cdf`, `closest_observation`, the three `round_*`) clip their index to the sample; continuous methods blend two neighbours, with an index at or beyond an end clipped to the boundary observation.
@@ -36,6 +36,17 @@ Turns one method name, a sample size and a probability into the two order statis
 quantilePlan('linear', 5, 0.5, NUMBER_ARITH); // => {"leftIdx":2,"rightIdx":2,"gamma":0}
 quantilePlan('midpoint', 4, 0.5, NUMBER_ARITH); // => {"leftIdx":1,"rightIdx":2,"gamma":0.5}
 quantilePlan('lower', 5, 0.5, NUMBER_ARITH); // => {"leftIdx":2,"rightIdx":2,"gamma":0}
+```
+
+### Properties and Relations
+
+For four sorted values the first quartile lies three quarters of the way from the first observation to the second.
+
+```ts
+const data = [2, 6, 7, 8];
+const { leftIdx, rightIdx, gamma } = quantilePlan('linear', data.length, 0.25, NUMBER_ARITH);
+data[leftIdx] + gamma * (data[rightIdx] - data[leftIdx]); // => 5
+quantileOfSorted(data, 0.25, 'linear'); // => 5
 ```
 
 ## See Also

@@ -23,10 +23,6 @@ Build the symbolic all-zero array of given dimensions.
 
 - `SymbolicZerosArray(dims)` returns the `{ kind: 'ArrayZero', dims }` node that absorbs every product.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

@@ -34,6 +34,8 @@ Exponentially scaled modified Bessel function: `exp(-|Re z|) I_nu(z)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 ive(1, 10); // => 0.1212626813844555
 ```

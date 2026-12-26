@@ -33,7 +33,7 @@ Chebyshev (L∞) distance between two points.
 chebyshevDistance([1, 5, 2], [4, 1, 8]); // => 6
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const a = [1, 5, 2];

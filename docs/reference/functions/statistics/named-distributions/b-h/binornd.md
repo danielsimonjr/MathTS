@@ -21,7 +21,7 @@ Binomial random numbers: `binornd(n, p, ...size)`.
 
 ## Details
 
-- `n` is the trial count and `p` the success probability.
+- Each draw counts successes in `n` independent trials with success probability `p`. The count is between 0 and `n`, inclusive, with expectation `n * p`.
 
 ## Examples
 

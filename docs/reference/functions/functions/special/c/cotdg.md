@@ -29,6 +29,8 @@ Cotangent of an angle in degrees.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 cotdg(45); // => 1
 cotdg(90); // => 0

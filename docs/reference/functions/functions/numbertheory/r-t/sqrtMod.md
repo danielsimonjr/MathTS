@@ -34,7 +34,7 @@ sqrtMod(2, 7); // => 3
 sqrtMod(3, 7); // => null
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 sqrtMod(10, 13); // => 6

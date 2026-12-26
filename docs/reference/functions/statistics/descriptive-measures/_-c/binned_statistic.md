@@ -39,8 +39,7 @@ b.binNumber; // => [1, 1, 2, 2, 2]
 
 ```ts
 binned_statistic([1, 2, 3, 4, 5], [9, 9, 9, 9, 9], { bins: [0, 3, 6], statistic: 'count' })
-  .statistic;
-// => [2, 3]
+  .statistic; // => [2, 3]
 ```
 
 ## See Also

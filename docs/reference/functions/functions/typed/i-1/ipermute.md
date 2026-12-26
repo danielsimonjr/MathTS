@@ -17,7 +17,7 @@ ipermute(a: ArrayManipulationInput, order: readonly number[] | NumericTypedArray
 **See Also:** [`atleast1d`](../a-2/atleast1d.md) · [`atleast2d`](../a-2/atleast2d.md) · [`atleast3d`](../a-2/atleast3d.md) · [`expandDims`](../e-1/expandDims.md) · [`matrixTranspose`](../m-1/matrixTranspose.md) · [`moveaxis`](../m-1/moveaxis.md) · [`permuteArray`](../p-1/permuteArray.md) · [`permuteDims`](../p-1/permuteDims.md)
 <!-- END GENERATED -->
 
-Inverse-permute the dimensions of an array (MATLAB [`ipermute`](ipermute.md)).
+Inverse-permute the dimensions of an array (MATLAB `ipermute`).
 
 ## Details
 

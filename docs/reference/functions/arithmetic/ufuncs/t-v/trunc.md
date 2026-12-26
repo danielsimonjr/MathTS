@@ -46,7 +46,7 @@ trunc(-3.7); // => -3
 trunc([-3.7, 3.7]); // => [-3, 3]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 trunc(new Complex(1.9, -1.9)).toString(); // => '1 - i'

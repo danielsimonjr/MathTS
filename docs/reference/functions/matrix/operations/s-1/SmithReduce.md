@@ -23,10 +23,6 @@ Return the Smith normal form of an integer matrix.
 
 - `SmithReduce(A)` returns the diagonal invariant-factor matrix `S` with `U·A·V = S` for unimodular `U`, `V`; see [`SmithDecomposition`](SmithDecomposition.md) for the transformations.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

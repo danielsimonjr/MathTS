@@ -41,6 +41,14 @@ combinationTable(); // => [[]]
 combinationTable([1, 2], []); // => []
 ```
 
+### Applications
+
+Enumerate the four configurations in a two-factor experiment.
+
+```ts
+combinationTable(['low', 'high'], [10, 20]); // => [['low', 10], ['low', 20], ['high', 10], ['high', 20]]
+```
+
 ## See Also
 
 [`combinationsGen`](../../numbertheory/c-e/combinationsGen.md) for k-element subsets and [`permutationsGen`](../../numbertheory/p-q/permutationsGen.md) for ordered arrangements.

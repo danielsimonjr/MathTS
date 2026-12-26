@@ -29,8 +29,7 @@ Write a `<math>` element that reports a parse or render failure.
 ### Basic Examples
 
 ```ts
-mathMLError('<bad> input & more');
-// => '<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><merror><mtext>&lt;bad&gt; input &amp; more</mtext></merror></math>'
+mathMLError('<bad> input & more'); // => '<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><merror><mtext>&lt;bad&gt; input &amp; more</mtext></merror></math>'
 ```
 
 ## See Also

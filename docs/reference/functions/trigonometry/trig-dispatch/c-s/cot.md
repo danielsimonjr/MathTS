@@ -46,7 +46,7 @@ cot(Math.PI / 4); // => 1
 cot(Math.PI / 2); // => 6.123233995736766e-17
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 1 / tan(0.5) === cot(0.5); // => true

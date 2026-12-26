@@ -51,7 +51,7 @@ acosh(2); // => 1.3169578969248166
 acosh(0).im; // => 1.5707963267948966
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 Math.acosh(2) === acosh(2); // => true

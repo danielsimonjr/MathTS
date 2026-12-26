@@ -31,7 +31,13 @@ Relative entropy `x ln(x / y)`, element by element.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 relEntr(0.5, 0.9); // => -0.29389333245105953
 relEntr(0, 0.9); // => 0
 ```
+
+## See Also
+
+[`klDiv`](../../../statistics/distribution-functions/f-k/klDiv.md) adds the correction `y − x` to the relative entropy term.

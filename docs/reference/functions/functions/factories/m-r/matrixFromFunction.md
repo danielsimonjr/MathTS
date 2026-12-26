@@ -8,11 +8,19 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-matrixFromFunction(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-matrixFromFunction(...args: unknown[]): unknown
+```text
+matrixFromFunction(Array, function, string, string)
+matrixFromFunction(Matrix, function, string, string)
+matrixFromFunction(Array, function, string)
+matrixFromFunction(Matrix, function, string)
+matrixFromFunction(Matrix, function)
+matrixFromFunction(Array, function)
+matrixFromFunction(Array, string, function)
+matrixFromFunction(Matrix, string, function)
+matrixFromFunction(Array, string, string, function)
+matrixFromFunction(Matrix, string, string, function)
 ```
 
 **See Also:** [`count`](../a-c/count.md) · [`det`](../d-h/det.md) · [`diag`](../d-h/diag.md) · [`identity`](../i-l/identity.md) · [`kron`](../i-l/kron.md) · [`matrixFromColumns`](matrixFromColumns.md) · [`matrixFromRows`](matrixFromRows.md) · [`ones`](ones.md)

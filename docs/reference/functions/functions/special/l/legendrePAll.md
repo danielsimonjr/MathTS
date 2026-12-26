@@ -28,6 +28,8 @@ Legendre polynomials and derivatives of every degree up to `n`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 legendrePAll(2, 0.5)[0]; // => [1, 0.5, -0.125]
 legendrePAll(2, 0.5, { diffN: 1 })[1]; // => [0, 1, 1.5]

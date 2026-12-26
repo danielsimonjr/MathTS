@@ -39,7 +39,7 @@ champernowneNumber(); // => 0.12345678910111214
 champernowneNumber(2); // => 0.8622401258680545
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 champernowneNumber(10) === 0.12345678910111214; // => true

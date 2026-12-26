@@ -21,7 +21,8 @@ Trace of a matrix: the sum of its diagonal entries.
 
 ## Details
 
-- Synchronous dispatch on the matrix `trace` primitive; no worker involvement.
+- The matrix must be square. The call returns a number synchronously by summing entries with matching row and column indices.
+- For a diagonal matrix the trace is the sum of the values used to construct the diagonal.
 
 ## Examples
 
@@ -34,6 +35,14 @@ parallelMatrixTrace(
     [3, 4],
   ])
 ); // => 5
+```
+
+### Properties and Relations
+
+Opposite entries on the diagonal cancel.
+
+```ts
+parallelMatrixTrace(parallelDiag([5, 0, -5])); // => 0
 ```
 
 ## See Also

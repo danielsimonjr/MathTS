@@ -41,7 +41,7 @@ const sign = createSign({ typed, BigNumber, complex, Fraction });
 sign([-1, 0, 2]); // => [-1, 0, 1]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const sign = createSign({ typed, BigNumber, complex, Fraction });

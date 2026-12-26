@@ -26,6 +26,8 @@ Exponentially scaled modified Bessel function of order 1: `exp(-|x|) I_1(x)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 i1e(0); // => 0
 i1e(-2); // => -0.21526928924893765

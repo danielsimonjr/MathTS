@@ -34,8 +34,7 @@ const r = andersonKsamp([
   [1, 2, 3, 4],
   [10, 11, 12, 13],
 ]);
-[Math.round(r.statistic * 1e12) / 1e12, Math.round(r.significanceLevel * 1e12) / 1e12];
-// => [3.6866058780406803, 0.010595002929560345]
+[Math.round(r.statistic * 1e12) / 1e12, Math.round(r.significanceLevel * 1e12) / 1e12]; // => [3.6866058780406803, 0.010595002929560345]
 ```
 
 ## See Also

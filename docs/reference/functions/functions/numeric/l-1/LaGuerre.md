@@ -17,7 +17,7 @@ LaGuerre(coeffs: readonly (number | Complex)[], opts?: LaguerreRootsOptions): Co
 **See Also:** [`bisect`](../b-1/bisect.md) · [`bracketMinimum`](../b-1/bracketMinimum.md) · [`bracketRoot`](../b-1/bracketRoot.md) · [`brenth`](../b-1/brenth.md) · [`findMinimum`](../f-1/findMinimum.md) · [`findRootElementwise`](../f-1/findRootElementwise.md) · [`fminbnd`](../f-1/fminbnd.md) · [`fzero`](../f-2/fzero.md)
 <!-- END GENERATED -->
 
-a polynomial by Laguerre's method (Mathcad `polyroots` engine).
+Find the complex roots of a polynomial with Laguerre’s method.
 
 ## Details
 
@@ -30,7 +30,7 @@ a polynomial by Laguerre's method (Mathcad `polyroots` engine).
 
 ### Basic Examples
 
-The roots of `x^2 - 2`:
+Find the roots of `1 − 2x²`.
 
 ```ts
 LaGuerre([1, 0, -2]).map((r) => r.re); // => [-0.7071067811865476, 0.7071067811865476]
@@ -39,7 +39,7 @@ LaGuerre([1, 0, -2]).map((r) => r.im); // => [0, 0]
 
 ### Possible Issues
 
-Coefficients are read in ascending-power order; a NumPy-style list needs `order: 'descending'`:
+The same list in descending order represents `x² − 2` and gives different roots.
 
 ```ts
 const asc = LaGuerre([1, 0, -2]).map((r) => r.re);

@@ -21,7 +21,7 @@ Coefficient of variation of a sample: population standard deviation over the mea
 
 ## Details
 
-- It follows SciPy `stats.variation` with `ddof = 0`.
+- The standard deviation uses divisor `n` and the denominator is the signed mean. A negative mean gives a negative coefficient. Near zero, small changes to the mean can dominate the ratio.
 
 ## Examples
 
@@ -29,6 +29,15 @@ Coefficient of variation of a sample: population standard deviation over the mea
 
 ```ts
 variation([1, 2, 3, 4]); // => 0.447213595499958
+```
+
+### Possible Issues
+
+A zero mean gives an infinite ratio for a positive spread and an indeterminate ratio for all-zero input.
+
+```ts
+variation([-1, 1]); // => Infinity
+variation([0, 0]); // => NaN
 ```
 
 ## See Also

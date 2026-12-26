@@ -25,10 +25,6 @@ Batched matrix product over the last two axes of stacked arrays.
 - `matmulBatched(a, b)` multiplies the last two axes of `a` and `b` page by page, broadcasting the leading batch axes like NumPy; a 1-D operand reads as a row vector (`a`) or column vector (`b`) that drops from the output again.
 - Inner dimensions must agree; the output kind follows a `Tensor` input.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

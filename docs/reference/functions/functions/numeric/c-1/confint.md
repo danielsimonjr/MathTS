@@ -32,8 +32,7 @@ Confidence intervals of the coefficients of a fit (MATLAB `confint`).
 Fit `y = x^2` and read the coefficient intervals; all three coefficients sit essentially at their true values:
 
 ```ts
-confint(fitCurve([0, 1, 2, 3], [0, 1, 4, 9], 'poly2'));
-// => [[0.9999999999999877, -4.3847516572773687e-14, -2.508260064888533e-14], [1.0000000000000142, 3.910000322299629e-14, 2.656880740927193e-14]]
+confint(fitCurve([0, 1, 2, 3], [0, 1, 4, 9], 'poly2')); // => [[0.9999999999999877, -4.3847516572773687e-14, -2.508260064888533e-14], [1.0000000000000142, 3.910000322299629e-14, 2.656880740927193e-14]]
 ```
 
 The two rows are the lower and upper bounds per coefficient:

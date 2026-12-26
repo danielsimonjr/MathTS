@@ -21,7 +21,8 @@ Vertex coordinates of a mesh (Mathematica `MeshCoordinates` parity).
 
 ## Details
 
-- Returns the mesh's point table; the row count equals the first `meshCellCount` entry.
+- Pass a mesh region or polyhedron. Each row represents one vertex, and each column is a coordinate in the embedding space.
+- The returned rows are copies. Editing a coordinate in the result leaves the original mesh unchanged.
 
 ## Examples
 
@@ -29,6 +30,19 @@ Vertex coordinates of a mesh (Mathematica `MeshCoordinates` parity).
 
 ```ts
 meshCoordinates(boundaryDiscretizeRegion(ellipsoid([0, 0, 0], [1, 1, 1]))).length; // => 1250
+```
+
+### Properties and Relations
+
+Two adjacent squares share two vertices. Check the vertex count before editing the returned coordinates.
+
+```ts
+const mesh = arrayMesh([[1, 1]]);
+const points = meshCoordinates(mesh);
+points.length; // => 6
+meshCellCount(mesh, 0); // => 6
+points[0][0] = 42;
+meshCoordinates(mesh)[0]; // => [0, 0]
 ```
 
 ## See Also

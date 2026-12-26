@@ -25,6 +25,8 @@ Spheroidal radial factor, the normalisation `A_n^m(gamma^2)` of DLMF 30.11.4.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 SpheroidalRadialFactor(2, 0, 1); // => 0.9958534780115909
 ```

@@ -21,7 +21,7 @@ Generalized Pareto density: `gppdf(x, k, sigma, theta)`.
 
 ## Details
 
-- `x` below the threshold gives 0.
+- The density is zero below the threshold `theta`. Negative shape `k` also gives a finite upper endpoint at `theta - sigma / k`. The scale `sigma` must be positive.
 
 ## Examples
 

@@ -43,7 +43,7 @@ numberExpand(12.34); // => [10, 2, 0.3, 0.04]
 numberExpand(123n); // => [100n, 20n, 3n]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 numberExpand(10, 2); // => [8, 0, 2, 0]

@@ -51,7 +51,7 @@ heaviside(1); // => 1
 heaviside([-1, 0, 1], 0.5); // => [0, 0.5, 1]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 heaviside(new Fraction(-1), new Fraction(1, 2)).toString(); // => '0'

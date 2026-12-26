@@ -27,6 +27,8 @@ Inverse of `smirnov` in the deviation.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 smirnovi(3, 0.1666666666666667); // => 0.5
 ```

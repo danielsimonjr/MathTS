@@ -34,8 +34,7 @@ Parameter confidence table of a weighted least-squares fit (Mathcad `LeastSquare
 A line fit's parameter table:
 
 ```ts
-LeastSquaresFit([0, 1, 2, 3], [0, 1, 4, 9], (x, b) => b[0] + b[1] * x, [1, 1]);
-// => [[-1, -6.0909673656375265, 4.090967365636212], [3, 0.2787634786470874, 5.721236521353541]]
+LeastSquaresFit([0, 1, 2, 3], [0, 1, 4, 9], (x, b) => b[0] + b[1] * x, [1, 1]); // => [[-1, -6.0909673656375265, 4.090967365636212], [3, 0.2787634786470874, 5.721236521353541]]
 ```
 
 ## See Also

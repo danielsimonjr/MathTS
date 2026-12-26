@@ -17,7 +17,7 @@ bernoulliGraphDist(n: number, p: number): GraphDistribution
 **See Also:** [`barabasiAlbertGraphDist`](barabasiAlbertGraphDist.md) · [`degreeGraphDist`](degreeGraphDist.md)
 <!-- END GENERATED -->
 
-Erdos-Renyi random graph: every edge present independently with probability `p`.
+An Erdős–Rényi graph on `n` labeled vertices includes each possible undirected edge independently with probability `p`.
 
 ## Details
 
@@ -31,6 +31,16 @@ Erdos-Renyi random graph: every edge present independently with probability `p`.
 ```ts
 bernoulliGraphDist(3, 0.5).pmf([[0, 1]]); // => 0.12500000000000003
 bernoulliGraphDist(3, 0).pmf([]); // => 1
+```
+
+### Properties and Relations
+
+Three vertices allow three possible edges. For exactly one edge, add the probabilities of the three distinct labeled graphs.
+
+```ts
+const graph = bernoulliGraphDist(3, 0.5);
+graph.pmf([[0, 1]]) + graph.pmf([[0, 2]]) + graph.pmf([[1, 2]]); // => 0.375
+binomialDist(3, 0.5).pmf(1); // => 0.375
 ```
 
 ## See Also

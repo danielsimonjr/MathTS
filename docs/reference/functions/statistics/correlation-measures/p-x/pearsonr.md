@@ -21,7 +21,7 @@ Pearson r and its two-tailed p-value (the SciPy name).
 
 ## Details
 
-- `pearsonr(x, y)` returns `{ coefficient, pValue }`.
+- Pair observations by position. The returned `coefficient` measures linear association, and `pValue` tests zero population correlation. A perfect increasing line has coefficient 1.
 
 ## Examples
 

@@ -71,7 +71,7 @@ mean(
 ); // => [2, 3]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 mean([1, 2, 3], 'omitnan'); // => 2

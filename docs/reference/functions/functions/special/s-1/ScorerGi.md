@@ -36,7 +36,7 @@ ScorerGi(0); // => 0.2049755424820003
 ScorerGi(1); // => 0.235218439810438
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 ScorerGi(0) + ScorerHi(0); // => 0.6149266274460009

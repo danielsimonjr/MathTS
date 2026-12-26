@@ -47,7 +47,7 @@ nanmean(
 ); // => [2, 4]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 nanmean([NaN, NaN]); // => NaN

@@ -22,6 +22,8 @@ Polyphase rational resampling.
 ## Details
 
 - `resamplePoly(x, up, down, opts?)` resamples by `up / down` through the polyphase FIR of a Kaiser-windowed anti-alias design (window `['kaiser', 5.0]` by default, or given FIR coefficients), matching `scipy.signal.resample_poly`.
+- `up` and `down` must be positive integers. The output length is `ceil(x.length * up / down)`.
+- Set `window` to an array of FIR coefficients designed at the upsampled rate. The default constant extension uses zeros beyond the data.
 
 ## Examples
 
@@ -29,6 +31,14 @@ Polyphase rational resampling.
 
 ```ts
 resamplePoly([1, 2, 3, 4, 5], 2, 1).length; // => 10
+```
+
+### Options
+
+Double the sample rate with a short interpolation filter. Inserted samples are averages of adjacent values. The last averages 3 with the implicit zero beyond the record.
+
+```ts
+resamplePoly([1, 2, 3], 2, 1, { window: [0.25, 0.5, 0.25] }); // => [1, 1.5, 2, 2.5, 3, 1.5]
 ```
 
 ## See Also

@@ -35,7 +35,7 @@ r.bracket; // => [[1.1], [3.1]]
 r.fBracket; // => [[-0.7899999999999998], [7.610000000000001]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 The bracket feeds the fast bracketing solvers:
 

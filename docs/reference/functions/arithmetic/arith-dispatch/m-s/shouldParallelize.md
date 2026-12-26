@@ -17,32 +17,25 @@ shouldParallelize(elementCount: i32): boolean
 **See Also:** [`getComputePool`](../a-l/getComputePool.md) · [`initializePool`](../a-l/initializePool.md) · [`terminatePool`](../t-v/terminatePool.md)
 <!-- END GENERATED -->
 
-Check whether an element count exceeds the pool's parallel threshold.
+Check whether the shared pool can dispatch a task of the given size.
 
 ## Details
 
-- `shouldParallelize(elementCount)` delegates to `computePool.shouldParallelize`.
-- The result depends on the pool configuration and the size of the input.
+- This one-argument check uses the global `thresholdElements` setting. A positive count at or above that threshold is eligible when the pool is enabled, active and outside deterministic mode.
+- This check reports eligibility. It does not submit a task or start workers.
 
 ## Examples
 
 ### Basic Examples
 
-```ts
-shouldParallelize(1); // => false
-shouldParallelize(100000000); // => true
-```
-
-### Scope
+Compare the two sides of the threshold with parallel execution enabled.
 
 ```ts
-typeof shouldParallelize(1000); // => 'boolean'
-```
-
-### Properties & Relations
-
-```ts
-shouldParallelize(1) === false; // => true
+await initializePool();
+const n = getComputePool().getConfig().thresholdElements;
+const decisions = [shouldParallelize(n - 1), shouldParallelize(n)];
+await terminatePool();
+decisions; // => [false, true]
 ```
 
 ## See Also

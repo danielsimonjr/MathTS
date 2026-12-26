@@ -21,8 +21,8 @@ Terminate the shared worker pool behind the parallel matrix operations.
 
 ## Details
 
-- Returns `Promise<void>`; it calls the `terminate` of the shared `computePool`, so a later parallel dispatch starts a fresh pool.
-- Call it at the end of a worker-backed phase; in a test suite that pairs [`initializeParallelMatrix`](../d-l/initializeParallelMatrix.md) with this call, the pool stops twice for nothing when the next phase would have reused it.
+- Wait for pending work to finish, then await termination once at the end of the batch.
+- Later calls that need the pool fail until you call [`initializeParallelMatrix`](../d-l/initializeParallelMatrix.md) again. Synchronous operations such as constructing a matrix still work.
 
 ## Examples
 
@@ -31,6 +31,7 @@ Terminate the shared worker pool behind the parallel matrix operations.
 ```ts
 await initializeParallelMatrix();
 await terminateParallelMatrix();
+parallelIdentity(2).toArray(); // => [[1, 0], [0, 1]]
 ```
 
 ## See Also

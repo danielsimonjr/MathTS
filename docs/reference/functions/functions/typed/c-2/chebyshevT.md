@@ -39,4 +39,4 @@ chebyshevT(2, 0.5); // => -0.5
 
 ## See Also
 
-[`chebyshevU`](../c-1/ChebyshevU.md) is the second kind, [`ChebyshevU`](../c-1/ChebyshevU.md) the alias family.
+[`chebyshevU`](chebyshevU-2.md) is the second kind, [`ChebyshevU`](../c-1/ChebyshevU.md) the alias family.

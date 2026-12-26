@@ -41,3 +41,7 @@ lmbda(1, 2)[1][1]; // => -0.35283402861563773
 ```ts
 lmbda(1, 2)[0].length; // => 2
 ```
+
+## See Also
+
+[`besselJ`](../../typed/b-1/besselJ.md) evaluates the unscaled Bessel function.

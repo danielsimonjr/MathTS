@@ -22,7 +22,7 @@ Adaptive knot redistribution of a spline (MATLAB `newknt`).
 ## Details
 
 - `newknt(f, maxorder?)` equidistributes the estimated `maxorder`-th-derivative curvature of the spline `f` across a new knot list, returning the new knots for a refit of the same order.
-- The output has one more knot than the input per refinement choice of the module; use it with [`spap2`(../s-2/spap2.md) or another least-squares builder to refit.
+- The output has one more knot than the input per refinement choice of the module; use it with [`spap2`](../s-2/spap2.md) or another least-squares builder to refit.
 
 ## Examples
 

@@ -8,11 +8,13 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-schur(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-schur(...args: unknown[]): unknown
+```text
+schur(Array)
+schur(Matrix)
+schur(Array, string)
+schur(Matrix, string)
 ```
 
 **See Also:** [`rotationMatrix`](../m-r/rotationMatrix.md)

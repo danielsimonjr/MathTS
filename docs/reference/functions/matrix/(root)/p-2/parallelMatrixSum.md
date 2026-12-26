@@ -28,8 +28,19 @@ Sum of all elements of a matrix or array.
 ### Basic Examples
 
 ```ts
-// const s = await parallelMatrixSum(parallelMatrix([[1, 2], [3, 4]]));
-// s; // 10
+await initializeParallelMatrix();
+let result;
+try {
+  result = await parallelMatrixSum(
+    parallelMatrix([
+      [1, 2],
+      [3, 4],
+    ])
+  );
+} finally {
+  await terminateParallelMatrix();
+}
+result; // => 10
 ```
 
 ## See Also

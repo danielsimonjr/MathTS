@@ -33,7 +33,7 @@ True when f grows strictly slower than g at a point, f = o(g).
 AsymptoticLess('log(x)', 'x^0.01', 'x'); // => true
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 AsymptoticLess('x', 'x^2', 'x'); // => true

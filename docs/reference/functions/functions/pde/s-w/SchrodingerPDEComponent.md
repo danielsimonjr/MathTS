@@ -21,7 +21,7 @@ Wolfram-style Schrödinger component `H ψ` with `H = -ħ²/(2m) ∇² + V`.
 
 ## Details
 
-- `SchrodingerPDEComponent(vars, pars?)` builds a frozen `PDEComponentDescriptor` with `kind: 'SchrodingerPDEComponent'`.
+- `SchrodingerPDEComponent(vars, pars?)` builds a `PDEComponentDescriptor` with `kind: 'SchrodingerPDEComponent'`.
 - Parameters: `ReducedPlanckConstant` (default `1`, natural units), `PlanckConstant` (`h = 2π ħ`, an alternative), `Mass` (default `1`, or one effective mass per axis) and `SchrodingerPotential` `V` (default `0`).
 - Without a time variable the descriptor is one real equation with `d = 1`, so [`solvepdeeig`](solvepdeeig.md) returns the energies of `H ψ = E ψ`; with a time variable it is `i ħ ∂ψ/∂t = H ψ` as two real equations for `ψ = u₁ + i u₂`.
 

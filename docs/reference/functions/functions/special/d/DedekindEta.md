@@ -25,6 +25,8 @@ Dedekind eta function `eta(tau)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 DedekindEta(new Complex(0, 1)).re; // => 0.7682254223260567
 DedekindEta(new Complex(0, 1)).im; // => 0

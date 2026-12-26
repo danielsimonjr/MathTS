@@ -23,10 +23,6 @@ Integer power of a sparse square matrix.
 
 - `sparseMatrixPower(A, power)` computes `A^power` by binary squaring over sparse products; `power = 0` gives the identity and a negative power inverts first through `sparseInv`. The power must be an integer.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

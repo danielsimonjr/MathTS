@@ -21,7 +21,7 @@ Noncentral t quantile: `nctinv(p, nu, delta)`.
 
 ## Details
 
-- `delta` is the non-centrality.
+- The degrees of freedom `nu` must be positive. The noncentrality `delta` can have either sign. At `delta = 0` the median is zero by symmetry.
 
 ## Examples
 
@@ -29,6 +29,14 @@ Noncentral t quantile: `nctinv(p, nu, delta)`.
 
 ```ts
 nctinv(0.9, 5, 2); // => 4.301284511277611
+```
+
+### Properties and Relations
+
+A central t law has equal probability on either side of zero.
+
+```ts
+nctinv(0.5, 10, 0); // => 0
 ```
 
 ## See Also

@@ -33,7 +33,7 @@ Conjugate of a quaternion `[w, x, y, z]`: negates the vector part.
 quaternionConjugate([0.5, 0.5, 0.5, 0.5]); // => [0.5, -0.5, -0.5, -0.5]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const q = quaternionNormalize([1, 2, 3, 4]);

@@ -31,9 +31,11 @@ Filter with cascaded second-order sections.
 
 ### Basic Examples
 
+With one pole at 0.5 the response to a unit impulse halves at each step.
+
 ```ts
-const s = zpk2sos([1], [-0.5, -0.6], 1);
-sosfilt(s, [1, 2, 3]).length; // => 3
+const section = [[1, 0, 0, 1, -0.5, 0]];
+sosfilt(section, [1, 0, 0, 0]); // => [1, 0.5, 0.25, 0.125]
 ```
 
 ## See Also

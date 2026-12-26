@@ -1792,6 +1792,10 @@ test('complete usage resolves emitted overloads and runtime declarations without
 test('complete usage restores the public typed overloads and the bundled assembly interface', () => {
   const context = buildContext(loadInventory());
   const lines = (name) => usageLines(context.functions.find((r) => r.name === name));
+  deepEqual(lines('size'), ['size(x: unknown): number[]']);
+  ok(lines('trace').includes('trace(Array)'));
+  ok(lines('trace').every((line) => !line.includes('signatures:')));
+  ok(lines('sort').includes('sort(Array, function)'));
   ok(lines('add').length > 8);
   ok(lines('add').includes('add(a: Dual, b: Dual): Dual'));
   ok(lines('MovingMap')[0].length > 240);

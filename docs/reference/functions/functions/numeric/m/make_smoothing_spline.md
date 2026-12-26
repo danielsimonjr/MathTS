@@ -36,4 +36,4 @@ make_smoothing_spline([0, 1, 2, 3, 4], [0, 1, 4, 9, 16]).c.at(-1); // => 15.9999
 
 ## See Also
 
-[`make_interp_spline`](make_interp_spline.md) interpolates, [`csaps`](../c-1/csaps.md) takes an explicit parameter, and [`spaps`(../s-2/spaps.md) targets a residual.
+[`make_interp_spline`](make_interp_spline.md) interpolates, [`csaps`](../c-1/csaps.md) takes an explicit parameter, and [`spaps`](../s-2/spaps.md) targets a residual.

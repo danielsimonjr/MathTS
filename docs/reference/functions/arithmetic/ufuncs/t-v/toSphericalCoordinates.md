@@ -43,7 +43,7 @@ toSphericalCoordinates([
 ]); // => [[1, 1.5707963267948966, 0], [1, 1.5707963267948966, 1.5707963267948966]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 toSphericalCoordinates([0, 0, 0]); // => [0, 0, 0]

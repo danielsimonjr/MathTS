@@ -21,9 +21,11 @@ Jacobi elliptic function `nc(u, m) = 1 / cn(u, m)`.
 
 ## Details
 
-- MATLAB `jacobiNC`. `+-Infinity` at the poles where `cn = 0`.
+- The parameter is `m = k²` for modulus `k`. Poles occur at the zeros of `cn`. At `m = 0` this reciprocal equals `1 / cos(u)`.
 
 ## Examples
+
+### Basic Examples
 
 ```ts
 jacobiNC(0.5, 0.3); // => 1.1358360709355895

@@ -25,6 +25,8 @@ Chebyshev polynomial of the second kind `U_n` as a `Poly1d`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 chebyu(3).coeffs; // => [8, 0, -4, 0]
 ```

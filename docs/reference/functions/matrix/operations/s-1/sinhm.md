@@ -24,10 +24,6 @@ Matrix hyperbolic sine, `sinh(A)`.
 
 - `sinhm(A)` computes the matrix function `sinh(A) = (exp(A) - exp(-A))/2` through the real form (like [`coshm`](../c-2/coshm.md)), real or complex.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

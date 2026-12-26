@@ -17,22 +17,34 @@ odeEvent(specOrFn: OdeEventOptions | ((t: number, y: number[]) => number), opts?
 **See Also:** [`evaluationMonitor`](../e/evaluationMonitor.md) · [`odeDelay`](odeDelay.md) · [`odeJacobian`](odeJacobian.md) · [`odeMassMatrix`](odeMassMatrix.md)
 <!-- END GENERATED -->
 
-Normalize an ODE event descriptor (MATLAB `odeEvent`).
+Build a zero-crossing event for an initial value solver.
 
 ## Details
 
-- `odeEvent(specOrFn, opts?)` normalizes an event for the IVP solvers' `options.events`: a function `(t, y) => number` with the overrides `{ terminal, direction, response, callback }`, or the MATLAB options-object form `{ EventFcn, Direction, Response, CallbackFcn }`.
-- The normalized spec fixes `terminal` (default `false`), the crossing `direction` (`0` both, `+1` rising, `-1` falling) and the `response` (`'proceed'`, `'halt'`, ...); a multi-output `EventFcn` yields an array of specs.
+- Pass `odeEvent(fn, options)` to the solver’s `events` option. The function `fn(t, y)` returns a scalar that changes sign at the desired event.
+- `direction` selects rising crossings (`1`), falling crossings (`-1`), or both (`0`, the default). The object form also accepts `EventFcn`, `Direction`, `Response` and `CallbackFcn`.
+- The default response is `'proceed'`. A response of `'stop'` marks the event as terminal.
 
 ## Examples
 
 ### Basic Examples
 
-A non-terminating both-directions crossing count:
+```ts
+const crossing = odeEvent((t, y) => y[0] - 2);
+crossing.event(0, [2]); // => 0
+crossing.direction; // => 0
+crossing.terminal; // => false
+crossing.response; // => 'proceed'
+```
+
+### Options
+
+Stop when a falling object reaches the ground.
 
 ```ts
-odeEvent((t, y) => y[0] - 2, 'both');
-// => { terminal: false, direction: 0, response: 'proceed' }
+const ground = odeEvent((t, y) => y[0], { direction: -1, response: 'stop' });
+ground.direction; // => -1
+ground.terminal; // => true
 ```
 
 ## See Also

@@ -18,13 +18,14 @@ fitlm(data: LinearModelTabularData, formula: string, opts?: FitLmOptions): Linea
 **See Also:** [`linhyptest`](../l/linhyptest.md)
 <!-- END GENERATED -->
 
-MATLAB-style multiple linear regression model object.
+Fits a linear regression and returns estimates, diagnostics and prediction methods.
 
 ## Details
 
 - `fitlm(xOrTable, yOrFormula, opts?)` fits `y` against the predictor columns (or a tabular dataset against a `formula` string) and returns the `LinearModelClass` with the fitted statistics: `coefficients` (an entry per term: `name`, `estimate`, `se`, `tStat`, `pValue`), `r2`, `adjR2`, `sse`, `mse`, `rmse`, `fStat`, `fPValue`, `anova`, `fitted`, `residuals`, `leverage`, `cooksDistance`, `aic`, `bic`, `logLikelihood` and `NumObservations`-style camelCase fields (`numObservations`).
 - The tabular route takes `data` with column names and a `formula` string naming the response and predictors; the flat route takes an `n x d` matrix plus a response vector.
-- Options follow `FitLmOptions` (model formula pieces, intercept inclusion, and so on).
+- An intercept is included by default. Set `intercept: false` for a fit through the origin, or remove the intercept with `- 1` in a formula.
+- `predict(xNew)` takes new observations in the same predictor order and returns one fitted response per row. Leave the intercept column out of `xNew`.
 
 ## Examples
 
@@ -34,6 +35,15 @@ MATLAB-style multiple linear regression model object.
 const m = fitlm([1, 2, 3, 4, 5], [2.1, 4, 5.9, 8.2, 9.8]);
 Math.round(m.coefficients[1].estimate * 1e12) / 1e12; // => 1.96
 m.r2; // => 0.9978181818181818
+```
+
+### Applications
+
+Estimate the response at two intermediate settings of one predictor. Each row of the prediction matrix contains just that setting.
+
+```ts
+const model = fitlm([1, 2, 3, 4, 5], [2.1, 4, 5.9, 8.2, 9.8]);
+model.predict([[1.5], [3.5]]); // => [3.06, 6.98]
 ```
 
 ## See Also

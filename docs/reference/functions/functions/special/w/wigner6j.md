@@ -25,6 +25,8 @@ Wigner 6j symbol `{j1 j2 j3; j4 j5 j6}` by the Racah formula.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 wigner6j(1, 1, 1, 1, 1, 1); // => 0.16666666666666666
 ```

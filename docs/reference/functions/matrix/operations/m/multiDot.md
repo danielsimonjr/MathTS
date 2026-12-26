@@ -24,10 +24,6 @@ Multiply a chain of matrices with the optimal bracketing.
 - `multiDot(arrays)` multiplies 2-D factors (the first and last may be vectors) left to right in the order the classic dynamic-programming bracketing found cheapest — NumPy `multi_dot` semantics.
 - The chain must be dimensionally consistent; at least two arrays are required.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

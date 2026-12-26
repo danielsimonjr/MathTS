@@ -40,6 +40,14 @@ fromDigits([1, 3, 46, 40], mixedRadix([24, 60, 60])); // => 100000
 mixedRadix([10, 10]).toDigits(1234); // => [12, 3, 4]
 ```
 
+### Applications
+
+Split a total number of inches into feet and leftover inches.
+
+```ts
+mixedRadix([12]).toDigits(77); // => [6, 5]
+```
+
 ## See Also
 
 [`fromDigits`](../f-h/fromDigits.md) for reconstructing a value and [`numberDecompose`](numberDecompose.md) for a related basis decomposition.

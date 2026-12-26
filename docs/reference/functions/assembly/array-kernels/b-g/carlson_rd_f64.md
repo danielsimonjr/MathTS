@@ -21,8 +21,8 @@ Carlson symmetric integral `RD` over arrays.
 
 ## Details
 
-- `carlson_rd_f64(xs, ys, zs)` returns a fresh `Float64Array` with `RD(x, y, z)` for each triple, the symmetric form with one doubled argument, computed by the duplication theorem with the additive `c_k²` sum of the file header.
-- A negative argument gives `NaN`.
+- `carlson_rd_f64(xs, ys, zs)` evaluates `RD(x, y, z) = RJ(x, y, z, z)` at matching indices. Supply arrays of equal length.
+- Each result goes into a fresh `Float64Array`. An entry is `NaN` if `x` or `y` is negative, both are zero, or `z <= 0`.
 
 ## Examples
 

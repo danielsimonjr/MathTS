@@ -38,6 +38,15 @@ const z = wasm.complexFromPolar(1, Math.PI);
 wasm.complex_to_polar(z); // => [1, 3.141592653589793]
 ```
 
+### Properties and Relations
+
+A negative radius places the point on the opposite ray. Converting back gives a positive magnitude and the principal angle.
+
+```ts
+const z = wasm.complexFromPolar(-2, Math.PI / 2);
+wasm.complex_to_polar(z); // => [2, -1.5707963267948966]
+```
+
 ## See Also
 
 [complex_to_polar](../../ops/c-4/complex_to_polar.md) inverts it, and [complex_from_real](../../ops/c-3/complex_from_real.md) and [complex_from_imag](../../ops/c-3/complex_from_imag.md) build the axis values.

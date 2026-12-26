@@ -21,9 +21,9 @@ Wolfram-style wave component `∂²u/∂t² + γ ∂u/∂t - ∇·(c² ∇u) - f
 
 ## Details
 
-- `WavePDEComponent(vars, pars?)` builds a frozen `PDEComponentDescriptor` with `kind: 'WavePDEComponent'`; `vars` must name a time variable — a purely spatial `vars` throws `WavePDEComponent: vars must name a time variable`.
+- `WavePDEComponent(vars, pars?)` builds a `PDEComponentDescriptor` with `kind: 'WavePDEComponent'`; `vars` must name a time variable — a purely spatial `vars` throws `WavePDEComponent: vars must name a time variable`.
 - Parameters: `WavePropagationSpeed` (default `1`), `DampingCoefficient` `γ` (default `0`) and `WaveSource` `f` (default `0`).
-- The terms are the second-time derivative, the diffusion form of the speed, and the source.
+- The diffusion coefficient is the square of the speed. Nonzero damping adds a first time derivative, and a nonzero source adds a source term.
 
 ## Examples
 
@@ -32,16 +32,19 @@ Wolfram-style wave component `∂²u/∂t² + γ ∂u/∂t - ∇·(c² ∇u) - f
 ```ts
 const d = WavePDEComponent(['u', ['x', 'y'], 't'], { WavePropagationSpeed: 2 });
 d.kind; // => 'WavePDEComponent'
+d.toCoefficients().c; // => 4
 ```
 
 ### Possible Issues
 
 ```ts
+let rejected = false;
 try {
   WavePDEComponent(['u', ['x', 'y']]);
 } catch (e) {
-  e instanceof RangeError; // => true
+  rejected = e instanceof TypeError;
 }
+rejected; // => true
 ```
 
 ## See Also

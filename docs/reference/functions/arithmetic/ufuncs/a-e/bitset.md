@@ -46,7 +46,7 @@ bitset(13, 3, 0); // => 9
 bitset([9, 8], [3, 1]); // => [13, 9]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 bitset(9n, 3n); // => 13n

@@ -34,7 +34,7 @@ stirlingS1(5, 2); // => -50
 stirlingS1(4, 2); // => 11
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 stirlingS1(0, 0); // => 1

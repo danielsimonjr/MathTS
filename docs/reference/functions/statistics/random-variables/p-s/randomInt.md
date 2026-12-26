@@ -25,7 +25,7 @@ Uniform random integers from the shared seeded generator.
 
 ## Details
 
-- Signatures: `randomInt()` is 0 or 1, `randomInt(max)` in [0, max), `randomInt(min, max)` in [min, max); `max` must be an integer at least 1 and `max > min`.
+- `randomInt()` gives 0 or 1. A single positive integer `max` sets the range `[0, max)`. With two integer arguments, the range is `[min, max)` with `min < max`.
 - Bigint intervals draw whole words of the native generator, and a size argument fills an array or matrix: `randomInt([2, 2], max)`.
 
 ## Examples
@@ -38,6 +38,14 @@ seedProbabilityRng(1);
 randomInt([2, 2], 10); // => [[2, 5], [5, 7]]
 ```
 
+### Scope
+
+Both bounds can be negative. Here only −3 is eligible because the upper endpoint is excluded.
+
+```ts
+randomInt(-3, -2); // => -3
+```
+
 ## See Also
 
-[`random`](random.md) draws real numbers, [`randperm`](../../random-generators/d-r/randperm.md) permutates instead of drawing, and [`seedProbabilityRng`](seedProbabilityRng.md) re-seeds.
+[`random`](random.md) draws real numbers, [`randperm`](../../random-generators/d-r/randperm.md) shuffles a range without replacement, and [`seedProbabilityRng`](seedProbabilityRng.md) re-seeds.

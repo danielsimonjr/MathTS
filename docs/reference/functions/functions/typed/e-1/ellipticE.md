@@ -28,7 +28,7 @@ Complete elliptic integral of the second kind `E(m)`.
 
 ## Details
 
-- `m` — Parameter; `ellipticE(m) = E(pi/2, m)`.
+- For modulus `k` the parameter is `m = k²`. The complete integral uses the upper amplitude `π/2` in the incomplete integral of the second kind.
 
 ## Examples
 

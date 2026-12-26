@@ -17,7 +17,7 @@ paddata(a: ArrayManipulationInput, m: number | readonly number[] | NumericTypedA
 **See Also:** [`pad`](pad.md) · [`resizeArray`](../r-1/resizeArray.md) · [`trimZeros`](../t-2/trimZeros.md) · [`trimdata`](../t-2/trimdata.md)
 <!-- END GENERATED -->
 
-Grow an array to a target length with MATLAB [`paddata`](paddata.md) semantics, filling with zeros by default.
+Grow an array to a target length with MATLAB `paddata` semantics, filling with zeros by default.
 
 ## Details
 

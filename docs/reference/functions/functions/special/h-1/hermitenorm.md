@@ -25,6 +25,8 @@ Probabilist's Hermite polynomial `He_n` as a `Poly1d`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 hermitenorm(3).coeffs; // => [1, 0, -3, 0]
 ```

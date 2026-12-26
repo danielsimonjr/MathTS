@@ -21,7 +21,7 @@ Descriptor of the outward boundary unit normal `(nx, ny, ...)`.
 
 ## Details
 
-- `NeumannBoundaryUnitNormal(coordinates)` builds a frozen `PDEBoundaryNormalDescriptor` for boundary fluxes that depend on the direction, as in `NeumannValue[g n·∇u]` forms written with the normal components.
+- `NeumannBoundaryUnitNormal(coordinates)` builds a `PDEBoundaryNormalDescriptor` for boundary fluxes that depend on the direction, as in `NeumannValue[g n·∇u]` forms written with the normal components.
 - `coordinates` is two or three coordinate names; another length or a non-string entry throws.
 - [`SolidBoundaryLoadValue`](../s-w/SolidBoundaryLoadValue.md) uses this descriptor internally to assemble the traction per axis.
 

@@ -24,10 +24,6 @@ Condition number of a matrix in the 1-norm (largest and smallest column-sum rati
 - `cond1(A)` returns the matrix condition number in the 1-norm: the product of the 1-norms of `A` and `A⁻¹`, computed through its LU factors.
 - Square and finite input required; a singular or non-finite matrix returns `Infinity`, `NaN` for `NaN` entries.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

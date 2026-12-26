@@ -45,7 +45,7 @@ hypot(3, 4, 12); // => 13
 hypot([3, 4, 12]); // => 13
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 hypot(3, 4) === Math.hypot(3, 4); // => true

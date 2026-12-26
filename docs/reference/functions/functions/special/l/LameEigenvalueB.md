@@ -25,6 +25,8 @@ Eigenvalue `b_nu^j(m)` of the odd Lame function `Es_nu^j`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 LameEigenvalueB(1, 1, 0.5); // => 1.0000000000000002
 ```

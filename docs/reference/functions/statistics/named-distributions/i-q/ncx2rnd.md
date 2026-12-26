@@ -21,7 +21,7 @@ Noncentral chi-square random numbers: `ncx2rnd(nu, delta, ...size)`.
 
 ## Details
 
-- `delta` is the non-centrality.
+- For integer `nu` the draws represent a sum of squares of independent unit-variance normals. The noncentrality `delta` is the sum of their squared means. The resulting mean is `nu + delta`.
 
 ## Examples
 

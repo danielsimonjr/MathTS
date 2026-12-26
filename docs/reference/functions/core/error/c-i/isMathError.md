@@ -26,10 +26,6 @@ Test whether a value is an error of the MathTS error framework.
 - Every canonical error class holds the brand: `MathError`, `ArgumentsError`, `DimensionError`, `DomainError`, `IndexError`, `NumericError` and `ParseError`.
 - A plain `Error` fails the test, and so does a framework error whose `code` is not a catalog code.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples
@@ -39,7 +35,7 @@ const e = createIndexError(2, 0, 3);
 isMathError(e); // => true
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 isMathError(new Error('plain')); // => false

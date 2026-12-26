@@ -46,4 +46,4 @@ cg((x) => [4 * x[0] + x[1], x[0] + 3 * x[1]], [1, 2]).converged; // => true
 
 ## See Also
 
-[`minres`](../m/minres.md) drops the definiteness requirement, [`bicgstab`(../b-1/bicgstab.md) and [`gmres`](../g-h/gmres.md) handle nonsymmetric systems, and [`incompleteCholesky`(../i/incompleteCholesky.md) builds the `'ic'` preconditioner.
+[`minres`](../m/minres.md) drops the definiteness requirement, [`bicgstab`](../b-1/bicgstab.md) and [`gmres`](../g-h/gmres.md) handle nonsymmetric systems, and [`incompleteCholesky`](../i/incompleteCholesky.md) builds the `'ic'` preconditioner.

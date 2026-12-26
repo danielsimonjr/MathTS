@@ -22,7 +22,7 @@ The n-th largest element of a list (Wolfram `RankedMax`).
 ## Details
 
 - `n` is the rank, from `1` (the maximum) to the length. A negative `n` gives the `|n|`-th smallest element, so the two signs swap the two ends of the list.
-- The list must hold only numbers and be an array or a `Float64Array`; a NaN throws, and a rank outside `1..length` throws a `RangeError`.
+- The list must hold only numbers and be an array or a `Float64Array`; a NaN throws, and zero or a rank with magnitude above the list length throws a `RangeError`.
 - The selection is linear-time selection over a copy of the list, not a full sort.
 
 ## Examples
@@ -33,6 +33,16 @@ The n-th largest element of a list (Wolfram `RankedMax`).
 RankedMax([3, 1, 4, 1, 5], 2); // => 4
 RankedMax([3, 1, 4, 1, 5], 1); // => 5
 RankedMax([3, 1, 4, 1, 5], -1); // => 1
+```
+
+### Properties and Relations
+
+Each copy of a repeated value occupies a rank. Negating the rank in the companion function selects the same observation.
+
+```ts
+const scores = [9, 9, 4];
+RankedMax(scores, 2); // => 9
+RankedMin(scores, -2); // => 9
 ```
 
 ## See Also

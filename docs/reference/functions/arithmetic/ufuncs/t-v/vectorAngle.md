@@ -40,7 +40,7 @@ vectorAngle([1, 0], [-1, 0]); // => 3.141592653589793
 vectorAngle([1, 0, 0], [1, 1e-10, 0]); // => 1e-10
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 vectorAngle([1, 0], [1, 0]); // => 0

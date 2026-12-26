@@ -21,7 +21,8 @@ Create a `rows x cols` matrix of zeros.
 
 ## Details
 
-- A dense matrix of the requested shape with every entry `0`.
+- `parallelZeros(rows, cols)` synchronously allocates a dense matrix of the given size with every entry initialized to zero.
+- Both dimensions must be nonnegative integers. A zero dimension is valid and gives an empty matrix with the requested shape.
 
 ## Examples
 
@@ -29,6 +30,14 @@ Create a `rows x cols` matrix of zeros.
 
 ```ts
 parallelZeros(2, 2).toArray(); // => [[0, 0], [0, 0]]
+```
+
+### Scope
+
+An empty matrix can still retain its column count.
+
+```ts
+parallelMatrixSize(parallelZeros(0, 3)); // => [0, 3]
 ```
 
 ## See Also

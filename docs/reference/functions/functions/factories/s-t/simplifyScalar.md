@@ -21,7 +21,7 @@ Symbolically simplify a scalar tree without a string round trip.
 
 ## Details
 
-- `simplifyScalar(node)` takes a [`ScalarNode`](../m-r/nodeToScalar.md) of the scalar subset (`symbol`, `number`, `op`, `call`, `from`), folds the non-associative operators left, and sends the tree through `simplify`; the result converts back to a scalar tree.
+- `simplifyScalar(node)` takes a `ScalarNode` of the scalar subset (`symbol`, `number`, `op`, `call`, `from`), folds the non-associative operators left, and sends the tree through `simplify`; the result converts back to a scalar tree.
 - An optional options object passes through to `simplify` as its third argument, and a simplification that leaves the scalar subset throws `ScalarBuildError`.
 
 ## Examples

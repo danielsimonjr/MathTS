@@ -42,7 +42,7 @@ root.index; // => 2
 root.axis; // => 0
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 `nearestNeighbor` wraps build plus query in one call:
 

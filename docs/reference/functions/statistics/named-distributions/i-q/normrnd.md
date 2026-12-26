@@ -21,7 +21,7 @@ Normal random numbers `normrnd(mu, sigma, ...size)`.
 
 ## Details
 
-- `sigma = 0` gives `mu`; the sizes and the stream work as in `rand`.
+- The second parameter is a standard deviation. Setting `sigma = 0` gives the constant `mu`. Pass two trailing dimensions for a matrix of draws from the MATLAB stream.
 
 ## Examples
 

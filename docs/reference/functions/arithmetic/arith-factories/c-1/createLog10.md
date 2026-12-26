@@ -40,7 +40,7 @@ const log10 = createLog10({ typed, config: config(), Complex });
 log10([1, 100]); // => [0, 2]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const log10 = createLog10({ typed, config: config(), Complex });
