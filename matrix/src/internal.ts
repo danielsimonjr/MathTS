@@ -6,7 +6,15 @@ export * from './bridge/f64-kernels.js';
 export * from './bridge/matrix-bridge.js';
 export * from './bridge/sparse-adapter.js';
 export type * from './bridge/elementwise-types.js';
-export type { BridgeMatrix, BridgeMatrixValue as MatrixValue } from './bridge/bridge-matrix.js';
+export type {
+  BridgeMatrix,
+  BridgeMatrixValue as MatrixValue,
+  Matrix as PublicMatrix,
+  Complex as PublicComplex,
+  PolarCoordinates as PublicPolarCoordinates,
+  FormatOptions as PublicFormatOptions,
+  Index as PublicIndex,
+} from './bridge/bridge-matrix.js';
 export { createCtranspose } from './bridge/matrix-factories/ctranspose.js';
 export { createDet, unscaledDet } from './bridge/matrix-factories/det.js';
 export { determinantFromPivots } from './bridge/matrix-factories/determinant-scale.js';
