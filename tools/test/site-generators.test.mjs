@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { UNCATEGORIZED, parseReferenceIndex } from '../reference-index.mjs';
 import {
+  escapeHtml,
   listFunctionPages,
   pageHtmlPath,
   renderInline,
@@ -651,6 +652,28 @@ test('the site publishes only public function pages, category indexes and linked
     assert.ok(dedicated.size > 0);
     assert.deepEqual(new Set(rendered.filter((f) => f.includes('/exports/'))), dedicated);
     assert.equal(new Set([...dedicated].map((f) => f.toLowerCase())).size, dedicated.size);
+    // Check the descriptions against the actual page identity. Catch a misspelled
+    // key, an unused entry or a shared name hiding a package-specific definition.
+    const descriptions = JSON.parse(
+      readFileSync(join(REPO, 'tools/function-pages/export-descriptions.json'), 'utf8')
+    );
+    const used = new Set();
+    for (const file of dedicated) {
+      const html = readFileSync(join(root, file), 'utf8');
+      const name = html.match(/<h1>([^<]+)<\/h1>/)?.[1];
+      assert.ok(name, file);
+      const scoped = file.split('/')[0] + '/' + name;
+      const key = Object.hasOwn(descriptions, scoped) ? scoped : name;
+      if (!Object.hasOwn(descriptions, key)) continue; // Embedded help and dependency bundles.
+      const text = descriptions[key];
+      assert.ok(typeof text === 'string' && text.trim(), key);
+      assert.ok(html.includes(`<p>${escapeHtml(text)}</p>`), file);
+      used.add(key);
+    }
+    assert.deepEqual(
+      Object.keys(descriptions).filter((key) => !used.has(key)),
+      []
+    );
     const renderedSet = new Set(
       rendered.filter((f) => !dedicated.has(f)).map((f) => f.replace(/\.html$/, '.md'))
     );
