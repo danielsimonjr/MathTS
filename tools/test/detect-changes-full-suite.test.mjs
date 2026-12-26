@@ -17,8 +17,10 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { parse } from 'yaml';
 import { isNonCodeChange, isToolsTrackPath } from '../ci/classify-pr-changes.mjs';
 
 const action = readFileSync(
@@ -91,6 +93,29 @@ test('the full-suite regex still forces the full suite for every code path', () 
     assert.equal(regex.test(path), true, path);
   }
 });
+
+test(
+  'an early lockfile match in a large diff runs the full suite under pipefail',
+  { skip: process.platform === 'win32' },
+  () => {
+    const tier = parse(action).runs.steps.find((step) => step.id === 'tier');
+    // Replace git diff with stdin and run the real step with the GitHub Bash flags.
+    const result = spawnSync('bash', ['-eo', 'pipefail', '-c', 'git() { cat; }\n' + tier.run], {
+      encoding: 'utf8',
+      input: 'bun.lock\n' + 'docs/reference/functions/example.md\n'.repeat(32768),
+      env: {
+        ...process.env,
+        EVENT_NAME: 'pull_request',
+        HEAD_REF: 'refactor/functions',
+        RELEASE_BRANCH: 'changeset-release/main',
+        FULL_SUITE_PATHS: fullSuiteRegex().source,
+        GITHUB_OUTPUT: '/dev/null',
+      },
+    });
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /full_suite=true/, result.stderr);
+  }
+);
 
 test('documentation paths never force the full suite through the regex', () => {
   const regex = fullSuiteRegex();
