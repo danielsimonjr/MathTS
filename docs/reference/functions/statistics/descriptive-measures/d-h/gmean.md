@@ -14,7 +14,7 @@
 gmean(x: Vec | VectorMatrix): number
 ```
 
-**See Also:** [`describe`](describe.md) · [`histogram`](histogram.md) · [`hmean`](hmean.md) · [`iqr`](../i-l/iqr.md) · [`kendallTau`](../i-l/kendallTau.md) · [`ptp`](../p-r/ptp.md) · [`sem`](../s/sem.md) · [`spearman`](../s/spearman.md)
+**See Also:** [`_kendallTauCore`](../_-c/_kendallTauCore.md) · [`describe`](describe.md) · [`histogram`](histogram.md) · [`hmean`](hmean.md) · [`iqr`](../i-l/iqr.md) · [`kendallTau`](../i-l/kendallTau.md) · [`ptp`](../p-r/ptp.md) · [`sem`](../s/sem.md)
 <!-- END GENERATED -->
 
 Geometric mean of a sample, computed as `exp(mean(log x))`.

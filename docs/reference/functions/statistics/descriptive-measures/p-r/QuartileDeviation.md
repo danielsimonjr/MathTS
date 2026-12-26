@@ -14,7 +14,7 @@
 QuartileDeviation(input: NumericSeq | Distribution, paramsOrOpts?: P2WolframQuantileParams | QuartileMetricOptions): number
 ```
 
-**See Also:** [`ContraharmonicMean`](../a-c/ContraharmonicMean.md) · [`FactorialMoment`](../d-h/FactorialMoment.md) · [`MomentEvaluate`](../m-o/MomentEvaluate.md) · [`PowerSymmetricPolynomial`](PowerSymmetricPolynomial.md) · [`QnDispersion`](QnDispersion.md) · [`QuartileSkewness`](QuartileSkewness.md) · [`SnDispersion`](../s/SnDispersion.md) · [`cumfreq`](../a-c/cumfreq.md)
+**See Also:** [`ContraharmonicMean`](../_-c/ContraharmonicMean.md) · [`FactorialMoment`](../d-h/FactorialMoment.md) · [`MomentEvaluate`](../m-o/MomentEvaluate.md) · [`PowerSymmetricPolynomial`](PowerSymmetricPolynomial.md) · [`QnDispersion`](QnDispersion.md) · [`QuartileSkewness`](QuartileSkewness.md) · [`SnDispersion`](../s/SnDispersion.md) · [`cumfreq`](../_-c/cumfreq.md)
 <!-- END GENERATED -->
 
 Semi-interquartile range of a sample: `(Q₃ − Q₁)/2` (Wolfram `QuartileDeviation` parity).

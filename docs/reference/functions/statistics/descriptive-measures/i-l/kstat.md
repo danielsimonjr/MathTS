@@ -14,7 +14,7 @@
 kstat(data: NumericSeq, n?: number): number
 ```
 
-**See Also:** [`ContraharmonicMean`](../a-c/ContraharmonicMean.md) · [`FactorialMoment`](../d-h/FactorialMoment.md) · [`MomentEvaluate`](../m-o/MomentEvaluate.md) · [`PowerSymmetricPolynomial`](../p-r/PowerSymmetricPolynomial.md) · [`QnDispersion`](../p-r/QnDispersion.md) · [`QuartileDeviation`](../p-r/QuartileDeviation.md) · [`QuartileSkewness`](../p-r/QuartileSkewness.md) · [`SnDispersion`](../s/SnDispersion.md)
+**See Also:** [`ContraharmonicMean`](../_-c/ContraharmonicMean.md) · [`FactorialMoment`](../d-h/FactorialMoment.md) · [`MomentEvaluate`](../m-o/MomentEvaluate.md) · [`PowerSymmetricPolynomial`](../p-r/PowerSymmetricPolynomial.md) · [`QnDispersion`](../p-r/QnDispersion.md) · [`QuartileDeviation`](../p-r/QuartileDeviation.md) · [`QuartileSkewness`](../p-r/QuartileSkewness.md) · [`SnDispersion`](../s/SnDispersion.md)
 <!-- END GENERATED -->
 
 Unbiased n-th k-statistic — the unbiased cumulant estimator — for orders 1 to 4 (`scipy.stats.kstat` parity).
@@ -37,4 +37,4 @@ kstat([1, 2, 3, 4, 5], 4); // => -7.5
 
 ## See Also
 
-[`kstatvar`](kstatvar.md) estimates the variance of a k-statistic, and [`Cumulant`](../a-c/Cumulant.md) the plain sample cumulants.
+[`kstatvar`](kstatvar.md) estimates the variance of a k-statistic, and [`Cumulant`](../_-c/Cumulant.md) the plain sample cumulants.

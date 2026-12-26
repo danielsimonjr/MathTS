@@ -5,7 +5,7 @@
  * `renderFactsBlock`), the multi-category `buildContext`, and the invariant that the
  * committed pages are in sync with the inventory (`checkPages` returns nothing to fix).
  */
-import { readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
@@ -19,9 +19,12 @@ import {
   PACKAGE_ROOT_PAGED_CATEGORIES,
   buildContext,
   bucketFunctions,
+  buildProseCarryIndex,
   checkPages,
+  collectProse,
   CREATE_FACTORY_EXCLUDED_CATEGORIES,
   fileStems,
+  pagePairIndex,
   loadInventory,
   loadPackageRootPagedNames,
   loadPublicApiNames,
@@ -31,6 +34,7 @@ import {
   simplifyType,
   surfacesLine,
   usageLines,
+  writePage,
 } from './generate-function-pages.mjs';
 
 /** The repository root (two levels above this test file). */
@@ -106,12 +110,16 @@ const EXPECTED_PER_CATEGORY = {
   'matrix/bridge': 8,
   'matrix/(root)': 43,
   'matrix/backends': 14,
-  'expression/scalar-tree': 11,
+  'expression/scalar-tree': 25,
+  'expression/compiler': 1,
+  'expression/evaluator': 4,
+  'expression/node': 12,
+  'expression/worksheet': 1,
   'arithmetic/ufuncs': 73,
   'arithmetic/arith-dispatch': 55,
   'arithmetic/arith-factories': 29,
   'trigonometry/trig-factories': 19,
-  'statistics/descriptive-measures': 148,
+  'statistics/descriptive-measures': 152,
   'statistics/distribution-functions': 120,
   'functions/scalar': 81,
   'functions/pde': 114,
@@ -161,6 +169,8 @@ const EXPECTED_PER_CATEGORY = {
   'gpu/(root)': 21,
   'autograd/(root)': 5,
   'packages/typed-function/(root)': 19,
+  'statistics/(root)': 22,
+  'parallel/workerpool': 24,
   'assembly/(root)': 10,
   'assembly/ops': 213,
   'assembly/array-kernels': 57,
@@ -171,6 +181,9 @@ const EXPECTED_PER_CATEGORY = {
   'statistics/stochastic-processes': 103,
   'statistics/statistical-inference': 68,
   'statistics/spatial-clustering': 61,
+  'parallel/(root)': 1,
+  'parallel/operations': 40,
+  'parallel/strategies': 9,
 };
 
 test('selectedFunctions covers every category with the committed inventory counts', () => {
@@ -187,6 +200,8 @@ test('selectedFunctions covers every category with the committed inventory count
     functions.length,
     Object.values(EXPECTED_PER_CATEGORY).reduce((a, b) => a + b, 0)
   );
+  // A wave-3-to-6 page carried the functions-export surface; a wave-7 kernels page carries
+  // only the package-root surface of a pair in PACKAGE_ROOT_PAGED_CATEGORIES.
   ok(
     functions.every(
       (r) =>
@@ -250,11 +265,36 @@ test('selectedFunctions excludes every non-public name of a wave-6 statistics ca
       `${name} stays selected`
     );
   }
-  // The `(root)` pseudo-category selects nothing: every record of it is a create*
-  // DI factory that the api index excludes.
+  // The `(root)` pseudo-category selects nothing but the wave-7 kernels names: every other
+  // record of it is a `create*` DI factory that the api index excludes. The kernels names
+  // are the package-root records the `@danielsimonjr/mathts-statistics/kernels` subpath
+  // re-exports, listed in that section of API.md.
   deepEqual(
     statistics.filter((r) => r.category === '(root)').map((r) => r.name),
-    []
+    [
+      'assertNumpyQuantileMethod',
+      'assertQuantileParams',
+      'blendNumber',
+      'countNumberLeaves',
+      'exactOrder',
+      'flattenForStatistics',
+      'foldNumberLeaves',
+      'harrellDavisQuantile',
+      'isConstantArrayLike',
+      'orderedSquaredDeviations',
+      'orderStatistics',
+      'parseQuantileThirdArg',
+      'partitionSelectInPlace',
+      'productNumberLeaves',
+      'quantileOfSorted',
+      'quantileOfUnsorted',
+      'quantilePlan',
+      'quantilePlanFromParams',
+      'reduceExtreme',
+      'rejectMisusedIndexedSum',
+      'sumNumberLeaves',
+      'typedArrayPairToNumbers',
+    ].sort()
   );
 });
 
@@ -654,6 +694,14 @@ test('a package-root record is paged through the wave-7 package-root rule', () =
   const bridgeRecord = packageRootRecord({ name: 'bridgeOnly', pkg: 'matrix', cat: 'bridge' });
   deepEqual(selectedFunctions({ records: [bridgeRecord], aliases: [] }, apiNames, new Map()), []);
 
+  // A parallel package-root-only record with an unlisted name pages nothing, even inside a
+  // committed wave-7 parallel pair.
+  const parallelRecord = packageRootRecord({
+    name: 'parallelOnly',
+    pkg: 'parallel',
+    cat: 'workerpool',
+  });
+  deepEqual(selectedFunctions({ records: [parallelRecord], aliases: [] }, apiNames, new Map()), []);
   // `matrix/(root)` is a committed wave-7 pair: the listed and still-unlinked gates decide
   // inside it, without any set mutation.
   deepEqual(
@@ -686,8 +734,8 @@ test('a package-root record is paged through the wave-7 package-root rule', () =
 });
 
 test('a public-API-only category pages the functions-export surface only', () => {
-  // A wave-6 statistics pair keeps its authored functions-export catalog: a listed name that
-  // only the package root exports gets no page, and an unlisted functions export gets none.
+  // A pair outside the wave-7 package-root set keeps its authored functions-export catalog:
+  // a listed name that only the package root exports gets no page there.
   const rootOnly = makeRecord({
     name: 'cumsum',
     pkg: 'statistics',
@@ -702,14 +750,24 @@ test('a public-API-only category pages the functions-export surface only', () =>
     file: 's.ts',
   });
   const inventory = { records: [rootOnly, unlisted], aliases: [] };
-  const apiNames = new Map([['@danielsimonjr/mathts-statistics', new Set(['cumsum'])]]);
+  const apiNames = new Map([
+    ['@danielsimonjr/mathts-statistics', new Set(['cumsum'])],
+    ['@danielsimonjr/mathts-statistics/kernels', new Set(['cumsum'])],
+  ]);
   deepEqual(selectedFunctions(inventory, apiNames), []);
   // The set holds the 30 wave-6 statistics categories; the wave-7 package-root-only pairs
   // are the gpu package root, the five assembly pairs, the seven core pairs, the four
-  // matrix pairs, the three plot pairs, the autograd package root and the
-  // packages/typed-function package root.
+  // matrix pairs, the four parallel pairs of the parallel lane, the five expression pairs
+  // of the expression lane, the three plot pairs, the autograd package root, the
+  // packages/typed-function package root and the two statistics kernels pairs.
   equal(PUBLIC_API_ONLY_CATEGORIES.size, 30);
   for (const pair of PUBLIC_API_ONLY_CATEGORIES) ok(pair.startsWith('statistics/'), pair);
+  // Wave 7 pages the package-root surface through the package-root pairs (#3020): the
+  // `kernels` subpath sections of API.md list the two statistics pairs, and the gpu package
+  // ships no functions export, so the gpu/(root) pages are the public listing for it; the
+  // four parallel pairs page the package-root surface of this lane, and the four core pairs
+  // joined in the core lane; core/factory-substrate, core/numeric and core/types already
+  // sat in the list from their earlier waves.
   deepEqual([...PACKAGE_ROOT_PAGED_CATEGORIES].sort(), [
     'assembly/(root)',
     'assembly/array-kernels',
@@ -724,15 +782,26 @@ test('a public-API-only category pages the functions-export surface only', () =>
     'core/numeric',
     'core/typed-function',
     'core/types',
+    'expression/compiler',
+    'expression/evaluator',
+    'expression/node',
+    'expression/scalar-tree',
+    'expression/worksheet',
     'gpu/(root)',
     'matrix/(root)',
     'matrix/backends',
     'matrix/operations',
     'matrix/types',
     'packages/typed-function/(root)',
+    'parallel/(root)',
+    'parallel/operations',
+    'parallel/strategies',
+    'parallel/workerpool',
     'plot/charts',
     'plot/render',
     'plot/three',
+    'statistics/(root)',
+    'statistics/descriptive-measures',
   ]);
 });
 
@@ -821,6 +890,104 @@ test('a package-root pair skips a name a functions-export surface of another pai
   deepEqual(
     selectedFunctions(inventory, apiNames, new Map()).map((r) => r.name),
     ['isEven', 'isOdd', 'typed']
+  );
+});
+
+test('a name a documented subpath section lists pages a package-root record', () => {
+  const record = packageRootRecord({ name: 'blendNumber', pkg: 'statistics', cat: '(root)' });
+  const inventory = { records: [record], aliases: [] };
+  // Only the `kernels` subpath section lists the name: the base section does not.
+  const apiNames = new Map([
+    ['@danielsimonjr/mathts-statistics', new Set()],
+    ['@danielsimonjr/mathts-statistics/kernels', new Set(['blendNumber'])],
+  ]);
+  PACKAGE_ROOT_PAGED_CATEGORIES.add('statistics/(root)');
+  try {
+    deepEqual(
+      selectedFunctions(inventory, apiNames).map((r) => r.name),
+      ['blendNumber'],
+      'the subpath listing is public API of the package'
+    );
+    // A name no section of the package lists stays out.
+    const other = apiNames.get('@danielsimonjr/mathts-statistics/kernels');
+    other.delete('blendNumber');
+    deepEqual(
+      selectedFunctions(inventory, apiNames).map((r) => r.name),
+      [],
+      'the kernels section does not list it, so it pages nothing'
+    );
+    // A subpath of a DIFFERENT base package is never consulted.
+    const crossPackage = new Map([
+      ['@danielsimonjr/mathts-statistics', new Set()],
+      ['@danielsimonjr/mathts-functions/kernels-suffix', new Set(['blendNumber'])],
+    ]);
+    deepEqual(selectedFunctions(inventory, crossPackage), []);
+  } finally {
+    PACKAGE_ROOT_PAGED_CATEGORIES.delete('statistics/(root)');
+  }
+});
+
+test('listedForPackage consults the base section first and then its subpath sections', async () => {
+  const { listedForPackage } = await import('./generate-function-pages.mjs');
+  const apiNames = new Map([
+    ['@danielsimonjr/mathts-statistics', new Set(['quantile'])],
+    ['@danielsimonjr/mathts-statistics/kernels', new Set(['blendNumber'])],
+    // A heading of a different package that happens to extend the base name with a slash
+    // is never consulted (`@a/b` vs `@a/bc/sub`).
+    ['@danielsimonjr/mathts-statistics-extra/kernels', new Set(['blendNumber'])],
+  ]);
+  equal(listedForPackage('@danielsimonjr/mathts-statistics', 'quantile', apiNames), true);
+  equal(listedForPackage('@danielsimonjr/mathts-statistics', 'blendNumber', apiNames), true);
+  equal(listedForPackage('@danielsimonjr/mathts-statistics', 'absent', apiNames), false);
+  equal(listedForPackage('@danielsimonjr/mathts-statistics-extra', 'blendNumber', apiNames), true);
+});
+
+test('a package-root record is skipped when another package exports the same name', () => {
+  // The `evaluate` and `parse` shapes: the functions package exports both names with a
+  // functionsExport surface, so the public API index already links them; the
+  // expression/evaluator package-root records would be unlinked duplicates.
+  const rootOnly = (name, pkg, cat) => ({
+    ...makeRecord({ name, pkg, cat, file: `${pkg}/src/x.ts` }),
+    surfaces: { functionsExport: false, packageRoot: true },
+  });
+  const exported = makeRecord({ name: 'evaluate', pkg: 'functions', cat: 'support', file: 'f.ts' });
+  const inventory = {
+    records: [
+      rootOnly('evaluate', 'expression', 'evaluator'),
+      exported,
+      rootOnly('compile', 'expression', 'compiler'),
+    ],
+    aliases: [],
+  };
+  // The two pairs are committed members of the wave-7 set; the test needs no mutation.
+  ok(PACKAGE_ROOT_PAGED_CATEGORIES.has('expression/evaluator'));
+  ok(PACKAGE_ROOT_PAGED_CATEGORIES.has('expression/compiler'));
+  const selected = selectedFunctions(
+    inventory,
+    new Map([
+      ['@danielsimonjr/mathts-expression', new Set(['evaluate', 'compile'])],
+      ['@danielsimonjr/mathts-functions', new Set(['evaluate'])],
+    ])
+  );
+  // The functions-export record keeps its page; the package-root duplicate does not.
+  deepEqual(
+    selected.map((r) => `${r.package}/${r.name}`),
+    ['functions/evaluate', 'expression/compile']
+  );
+  // A functions-export record of a category no wave covers does not suppress the
+  // package-root record: only a covered (pageable) functions-export page does.
+  const uncovered = makeRecord({
+    name: 'compile',
+    pkg: 'uncovered',
+    cat: 'support',
+    file: 'u.ts',
+  });
+  deepEqual(
+    selectedFunctions(
+      { records: [rootOnly('compile', 'expression', 'compiler'), uncovered], aliases: [] },
+      new Map([['@danielsimonjr/mathts-expression', new Set(['compile'])]])
+    ).map((r) => `${r.package}/${r.name}`),
+    ['expression/compile']
   );
 });
 
@@ -1014,30 +1181,128 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
   // reads instead of the record's own package alone.
   const sectionNames = new Set(
     parseApiSections(readFileSync(join(REPO, 'docs/api/API.md'), 'utf8')).get(
-      '@danielsimonjr/mathts-statistics'
+      `@danielsimonjr/mathts-statistics`
     ) ?? []
   );
   for (const name of Object.values(reexportPaged).flat()) {
     equal(sectionNames.has(name), false, `${name} must not be listed in API.md's statistics root`);
   }
-  // The filter changes the selection only inside the public-only categories: a category
-  // outside the set keeps its wave-time coverage, so no page of an earlier wave turns stale.
+  // The filter changes the selection only inside the gate-bound categories: a category
+  // outside PUBLIC_API_ONLY_CATEGORIES keeps its wave-time coverage, so no page of an
+  // earlier wave turns stale. The four wave-7 kernels pages of descriptive-measures sit
+  // outside the set (the pair pages through PACKAGE_ROOT_PAGED_CATEGORIES only).
   const outside = selected.filter(
     (r) => !PUBLIC_API_ONLY_CATEGORIES.has(`${r.package}/${r.category}`)
   );
   // 4486 under the pre-stats-a CATEGORIES alone; typed (767), matrix/operations (286) and
   // the leftovers categories (143) sit outside the public-only set. The stats-a categories
-  // (366 pages) sit inside it, so they add nothing here; the wave-7 gpu merge (#3086) adds
+  // (366 pages) sit inside it, so they add nothing here; wave 7 adds the 32 package-root
+  // pages of the expression pairs outside the set, the wave-7 gpu merge (#3086) adds
   // gpu/(root)'s 18 package-root pages and core's 73, the matrix lane adds 85 (42
   // `matrix/(root)` + 14 `matrix/backends` + 27 `matrix/operations` + 2 `matrix/types`),
-  // the wave-7 plot pairs add 21, the typed-function package root adds 19 remaining pages
-  // (`create` and `typed` keep their core/typed-function pages, so 2 of its 21 stay there),
-  // wave 7 adds the 5 `autograd/(root)` pages outside the public-only set (the two-pass skips
-  // the autograd `derivative` and `jacobian` names, which the functions pages already page),
-  // and the two re-exported create* builders sit outside it. The AS package-root wave adds
-  // the 286 package-root pages of assembly outside the set:
-  // 4486 + 767 + 286 + 143 + 18 + 73 + 85 + 21 + 19 + 5 + 2 + 286 = 6191.
-  equal(outside.length, 6191);
+  // the parallel lane adds 74 (84 pages minus the 10 names an earlier selection already
+  // pages, the name-unique pass-2 skip), the wave-7 plot pairs add 21, the typed-function
+  // package root adds 19 remaining pages (`create` and `typed` keep their core/typed-function
+  // pages, so 2 of its 21 stay there), wave 7 adds the 5 `autograd/(root)` pages outside the
+  // public-only set (the two-pass skips the autograd `derivative` and `jacobian` names, which
+  // the functions pages already page), the two re-exported create* builders sit outside it,
+  // the AS package-root wave adds the 286 package-root pages of assembly outside the set, the
+  // expression lane adds the 32 package-root pages of its five pairs outside the set, and the
+  // statistics kernels lane adds the 4 kernels pages of `descriptive-measures` (the 22
+  // `statistics/(root)` records sit inside the public-only set):
+  // 4486 + 767 + 286 + 143 + 32 + 18 + 73 + 85 + 74 + 21 + 19 + 5 + 2 + 286 + 4 = 6301.
+  equal(outside.length, 6301);
+});
+
+test('selectedFunctions pages the 24 listed workerpool names and the two pool-lifecycle re-exports stay out', () => {
+  const inventory = loadInventory();
+  const all = selectedFunctions(inventory);
+  const workerpool = all.filter((r) => `${r.package}/${r.category}` === 'parallel/workerpool');
+  const names = workerpool.map((r) => r.name);
+  // The 24 function and type-guard names the wave-7 lane list records. The two
+  // pool-lifecycle names of the category have functions-export pages already (the
+  // arithmetic arith-dispatch records): the parallel package-root records page nothing.
+  const lane = [
+    'assertArrayData',
+    'canUseSharedMemory',
+    'canUseWasm',
+    'chunkPairTyped',
+    'chunkTyped',
+    'createSharedBuffer',
+    'createSharedFloat64Array',
+    'forEachMultiIndex',
+    'getCapabilities',
+    'getPoolStats',
+    'getWasmFeatures',
+    'initWorkerWasm',
+    'isSharedBuffer',
+    'isWorkerWasmAvailable',
+    'matmulSequential',
+    'resolveDefaultWorkerScript',
+    'tensordotRange',
+    'toArrayData',
+    'toFloat64Data',
+    'toInt32Data',
+    'transferArrayBuffer',
+    'transferFloat64',
+    'transferTypedArray',
+    'viteDepsWorkerFallback',
+  ];
+  deepEqual(names.slice().sort(), lane.slice().sort());
+});
+
+test('a package-root record whose name another covered package pages is skipped', () => {
+  // initializePool pages from arithmetic/arith-dispatch (functions export, covered wave 3),
+  // so the same-named parallel/workerpool package-root record adds no second page. The
+  // public name keeps linking the owner's page. The pair ships in
+  // PACKAGE_ROOT_PAGED_CATEGORIES, so this test mutates no set.
+  const owner = makeRecord({
+    name: 'initializePool',
+    pkg: 'arithmetic',
+    cat: 'arith-dispatch',
+    file: 'arithmetic/src/arith-dispatch/pool-lifecycle.ts',
+  });
+  const duplicate = {
+    ...packageRootRecord(),
+    name: 'initializePool',
+    package: 'parallel',
+    category: 'workerpool',
+  };
+  deepEqual(
+    selectedFunctions(
+      { records: [owner, duplicate], aliases: [] },
+      new Map([['@danielsimonjr/mathts-parallel', new Set(['initializePool'])]])
+    ).map((r) => `${r.package}/${r.name}`),
+    ['arithmetic/initializePool']
+  );
+  // The committed pages also gate the pair (main's pagePairIndex rule): the arithmetic
+  // arith-dispatch page of the name holds it without any owner record in the call.
+  const committedPairs = pagePairIndex();
+  ok(committedPairs.get('initializePool')?.has('arithmetic/arith-dispatch'), 'committed page');
+  deepEqual(
+    selectedFunctions({ records: [duplicate], aliases: [] }).map((r) => r.name),
+    []
+  );
+  // With no other pair holding the name, the functions-export owner decides, and without
+  // the owner the package-root record stays selected: the rule never removes the only
+  // page of a name.
+  const emptyPairs = new Map();
+  deepEqual(
+    selectedFunctions(
+      { records: [owner, duplicate], aliases: [] },
+      new Map([['@danielsimonjr/mathts-parallel', new Set(['initializePool'])]]),
+      emptyPairs
+    ).map((r) => `${r.package}/${r.name}`),
+    ['arithmetic/initializePool']
+  );
+  deepEqual(
+    selectedFunctions(
+      { records: [duplicate], aliases: [] },
+      new Map([['@danielsimonjr/mathts-parallel', new Set(['initializePool'])]]),
+      emptyPairs
+    ).map((r) => r.name),
+    ['initializePool']
+  );
 });
 
 test('resolveUnresolvedRecord resolves exactly the unresolved runtime functions', () => {
@@ -1113,6 +1378,152 @@ test('the wave-7 autograd pair pages only the names its API.md section lists', (
     selectedFunctions(withUnlisted, apiNames).filter((r) => r.name === 'notAnAutogradExport'),
     []
   );
+});
+
+/** The exact BEGIN/END marker texts the generator writes. */
+const BEGIN_MARK = '<!-- BEGIN GENERATED (tools/function-pages/generate-function-pages.mjs) -->';
+const END_MARK = '<!-- END GENERATED -->';
+
+/**
+ * Writes one marker-carrying page into a temp tree and returns its text.
+ *
+ * @param {string} root - The temp pages root.
+ * @param {string} bucket - The bucket folder, for example `a-c`.
+ * @param {string} name - The function name; also the H1.
+ * @returns {string} The page text written.
+ */
+function writeMarkerPage(root, bucket, name) {
+  const text = [
+    `# ${name}`,
+    '',
+    BEGIN_MARK,
+    '',
+    '**Package:** [`@danielsimonjr/mathts-statistics`](https://www.npmjs.com/package/@danielsimonjr/mathts-statistics)',
+    '',
+    '**Usage**',
+    '',
+    '```ts',
+    `${name}(x: number): number`,
+    '```',
+    END_MARK,
+    '',
+    '## Details',
+    '',
+    `- Hand-written prose of ${name}.`,
+  ].join('\n');
+  mkdirSync(join(root, 'statistics', 'descriptive-measures', bucket), { recursive: true });
+  writeFileSync(join(root, 'statistics', 'descriptive-measures', bucket, `${name}.md`), text);
+  return text;
+}
+
+/** A record of the descriptive-measures category, for the move tests. */
+function moveRecord(name) {
+  return makeRecord({
+    name,
+    pkg: 'statistics',
+    cat: 'descriptive-measures',
+    file: 'statistics/src/descriptive-measures/descriptive-extra.ts',
+  });
+}
+
+/**
+ * A minimal category context that pins an `a-c` to `_-c` bucket move for `bounds` and a
+ * same-bucket home for `freshFn`.
+ *
+ * @param {object[]} records - The category's records.
+ * @returns {object} The context {@link writePage} and {@link pruneMovedPages} need.
+ */
+function moveCtx(records) {
+  const catCtx = {
+    functions: records,
+    nameToDir: new Map([
+      ['bounds', '_-c'],
+      ['freshFn', '_-c'],
+    ]),
+    stemBy: new Map([
+      ['bounds', 'bounds'],
+      ['freshFn', 'freshFn'],
+    ]),
+    inventory: { records: [], aliases: [] },
+  };
+  return {
+    categories: ['statistics/descriptive-measures'],
+    contexts: new Map([['statistics/descriptive-measures', catCtx]]),
+    ...catCtx,
+  };
+}
+
+test('collectProse reads the prose around the markers and skips pages without both', () => {
+  const root = mkdtempSync(join(tmpdir(), 'funcpages-prose-'));
+  try {
+    writeMarkerPage(root, 'a-c', 'bounds');
+    writeFileSync(join(root, 'index.md'), '# index\n');
+    writeFileSync(join(root, 'statistics', 'descriptive-measures', 'a-c', 'plain.md'), '# plain\n');
+    const prose = collectProse(root);
+    equal(prose.size, 1, 'a marker-less page and an index page contribute no entry');
+    const entry = prose.get('statistics/descriptive-measures/bounds');
+    ok(entry !== undefined, 'the key is package/category/name from rel path and heading');
+    ok(entry.relPath.startsWith('statistics/descriptive-measures/a-c/'));
+    ok(entry.head === `# bounds\n\n`);
+    ok(entry.tail.includes('## Details') && entry.tail.includes('Hand-written prose of bounds.'));
+    ok(!entry.consumed);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('writePage carries hand-written prose across a bucket move and removes the stale page', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'funcpages-move-'));
+  try {
+    writeMarkerPage(root, 'a-c', 'bounds');
+    const index = buildProseCarryIndex(root);
+    const record = moveRecord('bounds');
+    const ctx = moveCtx([record]);
+    const { carriedFrom } = await writePage(record, ctx, { root, index });
+    const moved = readFileSync(
+      join(root, 'statistics', 'descriptive-measures', '_-c', 'bounds.md'),
+      'utf8'
+    );
+    ok(moved.startsWith('# bounds\n\n'));
+    ok(moved.includes(BEGIN_MARK) && moved.includes(END_MARK), 'the generated block is present');
+    ok(moved.includes('Hand-written prose of bounds.'), 'the prose survived the move');
+    ok(carriedFrom !== null, 'the move source is reported');
+    equal(
+      existsSync(join(root, 'statistics', 'descriptive-measures', 'a-c', 'bounds.md')),
+      false,
+      'the stale bucket file is deleted once the prose is carried'
+    );
+    ok(
+      existsSync(join(root, 'statistics', 'descriptive-measures', '_-c', 'bounds.md')),
+      'the new page stays'
+    );
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('a page with no carried prose is written fresh, and an unrelated move source is kept', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'funcpages-fresh-'));
+  try {
+    writeMarkerPage(root, 'a-c', 'bounds');
+    const index = buildProseCarryIndex(root);
+    const fresh = moveRecord('freshFn');
+    const ctx = moveCtx([fresh]);
+    const { carriedFrom } = await writePage(fresh, ctx, { root, index });
+    const page = readFileSync(
+      join(root, 'statistics', 'descriptive-measures', '_-c', 'freshFn.md'),
+      'utf8'
+    );
+    ok(page.startsWith('# freshFn\n\n'));
+    ok(!page.includes('Hand-written prose of bounds.'), 'no prose leaks across function names');
+    equal(carriedFrom, null, 'no carry is reported on a fresh page');
+    ok(
+      existsSync(join(root, 'statistics', 'descriptive-measures', 'a-c', 'bounds.md')),
+      'a move source whose prose was never carried is never removed'
+    );
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });
 
 test('writePage carries hand-written prose when a page moves between buckets', async () => {

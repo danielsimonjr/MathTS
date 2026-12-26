@@ -34,4 +34,4 @@ histcounts2([1, 9, 2, 1], [1, 1, 9, 9], 2).counts; // => [[1, 2], [1, 0]]
 
 ## See Also
 
-[`histcounts`](histcounts.md) is the 1-D form, and [`binned_statistic_2d`](../a-c/binned_statistic_2d.md) aggregates values per bin.
+[`histcounts`](histcounts.md) is the 1-D form, and [`binned_statistic_2d`](../_-c/binned_statistic_2d.md) aggregates values per bin.

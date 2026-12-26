@@ -15,7 +15,7 @@ normalize(x: NumericVec, method?: NormalizeMethod, methodArg?: NormalizeMethodAr
 normalize(x: readonly (readonly number[])[], method?: NormalizeMethod, methodArg?: NormalizeMethodArg | NormalizeOptions, opts?: NormalizeOptions): number[][]
 ```
 
-**See Also:** [`accumarray`](../a-c/accumarray.md) · [`discretize`](../d-h/discretize.md) · [`findgroups`](../d-h/findgroups.md) · [`groupcounts`](../d-h/groupcounts.md) · [`groupfilter`](../d-h/groupfilter.md) · [`groupsummary`](../d-h/groupsummary.md) · [`grouptransform`](../d-h/grouptransform.md) · [`splitapply`](../s/splitapply.md)
+**See Also:** [`accumarray`](../_-c/accumarray.md) · [`discretize`](../d-h/discretize.md) · [`findgroups`](../d-h/findgroups.md) · [`groupcounts`](../d-h/groupcounts.md) · [`groupfilter`](../d-h/groupfilter.md) · [`groupsummary`](../d-h/groupsummary.md) · [`grouptransform`](../d-h/grouptransform.md) · [`splitapply`](../s/splitapply.md)
 <!-- END GENERATED -->
 
 Normalize an array by a selected method (`normalize` parity).

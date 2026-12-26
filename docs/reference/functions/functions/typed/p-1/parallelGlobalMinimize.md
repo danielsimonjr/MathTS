@@ -40,7 +40,7 @@ Global minimization with multi-start Nelder-Mead restarts fanned across workers.
 
 ## Details
 
-- `f`, [`bounds`](../../../statistics/descriptive-measures/a-c/bounds.md) — Objective (self-contained closure) and box bounds.
+- `f`, [`bounds`](../../../statistics/descriptive-measures/_-c/bounds.md) — Objective (self-contained closure) and box bounds.
 - `opts` — `{ nHops, workerCount, seed }` plus minimize options.
 - Returns a `Promise<number[]>` for the best point.
 
