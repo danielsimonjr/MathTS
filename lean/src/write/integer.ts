@@ -1,6 +1,12 @@
 import { decodeValue, encodeValue, readCertificate, type LeanCertificate } from './certificate.js';
 
-type IntegerFunction = 'SmithDecomposition' | 'HermiteDecomposition' | 'smithNormalForm' | 'xgcd';
+type IntegerFunction =
+  | 'SmithDecomposition'
+  | 'HermiteDecomposition'
+  | 'smithNormalForm'
+  | 'xgcd'
+  | 'factorInteger'
+  | 'isPrime';
 type Matrix = bigint[][];
 
 function fields(value: unknown, keys: string[]): Record<string, unknown> {
@@ -49,23 +55,24 @@ function inverse(value: unknown) {
   return a.map((row, i) => row.map((_, j) => ((i + j) % 2 ? -d : d) * det(minor(a, j, i))));
 }
 
-/** Bind an exact call to integer inverse witnesses. The Smith wrapper needs the matching decomposition. */
+/**
+ * Bind an exact call to its witnesses. Supply the matching decomposition for the
+ * Smith wrapper, or a proper divisor for a negative primality result above one.
+ */
 export function integerCertificate(
   fn: IntegerFunction,
   args: readonly unknown[],
   result: unknown,
-  decomposition?: unknown
+  evidence?: unknown
 ): LeanCertificate {
   let data: unknown = {};
-  if (fn === 'HermiteDecomposition') {
+  if (fn === 'isPrime' && result === false && integer(args[0]) >= 2n) {
+    data = { divisor: integer(evidence) };
+  } else if (fn === 'HermiteDecomposition') {
     const { U } = fields(result, ['U', 'R']);
     data = { ui: inverse(U) };
   } else if (fn === 'SmithDecomposition' || fn === 'smithNormalForm') {
-    const { U, S, V } = fields(fn === 'SmithDecomposition' ? result : decomposition, [
-      'U',
-      'S',
-      'V',
-    ]);
+    const { U, S, V } = fields(fn === 'SmithDecomposition' ? result : evidence, ['U', 'S', 'V']);
     data = { ui: inverse(U), vi: inverse(V), ...(fn === 'smithNormalForm' ? { U, S, V } : {}) };
   }
   const certificate: LeanCertificate = {
@@ -84,6 +91,26 @@ function rowText(row: bigint[]): string {
 }
 function matrixText(value: unknown): string {
   return '[' + matrix(value).map(rowText).join(',') + ']';
+}
+
+// The kernel inspects at most 361 possible divisors per positive prime.
+const primeLimit = 131071n;
+function factorsText(value: unknown) {
+  if (!Array.isArray(value) || !value.length || value.length > 32)
+    throw new TypeError('Expected 1 to 32 factor pairs');
+  let bits = 0;
+  const pairs = Array.from(value, (pair) => {
+    if (!Array.isArray(pair) || pair.length !== 2)
+      throw new TypeError('Expected [prime, exponent]');
+    const p = integer(pair[0]);
+    const e = integer(pair[1]);
+    if (p < -1n || p > primeLimit || e < 0n || e > 256n)
+      throw new RangeError('Unsupported prime or exponent');
+    bits += p.toString(2).length * Number(e);
+    if (bits > 516) throw new RangeError('Factor list size limit');
+    return '((' + p.toString() + '),' + e.toString() + ')';
+  });
+  return '[' + pairs.join(',') + ']';
 }
 
 /** Regenerate a kernel-computable statement from versioned data. No Lean text is accepted. */
@@ -109,6 +136,23 @@ export function toLeanIntegerStatement(raw: unknown): string {
       [...call.args.map((x) => integer(decodeValue(x))), ...values].map(
         (x) => '(' + x.toString() + ')'
       )
+    );
+  }
+  if (call.fn === 'isPrime' || call.fn === 'factorInteger') {
+    const n = integer(decodeValue(call.args[0]));
+    const input = '(' + n.toString() + ')';
+    if (call.fn === 'factorInteger') {
+      fields(extra, []);
+      return ': MathTS.Cert.Prime.factorization ' + input + ' ' + factorsText(result) + ' = true';
+    }
+    if (typeof result !== 'boolean') throw new TypeError('Expected boolean isPrime result');
+    if (result && n > primeLimit) throw new RangeError('Unsupported prime size');
+    const needDivisor = !result && n >= 2n;
+    const data = fields(extra, needDivisor ? ['divisor'] : []);
+    const d = needDivisor ? integer(data.divisor) : 0n;
+    if (d < 0n) throw new RangeError('Expected a natural divisor');
+    return (
+      ': MathTS.Cert.Prime.answer ' + input + ' ' + String(result) + ' ' + d.toString() + ' = true'
     );
   }
   const a = matrixText(decodeValue(call.args[0]));

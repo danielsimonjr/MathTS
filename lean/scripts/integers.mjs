@@ -5,10 +5,11 @@ import { integerCertificate, toLeanIntegerStatement } from '../src/write/integer
 import { encodeValue } from '../src/write/certificate.ts';
 import { replay } from './replay.mjs';
 
-const library = readFileSync(
-  new URL('../lake/MathTS/Cert/IntegerMatrix.lean', import.meta.url),
-  'utf8'
-);
+const library = ['IntegerMatrix', 'Prime']
+  .map((name) =>
+    readFileSync(new URL('../lake/MathTS/Cert/' + name + '.lean', import.meta.url), 'utf8')
+  )
+  .join('\n');
 function verify(statements) {
   return replay(
     statements.map((statement, i) => ({ name: 'cert' + i, statement })),
@@ -25,8 +26,14 @@ export function checkIntegers(batch) {
 }
 
 async function examples() {
-  const { SmithDecomposition, HermiteDecomposition, smithNormalForm, xgcd } =
-    await import('@danielsimonjr/mathts-functions');
+  const {
+    SmithDecomposition,
+    HermiteDecomposition,
+    smithNormalForm,
+    xgcd,
+    factorInteger,
+    isPrime,
+  } = await import('@danielsimonjr/mathts-functions');
   const valid = [];
   const big = 2n ** 200n + 3n;
   for (const a of [
@@ -74,6 +81,19 @@ async function examples() {
   ]) {
     valid.push(integerCertificate('xgcd', [a, b], xgcd(a, b)));
   }
+  for (const n of [0, 1, -1, 360, -12, 131071n, -(2n ** 96n) * 81n]) {
+    valid.push(integerCertificate('factorInteger', [n], factorInteger(n)));
+  }
+  for (const n of [-7, 0, 1, 2, 97, 131071n]) {
+    valid.push(integerCertificate('isPrime', [n], isPrime(n)));
+  }
+  for (const [n, d] of [
+    [4, 2],
+    [561, 3],
+    [2n ** 100n, 2n],
+  ]) {
+    valid.push(integerCertificate('isPrime', [n], isPrime(n), d));
+  }
   const id = [
       [1, 0],
       [0, 1],
@@ -106,6 +126,47 @@ async function examples() {
   ]);
   const badHermite = (r) => integerCertificate('HermiteDecomposition', [r], { U: id, R: r });
   const invalid = [
+    integerCertificate('isPrime', [561], true),
+    integerCertificate('isPrime', [7], false, 2),
+    integerCertificate('isPrime', [8], false, 8),
+    integerCertificate('isPrime', [1], true),
+    integerCertificate('factorInteger', [36], [[6, 2]]),
+    integerCertificate(
+      'factorInteger',
+      [12],
+      [
+        [2, 1],
+        [3, 1],
+      ]
+    ),
+    integerCertificate(
+      'factorInteger',
+      [12],
+      [
+        [2, 1],
+        [2, 1],
+        [3, 1],
+      ]
+    ),
+    integerCertificate(
+      'factorInteger',
+      [6],
+      [
+        [3, 1],
+        [2, 1],
+      ]
+    ),
+    integerCertificate(
+      'factorInteger',
+      [-6],
+      [
+        [2, 1],
+        [3, 1],
+      ]
+    ),
+    integerCertificate('factorInteger', [1], [[2, 0]]),
+    integerCertificate('factorInteger', [0], [[0, 2]]),
+    integerCertificate('factorInteger', [-1], [[-1, 3]]),
     wrong,
     badV,
     integerCertificate('SmithDecomposition', [broken], { U: id, V: id, S: broken }),

@@ -92,3 +92,65 @@ describe('integer certificates', () => {
     expect(() => integerCertificate('xgcd', [1, 1], [1, 0])).toThrow();
   });
 });
+
+describe('prime and factor list certificates', () => {
+  it('records explicit proper-divisor witnesses and the n < 2 branch', () => {
+    const n = 2n ** 110n;
+    const cert = integerCertificate('isPrime', [n], false, 2n);
+    expect(toLeanIntegerStatement(JSON.parse(JSON.stringify(cert)))).toContain(
+      'answer (' + n + ') false 2'
+    );
+    expect(toLeanIntegerStatement(integerCertificate('isPrime', [-3], false))).toContain(
+      'answer (-3) false 0'
+    );
+    expect(() => integerCertificate('isPrime', [9], false)).toThrow();
+    expect(() => integerCertificate('isPrime', [9], false, -3)).toThrow();
+    expect(() => integerCertificate('isPrime', [7], 'true')).toThrow();
+    expect(() => integerCertificate('isPrime', [131073n], true)).toThrow();
+  });
+
+  it('keeps exact integer signs and exponents through JSON serialization', () => {
+    const cert = integerCertificate(
+      'factorInteger',
+      [-(2n ** 100n)],
+      [
+        [-1n, 1],
+        [2n, 100],
+      ]
+    );
+    const statement = toLeanIntegerStatement(JSON.parse(JSON.stringify(cert)));
+    expect(statement).toContain('factorization (' + -(2n ** 100n) + ') [((-1),1),((2),100)]');
+    for (const n of [-1, 0, 1]) {
+      expect(toLeanIntegerStatement(integerCertificate('factorInteger', [n], [[n, 1]]))).toContain(
+        '[((' + n + '),1)]'
+      );
+    }
+  });
+
+  it('rejects denominator factors, oversized terms and malformed pairs before replay', () => {
+    for (const bad of [
+      [],
+      [[2]],
+      [[2, 1, 2]],
+      [[2, -1]],
+      [[2, 257]],
+      [[131073, 1]],
+      [['2', 2]],
+      [[2, 0.5]],
+    ]) {
+      expect(() => integerCertificate('factorInteger', [4], bad)).toThrow();
+    }
+    expect(() => integerCertificate('factorInteger', [4], Array(33).fill([2, 1]))).toThrow();
+    expect(() =>
+      integerCertificate(
+        'factorInteger',
+        [4],
+        [
+          [2, 255],
+          [3, 255],
+        ]
+      )
+    ).toThrow();
+    expect(() => integerCertificate('factorInteger', [0.5], [[2, -1]])).toThrow();
+  });
+});

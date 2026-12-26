@@ -3,7 +3,10 @@ import { lstatSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { parseLeanExtraction } from '../../src/read/schema.ts';
+import { existsSync } from 'node:fs';
+const { parseLeanExtraction } = existsSync(new URL('../../src/read/schema.ts', import.meta.url))
+  ? await import('../../src/read/schema.ts')
+  : await import('../../dist/index.js');
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 

@@ -67,3 +67,43 @@ cannot reach the Node process runner.
 | Claim               | Value | Source                                                              |
 | ------------------- | ----- | ------------------------------------------------------------------- |
 | runtimeCircularDeps | 1     | `repo-tools map . --out=<tmp>`, statistics in dependency-graph.json |
+
+## Prime and factor list certificates
+
+```ts
+import { factorInteger, isPrime } from '@danielsimonjr/mathts-functions';
+import { integerCertificate } from '@danielsimonjr/mathts-lean';
+
+const batch = [
+  integerCertificate('isPrime', [97], isPrime(97)),
+  integerCertificate('isPrime', [21], isPrime(21), 3),
+  integerCertificate('factorInteger', [-360n], factorInteger(-360n)),
+];
+```
+
+For a positive primality claim, Lean checks every potential divisor from
+two through the integer square root. The theorem `MathTS.Cert.Prime.check_iff`
+establishes equivalence to having magnitude at least two and no natural
+divisors other than one and the number itself. For a negative answer on
+an input of at least two, supply a proper divisor as the fourth argument.
+Smaller integers need no witness. `answer_sound` covers both branches.
+
+For integer `factorInteger` results, Lean checks the exact product, positive
+exponents, strictly increasing prime bases and the leading `[-1, 1]` pair
+for negative numbers. The three inputs −1, 0 and 1 each require exactly
+`[[n, 1]]`. See `factorization_sound` and `ordered_sound`.
+Fraction inputs with denominator factors and BigNumber inputs are outside
+this certificate format.
+
+Positive prime claims and individual prime bases are limited to 131071.
+Each uses at most 361 candidate divisors. On Lean 4.37.1, local type
+checking took about 11 ms for 997, 75 ms for 65521, and 94 ms for
+104729, using the same profiler options as above. This limit keeps
+the search small. Larger positive primes would need a different
+certificate strategy such as Pratt certificates. Inputs and negative
+answer witnesses retain the 256-bit limit.
+
+Factor lists contain at most 32 pairs with exponents up to 256. The
+sum of base bit lengths times exponents, counting the minus sign in
+`-1`, is capped at 516 to bound intermediate products. For example,
+the exact prime power `2n ** 100n` fits these limits.

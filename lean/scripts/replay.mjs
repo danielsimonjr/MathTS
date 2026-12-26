@@ -1,5 +1,12 @@
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, copyFileSync, writeFileSync, rmSync, readFileSync } from 'node:fs';
+import {
+  existsSync,
+  mkdtempSync,
+  copyFileSync,
+  writeFileSync,
+  rmSync,
+  readFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -7,18 +14,22 @@ import { accepted, challengeConfig } from './comparator.mjs';
 
 /** Replay generated terms in a clean Linux sandbox with read-only inputs. */
 export function replay(items, emitSolution = () => 'by grind', library = '') {
-  if (!process.env.LEAN_SYSROOT)
-    throw new Error('Set LEAN_SYSROOT to an unpacked pinned toolchain');
-  const root = resolve(process.env.LEAN_SYSROOT);
   const template = fileURLToPath(new URL('../lake/', import.meta.url));
   const pin = readFileSync(join(template, 'lean-toolchain'), 'utf8').trim().split(':v')[1];
+  const install =
+    'Install leanprover/lean4:v' +
+    pin +
+    ' manually and set LEAN_SYSROOT to the unpacked toolchain.';
+  if (!process.env.LEAN_SYSROOT) throw new Error(install);
+  const root = resolve(process.env.LEAN_SYSROOT);
+  if (!existsSync(join(root, 'lib/lean/Init.olean'))) throw new Error(install);
   const probe = spawnSync(join(root, 'bin/lake'), ['--version'], {
     encoding: 'utf8',
     env: {},
     timeout: 5000,
   });
   if (probe.status !== 0 || !probe.stdout.includes('(Lean version ' + pin + ')'))
-    throw new Error('Expected Lean ' + pin);
+    throw new Error(install);
   const project = mkdtempSync(join(tmpdir(), 'mathts-cert-'));
   try {
     const names = items.map((i) => i.name);

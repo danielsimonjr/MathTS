@@ -1,7 +1,7 @@
 # Optional Lean 4 integration
 
 The private Lean workspace depends on core, expression and functions.
-No workspace requires Lean. A future workbook integration can load it on demand.
+No workspace requires Lean. The workbook CLI loads it on demand for an experimental Lean export.
 The main entry handles trees and strings in the browser. The Node entry locates
 an existing installation and executes code. Neither installs tools. We keep
 the compiler out of WebAssembly because upstream's WASM job is disabled and
@@ -121,8 +121,23 @@ any fused operations. This sample gives no claim about those kernels or WebGPU.
 | `Fraction` constructor                                   | MathTS.Num.Fraction, `make_defined_iff`, `normalized`                                                                                                                              | Zero denominators fail. All successful outputs use the positive, reduced Rat representation.                                                 |
 | Fraction arithmetic                                      | `add_correct`, `subtract_correct`, `multiply_correct`, `negate_correct`, `inverse_correct`, `divide_correct`, `powNat_correct`, `pow_nonnegative`, `pow_negative`, `zero_pow_zero` | Integer formulas agree with Rat for exact operands. This value model leaves cross-cancellation optimizations to differential testing.        |
 | Fraction comparisons and rounding                        | `compare_correct`, `floor_correct`, `ceil_correct`, `trunc_correct`, `round_tie`, `mod_correct`                                                                                    | Zero decimal places, ties toward positive infinity and floor-based modulus.                                                                  |
+| `gcdBigInt` fast branch                                  | MathTS.Num.FractionConversion, `Euclid.safe_binary64`                                                                                                                              | Every positive magnitude through 2^53 has a normal binary64 significand and exponent. Zero is exactly representable.                         |
+| `Fraction.floor`, `ceil`, `trunc`, `round`, `mod`        | `truncBound_floor`, `truncBound_ceil`, `trunc_tdiv`, `round_correct`, `mod_positive`, `mod_negative`                                                                               | Bigint division truncates toward zero. Rounding is floor of x + 1/2. The remainder is zero or has the divisor's sign and smaller magnitude.  |
+| `Fraction.toContinuedFraction`, `fromContinuedFraction`  | `floor_remainder`, `floor_first`, `expand_positive`, `continued_terms`, `rebuild_scaled`, `continued_roundtrip`                                                                    | The first term is the floor and later terms are positive. Rebuilding recovers every rational, including negative inputs.                     |
+| `Fraction.fromNumber`                                    | `Conversion.convergents_cap`, `Conversion.candidate_cap`, `normalize_cap`, `fromNumber_cap`, `fromNumber_nonfinite`                                                                | Nonfinite inputs fail. Finite inputs with a cap of at least one produce a denominator at most the cap.                                       |
 | `planChunks`                                             | MathTS.Struct.Chunk, `planChunks_balanced_valid`, `planChunks_fixed_valid`, `planChunks_exactly_once`                                                                              | Normalized chunk counts, split points and coverage.                                                                                          |
 | `detectCycles`, `topologicalSort`, `getDependentsOfMany` | MathTS.Struct.Workbook, `detectCycles_sound`, `detectCycles_empty_iff`, `topologicalSort_valid`, `getDependentsOfMany_stale`, `getDependentsOfMany_sound`                          | Completed DFS traversals with resolved dependencies. The model abstracts sibling order and duplicate edges and assumes traversal completion. |
+
+The conversion model uses the binary64 tolerance, a 128-step limit and
+the same last-accepted convergent rule. The cap proof is independent of
+the accuracy of intermediate convergents. It makes no best-approximation
+claim. For example, `Fraction.fromNumber(0.4, 3n)` gives 1/2, although
+1/3 is closer. The continued-fraction round trip has only one direction
+for general term lists. Both `[0, 1, 1]` and `[0, 2]` represent 1/2.
+
+`lean/tools/check-fractions.ts` checks reduced pairs, exceptional inputs,
+the gcd threshold, 500 seeded continued-fraction expansions and their
+inverses, and finite and nonfinite binary64 conversions.
 
 Review changes to numeric sources against the models before updating
 `lean/scripts/model-sources.test.mjs`. For branch cuts and assumptions in the
@@ -136,3 +151,9 @@ symbolic layer, see the [simplifier audit](../audit/simplify-rules.md).
 - [Integer certificates](lean-integers.md)
 - [Interval enclosure checks](lean-interval.md)
 - [Stable reductions and Lean](lean-stable.md)
+
+## Structured expressions
+
+Use `toLeanExpression` for scalar comparisons, comparison chains, scalar conditionals, sums of literal lists and rectangular literal arrays. It reports whether the result is a scalar, proposition or matrix. A matrix is an array of rows with shape metadata. This format does not claim matrix algebra laws. Inactive branches guard their denominator obligations so expressions such as `x == 0 ? 0 : 1 / x` do not require an unconditional nonzero hypothesis.
+
+Run `bun lean/tools/check-structured.ts` with the pinned compiler to check elaboration and closed examples. See the [workbook guide](../../workbook/README.md) for the optional CLI. Workbook certificates currently support standalone arithmetic equalities and use a separate scalar exporter.

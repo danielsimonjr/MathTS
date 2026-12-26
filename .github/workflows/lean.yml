@@ -2,6 +2,11 @@ name: Lean model checks
 
 on:
   workflow_dispatch:
+    inputs:
+      mathlib_spike:
+        description: Measure Mathlib cost on a clean runner without saving its cache
+        type: boolean
+        default: false
   schedule:
     - cron: '17 5 * * 0'
   pull_request:
@@ -12,7 +17,25 @@ permissions:
   contents: read
 
 jobs:
+  mathlib-cost:
+    if: github.event_name == 'workflow_dispatch' && inputs.mathlib_spike
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: bash lean/scripts/install-ci.sh
+      - name: Measure cache download and ten real certificates
+        run: |
+          set -euo pipefail
+          args=()
+          if (( $(df -B1 --output=avail "$RUNNER_TEMP" | tail -1) >= 24*1024*1024*1024 )); then
+            args+=(--full)
+          fi
+          python3 lean/tools/mathlib-spike/measure.py "${args[@]}"
   paths:
+    if: github.event_name != 'workflow_dispatch' || !inputs.mathlib_spike
     runs-on: ubuntu-latest
     outputs:
       needed: ${{ steps.filter.outputs.needed }}
@@ -69,7 +92,7 @@ jobs:
       - name: Differential exporter tests
         run: |
           bun install --frozen-lockfile
-          bunx turbo run build --filter=@danielsimonjr/mathts-lean --filter=@danielsimonjr/mathts-compat
+          bunx turbo run build --filter=@danielsimonjr/mathts-lean --filter=@danielsimonjr/mathts-compat --filter=@danielsimonjr/mathts-workbook
           node --test tools/test/simplify-rules.test.mjs
           bwrap --unshare-all --clearenv --die-with-parent --new-session \
             --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib64 /lib64 \
@@ -78,10 +101,11 @@ jobs:
             --ro-bind "$PWD" /work --chdir /work --setenv PATH /lean/bin:/usr/bin \
             -- /bin/sh -ec '
               /bun lean/tools/check-export.ts
+              /bun lean/tools/check-structured.ts
               /bun lean/tools/check-chunk-model.ts
               mkdir -p /tmp/MathTS/Num
-              for module in Fraction Euclid Stable Interval; do
-                (cd lean/lake && lean -o "/tmp/MathTS/Num/$module.olean" "MathTS/Num/$module.lean")
+              for module in Fraction Euclid FractionConversion Stable Interval; do
+                (cd lean/lake && LEAN_PATH=/tmp lean -o "/tmp/MathTS/Num/$module.olean" "MathTS/Num/$module.lean")
               done
               LEAN_PATH=/tmp /bun lean/tools/check-fractions.ts
               LEAN_PATH=/tmp /bun lean/tools/check-stable.ts
@@ -96,6 +120,8 @@ jobs:
           bun lean/scripts/integers.mjs
           bun lean/scripts/inequalities.mjs
           bun lean/scripts/ideals.mjs
+          node lean/scripts/workbook.mjs
+          node lean/scripts/api.mjs
       - name: Compare binary64 arithmetic with the logical Lean model
         env:
           MODE: ${{ github.event_name == 'schedule' && 'weekly' || 'pr' }}

@@ -1,0 +1,57 @@
+# Mathlib runner measurement
+
+This is the disposable cost trial for [#3040](https://github.com/danielsimonjr/MathTS/issues/3040).
+It checks the first ten [real-analysis targets](../../../docs/audit/simplify-rules.md)
+in order. The fourth target keeps both nonnegative factor conditions.
+The Mathlib identity also holds for a negative second factor because
+`Real.sqrt` assigns zero there. That convention cannot justify removing
+the condition from a real-valued MathTS rewrite.
+
+Run from the repository root in a fresh Linux runner step after
+`bash lean/scripts/install-ci.sh` has populated `LEAN_SYSROOT` and
+`PATH` for subsequent steps.
+
+```sh
+python3 lean/tools/mathlib-spike/measure.py
+```
+
+Use a read-only checkout without persisted credentials. This script
+downloads and runs Mathlib's cache tooling. It shallow-clones the
+`v4.37.1` tag, checks the commit and toolchain before running Lake, and
+uses Mathlib's own pinned manifest. It never runs `lake update` or
+modifies the core Lake project. The fresh download directory and checkout
+are deleted after the measurement. It does not restore or save an
+Actions cache.
+
+The default invocation fetches the import closure of the four named
+modules. Use `--full` on a separate runner with at least 24 GiB free
+after installing Lean to measure the entire upstream cache. This is a
+preflight threshold, not an estimate of the required capacity. Both
+modes stop the running command if free space drops below 1 GiB at a
+one-second sample. A failed run keeps a partial report.
+
+## Reading the report
+
+The JSON goes to the step summary and
+`$RUNNER_TEMP/mathlib-spike.json`. The step output `report` holds the
+path. Record the mode and pinned revision alongside the following values.
+
+- `cache_get_seconds` includes dependency preparation, building the
+  cache tool, downloading and unpacking. Checkout time is separate.
+- `ltar_bytes` is the sum of retained compressed archive sizes. Compare
+  that to the unused repository quota for an archive-only cache. It
+  excludes transfer overhead and does not measure Actions archive size.
+- `mathlib_build_bytes` is the disk allocation of the Mathlib build.
+  `project_bytes` includes that build, source and dependencies.
+  `workspace_bytes` also includes the download directory. These sizes
+  overlap. The toolchain is already installed before the measurement.
+- `imports_seconds` is a separate process importing exactly the same
+  modules. `ten_targets_seconds` includes both imports and all ten
+  proofs. Both include Lake startup, and the second benefits from a
+  warm OS page cache. Their difference is not a precise proof-only time.
+
+A successful check has `stage = complete` and `targets_checked = 10`.
+This trial measures elaboration of the ten stated real identities.
+It makes no changes to the simplifier or its supported numeric domains.
+Run `python3 -B lean/tools/mathlib-spike/test_measure.py` for an offline
+test of the measurement script with simulated process and disk results.
