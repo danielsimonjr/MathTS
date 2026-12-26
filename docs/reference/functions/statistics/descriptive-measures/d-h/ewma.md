@@ -15,7 +15,7 @@ ewma(x: Vec, alpha: number): number[]
 ewma(a: VectorMatrix, alpha: number): OutputMatrix
 ```
 
-**See Also:** [`acf`](../a-c/acf.md) · [`detrend`](detrend.md) · [`movingAverage`](../m-o/movingAverage.md)
+**See Also:** [`acf`](../_-c/acf.md) · [`detrend`](detrend.md) · [`movingAverage`](../m-o/movingAverage.md)
 <!-- END GENERATED -->
 
 Exponentially-weighted moving average of a series (`ewma` parity).

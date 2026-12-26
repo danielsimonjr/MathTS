@@ -16,7 +16,7 @@ typed(signatures: Record<string, SignatureImpl | ReferTo | ReferToSelf>): TypedF
 typed(...args: Array<string | Record<string, SignatureImpl | ReferTo | ReferToSelf> | TypedFunction | (SignatureImpl & { signature: string; })>): TypedFunction
 ```
 
-**See Also:** [`create`](create.md) · [`createMathTSTyped`](createMathTSTyped.md) · [`createTypedFunction`](createTypedFunction.md) · [`initTypedWasm`](initTypedWasm.md) · [`isTypedWasmAvailable`](isTypedWasmAvailable.md) · [`mathTyped`](mathTyped.md)
+**See Also:** [`createMathTSTyped`](createMathTSTyped.md) · [`createTypedFunction`](createTypedFunction.md) · [`initTypedWasm`](initTypedWasm.md) · [`isTypedWasmAvailable`](isTypedWasmAvailable.md) · [`mathTyped`](mathTyped.md)
 <!-- END GENERATED -->
 
 The default typed-function instance of the vendored package.

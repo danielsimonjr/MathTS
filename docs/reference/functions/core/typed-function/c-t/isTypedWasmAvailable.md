@@ -14,7 +14,7 @@
 isTypedWasmAvailable(): boolean
 ```
 
-**See Also:** [`create`](create.md) · [`createMathTSTyped`](createMathTSTyped.md) · [`createTypedFunction`](createTypedFunction.md) · [`initTypedWasm`](initTypedWasm.md) · [`mathTyped`](mathTyped.md) · [`typed`](typed.md)
+**See Also:** [`createMathTSTyped`](createMathTSTyped.md) · [`createTypedFunction`](createTypedFunction.md) · [`initTypedWasm`](initTypedWasm.md) · [`mathTyped`](mathTyped.md) · [`typed`](typed.md)
 <!-- END GENERATED -->
 
 Report whether typed-function WASM dispatch is active.

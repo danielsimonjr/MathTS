@@ -14,7 +14,7 @@
 hist(intvls: number | readonly number[] | Float64Array, data: NumericSequence): HistResult
 ```
 
-**See Also:** [`binned_statistic`](../a-c/binned_statistic.md) · [`binned_statistic_2d`](../a-c/binned_statistic_2d.md) · [`binned_statistic_dd`](../a-c/binned_statistic_dd.md)
+**See Also:** [`binned_statistic`](../_-c/binned_statistic.md) · [`binned_statistic_2d`](../_-c/binned_statistic_2d.md) · [`binned_statistic_dd`](../_-c/binned_statistic_dd.md)
 <!-- END GENERATED -->
 
 Frequency counts of a sample over intervals (`hist` parity).

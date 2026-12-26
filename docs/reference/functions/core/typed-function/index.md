@@ -5,7 +5,6 @@ Generated index of every function in this category. See
 
 ## c-t
 
-- [`create`](c-t/create.md)
 - [`createMathTSTyped`](c-t/createMathTSTyped.md)
 - [`createTypedFunction`](c-t/createTypedFunction.md)
 - [`initTypedWasm`](c-t/initTypedWasm.md)

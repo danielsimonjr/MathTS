@@ -16,7 +16,7 @@ ptp(x: object, opts: PtpOptions): unknown
 ptp(x: Vec | VectorMatrix, opts?: NaNPolicyOptions): number
 ```
 
-**See Also:** [`describe`](../d-h/describe.md) · [`gmean`](../d-h/gmean.md) · [`histogram`](../d-h/histogram.md) · [`hmean`](../d-h/hmean.md) · [`iqr`](../i-l/iqr.md) · [`kendallTau`](../i-l/kendallTau.md) · [`sem`](../s/sem.md) · [`spearman`](../s/spearman.md)
+**See Also:** [`_kendallTauCore`](../_-c/_kendallTauCore.md) · [`describe`](../d-h/describe.md) · [`gmean`](../d-h/gmean.md) · [`histogram`](../d-h/histogram.md) · [`hmean`](../d-h/hmean.md) · [`iqr`](../i-l/iqr.md) · [`kendallTau`](../i-l/kendallTau.md) · [`sem`](../s/sem.md)
 <!-- END GENERATED -->
 
 Peak-to-peak of a sample: maximum − minimum (NumPy `ptp`).
@@ -44,4 +44,4 @@ ptp(
 
 ## See Also
 
-[`bounds`](../a-c/bounds.md) returns the pair `[min, max]`, and so does [`MinMax`](../m-o/MinMax.md).
+[`bounds`](../_-c/bounds.md) returns the pair `[min, max]`, and so does [`MinMax`](../m-o/MinMax.md).

@@ -14,7 +14,7 @@
 grouptransform(data: NumericVec, groups: readonly unknown[] | Float64Array | readonly (readonly unknown[] | Float64Array)[], method: GroupTransformMethod | ((groupVals: number[]) => number | number[])): number[]
 ```
 
-**See Also:** [`accumarray`](../a-c/accumarray.md) · [`discretize`](discretize.md) · [`findgroups`](findgroups.md) · [`groupcounts`](groupcounts.md) · [`groupfilter`](groupfilter.md) · [`groupsummary`](groupsummary.md) · [`normalize`](../m-o/normalize.md) · [`splitapply`](../s/splitapply.md)
+**See Also:** [`accumarray`](../_-c/accumarray.md) · [`discretize`](discretize.md) · [`findgroups`](findgroups.md) · [`groupcounts`](groupcounts.md) · [`groupfilter`](groupfilter.md) · [`groupsummary`](groupsummary.md) · [`normalize`](../m-o/normalize.md) · [`splitapply`](../s/splitapply.md)
 <!-- END GENERATED -->
 
 Replace each element with its group's transform (`grouptransform` parity).

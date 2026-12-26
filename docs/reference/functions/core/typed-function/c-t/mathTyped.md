@@ -16,7 +16,7 @@ mathTyped<Signatures extends SignatureRecord>(signatures: Signatures): TypedResu
 mathTyped(...args: Array<string | SignatureRecord | TypedFunction | (SignatureImpl & { signature: string; })>): TypedFunction
 ```
 
-**See Also:** [`create`](create.md) · [`createMathTSTyped`](createMathTSTyped.md) · [`createTypedFunction`](createTypedFunction.md) · [`initTypedWasm`](initTypedWasm.md) · [`isTypedWasmAvailable`](isTypedWasmAvailable.md) · [`typed`](typed.md)
+**See Also:** [`createMathTSTyped`](createMathTSTyped.md) · [`createTypedFunction`](createTypedFunction.md) · [`initTypedWasm`](initTypedWasm.md) · [`isTypedWasmAvailable`](isTypedWasmAvailable.md) · [`typed`](typed.md)
 <!-- END GENERATED -->
 
 The shared typed-function instance with the MathTS types.

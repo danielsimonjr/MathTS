@@ -31,16 +31,46 @@ import * as coreInternal from '@danielsimonjr/mathts-core/internal';
 import * as coreFactorySubstrate from '@danielsimonjr/mathts-core/factory-substrate';
 import * as coreSpecial from '@danielsimonjr/mathts-core/special';
 import * as statistics from '@danielsimonjr/mathts-statistics';
+import * as statisticsKernels from '@danielsimonjr/mathts-statistics/kernels';
 import * as compat from '@danielsimonjr/mathts-compat';
 import * as mx from '@danielsimonjr/mathts-matrix';
+import * as typedFunction from '@danielsimonjr/mathts-typed-function';
 import * as expr from '@danielsimonjr/mathts-expression';
+import * as parallel from '@danielsimonjr/mathts-parallel';
+import {
+  assertArrayData,
+  canUseSharedMemory,
+  canUseWasm,
+  chunkPairTyped,
+  chunkTyped,
+  createSharedBuffer,
+  createSharedFloat64Array,
+  forEachMultiIndex,
+  getCapabilities,
+  getPoolStats,
+  getWasmFeatures,
+  initWorkerWasm,
+  isSharedBuffer,
+  isWorkerWasmAvailable,
+  matmulSequential,
+  resolveDefaultWorkerScript,
+  tensordotRange,
+  toArrayData,
+  toFloat64Data,
+  toInt32Data,
+  transferArrayBuffer,
+  transferFloat64,
+  transferTypedArray,
+  viteDepsWorkerFallback,
+} from '@danielsimonjr/mathts-parallel';
 import * as plot from '@danielsimonjr/mathts-plot';
 import * as gpu from '@danielsimonjr/mathts-gpu';
+import * as workbook from '@danielsimonjr/mathts-workbook';
 import { BigNumber, Complex, Fraction, mathTyped as typed } from '@danielsimonjr/mathts-core';
 import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
 import * as wasm from '@danielsimonjr/mathts-wasm';
 
-import { CATEGORIES, loadInventory, selectedFunctions } from './generate-function-pages.mjs';
+import { loadInventory, selectedFunctions } from './generate-function-pages.mjs';
 
 /** The directory that holds this test file. */
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -62,12 +92,14 @@ const END = '<!-- END GENERATED -->';
 /**
  * Names available to every example block: the trigonometry (root and the `create*`
  * trig factories of `/internal`), geometry, arithmetic, functions, gpu, autograd, matrix,
- * expression and plot exports, the core exports (root, `/internal`, `/factory-substrate`
- * and `/special`), the core numeric types (`Complex`, `BigNumber`, `Fraction`,
- * `DenseMatrix`, `SparseMatrix`, `Tensor`) and `typed` (the shared typed-function
- * instance), plus the package exports the package-root paged set binds (compat and its
- * export surface for the compat pairs, gpu for `gpu/(root)`, autograd for
- * `autograd/(root)`). When the root core surface and a core
+ * parallel, expression and plot exports, the core exports (root, `/internal`,
+ * `/factory-substrate` and `/special`), the statistics exports (root and the `kernels`
+ * subpath), the core numeric types (`Complex`, `BigNumber`,
+ * `Fraction`, `DenseMatrix`, `SparseMatrix`, `Tensor`) and `typed` (the shared
+ * typed-function instance), plus the package exports the package-root paged set binds (compat
+ * and its export surface for the compat pairs, gpu
+ * for `gpu/(root)`, autograd for `autograd/(root)`, parallel for its four wave-7 pairs,
+ * and the statistics `kernels` subpath for `statistics/(root)`). When the root core surface and a core
  * subpath export the same name, the root surface wins: every core-category example is
  * written against it. The WASM module name space spreads in
  * first — the assembly package-root kernels of the wave-7 `assembly/*` pages — so the
@@ -86,6 +118,42 @@ const trigFactories = Object.fromEntries(
   Object.entries(trigInternal).filter(([name]) => name.startsWith('create'))
 );
 
+/**
+ * The wave-7 worker-pool surface of `@danielsimonjr/mathts-parallel`, read as one object
+ * instead of spread into the scope: the base namespace also exports `bitAnd`, `bitOr`,
+ * `shouldParallelize` and friends, and a full spread would shadow the same-named functions
+ * the earlier-wave pages document.
+ *
+ * Only the names of the `parallel/workerpool` reference pages enter the scope; each example
+ * calls a function of this object by its own name.
+ */
+const parallelWorker = {
+  assertArrayData,
+  canUseSharedMemory,
+  canUseWasm,
+  chunkPairTyped,
+  chunkTyped,
+  createSharedBuffer,
+  createSharedFloat64Array,
+  forEachMultiIndex,
+  getCapabilities,
+  getPoolStats,
+  getWasmFeatures,
+  initWorkerWasm,
+  isSharedBuffer,
+  isWorkerWasmAvailable,
+  matmulSequential,
+  resolveDefaultWorkerScript,
+  tensordotRange,
+  toArrayData,
+  toFloat64Data,
+  toInt32Data,
+  transferArrayBuffer,
+  transferFloat64,
+  transferTypedArray,
+  viteDepsWorkerFallback,
+};
+
 const scope = {
   // compat first: the compat namespace adds its mathjs-shaped exports to the scope, but the
   // native surfaces spread after it keep every earlier-wave example bound to the value the
@@ -101,6 +169,11 @@ const scope = {
   // autograd exports spread as bare names; `derivative` and `jacobian` are NOT spread,
   // so the functions-package exports those two names resolve as before.
   autograd,
+  // The parallel surface joins first: the ten names it shares with the arithmetic
+  // pool-lifecycle and the typed bitwise dispatch (bitAnd, bitNot, bitOr, bitXor,
+  // leftShift, rightArithShift, rightLogShift, shouldParallelize, initializePool,
+  // terminatePool) keep the earlier binding, and examples are written against it.
+  ...parallel,
   ...coreInternal,
   ...coreFactorySubstrate,
   ...coreSpecial,
@@ -109,6 +182,7 @@ const scope = {
   ...functions,
   ...trig,
   ...geo,
+  ...statisticsKernels,
   ...statistics,
   ...trigFactories,
   ...arithmetic,
@@ -124,6 +198,7 @@ const scope = {
   ...Object.fromEntries(
     Object.entries(autograd).filter(([name]) => name !== 'derivative' && name !== 'jacobian')
   ),
+  ...parallelWorker,
   DenseMatrix,
   SparseMatrix,
   BigNumber,
@@ -131,13 +206,40 @@ const scope = {
   Fraction,
   Tensor,
   typed,
+  // The two package namespaces as objects: a page whose name another package exports
+  // under the same spelling (the `compile` / `parse` pair of expression and functions)
+  // qualifies through it, because a bare name in an example fence reads the last spread.
+  expr,
   wasm, // own key: the assembly pages call wasm.<name> for names a JS package exports too
 };
+// Wave 7: the @danielsimonjr/mathts-typed-function pages need their package's exports in the
+// scope. A name the earlier surfaces already bind keeps that binding (`typed` stays the
+// core `mathTyped` instance; its call semantics are the vendored typed-function's, so the
+// examples read the same), and a name no earlier surface binds takes the package's export.
+for (const [name, value] of Object.entries(typedFunction)) {
+  if (scope[name] === undefined) scope[name] = value;
+}
 
-const wanted = new Set(CATEGORIES);
-const documentedNames = selectedFunctions(loadInventory())
-  .filter((r) => wanted.has(`${r.package}/${r.category}`))
-  .map((r) => r.name);
+/**
+ * The workbook page scope: the base scope extended with the workbook package's exports.
+ * The workbook functions sit on the package-root surface only, so the base scope has none
+ * of them — except `addCell`, which the functions/pde page documents the functions
+ * declaration of. A workbook page resolves each name through {@link workbookScope}, so its
+ * examples run the workbook declaration; a page of any other package keeps the base scope,
+ * so the functions/pde `addCell` example keeps running the functions declaration.
+ */
+const workbookScope = {
+  ...scope,
+  ...workbook,
+};
+
+/** Page-relative paths under the workbook package resolve their names through the workbook scope. */
+const WORKBOOK_PAGE_PREFIX = 'workbook/';
+
+/** A scope for the pages whose path is under a package: base scope plus the workbook exports. */
+function pageScopeFor(rel) {
+  return rel.startsWith(WORKBOOK_PAGE_PREFIX) ? workbookScope : scope;
+}
 
 /**
  * Per-package exports for the page-scoped example runner: the first path segment of a page
@@ -151,15 +253,17 @@ const documentedNames = selectedFunctions(loadInventory())
 const packageSurfaces = { plot };
 
 /**
- * The example scope of one page: the base scope with the page's own package root exports on
- * top. Pages outside a package directory (none today) run against the base scope.
+ * The example scope of one page: the page's base scope (the workbook scope for a workbook
+ * page, the base scope otherwise) with the page's own package root exports on top. Pages
+ * outside a package directory run against their base scope.
  *
  * @param {string} rel - The page path relative to the pages root.
  * @returns {object} The scope object for that page.
  */
 function scopeFor(rel) {
+  const base = pageScopeFor(rel);
   const extra = packageSurfaces[rel.split('/')[0]];
-  return extra ? { ...scope, ...extra } : scope;
+  return extra ? { ...base, ...extra } : base;
 }
 
 /**
@@ -385,12 +489,19 @@ test('every function-page example matches its // => value', () => {
 });
 
 test('every documented function name resolves in the doc-test scope', () => {
-  for (const name of documentedNames) {
+  for (const { name, package: pkg } of selectedFunctions(loadInventory())) {
+    const pageScope = scopeFor(`${pkg}/category/name.md`);
     assert.ok(
-      scope[name] !== undefined,
+      pageScope[name] !== undefined,
       `${name} is documented but missing from the doc-test scope`
     );
   }
+});
+
+test('a workbook page and a functions page resolve addCell to different declarations', () => {
+  assert.notStrictEqual(workbookScope.addCell, scope.addCell);
+  assert.strictEqual(workbookScope.addCell, workbook.addCell);
+  assert.strictEqual(scope.addCell, functions.addCell);
 });
 
 /**

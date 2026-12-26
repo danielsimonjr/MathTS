@@ -15,7 +15,7 @@ rankdata(x: Vec, methodOrOpts?: RankDataMethod | RankDataOptions): number[]
 rankdata(x: VectorMatrix, methodOrOpts?: RankDataMethod | RankDataOptions): OutputMatrix
 ```
 
-**See Also:** [`kurtosis`](../i-l/kurtosis.md) · [`moment`](../m-o/moment.md) · [`skewness`](../s/skewness.md)
+**See Also:** [`centralMoment`](../_-c/centralMoment.md) · [`kurtosis`](../i-l/kurtosis.md) · [`moment`](../m-o/moment.md) · [`skewness`](../s/skewness.md)
 <!-- END GENERATED -->
 
 Ranks of the data with tie handling (`scipy.stats.rankdata` parity).

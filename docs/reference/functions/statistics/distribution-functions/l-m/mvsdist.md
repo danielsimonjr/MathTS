@@ -34,4 +34,4 @@ mvsdist([1, 2, 3, 4, 5]).mean.mean; // => 3
 
 ## See Also
 
-[`bayes_mvs`](../../descriptive-measures/a-c/bayes_mvs.md) returns the intervals instead of the posteriors.
+[`bayes_mvs`](../../descriptive-measures/_-c/bayes_mvs.md) returns the intervals instead of the posteriors.

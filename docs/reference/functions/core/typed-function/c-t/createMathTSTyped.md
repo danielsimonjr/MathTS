@@ -14,7 +14,7 @@
 createMathTSTyped(): TypedInstance
 ```
 
-**See Also:** [`create`](create.md) · [`createTypedFunction`](createTypedFunction.md) · [`initTypedWasm`](initTypedWasm.md) · [`isTypedWasmAvailable`](isTypedWasmAvailable.md) · [`mathTyped`](mathTyped.md) · [`typed`](typed.md)
+**See Also:** [`createTypedFunction`](createTypedFunction.md) · [`initTypedWasm`](initTypedWasm.md) · [`isTypedWasmAvailable`](isTypedWasmAvailable.md) · [`mathTyped`](mathTyped.md) · [`typed`](typed.md)
 <!-- END GENERATED -->
 
 Create a new typed-function instance pre-configured with the MathTS types.

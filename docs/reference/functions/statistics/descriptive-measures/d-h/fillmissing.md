@@ -15,7 +15,7 @@ fillmissing(data: NumericVec, method: FillMissingMethod, valueOrOpts?: number | 
 fillmissing(data: readonly (readonly number[])[], method: FillMissingMethod, valueOrOpts?: number | readonly [number, number] | FillMissingOptions, opts?: FillMissingOptions): number[][]
 ```
 
-**See Also:** [`allbetween`](../a-c/allbetween.md) · [`anymissing`](../a-c/anymissing.md) · [`fillmissing2`](fillmissing2.md) · [`isbetween`](../i-l/isbetween.md) · [`ismissing`](../i-l/ismissing.md) · [`rmmissing`](../p-r/rmmissing.md) · [`standardizeMissing`](../s/standardizeMissing.md)
+**See Also:** [`allbetween`](../_-c/allbetween.md) · [`anymissing`](../_-c/anymissing.md) · [`fillmissing2`](fillmissing2.md) · [`isbetween`](../i-l/isbetween.md) · [`ismissing`](../i-l/ismissing.md) · [`rmmissing`](../p-r/rmmissing.md) · [`standardizeMissing`](../s/standardizeMissing.md)
 <!-- END GENERATED -->
 
 Fill missing entries of a numeric array by interpolation or window statistics (`fillmissing` parity).

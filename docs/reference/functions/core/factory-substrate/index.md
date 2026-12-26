@@ -7,7 +7,6 @@ Generated index of every function in this category. See
 
 - [`codataUncertainty`](c-r/codataUncertainty.md)
 - [`createCreateUnit`](c-r/createCreateUnit.md)
-- [`factory`](c-r/factory.md)
 - [`isBigNumber`](c-r/isBigNumber.md)
 - [`isIndex`](c-r/isIndex.md)
 - [`isRange`](c-r/isRange.md)

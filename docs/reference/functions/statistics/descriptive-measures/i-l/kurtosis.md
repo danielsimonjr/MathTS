@@ -14,7 +14,7 @@
 kurtosis(x: Vec | VectorMatrix, opts?: KurtosisOptions): number
 ```
 
-**See Also:** [`moment`](../m-o/moment.md) · [`rankdata`](../p-r/rankdata.md) · [`skewness`](../s/skewness.md)
+**See Also:** [`centralMoment`](../_-c/centralMoment.md) · [`moment`](../m-o/moment.md) · [`rankdata`](../p-r/rankdata.md) · [`skewness`](../s/skewness.md)
 <!-- END GENERATED -->
 
 Kurtosis of a sample: excess (Fisher) by default.

@@ -14,7 +14,7 @@
 skewness(x: Vec | VectorMatrix, opts?: SkewnessOptions): number
 ```
 
-**See Also:** [`kurtosis`](../i-l/kurtosis.md) · [`moment`](../m-o/moment.md) · [`rankdata`](../p-r/rankdata.md)
+**See Also:** [`centralMoment`](../_-c/centralMoment.md) · [`kurtosis`](../i-l/kurtosis.md) · [`moment`](../m-o/moment.md) · [`rankdata`](../p-r/rankdata.md)
 <!-- END GENERATED -->
 
 Skewness of a sample: the third standardized central moment.
