@@ -8,7 +8,7 @@
  */
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { before, describe, it } from 'node:test';
 import { browserBundleProblems, loadProblems, minifiedBundleSize } from './consumer-checks.mjs';
@@ -216,6 +216,57 @@ describe('packed consumer', () => {
 
   it('#888 every package entry loads by import() and by require()', () => {
     assert.deepEqual(loadProblems(consumer, specifiers(), policy), []);
+  });
+
+  it('#3101 signal loads from its packed runtime dependencies alone and preserves FFT aliases', () => {
+    // Copy only the reachable packages. A consumer with every workspace installed
+    // would also resolve an undeclared import of functions or a reverse dependency.
+    const isolated = join(work, 'signal-only');
+    const seen = new Set();
+    const copyPackage = (name) => {
+      if (seen.has(name)) return;
+      assert.notEqual(name, '@danielsimonjr/mathts-functions');
+      seen.add(name);
+      const source = join(consumer, 'node_modules', name);
+      const manifest = JSON.parse(readFileSync(join(source, 'package.json'), 'utf8'));
+      cpSync(source, join(isolated, 'node_modules', name), { recursive: true });
+      for (const dependency of Object.keys(manifest.dependencies ?? {})) copyPackage(dependency);
+    };
+    copyPackage('@danielsimonjr/mathts-signal');
+    execFileSync(
+      process.execPath,
+      [
+        '--input-type=module',
+        '-e',
+        `
+      import assert from 'node:assert/strict';
+      import { fft, ifft, parallelFFT, parallelIFFT } from '@danielsimonjr/mathts-signal';
+      assert.equal(typeof fft, 'function');
+      assert.equal(typeof ifft, 'function');
+      assert.equal(fft, parallelFFT);
+      assert.equal(ifft, parallelIFFT);
+    `,
+      ],
+      { cwd: isolated }
+    );
+  });
+
+  it('#3103 the packed functions entry resolves its own WASM binary on opt-in', () => {
+    execFileSync(
+      process.execPath,
+      [
+        '--input-type=module',
+        '-e',
+        `
+      import assert from 'node:assert/strict';
+      import { isWasmLoaded, loadWasm } from '@danielsimonjr/mathts-functions';
+      assert.equal(isWasmLoaded(), false);
+      assert.equal(await loadWasm(), true);
+      assert.equal(isWasmLoaded(), true);
+    `,
+      ],
+      { cwd: consumer }
+    );
   });
 
   it('#893 the browser bundle of every browser-facing entry (compat included) has no Node builtin', () => {

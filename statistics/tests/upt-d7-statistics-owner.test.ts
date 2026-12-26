@@ -1,3 +1,4 @@
+import * as kernels from '../src/native.js';
 import * as functions from '@danielsimonjr/mathts-functions';
 import * as statistics from '@danielsimonjr/mathts-statistics';
 import { describe, it, expect } from 'vitest';
@@ -17,8 +18,14 @@ describe('D7 one distribution owner', () => {
   });
 });
 
-it('shares every public statistics binding with functions', () => {
+it('shares the statistics API except for the former kernel-only exports', () => {
   for (const [name, value] of Object.entries(statistics)) {
-    expect(Reflect.get(functions, name), name).toBe(value);
+    // The statistics root also exposes the native helpers that used to have
+    // their own entry. Do not widen the functions root to expose those helpers.
+    if (!Object.hasOwn(functions, name)) {
+      expect(Object.hasOwn(kernels, name), name).toBe(true);
+    } else {
+      expect(Reflect.get(functions, name), name).toBe(value);
+    }
   }
 });

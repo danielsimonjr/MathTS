@@ -4,7 +4,7 @@
  * 13 find_peaks_cwt and 24 refinepeaks of #1699. The oracle is SciPy. `refinepeaks` has no engine:
  * QLS is compared with the vertex of `numpy.polyfit`, NLS with samples of a lobe of known centre.
  */
-import { detrend } from '@danielsimonjr/mathts-statistics/kernels';
+import { detrend } from '@danielsimonjr/mathts-statistics';
 import { describe, it, expect } from 'vitest';
 import {
   argrelextrema,
