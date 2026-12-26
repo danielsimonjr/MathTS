@@ -38,6 +38,7 @@ TARGETS = {
 
 
 def read_tables(root):
+    """Verify and parse the seven pinned CSV inputs."""
     tables = {}
     for name, digest in DIGESTS.items():
         folder = "audit" if name == "known-faults" else "pinnacles"
@@ -49,6 +50,7 @@ def read_tables(root):
 
 
 def split_names(value):
+    """Parse both separators used by upstream pinnacle lists."""
     return {s.strip() for s in re.split("[,;]", value) if s.strip()}
 
 
@@ -86,6 +88,7 @@ def classify(tables):
 
 
 def select(tables, inspect=False):
+    """Yield mapped candidates and require explicit inspection of flagged rows."""
     catalogue = {i: (row, reasons) for i, row, reasons in classify(tables)}
     for target, ids in TARGETS.items():
         for number in ids:

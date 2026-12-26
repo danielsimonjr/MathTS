@@ -7,6 +7,7 @@ import {
 import { notation, infix, texSymbols } from './notation.js';
 import type { LeanApplication, LeanBinder, LeanDeclaration, LeanExpression } from './schema.js';
 
+/** Output formats supported by the statement renderer. */
 export type LeanStatementFormat = 'markdown' | 'latex' | 'mathml';
 /** A statement does not certify the claim or reconstruct the tactic tree. */
 export interface LeanStatement {

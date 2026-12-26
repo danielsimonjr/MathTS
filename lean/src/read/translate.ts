@@ -7,6 +7,7 @@ export interface LeanSource {
   license: string;
 }
 
+/** Generated TypeScript with its original declaration names. */
 export interface LeanTranslation {
   source: string;
   /** Lean name to generated export. No input names are JavaScript identifiers. */

@@ -42,8 +42,8 @@ describe('Lean scalar definitions', () => {
     expect(() => generated.translated0(1n, -1n)).toThrow('Expected Nat');
     expect(() => generated.translated7(3n, 3n)).toThrow('Lean hypothesis');
     expect(() => generated.translated7(3n, 1n)).toThrow('Lean hypothesis');
-    expect(() => generated.translated3(1 as unknown as bigint, 2n)).toThrow('Expected bigint');
-    expect(() => generated.translated6(1 as unknown as boolean, false)).toThrow('Expected boolean');
+    expect(() => generated.translated3(JSON.parse('1'), 2n)).toThrow('Expected bigint');
+    expect(() => generated.translated6(JSON.parse('1'), false)).toThrow('Expected boolean');
   });
   it('keeps malicious provenance, docs and identifiers out of executable text', () => {
     const input = parseLeanExtraction(json);
