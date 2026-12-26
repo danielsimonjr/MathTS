@@ -166,6 +166,7 @@ jobs:
           node lean/scripts/workbook.mjs
           node lean/scripts/api.mjs
           node lean/tools/Extract/statements.mjs
+          node lean/tools/Extract/check-rule.mjs
           node lean/tools/Outline/check.mjs --live
       - name: Compare binary64 arithmetic with the logical Lean model
         env:

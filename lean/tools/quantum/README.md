@@ -17,6 +17,9 @@ variable and normalization, and compare SU(2) fusion with the truncated
 Clebsch–Gordan rule. For each target, check the hypotheses against the
 proof and obtain independent test data before making correctness claims.
 
+See the [source and English comparison](english-comparison.md) for the 51
+statement locations, rendering limits and per-result reading notes.
+
 ## Reproduce the selection locally
 
 Run from this directory with Python 3.10 or later. Only seven CSV files

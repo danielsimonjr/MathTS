@@ -48,3 +48,19 @@ with ASCII module names. Separate opt-in jobs exercise a
 compiler regenerated three core records. Their structured content
 matches after trimming trailing whitespace in two doc comments. These
 specific experiments do not enable arbitrary project loading in the API.
+
+## Review a guarded rule
+
+Run `node lean/tools/Extract/check-rule.mjs` after the workspace build.
+The example selects the compiled `LeanTranslation.natSwap` theorem and
+passes a single callback to `simplify`. The callback changes `1 + 2` to
+`2 + 1`. Its strict ordering hypothesis prevents a second swap. A symbolic
+sum, unsafe integer or inexact intermediate stays unchanged.
+
+`reviewNatRule` in [rewrite.mjs](rewrite.mjs) accepts only commutation of
+two Nat variables under a strict ordering, with standard addition or
+multiplication. It checks the operation, instance, argument order and
+hypothesis before creating a callback. It returns provenance and property
+test source for inspection. It never runs that source or registers any
+rule. The declaration status remains unchecked. Review the theorem and
+its intended arithmetic domain before passing the callback to simplify.
