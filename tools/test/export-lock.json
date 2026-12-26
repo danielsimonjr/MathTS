@@ -127,6 +127,101 @@
       "typed": {
         "kind": "function"
       }
+    },
+    "./internal": {
+      "ConversionDef": {
+        "kind": "type"
+      },
+      "MathTSTypeDef": {
+        "kind": "type"
+      },
+      "MathTSTyped": {
+        "kind": "type"
+      },
+      "ReferTo": {
+        "kind": "type"
+      },
+      "ReferToSelf": {
+        "kind": "type"
+      },
+      "SignatureFunction": {
+        "kind": "type"
+      },
+      "SignatureImpl": {
+        "kind": "type"
+      },
+      "SignatureRecord": {
+        "kind": "type"
+      },
+      "TypeDef": {
+        "kind": "type"
+      },
+      "TypeRegistry": {
+        "kind": "function"
+      },
+      "TypedFunction": {
+        "kind": "type"
+      },
+      "TypedInstance": {
+        "kind": "type"
+      },
+      "bigNumberToNumber": {
+        "kind": "function"
+      },
+      "bigintToNumber": {
+        "kind": "function"
+      },
+      "booleanToNumber": {
+        "kind": "function"
+      },
+      "convertToNumber": {
+        "kind": "function"
+      },
+      "create": {
+        "kind": "function"
+      },
+      "createTypedIntegration": {
+        "kind": "function"
+      },
+      "fractionToNumber": {
+        "kind": "function"
+      },
+      "initTypedWasm": {
+        "kind": "function"
+      },
+      "isDenseMatrix": {
+        "kind": "function"
+      },
+      "isMatrix": {
+        "kind": "function"
+      },
+      "isNumberTypedArray": {
+        "kind": "function"
+      },
+      "isSparseMatrix": {
+        "kind": "function"
+      },
+      "isTypedWasmAvailable": {
+        "kind": "function"
+      },
+      "isUint8Array": {
+        "kind": "function"
+      },
+      "isUnaryCollectionCallback": {
+        "kind": "function"
+      },
+      "isUnit": {
+        "kind": "function"
+      },
+      "stringToNumber": {
+        "kind": "function"
+      },
+      "typed": {
+        "kind": "function"
+      },
+      "unaryCollectionCallback": {
+        "kind": "function"
+      }
     }
   },
   "@danielsimonjr/mathts-core": {

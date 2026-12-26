@@ -6,7 +6,7 @@ import ts from 'typescript-parser';
 import { repoRoot, workspaceDirs } from './workspaces.mjs';
 
 const excluded =
-  /(^|\/)(node_modules|dist|build|coverage|docs|site|patches|assembly|packages\/(typed-function|workerpool))(\/|$)/;
+  /(^|\/)(node_modules|dist|build|coverage|docs|site|patches|assembly|typed-function\/vendor|packages\/workerpool)(\/|$)/;
 
 export function classify(path) {
   if (excluded.test(path) || !/\.[cm]?tsx?$/.test(path) || /\.(d|generated)\.[cm]?tsx?$/.test(path))

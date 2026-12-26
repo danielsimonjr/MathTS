@@ -871,7 +871,7 @@ jobs:
         run: |
           mkdir -p coverage-artifacts/packages
           cp packages-coverage.log coverage-artifacts/packages/
-          for f in */coverage/lcov.info packages/*/coverage/lcov.info; do
+          for f in */coverage/lcov.info; do
             [ -f "$f" ] || continue
             case "$f" in compat/*) continue ;; esac
             mkdir -p "coverage-artifacts/packages/$(dirname "$f")"

@@ -12,7 +12,7 @@ export const repoRoot = fileURLToPath(new URL('../../', import.meta.url));
 /**
  * List the workspace package directories, relative to the repository root.
  * @param {string} [root] repository root; defaults to this checkout (tests pass a fixture)
- * @returns {string[]} directories such as `core` or `packages/typed-function`, in manifest order.
+ * @returns {string[]} directories such as `core` or `typed-function`, in manifest order.
  */
 export function workspaceDirs(root = repoRoot) {
   const rootPkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));

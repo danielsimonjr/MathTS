@@ -77,21 +77,18 @@ test('mapDeclarationPathToSource maps dist .d.ts back to src .ts and ignores ext
   try {
     mkdirSync(join(root, 'core/src/math'), { recursive: true });
     mkdirSync(join(root, 'core/dist/math'), { recursive: true });
-    mkdirSync(join(root, 'packages/typed-function/src'), { recursive: true });
-    mkdirSync(join(root, 'packages/typed-function/dist'), { recursive: true });
+    mkdirSync(join(root, 'typed-function/src'), { recursive: true });
+    mkdirSync(join(root, 'typed-function/dist'), { recursive: true });
     writeFileSync(join(root, 'core/src/math/add.ts'), 'export function add() {}\n');
-    writeFileSync(
-      join(root, 'packages/typed-function/src/typed.ts'),
-      'export function typed() {}\n'
-    );
+    writeFileSync(join(root, 'typed-function/src/mathts-typed.ts'), 'export function typed() {}\n');
 
     assert.equal(
       mapDeclarationPathToSource(root, join(root, 'core/dist/math/add.d.ts')),
       'core/src/math/add.ts'
     );
     assert.equal(
-      mapDeclarationPathToSource(root, join(root, 'packages/typed-function/dist/typed.d.ts')),
-      'packages/typed-function/src/typed.ts'
+      mapDeclarationPathToSource(root, join(root, 'typed-function/dist/mathts-typed.d.ts')),
+      'typed-function/src/mathts-typed.ts'
     );
     assert.equal(
       mapDeclarationPathToSource(root, join(root, 'core/dist/generated-only.d.ts')),
@@ -105,11 +102,9 @@ test('mapDeclarationPathToSource maps dist .d.ts back to src .ts and ignores ext
 });
 
 test('packageOfPath keeps packages/<name> as two segments', () => {
+  assert.equal(packageOfPath('/repo', 'packages/example/src/index.ts'), 'packages/example');
   assert.equal(packageOfPath('/repo', 'functions/src/typed/add.ts'), 'functions');
-  assert.equal(
-    packageOfPath('/repo', 'packages/typed-function/src/index.ts'),
-    'packages/typed-function'
-  );
+  assert.equal(packageOfPath('/repo', 'typed-function/src/index.ts'), 'typed-function');
 });
 
 test('assembleInventoryRecords merges identical declarations across surfaces and keeps aliases distinct', () => {

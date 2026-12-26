@@ -353,10 +353,14 @@ export function pageHref(
   // plain-name link does not exist. The canonical-record fallback picks the page of the
   // package that carries the name's canonical functions export — where an alias or
   // re-export of another package binds — before it falls back to the package docs page.
+  const belongsTo = (path, pkg) =>
+    path.startsWith(`${pkg}/`) ||
+    path === pkg ||
+    (pkg === 'typed-function' && path.startsWith('packages/typed-function/'));
   if (ctx?.pagesByName && ctx.canonicalPackage) {
     const candidates = [...(ctx.pagesByName.get(name) ?? [])].sort();
     for (const candidate of candidates) {
-      if (candidate.startsWith(`${ctx.canonicalPackage}/`) || candidate === ctx.canonicalPackage) {
+      if (belongsTo(candidate, ctx.canonicalPackage)) {
         return `../reference/functions/${candidate}`;
       }
     }
@@ -366,7 +370,7 @@ export function pageHref(
   // the package docs page when that leaves zero or several candidates.
   if (pages.length > 1) {
     const ownPkg = record?.package ? basename(record.package) : null;
-    let candidates = ownPkg ? pages.filter((p) => p.split('/')[0] === ownPkg) : [];
+    let candidates = ownPkg ? pages.filter((p) => belongsTo(p, ownPkg)) : [];
     if (candidates.length !== 1) {
       candidates = pages.filter((p) => !isPlotPackageRootPage(p));
       if (candidates.length !== 1) candidates = [];
@@ -412,8 +416,8 @@ export class PageIndexMap extends Map {
  * or more candidates all carry that surface (or none does), the name keeps no plain key and
  * such a row links the package docs page, as before.
  *
- * A page path is `<package>/<category>/index.md`. `<package>` is the record's workspace
- * directory, which is two segments for the `packages/typed-function` workspace, so the
+ * A page path is `<package>/<category>/index.md`. The typed-function pages retain
+ * the published two-segment URL prefix `packages/typed-function`, so the
  * category is read as the second-to-last segment and the package as everything before it.
  *
  * @param {string} pagesRoot absolute path of docs/reference/functions
@@ -632,6 +636,20 @@ function pickRecord(records, pkgKey) {
   );
 }
 
+/** Core re-exports the dispatcher's guards, including names also defined by functions. */
+export function dispatchRecord(pkgKey, records) {
+  if (pkgKey === 'typed-function') {
+    // The raw vendor functions have separate declarations for core's typed interface.
+    return records.find((record) => record.sourceFile === 'typed-function/src/index.ts');
+  }
+  if (pkgKey !== 'core') return;
+  const source =
+    records.find((record) => record.sourceFile === 'core/src/typed.ts') ??
+    records.find((record) => record.sourceFile === 'typed-function/src/mathts-typed.ts') ??
+    records.find((record) => record.sourceFile === 'typed-function/src/index.ts');
+  if (source) return { ...source, category: 'typed-function' };
+}
+
 /**
  * Build the assembled data object both renderers consume. Deterministic: every list is
  * sorted and every fact comes from the built namespaces, the manifests, the committed
@@ -664,7 +682,8 @@ async function buildData({ rows, npmNameToKey, pageIndex, inventory, mods, ref, 
     for (const { name } of names) {
       const value = entry[name];
       const direct = inventory.byKey.get(`${pkgKey}|${name}`);
-      const record = direct ?? pickRecord(inventory.fallback.get(name) ?? [], pkgKey);
+      const candidates = inventory.fallback.get(name) ?? [];
+      const record = dispatchRecord(pkgKey, candidates) ?? direct ?? pickRecord(candidates, pkgKey);
       const { category, kind, summary } = classifyEntry(pkgKey, name, value, record);
       if (!byCategory.has(category)) byCategory.set(category, []);
       byCategory.get(category).push({

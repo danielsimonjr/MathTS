@@ -10,6 +10,7 @@ import {
   buildPageIndexMap,
   classifyEntry,
   collectEntry,
+  dispatchRecord,
   docPageFallbackNames,
   isCreateFactory,
   pageHref,
@@ -18,6 +19,16 @@ import {
   renderMarkdown,
   resolveRowSpecifier,
 } from '../generate-public-api-index.mjs';
+
+test('core keeps its own dispatch signatures when the same name has several owners', () => {
+  const raw = { sourceFile: 'typed-function/src/index.ts', category: '(root)' };
+  const bound = { sourceFile: 'typed-function/src/mathts-typed.ts', category: '(root)' };
+  const other = { sourceFile: 'functions/src/shared/is.ts', category: 'shared' };
+  assert.deepEqual(dispatchRecord('core', [other, raw]), { ...raw, category: 'typed-function' });
+  assert.deepEqual(dispatchRecord('core', [bound, raw]), { ...bound, category: 'typed-function' });
+  assert.equal(dispatchRecord('typed-function', [bound, raw]), raw);
+  assert.equal(dispatchRecord('functions', [other, raw]), undefined);
+});
 
 /** The Packages table of docs/api/README.md, condensed for the fixtures. */
 const README_TABLE = [
@@ -230,7 +241,7 @@ test('a core package-root page keeps the detail link main already serves', () =>
   pageIndex2.note('create', 'plot/charts/a-u/create.md');
   assert.equal(
     pageHref('typed-function', 'factories', 'create', pageIndex2, 'typed-function.md', {
-      package: 'packages/typed-function',
+      package: 'typed-function',
     }),
     '../reference/functions/core/typed-function/c-t/create.md'
   );
@@ -295,22 +306,30 @@ test('an ambiguous name resolves to the canonical functions-export page, not a d
   assert.equal(pageHref('compat', 'expression', 'derivative', pageIndex, docs), 'compat.md');
 });
 
-test('buildPageIndexMap indexes a nested workspace package and its basename', () => {
+test('buildPageIndexMap links the flat typed-function workspace to its published URL', () => {
   const root = mkdtempSync(join(tmpdir(), 'api-pages-'));
   try {
-    // A page lives under the record's workspace directory, which is two segments for the
-    // `packages/typed-function` workspace; an index row knows only the basename.
-    mkdirSync(join(root, 'packages/typed-function/factories'), { recursive: true });
+    mkdirSync(join(root, 'packages/typed-function/(root)'), { recursive: true });
     writeFileSync(
-      join(root, 'packages/typed-function/factories/index.md'),
-      '# factories\n\n- [`createTyped`](c/createTyped.md)\n'
+      join(root, 'packages/typed-function/(root)/index.md'),
+      '# (root)\n\n- [`buildSignature`](b-p/buildSignature.md)\n'
     );
     const pageIndex = buildPageIndexMap(root);
-    const page = 'packages/typed-function/factories/c/createTyped.md';
-    assert.equal(pageIndex.get(`packages/typed-function|factories|createTyped`), page);
-    assert.equal(pageIndex.get(`typed-function|factories|createTyped`), page);
+    const page = 'packages/typed-function/(root)/b-p/buildSignature.md';
+    assert.equal(pageIndex.get(`packages/typed-function|(root)|buildSignature`), page);
+    assert.equal(pageIndex.get(`typed-function|(root)|buildSignature`), page);
     assert.equal(
-      pageHref('typed-function', 'factories', 'createTyped', pageIndex, 'typed-function.md'),
+      pageHref('typed-function', '(root)', 'buildSignature', pageIndex, 'typed-function.md'),
+      `../reference/functions/${page}`
+    );
+    const pagesByName = new Map([
+      ['buildSignature', new Set([page, 'other/helpers/b/buildSignature.md'])],
+    ]);
+    assert.equal(
+      pageHref('compat', 'helpers', 'buildSignature', new Map(), 'compat.md', {
+        pagesByName,
+        canonicalPackage: 'typed-function',
+      }),
       `../reference/functions/${page}`
     );
   } finally {

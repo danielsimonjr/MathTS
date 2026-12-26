@@ -31,7 +31,7 @@ function assert(condition, message) {
 
 /** One representative call per published package, keyed by the package directory. */
 const CHECKS = {
-  'packages/typed-function': (m) => {
+  'typed-function': (m) => {
     const typed = m.create();
     const double = typed('double', { number: (x) => x * 2 });
     assert(double(21) === 42, 'typed double(21) === 42');

@@ -64,7 +64,7 @@ const END = '<!-- END GENERATED -->';
  * four pairs `(root)`, `backends`, `operations` and `types` — and pages the `gpu/(root)`
  * package-root surface the gpu lane left (all
  * lanes' pairs sit in {@link PACKAGE_ROOT_PAGED_CATEGORIES}); wave 7 also pages the
- * `packages/typed-function` package root. Add a new pair to extend the pages
+ * `typed-function` package root. Add a new pair to extend the pages
  * to another category. A pair of {@link PACKAGE_ROOT_PAGED_CATEGORIES} pages only the
  * names the matching list of {@link PACKAGE_ROOT_PAGED_NAMES_FILE} holds, so a wave pages
  * exactly the names its inventory recorded as unlinked.
@@ -98,7 +98,7 @@ const END = '<!-- END GENERATED -->';
  * statistics categories: a wave-6 statistics record whose public listing sits under
  * `@danielsimonjr/mathts-functions` now pages through the functions-export set (see
  * {@link selectedFunctions}). Wave 7 also adds the
- * `packages/typed-function/(root)` pair to this list and pages the `packages/typed-function`
+ * `typed-function/(root)` pair to this list and pages the `typed-function`
  * package root through the same set (#3020). That wave also pages the worker-pool surface
  * of `@danielsimonjr/mathts-parallel` as `parallel/workerpool`, which joins {@link CATEGORIES}
  * and {@link PACKAGE_ROOT_PAGED_CATEGORIES}, so the package-root-only records of the
@@ -194,7 +194,7 @@ export const CATEGORIES = [
   'parallel/strategies',
   'parallel/workerpool',
   'matrix/backends',
-  'packages/typed-function/(root)',
+  'typed-function/(root)',
   'assembly/(root)',
   'assembly/ops',
   'assembly/array-kernels',
@@ -326,8 +326,8 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * `## @danielsimonjr/mathts-autograd` section of `docs/api/API.md`. Wave 7 also pages the
  * `(root)`, `document`, `execution` and `render` categories of
  * `@danielsimonjr/mathts-workbook`, whose records carry the package-root surface only, and
- * the statistics root and descriptive-measures pairs. Wave 7 also pages the `packages/typed-function` package root, whose records
- * carry the package-root surface only. A package-root-only
+ * the statistics root and descriptive-measures pairs. Wave 7 also pages the
+ * `typed-function` package root. A package-root-only
  * record of one of these pairs takes a page only when `docs/api/API.md` lists the name for
  * the record's package root, because these pages are authored for the package-root export
  * set. A pair in this set also keeps the listed-name gate of
@@ -375,7 +375,7 @@ export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([
   'matrix/operations',
   'matrix/types',
   'gpu/(root)',
-  'packages/typed-function/(root)',
+  'typed-function/(root)',
   'parallel/(root)',
   'parallel/operations',
   'parallel/strategies',
@@ -615,6 +615,13 @@ export function listedForPackage(baseNpm, name, publicApiNames) {
   return false;
 }
 
+// Keep the published reference URL when reading and writing pages. All selection
+// and package lookups use the current workspace directory.
+const TYPED_ROOT = 'typed-function/(root)';
+const TYPED_REFERENCE = 'packages/typed-function/(root)';
+const referenceDirectory = (pair) => (pair === TYPED_ROOT ? TYPED_REFERENCE : pair);
+const inventoryPair = (dir) => (dir === TYPED_REFERENCE ? TYPED_ROOT : dir);
+
 /**
  * The names that already have a page under {@link PAGES_ROOT}, mapped to the
  * `package/category` pairs that hold a page of that name. A stem with the
@@ -639,10 +646,7 @@ export function pagePairIndex(pagesRoot = PAGES_ROOT) {
       if (entry.isDirectory()) walk(abs, rel ? `${rel}/${entry.name}` : entry.name);
       else if (entry.isFile() && entry.name.endsWith('.md') && entry.name !== INDEX_NAME) {
         const parts = rel.split('/');
-        // The pair is every directory before the bucket: a top-level package (`core/config`)
-        // and a nested one (`packages/typed-function/(root)`) alike record their full
-        // `${package}/${category}` path here, so a gate compares pairs, not prefixes.
-        const pair = parts.slice(0, -1).join('/');
+        const pair = inventoryPair(parts.slice(0, -1).join('/'));
         const name = entry.name.slice(0, -3).replace(/-\d$/, '');
         if (!pairs.has(name)) pairs.set(name, new Set());
         pairs.get(name).add(pair);
@@ -656,10 +660,34 @@ export function pagePairIndex(pagesRoot = PAGES_ROOT) {
 /**
  * Keep published functions URLs and example imports stable after #3094. The
  * inventory still identifies the implementation package, and the page links
- * directly to its source. Only a functions export can use these public routes.
+ * directly to its source. Core also publishes the bound typed instance and guards.
  */
 function functionsPage(record) {
+  if (
+    [
+      'core/src/typed.ts',
+      'typed-function/src/mathts-typed.ts',
+      'typed-function/src/type-bridge.ts',
+    ].includes(record.sourceFile)
+  ) {
+    return { ...record, package: 'core', category: 'typed-function' };
+  }
   if (!record.surfaces?.functionsExport) return record;
+  if (
+    record.sourceFile === 'typed-function/src/index.ts' &&
+    [
+      'isArray',
+      'isBigInt',
+      'isBoolean',
+      'isFunction',
+      'isNull',
+      'isObject',
+      'isString',
+      'isUndefined',
+    ].includes(record.name)
+  ) {
+    return { ...record, package: 'core', category: 'type-guards' };
+  }
   const owner = record.package;
   const category = record.category;
   if (owner === 'signal' && ['signal', 'typed', 'numeric', 'special', 'image'].includes(category)) {
@@ -1053,8 +1081,7 @@ export function fileStems(names) {
  */
 export function pagePath(record, ctx) {
   return join(
-    record.package,
-    record.category,
+    referenceDirectory(`${record.package}/${record.category}`),
     ctx.nameToDir.get(record.name),
     `${ctx.stemBy.get(record.name)}.md`
   );
@@ -1123,7 +1150,10 @@ export function renderFactsBlock(record, ctx) {
  */
 export function renderIndex(ctx) {
   const overview = join(PAGES_ROOT, '..', 'functions.md');
-  const overviewRel = relative(join(PAGES_ROOT, ctx.category), overview).replace(/\\/g, '/');
+  const overviewRel = relative(
+    join(PAGES_ROOT, referenceDirectory(ctx.category)),
+    overview
+  ).replace(/\\/g, '/');
   const lines = [`# ${ctx.category.split('/').pop()}`, ''];
   lines.push('Generated index of every function in this category. See');
   lines.push(`[Function Reference](${overviewRel}) for the overview.`);
@@ -1218,8 +1248,8 @@ export function collectProse(root = PAGES_ROOT) {
         const heading = text.slice(0, start).match(/^# (.+)$/m);
         if (!heading) continue;
         const rel = relative(root, abs).replace(/\\/g, '/');
-        const [pkg, cat] = rel.split('/');
-        prose.set(`${pkg}/${cat}/${heading[1]}`, {
+        const pair = inventoryPair(rel.split('/').slice(0, -2).join('/'));
+        prose.set(`${pair}/${heading[1]}`, {
           relPath: rel,
           head: text.slice(0, start),
           tail: text.slice(end + END.length),
@@ -1420,7 +1450,7 @@ async function generate() {
   for (const category of ctx.categories) {
     const catCtx = ctx.contexts.get(category);
     for (const record of catCtx.functions) await writePage(record, catCtx);
-    const dir = join(PAGES_ROOT, category);
+    const dir = join(PAGES_ROOT, referenceDirectory(category));
     mkdirSync(dir, { recursive: true });
     const indexPath = join(dir, INDEX_NAME);
     writeFileSync(indexPath, await formatMarkdown(renderIndex(catCtx), indexPath));

@@ -6,13 +6,14 @@ describe('workspaceMathtsClosure', () => {
   it('closes functions dependencies through the workspace graph', () => {
     const closure = workspaceMathtsClosure(['functions'], repoRoot);
     const mustHave = [
-    'core',
-    'expression',
-    'functions',
-    'gpu',
-    'matrix',
-    'parallel',
-  ];
+      'core',
+      'expression',
+      'functions',
+      'gpu',
+      'matrix',
+      'parallel',
+      'typed-function',
+    ];
     for (const dir of mustHave) {
       assert.ok(closure.includes(dir), `expected ${dir} in closure, got ${closure.join(', ')}`);
     }
