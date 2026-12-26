@@ -30,6 +30,12 @@ test('workflow paths include proof inputs and exclude unrelated changes', () => 
   assert.ok(pattern.test('lean/lake/' + path));
   assert.ok(pattern.test('.github/workflows/lean.yml'));
   assert.ok(pattern.test('parallel/src/strategies/chunk.ts'));
+  assert.ok(pattern.test('core/src/types/bigint-gcd.ts'));
+  assert.ok(pattern.test('workbook/src/document/graph.ts'));
+  assert.ok(pattern.test('assembly/src/ops/array.ts'));
+  assert.ok(pattern.test('assembly/src/ops/f64-buffer.ts'));
+  assert.ok(pattern.test('core/src/types/complex/elementary/division.ts'));
+  assert.ok(pattern.test('core/src/types/bignumber/bignumber.ts'));
   assert.equal(pattern.test('docs/api/plot.md'), false);
 });
 
