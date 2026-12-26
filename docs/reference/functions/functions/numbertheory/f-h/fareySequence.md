@@ -43,4 +43,4 @@ fareySequence(5).length; // => 11
 
 ## See Also
 
-[`rat`](../r-t/rat.md) and [`rationalApproximation`](../r-t/rationalApproximation.md) for single rational approximations, and `eulerPhi` for the count of reduced fractions with a fixed denominator.
+[`rat`](../r-t/rat.md) and [`rationalApproximation`](../r-t/rationalApproximation.md) for single rational approximations, and [`eulerPhi`](../../typed/e-1/eulerPhi.md) for the count of reduced fractions with a fixed denominator.

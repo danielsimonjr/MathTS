@@ -53,4 +53,4 @@ exp(0); // => 1
 
 ## See Also
 
-`expm1`, `log`, `pow`, and `exp2`.
+[`expm1`](expm1.md), [`log`](<../../../matrix/(root)/d-l/log.md>), [`pow`](../m-s/pow.md), and [`exp2`](../../ufuncs/a-e/exp2.md).

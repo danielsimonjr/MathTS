@@ -41,4 +41,4 @@ quaternionNormalize([1, 2, 3, 4]); // => [0.18257418583505536, 0.365148371670110
 
 ## See Also
 
-`quatNormalize` (root category) is the out-first kernel form; `quaternionInverse` and `quaternionSlerp` build on the unit form.
+[`quatNormalize`](<../../(root)/l-v/quatNormalize.md>) (root category) is the out-first kernel form; [`quaternionInverse`](quaternionInverse.md) and [`quaternionSlerp`](quaternionSlerp.md) build on the unit form.

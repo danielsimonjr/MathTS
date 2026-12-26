@@ -41,4 +41,4 @@ mdl.coefficients[0].estimate; // => 7.355683431051115
 
 ## See Also
 
-`nlinfit` returns the raw least-squares output without the inference wrapper, [`confidence`](../c-1/confidence.md) bounds raw parameters, and `profileLikelihood` reads likelihood profiles off the fit.
+[`nlinfit`](../n/nlinfit.md) returns the raw least-squares output without the inference wrapper, [`confidence`](../c-1/confidence.md) bounds raw parameters, and [`profileLikelihood`](../p/profileLikelihood.md) reads likelihood profiles off the fit.

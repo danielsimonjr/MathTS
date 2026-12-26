@@ -45,4 +45,4 @@ scores(
 
 ## See Also
 
-[`Nipals`](../n/Nipals.md) builds the analysis, and `loadings` exposes the variable weights.
+[`Nipals`](../n/Nipals.md) builds the analysis, and [`loadings`](../l-1/loadings.md) exposes the variable weights.

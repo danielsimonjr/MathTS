@@ -41,4 +41,4 @@ KaiserBesselWindow(0.5); // => 0.002
 
 ## See Also
 
-[`kaiserWindow`](kaiserWindow.md) builds the sampled window with a free `beta`.
+[`kaiserWindow`](kaiserWindow.md) builds the sampled window with a free [`beta`](../../../statistics/probability-laws/b-w/beta.md).

@@ -54,4 +54,4 @@ realpow(2, 0.5) === Math.SQRT2; // => true
 
 ## See Also
 
-`pow`, `floatPower`, and `realsqrt`.
+[`pow`](../../arith-dispatch/m-s/pow.md), [`floatPower`](../f-n/floatPower.md), and [`realsqrt`](realsqrt.md).

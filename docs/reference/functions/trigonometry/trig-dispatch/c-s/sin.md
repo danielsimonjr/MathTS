@@ -64,4 +64,4 @@ sin(Math.PI); // => 1.2246467991473532e-16
 
 ## See Also
 
-`cos`, `tan`, `asin` for the inverse, and the degree- and pi-scaled variants `sind` and `sinpi`.
+[`cos`](cos.md), [`tan`](../t/tan.md), [`asin`](../a/asin.md) for the inverse, and the degree- and pi-scaled variants [`sind`](sind.md) and [`sinpi`](sinpi.md).

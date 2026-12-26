@@ -48,4 +48,4 @@ Math.exp(-Math.PI * Math.PI * 0.1); // => 0.37270783885343794
 
 ## See Also
 
-`multigrid` solves the elliptic steady state, and `relax` sweeps it by SOR.
+[`multigrid`](../m/multigrid.md) solves the elliptic steady state, and [`relax`](../r-1/relax.md) sweeps it by SOR.

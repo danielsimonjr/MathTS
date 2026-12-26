@@ -38,4 +38,4 @@ SplineWeights(s.spline); // => [1, 1, 1]
 
 ## See Also
 
-`SplineKnots` and `SplineDegree` read the other descriptors, and `rsmak` presets rational weights.
+[`SplineKnots`](SplineKnots.md) and [`SplineDegree`](SplineDegree.md) read the other descriptors, and [`rsmak`](../r-2/rsmak.md) presets rational weights.

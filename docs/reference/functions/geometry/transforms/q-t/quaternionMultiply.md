@@ -50,4 +50,4 @@ Two quarter turns about `z` send `+x` to `−x`.
 
 ## See Also
 
-`quatMultiply` (root category) is the out-first kernel form; `quaternionRotate` applies a product to a vector.
+[`quatMultiply`](<../../(root)/l-v/quatMultiply.md>) (root category) is the out-first kernel form; [`quaternionRotate`](quaternionRotate.md) applies a product to a vector.

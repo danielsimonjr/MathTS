@@ -44,4 +44,4 @@ String(Quantity(MixedMagnitude([5, 11]), ['ft', 'in'])); // => "71 in"
 
 ## See Also
 
-`Quantity`, `QuantityMagnitude`, and `separateUnits`.
+[`Quantity`](../n-r/Quantity.md), [`QuantityMagnitude`](../n-r/QuantityMagnitude.md), and [`separateUnits`](../s-v/separateUnits.md).

@@ -35,4 +35,4 @@ pwrfit([1, 2, 3, 4], [1, 2.6, 5.2, 8.6], [1, 1, 1]); // => [0.613339827522482, 1
 
 ## See Also
 
-`lnfit` and `lgsfit` are the log and logistic curve fits, and [`LeastSquaresFit`](../l-1/LeastSquaresFit.md) bounds the parameters.
+[`lnfit`](../l-1/lnfit.md) and [`lgsfit`](../l-1/lgsfit.md) are the log and logistic curve fits, and [`LeastSquaresFit`](../l-1/LeastSquaresFit.md) bounds the parameters.

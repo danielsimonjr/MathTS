@@ -14,7 +14,7 @@
 dStabilityConditions(f: ((x: number) => number) | ((x: number[]) => number[]), fixedPoint: number | readonly number[], options: { tol?: number; jacobian?: (x: number[]) => number[][] } = {}): DiscreteStabilityResult
 ```
 
-**See Also:** [`dFixedPoints`](dFixedPoints.md) · [`fixedPointList`](../f-1/fixedPointList.md) · [`juliaSetBoettcher`](../j-k/juliaSetBoettcher.md) · [`juliaSetIterationCount`](../j-k/juliaSetIterationCount.md) · [`juliaSetPoints`](../j-k/juliaSetPoints.md) · [`mandelbrotSetBoettcher`](../m/mandelbrotSetBoettcher.md) · [`mandelbrotSetDistance`](../m/mandelbrotSetDistance.md) · [`mandelbrotSetIterationCount`](../m/mandelbrotSetIterationCount.md)
+**See Also:** [`dFixedPoints`](dFixedPoints.md) · [`finiteTimeLyapunovExponent`](../f-1/finiteTimeLyapunovExponent.md) · [`fixedPointList`](../f-1/fixedPointList.md) · [`juliaSetBoettcher`](../j-k/juliaSetBoettcher.md) · [`juliaSetIterationCount`](../j-k/juliaSetIterationCount.md) · [`juliaSetPoints`](../j-k/juliaSetPoints.md) · [`mandelbrotSetBoettcher`](../m/mandelbrotSetBoettcher.md) · [`mandelbrotSetDistance`](../m/mandelbrotSetDistance.md)
 <!-- END GENERATED -->
 
 Linear stability of fixed points of a discrete map (Mathematica `DStabilityConditions`).

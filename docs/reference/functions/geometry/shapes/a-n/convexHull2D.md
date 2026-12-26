@@ -68,4 +68,4 @@ polygonArea(
 
 ## See Also
 
-`convexHull` (hulls-tessellation) returns indices and measures; `convexHull3D` is the 3-D counterpart.
+[`convexHull`](../../hulls-tessellation/a-v/convexHull.md) (hulls-tessellation) returns indices and measures; [`convexHull3D`](convexHull3D.md) is the 3-D counterpart.

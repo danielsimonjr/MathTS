@@ -49,4 +49,4 @@ iv.integrate(0.5).map((c) => +c.im.toFixed(9)); // => [0.5]
 
 ## See Also
 
-[`solveIvp`(../s-2/solveIvp.md) integrates real systems, and `odeint` exposes the SciPy LSODA form of the same engine.
+[`solveIvp`(../s-2/solveIvp.md) integrates real systems, and [`odeint`](../o/odeint.md) exposes the SciPy LSODA form of the same engine.

@@ -42,4 +42,4 @@ findConstant('not a constant'); // => []
 
 ## See Also
 
-`value`, `constantUnit`, and `constantPrecision`.
+[`value`](../s-v/value.md), [`constantUnit`](constantUnit.md), and [`constantPrecision`](constantPrecision.md).

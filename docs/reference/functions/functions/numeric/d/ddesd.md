@@ -62,4 +62,4 @@ A delay function must return the delayed time `d <= t`, not a positive lag:
 
 ## See Also
 
-[`ddensd`](ddensd.md) adds neutral derivative delays, `odeDelay` builds the distributed-delay spec, and [`deval`](deval.md) evaluates the solution.
+[`ddensd`](ddensd.md) adds neutral derivative delays, [`odeDelay`](../o/odeDelay.md) builds the distributed-delay spec, and [`deval`](deval.md) evaluates the solution.

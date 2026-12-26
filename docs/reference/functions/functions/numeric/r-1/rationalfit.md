@@ -36,4 +36,4 @@ rationalfit([0, 1, 2, 3], [1, 1.5, 1.8, 2], 0.95, 1, 1).map((row) => row[0]); //
 
 ## See Also
 
-[`rationalfitnp`](rationalfitnp.md) adds the numerical polish, `rationalint` integrates the fitted model, and `linfit` fits plain bases.
+[`rationalfitnp`](rationalfitnp.md) adds the numerical polish, [`rationalint`](rationalint.md) integrates the fitted model, and [`linfit`](../l-1/linfit.md) fits plain bases.

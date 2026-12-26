@@ -32,4 +32,4 @@ optimwarmstart([0, 0]); // => { x: [0, 0], options: {} }
 
 ## See Also
 
-`quadprog` of the same module consumes the package in its `x0` option.
+[`quadprog`](../../typed/q/quadprog.md) of the same module consumes the package in its `x0` option.

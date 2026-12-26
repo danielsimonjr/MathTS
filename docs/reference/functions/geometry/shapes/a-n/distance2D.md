@@ -43,4 +43,4 @@ A plain `sqrt(x² + y²)` would underflow to `0` here; the `hypot` fallback keep
 
 ## See Also
 
-`distance3D` and `distanceND` extend to higher dimensions; `distanceMatrix` computes all pairs at once.
+[`distance3D`](distance3D.md) and [`distanceND`](distanceND.md) extend to higher dimensions; [`distanceMatrix`](distanceMatrix.md) computes all pairs at once.

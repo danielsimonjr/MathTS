@@ -52,4 +52,4 @@ nextafter(1, 2) - 1 === Number.EPSILON; // => true
 
 ## See Also
 
-`spacing`, `ldexp`, and `frexp`.
+[`spacing`](../p-s/spacing.md), [`ldexp`](ldexp.md), and [`frexp`](frexp.md).

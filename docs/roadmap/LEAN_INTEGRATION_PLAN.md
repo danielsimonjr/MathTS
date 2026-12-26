@@ -247,6 +247,8 @@ Start with algebra. Topology and Lie theory can proceed in parallel on homology 
 
 ### Second wave ([#3055](https://github.com/danielsimonjr/MathTS/issues/3055))
 
+See the [field audit](FIELD_AUDIT.md) for the source comparison, scope decisions and accepted dynamics extension.
+
 Audit differential geometry, algebraic geometry, elliptic curves, modular forms, dynamical systems, coding theory, game theory, tropical algebra, p-adic numbers, matroids, polytopes, Coxeter groups and finite categories. Check existing special cases such as [polynomial Hensel lifting](../../functions/src/typed/factorization/hensel.ts) and the [graph Tutte polynomial](../../functions/src/graph/parity-1660/cycles-polynomials.ts). Recommend an existing module, a new package or deferral for each field. Each additional package needs a separate decision.
 
 ### Rules for a new package

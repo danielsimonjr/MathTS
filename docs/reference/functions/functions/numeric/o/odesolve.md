@@ -41,4 +41,4 @@ odesolve((t, y) => y, [0, 1], [1])(0.5); // => [1.648720459653774]
 
 ## See Also
 
-[`deval`](../d/deval.md) evaluates the result objects in the same way, and `solveIvp` returns the discrete form.
+[`deval`](../d/deval.md) evaluates the result objects in the same way, and [`solveIvp`](../s-2/solveIvp.md) returns the discrete form.

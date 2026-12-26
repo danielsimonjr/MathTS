@@ -38,10 +38,9 @@ Parallel histogram: promise for the counts of `bins` equal-width bins.
 
 ### Basic Examples
 
-In a caller that awaits the promise:
-
 ```ts
-// const counts = await parallelStatHistogram(new Float64Array([1, 2, 3, 4]), 2);
+const counts = await parallelStatHistogram(new Float64Array([1, 2, 3, 4]), 2);
+counts; // => [2, 2]
 ```
 
 The two bins above and below the middle count 2 each.

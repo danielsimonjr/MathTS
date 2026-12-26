@@ -36,4 +36,4 @@ geodesicOpening([0, 4, 0, 0, 4, 0], 1); // => [0, 0, 0, 0, 0, 0]
 
 ## See Also
 
-`geodesicClosing`, `geodesicErosion`, and `geometricMeanFilter`.
+[`geodesicClosing`](geodesicClosing.md), [`geodesicErosion`](geodesicErosion.md), and [`geometricMeanFilter`](geometricMeanFilter.md).

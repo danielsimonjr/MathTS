@@ -43,4 +43,4 @@ differentiate(Math.exp, [0, 1]).df; // => [0.9999999999996325, 2.71828182845804]
 
 ## See Also
 
-[`derivativeNumeric`](derivativeNumeric.md) is the simple classical estimate, and `differentiateJacobian` generalizes to vector functions.
+[`derivativeNumeric`](derivativeNumeric.md) is the simple classical estimate, and [`differentiateJacobian`](differentiateJacobian.md) generalizes to vector functions.

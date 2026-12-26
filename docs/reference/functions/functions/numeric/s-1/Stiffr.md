@@ -36,4 +36,4 @@ Stiffr([-0.5], 0, 1, 4, (t, y) => [-1000 * y[0]]).t; // => [0, 0.25, 0.5, 0.75, 
 
 ## See Also
 
-`Stiffb` is the Bulirsch-Stoer variant, and `AdamsBDF` switches methods by stiffness.
+[`Stiffb`](Stiffb.md) is the Bulirsch-Stoer variant, and [`AdamsBDF`](../a/AdamsBDF.md) switches methods by stiffness.

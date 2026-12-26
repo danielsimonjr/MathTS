@@ -38,4 +38,4 @@ spapi(3, [0, 1, 2, 3], [0, 1, 4, 9]).coefs; // => [0, 0, 4.5, 9]
 
 ## See Also
 
-[`chbpnt`](../c-1/chbpnt.md)/`optknt` supply better knots, [`spap2`](spap2.md) smooths, and `fnval` evaluates.
+[`chbpnt`](../c-1/chbpnt.md)/[`optknt`](../o/optknt.md) supply better knots, [`spap2`](spap2.md) smooths, and [`fnval`](../f-2/fnval.md) evaluates.

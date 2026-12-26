@@ -43,4 +43,4 @@ quaternionToAxisAngle([1, 0, 0, 0]); // => { axis: [1, 0, 0], angle: 0 }
 
 ## See Also
 
-`quaternionFromAxisAngle` inverts the conversion; `rollPitchYawAngles` and `quaternionToEuler` give angle triples instead.
+[`quaternionFromAxisAngle`](quaternionFromAxisAngle.md) inverts the conversion; [`rollPitchYawAngles`](rollPitchYawAngles.md) and [`quaternionToEuler`](quaternionToEuler.md) give angle triples instead.

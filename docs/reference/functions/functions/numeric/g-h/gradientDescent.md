@@ -37,4 +37,4 @@ r.iterations; // => 91
 
 ## See Also
 
-[`bfgs`](../b-1/bfgs.md) accelerates with curvature, and `fminunc` runs the full family.
+[`bfgs`](../b-1/bfgs.md) accelerates with curvature, and [`fminunc`](../f-2/fminunc.md) runs the full family.

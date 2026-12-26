@@ -53,4 +53,4 @@ cube(3n); // => 27n
 
 ## See Also
 
-`square`, `cbrt`, `pow`, and `multiply`.
+[`square`](../m-s/square.md), [`cbrt`](cbrt.md), [`pow`](../m-s/pow.md), and [`multiply`](../m-s/multiply.md).

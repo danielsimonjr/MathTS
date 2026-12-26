@@ -53,4 +53,4 @@ rint(new BigNumber('2.5')).toString(); // => '2'
 
 ## See Also
 
-`around`, `round`, `floor`, and `ceil`.
+[`around`](../a-e/around.md), [`round`](../../arith-dispatch/m-s/round.md), [`floor`](../../arith-dispatch/a-l/floor.md), and [`ceil`](../../arith-dispatch/a-l/ceil.md).

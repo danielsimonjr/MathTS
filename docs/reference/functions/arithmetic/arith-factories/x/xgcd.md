@@ -54,4 +54,4 @@ xgcd(0, 0); // => [0, 0, 0]
 
 ## See Also
 
-`gcd`, `lcm`, and `createXgcd`.
+[`gcd`](../../arith-dispatch/a-l/gcd.md), [`lcm`](../../arith-dispatch/a-l/lcm.md), and [`createXgcd`](../c-2/createXgcd.md).

@@ -36,4 +36,4 @@ SASTriangle(3, Math.PI / 2, 4).contains([1, 1]); // => true
 
 ## See Also
 
-`Triangle`, `sssTriangle`, and `triangleCenter`.
+[`Triangle`](../t-y/Triangle.md), [`sssTriangle`](sssTriangle.md), and [`triangleCenter`](../t-y/triangleCenter.md).

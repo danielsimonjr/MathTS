@@ -35,4 +35,4 @@ shellRegion(cuboid([0, 0, 0], [1, 1, 1]), 0.1).measure(); // => 0.48800000000000
 
 ## See Also
 
-`regionBoundary`, `regionDilation`, and `regionErosion`.
+[`regionBoundary`](../r-1/regionBoundary.md), [`regionDilation`](../r-1/regionDilation.md), and [`regionErosion`](../r-1/regionErosion.md).

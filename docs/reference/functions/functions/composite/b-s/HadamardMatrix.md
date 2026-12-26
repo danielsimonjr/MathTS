@@ -35,4 +35,4 @@ HadamardMatrix(4)[1]; // => [0.5, 0.5, -0.5, -0.5]
 
 ## See Also
 
-`hadamardMatrix`, `hilbertMatrix`, and `pascalMatrix`.
+[`hadamardMatrix`](hadamardMatrix-2.md), [`hilbertMatrix`](hilbertMatrix.md), and [`pascalMatrix`](pascalMatrix.md).

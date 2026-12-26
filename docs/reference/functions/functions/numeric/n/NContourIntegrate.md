@@ -36,4 +36,4 @@ NContourIntegrate((z) => new Complex(1, 0).divide(z), { center: 0, radius: 1 }).
 
 ## See Also
 
-`principalValue` handles pole-dented real integrals, and `quadgk` runs the same rule on the real line.
+[`principalValue`](../p/principalValue.md) handles pole-dented real integrals, and [`quadgk`](../q/quadgk.md) runs the same rule on the real line.

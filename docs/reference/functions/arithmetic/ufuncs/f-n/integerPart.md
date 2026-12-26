@@ -54,4 +54,4 @@ integerPart(new Fraction(7, 3)).toString(); // => '2'
 
 ## See Also
 
-`fractionalPart`, `mixedFractionParts`, `trunc`, and `fix`.
+[`fractionalPart`](fractionalPart.md), [`mixedFractionParts`](mixedFractionParts.md), [`trunc`](../t-v/trunc.md), and [`fix`](../../arith-dispatch/a-l/fix.md).

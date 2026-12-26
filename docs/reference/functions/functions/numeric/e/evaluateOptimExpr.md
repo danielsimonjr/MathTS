@@ -37,4 +37,4 @@ evaluateOptimExpr(optimvar('x', 2).sum(), { x: [1, 2] }); // => 3
 
 ## See Also
 
-`optimvar` declares the variables, `optimproblem` assembles problems, and `solveOptimProblem` solves them.
+[`optimvar`](../o/optimvar.md) declares the variables, [`optimproblem`](../o/optimproblem.md) assembles problems, and [`solveOptimProblem`](../s-2/solveOptimProblem.md) solves them.

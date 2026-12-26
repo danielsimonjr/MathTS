@@ -46,4 +46,4 @@ vec2Dot([...scaled], [3, 4]); // same direction: dot product stays positive
 
 ## See Also
 
-`vec2Normalize` divides by the length instead of multiplying; `vec2ScaleAndAdd` accumulates.
+[`vec2Normalize`](vec2Normalize.md) divides by the length instead of multiplying; [`vec2ScaleAndAdd`](vec2ScaleAndAdd.md) accumulates.

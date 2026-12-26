@@ -40,4 +40,4 @@ powerOfTwoBelow(8); // => 8
 
 ## See Also
 
-`powerOfTwoScaleOf` applies this to a whole dataset, and `scaleForVariance` widens the test to variance-based callers.
+[`powerOfTwoScaleOf`](powerOfTwoScaleOf.md) applies this to a whole dataset, and [`scaleForVariance`](../s/scaleForVariance.md) widens the test to variance-based callers.

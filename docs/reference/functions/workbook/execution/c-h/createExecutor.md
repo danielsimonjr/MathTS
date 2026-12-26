@@ -49,4 +49,4 @@ executor.getOutput('a'); // => 2
 
 ## See Also
 
-[`handleRequest`](handleRequest.md) routes JSON-RPC 2.0 requests, such as `run`, at a session that holds an opened workbook. [`runWorkbookWithTimeout`](<../../(root)/r/runWorkbookWithTimeout.md>) runs the report form in a worker thread with a hard timeout.
+[`handleRequest`](handleRequest.md) routes JSON-RPC 2.0 requests, such as [`run`](../../../functions/numeric/r-2/run.md), at a session that holds an opened workbook. [`runWorkbookWithTimeout`](<../../(root)/r/runWorkbookWithTimeout.md>) runs the report form in a worker thread with a hard timeout.

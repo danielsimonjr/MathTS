@@ -47,4 +47,4 @@ The unit circle's curvature is `1` to the method's accuracy.
 
 ## See Also
 
-`arcLength` integrates the same curve's speed; `regionGaussianCurvature` (regions) extends curvature to surfaces.
+[`arcLength`](arcLength.md) integrates the same curve's speed; [`regionGaussianCurvature`](../../regions/r-1/regionGaussianCurvature.md) (regions) extends curvature to surfaces.

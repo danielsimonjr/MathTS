@@ -49,4 +49,4 @@ cube(-2); // => -8
 
 ## See Also
 
-`cube`, `createSquare`, `createCbrt`, and `createPow`.
+[`cube`](../../arith-dispatch/a-l/cube.md), [`createSquare`](createSquare.md), [`createCbrt`](createCbrt.md), and [`createPow`](createPow.md).

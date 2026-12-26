@@ -33,4 +33,4 @@ rootsChebyshevU(3).nodes; // => [-0.7071067811865475, 6.123233995736766e-17, 0.7
 
 ## See Also
 
-`rootsChebyshevT` is the first-kind pair, and `rootsChebys` the alias entry that carries both.
+[`rootsChebyshevT`](rootsChebyshevT.md) is the first-kind pair, and [`rootsChebys`](rootsChebys.md) the alias entry that carries both.

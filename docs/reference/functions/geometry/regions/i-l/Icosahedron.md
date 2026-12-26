@@ -43,4 +43,4 @@ Icosahedron({ center: [1, 0, 0], edgeLength: 2 }).measure(); // => 17.4535599249
 
 ## See Also
 
-`Dodecahedron`, `tetrahedron`, and `uniformPolyhedron`.
+[`Dodecahedron`](../d-f/Dodecahedron.md), [`tetrahedron`](../t-y/tetrahedron.md), and [`uniformPolyhedron`](../t-y/uniformPolyhedron.md).

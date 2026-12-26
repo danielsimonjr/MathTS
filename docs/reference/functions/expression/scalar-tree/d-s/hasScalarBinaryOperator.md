@@ -35,4 +35,4 @@ hasScalarBinaryOperator('unknown'); // => false
 
 ## See Also
 
-`getScalarBinaryOperator`, `hasScalarUnaryOperator`, and `hasScalarNaryOperator`.
+[`getScalarBinaryOperator`](getScalarBinaryOperator.md), [`hasScalarUnaryOperator`](hasScalarUnaryOperator.md), and [`hasScalarNaryOperator`](hasScalarNaryOperator.md).

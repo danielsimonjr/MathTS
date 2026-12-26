@@ -35,4 +35,4 @@ regionDilation(Disk([0, 0], 1), 0.5).measure(); // => 7.0685834705770345
 
 ## See Also
 
-`regionErosion`, `shellRegion`, and `distanceTransform`.
+[`regionErosion`](regionErosion.md), [`shellRegion`](../s/shellRegion.md), and [`distanceTransform`](../d-f/distanceTransform.md).

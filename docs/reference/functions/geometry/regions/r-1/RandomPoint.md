@@ -44,4 +44,4 @@ Disk([0, 0], 2).contains(rp[0]); // => true
 
 ## See Also
 
-`RandomPointConfiguration`, `Simplex`, and `ImplicitRegion`.
+[`RandomPointConfiguration`](RandomPointConfiguration.md), [`Simplex`](../s/Simplex.md), and [`ImplicitRegion`](../i-l/ImplicitRegion.md).

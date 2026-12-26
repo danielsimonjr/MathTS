@@ -56,4 +56,4 @@ q([4, 0]); // => ["b"]
 
 ## See Also
 
-`regionNearestFunction`, `nearestMeshCells`, and `midpoint`.
+[`regionNearestFunction`](../r-2/regionNearestFunction.md), [`nearestMeshCells`](nearestMeshCells.md), and [`midpoint`](midpoint.md).

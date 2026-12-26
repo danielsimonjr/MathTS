@@ -35,4 +35,4 @@ sfit('poly11', [1, 2, 3]).evaluate(1, 0); // => 3
 
 ## See Also
 
-`cfit` is the curve-side object, and [`fitSurface`](../f-1/fitSurface.md) fits coefficients to data.
+[`cfit`](../c-1/cfit.md) is the curve-side object, and [`fitSurface`](../f-1/fitSurface.md) fits coefficients to data.

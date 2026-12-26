@@ -51,4 +51,4 @@ Number.isNaN(vec2Normalize([0, 0], [0, 0])[0]); // => true
 
 ## See Also
 
-`vec2Length` supplies the divisor; `vec3Normalize` and `quatNormalize` follow the same pattern.
+[`vec2Length`](vec2Length.md) supplies the divisor; [`vec3Normalize`](vec3Normalize.md) and [`quatNormalize`](quatNormalize.md) follow the same pattern.

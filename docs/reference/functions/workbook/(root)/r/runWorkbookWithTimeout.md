@@ -34,14 +34,11 @@ Run a workbook from its `.mtsw` source in a worker thread with a hard wall-clock
 ### Basic Examples
 
 ```ts
-typeof runWorkbookWithTimeout; // => 'function'
+const invalid = await runWorkbookWithTimeout('', { timeoutMs: 0 }).catch(
+  (error) => error instanceof RangeError
+);
+invalid; // => true
 ```
-
-Every call returns a promise, so a check on the value of a call is written in prose in this section.
-
-### Scope
-
-`runWorkbookWithTimeout("", { timeoutMs: 0 })` rejects before the worker starts. The rejection carries the message `runWorkbookWithTimeout: timeoutMs must be an integer from 1 to 2147483647`. The caller awaits the promise and catches the `RangeError`.
 
 ## See Also
 

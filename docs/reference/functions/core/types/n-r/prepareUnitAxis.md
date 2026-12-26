@@ -50,4 +50,4 @@ prepareUnitAxis([Quantity(1, 'm'), Quantity(200, 'cm')]).formatLabel('distance')
 
 ## See Also
 
-`QuantityArray`, `toUnitSystem`, and `Quantity`.
+[`QuantityArray`](QuantityArray.md), [`toUnitSystem`](../s-v/toUnitSystem.md), and [`Quantity`](Quantity.md).

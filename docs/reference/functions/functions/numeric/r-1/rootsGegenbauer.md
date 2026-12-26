@@ -35,4 +35,4 @@ rootsGegenbauer(3, 0.5); // => { nodes: [-0.7745966692414834, 0, 0.7745966692414
 
 ## See Also
 
-`rootsJacobi` generalizes to asymmetric weights, and `rootsLegendre` is the plain form.
+[`rootsJacobi`](rootsJacobi.md) generalizes to asymmetric weights, and [`rootsLegendre`](rootsLegendre.md) is the plain form.

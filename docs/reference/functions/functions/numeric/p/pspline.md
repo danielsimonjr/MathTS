@@ -39,4 +39,4 @@ pspline([0, 1, 2, 3], [0, 1, 4, 9])(1.5); // => 2.25
 
 ## See Also
 
-[`lspline`](../l-1/lspline.md) is the natural-cubic sibling, and `interp`'s Mathcad form reads both.
+[`lspline`](../l-1/lspline.md) is the natural-cubic sibling, and [`interp`](../i/interp.md)'s Mathcad form reads both.

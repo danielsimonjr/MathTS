@@ -34,4 +34,4 @@ createInstanceEvaluator({}).evaluate('2 + 3'); // => 5
 
 ## See Also
 
-`evaluate`, `compileExpr`, and `parse`.
+[`evaluate`](evaluate.md), [`compileExpr`](compileExpr.md), and [`parse`](parse.md).

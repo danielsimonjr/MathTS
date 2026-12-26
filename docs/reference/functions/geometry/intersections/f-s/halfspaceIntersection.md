@@ -64,4 +64,4 @@ Each corner is tight on exactly the two halfspaces that meet there.
 
 ## See Also
 
-`convhulln` (spatial) runs the same hull machinery on raw points; `polygonClip` (polygons-predicates) clips polygon vertices against one halfplane.
+[`convhulln`](../../spatial/b-v/convhulln.md) (spatial) runs the same hull machinery on raw points; [`polygonClip`](../../polygons-predicates/a-p/polygonClip.md) (polygons-predicates) clips polygon vertices against one halfplane.

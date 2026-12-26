@@ -40,4 +40,4 @@ permanent([
 
 ## See Also
 
-[`Permanent`](Permanent.md) is the capitalized spelling, and `det` in the bridge category carries the sign pattern.
+[`Permanent`](Permanent.md) is the capitalized spelling, and [`det`](../../../functions/factories/d-h/det.md) in the bridge category carries the sign pattern.

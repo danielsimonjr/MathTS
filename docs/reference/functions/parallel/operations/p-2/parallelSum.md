@@ -30,12 +30,9 @@ Sums a `Float64Array` in parallel form.
 
 ### Basic Examples
 
-The doc-test does not await promises, so this page carries no `ts` example. In a caller that awaits:
-
 ```ts
-// const total = await parallelSum(Float64Array.from([1, 2, 3, 4]));
-// total.result
-// expected: 10
+const total = await parallelSum(Float64Array.from([1, 2, 3, 4]));
+total.result; // => 10
 ```
 
 ## See Also

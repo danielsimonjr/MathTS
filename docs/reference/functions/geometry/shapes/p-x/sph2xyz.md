@@ -49,4 +49,4 @@ sph2xyz(Math.SQRT2, Math.PI / 4, Math.PI / 2); // => [1.0000000000000002, 1, 8.6
 
 ## See Also
 
-`xyz2sph` is the inverse; `cyl2xyz` and `coordinateTransform` handle the other systems.
+[`xyz2sph`](xyz2sph.md) is the inverse; [`cyl2xyz`](../a-n/cyl2xyz.md) and [`coordinateTransform`](../a-n/coordinateTransform.md) handle the other systems.

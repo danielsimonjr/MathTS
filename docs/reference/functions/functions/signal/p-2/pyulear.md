@@ -37,4 +37,4 @@ s.psd; // => [37.49999999999999, 5.76923076923077, 1.5000000000000004]
 
 ## See Also
 
-`aryule` returns the model itself, and [`pburg`](../p-1/pburg.md), [`pcov`](../p-1/pcov.md) and [`pmcov`](../p-1/pmcov.md) are the spectra of the other AR estimators.
+[`aryule`](../a/aryule.md) returns the model itself, and [`pburg`](../p-1/pburg.md), [`pcov`](../p-1/pcov.md) and [`pmcov`](../p-1/pmcov.md) are the spectra of the other AR estimators.

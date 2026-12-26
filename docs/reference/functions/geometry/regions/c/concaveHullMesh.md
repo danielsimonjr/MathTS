@@ -47,4 +47,4 @@ meshCellCount(hull); // => [6, 3, 1]
 
 ## See Also
 
-`alphaShape` (the triangulation filter), `convexPolyhedronQ`, and `reconstructionMesh`.
+[`alphaShape`](../../hulls-tessellation/a-v/alphaShape.md) (the triangulation filter), [`convexPolyhedronQ`](convexPolyhedronQ.md), and [`reconstructionMesh`](../r-1/reconstructionMesh.md).

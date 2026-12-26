@@ -58,4 +58,4 @@ isInterior(sq, [
 
 ## See Also
 
-`isinterior` is the MATLAB lowercase spelling (same result for polyshapes); `inpolygon` is the raw-vertex form with the separate `on` flag.
+[`isinterior`](isinterior-2.md) is the MATLAB lowercase spelling (same result for polyshapes); [`inpolygon`](inpolygon.md) is the raw-vertex form with the separate `on` flag.

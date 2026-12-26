@@ -52,4 +52,4 @@ const p = toPolarCoordinates([3, 4]);
 
 ## See Also
 
-`fromPolarCoordinates`, `toSphericalCoordinates`, and `angle`.
+[`fromPolarCoordinates`](../f-n/fromPolarCoordinates.md), [`toSphericalCoordinates`](toSphericalCoordinates.md), and [`angle`](../a-e/angle.md).

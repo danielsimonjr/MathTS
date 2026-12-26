@@ -37,4 +37,4 @@ travelTime([
 
 ## See Also
 
-`travelDistance`, `geoDestination`, and `geoDisplacement`.
+[`travelDistance`](travelDistance.md), [`geoDestination`](../g-h/geoDestination.md), and [`geoDisplacement`](../g-h/geoDisplacement.md).

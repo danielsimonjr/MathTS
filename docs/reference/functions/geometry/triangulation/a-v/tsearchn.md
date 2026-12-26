@@ -48,4 +48,4 @@ r.indices; // => [0]
 
 ## See Also
 
-`pointLocation` is the object-oriented form; `nearestvertex` finds the closest vertex when no enclosing simplex exists.
+[`pointLocation`](pointLocation.md) is the object-oriented form; [`nearestvertex`](nearestvertex.md) finds the closest vertex when no enclosing simplex exists.

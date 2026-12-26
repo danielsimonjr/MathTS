@@ -117,8 +117,9 @@
       ]
     },
     "algebra": {
-      "reason": "Embedded help mirrors the algebra functions. Typed polynomial and symbolic operations sit apart from the algebra factories. Wave 6 adds `functions/tests/algebra` (#3020).",
+      "reason": "The algebra workspace owns exact Laurent operations (#3050). Embedded help mirrors the algebra functions. Typed polynomial and symbolic operations sit apart from the algebra factories. Wave 6 adds `functions/tests/algebra` (#3020).",
       "paths": [
+        "algebra",
         "expression/src/embeddedDocs/function/algebra",
         "functions/src/algebra",
         "functions/src/typed/algebra",
@@ -1268,6 +1269,7 @@
       "paths": [
         "docs/reference/functions/expression/node",
         "expression/src/node",
+        "lean/src/node",
         "expression/tests/node"
       ]
     },
@@ -1685,6 +1687,7 @@
       "reason": "Workflow and package scripts are local to their owners.",
       "paths": [
         ".github/scripts",
+        "lean/scripts",
         "assembly/scripts",
         "compat/scripts",
         "functions/scripts",
@@ -1954,6 +1957,10 @@
     "three": {
       "reason": "The package source folder plot/src/three and its test mirror plot/tests/three, and the reference pages of the same category sit at docs/reference/functions/plot/three (#3020 wave 7).",
       "paths": ["docs/reference/functions/plot/three", "plot/src/three", "plot/tests/three"]
+    },
+    "tools": {
+      "reason": "Lean command-line tools are local to the optional workspace. Repository tooling stays at the root.",
+      "paths": ["lean/tools", "tools"]
     },
     "transforms": {
       "reason": "Geometry covers coordinate transforms and signal implements FFTs. Functions tests the signal re-exports and symbolic CAS transforms.",

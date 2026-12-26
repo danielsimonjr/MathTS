@@ -61,4 +61,4 @@ std([1, 2, 3], { ddof: 0 }); // => 0.816496580927726
 
 ## See Also
 
-`variance`, `mean`, `nanstd`, and `sum`.
+[`variance`](../t-v/variance.md), [`mean`](mean.md), [`nanstd`](nanstd.md), and [`sum`](sum.md).

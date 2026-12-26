@@ -38,4 +38,4 @@ covarianceFunction('brownian').evaluate(2, 3); // => 2
 
 ## See Also
 
-`covarianceFunction` builds the kernel that `matrix` evaluates; [`pointDensity`](pointDensity.md) estimates the intensity of the observations instead.
+[`covarianceFunction`](covarianceFunction.md) builds the kernel that [`matrix`](../../../functions/factories/m-r/matrix.md) evaluates; [`pointDensity`](pointDensity.md) estimates the intensity of the observations instead.

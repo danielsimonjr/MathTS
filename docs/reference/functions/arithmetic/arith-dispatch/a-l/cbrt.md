@@ -55,4 +55,4 @@ roots.length; // => 3
 
 ## See Also
 
-`cube`, `nthRoot`, `sqrt`, and `pow`.
+[`cube`](cube.md), [`nthRoot`](../m-s/nthRoot.md), [`sqrt`](../m-s/sqrt.md), and [`pow`](../m-s/pow.md).

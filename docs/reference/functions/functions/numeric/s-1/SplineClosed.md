@@ -38,4 +38,4 @@ SplineClosed(s.spline); // => false
 
 ## See Also
 
-`SplineDegree`, `SplineKnots` and `SplineWeights` read the other descriptors.
+[`SplineDegree`](SplineDegree.md), [`SplineKnots`](SplineKnots.md) and [`SplineWeights`](SplineWeights.md) read the other descriptors.

@@ -444,6 +444,12 @@ jobs:
         if: steps.changes.outputs.non_code != 'true'
         run: bun run build
 
+      # Docs-only PRs run these node:test suites through docs-only-manifest.json.
+      # On code changes, run once against the rebuilt development packages on Node 22.
+      - name: Check function pages and execute reference examples
+        if: steps.changes.outputs.non_code != 'true'
+        run: node --test tools/function-pages/generate-function-pages.test.mjs tools/function-pages/doctest-function-pages.test.mjs
+
       - name: Public export-name lock
         id: export_lock
         if: steps.changes.outputs.non_code != 'true'

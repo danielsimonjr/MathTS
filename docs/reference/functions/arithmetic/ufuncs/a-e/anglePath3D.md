@@ -50,4 +50,4 @@ anglePath3D([[0, 0, 0]]).length; // => 2
 
 ## See Also
 
-`anglePath`, `eulerMatrix`, and `rollPitchYawMatrix`.
+[`anglePath`](anglePath.md), [`eulerMatrix`](eulerMatrix.md), and [`rollPitchYawMatrix`](../p-s/rollPitchYawMatrix.md).

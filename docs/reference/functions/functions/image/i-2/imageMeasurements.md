@@ -14,7 +14,7 @@
 imageMeasurements(image: RasterImage): ImageMeasurements
 ```
 
-**See Also:** [`imageDistance`](../i-1/imageDistance.md)
+**See Also:** [`imageDistance`](imageDistance.md)
 <!-- END GENERATED -->
 
 Summary measurements of an image (Wolfram `ImageMeasurements` analogue).
@@ -35,4 +35,4 @@ Object.keys(imageMeasurements([[1, 0]])); // => ["width","height","channels","as
 
 ## See Also
 
-[`imageDistance`](../i-1/imageDistance.md) compares two images instead.
+[`imageDistance`](imageDistance.md) compares two images instead.

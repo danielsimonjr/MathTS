@@ -35,15 +35,11 @@ Reduces an array with a caller-supplied function in parallel form.
 
 ### Basic Examples
 
-The doc-test does not await promises, so this page carries no `ts` example. In a caller that awaits:
-
 ```ts
-// const total = await parallelReduce([1, 2, 3, 4], (acc, x) => acc + x, 0);
-// total.result
-// expected: 10
-// const text = await parallelReduce(['a', 'b'], (acc, x) => acc + x, '');
-// text.result
-// expected: 'ab'
+const total = await parallelReduce([1, 2, 3, 4], (acc, x) => acc + x, 0);
+total.result; // => 10
+const text = await parallelReduce(['a', 'b'], (acc, x) => acc + x, '');
+text.result; // => 'ab'
 ```
 
 ## See Also

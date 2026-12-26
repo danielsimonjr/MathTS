@@ -85,4 +85,4 @@ pow(2, -1); // => 0.5
 
 ## See Also
 
-`pow`, `createSqrt`, `createNthRoot`, and `createMultiply`.
+[`pow`](../../arith-dispatch/m-s/pow.md), [`createSqrt`](createSqrt.md), [`createNthRoot`](createNthRoot.md), and `createMultiply`.

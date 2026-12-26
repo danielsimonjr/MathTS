@@ -45,4 +45,4 @@ pinvh([
 
 ## See Also
 
-[`pagepinv`](pagepinv.md) runs per page, and `pinv` is the general entry.
+[`pagepinv`](pagepinv.md) runs per page, and [`pinv`](../../../functions/typed/p-1/pinv.md) is the general entry.

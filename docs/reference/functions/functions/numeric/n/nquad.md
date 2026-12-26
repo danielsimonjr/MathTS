@@ -42,4 +42,4 @@ nquad(
 
 ## See Also
 
-[`dblquad`](../d/dblquad.md) and [`integral2`](../i/integral2.md) are the 2-D named forms, and `cubature` subdivides the box directly.
+[`dblquad`](../d/dblquad.md) and [`integral2`](../i/integral2.md) are the 2-D named forms, and [`cubature`](../c-2/cubature.md) subdivides the box directly.

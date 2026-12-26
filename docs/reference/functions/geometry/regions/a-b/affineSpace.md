@@ -41,4 +41,4 @@ as.measure(); // => Infinity
 
 ## See Also
 
-`affineHalfSpace`, `InfiniteLine`, and `infinitePlane`.
+[`affineHalfSpace`](affineHalfSpace.md), [`InfiniteLine`](../i-l/InfiniteLine.md), and [`infinitePlane`](../i-l/infinitePlane.md).

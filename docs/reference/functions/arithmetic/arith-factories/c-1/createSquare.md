@@ -49,4 +49,4 @@ square(-3); // => 9
 
 ## See Also
 
-`square`, `createCube`, `createSqrt`, and `createMultiply`.
+[`square`](../../arith-dispatch/m-s/square.md), [`createCube`](createCube.md), [`createSqrt`](createSqrt.md), and `createMultiply`.

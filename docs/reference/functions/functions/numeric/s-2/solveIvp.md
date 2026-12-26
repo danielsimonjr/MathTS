@@ -36,4 +36,4 @@ solveIvp((t, y) => y, [0, 1], [1]).y.at(-1)[0]; // => 2.7183269995016897
 
 ## See Also
 
-`dop853`, `ode113`, `lsoda` are the fixed-method entries, and `odeint` maps SciPy's LSODA form.
+[`dop853`](../d/dop853.md), [`ode113`](../o/ode113.md), [`lsoda`](../l-1/lsoda.md) are the fixed-method entries, and [`odeint`](../o/odeint.md) maps SciPy's LSODA form.

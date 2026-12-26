@@ -34,4 +34,4 @@ spherePoints(4)[0]; // => [0.5773502691896258, 0.5773502691896258, 0.57735026918
 
 ## See Also
 
-`griddatan` samples arbitrary scattered sets, and `SpherePoints` is the same function capitalized.
+[`griddatan`](../g-h/griddatan.md) samples arbitrary scattered sets, and [`SpherePoints`](../s-1/SpherePoints.md) is the same function capitalized.

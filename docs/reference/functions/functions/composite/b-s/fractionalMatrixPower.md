@@ -53,4 +53,4 @@ fractionalMatrixPower(
 
 ## See Also
 
-`signm`, `choleskyUpdate`, and `matrixSqrtm`.
+[`signm`](signm.md), [`choleskyUpdate`](choleskyUpdate.md), and [`matrixSqrtm`](../../typed/m-1/matrixSqrtm.md).

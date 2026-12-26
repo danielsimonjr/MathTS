@@ -32,7 +32,7 @@ Parallel auto-correlation of a `Float64Array` signal.
 ### Basic Examples
 
 ```ts
-// `await parallelAutoCorr(Float64Array.of(1, 2, 3))` gives [3, 8, 14, 8, 3].
+Array.from(await parallelAutoCorr(Float64Array.of(1, 2, 3))); // => [3, 8, 14, 8, 3]
 ```
 
 ## See Also

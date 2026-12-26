@@ -49,4 +49,4 @@ cospi(2); // => 1
 
 ## See Also
 
-`sinpi`, `cosd`, and the radian-based `cos`.
+[`sinpi`](sinpi.md), [`cosd`](cosd.md), and the radian-based [`cos`](cos.md).

@@ -48,4 +48,4 @@ fit.stats.logl; // => 5.364834897071383
 
 ## See Also
 
-`nlmefitsa` runs the SAEM sampler instead, and `nlinfit` fits without groups.
+[`nlmefitsa`](nlmefitsa.md) runs the SAEM sampler instead, and [`nlinfit`](nlinfit.md) fits without groups.

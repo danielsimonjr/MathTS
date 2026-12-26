@@ -36,4 +36,4 @@ isotonicRegression([5, 1, 3]); // => { x: [3, 3, 3], weights: [3], blocks: [0, 3
 
 ## See Also
 
-`LeastSquaresFit` fits general bases, and [`pspline`](../p/pspline.md) smooths without the monotone constraint.
+[`LeastSquaresFit`](../l-1/LeastSquaresFit.md) fits general bases, and [`pspline`](../p/pspline.md) smooths without the monotone constraint.

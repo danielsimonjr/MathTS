@@ -37,4 +37,4 @@ odextend(r, (t, y) => y, 2).y.at(-1)[0]; // => 7.389301679954718
 
 ## See Also
 
-`solveIvp` produces the solution this extends, and `deval` reads the extended interpolant.
+[`solveIvp`](../s-2/solveIvp.md) produces the solution this extends, and [`deval`](../d/deval.md) reads the extended interpolant.

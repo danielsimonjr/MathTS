@@ -52,4 +52,4 @@ reciprocal(8) * 8; // => 1
 
 ## See Also
 
-`divide`, `pow`, and `inv`.
+[`divide`](../../arith-dispatch/a-l/divide.md), [`pow`](../../arith-dispatch/m-s/pow.md), and [`inv`](../../../functions/factories/i-l/inv.md).

@@ -46,4 +46,4 @@ loadings(
 
 ## See Also
 
-[`Nipals`](../n/Nipals.md) builds the analysis, `scores` returns the projections, and `PCAvariance` reports the explained shares.
+[`Nipals`](../n/Nipals.md) builds the analysis, [`scores`](../s-1/scores.md) returns the projections, and [`PCAvariance`](../p/PCAvariance.md) reports the explained shares.

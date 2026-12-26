@@ -43,4 +43,4 @@ sbval(
 
 ## See Also
 
-`bvalfit` matches at an interior point instead, and `bvp4c` collocates over the whole interval.
+[`bvalfit`](../b-2/bvalfit.md) matches at an interior point instead, and [`bvp4c`](../b-2/bvp4c.md) collocates over the whole interval.

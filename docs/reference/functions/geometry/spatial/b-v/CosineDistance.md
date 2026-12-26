@@ -53,4 +53,4 @@ CosineDistance([0, 0], [1, 1]); // => NaN
 
 ## See Also
 
-`CorrelationDistance` centers the vectors first; `normalizedSquaredEuclideanDistance` is the Mathematica counterpart.
+[`CorrelationDistance`](CorrelationDistance.md) centers the vectors first; [`normalizedSquaredEuclideanDistance`](normalizedSquaredEuclideanDistance.md) is the Mathematica counterpart.

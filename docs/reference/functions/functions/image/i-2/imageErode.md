@@ -14,7 +14,7 @@
 imageErode(M: Image2D, element: Image2D, options?: ImageMorphOptions): number[][]
 ```
 
-**See Also:** [`grayClose`](../g/grayClose.md) · [`grayDilate`](../g/grayDilate.md) · [`grayErode`](../g/grayErode.md) · [`grayOpen`](../g/grayOpen.md) · [`imageClose`](../i-1/imageClose.md) · [`imageDilate`](../i-1/imageDilate.md) · [`imageOpen`](imageOpen.md) · [`imageSkeleton`](imageSkeleton.md)
+**See Also:** [`grayClose`](../g/grayClose.md) · [`grayDilate`](../g/grayDilate.md) · [`grayErode`](../g/grayErode.md) · [`grayOpen`](../g/grayOpen.md) · [`imageClose`](../i-1/imageClose.md) · [`imageDilate`](../i-1/imageDilate.md) · [`imageOpen`](imageOpen.md) · [`imageSkeleton`](../i-3/imageSkeleton.md)
 <!-- END GENERATED -->
 
 Erodes a binary image (Mathcad `erode`): keeps only pixels whose whole element neighbourhood is foreground.
@@ -45,4 +45,4 @@ imageErode(
 
 ## See Also
 
-[`imageDilate`](../i-1/imageDilate.md) is the paired dilation, and [`imerode`](../i-3/imerode.md) is the N-D MATLAB surface.
+[`imageDilate`](../i-1/imageDilate.md) is the paired dilation, and [`imerode`](../i-4/imerode.md) is the N-D MATLAB surface.

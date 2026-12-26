@@ -71,4 +71,4 @@ The outside point reports `NaN` (rendered `null` in JSON) and NaN coordinates.
 
 ## See Also
 
-`tsearchn` wraps the same search over raw arrays; `nearestvertex` finds the closest vertex instead.
+[`tsearchn`](tsearchn.md) wraps the same search over raw arrays; [`nearestvertex`](nearestvertex.md) finds the closest vertex instead.

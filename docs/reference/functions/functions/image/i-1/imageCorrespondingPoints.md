@@ -14,7 +14,7 @@
 imageCorrespondingPoints(first: RasterImage, second: RasterImage, options?: CorrespondingPointsOptions): [[number, number][], [number, number][]]
 ```
 
-**See Also:** [`imageAlign`](imageAlign.md) · [`imageStitch`](../i-2/imageStitch.md)
+**See Also:** [`imageAlign`](imageAlign.md) · [`imageStitch`](../i-3/imageStitch.md)
 <!-- END GENERATED -->
 
 Matches corresponding points of two images (Wolfram `ImageCorrespondingPoints`).

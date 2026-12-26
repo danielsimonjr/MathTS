@@ -47,4 +47,4 @@ The reversed vertex order flips the sign, not the magnitude.
 
 ## See Also
 
-`ishole` reads this sign; `ringCentroid` and `ringPerimeter` measure the same loop.
+[`ishole`](../a-o/ishole.md) reads this sign; [`ringCentroid`](ringCentroid.md) and [`ringPerimeter`](ringPerimeter.md) measure the same loop.

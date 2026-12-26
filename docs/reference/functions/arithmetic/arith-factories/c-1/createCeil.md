@@ -49,4 +49,4 @@ ceil(3.212, 2); // => 3.22
 
 ## See Also
 
-`ceil`, `createFloor`, `createFix`, and `createRound`.
+[`ceil`](../../arith-dispatch/a-l/ceil.md), [`createFloor`](createFloor.md), [`createFix`](createFix.md), and [`createRound`](createRound.md).

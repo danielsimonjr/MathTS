@@ -45,4 +45,4 @@ MortalityData({ age: 40, table: 'GompertzMakeham' }, 'MortalityForce'); // => 0.
 
 ## See Also
 
-`FinancialDerivative`, `FinancialBond`, and `TimeValue`.
+[`FinancialDerivative`](FinancialDerivative.md), [`FinancialBond`](FinancialBond.md), and [`TimeValue`](../p-t/TimeValue.md).

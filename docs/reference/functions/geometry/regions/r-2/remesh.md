@@ -35,4 +35,4 @@ remesh(boundaryDiscretizeRegion(ellipsoid([0, 0, 0], [1, 1, 1]))).kind; // => "m
 
 ## See Also
 
-`simplifyMesh`, `repairMesh`, and `refineMesh`.
+[`simplifyMesh`](../s/simplifyMesh.md), [`repairMesh`](repairMesh.md), and [`refineMesh`](../r-1/refineMesh.md).

@@ -34,4 +34,4 @@ ppmt(0.06 / 12, 1, 60, 10000); // => -143.3280152942792
 
 ## See Also
 
-`ipmt`, `pmt`, and `cumprn`.
+[`ipmt`](../a-n/ipmt.md), [`pmt`](pmt.md), and [`cumprn`](../a-n/cumprn.md).

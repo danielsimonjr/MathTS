@@ -47,4 +47,4 @@ circumscribedBall([
 
 ## See Also
 
-`circleThrough`, `circumsphere`, and `Ball`.
+[`circleThrough`](circleThrough.md), [`circumsphere`](circumsphere.md), and [`Ball`](../a-b/Ball.md).

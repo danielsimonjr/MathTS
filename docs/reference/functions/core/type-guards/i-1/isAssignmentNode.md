@@ -46,4 +46,4 @@ isAssignmentNode(undefined); // => false
 
 ## See Also
 
-`isFunctionAssignmentNode`, `isOperatorNode`, and `isNode`.
+[`isFunctionAssignmentNode`](isFunctionAssignmentNode.md), [`isOperatorNode`](isOperatorNode.md), and [`isNode`](isNode.md).

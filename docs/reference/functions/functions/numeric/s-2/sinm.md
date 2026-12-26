@@ -39,4 +39,4 @@ sinm([
 
 ## See Also
 
-[`cosm`](../c-1/cosm.md) is the cosine counterpart, and `funm` carries arbitrary analytic functions.
+[`cosm`](../c-1/cosm.md) is the cosine counterpart, and [`funm`](../f-2/funm.md) carries arbitrary analytic functions.

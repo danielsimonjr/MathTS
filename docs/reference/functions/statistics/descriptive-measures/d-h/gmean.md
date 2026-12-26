@@ -40,4 +40,4 @@ gmean([2, 8]); // => 4
 
 ## See Also
 
-[`hmean`](hmean.md) and `mean`.
+[`hmean`](hmean.md) and [`mean`](../../../arithmetic/arith-dispatch/m-s/mean.md).

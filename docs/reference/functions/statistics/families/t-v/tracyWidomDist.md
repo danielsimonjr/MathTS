@@ -34,4 +34,4 @@ tracyWidomDist(2).mean; // => -1.771086807411602
 
 ## See Also
 
-[`wignerSemicircleDist`](../w-z/wignerSemicircleDist.md), [`marchenkoPasturDist`](../m/marchenkoPasturDist.md), [`wishartDist`](../w-z/wishartDist.md), and `gaussianOrthogonalMatrixDist`.
+[`wignerSemicircleDist`](../w-z/wignerSemicircleDist.md), [`marchenkoPasturDist`](../m/marchenkoPasturDist.md), [`wishartDist`](../w-z/wishartDist.md), and [`gaussianOrthogonalMatrixDist`](../../random-objects/b-g/gaussianOrthogonalMatrixDist.md).

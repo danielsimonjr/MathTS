@@ -47,4 +47,4 @@ frustumIntersectsSphere(planes, [0, 0, 100], 1); // => false
 
 ## See Also
 
-`frustumContainsPoint` tests a single point; `frustumIntersectsAabb` is the box counterpart.
+[`frustumContainsPoint`](frustumContainsPoint.md) tests a single point; [`frustumIntersectsAabb`](frustumIntersectsAabb.md) is the box counterpart.

@@ -39,4 +39,4 @@ toeplitzSolve([-1, 4], [-1, 4], [1, 0]); // => [0.06666666666666665, 0.266666666
 
 ## See Also
 
-`thomasSolve` covers the tridiagonal band, and `circulant` shares the displacement structure.
+[`thomasSolve`](thomasSolve.md) covers the tridiagonal band, and [`circulant`](../c-1/circulant.md) shares the displacement structure.

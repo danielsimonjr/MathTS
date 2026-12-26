@@ -37,4 +37,4 @@ infeasibility(x.le(1), { x: [0, 3] }); // => [0, 2]
 
 ## See Also
 
-`issatisfied` reduces the report to booleans, and `evaluateOptimExpr` evaluates expressions the same way.
+[`issatisfied`](issatisfied.md) reduces the report to booleans, and [`evaluateOptimExpr`](../e/evaluateOptimExpr.md) evaluates expressions the same way.

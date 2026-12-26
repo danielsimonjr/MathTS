@@ -46,4 +46,4 @@ integerSqrt(12345678901234567890n); // => 3513641828n
 
 ## See Also
 
-`numeratorDenominator`, `realExponent`, and `setPrecision`.
+[`numeratorDenominator`](../../numeric/a-r/numeratorDenominator.md), [`realExponent`](../../numeric/a-r/realExponent.md), and [`setPrecision`](../../numeric/s/setPrecision.md).

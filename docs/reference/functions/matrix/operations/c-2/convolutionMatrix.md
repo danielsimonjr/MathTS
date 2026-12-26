@@ -37,4 +37,4 @@ convolutionMatrix([3, 4], 2)[0]; // => [3, 0]
 
 ## See Also
 
-[`convolution_matrix`](convolution_matrix.md) is the lower-case spelling, and `conv` in the `functions` package computes the convolution sequence itself.
+[`convolution_matrix`](convolution_matrix.md) is the lower-case spelling, and [`conv`](../../../functions/typed/c-3/conv.md) in the `functions` package computes the convolution sequence itself.

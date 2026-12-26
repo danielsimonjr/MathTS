@@ -36,4 +36,4 @@ minimizeResult((x) => (x - 2) ** 2, [0]).x; // => [2]
 
 ## See Also
 
-`minimizeScalar` handles the strictly 1-D case, and [`fmincon`](../f-1/fmincon.md) the constrained MATLAB form.
+[`minimizeScalar`](minimizeScalar.md) handles the strictly 1-D case, and [`fmincon`](../f-2/fmincon.md) the constrained MATLAB form.

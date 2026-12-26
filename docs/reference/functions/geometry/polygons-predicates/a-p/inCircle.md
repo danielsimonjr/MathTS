@@ -47,4 +47,4 @@ inCircle([0, 0], [2, 0], [0, 2], [5, 5]); // => -1
 
 ## See Also
 
-`circumcircle` gives the circle the predicate tests; `delaunayTriangulation` (shapes) applies it at every insertion.
+[`circumcircle`](circumcircle.md) gives the circle the predicate tests; [`delaunayTriangulation`](../../shapes/a-n/delaunayTriangulation.md) (shapes) applies it at every insertion.

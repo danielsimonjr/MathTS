@@ -45,4 +45,4 @@ Fibonorial(0); // => 1
 
 ## See Also
 
-`fibonacci` for the individual Fibonacci numbers and `factorial` for the ordinary factorial.
+[`fibonacci`](../../typed/f-1/fibonacci.md) for the individual Fibonacci numbers and [`factorial`](../../../statistics/counting/b-s/factorial.md) for the ordinary factorial.

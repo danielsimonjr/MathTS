@@ -32,12 +32,9 @@ Gives the cosines of a `Float64Array`, in parallel form.
 
 ### Basic Examples
 
-The doc-test does not await promises, so this page carries no `ts` example. In a caller that awaits:
-
 ```ts
-// const r = await parallelCos(Float64Array.from([0, Math.PI / 2]));
-// Array.from(r.result)
-// expected: [1, 6.123233995736766e-17]
+const r = await parallelCos(Float64Array.from([0, Math.PI / 2]));
+Array.from(r.result); // => [1, 6.123233995736766e-17]
 ```
 
 The cosine of π/2 is the next representable double above zero.

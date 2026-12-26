@@ -50,4 +50,4 @@ geometricTest(
 
 ## See Also
 
-`geometricAssertion`, `GeometricScene`, and `FindGeometricConjectures`.
+[`geometricAssertion`](geometricAssertion.md), [`GeometricScene`](GeometricScene.md), and [`FindGeometricConjectures`](../d-f/FindGeometricConjectures.md).

@@ -37,4 +37,4 @@ r.success; // => true
 
 ## See Also
 
-[`fminNcg`](fminNcg.md) adds Newton corrections, [`bfgs`](../b-1/bfgs.md) stores the Hessian approximation, and `fminLbfgsB` caps memory on box constraints.
+[`fminNcg`](fminNcg.md) adds Newton corrections, [`bfgs`](../b-1/bfgs.md) stores the Hessian approximation, and [`fminLbfgsB`](fminLbfgsB.md) caps memory on box constraints.

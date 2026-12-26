@@ -50,4 +50,4 @@ spacing(0) === Number.MIN_VALUE; // => true
 
 ## See Also
 
-`nextafter`, `frexp`, and `ldexp`.
+[`nextafter`](../f-n/nextafter.md), [`frexp`](../f-n/frexp.md), and [`ldexp`](../f-n/ldexp.md).

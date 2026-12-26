@@ -35,4 +35,4 @@ beveledPolyhedron(Icosahedron()).vertices.length; // => 60
 
 ## See Also
 
-`augmentedPolyhedron`, `dualPolyhedron`, and `uniformPolyhedron`.
+[`augmentedPolyhedron`](augmentedPolyhedron.md), [`dualPolyhedron`](../d-f/dualPolyhedron.md), and [`uniformPolyhedron`](../t-y/uniformPolyhedron.md).

@@ -45,4 +45,4 @@ r.fx; // => 0.49999999382637483
 
 ## See Also
 
-[`fmincon`](../f-1/fmincon.md) is the MATLAB shape of the same program, `fminSlsqp` the SciPy one, and [`convexOptimization`](../c-1/convexOptimization.md) certifies global minima.
+[`fmincon`](../f-2/fmincon.md) is the MATLAB shape of the same program, [`fminSlsqp`](../f-1/fminSlsqp.md) the SciPy one, and [`convexOptimization`](../c-1/convexOptimization.md) certifies global minima.

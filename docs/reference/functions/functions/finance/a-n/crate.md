@@ -34,4 +34,4 @@ crate(10, 1000, 2000); // => 0.07177346253629316
 
 ## See Also
 
-`cnper`, `rate`, and `eff`.
+[`cnper`](cnper.md), [`rate`](../p-t/rate.md), and [`eff`](eff.md).

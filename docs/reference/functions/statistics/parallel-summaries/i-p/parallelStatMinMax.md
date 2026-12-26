@@ -35,15 +35,10 @@ Parallel minimum and maximum in a single pass.
 
 ### Basic Examples
 
-In a caller that awaits the promise:
-
 ```ts
-// const both = await parallelStatMinMax([3, 1, 4]);
-// both.min; // 1
-// both.max; // 4
+const both = await parallelStatMinMax([3, 1, 4]);
+[both.min, both.max]; // => [1, 4]
 ```
-
-The promise carries the extrema and their indices in one pass.
 
 ## See Also
 

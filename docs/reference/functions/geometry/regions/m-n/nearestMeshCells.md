@@ -34,4 +34,4 @@ nearestMeshCells(boundaryDiscretizeRegion(ellipsoid([0, 0, 0], [1, 1, 1])), [0, 
 
 ## See Also
 
-`nearestFunction`, `regionNearestFunction`, and `meshCellIndex`.
+[`nearestFunction`](nearestFunction.md), [`regionNearestFunction`](../r-2/regionNearestFunction.md), and [`meshCellIndex`](meshCellIndex.md).

@@ -36,4 +36,4 @@ padecoef(1, 2); // => { num: [1, -6, 12], den: [1, 6, 12] }
 
 ## See Also
 
-`funm` evaluates general matrix functions, and the control solvers consume delay approximations in state-space form.
+[`funm`](../f-2/funm.md) evaluates general matrix functions, and the control solvers consume delay approximations in state-space form.

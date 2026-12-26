@@ -48,4 +48,4 @@ toDegrees(toRadians(45)) === 45; // => true
 
 ## See Also
 
-`toRadians` for the inverse conversion.
+[`toRadians`](toRadians.md) for the inverse conversion.

@@ -33,12 +33,9 @@ Multiplies two arrays element-wise, in parallel form.
 
 ### Basic Examples
 
-The doc-test does not await promises, so this page carries no `ts` example. In a caller that awaits:
-
 ```ts
-// const c = await parallelMultiply(Float64Array.from([1.5, 2]), Float64Array.from([2, 4]));
-// Array.from(c.result)
-// expected: [3, 8]
+const c = await parallelMultiply(Float64Array.from([1.5, 2]), Float64Array.from([2, 4]));
+Array.from(c.result); // => [3, 8]
 ```
 
 ## See Also

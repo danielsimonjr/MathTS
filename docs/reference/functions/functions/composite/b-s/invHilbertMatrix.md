@@ -34,4 +34,4 @@ invHilbertMatrix(2); // => [[4, -6], [-6, 12]]
 
 ## See Also
 
-`hilbertMatrix`, `pascalMatrix`, and `hankelMatrix`.
+[`hilbertMatrix`](hilbertMatrix.md), [`pascalMatrix`](pascalMatrix.md), and [`hankelMatrix`](hankelMatrix.md).

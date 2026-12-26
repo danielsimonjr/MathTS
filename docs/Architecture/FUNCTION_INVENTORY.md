@@ -13,17 +13,17 @@ Classification: **function** = a callable whose surface name is its own declarat
 
 | Surface | Names |
 | --- | ---: |
-| functionsExport | 6998 |
+| functionsExport | 7004 |
 | expressionScope | 1441 |
 | compatAll | 402 |
-| packageRoot | 8226 |
-| **records** | **8981** |
+| packageRoot | 8242 |
+| **records** | **8997** |
 
 ## Counts by classification
 
 | Classification | Records |
 | --- | ---: |
-| function | 7506 |
+| function | 7522 |
 | alias | 461 |
 | helper | 1014 |
 
@@ -31,7 +31,7 @@ Classification: **function** = a callable whose surface name is its own declarat
 
 | Kind | Records |
 | --- | ---: |
-| function | 7754 |
+| function | 7770 |
 | class | 334 |
 | constant | 770 |
 | type-guard | 123 |
@@ -41,6 +41,7 @@ Classification: **function** = a callable whose surface name is its own declarat
 | Package | Category | function | alias | helper | Total |
 | --- | --- | ---: | ---: | ---: | ---: |
 | (unresolved) | (unresolved) | 13 | 0 | 14 | 27 |
+| algebra | (root) | 10 | 0 | 0 | 10 |
 | arithmetic | arith-dispatch | 55 | 3 | 1 | 59 |
 | arithmetic | arith-factories | 29 | 0 | 0 | 29 |
 | arithmetic | factory-scope | 0 | 3 | 0 | 3 |
@@ -98,7 +99,7 @@ Classification: **function** = a callable whose surface name is its own declarat
 | functions | matrix-functions | 6 | 0 | 0 | 6 |
 | functions | ml | 5 | 0 | 0 | 5 |
 | functions | numbertheory | 144 | 0 | 2 | 146 |
-| functions | numeric | 400 | 9 | 80 | 489 |
+| functions | numeric | 401 | 9 | 80 | 490 |
 | functions | pde | 114 | 1 | 13 | 128 |
 | functions | relational | 2 | 0 | 0 | 2 |
 | functions | scalar | 81 | 1 | 30 | 112 |
@@ -130,7 +131,7 @@ Classification: **function** = a callable whose surface name is its own declarat
 | image | img-mathimage | 25 | 0 | 1 | 26 |
 | image | img-morph | 45 | 0 | 0 | 45 |
 | image | img-ndimage | 31 | 0 | 0 | 31 |
-| image | img-objects | 58 | 0 | 0 | 58 |
+| image | img-objects | 63 | 0 | 0 | 63 |
 | image | img-rank | 16 | 1 | 0 | 17 |
 | image | img-regions | 29 | 0 | 0 | 29 |
 | image | img-spatial | 15 | 0 | 0 | 15 |
@@ -732,4 +733,9 @@ Classification: **function** = a callable whose surface name is its own declarat
 
 ### Functions exports missing from docs/reference/functions.md
 
-_None._
+- `currentImage`
+- `finiteTimeLyapunovExponent`
+- `imageCases`
+- `imageContents`
+- `imageIdentify`
+- `imageSynthesize`

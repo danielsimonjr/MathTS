@@ -44,4 +44,4 @@ isBigNumber('1.5'); // => false
 
 ## See Also
 
-`inexactNumberQ`, `precision`, and `digits`.
+[`inexactNumberQ`](../../numeric/a-r/inexactNumberQ.md), [`precision`](../../numeric/a-r/precision.md), and [`digits`](../../numeric/a-r/digits.md).

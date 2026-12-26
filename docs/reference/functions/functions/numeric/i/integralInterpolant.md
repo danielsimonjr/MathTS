@@ -38,4 +38,4 @@ F.derivative(Math.PI / 2); // => 1
 
 ## See Also
 
-[`definiteIntegral`](../d/definiteIntegral.md) and `integral` integrate once, and [`quadgk`](../q/quadgk.md) exposes the adaptive rule.
+[`definiteIntegral`](../d/definiteIntegral.md) and [`integral`](integral.md) integrate once, and [`quadgk`](../q/quadgk.md) exposes the adaptive rule.

@@ -34,4 +34,4 @@ runWithConfig({ number: 'Fraction' }, () => evaluate('1/2').type); // => 'Fracti
 
 ## See Also
 
-`config`, `evaluate`, and `compileExpr`.
+[`config`](config.md), [`evaluate`](evaluate.md), and [`compileExpr`](compileExpr.md).

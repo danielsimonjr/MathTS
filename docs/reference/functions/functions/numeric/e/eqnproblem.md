@@ -42,4 +42,4 @@ prob.solve({ x: 2, y: 2 }).sol.x; // => 0.9999999999999679
 
 ## See Also
 
-`optimproblem` builds the optimization counterpart, [`evaluateOptimExpr`](evaluateOptimExpr.md) evaluates the expressions numerically, and `solveOptimProblem` dispatches both.
+[`optimproblem`](../o/optimproblem.md) builds the optimization counterpart, [`evaluateOptimExpr`](evaluateOptimExpr.md) evaluates the expressions numerically, and [`solveOptimProblem`](../s-2/solveOptimProblem.md) dispatches both.

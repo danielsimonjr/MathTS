@@ -40,4 +40,4 @@ polySubtract(sq, translate(sq, 2, 1)).area(); // => 8
 
 ## See Also
 
-`rmholes` removes interior holes instead of cutting; `polyXor` keeps both remainders.
+[`rmholes`](rmholes.md) removes interior holes instead of cutting; [`polyXor`](polyXor.md) keeps both remainders.

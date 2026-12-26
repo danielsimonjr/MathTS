@@ -43,4 +43,4 @@ primes(30); // => [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]
 
 ## See Also
 
-[`prevPrime`](prevPrime.md) and `nextPrime` for primes around a value, `isPrime` for a single test, and [`primorial`](primorial.md) for the product of primes.
+[`prevPrime`](prevPrime.md) and [`nextPrime`](../../typed/n-1/nextPrime.md) for primes around a value, [`isPrime`](../../typed/i-1/isPrime.md) for a single test, and [`primorial`](primorial.md) for the product of primes.

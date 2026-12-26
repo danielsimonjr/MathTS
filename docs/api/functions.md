@@ -651,7 +651,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (6998 exports).
+> `@danielsimonjr/mathts-functions` (7004 exports).
 
 ### Functions by category
 
@@ -4857,7 +4857,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `ycbcrToRgb` (image)
 `yiqToRgb` (image)
 
-**Other exports (uncategorized)** (2486):
+**Other exports (uncategorized)** (2492):
 `aasTriangle` (geometry)
 `abcd_normalize` (control)
 `abcdNormalize` (control)
@@ -5395,6 +5395,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `cumulant` (typed)
 `cumulativeSimpson` (numeric)
 `CurrencyConvert` (typed)
+`currentImage` (image)
 `curveFit` (numeric)
 `cutTree` (statistics)
 `cycleBasis` (graph)
@@ -5687,6 +5688,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `findVertexCover` (graph)
 `finiteAbelianGroupCount` (typed)
 `finiteGroupCount` (typed)
+`finiteTimeLyapunovExponent` (numeric)
 `fir1` (signal)
 `fir2` (signal)
 `fircls` (signal)
@@ -5991,8 +5993,12 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `imadjust` (image)
 `imadjustn` (image)
 `imageAdjust` (image)
+`imageCases` (image)
+`imageContents` (image)
+`imageIdentify` (image)
 `imagePeriodogram` (image)
 `imageRotate` (image)
+`imageSynthesize` (image)
 `imapplymatrix` (image)
 `imbilatfilt` (image)
 `imboxfilt` (image)

@@ -50,4 +50,4 @@ Ascending area puts the `4`-area region before the `12`-area one.
 
 ## See Also
 
-`sortboundaries` orders raw rings; `regions` returns the unsorted split.
+[`sortboundaries`](sortboundaries.md) orders raw rings; [`regions`](regions.md) returns the unsorted split.

@@ -14,7 +14,7 @@
 imkeepborder(image: NDImage, options?: BorderOptions): NDImage
 ```
 
-**See Also:** [`imclearborder`](../i-3/imclearborder.md) · [`imextendedmax`](../i-3/imextendedmax.md) · [`imextendedmin`](imextendedmin.md) · [`imfill`](imfill.md) · [`imhmax`](imhmax.md) · [`imhmin`](imhmin.md) · [`imimposemin`](imimposemin.md) · [`imreconstruct`](imreconstruct.md)
+**See Also:** [`imclearborder`](../i-3/imclearborder.md) · [`imextendedmax`](imextendedmax.md) · [`imextendedmin`](imextendedmin.md) · [`imfill`](imfill.md) · [`imhmax`](imhmax.md) · [`imhmin`](imhmin.md) · [`imimposemin`](imimposemin.md) · [`imreconstruct`](../i-5/imreconstruct.md)
 <!-- END GENERATED -->
 
 Keeps only the structures that touch the image border (MATLAB `imkeepborder`).

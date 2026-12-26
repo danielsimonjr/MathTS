@@ -34,4 +34,4 @@ khatriRao([[1, 2]], [[3, 4]]); // => [[3, 8]]
 
 ## See Also
 
-`blockDiag`, `multiply`, and `kron`.
+[`blockDiag`](blockDiag.md), [`multiply`](../../../arithmetic/arith-dispatch/m-s/multiply.md), and [`kron`](../../factories/i-l/kron.md).

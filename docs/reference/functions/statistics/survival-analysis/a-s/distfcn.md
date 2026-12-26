@@ -37,4 +37,4 @@ distfcn(normalDist(0, 1), 'sf', [0, 1]); // => [0.5, 0.15865525393145719]
 
 ## See Also
 
-[`survivalModelFit`](survivalModelFit.md) fits the model that `distfcn` reads; [`makedist`](../../likelihood-estimation/m-p/makedist.md) builds plain distributions.
+[`survivalModelFit`](survivalModelFit.md) fits the model that [`distfcn`](distfcn.md) reads; [`makedist`](../../likelihood-estimation/m-p/makedist.md) builds plain distributions.

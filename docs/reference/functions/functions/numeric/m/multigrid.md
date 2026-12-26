@@ -43,4 +43,4 @@ multigrid(
 
 ## See Also
 
-`solveParabolicPDE` advances in time instead, and `poissonPDE` of the same module carries the solver internals.
+[`solveParabolicPDE`](../s-2/solveParabolicPDE.md) advances in time instead, and `poissonPDE` of the same module carries the solver internals.

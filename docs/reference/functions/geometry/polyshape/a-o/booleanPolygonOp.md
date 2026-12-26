@@ -55,4 +55,4 @@ The overlap of the two rectangles comes back as one canonical CCW ring.
 
 ## See Also
 
-`polyUnion`, `polyIntersect`, `polySubtract` and `polyXor` are the polyshape-typed wrappers.
+[`polyUnion`](../p-t/polyUnion.md), [`polyIntersect`](../p-t/polyIntersect.md), [`polySubtract`](../p-t/polySubtract.md) and [`polyXor`](../p-t/polyXor.md) are the polyshape-typed wrappers.

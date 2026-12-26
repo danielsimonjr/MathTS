@@ -32,10 +32,9 @@ Parallel product; an empty input gives 1.
 
 ### Basic Examples
 
-In a caller that awaits the promise:
-
 ```ts
-// const product = await parallelStatProd([1, 2, 3, 4]);
+const product = await parallelStatProd([1, 2, 3, 4]);
+product; // => 24
 ```
 
 The product of that sample is 24.

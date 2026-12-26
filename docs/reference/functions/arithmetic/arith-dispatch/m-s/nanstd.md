@@ -54,4 +54,4 @@ nanstd([1, NaN, 3], 0); // => 1
 
 ## See Also
 
-`std`, `nanvariance`, `nanmean`, and `variance`.
+[`std`](std.md), [`nanvariance`](nanvariance.md), [`nanmean`](nanmean.md), and [`variance`](../t-v/variance.md).

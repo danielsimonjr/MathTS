@@ -49,4 +49,4 @@ The far plane `(0, 0, 1, 10)` rejects everything beyond 10 units in front of the
 
 ## See Also
 
-`frustumContainsPoint`, `frustumIntersectsSphere` and `frustumIntersectsAabb` consume the planes.
+[`frustumContainsPoint`](frustumContainsPoint.md), [`frustumIntersectsSphere`](frustumIntersectsSphere.md) and [`frustumIntersectsAabb`](frustumIntersectsAabb.md) consume the planes.

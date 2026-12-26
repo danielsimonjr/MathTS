@@ -49,4 +49,4 @@ triangleCenter(
 
 ## See Also
 
-`sssTriangle`, `aasTriangle`, and `eulerCharacteristic`.
+[`sssTriangle`](../s/sssTriangle.md), [`aasTriangle`](../a-b/aasTriangle.md), and [`eulerCharacteristic`](../d-f/eulerCharacteristic.md).

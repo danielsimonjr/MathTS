@@ -42,4 +42,4 @@ run(new GlobalSearch({}), prob).x; // => [1]
 
 ## See Also
 
-`createOptimProblem` prepares the problem, and `listStartPoints` expands the start sets.
+`createOptimProblem` prepares the problem, and [`listStartPoints`](../l-1/listStartPoints.md) expands the start sets.

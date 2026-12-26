@@ -34,4 +34,4 @@ ksTwoSidedDist(1).cdf(0.75); // => 0.5
 
 ## See Also
 
-[`ksOneSidedDist`](../k-l/ksOneSidedDist.md), [`kolmogorovDist`](../k-l/kolmogorovDist.md), `kolmogorovSmirnovTest`, and `kolmogorovSmirnov2Test`.
+[`ksOneSidedDist`](../k-l/ksOneSidedDist.md), [`kolmogorovDist`](../k-l/kolmogorovDist.md), [`kolmogorovSmirnovTest`](../../tests-of-significance/a-p/kolmogorovSmirnovTest.md), and [`kolmogorovSmirnov2Test`](../../tests-of-significance/a-p/kolmogorovSmirnov2Test.md).

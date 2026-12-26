@@ -41,4 +41,4 @@ isChain({ isChain: true }); // => false
 
 ## See Also
 
-`isResultSet`, `isHelp`, and `isNode`.
+[`isResultSet`](../i-2/isResultSet.md), [`isHelp`](isHelp.md), and [`isNode`](isNode.md).

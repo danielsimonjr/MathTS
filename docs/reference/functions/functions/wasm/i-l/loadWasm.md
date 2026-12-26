@@ -30,11 +30,9 @@ Opt in to the AssemblyScript WASM tier by loading the package's WebAssembly bina
 
 ### Basic Examples
 
-In a caller that awaits the promise:
-
 ```ts
-// const ok = await loadWasm();
-// true once the module is loaded and verified, false when it could not load.
+const ready = await loadWasm();
+typeof ready; // => 'boolean'
 ```
 
 ## See Also

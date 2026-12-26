@@ -41,4 +41,4 @@ caughtW7; // => "sum: dummy index 'i' is the imaginary unit; use summation(expr,
 
 ## See Also
 
-The indexed sum itself is the `summation` entry point of the functions surface; [`quantilePlan`](quantilePlan.md) is the other statistics guard of a positional argument list.
+The indexed sum itself is the [`summation`](../../../functions/cas/s-2/summation.md) entry point of the functions surface; [`quantilePlan`](quantilePlan.md) is the other statistics guard of a positional argument list.

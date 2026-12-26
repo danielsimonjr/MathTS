@@ -49,4 +49,4 @@ UnitaryMatrixQ(
 
 ## See Also
 
-`UnitaryMatrixQ`, `isUnit`, and `toSI`.
+[`UnitaryMatrixQ`](UnitaryMatrixQ.md), [`isUnit`](../../factory-substrate/c-r/isUnit.md), and [`toSI`](toSI.md).

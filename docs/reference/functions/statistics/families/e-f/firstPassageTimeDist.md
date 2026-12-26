@@ -41,4 +41,4 @@ firstPassageTimeDist(
 
 ## See Also
 
-[`coxianDist`](../c-d/coxianDist.md), [`hypoexponentialDist`](../h-j/hypoexponentialDist.md), [`geometricDist`](../g/geometricDist.md), and `DiscreteMarkovProcess`.
+[`coxianDist`](../c-d/coxianDist.md), [`hypoexponentialDist`](../h-j/hypoexponentialDist.md), [`geometricDist`](../g/geometricDist.md), and [`DiscreteMarkovProcess`](../../stochastic-processes/a-d/DiscreteMarkovProcess.md).

@@ -35,4 +35,4 @@ seriesCoefficient('exp(x)', 'x', 0, 2); // => 0.5
 
 ## See Also
 
-[`SeriesCoefficient`](SeriesCoefficient.md), `series`, [`taylor`](../t-z/taylor.md)
+[`SeriesCoefficient`](SeriesCoefficient.md), [`series`](series-2.md), [`taylor`](../t-z/taylor.md)

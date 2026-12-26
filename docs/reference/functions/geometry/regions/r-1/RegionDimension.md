@@ -57,4 +57,4 @@ RegionDimension(
 
 ## See Also
 
-`regionEmbeddingDimension`, `regionQ`, and `SignedRegionDistance`.
+[`regionEmbeddingDimension`](regionEmbeddingDimension.md), [`regionQ`](../r-2/regionQ.md), and [`SignedRegionDistance`](../s/SignedRegionDistance.md).

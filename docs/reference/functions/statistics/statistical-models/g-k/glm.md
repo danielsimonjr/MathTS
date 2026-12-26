@@ -35,4 +35,4 @@ Math.round(r.coefficients[1] * 1e6) / 1e6; // => 35.012146
 
 ## See Also
 
-[`glmfit`](glmfit.md) is the MATLAB `glmfit`-shaped version.
+[`glmfit`](glmfit.md) is the MATLAB [`glmfit`](glmfit.md)-shaped version.

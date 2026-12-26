@@ -53,4 +53,4 @@ fromDigits('-101.1', 2); // => -5.5
 
 ## See Also
 
-[`realDigits`](../r-t/realDigits.md) and `integerDigits` for the inverse direction, and [`mixedRadix`](../m-o/mixedRadix.md) for a list of radices.
+[`realDigits`](../r-t/realDigits.md) and [`integerDigits`](../../typed/i-1/integerDigits.md) for the inverse direction, and [`mixedRadix`](../m-o/mixedRadix.md) for a list of radices.

@@ -43,4 +43,4 @@ rsmak('arc', 2, [0, 0], [0, Math.PI]).number; // => 5
 
 ## See Also
 
-`cscvn` fits through points, and `rpmak` is the piecewise-rational builder.
+[`cscvn`](../c-1/cscvn.md) fits through points, and [`rpmak`](rpmak.md) is the piecewise-rational builder.

@@ -39,4 +39,4 @@ cosm([
 
 ## See Also
 
-`sinm` is the sine counterpart, `funm` evaluates arbitrary analytic `f(A)`, and `sqrtm` is the real-only special case.
+[`sinm`](../s-2/sinm.md) is the sine counterpart, [`funm`](../f-2/funm.md) evaluates arbitrary analytic `f(A)`, and [`sqrtm`](../../factories/s-t/sqrtm.md) is the real-only special case.

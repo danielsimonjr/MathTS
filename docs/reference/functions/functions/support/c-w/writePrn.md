@@ -37,4 +37,4 @@ writePrn([
 
 ## See Also
 
-`readPrn`, `writeCsv`, and `readCsv`.
+[`readPrn`](readPrn.md), [`writeCsv`](writeCsv.md), and [`readCsv`](readCsv.md).

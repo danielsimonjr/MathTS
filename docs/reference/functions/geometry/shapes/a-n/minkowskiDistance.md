@@ -46,4 +46,4 @@ minkowskiDistance([1, 5, 2], [4, 1, 8], Infinity); // => 6
 
 ## See Also
 
-`manhattanDistance` and `chebyshevDistance` are the `p = 1` and `p = ∞` endpoints; `distanceND` is the `p = 2` case.
+[`manhattanDistance`](manhattanDistance.md) and [`chebyshevDistance`](chebyshevDistance.md) are the `p = 1` and `p = ∞` endpoints; [`distanceND`](distanceND.md) is the `p = 2` case.

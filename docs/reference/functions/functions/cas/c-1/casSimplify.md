@@ -32,6 +32,7 @@ Simplify an expression (CAS batch entry).
 
 ```ts
 casSimplify('x*x + x*x'); // => '2*x^2'
+await casSimplify(['x*x + x*x']); // => ['2*x^2']
 ```
 
 ## See Also

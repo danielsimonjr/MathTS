@@ -49,4 +49,4 @@ acsc(1); // => 1.5707963267948966
 
 ## See Also
 
-`acsc`, `createCsc`, `createAsin`, and `createAsec`.
+[`acsc`](../../trig-dispatch/a/acsc.md), [`createCsc`](createCsc.md), [`createAsin`](createAsin.md), and [`createAsec`](createAsec.md).

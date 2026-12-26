@@ -39,4 +39,4 @@ divideByScale([4, 8], 4); // => [1, 2]
 
 ## See Also
 
-`powerOfTwoScaleOf` picks the scale, and `powerOfTwoBelow` is its single-number form.
+[`powerOfTwoScaleOf`](powerOfTwoScaleOf.md) picks the scale, and [`powerOfTwoBelow`](powerOfTwoBelow.md) is its single-number form.

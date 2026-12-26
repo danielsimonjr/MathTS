@@ -38,4 +38,4 @@ r.y.at(-1)[0]; // => 2.718281828421293
 
 ## See Also
 
-[`Stiffb`](../s-1/Stiffb.md) and `Stiffr` treat stiff systems explicitly, and `ode78` runs the explicit high-order form.
+[`Stiffb`](../s-1/Stiffb.md) and [`Stiffr`](../s-1/Stiffr.md) treat stiff systems explicitly, and [`ode78`](../o/ode78.md) runs the explicit high-order form.

@@ -49,4 +49,4 @@ asin(1 / 2) === acsc(2); // => true
 
 ## See Also
 
-`csc`, `asec`, `acot`, and the degree-based variant `acscd`.
+[`csc`](../c-s/csc.md), [`asec`](asec.md), [`acot`](acot.md), and the degree-based variant [`acscd`](acscd.md).

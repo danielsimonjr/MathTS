@@ -39,8 +39,8 @@ Resolves the shared GPU device.
 ### Basic Examples
 
 ```ts
-// const device = await getGpuDevice();
-// device is null in Node, where no navigator.gpu surface exists
+const device = await getGpuDevice();
+device === null || typeof device.createBuffer === 'function'; // => true
 ```
 
 ## See Also

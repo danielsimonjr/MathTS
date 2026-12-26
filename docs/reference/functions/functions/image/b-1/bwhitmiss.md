@@ -14,7 +14,7 @@
 bwhitmiss(bw: NDImage, hit: StrelInput, miss?: StrelInput): NDImage
 ```
 
-**See Also:** [`imbothat`](../i-3/imbothat.md) · [`imclose`](../i-3/imclose.md) · [`imdilate`](../i-3/imdilate.md) · [`imerode`](../i-3/imerode.md) · [`imopen`](../i-4/imopen.md) · [`imtophat`](../i-5/imtophat.md)
+**See Also:** [`imbothat`](../i-3/imbothat.md) · [`imclose`](../i-3/imclose.md) · [`imdilate`](../i-4/imdilate.md) · [`imerode`](../i-4/imerode.md) · [`imopen`](../i-5/imopen.md) · [`imtophat`](../i-5/imtophat.md)
 <!-- END GENERATED -->
 
 Binary hit-and-miss transform (MATLAB `bwhitmiss`).

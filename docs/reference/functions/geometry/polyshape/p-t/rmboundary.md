@@ -48,4 +48,4 @@ Dropping the hole boundary restores the full rectangle area.
 
 ## See Also
 
-`rmholes` removes every hole at once; `addboundary` is the add direction.
+[`rmholes`](rmholes.md) removes every hole at once; [`addboundary`](../a-o/addboundary.md) is the add direction.

@@ -47,4 +47,4 @@ fminunc((x) => (x[0] - 2) ** 2 + (x[1] + 1) ** 2, [0, 0], {
 
 ## See Also
 
-`fminsearch` is derivative-free, [`bfgs`](../b-1/bfgs.md) is the plain BFGS form, and [`fmincon`](../f-1/fmincon.md) adds constraints.
+[`fminsearch`](fminsearch.md) is derivative-free, [`bfgs`](../b-1/bfgs.md) is the plain BFGS form, and [`fmincon`](fmincon.md) adds constraints.

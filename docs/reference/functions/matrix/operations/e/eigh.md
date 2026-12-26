@@ -62,4 +62,4 @@ eigh(
 
 ## See Also
 
-[`eigvalsh`](eigvalsh.md) is the eigenvalue-only entry, and `eig` handles the nonsymmetric case.
+[`eigvalsh`](eigvalsh.md) is the eigenvalue-only entry, and [`eig`](eig.md) handles the nonsymmetric case.

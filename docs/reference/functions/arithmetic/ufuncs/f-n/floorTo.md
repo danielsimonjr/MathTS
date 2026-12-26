@@ -55,4 +55,4 @@ floorTo(5.7) === Math.floor(5.7); // => true
 
 ## See Also
 
-`ceilTo`, `roundTo`, `truncTo`, and `floor`.
+[`ceilTo`](../a-e/ceilTo.md), [`roundTo`](../p-s/roundTo.md), [`truncTo`](../t-v/truncTo.md), and [`floor`](../../arith-dispatch/a-l/floor.md).

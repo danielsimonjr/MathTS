@@ -35,4 +35,4 @@ leastSquaresNonlinear((x) => [x[0] - 1], [0]).x; // => [0.9999999999630164]
 
 ## See Also
 
-[`lsqnonlin`](../l-2/lsqnonlin.md) and [`lsqcurvefit`](../l-1/lsqcurvefit.md) add the MATLAB interface, and `curveFit` the SciPy shape.
+[`lsqnonlin`](../l-2/lsqnonlin.md) and [`lsqcurvefit`](../l-1/lsqcurvefit.md) add the MATLAB interface, and [`curveFit`](../c-2/curveFit.md) the SciPy shape.

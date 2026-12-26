@@ -44,4 +44,4 @@ curveFit((x, p) => p[0] * x + p[1], [0, 1, 2, 3], [0, 1, 4, 9], [1, 0]).pcov;
 
 ## See Also
 
-`fitCurve` fits named MATLAB models over the same data, [`leastSquaresNonlinear`](../l-1/leastSquaresNonlinear.md) is the plain least-squares engine, and [`genfit`](../g-h/genfit.md) is the Mathcad form.
+[`fitCurve`](../f-1/fitCurve.md) fits named MATLAB models over the same data, [`leastSquaresNonlinear`](../l-1/leastSquaresNonlinear.md) is the plain least-squares engine, and [`genfit`](../g-h/genfit.md) is the Mathcad form.

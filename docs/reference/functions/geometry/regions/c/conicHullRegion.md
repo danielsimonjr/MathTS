@@ -43,4 +43,4 @@ ch.contains([-1, 0]); // => false
 
 ## See Also
 
-`affineSpace`, `affineHalfSpace`, and `HalfLine`.
+[`affineSpace`](../a-b/affineSpace.md), [`affineHalfSpace`](../a-b/affineHalfSpace.md), and [`HalfLine`](../g-h/HalfLine.md).

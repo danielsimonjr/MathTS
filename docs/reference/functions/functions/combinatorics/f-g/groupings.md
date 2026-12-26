@@ -44,4 +44,4 @@ groupings(['a', 'b'], 2, { combine: (xs) => '(' + xs.join('+') + ')' }); // => [
 
 ## See Also
 
-`catalan` and [`narayana`](../../numbertheory/m-o/narayana.md) for the counts and [`permutationsGen`](../../numbertheory/p-q/permutationsGen.md) for ordered arrangements.
+[`catalan`](../../typed/c-1/catalan.md) and [`narayana`](../../numbertheory/m-o/narayana.md) for the counts and [`permutationsGen`](../../numbertheory/p-q/permutationsGen.md) for ordered arrangements.

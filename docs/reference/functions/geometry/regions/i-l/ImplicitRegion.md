@@ -64,4 +64,4 @@ unitDisk.signedDistance([2, 0]); // => 1
 
 ## See Also
 
-`Disk`, `Ball`, and `regionConvert`.
+[`Disk`](../d-f/Disk.md), [`Ball`](../a-b/Ball.md), and [`regionConvert`](../r-1/regionConvert.md).

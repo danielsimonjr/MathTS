@@ -43,4 +43,4 @@ pm.measure(); // => 1
 
 ## See Also
 
-`regionProduct`, `tube`, and `regionConvert`.
+[`regionProduct`](../r-2/regionProduct.md), [`tube`](../t-y/tube.md), and [`regionConvert`](../r-1/regionConvert.md).

@@ -39,4 +39,4 @@ convexRegionQ(Disk()); // => false
 
 ## See Also
 
-`convexPolyhedronQ`, `boundedRegionQ`, and `constantRegionQ`.
+[`convexPolyhedronQ`](convexPolyhedronQ.md), [`boundedRegionQ`](../a-b/boundedRegionQ.md), and [`constantRegionQ`](constantRegionQ.md).

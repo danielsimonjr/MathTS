@@ -15,7 +15,7 @@ imlocalbrighten(image: Image2D, amount?: number, options?: ImlocalbrightenOption
 imlocalbrighten(image: Image3D, amount?: number, options?: ImlocalbrightenOptions): Image3D
 ```
 
-**See Also:** [`imreducehaze`](imreducehaze.md) · [`localcontrast`](../k-l/localcontrast.md) · [`locallapfilt`](../k-l/locallapfilt.md) · [`localtonemap`](../k-l/localtonemap.md)
+**See Also:** [`imreducehaze`](../i-5/imreducehaze.md) · [`localcontrast`](../k-l/localcontrast.md) · [`locallapfilt`](../k-l/locallapfilt.md) · [`localtonemap`](../k-l/localtonemap.md)
 <!-- END GENERATED -->
 
 Local low-light brightening of a grayscale or RGB image (MATLAB `imlocalbrighten`).
@@ -47,4 +47,4 @@ imlocalbrighten([[0.1, 0.9]], 1, { alphaBlend: true }); // => [[0.1,0.9096881960
 
 ## See Also
 
-[`imreducehaze`](imreducehaze.md) removes haze instead of lifting shadows, and [`imadjust`](../i-1/imadjust.md) is the global range remap.
+[`imreducehaze`](../i-5/imreducehaze.md) removes haze instead of lifting shadows, and [`imadjust`](../i-1/imadjust.md) is the global range remap.

@@ -14,7 +14,7 @@
 juliaSetIterationCount(c: OdeComplexInput, z: OdeComplexInput, maxIter = 1000): number
 ```
 
-**See Also:** [`dFixedPoints`](../d/dFixedPoints.md) · [`dStabilityConditions`](../d/dStabilityConditions.md) · [`fixedPointList`](../f-1/fixedPointList.md) · [`juliaSetBoettcher`](juliaSetBoettcher.md) · [`juliaSetPoints`](juliaSetPoints.md) · [`mandelbrotSetBoettcher`](../m/mandelbrotSetBoettcher.md) · [`mandelbrotSetDistance`](../m/mandelbrotSetDistance.md) · [`mandelbrotSetIterationCount`](../m/mandelbrotSetIterationCount.md)
+**See Also:** [`dFixedPoints`](../d/dFixedPoints.md) · [`dStabilityConditions`](../d/dStabilityConditions.md) · [`finiteTimeLyapunovExponent`](../f-1/finiteTimeLyapunovExponent.md) · [`fixedPointList`](../f-1/fixedPointList.md) · [`juliaSetBoettcher`](juliaSetBoettcher.md) · [`juliaSetPoints`](juliaSetPoints.md) · [`mandelbrotSetBoettcher`](../m/mandelbrotSetBoettcher.md) · [`mandelbrotSetDistance`](../m/mandelbrotSetDistance.md)
 <!-- END GENERATED -->
 
 Escape-time iteration count for a Julia-set point.
@@ -36,4 +36,4 @@ juliaSetIterationCount(new Complex(-0.8, 0.156), new Complex(0.3, 0.5)); // => 7
 
 ## See Also
 
-[`juliaSetPoints`](juliaSetPoints.md) samples the boundary itself, and `mandelbrotSetIterationCount` iterates the parameter plane.
+[`juliaSetPoints`](juliaSetPoints.md) samples the boundary itself, and [`mandelbrotSetIterationCount`](../m/mandelbrotSetIterationCount.md) iterates the parameter plane.

@@ -42,4 +42,4 @@ The square triangulates into two positively oriented triangles.
 
 ## See Also
 
-`convhulln` and `voronoin` are the other MATLAB-parity wrappers; `triangulation` (triangulation category) reads a Delaunay result as a queryable triangulation.
+[`convhulln`](convhulln.md) and [`voronoin`](voronoin.md) are the other MATLAB-parity wrappers; [`triangulation`](../../triangulation/a-v/triangulation.md) (triangulation category) reads a Delaunay result as a queryable triangulation.

@@ -41,4 +41,4 @@ reconstructionMesh([
 
 ## See Also
 
-`gradientFittedMesh`, `triangulateMesh`, and `findCurvePath`.
+[`gradientFittedMesh`](../g-h/gradientFittedMesh.md), [`triangulateMesh`](../t-y/triangulateMesh.md), and [`findCurvePath`](../d-f/findCurvePath.md).

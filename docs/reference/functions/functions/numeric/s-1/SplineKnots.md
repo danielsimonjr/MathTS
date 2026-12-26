@@ -38,4 +38,4 @@ SplineKnots(s.spline); // => [0, 0, 0, 6, 6, 6]
 
 ## See Also
 
-`SplineDegree` and `SplineWeights` read the other descriptors, and `knt2brk` compresses the sequence.
+[`SplineDegree`](SplineDegree.md) and [`SplineWeights`](SplineWeights.md) read the other descriptors, and [`knt2brk`](../j-k/knt2brk.md) compresses the sequence.

@@ -76,4 +76,4 @@ hypot(-2); // => 2
 
 ## See Also
 
-`hypot`, `createNorm`, and `createAbs`.
+[`hypot`](../../../trigonometry/trig-dispatch/c-s/hypot.md), [`createNorm`](createNorm.md), and [`createAbs`](createAbs.md).

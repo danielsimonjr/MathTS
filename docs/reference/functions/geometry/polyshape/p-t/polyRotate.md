@@ -57,4 +57,4 @@ The `degrees: true` option reads the angle in degrees; the area is invariant.
 
 ## See Also
 
-`polyScale` and `translate` are the other Euclidean edits; `rotateVector2D` (shapes) rotates single vectors.
+[`polyScale`](polyScale.md) and [`translate`](translate.md) are the other Euclidean edits; [`rotateVector2D`](../../shapes/p-x/rotateVector2D.md) (shapes) rotates single vectors.

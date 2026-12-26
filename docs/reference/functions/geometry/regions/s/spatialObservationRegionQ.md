@@ -35,4 +35,4 @@ spatialObservationRegionQ(Disk()); // => false
 
 ## See Also
 
-`solidRegionQ`, `spatialPointSelect`, and `regionQ`.
+[`solidRegionQ`](solidRegionQ.md), [`spatialPointSelect`](spatialPointSelect.md), and [`regionQ`](../r-2/regionQ.md).

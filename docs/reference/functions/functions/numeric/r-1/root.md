@@ -40,4 +40,4 @@ root((x) => [x[0] * x[0] - 2, x[1] - 1], [1, 1]); // => [1.414213562375, 1]
 
 ## See Also
 
-`fsolve` is the typed form, `rootScalar` dispatches the scalar methods, and `halley`/`newton` iterate directly.
+[`fsolve`](../f-2/fsolve.md) is the typed form, [`rootScalar`](rootScalar.md) dispatches the scalar methods, and [`halley`](../g-h/halley.md)/[`newton`](../n/newton.md) iterate directly.

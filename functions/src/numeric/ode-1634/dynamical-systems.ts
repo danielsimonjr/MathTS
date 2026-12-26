@@ -926,3 +926,62 @@ export function mandelbrotSetBoettcher(c: OdeComplexInput, maxIter = 200): Compl
   }
   return juliaSetBoettcher(c, c, maxIter);
 }
+
+/**
+ * Estimate the mean logarithmic stretching per iterate of a differentiable real scalar map.
+ * Samples start at f^burnIn(initial) and include exactly steps consecutive states. A zero
+ * derivative gives negative infinity. The finite-time result need not predict the limit.
+ *
+ * @param map - Scalar recurrence.
+ * @param derivative - Derivative of map at a scalar state.
+ * @param initial - Finite initial state.
+ * @param steps - Positive sample count. At most ten million iterations including burn-in.
+ * @param burnIn - Nonnegative number of initial map applications to discard.
+ * @returns Mean natural logarithm of the absolute slope at the sampled states.
+ * @example
+ * finiteTimeLyapunovExponent(x => 2 * x, () => 2, 0, 10) // Math.log(2)
+ */
+export function finiteTimeLyapunovExponent(
+  map: (x: number) => number,
+  derivative: (x: number) => number,
+  initial: number,
+  steps: number,
+  burnIn = 0
+): number {
+  if (typeof map !== 'function' || typeof derivative !== 'function') {
+    throw new TypeError('finiteTimeLyapunovExponent: map and derivative must be functions');
+  }
+  if (
+    !Number.isInteger(steps) ||
+    steps < 1 ||
+    !Number.isInteger(burnIn) ||
+    burnIn < 0 ||
+    steps + burnIn > 10_000_000
+  ) {
+    throw new RangeError(
+      'finiteTimeLyapunovExponent: expected positive steps, nonnegative burnIn and at most 10000000 iterations'
+    );
+  }
+  let x = initial;
+  let sum = 0;
+  let correction = 0;
+  let critical = false;
+  for (let i = 0; i < burnIn + steps; i++) {
+    if (i > 0) x = map(x);
+    if (!Number.isFinite(x)) throw new RangeError('finiteTimeLyapunovExponent: nonfinite state');
+    if (i < burnIn) continue;
+    const slope = derivative(x);
+    if (!Number.isFinite(slope))
+      throw new RangeError('finiteTimeLyapunovExponent: nonfinite derivative');
+    if (slope === 0) {
+      critical = true;
+      continue;
+    }
+    // Compensate the sum when expansions and contractions nearly cancel.
+    const increment = Math.log(Math.abs(slope)) - correction;
+    const next = sum + increment;
+    correction = next - sum - increment;
+    sum = next;
+  }
+  return critical ? -Infinity : sum / steps;
+}

@@ -34,12 +34,9 @@ Keeps the elements a predicate keeps, in parallel form.
 
 ### Basic Examples
 
-The doc-test does not await promises, so this page carries no `ts` example. In a caller that awaits:
-
 ```ts
-// const kept = await parallelFilter([1, 2, 3, 4, 5, 6], (x) => x % 2 === 0);
-// kept.result
-// expected: [2, 4, 6]
+const kept = await parallelFilter([1, 2, 3, 4, 5, 6], (x) => x % 2 === 0);
+kept.result; // => [2, 4, 6]
 ```
 
 ## See Also

@@ -50,4 +50,4 @@ precision(setPrecision(7, 3)); // => 3
 
 ## See Also
 
-`accuracy`, `setPrecision`, `digits`, and `machinePrecision`.
+[`accuracy`](accuracy.md), [`setPrecision`](../s/setPrecision.md), [`digits`](digits.md), and `machinePrecision`.

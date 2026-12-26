@@ -41,4 +41,4 @@ regionMoment(cuboid([0, 0, 0], [1, 1, 2]), [0, 0, 0]); // => 1.9999999999999998
 
 ## See Also
 
-`momentOfInertia`, `volume`, and `regionBounds`.
+[`momentOfInertia`](../m-n/momentOfInertia.md), [`volume`](../t-y/volume.md), and [`regionBounds`](../r-1/regionBounds.md).

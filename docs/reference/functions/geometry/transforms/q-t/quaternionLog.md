@@ -48,4 +48,4 @@ Half of the 90° rotation angle sits in the vector part.
 
 ## See Also
 
-`quaternionExp` inverts this function; `quaternionPow` builds on both.
+[`quaternionExp`](quaternionExp.md) inverts this function; [`quaternionPow`](quaternionPow.md) builds on both.

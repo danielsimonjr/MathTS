@@ -35,4 +35,4 @@ sphere([0, 0, 0], 1).kind; // => "sphere"
 
 ## See Also
 
-`Ball`, `ellipsoid`, and `sphericalShell`.
+[`Ball`](../a-b/Ball.md), [`ellipsoid`](../d-f/ellipsoid.md), and [`sphericalShell`](sphericalShell.md).

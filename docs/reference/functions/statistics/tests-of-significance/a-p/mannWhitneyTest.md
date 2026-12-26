@@ -36,13 +36,10 @@ Mann-Whitney U test of two independent samples (the SciPy form).
 
 ### Basic Examples
 
-In a caller that awaits the promise:
-
 ```ts
-// const r = await mannWhitneyTest([1, 2, 3], [4, 5, 6], { alternative: 'less', method: 'exact' });
+const r = await mannWhitneyTest([1, 2, 3], [4, 5, 6], { alternative: 'less', method: 'exact' });
+r.pValue; // => 0.05
 ```
-
-The MATLAB name with tie-exact subsets is `ranksum`.
 
 ## See Also
 

@@ -32,7 +32,11 @@ Asynchronous 2-D FFT with opt-in single-submission WebGPU path.
 ### Basic Examples
 
 ```ts
-// `await fft2dAsync([[1, 2], [3, 4]])` equals the synchronous fft2d result.
+const spectrum = await fft2dAsync([
+  [1, 2],
+  [3, 4],
+]);
+spectrum.real[0][0]; // => 10
 ```
 
 ## See Also

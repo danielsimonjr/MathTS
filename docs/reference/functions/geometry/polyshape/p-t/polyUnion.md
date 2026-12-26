@@ -42,4 +42,4 @@ Union `24 − 4` of overlap: the overlapping area counts once.
 
 ## See Also
 
-`polyIntersect`, `polySubtract` and `polyXor` are the other boolean ops; `addboundary` appends non-merging rings.
+[`polyIntersect`](polyIntersect.md), [`polySubtract`](polySubtract.md) and [`polyXor`](polyXor.md) are the other boolean ops; [`addboundary`](../a-o/addboundary.md) appends non-merging rings.

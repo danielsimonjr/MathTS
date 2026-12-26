@@ -51,4 +51,4 @@ toSphericalCoordinates(p); // => [2, 1, 0.5]
 
 ## See Also
 
-`toSphericalCoordinates`, `fromPolarCoordinates`, and `spherical`.
+[`toSphericalCoordinates`](../t-v/toSphericalCoordinates.md), [`fromPolarCoordinates`](fromPolarCoordinates.md), and `spherical`.

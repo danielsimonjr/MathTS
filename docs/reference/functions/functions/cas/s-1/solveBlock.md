@@ -38,4 +38,4 @@ solveBlock({
 
 ## See Also
 
-[`FindInstance`](../f-1/FindInstance.md), `solve`, [`NSolveValues`](../n-o/NSolveValues.md)
+[`FindInstance`](../f-1/FindInstance.md), [`solve`](solve-2.md), [`NSolveValues`](../n-o/NSolveValues.md)

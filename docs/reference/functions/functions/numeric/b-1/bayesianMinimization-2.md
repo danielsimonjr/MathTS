@@ -61,4 +61,4 @@ r.predictor([0, 0]).mean; // => 0.010144259048146864
 
 ## See Also
 
-`bayesianMaximization` is the maximization mirror; [`basinhopping`](basinhopping.md) and [`dualAnnealing`](../d/dualAnnealing.md) search without surrogate models.
+[`bayesianMaximization`](bayesianMaximization-2.md) is the maximization mirror; [`basinhopping`](basinhopping.md) and [`dualAnnealing`](../d/dualAnnealing.md) search without surrogate models.

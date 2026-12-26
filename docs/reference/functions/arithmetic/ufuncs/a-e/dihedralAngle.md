@@ -47,4 +47,4 @@ dihedralAngle([1, 0, 0], [1, 0, 0]); // => 0
 
 ## See Also
 
-`vectorAngle`, `polyhedronAngle`, and `solidAngle`.
+[`vectorAngle`](../t-v/vectorAngle.md), [`polyhedronAngle`](../p-s/polyhedronAngle.md), and [`solidAngle`](../p-s/solidAngle.md).

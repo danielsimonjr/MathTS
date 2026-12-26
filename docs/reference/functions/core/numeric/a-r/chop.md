@@ -54,4 +54,4 @@ chop(new Complex(1.2, 1e-12), 1e-10).im; // => 0
 
 ## See Also
 
-`precision`, `accuracy`, and `setPrecision`.
+[`precision`](precision.md), [`accuracy`](accuracy.md), and [`setPrecision`](../s/setPrecision.md).

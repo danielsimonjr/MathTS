@@ -41,4 +41,4 @@ tanhSinh(Math.sin, 0, 1).value; // => 0.45969769413186046
 
 ## See Also
 
-[`clenshawCurtis`](../c-1/clenshawCurtis.md) and `romb` cover smooth finite intervals, and `quadgk` adapts.
+[`clenshawCurtis`](../c-1/clenshawCurtis.md) and [`romb`](../r-1/romb.md) cover smooth finite intervals, and [`quadgk`](../q/quadgk.md) adapts.

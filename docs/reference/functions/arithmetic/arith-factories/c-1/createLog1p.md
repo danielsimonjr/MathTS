@@ -49,4 +49,4 @@ log1p(9999, 10); // => 4
 
 ## See Also
 
-`log1p`, `createLog`, `createExpm1`, and `createLog10`.
+[`log1p`](../../arith-dispatch/a-l/log1p.md), [`createLog`](createLog.md), [`createExpm1`](createExpm1.md), and [`createLog10`](createLog10.md).

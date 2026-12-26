@@ -34,7 +34,7 @@ vander([1, 2, 3]); // => [[1, 1, 1], [4, 2, 1], [9, 3, 1]]
 
 ## See Also
 
-`companion` and `circulant` are the other structured matrices of the module.
+[`companion`](../c-1/companion.md) and [`circulant`](../c-1/circulant.md) are the other structured matrices of the module.
 
 Vandermonde matrix of a sample vector.
 
@@ -52,4 +52,4 @@ vander([1, 2, 3]); // => [[1, 1, 1], [4, 2, 1], [9, 3, 1]]
 
 ## See Also
 
-`companion` and `circulant` are the other structured matrices of the module.
+[`companion`](../c-1/companion.md) and [`circulant`](../c-1/circulant.md) are the other structured matrices of the module.

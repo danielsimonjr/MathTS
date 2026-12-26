@@ -57,4 +57,4 @@ tan(-0.5) === -tan(0.5); // => true
 
 ## See Also
 
-`sin`, `cos`, `atan` for the inverse, and the degree-based variant `tand`.
+[`sin`](../c-s/sin.md), [`cos`](../c-s/cos.md), [`atan`](../a/atan.md) for the inverse, and the degree-based variant [`tand`](tand.md).

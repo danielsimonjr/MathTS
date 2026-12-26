@@ -35,4 +35,4 @@ innerPolyhedron(Icosahedron()).vertices.length; // => 12
 
 ## See Also
 
-`outerPolyhedron`, `beveledPolyhedron`, and `insphere`.
+[`outerPolyhedron`](../o-p/outerPolyhedron.md), [`beveledPolyhedron`](../a-b/beveledPolyhedron.md), and [`insphere`](insphere.md).

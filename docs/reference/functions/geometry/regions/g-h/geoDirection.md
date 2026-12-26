@@ -41,4 +41,4 @@ geoDirection(geoPosition(0, 0), geoPosition(0, -90), { model: 'sphere' }); // =>
 
 ## See Also
 
-`geoDisplacement`, `geoDestination`, and `travelDistance`.
+[`geoDisplacement`](geoDisplacement.md), [`geoDestination`](geoDestination.md), and [`travelDistance`](../t-y/travelDistance.md).

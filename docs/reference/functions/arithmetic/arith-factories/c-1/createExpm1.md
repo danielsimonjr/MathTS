@@ -50,4 +50,4 @@ expm1(1); // => 1.718281828459045
 
 ## See Also
 
-`expm1`, `createExp`, `createLog1p`, and `createPow`.
+[`expm1`](../../arith-dispatch/a-l/expm1.md), [`createExp`](createExp.md), [`createLog1p`](createLog1p.md), and [`createPow`](createPow.md).

@@ -43,4 +43,4 @@ isPrimitiveRoot(7n, 2147483647n); // => true
 
 ## See Also
 
-[`primitiveRoot`](../p-q/primitiveRoot.md) for the smallest primitive root, [`multiplicativeOrder`](../m-o/multiplicativeOrder.md) for the order, and `eulerPhi` for the size of the unit group.
+[`primitiveRoot`](../p-q/primitiveRoot.md) for the smallest primitive root, [`multiplicativeOrder`](../m-o/multiplicativeOrder.md) for the order, and [`eulerPhi`](../../typed/e-1/eulerPhi.md) for the size of the unit group.

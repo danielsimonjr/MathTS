@@ -47,4 +47,4 @@ detBatched([
 
 ## See Also
 
-[`svdBatched`](../s-2/svdBatched.md) and [`eigBatched`](../e/eigBatched.md) batch other decompositions, and `det` in the bridge category computes one determinant.
+[`svdBatched`](../s-2/svdBatched.md) and [`eigBatched`](../e/eigBatched.md) batch other decompositions, and [`det`](../../../functions/factories/d-h/det.md) in the bridge category computes one determinant.

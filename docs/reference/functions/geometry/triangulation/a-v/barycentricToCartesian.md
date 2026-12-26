@@ -79,4 +79,4 @@ barycentricToCartesian(
 
 ## See Also
 
-`pointLocation` converts a Cartesian point the other way.
+[`pointLocation`](pointLocation.md) converts a Cartesian point the other way.

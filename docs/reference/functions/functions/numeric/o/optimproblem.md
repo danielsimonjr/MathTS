@@ -38,4 +38,4 @@ prob.objectiveSense; // => 'minimize'
 
 ## See Also
 
-`optimvar` declares the variables, `evaluateOptimExpr` reads values back, and `solveOptimProblem` dispatches.
+[`optimvar`](optimvar.md) declares the variables, [`evaluateOptimExpr`](../e/evaluateOptimExpr.md) reads values back, and [`solveOptimProblem`](../s-2/solveOptimProblem.md) dispatches.

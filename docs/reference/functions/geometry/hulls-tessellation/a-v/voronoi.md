@@ -43,4 +43,4 @@ The four corner cells share the two circumcenter vertices at the square's center
 
 ## See Also
 
-`voronoin` (spatial) extends to N-D with the infinity vertex; `voronoiDiagram` (shapes) clips to a box.
+[`voronoin`](../../spatial/b-v/voronoin.md) (spatial) extends to N-D with the infinity vertex; [`voronoiDiagram`](../../shapes/p-x/voronoiDiagram.md) (shapes) clips to a box.

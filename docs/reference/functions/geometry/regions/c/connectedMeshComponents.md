@@ -46,4 +46,4 @@ connectedMeshComponents(
 
 ## See Also
 
-`dimensionalMeshComponents`, `adjacentMeshCells`, and `findMeshDefects`.
+[`dimensionalMeshComponents`](../d-f/dimensionalMeshComponents.md), [`adjacentMeshCells`](../a-b/adjacentMeshCells.md), and [`findMeshDefects`](../d-f/findMeshDefects.md).

@@ -52,4 +52,4 @@ strel([
 
 ## See Also
 
-[`offsetstrel`](../n-q/offsetstrel.md) adds heights, and [`imdilate`](../i-3/imdilate.md)/[`imerode`](../i-3/imerode.md) consume the element.
+[`offsetstrel`](../n-q/offsetstrel.md) adds heights, and [`imdilate`](../i-4/imdilate.md)/[`imerode`](../i-4/imerode.md) consume the element.

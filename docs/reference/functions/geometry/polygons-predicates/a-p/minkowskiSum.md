@@ -47,4 +47,4 @@ Summing a triangle with the unit segment pair dilates it to the triangle plus a 
 
 ## See Also
 
-`convexHull2D` supplies the final hull; `polybuffer` (polyshape) offsets a polygon by a distance instead of a polytope.
+[`convexHull2D`](../../shapes/a-n/convexHull2D.md) supplies the final hull; [`polybuffer`](../../polyshape/p-t/polybuffer.md) (polyshape) offsets a polygon by a distance instead of a polytope.

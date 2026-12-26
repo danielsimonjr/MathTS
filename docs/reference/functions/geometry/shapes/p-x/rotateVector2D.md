@@ -43,4 +43,4 @@ rotateVector2D([1, 0], Math.PI / 4); // => [0.7071067811865476, 0.70710678118654
 
 ## See Also
 
-`rotateVector3D` rotates about an axis; `angle2D` measures the angle between two vectors.
+[`rotateVector3D`](rotateVector3D.md) rotates about an axis; [`angle2D`](../a-n/angle2D.md) measures the angle between two vectors.

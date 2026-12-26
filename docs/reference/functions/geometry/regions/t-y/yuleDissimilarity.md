@@ -34,4 +34,4 @@ yuleDissimilarity([1, 0, 1], [1, 1, 0]); // => 2
 
 ## See Also
 
-`sokalSneathDissimilarity`, `jaccardDissimilarity`, and `diceDissimilarity`.
+[`sokalSneathDissimilarity`](../s/sokalSneathDissimilarity.md), [`jaccardDissimilarity`](../i-l/jaccardDissimilarity.md), and [`diceDissimilarity`](../d-f/diceDissimilarity.md).

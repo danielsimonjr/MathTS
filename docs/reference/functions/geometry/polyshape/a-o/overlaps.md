@@ -56,4 +56,4 @@ overlaps([sq, translate(sq, 2, 1), translate(sq, 10, 0)]);
 
 ## See Also
 
-`polyIntersect` computes the intersection itself; `rectint` is the rectangle-only area form.
+[`polyIntersect`](../p-t/polyIntersect.md) computes the intersection itself; [`rectint`](../p-t/rectint.md) is the rectangle-only area form.

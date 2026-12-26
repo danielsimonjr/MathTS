@@ -35,4 +35,4 @@ repairMesh(boundaryDiscretizeRegion(ellipsoid([0, 0, 0], [1, 1, 1]))).kind; // =
 
 ## See Also
 
-`findMeshDefects`, `remesh`, and `boundaryMesh`.
+[`findMeshDefects`](../d-f/findMeshDefects.md), [`remesh`](remesh.md), and [`boundaryMesh`](../a-b/boundaryMesh.md).

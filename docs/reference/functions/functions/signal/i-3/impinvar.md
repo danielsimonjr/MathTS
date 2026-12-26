@@ -35,4 +35,4 @@ impinvar([1], [1, 1], 4).a; // => [1, -0.7788007830714049]
 
 ## See Also
 
-The `bilinear` variant preserves the frequency response shape instead of the impulse samples.
+The [`bilinear`](../b-1/bilinear.md) variant preserves the frequency response shape instead of the impulse samples.

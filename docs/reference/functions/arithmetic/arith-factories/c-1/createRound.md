@@ -74,4 +74,4 @@ round(Math.PI, 3); // => 3.142
 
 ## See Also
 
-`round`, `createFloor`, `createCeil`, and `createFix`.
+[`round`](../../arith-dispatch/m-s/round.md), [`createFloor`](createFloor.md), [`createCeil`](createCeil.md), and [`createFix`](createFix.md).

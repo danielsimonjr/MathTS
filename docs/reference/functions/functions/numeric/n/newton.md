@@ -40,4 +40,4 @@ newton((x) => x * x - 2, 1); // => 1.4142135623730951
 
 ## See Also
 
-`halley` lifts the order to cubic, `secant` runs derivative-free, and `rootScalar` dispatches.
+[`halley`](../g-h/halley.md) lifts the order to cubic, [`secant`](../s-1/secant.md) runs derivative-free, and [`rootScalar`](../r-1/rootScalar.md) dispatches.

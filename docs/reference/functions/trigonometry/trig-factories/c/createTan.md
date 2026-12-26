@@ -49,4 +49,4 @@ tan(0); // => 0
 
 ## See Also
 
-`tan`, `createSin`, `createCos`, and `createAtan`.
+[`tan`](../../trig-dispatch/t/tan.md), [`createSin`](createSin.md), [`createCos`](createCos.md), and [`createAtan`](createAtan.md).

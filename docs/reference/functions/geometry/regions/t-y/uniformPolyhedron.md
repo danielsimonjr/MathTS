@@ -34,4 +34,4 @@ uniformPolyhedron([3, 4]).measure(); // => 0.47140452079103184
 
 ## See Also
 
-`octahedron`, `Icosahedron`, and `Dodecahedron`.
+[`octahedron`](../o-p/octahedron.md), [`Icosahedron`](../i-l/Icosahedron.md), and [`Dodecahedron`](../d-f/Dodecahedron.md).

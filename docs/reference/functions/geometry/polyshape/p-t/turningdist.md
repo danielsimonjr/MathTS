@@ -57,4 +57,4 @@ A rotated copy matches to floating-point error.
 
 ## See Also
 
-`ReflectionTransform` (transforms) applies a known mirror instead of measuring shape distance; `procrustes` (hulls-tessellation) fits the rigid best-fit.
+[`ReflectionTransform`](../../transforms/q-t/ReflectionTransform.md) (transforms) applies a known mirror instead of measuring shape distance; [`procrustes`](../../hulls-tessellation/a-v/procrustes.md) (hulls-tessellation) fits the rigid best-fit.

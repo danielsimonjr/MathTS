@@ -34,12 +34,9 @@ Computes the dot product of two vectors.
 
 ### Basic Examples
 
-The doc-test does not await promises, so this page carries no `ts` example. In a caller that awaits:
-
 ```ts
-// const d = await parallelDot(Float64Array.from([1, 2, 3]), Float64Array.from([4, 5, 6]));
-// d.result
-// expected: 32
+const d = await parallelDot(Float64Array.from([1, 2, 3]), Float64Array.from([4, 5, 6]));
+d.result; // => 32
 ```
 
 ## See Also

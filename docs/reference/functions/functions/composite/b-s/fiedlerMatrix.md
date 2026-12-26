@@ -33,4 +33,4 @@ fiedlerMatrix([1, 3, 6]); // => [[0, 2, 5], [2, 0, 3], [5, 3, 0]]
 
 ## See Also
 
-`hankelMatrix`, `hilbertMatrix`, and `pascalMatrix`.
+[`hankelMatrix`](hankelMatrix.md), [`hilbertMatrix`](hilbertMatrix.md), and [`pascalMatrix`](pascalMatrix.md).

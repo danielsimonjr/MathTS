@@ -42,4 +42,4 @@ A point below the xy-plane flips the sign.
 
 ## See Also
 
-`orient2D` is the planar counterpart; `convexHull3D` (shapes) consumes this predicate.
+[`orient2D`](orient2D.md) is the planar counterpart; [`convexHull3D`](../../shapes/a-n/convexHull3D.md) (shapes) consumes this predicate.

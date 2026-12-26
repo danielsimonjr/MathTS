@@ -48,4 +48,4 @@ m.records.length; // => 0
 
 ## See Also
 
-`dop853`, `ode113` and the other IVP solvers accept the handle's `callback` as `options.evaluationMonitor`.
+[`dop853`](../d/dop853.md), [`ode113`](../o/ode113.md) and the other IVP solvers accept the handle's `callback` as `options.evaluationMonitor`.

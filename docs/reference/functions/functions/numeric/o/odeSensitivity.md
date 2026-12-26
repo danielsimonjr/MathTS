@@ -36,4 +36,4 @@ r.sensitivity.at(-1)[0][0]; // => 7.389058131900385
 
 ## See Also
 
-`solveIvp` runs the bare system, and `WorkingPrecision` of the option set carries the runtime knobs.
+[`solveIvp`](../s-2/solveIvp.md) runs the bare system, and [`WorkingPrecision`](../t-w/WorkingPrecision.md) of the option set carries the runtime knobs.

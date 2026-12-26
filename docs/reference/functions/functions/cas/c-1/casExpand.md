@@ -31,6 +31,7 @@ Expand an expression (CAS batch entry).
 
 ```ts
 casExpand('(x + 1)^3'); // => 'x^3 + 3*x^2 + 3*x + 1'
+await casExpand(['(x + 1)^3']); // => ['x^3 + 3*x^2 + 3*x + 1']
 ```
 
 ## See Also

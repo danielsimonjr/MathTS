@@ -44,4 +44,4 @@ Opposite centered vectors saturate at `1`; constant vectors give `0` even when u
 
 ## See Also
 
-`CorrelationDistance` and `CosineDistance` are the normalized dissimilarities of `scipy.spatial.distance`.
+[`CorrelationDistance`](CorrelationDistance.md) and [`CosineDistance`](CosineDistance.md) are the normalized dissimilarities of `scipy.spatial.distance`.

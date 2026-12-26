@@ -34,4 +34,4 @@ npv(0.1, [-1000, 500, 600, 400]); // => 228.1264940919335
 
 ## See Also
 
-`irr`, `mirr`, and `fvc`.
+[`irr`](irr.md), [`mirr`](mirr.md), and [`fvc`](fvc.md).

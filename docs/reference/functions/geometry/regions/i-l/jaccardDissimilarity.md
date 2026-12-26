@@ -34,4 +34,4 @@ jaccardDissimilarity([1, 0, 1], [1, 1, 0]); // => 0.6666666666666666
 
 ## See Also
 
-`diceDissimilarity`, `sokalSneathDissimilarity`, and `yuleDissimilarity`.
+[`diceDissimilarity`](../d-f/diceDissimilarity.md), [`sokalSneathDissimilarity`](../s/sokalSneathDissimilarity.md), and [`yuleDissimilarity`](../t-y/yuleDissimilarity.md).

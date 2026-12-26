@@ -60,4 +60,4 @@ The cloud loop closes by repeating the first index at the end.
 
 ## See Also
 
-`boundaryshape` materializes one boundary as a polyshape; `alphaShape` (hulls-tessellation) computes the same filtration with measures.
+[`boundaryshape`](boundaryshape.md) materializes one boundary as a polyshape; [`alphaShape`](../../hulls-tessellation/a-v/alphaShape.md) (hulls-tessellation) computes the same filtration with measures.

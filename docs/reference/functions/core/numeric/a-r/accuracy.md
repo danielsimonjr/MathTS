@@ -51,4 +51,4 @@ accuracy(setAccuracy(2.5, 4)); // => 4
 
 ## See Also
 
-`precision`, `setAccuracy`, `realExponent`, and `machinePrecision`.
+[`precision`](precision.md), [`setAccuracy`](../s/setAccuracy.md), [`realExponent`](realExponent.md), and `machinePrecision`.

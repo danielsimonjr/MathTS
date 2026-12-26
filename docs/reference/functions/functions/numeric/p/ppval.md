@@ -38,4 +38,4 @@ ppval(csapi([0, 1, 2], [0, 1, 4]), 0.5); // => 0.25
 
 ## See Also
 
-`mkpp` builds forms by hand, and [`fnval`](../f-2/fnval.md) evaluates any spline form.
+[`mkpp`](../m/mkpp.md) builds forms by hand, and [`fnval`](../f-2/fnval.md) evaluates any spline form.

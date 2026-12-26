@@ -41,4 +41,4 @@ isFunction({}); // => false
 
 ## See Also
 
-`isObject`, `isMap`, and `isNode`.
+[`isObject`](isObject.md), [`isMap`](isMap.md), and [`isNode`](isNode.md).

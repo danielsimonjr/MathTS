@@ -39,4 +39,4 @@ imageThin([
 
 ## See Also
 
-[`imageSkeleton`](../i-2/imageSkeleton.md) keeps endpoints on the medial axis, and [`thinning`](../s-v/thinning.md) is the Wolfram surface.
+[`imageSkeleton`](imageSkeleton.md) keeps endpoints on the medial axis, and [`thinning`](../s-v/thinning.md) is the Wolfram surface.

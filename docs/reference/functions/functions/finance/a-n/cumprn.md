@@ -34,4 +34,4 @@ cumprn(0.06 / 12, 60, 10000, 1, 60); // => -10000
 
 ## See Also
 
-`cumint`, `ppmt`, and `pmt`.
+[`cumint`](cumint.md), [`ppmt`](../p-t/ppmt.md), and [`pmt`](../p-t/pmt.md).

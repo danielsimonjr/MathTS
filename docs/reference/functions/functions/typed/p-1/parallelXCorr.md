@@ -33,7 +33,7 @@ Parallel cross-correlation of two `Float64Array` signals.
 ### Basic Examples
 
 ```ts
-// `await parallelXCorr(Float64Array.of(1, 2), Float64Array.of(1, 0))` gives [0, 1, 2].
+Array.from(await parallelXCorr(Float64Array.of(1, 2), Float64Array.of(1, 0))); // => [0, 1, 2]
 ```
 
 ## See Also

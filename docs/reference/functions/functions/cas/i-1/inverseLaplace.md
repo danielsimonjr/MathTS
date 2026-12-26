@@ -33,4 +33,4 @@ inverseLaplace('1/(s + 1)', 's', 't'); // => 'exp(-1*t)'
 
 ## See Also
 
-`inverseLaplaceTransform`, [`ilaplace`](ilaplace.md), [`InverseLaplaceTransform`](InverseLaplaceTransform.md)
+[`inverseLaplaceTransform`](inverseLaplaceTransform-2.md), [`ilaplace`](ilaplace.md), [`InverseLaplaceTransform`](InverseLaplaceTransform.md)

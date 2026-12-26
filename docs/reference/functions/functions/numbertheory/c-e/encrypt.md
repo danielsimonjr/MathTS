@@ -34,9 +34,9 @@ Encrypt a string or byte sequence with authenticated Web Crypto encryption.
 
 ### Basic Examples
 
-```text
+```ts
 const enc = await encrypt('secret-passphrase', 'hello MathTS');
-const plain = await decrypt('secret-passphrase', enc); // 'hello MathTS'
+await decrypt('secret-passphrase', enc); // => 'hello MathTS'
 ```
 
 ## See Also

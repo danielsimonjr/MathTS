@@ -35,4 +35,4 @@ Math.round(partialCorrelation([1, 2, 3, 4, 5], [2, 4, 6, 8, 10], [1, 0, 1, 0, 1]
 
 ## See Also
 
-[`linearRegression`](../l/linearRegression.md) fits the line, and `corrcoef` (functions-root records) the pairwise correlations.
+[`linearRegression`](../l/linearRegression.md) fits the line, and [`corrcoef`](../../correlation-measures/a-n/corrcoef.md) (functions-root records) the pairwise correlations.

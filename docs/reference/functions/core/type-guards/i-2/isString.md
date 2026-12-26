@@ -42,4 +42,4 @@ isString(5); // => false
 
 ## See Also
 
-`isNumber`, `isBoolean`, and `isObject`.
+[`isNumber`](../../../functions/shared/i/isNumber.md), [`isBoolean`](../i-1/isBoolean.md), and [`isObject`](../i-1/isObject.md).

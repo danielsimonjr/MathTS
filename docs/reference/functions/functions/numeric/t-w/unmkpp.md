@@ -42,9 +42,9 @@ unmkpp(
 
 ## See Also
 
-`mkpp` assembles the form, and `fnbrk` reads one part at a time.
+[`mkpp`](../m/mkpp.md) assembles the form, and [`fnbrk`](../f-2/fnbrk.md) reads one part at a time.
 
-Take a pp form apart (MATLAB `unmkpp`).
+Take a pp form apart (MATLAB [`unmkpp`](unmkpp.md)).
 
 ## Details
 
@@ -69,4 +69,4 @@ unmkpp(
 
 ## See Also
 
-`mkpp` assembles the form, and `fnbrk` reads one part at a time.
+[`mkpp`](../m/mkpp.md) assembles the form, and [`fnbrk`](../f-2/fnbrk.md) reads one part at a time.

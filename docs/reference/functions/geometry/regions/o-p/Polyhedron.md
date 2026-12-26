@@ -69,4 +69,4 @@ p.kind; // => "Polyhedron"
 
 ## See Also
 
-`Hexahedron`, `Dodecahedron`, `Icosahedron`, and `convexPolyhedronQ`.
+[`Hexahedron`](../g-h/Hexahedron.md), [`Dodecahedron`](../d-f/Dodecahedron.md), [`Icosahedron`](../i-l/Icosahedron.md), and [`convexPolyhedronQ`](../c/convexPolyhedronQ.md).

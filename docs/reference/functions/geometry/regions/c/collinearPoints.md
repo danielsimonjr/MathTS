@@ -44,4 +44,4 @@ collinearPoints([
 
 ## See Also
 
-`coplanarPoints`, `canonicalizePolygon`, and `InfiniteLine`.
+[`coplanarPoints`](coplanarPoints.md), [`canonicalizePolygon`](canonicalizePolygon.md), and [`InfiniteLine`](../i-l/InfiniteLine.md).

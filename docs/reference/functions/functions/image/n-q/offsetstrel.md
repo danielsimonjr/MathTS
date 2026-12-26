@@ -23,7 +23,7 @@ Non-flat structuring element with per-cell heights (MATLAB `offsetstrel`).
 ## Details
 
 - `offsetstrel(neighborhood, height)` pairs a binary neighborhood with a height matrix of the same shape; `offsetstrel('ball', radius, ballHeight)` builds the MATLAB hemisphere element with height `ballHeight` at the centre.
-- The returned object carries `{ neighborhood, height }`; grey [`imdilate`](../i-3/imdilate.md)/[`imerode`](../i-3/imerode.md) subtract or add the height at each cell.
+- The returned object carries `{ neighborhood, height }`; grey [`imdilate`](../i-4/imdilate.md)/[`imerode`](../i-4/imerode.md) subtract or add the height at each cell.
 
 ## Examples
 

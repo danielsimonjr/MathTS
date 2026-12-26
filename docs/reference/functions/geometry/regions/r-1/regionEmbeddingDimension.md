@@ -34,4 +34,4 @@ regionEmbeddingDimension(cuboid([0, 0, 0], [1, 1, 1])); // => 3
 
 ## See Also
 
-`RegionDimension`, `regionQ`, and `boundaryDiscretizeRegion`.
+[`RegionDimension`](RegionDimension.md), [`regionQ`](../r-2/regionQ.md), and [`boundaryDiscretizeRegion`](../a-b/boundaryDiscretizeRegion.md).

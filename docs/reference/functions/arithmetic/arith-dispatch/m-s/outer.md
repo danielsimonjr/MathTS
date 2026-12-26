@@ -47,4 +47,4 @@ outer([1, 2], [1, 0], { shape: '2d' }); // => [[1, 0], [2, 0]]
 
 ## See Also
 
-`dot`, `multiply`, `matmul`, and `kron`.
+[`dot`](../a-l/dot.md), [`multiply`](multiply.md), [`matmul`](matmul.md), and [`kron`](../../../functions/factories/i-l/kron.md).

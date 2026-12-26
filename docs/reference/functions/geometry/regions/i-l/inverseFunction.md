@@ -47,4 +47,4 @@ inverseFunction((x) => x * x, { domain: [1, 4] })(9); // => 3
 
 ## See Also
 
-`linearFractionalTransform`, `geometricTransformation`, and `transformationFunction`.
+[`linearFractionalTransform`](linearFractionalTransform.md), [`geometricTransformation`](../g-h/geometricTransformation.md), and [`transformationFunction`](../t-y/transformationFunction.md).

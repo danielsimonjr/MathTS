@@ -35,4 +35,4 @@ canonicalizeRegion(cuboid([0, 0, 0], [1, 1, 1])).kind; // => "cuboid"
 
 ## See Also
 
-`canonicalizePolygon`, `canonicalizePolyhedron`, and `regionConvert`.
+[`canonicalizePolygon`](canonicalizePolygon.md), [`canonicalizePolyhedron`](canonicalizePolyhedron.md), and [`regionConvert`](../r-1/regionConvert.md).

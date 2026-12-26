@@ -38,4 +38,4 @@ Perfectly correlated vectors give `0`; perfectly anti-correlated give `2`.
 
 ## See Also
 
-`CosineDistance` is the same shape without mean-centering; `normalizedSquaredEuclideanDistance` is the Mathematica counterpart metric.
+[`CosineDistance`](CosineDistance.md) is the same shape without mean-centering; [`normalizedSquaredEuclideanDistance`](normalizedSquaredEuclideanDistance.md) is the Mathematica counterpart metric.

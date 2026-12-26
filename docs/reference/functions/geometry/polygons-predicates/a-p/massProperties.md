@@ -63,4 +63,4 @@ massProperties({ type: 'circle', radius: 1 }, 2).mass; // => 6.283185307179586
 
 ## See Also
 
-`centroid` and `polygonArea` (shapes) cover the polygon pieces alone; `parallelAxis` and `rotateTensor` (transforms) move the inertia tensor.
+[`centroid`](../../shapes/a-n/centroid.md) and [`polygonArea`](../../shapes/p-x/polygonArea.md) (shapes) cover the polygon pieces alone; [`parallelAxis`](../../transforms/a-p/parallelAxis.md) and [`rotateTensor`](../../transforms/q-t/rotateTensor.md) (transforms) move the inertia tensor.

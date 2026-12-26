@@ -35,4 +35,4 @@ fullRegion(2).contains([7, -3]); // => true
 
 ## See Also
 
-`emptyRegion`, `hyperplane`, and `boundedRegionQ`.
+[`emptyRegion`](emptyRegion.md), [`hyperplane`](../g-h/hyperplane.md), and [`boundedRegionQ`](../a-b/boundedRegionQ.md).

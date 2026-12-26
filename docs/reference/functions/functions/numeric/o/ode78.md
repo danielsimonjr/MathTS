@@ -36,4 +36,4 @@ ode78((t, y) => y, [0, 1], [1]).y.at(-1)[0]; // => 2.7182817759282294
 
 ## See Also
 
-`ode89` pushes the order to 8(9), and `dop853` is the SciPy-named kernel behind the pair.
+[`ode89`](ode89.md) pushes the order to 8(9), and [`dop853`](../d/dop853.md) is the SciPy-named kernel behind the pair.

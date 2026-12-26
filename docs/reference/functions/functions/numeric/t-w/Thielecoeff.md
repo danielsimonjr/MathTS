@@ -36,4 +36,4 @@ Thielecoeff([0, 1, 2], [1, 0.5, 1 / 3]); // => [1, -2, -1.0000000000000004]
 
 ## See Also
 
-[`Thiele`](Thiele.md) evaluates the fraction, and `barycentric_interpolate` interpolates polynomially.
+[`Thiele`](Thiele.md) evaluates the fraction, and [`barycentric_interpolate`](../b-1/barycentric_interpolate.md) interpolates polynomially.

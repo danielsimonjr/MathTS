@@ -56,4 +56,4 @@ sind(Infinity); // => NaN
 
 ## See Also
 
-`cosd`, `tand`, and the radian-based `sin`.
+[`cosd`](cosd.md), [`tand`](../t/tand.md), and the radian-based [`sin`](sin.md).

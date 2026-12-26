@@ -53,4 +53,4 @@ logaddexp2(3, 3) === 4; // => true
 
 ## See Also
 
-`logaddexp`, `exp2`, and `log2`.
+[`logaddexp`](logaddexp.md), [`exp2`](../a-e/exp2.md), and [`log2`](../../arith-dispatch/a-l/log2.md).

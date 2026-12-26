@@ -47,4 +47,4 @@ At `t = 0.5` the interpolation lands halfway along the 180° arc.
 
 ## See Also
 
-`slerp` interpolates directions instead of rotations; `quaternionNormalize` unit-forms before composition.
+[`slerp`](slerp.md) interpolates directions instead of rotations; [`quaternionNormalize`](quaternionNormalize.md) unit-forms before composition.

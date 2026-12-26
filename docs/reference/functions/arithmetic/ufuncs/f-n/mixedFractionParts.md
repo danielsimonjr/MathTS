@@ -52,4 +52,4 @@ mixedFractionParts(5n); // => [5n, 0n]
 
 ## See Also
 
-`integerPart`, `fractionalPart`, `modf`, and `quotient`.
+[`integerPart`](integerPart.md), [`fractionalPart`](fractionalPart.md), [`modf`](modf.md), and [`quotient`](../p-s/quotient.md).

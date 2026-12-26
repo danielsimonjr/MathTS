@@ -56,4 +56,4 @@ round(Math.PI, 3); // => 3.142
 
 ## See Also
 
-`floor`, `ceil`, `fix`, and `rint`.
+[`floor`](../a-l/floor.md), [`ceil`](../a-l/ceil.md), [`fix`](../a-l/fix.md), and [`rint`](../../ufuncs/p-s/rint.md).

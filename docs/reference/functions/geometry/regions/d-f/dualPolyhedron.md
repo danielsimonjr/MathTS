@@ -35,4 +35,4 @@ dualPolyhedron(Icosahedron()).measure(); // => 4.774575140626308
 
 ## See Also
 
-`augmentedPolyhedron`, `beveledPolyhedron`, and `uniformPolyhedron`.
+[`augmentedPolyhedron`](../a-b/augmentedPolyhedron.md), [`beveledPolyhedron`](../a-b/beveledPolyhedron.md), and [`uniformPolyhedron`](../t-y/uniformPolyhedron.md).

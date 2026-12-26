@@ -82,7 +82,9 @@
     "gpu/dist/internal.js": 55296,
     "plot/dist/index.js": 90112,
     "plot/dist/render-file.js": 6656,
-    "plot/package.json": 2560
+    "plot/package.json": 2560,
+    "algebra/dist/index.js": 5120,
+    "algebra/package.json": 2304
   },
   "entries": {
     "typed-function/dist/index.js": {
@@ -293,6 +295,10 @@
     },
     "plot/dist/render-file.js": {
       "export": "PlotRenderError",
+      "treeShake": true
+    },
+    "algebra/dist/index.js": {
+      "export": "addLaurent",
       "treeShake": true
     }
   },

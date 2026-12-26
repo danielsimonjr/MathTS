@@ -34,4 +34,4 @@ sinfit([1, 2, 3, 4], [2.1, 3.9, 6.2, 7.8], [1, 0, 0]); // => [2.7738962247581966
 
 ## See Also
 
-`pwrfit` and `lgsfit` cover the other named nonlinear curves, and `linfit` fits free bases.
+[`pwrfit`](../p/pwrfit.md) and [`lgsfit`](../l-1/lgsfit.md) cover the other named nonlinear curves, and [`linfit`](../l-1/linfit.md) fits free bases.

@@ -53,4 +53,4 @@ compare(1n, 2n); // => -1
 
 ## See Also
 
-`equal`, `smaller`, `larger`, and `numericalOrder`.
+[`equal`](equal.md), [`smaller`](../m-s/smaller.md), [`larger`](larger.md), and [`numericalOrder`](../../ufuncs/f-n/numericalOrder.md).

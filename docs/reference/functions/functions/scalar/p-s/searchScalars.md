@@ -23,7 +23,7 @@ Evolutionary symbolic regression over scalar expression trees.
 
 - An async generator: it yields one `SearchProgress` after the initial population and one after every generation, and the returned value is the final `ScalarSearchResult` (with `front`, `stopReason`, `evaluations`).
 - The evolution draws mutations by weight (`DEFAULT_MUTATION_WEIGHTS`), refits constants with [`fitScalarParameters`](../a-f/fitScalarParameters.md) and ranks with the Pareto hall ([`paretoFront`](paretoFront.md)); evaluations never exceed `options.maxEvaluations`.
-- `options.seed` or `options.rng` (never both) makes a run reproducible: two runs with the same inputs and seed agree bit for bit.
+- The required `options.rng` makes a run reproducible. Two runs with the same inputs and seed agree bit for bit.
 - Options include `loss` (default `'l2'`), `rowWeights`, `invalidRows` (`'reject'` or `'penalize'`), `simplify` (`'off'`, `'constants'`, `'algebraic'`), `dimensions`, `signal`, `earlyStop`, `parsimony`, `warmupMaxSize` and `expressionSpec` for templates and graphs.
 - `grammar.admit` binds seeds and offspring when set; a rejected child is a failed attempt, a rejected seed is skipped.
 
@@ -31,11 +31,21 @@ Evolutionary symbolic regression over scalar expression trees.
 
 ### Basic Examples
 
-In a caller that awaits the generator (the doc-test does not await yet, so this page carries no `ts` example):
-
 ```ts
-// for await (const progress of searchScalars(problem, options)) { ... }
-// const result = await searchScalars(problem, options).return?.();
+const x = Float64Array.of(1, 2, 3);
+const search = searchScalars(
+  { variables: ['x'], columns: [x], observed: x.map((v) => v * v) },
+  {
+    grammar: { variables: ['x'], binary: ['*'], unary: [], literals: [1], maxSize: 5 },
+    rng: createSeededRng(1),
+    maxEvaluations: 200,
+  }
+);
+const first = await search.next();
+first.done; // => false
+while (!(await search.next()).done) {
+  // Advance through the remaining generations.
+}
 ```
 
 ## See Also

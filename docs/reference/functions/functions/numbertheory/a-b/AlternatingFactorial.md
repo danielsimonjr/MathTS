@@ -45,4 +45,4 @@ AlternatingFactorial(0); // => 0
 
 ## See Also
 
-`factorial` for the ordinary factorial and [`Fibonorial`](../f-h/Fibonorial.md) for a Fibonacci analogue.
+[`factorial`](../../../statistics/counting/b-s/factorial.md) for the ordinary factorial and [`Fibonorial`](../f-h/Fibonorial.md) for a Fibonacci analogue.

@@ -36,4 +36,4 @@ Annuity(1000, 10).periods; // => 10
 
 ## See Also
 
-`AnnuityDue`, `Cashflow`, and `TimeValue`.
+[`AnnuityDue`](AnnuityDue.md), [`Cashflow`](Cashflow.md), and [`TimeValue`](../p-t/TimeValue.md).

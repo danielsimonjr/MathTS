@@ -43,4 +43,4 @@ dirichletL(1, 1, 1).re; // => Infinity
 
 ## See Also
 
-[`dirichletCharacter`](dirichletCharacter.md) for the character values and `eulerPhi` for the character index range.
+[`dirichletCharacter`](dirichletCharacter.md) for the character values and [`eulerPhi`](../../typed/e-1/eulerPhi.md) for the character index range.

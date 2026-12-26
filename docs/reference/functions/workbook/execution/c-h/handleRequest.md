@@ -29,13 +29,9 @@ Route one JSON-RPC 2.0 request to a workbook session.
 ### Basic Examples
 
 ```ts
-typeof handleRequest; // => 'function'
-handleRequest.constructor.name; // => 'AsyncFunction'
+const result = await handleRequest(new Session(), { jsonrpc: '2.0', method: 'shutdown', id: 1 });
+result.shutdown; // => true
 ```
-
-### Scope
-
-Every call returns a promise, so its value is stated in prose in this section. `handleRequest` with no method answers `-32600` with the message `Invalid request: missing method`, and an unknown method answers `-32601`.
 
 ## See Also
 

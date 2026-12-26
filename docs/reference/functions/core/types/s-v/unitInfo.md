@@ -42,4 +42,4 @@ unitInfo('km').prefixFactor; // => 1000
 
 ## See Also
 
-`getUnitDef`, `findUnits`, and `toUnitSystem`.
+[`getUnitDef`](../g-m/getUnitDef.md), [`findUnits`](../a-f/findUnits.md), and [`toUnitSystem`](toUnitSystem.md).

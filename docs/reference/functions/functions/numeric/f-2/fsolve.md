@@ -52,4 +52,4 @@ A singular starting Jacobian stops the method:
 
 ## See Also
 
-`broyden1`, `anderson` and `newtonKrylov` are the quasi-Newton alternatives, and `rootResult` dispatches them from one entry point.
+[`broyden1`](../b-1/broyden1.md), [`anderson`](../a/anderson.md) and [`newtonKrylov`](../n/newtonKrylov.md) are the quasi-Newton alternatives, and [`rootResult`](../r-1/rootResult.md) dispatches them from one entry point.

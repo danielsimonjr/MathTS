@@ -39,4 +39,4 @@ findCurvePath([
 
 ## See Also
 
-`reconstructionMesh`, `gradientFittedMesh`, and `hilbertCurve`.
+[`reconstructionMesh`](../r-1/reconstructionMesh.md), [`gradientFittedMesh`](../g-h/gradientFittedMesh.md), and [`hilbertCurve`](../g-h/hilbertCurve.md).

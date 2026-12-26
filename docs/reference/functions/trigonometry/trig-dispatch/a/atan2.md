@@ -44,4 +44,4 @@ atan2(1, 0) === Math.PI / 2; // => true
 
 ## See Also
 
-`atan`, `atan2xy` for the reversed argument order, and the degree-based variant `atan2d`.
+[`atan`](atan.md), [`atan2xy`](atan2xy.md) for the reversed argument order, and the degree-based variant [`atan2d`](atan2d.md).

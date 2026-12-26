@@ -42,4 +42,4 @@ vec3Dot(v, v); // equals vec3Length(v) squared: 49
 
 ## See Also
 
-`vec3Normalize` divides by this value; `vec2Length` is the 2-D counterpart.
+[`vec3Normalize`](vec3Normalize.md) divides by this value; [`vec2Length`](vec2Length.md) is the 2-D counterpart.

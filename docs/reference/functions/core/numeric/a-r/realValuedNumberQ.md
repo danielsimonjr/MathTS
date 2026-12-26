@@ -43,4 +43,4 @@ realValuedNumberQ(new Complex(3, 1)); // => false
 
 ## See Also
 
-`inexactNumberQ`, `isFraction`, and `isBigNumber`.
+[`inexactNumberQ`](inexactNumberQ.md), [`isFraction`](../../type-guards/i-1/isFraction.md), and [`isBigNumber`](../../factory-substrate/c-r/isBigNumber.md).

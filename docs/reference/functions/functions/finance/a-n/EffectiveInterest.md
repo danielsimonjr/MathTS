@@ -38,4 +38,4 @@ EffectiveInterest([0.05, 0.1]); // => 0.07470926301023385
 
 ## See Also
 
-`eff`, `nom`, and `crate`.
+[`eff`](eff.md), [`nom`](nom.md), and [`crate`](crate.md).

@@ -40,4 +40,4 @@ subspaceAngles([[1], [0]], [[0], [1]]); // => [1.5707963267948966]
 
 ## See Also
 
-`signm`, `singularValues`, and `fractionalMatrixPower`.
+[`signm`](signm.md), [`singularValues`](../../typed/s-2/singularValues.md), and [`fractionalMatrixPower`](fractionalMatrixPower.md).

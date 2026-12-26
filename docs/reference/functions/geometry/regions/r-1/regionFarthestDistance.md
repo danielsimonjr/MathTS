@@ -34,4 +34,4 @@ regionFarthestDistance(rectangle([0, 0], [1, 2]), [0, 0]); // => 2.2360679774997
 
 ## See Also
 
-`regionDistanceFunction`, `regionBounds`, and `sphere`.
+[`regionDistanceFunction`](regionDistanceFunction.md), [`regionBounds`](regionBounds.md), and [`sphere`](../s/sphere.md).

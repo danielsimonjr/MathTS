@@ -34,12 +34,9 @@ Applies a function to every element of an array in parallel form.
 
 ### Basic Examples
 
-The doc-test does not await promises, so this page carries no `ts` example. In a caller that awaits:
-
 ```ts
-// const mapped = await parallelMap([1, 2, 3], (x) => x * x);
-// mapped.result
-// expected: [1, 4, 9]
+const mapped = await parallelMap([1, 2, 3], (x) => x * x);
+mapped.result; // => [1, 4, 9]
 ```
 
 ## See Also

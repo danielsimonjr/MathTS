@@ -43,4 +43,4 @@ Every triangle of the square set contains the center point at index 4.
 
 ## See Also
 
-`voronoi` computes the dual diagram; `delaunayn` (spatial) is the MATLAB-parity N-D wrapper.
+[`voronoi`](voronoi.md) computes the dual diagram; [`delaunayn`](../../spatial/b-v/delaunayn.md) (spatial) is the MATLAB-parity N-D wrapper.

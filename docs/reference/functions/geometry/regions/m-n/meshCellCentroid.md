@@ -35,4 +35,4 @@ meshCellCentroid(boundaryDiscretizeRegion(ellipsoid([0, 0, 0], [1, 1, 1])), [2, 
 
 ## See Also
 
-`meshCellMeasure`, `meshPrimitives`, and `midpoint`.
+[`meshCellMeasure`](meshCellMeasure.md), [`meshPrimitives`](meshPrimitives.md), and [`midpoint`](midpoint.md).

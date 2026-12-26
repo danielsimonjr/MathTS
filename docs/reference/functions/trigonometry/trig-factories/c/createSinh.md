@@ -49,4 +49,4 @@ sinh(1); // => 1.1752011936438014
 
 ## See Also
 
-`sinh`, `createCosh`, `createTanh`, and `createAsinh`.
+[`sinh`](../../../arithmetic/arith-dispatch/m-s/sinh.md), [`createCosh`](createCosh.md), [`createTanh`](createTanh.md), and [`createAsinh`](createAsinh.md).

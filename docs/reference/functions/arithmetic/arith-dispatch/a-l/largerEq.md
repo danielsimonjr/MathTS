@@ -52,4 +52,4 @@ largerEq(1 + 1e-13, 1); // => true
 
 ## See Also
 
-`larger`, `smallerEq`, `compare`, and `equal`.
+[`larger`](larger.md), [`smallerEq`](../m-s/smallerEq.md), [`compare`](compare.md), and [`equal`](equal.md).

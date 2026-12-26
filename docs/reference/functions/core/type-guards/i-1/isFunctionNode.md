@@ -46,4 +46,4 @@ isFunctionNode(Math.sin); // => false
 
 ## See Also
 
-`isOperatorNode`, `isSymbolNode`, and `isNode`.
+[`isOperatorNode`](isOperatorNode.md), [`isSymbolNode`](../i-2/isSymbolNode.md), and [`isNode`](isNode.md).

@@ -49,4 +49,4 @@ Math.hypot(r.direction[0], r.direction[1]); // => 1
 
 ## See Also
 
-`planarAngle`, `triangleConstruct`, and `vectorAngle`.
+[`planarAngle`](../p-s/planarAngle.md), [`triangleConstruct`](../t-v/triangleConstruct.md), and [`vectorAngle`](../t-v/vectorAngle.md).

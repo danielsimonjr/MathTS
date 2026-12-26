@@ -51,4 +51,4 @@ The round trip through log and exp is exact for this unit quaternion (the logged
 
 ## See Also
 
-`quaternionLog` is the inverse map; `quaternionPow` composes the two.
+[`quaternionLog`](quaternionLog.md) is the inverse map; [`quaternionPow`](quaternionPow.md) composes the two.

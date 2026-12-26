@@ -63,4 +63,4 @@ griddatan(
 
 ## See Also
 
-`Bicubic2D` interpolates gridded data with a bicubic, `interpn` works on rectangular grids, and `interpft` uses the Fourier basis.
+[`Bicubic2D`](../b-1/Bicubic2D.md) interpolates gridded data with a bicubic, [`interpn`](../i/interpn.md) works on rectangular grids, and [`interpft`](../i/interpft.md) uses the Fourier basis.

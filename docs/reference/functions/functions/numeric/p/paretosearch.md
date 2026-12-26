@@ -39,4 +39,4 @@ r.success; // => true
 
 ## See Also
 
-[`gamultiobj`](../g-h/gamultiobj.md) evolves the front instead, `fminimax` scalarizes with goals, and `particleswarm` optimizes one objective.
+[`gamultiobj`](../g-h/gamultiobj.md) evolves the front instead, [`fminimax`](../f-2/fminimax.md) scalarizes with goals, and [`particleswarm`](particleswarm.md) optimizes one objective.

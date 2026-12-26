@@ -50,4 +50,4 @@ Math.atanh(0.5) === atanh(0.5); // => true
 
 ## See Also
 
-`asinh`, `acosh`, and `tan` for the forward tangent.
+[`asinh`](asinh.md), [`acosh`](acosh.md), and [`tan`](../t/tan.md) for the forward tangent.

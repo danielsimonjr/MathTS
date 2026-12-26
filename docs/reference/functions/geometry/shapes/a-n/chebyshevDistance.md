@@ -45,4 +45,4 @@ Chebyshev is always the largest `minkowskiDistance` result and never larger than
 
 ## See Also
 
-`minkowskiDistance` with `Infinity` delegates here; `manhattanDistance` is the L1 sibling.
+[`minkowskiDistance`](minkowskiDistance.md) with `Infinity` delegates here; [`manhattanDistance`](manhattanDistance.md) is the L1 sibling.

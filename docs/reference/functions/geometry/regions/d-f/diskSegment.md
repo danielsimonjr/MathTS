@@ -43,4 +43,4 @@ q.contains([3, 0]); // => false
 
 ## See Also
 
-`Disk`, `annulus`, and `Circle`.
+[`Disk`](Disk.md), [`annulus`](../a-b/annulus.md), and [`Circle`](../c/Circle.md).

@@ -46,4 +46,4 @@ Conjugating twice returns the original quaternion.
 
 ## See Also
 
-`quatNormalize` re-normalizes; `quatRotate` applies the rotation; `quaternionConjugate` in `transforms` is the plain-function counterpart.
+[`quatNormalize`](quatNormalize.md) re-normalizes; [`quatRotate`](quatRotate.md) applies the rotation; [`quaternionConjugate`](../../transforms/q-t/quaternionConjugate.md) in `transforms` is the plain-function counterpart.

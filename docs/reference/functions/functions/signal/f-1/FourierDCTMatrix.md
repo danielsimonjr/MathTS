@@ -34,4 +34,4 @@ FourierDCTMatrix(2); // => [[0.7071067811865475, 0.7071067811865475], [0.5, -0.5
 
 ## See Also
 
-[`FourierDSTMatrix`](FourierDSTMatrix.md) is the sine version, and `dct` applies the transform.
+[`FourierDSTMatrix`](FourierDSTMatrix.md) is the sine version, and [`dct`](../../typed/d-1/dct.md) applies the transform.

@@ -36,4 +36,4 @@ ode23t((t, y) => y, [0, 1], [1]).y.at(-1)[0]; // => 2.7257515257057023
 
 ## See Also
 
-`ode23tb` damps the trapezoidal step (TR-BDF2) for stiffer systems, and `ode15i` solves the fully implicit form.
+[`ode23tb`](ode23tb.md) damps the trapezoidal step (TR-BDF2) for stiffer systems, and [`ode15i`](ode15i.md) solves the fully implicit form.

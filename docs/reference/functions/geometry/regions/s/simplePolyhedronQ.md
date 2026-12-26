@@ -34,4 +34,4 @@ simplePolyhedronQ(Icosahedron()); // => true
 
 ## See Also
 
-`simplePolygonQ`, `polyhedronGenus`, and `convexPolyhedronQ`.
+[`simplePolygonQ`](simplePolygonQ.md), [`polyhedronGenus`](../o-p/polyhedronGenus.md), and [`convexPolyhedronQ`](../c/convexPolyhedronQ.md).

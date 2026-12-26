@@ -44,4 +44,4 @@ splprep(
 
 ## See Also
 
-[`make_splprep`](../m/make_splprep.md) is the 1.18-named sibling, and `splev` evaluates the tuple.
+[`make_splprep`](../m/make_splprep.md) is the 1.18-named sibling, and [`splev`](../s-2/splev.md) evaluates the tuple.

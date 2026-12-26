@@ -31,7 +31,8 @@ Scalar multiplication on the WebGPU backend with CPU fallback.
 
 ```ts
 const A = new DenseMatrix([[1, 2]]);
-// `await gpuScale(A, 2)` gives a DenseMatrix of [[2, 4]].
+const result = await gpuScale(A, 2);
+result.toArray(); // => [[2,4]]
 ```
 
 ## See Also

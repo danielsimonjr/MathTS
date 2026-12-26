@@ -50,4 +50,4 @@ sign(new Complex(3, 4)).re; // => 0.6
 
 ## See Also
 
-`sign`, `createAbs`, and `createUnitize`.
+[`sign`](../../arith-dispatch/m-s/sign.md), [`createAbs`](createAbs.md), and `createUnitize`.

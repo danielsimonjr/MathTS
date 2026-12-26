@@ -56,4 +56,4 @@ ceil(3.212, 2); // => 3.22
 
 ## See Also
 
-`floor`, `fix`, `round`, and `ceilTo`.
+[`floor`](floor.md), [`fix`](fix.md), [`round`](../m-s/round.md), and [`ceilTo`](../../ufuncs/a-e/ceilTo.md).

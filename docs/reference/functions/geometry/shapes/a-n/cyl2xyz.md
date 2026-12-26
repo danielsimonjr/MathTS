@@ -49,4 +49,4 @@ cyl2xyz([2, Math.PI / 2, 1]); // => [1.2246467991473532e-16, 2, 1]
 
 ## See Also
 
-`xyz2cyl` inverts the conversion; `sph2xyz` and `coordinateTransform` cover the other systems.
+[`xyz2cyl`](../p-x/xyz2cyl.md) inverts the conversion; [`sph2xyz`](../p-x/sph2xyz.md) and [`coordinateTransform`](coordinateTransform.md) cover the other systems.

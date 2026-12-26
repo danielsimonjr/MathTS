@@ -34,4 +34,4 @@ symfunmatrix(symmatrix('A', 2).det(), [symmatrix('A', 2)]);
 
 ## See Also
 
-[`symfunmatrix2symfun`](../s-4/symfunmatrix2symfun.md), `symmatrix`, [`symfun`](symfun.md)
+[`symfunmatrix2symfun`](../s-4/symfunmatrix2symfun.md), [`symmatrix`](../s-4/symmatrix-2.md), [`symfun`](symfun.md)

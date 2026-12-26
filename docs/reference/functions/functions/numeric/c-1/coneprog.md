@@ -55,4 +55,4 @@ coneprog([1, 0], []).exitflag; // => -3
 
 ## See Also
 
-[`secondordercone`(../s-1/secondordercone.md) builds the constraints, [`conicOptimization`](conicOptimization.md) and [`semidefiniteOptimization`](../s-1/semidefiniteOptimization.md) are the Wolfram-style front ends, and `fmincon` handles general nonlinear programs.
+[`secondordercone`(../s-1/secondordercone.md) builds the constraints, [`conicOptimization`](conicOptimization.md) and [`semidefiniteOptimization`](../s-1/semidefiniteOptimization.md) are the Wolfram-style front ends, and [`fmincon`](../f-2/fmincon.md) handles general nonlinear programs.

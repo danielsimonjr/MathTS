@@ -669,3 +669,12 @@ export {
   regGrow,
   shapeFeatures,
 } from './img-mathimage/plane-regions.js';
+
+export {
+  currentImage,
+  imageContents,
+  imageCases,
+  imageIdentify,
+  imageSynthesize,
+} from './img-objects/providers.js';
+export type { ImageProviders, ImagePrediction, ImageDetection } from './img-objects/providers.js';

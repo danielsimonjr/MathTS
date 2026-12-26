@@ -49,4 +49,4 @@ The four components of a unit quaternion satisfy `w² + x² + y² + z² = 1`.
 
 ## See Also
 
-`quatMultiply` composes rotations; `quatRotate` applies them; `quaternionNormalize` in `transforms` is the plain-function counterpart.
+[`quatMultiply`](quatMultiply.md) composes rotations; [`quatRotate`](quatRotate.md) applies them; [`quaternionNormalize`](../../transforms/q-t/quaternionNormalize.md) in `transforms` is the plain-function counterpart.

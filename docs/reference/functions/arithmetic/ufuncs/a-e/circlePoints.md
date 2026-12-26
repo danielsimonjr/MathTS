@@ -47,4 +47,4 @@ circlePoints(0); // => []
 
 ## See Also
 
-`angleVector`, `fromPolarCoordinates`, and `polygon`.
+[`angleVector`](angleVector.md), [`fromPolarCoordinates`](../f-n/fromPolarCoordinates.md), and `polygon`.

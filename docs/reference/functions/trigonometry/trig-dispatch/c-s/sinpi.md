@@ -54,4 +54,4 @@ sinpi(0.25); // => 0.7071067811865475
 
 ## See Also
 
-`cospi`, `sind`, and the radian-based `sin`.
+[`cospi`](cospi.md), [`sind`](sind.md), and the radian-based [`sin`](sin.md).

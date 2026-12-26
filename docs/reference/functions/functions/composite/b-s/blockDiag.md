@@ -34,4 +34,4 @@ blockDiag([[1, 2]], [[3]]); // => [[1, 2, 0], [0, 0, 3]]
 
 ## See Also
 
-`khatriRao`, `diag`, and `zeros`.
+[`khatriRao`](khatriRao.md), [`diag`](../../factories/d-h/diag.md), and [`zeros`](../../factories/u-z/zeros.md).

@@ -60,4 +60,4 @@ norm(
 
 ## See Also
 
-`abs`, `dot`, `hypot`, and `singularValues`.
+[`abs`](../a-l/abs.md), [`dot`](../a-l/dot.md), [`hypot`](../../../trigonometry/trig-dispatch/c-s/hypot.md), and [`singularValues`](../../../functions/typed/s-2/singularValues.md).

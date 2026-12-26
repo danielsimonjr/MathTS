@@ -43,4 +43,4 @@ The square's only distinct circumradius is `√2`; the leading `Infinity` is the
 
 ## See Also
 
-`criticalAlpha` picks one threshold from the spectrum; `alphaTriangulation` materializes the shape at one.
+[`criticalAlpha`](criticalAlpha.md) picks one threshold from the spectrum; [`alphaTriangulation`](alphaTriangulation.md) materializes the shape at one.

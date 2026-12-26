@@ -34,4 +34,4 @@ sphericalShell([0, 0, 0], [0.5, 1]).kind; // => "sphericalShell"
 
 ## See Also
 
-`sphere`, `filledTorus`, and `torus`.
+[`sphere`](sphere.md), [`filledTorus`](../d-f/filledTorus.md), and [`torus`](../t-y/torus.md).

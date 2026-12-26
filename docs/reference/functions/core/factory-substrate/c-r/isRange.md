@@ -43,4 +43,4 @@ isRange(null); // => false
 
 ## See Also
 
-`isIndex`, `isMatrix`, and `isRangeNode`.
+[`isIndex`](isIndex.md), [`isMatrix`](../../../functions/matrix-functions/i-t/isMatrix.md), and [`isRangeNode`](../../type-guards/i-2/isRangeNode.md).

@@ -46,4 +46,4 @@ polycoeff(
 
 ## See Also
 
-[`polyfitc`](polyfitc.md) adds the inference rows, and `polyfitstat` the full report.
+[`polyfitc`](polyfitc.md) adds the inference rows, and [`polyfitstat`](polyfitstat.md) the full report.

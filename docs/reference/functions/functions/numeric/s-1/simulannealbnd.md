@@ -33,4 +33,4 @@ simulannealbnd((x) => (x[0] - 2) ** 2, [0], { lb: [-1], ub: [3] }).x; // => [1.9
 
 ## See Also
 
-[`dualAnnealing`](../d/dualAnnealing.md) pairs the schedule with a local polish, and `simulatedAnnealing` is the SciPy-named form.
+[`dualAnnealing`](../d/dualAnnealing.md) pairs the schedule with a local polish, and [`simulatedAnnealing`](../s-2/simulatedAnnealing.md) is the SciPy-named form.

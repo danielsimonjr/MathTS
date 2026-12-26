@@ -36,4 +36,4 @@ SplineDegree(s.spline); // => 2
 
 ## See Also
 
-`SplineKnots` and `SplineClosed` read the other descriptors.
+[`SplineKnots`](SplineKnots.md) and [`SplineClosed`](SplineClosed.md) read the other descriptors.

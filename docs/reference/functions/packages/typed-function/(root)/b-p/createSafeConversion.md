@@ -39,4 +39,4 @@ c.im; // => 0
 
 ## See Also
 
-[`createSafeConversionDef`](createSafeConversionDef.md) bundles the conversion with its `from` and `to` type names.
+[`createSafeConversionDef`](createSafeConversionDef.md) bundles the conversion with its `from` and [`to`](../../../../functions/typed/t-1/to.md) type names.

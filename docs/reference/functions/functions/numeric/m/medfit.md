@@ -34,4 +34,4 @@ medfit([1, 2, 3, 4], [1.2, 2.7, 5.1, 8.9]); // => [-1.75, 2.566666666666667]
 
 ## See Also
 
-`linfit` minimizes squares instead, and [`ThreeSigma`](../t-w/ThreeSigma.md) screens outliers before the fit.
+[`linfit`](../l-1/linfit.md) minimizes squares instead, and [`ThreeSigma`](../t-w/ThreeSigma.md) screens outliers before the fit.

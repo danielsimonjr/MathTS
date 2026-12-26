@@ -1,0 +1,76 @@
+name: Lean model checks
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 5 * * 0'
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  paths:
+    runs-on: ubuntu-latest
+    outputs:
+      needed: ${{ steps.filter.outputs.needed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - id: filter
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          needed=true
+          if [[ -n "$BASE" && "$BASE" != 0000000000000000000000000000000000000000 ]]; then
+            git diff --name-only --no-renames -z "$BASE" HEAD > "$RUNNER_TEMP/changes"
+            grep -zE -f lean/scripts/paths.txt "$RUNNER_TEMP/changes" > /dev/null || {
+              [[ $? == 1 ]] || exit 1
+              needed=false
+            }
+          fi
+          echo "needed=$needed" >> "$GITHUB_OUTPUT"
+  replay:
+    needs: paths
+    if: needs.paths.outputs.needed == 'true'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Require unprivileged network isolation
+        run: |
+          test "$(id -u)" != 0
+          sudo apt-get update
+          sudo apt-get install --yes bubblewrap
+          bwrap --unshare-all --ro-bind / / -- true
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22.x
+      - run: node --test lean/scripts/policy.test.mjs
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/lean-4.37.1-linux.tar.zst
+          key: lean-linux-x64-${{ hashFiles('lean/lake/lean-toolchain', 'lean/scripts/install-ci.sh') }}
+      - run: bash lean/scripts/install-ci.sh
+      - name: Replay the core library and audit declarations
+        run: node lean/scripts/check.mjs
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+      - name: Differential exporter tests
+        run: |
+          bun install --frozen-lockfile
+          bunx turbo run build --filter=@danielsimonjr/mathts-lean
+          bwrap --unshare-all --clearenv --die-with-parent --new-session \
+            --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib64 /lib64 \
+            --proc /proc --dev /dev --tmpfs /tmp --setenv HOME /tmp \
+            --ro-bind "$LEAN_SYSROOT" /lean --ro-bind "$(command -v bun)" /bun \
+            --ro-bind "$PWD" /work --chdir /work --setenv PATH /lean/bin:/usr/bin \
+            -- /bun lean/tools/check-export.ts

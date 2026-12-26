@@ -53,4 +53,4 @@ Projection onto a parallel vector returns `v` unchanged.
 
 ## See Also
 
-`reflectVector` uses the same projections internally; `dot3D` gives the projected length for unit directions.
+[`reflectVector`](reflectVector.md) uses the same projections internally; [`dot3D`](../a-n/dot3D.md) gives the projected length for unit directions.

@@ -39,4 +39,4 @@ f([3]); // => { Fval: 9, Ineq: [-2] }
 
 ## See Also
 
-`surrogateopt` consumes the packed callback, and [`fmincon`](../f-1/fmincon.md) keeps the two functions separate.
+[`surrogateopt`](../s-3/surrogateopt.md) consumes the packed callback, and [`fmincon`](../f-2/fmincon.md) keeps the two functions separate.

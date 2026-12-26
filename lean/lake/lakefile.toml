@@ -1,0 +1,7 @@
+name = "mathts"
+version = "0.1.0"
+defaultTargets = ["MathTS"]
+
+[[lean_lib]]
+name = "MathTS"
+globs = ["MathTS.+"]

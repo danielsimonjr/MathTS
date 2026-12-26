@@ -44,4 +44,4 @@ lambda2nu([500e-9]); // => [599584916000000]
 
 ## See Also
 
-`nu2lambda`, `convert_temperature`, and `value`.
+[`nu2lambda`](../n-r/nu2lambda.md), [`convert_temperature`](../a-f/convert_temperature.md), and [`value`](../s-v/value.md).

@@ -37,4 +37,4 @@ splinsert(0.5, { t: [0, 0, 1, 1], c: [0, 1], k: 1 }); // => { t: [0, 0, 0.5, 1, 
 
 ## See Also
 
-`fnrfn` merges added breaks in bulk, and [`fnbrk`](../f-2/fnbrk.md) reads the refined knots.
+[`fnrfn`](../f-2/fnrfn.md) merges added breaks in bulk, and [`fnbrk`](../f-2/fnbrk.md) reads the refined knots.

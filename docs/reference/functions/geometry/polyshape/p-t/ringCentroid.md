@@ -39,4 +39,4 @@ ringCentroid([
 
 ## See Also
 
-`centroid` (shapes) is the public polygon form; `signedRingArea` supplies the weight.
+[`centroid`](../../shapes/a-n/centroid.md) (shapes) is the public polygon form; [`signedRingArea`](signedRingArea.md) supplies the weight.

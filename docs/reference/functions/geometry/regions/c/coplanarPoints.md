@@ -45,4 +45,4 @@ coplanarPoints([
 
 ## See Also
 
-`collinearPoints`, `infinitePlane`, and `infinitePlane` input checks.
+[`collinearPoints`](collinearPoints.md), [`infinitePlane`](../i-l/infinitePlane.md), and [`infinitePlane`](../i-l/infinitePlane.md) input checks.

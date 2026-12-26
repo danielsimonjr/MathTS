@@ -40,4 +40,4 @@ LeastSquaresFit([0, 1, 2, 3], [0, 1, 4, 9], (x, b) => b[0] + b[1] * x, [1, 1]);
 
 ## See Also
 
-`genfit` returns the bare parameters, [`confidence`](../c-1/confidence.md) is the two-column variant over raw fits.
+[`genfit`](../g-h/genfit.md) returns the bare parameters, [`confidence`](../c-1/confidence.md) is the two-column variant over raw fits.

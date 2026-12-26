@@ -29,12 +29,9 @@ Gives the minimum of a `Float64Array`.
 
 ### Basic Examples
 
-The doc-test does not await promises, so this page carries no `ts` example. In a caller that awaits:
-
 ```ts
-// const lo = await parallelMin(Float64Array.from([3, 1, 2]));
-// lo.result
-// expected: 1
+const lo = await parallelMin(Float64Array.from([3, 1, 2]));
+lo.result; // => 1
 ```
 
 ## See Also

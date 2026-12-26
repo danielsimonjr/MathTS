@@ -48,4 +48,4 @@ The unit square sits vertex-symmetric about the origin.
 
 ## See Also
 
-`polyshape` is the general constructor; `polybuffer` offsets a shape by distance instead of side count.
+[`polyshape`](../p-t/polyshape.md) is the general constructor; [`polybuffer`](../p-t/polybuffer.md) offsets a shape by distance instead of side count.

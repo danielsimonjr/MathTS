@@ -53,4 +53,4 @@ absArg(new Complex(3, 4))[0]; // => 5
 
 ## See Also
 
-`abs`, `angle`, and `arg`.
+[`abs`](../../arith-dispatch/a-l/abs.md), [`angle`](angle.md), and [`arg`](../../../functions/typed/a-1/arg.md).

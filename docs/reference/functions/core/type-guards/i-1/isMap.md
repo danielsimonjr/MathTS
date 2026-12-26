@@ -42,4 +42,4 @@ isMap({}); // => false
 
 ## See Also
 
-`isObject`, `isObjectWrappingMap`, and `isPartitionedMap`.
+[`isObject`](isObject.md), [`isObjectWrappingMap`](../../collections/i/isObjectWrappingMap.md), and [`isPartitionedMap`](isPartitionedMap.md).

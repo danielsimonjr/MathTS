@@ -50,4 +50,4 @@ circumsphere([
 
 ## See Also
 
-`insphere`, `circleThrough`, and `circumscribedBall`.
+[`insphere`](../i-l/insphere.md), [`circleThrough`](circleThrough.md), and [`circumscribedBall`](circumscribedBall.md).

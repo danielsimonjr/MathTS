@@ -1,0 +1,8 @@
+import { defineConfig } from 'tsdown';
+export default defineConfig({
+  entry: { index: 'src/index.ts', node: 'src/node.ts' },
+  format: 'esm',
+  fixedExtension: false,
+  dts: false,
+  sourcemap: true,
+});

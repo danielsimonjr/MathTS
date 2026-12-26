@@ -33,4 +33,4 @@ meshCoordinates(boundaryDiscretizeRegion(ellipsoid([0, 0, 0], [1, 1, 1]))).lengt
 
 ## See Also
 
-`meshCells`, `meshPrimitives`, and `triangulateMesh`.
+[`meshCells`](meshCells.md), [`meshPrimitives`](meshPrimitives.md), and [`triangulateMesh`](../t-y/triangulateMesh.md).

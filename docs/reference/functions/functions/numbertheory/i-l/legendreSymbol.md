@@ -43,4 +43,4 @@ legendreSymbol(4, 7); // => 1
 
 ## See Also
 
-[`kroneckerSymbol`](kroneckerSymbol.md) for arbitrary integer moduli, `jacobiSymbol` for odd composite moduli, and [`sqrtMod`](../r-t/sqrtMod.md) for a square root when the symbol is 1.
+[`kroneckerSymbol`](kroneckerSymbol.md) for arbitrary integer moduli, [`jacobiSymbol`](../../typed/j/jacobiSymbol.md) for odd composite moduli, and [`sqrtMod`](../r-t/sqrtMod.md) for a square root when the symbol is 1.

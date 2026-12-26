@@ -49,4 +49,4 @@ cart2pol(1, 1, 1).z; // => 1
 
 ## See Also
 
-`pol2cart`, `cart2sph`, and `sph2cart`.
+[`pol2cart`](pol2cart.md), [`cart2sph`](cart2sph.md), and [`sph2cart`](sph2cart.md).

@@ -12,6 +12,12 @@ _Last updated: 2026-12-09._
 > (Definition of Ready) → SPEC → PLAN → `TODO.md` → dev-workflow. Run
 > `bun run docs:roadmap-check` when reconciling this file.
 
+## Lean integration (#3024)
+
+The [Lean plan](docs/roadmap/LEAN_INTEGRATION_PLAN.md) starts with an optional
+private workspace, pinned core toolchain and independent proof checks (#3026,
+#3027). Arithmetic terms (#3028) precede certificates (#3029).
+
 ## Guiding principles
 
 - **Everything builds on `mathts-core`** — shared types, typed-function dispatch, and the

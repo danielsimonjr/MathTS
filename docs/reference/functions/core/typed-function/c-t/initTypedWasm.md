@@ -37,7 +37,10 @@ Initialize WASM-accelerated dispatch for the typed functions.
 
 ### Basic Examples
 
-This call is asynchronous, so the example states the result in prose: `initTypedWasm()` resolves to a boolean — `true` when WASM dispatch was initialized on this engine, `false` when it fell back to JavaScript.
+```ts
+const ready = await initTypedWasm();
+typeof ready; // => 'boolean'
+```
 
 ## See Also
 

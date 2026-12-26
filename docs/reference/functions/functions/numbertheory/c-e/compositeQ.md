@@ -43,4 +43,4 @@ compositeQ(-4); // => false
 
 ## See Also
 
-`isPrime` for the complementary primality test and [`isPrimePower`](../i-l/isPrimePower.md) for composites with one distinct prime factor.
+[`isPrime`](../../typed/i-1/isPrime.md) for the complementary primality test and [`isPrimePower`](../i-l/isPrimePower.md) for composites with one distinct prime factor.

@@ -46,4 +46,4 @@ isIndexNode([1][0]); // => false
 
 ## See Also
 
-`isAccessorNode`, `isRangeNode`, and `isNode`.
+[`isAccessorNode`](isAccessorNode.md), [`isRangeNode`](../i-2/isRangeNode.md), and [`isNode`](isNode.md).

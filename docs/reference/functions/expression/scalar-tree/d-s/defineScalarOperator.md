@@ -41,4 +41,4 @@ removeScalarOperator('softplus_w3d'); // => true
 
 ## See Also
 
-`removeScalarOperator`, `isCustomScalarOperator`, and `listCustomScalarOperators`.
+[`removeScalarOperator`](removeScalarOperator.md), [`isCustomScalarOperator`](isCustomScalarOperator.md), and [`listCustomScalarOperators`](listCustomScalarOperators.md).

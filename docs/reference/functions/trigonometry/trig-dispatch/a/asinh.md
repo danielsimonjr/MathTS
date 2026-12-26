@@ -49,4 +49,4 @@ Math.asinh(1) === asinh(1); // => true
 
 ## See Also
 
-`acosh`, `atanh`, and `sinh` through the `gudermannian` family.
+[`acosh`](acosh.md), [`atanh`](atanh.md), and [`sinh`](../../../arithmetic/arith-dispatch/m-s/sinh.md) through the [`gudermannian`](../c-s/gudermannian.md) family.

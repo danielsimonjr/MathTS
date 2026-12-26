@@ -41,4 +41,4 @@ scaledDistance([1, 2], [1, 2]); // => 0
 
 ## See Also
 
-`powerOfTwoScaleOf` scales a whole dataset instead, and [`pairwiseDot`](../a-r/pairwiseDot.md) is the accurate dot over the same input pair.
+[`powerOfTwoScaleOf`](../a-r/powerOfTwoScaleOf.md) scales a whole dataset instead, and [`pairwiseDot`](../a-r/pairwiseDot.md) is the accurate dot over the same input pair.

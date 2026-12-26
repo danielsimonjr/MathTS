@@ -43,4 +43,4 @@ The square's four boundary edges appear in traversal order.
 
 ## See Also
 
-`freeBoundary` and `featureEdges` (triangulation) are the triangulation-side boundary queries; `alphaShape` (hulls-tessellation) supplies the shape input.
+[`freeBoundary`](freeBoundary.md) and [`featureEdges`](featureEdges.md) (triangulation) are the triangulation-side boundary queries; [`alphaShape`](../../hulls-tessellation/a-v/alphaShape.md) (hulls-tessellation) supplies the shape input.

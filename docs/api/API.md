@@ -11,7 +11,7 @@
 > under docs/reference/functions when one exists, otherwise to the package docs
 > page.
 
-Totals: **12,787** entries across 26 indexed surfaces. Excluded: 546 `create*` DI factories, 24 namespace aggregates, 1 `default` re-exports.
+Totals: **12,808** entries across 27 indexed surfaces. Excluded: 546 `create*` DI factories, 24 namespace aggregates, 1 `default` re-exports.
 
 ## @danielsimonjr/mathts-core
 
@@ -376,7 +376,7 @@ Root exports: 320. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 
 Mathematical functions with typed dispatch
 
-Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggregates, 0 `default` re-exports.
+Root exports: 6,917. Excluded here: 71 `create*` DI factories, 16 namespace aggregates, 0 `default` re-exports.
 
 ### (root) (30)
 
@@ -2586,7 +2586,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`imadjustn`](../reference/functions/functions/image/i-1/imadjustn.md) · function · `(volume: NDImage, lowHighIn?: readonly [number, number], lowHighOut?: readonly [number, number], gamma?: number): NDImage`
 - [`imapplymatrix`](../reference/functions/functions/image/i-3/imapplymatrix.md) · function · `(M: Image2D, image: Image3D | Image2D, C?: number | readonly number[], options?: ImageArithmeticOptions): Image3D | Image2D | number[]`
 - [`imcomplement`](../reference/functions/functions/image/i-3/imcomplement.md) · function · `(image: number, options?: ImageArithmeticOptions): number`
-- [`imdivide`](../reference/functions/functions/image/i-3/imdivide.md) · function · `(a: number, b: number, options?: ImageArithmeticOptions): number`
+- [`imdivide`](../reference/functions/functions/image/i-4/imdivide.md) · function · `(a: number, b: number, options?: ImageArithmeticOptions): number`
 - [`imflatfield`](../reference/functions/functions/image/i-4/imflatfield.md) · function · `(image: Image2D, sigma: number | readonly [number, number], mask?: Image2D, options?: ImflatfieldOptions): Image2D`
 - [`imhistmatch`](../reference/functions/functions/image/i-4/imhistmatch.md) · function · `(image: Image2D, ref: Image2D, nBins?: number): Image2D`
 - [`imhistmatchn`](../reference/functions/functions/image/i-4/imhistmatchn.md) · function · `(volume: NDImage, ref: NDImage, nBins?: number): NDImage`
@@ -2594,7 +2594,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`imlocalbrighten`](../reference/functions/functions/image/i-4/imlocalbrighten.md) · function · `(image: Image2D, amount?: number, options?: ImlocalbrightenOptions): Image2D`
 - [`immultiply`](../reference/functions/functions/image/i-4/immultiply.md) · function · `(a: number, b: number, options?: ImageArithmeticOptions): number`
 - [`imnoise`](../reference/functions/functions/image/i-4/imnoise.md) · function · `(image: NDImage, type: ImnoiseType, options?: ImnoiseOptions): NDImage`
-- [`imreducehaze`](../reference/functions/functions/image/i-4/imreducehaze.md) · function · `(image: Image2D, amount?: number, options?: ImreducehazeOptions): Image2D`
+- [`imreducehaze`](../reference/functions/functions/image/i-5/imreducehaze.md) · function · `(image: Image2D, amount?: number, options?: ImreducehazeOptions): Image2D`
 - [`imsharpen`](../reference/functions/functions/image/i-5/imsharpen.md) · function · `(image: Image2D, options?: ImsharpenOptions): Image2D`
 - [`imsubtract`](../reference/functions/functions/image/i-5/imsubtract.md) · function · `(a: number, b: number, options?: ImageArithmeticOptions): number`
 - [`intlut`](../reference/functions/functions/image/i-5/intlut.md) · function · `(image: NDImage, lut: readonly number[]): NDImage`
@@ -2613,14 +2613,14 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`imageFeatureTrack`](../reference/functions/functions/image/i-2/imageFeatureTrack.md) · function · `(images: readonly RasterImage[], options?: ImageFeatureTrackOptions): ([number, number] | null)[][]`
 - [`imageKeypoints`](../reference/functions/functions/image/i-2/imageKeypoints.md) · function · `(image: RasterImage, options?: ImageKeypointsOptions): ImageKeypoint[]`
 - [`imageLines`](../reference/functions/functions/image/i-2/imageLines.md) · function · `(image: Image2D, options?: ImageLinesOptions): ImageLine[]`
-- [`imageStitch`](../reference/functions/functions/image/i-2/imageStitch.md) · function · `(images: readonly RasterImage[], options?: ImageAlignOptions): RasterImage`
+- [`imageStitch`](../reference/functions/functions/image/i-3/imageStitch.md) · function · `(images: readonly RasterImage[], options?: ImageAlignOptions): RasterImage`
 
 ### img-geom (16)
 
 - [`geometricTransform`](../reference/functions/functions/image/g/geometricTransform.md) · function · `(input: NDImage, mapping: (outputIndex: number[]) => readonly number[], options?: NDTransformOptions): NDImage`
 - [`imcrop`](../reference/functions/functions/image/i-3/imcrop.md) · function · `(image: Image2D, rect: readonly number[]): Image2D`
 - [`imcrop3`](../reference/functions/functions/image/i-3/imcrop3.md) · function · `(volume: Image3D, cuboid: readonly number[]): Image3D`
-- [`impyramid`](../reference/functions/functions/image/i-4/impyramid.md) · function · `(image: Image2D, direction: 'reduce' | 'expand'): Image2D`
+- [`impyramid`](../reference/functions/functions/image/i-5/impyramid.md) · function · `(image: Image2D, direction: 'reduce' | 'expand'): Image2D`
 - [`imresize`](../reference/functions/functions/image/i-5/imresize.md) · function · `(image: Image2D, size: number | readonly [number, number], options?: ResizeOptions): Image2D`
 - [`imresize3`](../reference/functions/functions/image/i-5/imresize3.md) · function · `(volume: Image3D, size: number | readonly [number, number, number], options?: ResizeOptions): Image3D`
 - [`imrotate`](../reference/functions/functions/image/i-5/imrotate.md) · function · `(image: Image2D, angle: number, method?: GridMethod, bbox?: RotateBoundingBox): Image2D`
@@ -2713,7 +2713,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`imageErode`](../reference/functions/functions/image/i-2/imageErode.md) · function · `(M: Image2D, element: Image2D, options?: ImageMorphOptions): number[][]`
 - [`imageOpen`](../reference/functions/functions/image/i-2/imageOpen.md) · function · `(M: Image2D, element: Image2D, options?: ImageMorphOptions): number[][]`
 - [`imageScale`](../reference/functions/functions/image/i-2/imageScale.md) · function · `(M: Image2D, min?: number, max?: number): number[][]`
-- [`imageSkeleton`](../reference/functions/functions/image/i-2/imageSkeleton.md) · function · `(M: Image2D, threshold?: number): number[][]`
+- [`imageSkeleton`](../reference/functions/functions/image/i-3/imageSkeleton.md) · function · `(M: Image2D, threshold?: number): number[][]`
 - [`imageThin`](../reference/functions/functions/image/i-3/imageThin.md) · function · `(M: Image2D, threshold?: number): number[][]`
 - [`imageThreshold`](../reference/functions/functions/image/i-3/imageThreshold.md) · function · `(M: Image2D, t: number, options?: ImageThresholdOptions): number[][]`
 - [`imageTranslate`](../reference/functions/functions/image/i-3/imageTranslate.md) · function · `(M: Image2D, rows: number, cols: number, pad?: number): number[][]`
@@ -2753,17 +2753,17 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`imbothat`](../reference/functions/functions/image/i-3/imbothat.md) · function · `(image: NDImage, se: StrelInput): NDImage`
 - [`imclearborder`](../reference/functions/functions/image/i-3/imclearborder.md) · function · `(image: NDImage, options?: BorderOptions): NDImage`
 - [`imclose`](../reference/functions/functions/image/i-3/imclose.md) · function · `(image: NDImage, se: StrelInput): NDImage`
-- [`imdilate`](../reference/functions/functions/image/i-3/imdilate.md) · function · `(image: NDImage, se: StrelInput): NDImage`
-- [`imerode`](../reference/functions/functions/image/i-3/imerode.md) · function · `(image: NDImage, se: StrelInput): NDImage`
-- [`imextendedmax`](../reference/functions/functions/image/i-3/imextendedmax.md) · function · `(image: NDImage, h: number, conn?: ImageConnectivity): NDImage`
+- [`imdilate`](../reference/functions/functions/image/i-4/imdilate.md) · function · `(image: NDImage, se: StrelInput): NDImage`
+- [`imerode`](../reference/functions/functions/image/i-4/imerode.md) · function · `(image: NDImage, se: StrelInput): NDImage`
+- [`imextendedmax`](../reference/functions/functions/image/i-4/imextendedmax.md) · function · `(image: NDImage, h: number, conn?: ImageConnectivity): NDImage`
 - [`imextendedmin`](../reference/functions/functions/image/i-4/imextendedmin.md) · function · `(image: NDImage, h: number, conn?: ImageConnectivity): NDImage`
 - [`imfill`](../reference/functions/functions/image/i-4/imfill.md) · function · `(image: NDImage, locations?: 'holes' | readonly (readonly number[])[], conn?: ImageConnectivity): NDImage`
 - [`imhmax`](../reference/functions/functions/image/i-4/imhmax.md) · function · `(image: NDImage, h: number, conn?: ImageConnectivity): NDImage`
 - [`imhmin`](../reference/functions/functions/image/i-4/imhmin.md) · function · `(image: NDImage, h: number, conn?: ImageConnectivity): NDImage`
 - [`imimposemin`](../reference/functions/functions/image/i-4/imimposemin.md) · function · `(image: NDImage, markers: NDImage, conn?: ImageConnectivity): NDImage`
 - [`imkeepborder`](../reference/functions/functions/image/i-4/imkeepborder.md) · function · `(image: NDImage, options?: BorderOptions): NDImage`
-- [`imopen`](../reference/functions/functions/image/i-4/imopen.md) · function · `(image: NDImage, se: StrelInput): NDImage`
-- [`imreconstruct`](../reference/functions/functions/image/i-4/imreconstruct.md) · function · `(marker: NDImage, mask: NDImage, conn?: ImageConnectivity): NDImage`
+- [`imopen`](../reference/functions/functions/image/i-5/imopen.md) · function · `(image: NDImage, se: StrelInput): NDImage`
+- [`imreconstruct`](../reference/functions/functions/image/i-5/imreconstruct.md) · function · `(marker: NDImage, mask: NDImage, conn?: ImageConnectivity): NDImage`
 - [`imregionalmax`](../reference/functions/functions/image/i-5/imregionalmax.md) · function · `(image: NDImage, conn?: ImageConnectivity): NDImage`
 - [`imregionalmin`](../reference/functions/functions/image/i-5/imregionalmin.md) · function · `(image: NDImage, conn?: ImageConnectivity): NDImage`
 - [`imtophat`](../reference/functions/functions/image/i-5/imtophat.md) · function · `(image: NDImage, se: StrelInput): NDImage`
@@ -2807,7 +2807,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`vectorizedFilter`](../reference/functions/functions/image/s-v/vectorizedFilter.md) · function · `(input: NDImage, fn: (windows: number[][]) => readonly number[], options: VectorizedFilterOptions): NDImage`
 - [`whiteTophat`](../reference/functions/functions/image/w-y/whiteTophat.md) · function · `(input: NDImage, options: TophatOptions): NDImage`
 
-### img-objects (58)
+### img-objects (63)
 
 - [`arrayComponents`](../reference/functions/functions/image/a/arrayComponents.md) · function · `(array: readonly ArrayElement[], level?: number, rules?: readonly (readonly [ArrayElement, number])[]): ComponentArray`
 - [`blur`](../reference/functions/functions/image/b-1/blur.md) · function · `<T extends RasterImage>(image: T, radius?: number, options?: BlurOptions): T`
@@ -2815,6 +2815,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`brightnessEqualize`](../reference/functions/functions/image/b-1/brightnessEqualize.md) · function · `<T extends RasterImage>(image: T, options?: BrightnessEqualizeOptions): T`
 - [`colorRules`](../reference/functions/functions/image/c/colorRules.md) · function · `(data: number[][], rules: readonly ColorRule[], defaultColor?: readonly number[]): RasterImage`
 - [`commonestFilter`](../reference/functions/functions/image/c/commonestFilter.md) · function · `<T extends FilterableData>(data: T, radius?: number): T`
+- [`currentImage`](../reference/functions/functions/image/c/currentImage.md) · function · `(capture: ImageProviders['capture']): Promise<RasterImage>`
 - [`curvatureFlowFilter`](../reference/functions/functions/image/c/curvatureFlowFilter.md) · function · `<T extends RasterImage>(image: T, time?: number, k?: number): T`
 - [`darker`](../reference/functions/functions/image/d-e/darker.md) · function · `(color: NDImage, f?: number): NDImage`
 - [`fourierDCTFilter`](../reference/functions/functions/image/f/fourierDCTFilter.md) · function · `<T extends RasterImage>(image: T, noise?: number, blockSize?: number): T`
@@ -2827,14 +2828,17 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`imageApply`](../reference/functions/functions/image/i-1/imageApply.md) · function · `(fn: (...pixels: PixelData[]) => PixelData, ...images: readonly RasterImage[]): RasterImage`
 - [`imageApplyIndexed`](../reference/functions/functions/image/i-1/imageApplyIndexed.md) · function · `(fn: (pixel: PixelData, position: [number, number]) => PixelData, img: RasterImage): RasterImage`
 - [`imageAssemble`](../reference/functions/functions/image/i-1/imageAssemble.md) · function · `(grid: readonly (readonly RasterImage[])[], options?: ImageAssembleOptions): RasterImage`
+- [`imageCases`](../reference/functions/functions/image/i-1/imageCases.md) · function · `<T extends RasterImage>(image: T, label: string, detect: ImageProviders['detect']): Promise<T[]>`
 - [`imageClip`](../reference/functions/functions/image/i-1/imageClip.md) · function · `<T extends RasterImage>(img: T, range?: readonly [number, number], replacement?: readonly [number, number]): T`
 - [`imageCompose`](../reference/functions/functions/image/i-1/imageCompose.md) · function · `<T extends RasterImage>(image: T, overlay: RasterImage, options?: ImageComposeOptions): T`
+- [`imageContents`](../reference/functions/functions/image/i-1/imageContents.md) · function · `(image: RasterImage, detect: ImageProviders['detect']): Promise<ImageDetection[]>`
 - [`imageCrop`](../reference/functions/functions/image/i-1/imageCrop.md) · function · `<T extends RasterImage>(image: T, size?: number | readonly [number, number], padding?: ImagePadding): T`
 - [`imageDeconvolve`](../reference/functions/functions/image/i-1/imageDeconvolve.md) · function · `<T extends RasterImage>(image: T, kernel: Image2D, options?: ImageDeconvolveOptions): T`
-- [`imageDistance`](../reference/functions/functions/image/i-1/imageDistance.md) · function · `(a: RasterImage, b: RasterImage, method?: ImageDistanceFunction): number`
-- [`imageEffect`](../reference/functions/functions/image/i-1/imageEffect.md) · function · `<T extends RasterImage>(image: T, effect: ImageEffectName, options?: ImageEffectOptions): T`
+- [`imageDistance`](../reference/functions/functions/image/i-2/imageDistance.md) · function · `(a: RasterImage, b: RasterImage, method?: ImageDistanceFunction): number`
+- [`imageEffect`](../reference/functions/functions/image/i-2/imageEffect.md) · function · `<T extends RasterImage>(image: T, effect: ImageEffectName, options?: ImageEffectOptions): T`
 - [`imageFilter`](../reference/functions/functions/image/i-2/imageFilter.md) · function · `<T extends RasterImage>(fn: (neighborhood: Image2D) => number, image: T, radius: number, options?: ImageFilterOptions): T`
 - [`imageForwardTransformation`](../reference/functions/functions/image/i-2/imageForwardTransformation.md) · function · `<T extends RasterImage>(image: T, map: PositionMap, options?: ForwardTransformationOptions): T`
+- [`imageIdentify`](../reference/functions/functions/image/i-2/imageIdentify.md) · function · `(image: RasterImage, classify: ImageProviders['classify']): Promise<ImagePrediction[]>`
 - [`imageMeasurements`](../reference/functions/functions/image/i-2/imageMeasurements.md) · function · `(image: RasterImage): ImageMeasurements`
 - [`imageMultiply`](../reference/functions/functions/image/i-2/imageMultiply.md) · function · `(img: RasterImage, ...others: readonly (number | readonly number[] | RasterImage)[]): RasterImage`
 - [`imagePad`](../reference/functions/functions/image/i-2/imagePad.md) · function · `<T extends RasterImage>(image: T, widths: number | readonly [readonly [number, number], readonly [number, number]], padding?: ImagePadding): T`
@@ -2843,7 +2847,8 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`imageReflect`](../reference/functions/functions/image/i-2/imageReflect.md) · function · `<T extends RasterImage>(image: T, reflection?: 'topBottom' | 'leftRight' | 'topLeft' | 'topRight'): T`
 - [`imageResize`](../reference/functions/functions/image/i-2/imageResize.md) · function · `<T extends RasterImage>(image: T, size: number | readonly [number, number], options?: ImageResizeOptions): T`
 - [`imageScan`](../reference/functions/functions/image/i-2/imageScan.md) · function · `(fn: (pixel: PixelData, position: [number, number]) => void, img: RasterImage): void`
-- [`imageSubtract`](../reference/functions/functions/image/i-2/imageSubtract.md) · function · `(img: RasterImage, ...others: readonly (number | readonly number[] | RasterImage)[]): RasterImage`
+- [`imageSubtract`](../reference/functions/functions/image/i-3/imageSubtract.md) · function · `(img: RasterImage, ...others: readonly (number | readonly number[] | RasterImage)[]): RasterImage`
+- [`imageSynthesize`](../reference/functions/functions/image/i-3/imageSynthesize.md) · function · `(prompt: string, generate: ImageProviders['generate']): Promise<RasterImage>`
 - [`imageTake`](../reference/functions/functions/image/i-3/imageTake.md) · function · `<T extends RasterImage>(image: T, rows: TakeRange, columns?: TakeRange): T`
 - [`imageTransformation`](../reference/functions/functions/image/i-3/imageTransformation.md) · function · `<T extends RasterImage>(image: T, map: PositionMap, options?: ImageTransformationOptions): T`
 - [`imageTrim`](../reference/functions/functions/image/i-3/imageTrim.md) · function · `<T extends RasterImage>(image: T, positions: readonly (readonly [number, number])[], margin?: number, padding?: ImagePadding): T`
@@ -3291,7 +3296,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`vonMangoldt`](../reference/functions/functions/numbertheory/v-z/vonMangoldt.md) · function · `(n: number): number`
 - [`zeckendorf`](../reference/functions/functions/numbertheory/v-z/zeckendorf.md) · function · `(n: number): number[]`
 
-### numeric (529)
+### numeric (530)
 
 - [`AAA`](functions.md) · class · `new (z: SplineVectorInput, values: SplineVectorInput, options: AAAOptions = {})`
 - [`accuracy`](../reference/functions/core/numeric/a-r/accuracy.md) · function · `(x: PrecisionInput): number`
@@ -3421,6 +3426,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`findMinimum`](../reference/functions/functions/numeric/f-1/findMinimum.md) · function · `(f: (x: number, index: number) => number, brackets: | readonly [readonly number[], readonly number[]] | readonly [readonly number[], readonly number[], readonly number[]] | readonly (readonly [number, number])[], opts: ElementwiseSolveOp...`
 - [`findRootElementwise`](../reference/functions/functions/numeric/f-1/findRootElementwise.md) · function · `(f: (x: number, index: number) => number, brackets: readonly [readonly number[], readonly number[]] | readonly (readonly [number, number])[], opts: ElementwiseSolveOptions = {}): ElementwiseSolveResult`
 - [`finiteDifferenceCoefficients`](../reference/functions/functions/numeric/f-1/finiteDifferenceCoefficients.md) · function · `(derivOrder: number, offsets: readonly number[]): number[]`
+- [`finiteTimeLyapunovExponent`](../reference/functions/functions/numeric/f-1/finiteTimeLyapunovExponent.md) · function · `(map: (x: number) => number, derivative: (x: number) => number, initial: number, steps: number, burnIn = 0): number`
 - [`Fit`](../reference/functions/functions/numeric/f-1/Fit.md) · function · `(data: SplineVectorInput | readonly (readonly number[])[], funs: readonly (string | ((...x: number[]) => number))[], vars: string | readonly string[] = 'x'): LinearCombinationFit`
 - [`fitCurve`](../reference/functions/functions/numeric/f-1/fitCurve.md) · function · `(x: SplineVectorInput, y: SplineVectorInput, type: FitType | string, options: FitObjectOptions = {}): CurveFitObject`
 - [`fitnlm`](../reference/functions/functions/numeric/f-1/fitnlm.md) · function · `(x: SplineVectorInput, y: SplineVectorInput, model: RegressionModel<number> | string, beta0: SplineVectorInput, options?: FitnlmOptions): NonLinearModel`
@@ -3434,7 +3440,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`fminbnd`](../reference/functions/functions/numeric/f-1/fminbnd.md) · function · `(f: (x: number) => number, x1: number, x2: number, opts?: FminbndOptions & { fullOutput?: false }): number`
 - [`fminCg`](../reference/functions/functions/numeric/f-1/fminCg.md) · function · `(f: (x: number[]) => number, x0: readonly number[], opts: FminCgOptions = {}): OptimizeResult`
 - [`fminCobyla`](../reference/functions/functions/numeric/f-1/fminCobyla.md) · function · `(func: (x: number[]) => number, x0: readonly number[], opts: FminCobylaOptions = {}): OptimizeResult`
-- [`fmincon`](../reference/functions/functions/numeric/f-1/fmincon.md) · function · `(fun: (x: number[]) => number, x0: readonly number[], opts: FminconOptions = {}): OptimizeResult`
+- [`fmincon`](../reference/functions/functions/numeric/f-2/fmincon.md) · function · `(fun: (x: number[]) => number, x0: readonly number[], opts: FminconOptions = {}): OptimizeResult`
 - [`fminimax`](../reference/functions/functions/numeric/f-2/fminimax.md) · function · `(fun: (x: number[]) => number[], x0: readonly number[], opts: FminimaxOptions = {}): FminimaxResult`
 - [`fminLbfgsB`](../reference/functions/functions/numeric/f-1/fminLbfgsB.md) · function · `(f: (x: number[]) => number, x0: readonly number[], opts: FminLbfgsBOptions = {}): OptimizeResult`
 - [`fminNcg`](../reference/functions/functions/numeric/f-1/fminNcg.md) · function · `(f: (x: number[]) => number, x0: readonly number[], opts: FminNcgOptions = {}): OptimizeResult`
@@ -9904,6 +9910,25 @@ Root exports: 341. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 - [`complex`](../reference/functions/functions/factories/a-c/complex.md) · function · `(re: f64, im: f64): Complex`
 - [`complexFromPolar`](../reference/functions/assembly/types/c/complexFromPolar.md) · function · `(r: f64, theta: f64): Complex`
 
+## @danielsimonjr/mathts-algebra
+
+Exact Laurent polynomials and quantum integers
+
+Root exports: 10. Excluded here: 0 `create*` DI factories, 0 namespace aggregates, 0 `default` re-exports.
+
+### (root) (10)
+
+- [`addLaurent`](<../reference/functions/algebra/(root)/a-s/addLaurent.md>) · function · `(a: LaurentPolynomial, b: LaurentPolynomial): LaurentPolynomial`
+- [`divideLaurentExact`](<../reference/functions/algebra/(root)/a-s/divideLaurentExact.md>) · function · `(a: LaurentPolynomial, b: LaurentPolynomial, ring?: 'Z' | 'Q'): LaurentPolynomial`
+- [`evaluateLaurent`](<../reference/functions/algebra/(root)/a-s/evaluateLaurent.md>) · function · `(a: LaurentPolynomial, values: readonly (bigint | Fraction)[]): Fraction`
+- [`formatLaurent`](<../reference/functions/algebra/(root)/a-s/formatLaurent.md>) · function · `(a: LaurentPolynomial): string`
+- [`laurent`](<../reference/functions/algebra/(root)/a-s/laurent.md>) · function · `(variables: readonly string[], terms: Iterable<LaurentTerm>): LaurentPolynomial`
+- [`multiplyLaurent`](<../reference/functions/algebra/(root)/a-s/multiplyLaurent.md>) · function · `(a: LaurentPolynomial, b: LaurentPolynomial): LaurentPolynomial`
+- [`quantumBinomial`](<../reference/functions/algebra/(root)/a-s/quantumBinomial.md>) · function · `(n: number, k: number): LaurentPolynomial`
+- [`quantumFactorial`](<../reference/functions/algebra/(root)/a-s/quantumFactorial.md>) · function · `(n: number): LaurentPolynomial`
+- [`quantumInteger`](<../reference/functions/algebra/(root)/a-s/quantumInteger.md>) · function · `(n: number): LaurentPolynomial`
+- [`subtractLaurent`](<../reference/functions/algebra/(root)/a-s/subtractLaurent.md>) · function · `(a: LaurentPolynomial, b: LaurentPolynomial): LaurentPolynomial`
+
 ## @danielsimonjr/mathts-arithmetic
 
 Typed arithmetic functions
@@ -13108,7 +13133,7 @@ Root exports: 622. Excluded here: 0 `create*` DI factories, 1 namespace aggregat
 
 Image processing, morphology and transforms
 
-Root exports: 370. Excluded here: 0 `create*` DI factories, 0 namespace aggregates, 0 `default` re-exports.
+Root exports: 375. Excluded here: 0 `create*` DI factories, 0 namespace aggregates, 0 `default` re-exports.
 
 ### image (3)
 
@@ -13150,7 +13175,7 @@ Root exports: 370. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 - [`imadjustn`](../reference/functions/functions/image/i-1/imadjustn.md) · function · `(volume: NDImage, lowHighIn?: readonly [number, number], lowHighOut?: readonly [number, number], gamma?: number): NDImage`
 - [`imapplymatrix`](../reference/functions/functions/image/i-3/imapplymatrix.md) · function · `(M: Image2D, image: Image3D | Image2D, C?: number | readonly number[], options?: ImageArithmeticOptions): Image3D | Image2D | number[]`
 - [`imcomplement`](../reference/functions/functions/image/i-3/imcomplement.md) · function · `(image: number, options?: ImageArithmeticOptions): number`
-- [`imdivide`](../reference/functions/functions/image/i-3/imdivide.md) · function · `(a: number, b: number, options?: ImageArithmeticOptions): number`
+- [`imdivide`](../reference/functions/functions/image/i-4/imdivide.md) · function · `(a: number, b: number, options?: ImageArithmeticOptions): number`
 - [`imflatfield`](../reference/functions/functions/image/i-4/imflatfield.md) · function · `(image: Image2D, sigma: number | readonly [number, number], mask?: Image2D, options?: ImflatfieldOptions): Image2D`
 - [`imhistmatch`](../reference/functions/functions/image/i-4/imhistmatch.md) · function · `(image: Image2D, ref: Image2D, nBins?: number): Image2D`
 - [`imhistmatchn`](../reference/functions/functions/image/i-4/imhistmatchn.md) · function · `(volume: NDImage, ref: NDImage, nBins?: number): NDImage`
@@ -13158,7 +13183,7 @@ Root exports: 370. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 - [`imlocalbrighten`](../reference/functions/functions/image/i-4/imlocalbrighten.md) · function · `(image: Image2D, amount?: number, options?: ImlocalbrightenOptions): Image2D`
 - [`immultiply`](../reference/functions/functions/image/i-4/immultiply.md) · function · `(a: number, b: number, options?: ImageArithmeticOptions): number`
 - [`imnoise`](../reference/functions/functions/image/i-4/imnoise.md) · function · `(image: NDImage, type: ImnoiseType, options?: ImnoiseOptions): NDImage`
-- [`imreducehaze`](../reference/functions/functions/image/i-4/imreducehaze.md) · function · `(image: Image2D, amount?: number, options?: ImreducehazeOptions): Image2D`
+- [`imreducehaze`](../reference/functions/functions/image/i-5/imreducehaze.md) · function · `(image: Image2D, amount?: number, options?: ImreducehazeOptions): Image2D`
 - [`imsharpen`](../reference/functions/functions/image/i-5/imsharpen.md) · function · `(image: Image2D, options?: ImsharpenOptions): Image2D`
 - [`imsubtract`](../reference/functions/functions/image/i-5/imsubtract.md) · function · `(a: number, b: number, options?: ImageArithmeticOptions): number`
 - [`intlut`](../reference/functions/functions/image/i-5/intlut.md) · function · `(image: NDImage, lut: readonly number[]): NDImage`
@@ -13177,14 +13202,14 @@ Root exports: 370. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 - [`imageFeatureTrack`](../reference/functions/functions/image/i-2/imageFeatureTrack.md) · function · `(images: readonly RasterImage[], options?: ImageFeatureTrackOptions): ([number, number] | null)[][]`
 - [`imageKeypoints`](../reference/functions/functions/image/i-2/imageKeypoints.md) · function · `(image: RasterImage, options?: ImageKeypointsOptions): ImageKeypoint[]`
 - [`imageLines`](../reference/functions/functions/image/i-2/imageLines.md) · function · `(image: Image2D, options?: ImageLinesOptions): ImageLine[]`
-- [`imageStitch`](../reference/functions/functions/image/i-2/imageStitch.md) · function · `(images: readonly RasterImage[], options?: ImageAlignOptions): RasterImage`
+- [`imageStitch`](../reference/functions/functions/image/i-3/imageStitch.md) · function · `(images: readonly RasterImage[], options?: ImageAlignOptions): RasterImage`
 
 ### img-geom (16)
 
 - [`geometricTransform`](../reference/functions/functions/image/g/geometricTransform.md) · function · `(input: NDImage, mapping: (outputIndex: number[]) => readonly number[], options?: NDTransformOptions): NDImage`
 - [`imcrop`](../reference/functions/functions/image/i-3/imcrop.md) · function · `(image: Image2D, rect: readonly number[]): Image2D`
 - [`imcrop3`](../reference/functions/functions/image/i-3/imcrop3.md) · function · `(volume: Image3D, cuboid: readonly number[]): Image3D`
-- [`impyramid`](../reference/functions/functions/image/i-4/impyramid.md) · function · `(image: Image2D, direction: 'reduce' | 'expand'): Image2D`
+- [`impyramid`](../reference/functions/functions/image/i-5/impyramid.md) · function · `(image: Image2D, direction: 'reduce' | 'expand'): Image2D`
 - [`imresize`](../reference/functions/functions/image/i-5/imresize.md) · function · `(image: Image2D, size: number | readonly [number, number], options?: ResizeOptions): Image2D`
 - [`imresize3`](../reference/functions/functions/image/i-5/imresize3.md) · function · `(volume: Image3D, size: number | readonly [number, number, number], options?: ResizeOptions): Image3D`
 - [`imrotate`](../reference/functions/functions/image/i-5/imrotate.md) · function · `(image: Image2D, angle: number, method?: GridMethod, bbox?: RotateBoundingBox): Image2D`
@@ -13277,7 +13302,7 @@ Root exports: 370. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 - [`imageErode`](../reference/functions/functions/image/i-2/imageErode.md) · function · `(M: Image2D, element: Image2D, options?: ImageMorphOptions): number[][]`
 - [`imageOpen`](../reference/functions/functions/image/i-2/imageOpen.md) · function · `(M: Image2D, element: Image2D, options?: ImageMorphOptions): number[][]`
 - [`imageScale`](../reference/functions/functions/image/i-2/imageScale.md) · function · `(M: Image2D, min?: number, max?: number): number[][]`
-- [`imageSkeleton`](../reference/functions/functions/image/i-2/imageSkeleton.md) · function · `(M: Image2D, threshold?: number): number[][]`
+- [`imageSkeleton`](../reference/functions/functions/image/i-3/imageSkeleton.md) · function · `(M: Image2D, threshold?: number): number[][]`
 - [`imageThin`](../reference/functions/functions/image/i-3/imageThin.md) · function · `(M: Image2D, threshold?: number): number[][]`
 - [`imageThreshold`](../reference/functions/functions/image/i-3/imageThreshold.md) · function · `(M: Image2D, t: number, options?: ImageThresholdOptions): number[][]`
 - [`imageTranslate`](../reference/functions/functions/image/i-3/imageTranslate.md) · function · `(M: Image2D, rows: number, cols: number, pad?: number): number[][]`
@@ -13317,17 +13342,17 @@ Root exports: 370. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 - [`imbothat`](../reference/functions/functions/image/i-3/imbothat.md) · function · `(image: NDImage, se: StrelInput): NDImage`
 - [`imclearborder`](../reference/functions/functions/image/i-3/imclearborder.md) · function · `(image: NDImage, options?: BorderOptions): NDImage`
 - [`imclose`](../reference/functions/functions/image/i-3/imclose.md) · function · `(image: NDImage, se: StrelInput): NDImage`
-- [`imdilate`](../reference/functions/functions/image/i-3/imdilate.md) · function · `(image: NDImage, se: StrelInput): NDImage`
-- [`imerode`](../reference/functions/functions/image/i-3/imerode.md) · function · `(image: NDImage, se: StrelInput): NDImage`
-- [`imextendedmax`](../reference/functions/functions/image/i-3/imextendedmax.md) · function · `(image: NDImage, h: number, conn?: ImageConnectivity): NDImage`
+- [`imdilate`](../reference/functions/functions/image/i-4/imdilate.md) · function · `(image: NDImage, se: StrelInput): NDImage`
+- [`imerode`](../reference/functions/functions/image/i-4/imerode.md) · function · `(image: NDImage, se: StrelInput): NDImage`
+- [`imextendedmax`](../reference/functions/functions/image/i-4/imextendedmax.md) · function · `(image: NDImage, h: number, conn?: ImageConnectivity): NDImage`
 - [`imextendedmin`](../reference/functions/functions/image/i-4/imextendedmin.md) · function · `(image: NDImage, h: number, conn?: ImageConnectivity): NDImage`
 - [`imfill`](../reference/functions/functions/image/i-4/imfill.md) · function · `(image: NDImage, locations?: 'holes' | readonly (readonly number[])[], conn?: ImageConnectivity): NDImage`
 - [`imhmax`](../reference/functions/functions/image/i-4/imhmax.md) · function · `(image: NDImage, h: number, conn?: ImageConnectivity): NDImage`
 - [`imhmin`](../reference/functions/functions/image/i-4/imhmin.md) · function · `(image: NDImage, h: number, conn?: ImageConnectivity): NDImage`
 - [`imimposemin`](../reference/functions/functions/image/i-4/imimposemin.md) · function · `(image: NDImage, markers: NDImage, conn?: ImageConnectivity): NDImage`
 - [`imkeepborder`](../reference/functions/functions/image/i-4/imkeepborder.md) · function · `(image: NDImage, options?: BorderOptions): NDImage`
-- [`imopen`](../reference/functions/functions/image/i-4/imopen.md) · function · `(image: NDImage, se: StrelInput): NDImage`
-- [`imreconstruct`](../reference/functions/functions/image/i-4/imreconstruct.md) · function · `(marker: NDImage, mask: NDImage, conn?: ImageConnectivity): NDImage`
+- [`imopen`](../reference/functions/functions/image/i-5/imopen.md) · function · `(image: NDImage, se: StrelInput): NDImage`
+- [`imreconstruct`](../reference/functions/functions/image/i-5/imreconstruct.md) · function · `(marker: NDImage, mask: NDImage, conn?: ImageConnectivity): NDImage`
 - [`imregionalmax`](../reference/functions/functions/image/i-5/imregionalmax.md) · function · `(image: NDImage, conn?: ImageConnectivity): NDImage`
 - [`imregionalmin`](../reference/functions/functions/image/i-5/imregionalmin.md) · function · `(image: NDImage, conn?: ImageConnectivity): NDImage`
 - [`imtophat`](../reference/functions/functions/image/i-5/imtophat.md) · function · `(image: NDImage, se: StrelInput): NDImage`
@@ -13371,7 +13396,7 @@ Root exports: 370. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 - [`vectorizedFilter`](../reference/functions/functions/image/s-v/vectorizedFilter.md) · function · `(input: NDImage, fn: (windows: number[][]) => readonly number[], options: VectorizedFilterOptions): NDImage`
 - [`whiteTophat`](../reference/functions/functions/image/w-y/whiteTophat.md) · function · `(input: NDImage, options: TophatOptions): NDImage`
 
-### img-objects (58)
+### img-objects (63)
 
 - [`arrayComponents`](../reference/functions/functions/image/a/arrayComponents.md) · function · `(array: readonly ArrayElement[], level?: number, rules?: readonly (readonly [ArrayElement, number])[]): ComponentArray`
 - [`blur`](../reference/functions/functions/image/b-1/blur.md) · function · `<T extends RasterImage>(image: T, radius?: number, options?: BlurOptions): T`
@@ -13379,6 +13404,7 @@ Root exports: 370. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 - [`brightnessEqualize`](../reference/functions/functions/image/b-1/brightnessEqualize.md) · function · `<T extends RasterImage>(image: T, options?: BrightnessEqualizeOptions): T`
 - [`colorRules`](../reference/functions/functions/image/c/colorRules.md) · function · `(data: number[][], rules: readonly ColorRule[], defaultColor?: readonly number[]): RasterImage`
 - [`commonestFilter`](../reference/functions/functions/image/c/commonestFilter.md) · function · `<T extends FilterableData>(data: T, radius?: number): T`
+- [`currentImage`](../reference/functions/functions/image/c/currentImage.md) · function · `(capture: ImageProviders['capture']): Promise<RasterImage>`
 - [`curvatureFlowFilter`](../reference/functions/functions/image/c/curvatureFlowFilter.md) · function · `<T extends RasterImage>(image: T, time?: number, k?: number): T`
 - [`darker`](../reference/functions/functions/image/d-e/darker.md) · function · `(color: NDImage, f?: number): NDImage`
 - [`fourierDCTFilter`](../reference/functions/functions/image/f/fourierDCTFilter.md) · function · `<T extends RasterImage>(image: T, noise?: number, blockSize?: number): T`
@@ -13391,14 +13417,17 @@ Root exports: 370. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 - [`imageApply`](../reference/functions/functions/image/i-1/imageApply.md) · function · `(fn: (...pixels: PixelData[]) => PixelData, ...images: readonly RasterImage[]): RasterImage`
 - [`imageApplyIndexed`](../reference/functions/functions/image/i-1/imageApplyIndexed.md) · function · `(fn: (pixel: PixelData, position: [number, number]) => PixelData, img: RasterImage): RasterImage`
 - [`imageAssemble`](../reference/functions/functions/image/i-1/imageAssemble.md) · function · `(grid: readonly (readonly RasterImage[])[], options?: ImageAssembleOptions): RasterImage`
+- [`imageCases`](../reference/functions/functions/image/i-1/imageCases.md) · function · `<T extends RasterImage>(image: T, label: string, detect: ImageProviders['detect']): Promise<T[]>`
 - [`imageClip`](../reference/functions/functions/image/i-1/imageClip.md) · function · `<T extends RasterImage>(img: T, range?: readonly [number, number], replacement?: readonly [number, number]): T`
 - [`imageCompose`](../reference/functions/functions/image/i-1/imageCompose.md) · function · `<T extends RasterImage>(image: T, overlay: RasterImage, options?: ImageComposeOptions): T`
+- [`imageContents`](../reference/functions/functions/image/i-1/imageContents.md) · function · `(image: RasterImage, detect: ImageProviders['detect']): Promise<ImageDetection[]>`
 - [`imageCrop`](../reference/functions/functions/image/i-1/imageCrop.md) · function · `<T extends RasterImage>(image: T, size?: number | readonly [number, number], padding?: ImagePadding): T`
 - [`imageDeconvolve`](../reference/functions/functions/image/i-1/imageDeconvolve.md) · function · `<T extends RasterImage>(image: T, kernel: Image2D, options?: ImageDeconvolveOptions): T`
-- [`imageDistance`](../reference/functions/functions/image/i-1/imageDistance.md) · function · `(a: RasterImage, b: RasterImage, method?: ImageDistanceFunction): number`
-- [`imageEffect`](../reference/functions/functions/image/i-1/imageEffect.md) · function · `<T extends RasterImage>(image: T, effect: ImageEffectName, options?: ImageEffectOptions): T`
+- [`imageDistance`](../reference/functions/functions/image/i-2/imageDistance.md) · function · `(a: RasterImage, b: RasterImage, method?: ImageDistanceFunction): number`
+- [`imageEffect`](../reference/functions/functions/image/i-2/imageEffect.md) · function · `<T extends RasterImage>(image: T, effect: ImageEffectName, options?: ImageEffectOptions): T`
 - [`imageFilter`](../reference/functions/functions/image/i-2/imageFilter.md) · function · `<T extends RasterImage>(fn: (neighborhood: Image2D) => number, image: T, radius: number, options?: ImageFilterOptions): T`
 - [`imageForwardTransformation`](../reference/functions/functions/image/i-2/imageForwardTransformation.md) · function · `<T extends RasterImage>(image: T, map: PositionMap, options?: ForwardTransformationOptions): T`
+- [`imageIdentify`](../reference/functions/functions/image/i-2/imageIdentify.md) · function · `(image: RasterImage, classify: ImageProviders['classify']): Promise<ImagePrediction[]>`
 - [`imageMeasurements`](../reference/functions/functions/image/i-2/imageMeasurements.md) · function · `(image: RasterImage): ImageMeasurements`
 - [`imageMultiply`](../reference/functions/functions/image/i-2/imageMultiply.md) · function · `(img: RasterImage, ...others: readonly (number | readonly number[] | RasterImage)[]): RasterImage`
 - [`imagePad`](../reference/functions/functions/image/i-2/imagePad.md) · function · `<T extends RasterImage>(image: T, widths: number | readonly [readonly [number, number], readonly [number, number]], padding?: ImagePadding): T`
@@ -13407,7 +13436,8 @@ Root exports: 370. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 - [`imageReflect`](../reference/functions/functions/image/i-2/imageReflect.md) · function · `<T extends RasterImage>(image: T, reflection?: 'topBottom' | 'leftRight' | 'topLeft' | 'topRight'): T`
 - [`imageResize`](../reference/functions/functions/image/i-2/imageResize.md) · function · `<T extends RasterImage>(image: T, size: number | readonly [number, number], options?: ImageResizeOptions): T`
 - [`imageScan`](../reference/functions/functions/image/i-2/imageScan.md) · function · `(fn: (pixel: PixelData, position: [number, number]) => void, img: RasterImage): void`
-- [`imageSubtract`](../reference/functions/functions/image/i-2/imageSubtract.md) · function · `(img: RasterImage, ...others: readonly (number | readonly number[] | RasterImage)[]): RasterImage`
+- [`imageSubtract`](../reference/functions/functions/image/i-3/imageSubtract.md) · function · `(img: RasterImage, ...others: readonly (number | readonly number[] | RasterImage)[]): RasterImage`
+- [`imageSynthesize`](../reference/functions/functions/image/i-3/imageSynthesize.md) · function · `(prompt: string, generate: ImageProviders['generate']): Promise<RasterImage>`
 - [`imageTake`](../reference/functions/functions/image/i-3/imageTake.md) · function · `<T extends RasterImage>(image: T, rows: TakeRange, columns?: TakeRange): T`
 - [`imageTransformation`](../reference/functions/functions/image/i-3/imageTransformation.md) · function · `<T extends RasterImage>(image: T, map: PositionMap, options?: ImageTransformationOptions): T`
 - [`imageTrim`](../reference/functions/functions/image/i-3/imageTrim.md) · function · `<T extends RasterImage>(image: T, positions: readonly (readonly [number, number])[], margin?: number, padding?: ImagePadding): T`

@@ -52,4 +52,4 @@ Adjugate([
 
 ## See Also
 
-[`adjugate`](adjugate-2.md) is the lower-case spelling, [`Minors`](../m/Minors.md) lists the minors, and `det` in the `functions` package computes the determinant.
+[`adjugate`](adjugate-2.md) is the lower-case spelling, [`Minors`](../m/Minors.md) lists the minors, and [`det`](../../../functions/factories/d-h/det.md) in the `functions` package computes the determinant.

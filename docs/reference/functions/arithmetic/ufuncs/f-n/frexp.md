@@ -51,4 +51,4 @@ m * 2 ** e; // => 12
 
 ## See Also
 
-`ldexp`, `log2`, and `modf`.
+[`ldexp`](ldexp.md), [`log2`](../../arith-dispatch/a-l/log2.md), and [`modf`](modf.md).

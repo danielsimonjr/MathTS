@@ -36,4 +36,4 @@ gaussLaguerreIntegrate((x) => x * x, 5); // => 2.0000000000000036
 
 ## See Also
 
-[`gaussHermiteIntegrate`](gaussHermiteIntegrate.md) weights the whole line, and `definiteIntegral` reaches `[0, Infinity)` with general integrands.
+[`gaussHermiteIntegrate`](gaussHermiteIntegrate.md) weights the whole line, and [`definiteIntegral`](../d/definiteIntegral.md) reaches `[0, Infinity)` with general integrands.

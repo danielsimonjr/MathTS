@@ -51,4 +51,4 @@ polyhedronCoordinates(P).length; // => 5
 
 ## See Also
 
-`polygonCoordinates`, `canonicalizePolyhedron`, and `outerPolyhedron`.
+[`polygonCoordinates`](polygonCoordinates.md), [`canonicalizePolyhedron`](../c/canonicalizePolyhedron.md), and [`outerPolyhedron`](outerPolyhedron.md).

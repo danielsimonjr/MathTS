@@ -35,4 +35,4 @@ geoDisplacement(1000, 45).distance; // => 1000
 
 ## See Also
 
-`geoDirection`, `geoDestination`, and `travelDistance`.
+[`geoDirection`](geoDirection.md), [`geoDestination`](geoDestination.md), and [`travelDistance`](../t-y/travelDistance.md).

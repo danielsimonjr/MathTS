@@ -36,4 +36,4 @@ getExchangeRates().EUR; // => 0.92
 
 ## See Also
 
-`getExchangeRates`, `setExchangeRates`, and `CurrencyConvert`.
+[`getExchangeRates`](../g-m/getExchangeRates.md), [`setExchangeRates`](../s-v/setExchangeRates.md), and [`CurrencyConvert`](../a-f/CurrencyConvert.md).

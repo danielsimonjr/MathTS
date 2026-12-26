@@ -37,4 +37,4 @@ splder({ t: [0, 0, 0, 0, 1, 1, 1, 1], c: [0, 0, 0, 0.3333333333333333], k: 3 });
 
 ## See Also
 
-`splantider` is the inverse, and `fnder` is the MATLAB-named variant.
+[`splantider`](splantider.md) is the inverse, and [`fnder`](../f-2/fnder.md) is the MATLAB-named variant.

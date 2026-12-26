@@ -47,4 +47,4 @@ Opposite vectors give exactly `π`.
 
 ## See Also
 
-`dot3D` and `cross3D` compose into the same angle through `acos(dot / (|a||b|))`; `angle2D` is the 2-D counterpart.
+[`dot3D`](dot3D.md) and [`cross3D`](cross3D.md) compose into the same angle through `acos(dot / (|a||b|))`; [`angle2D`](angle2D.md) is the 2-D counterpart.

@@ -45,6 +45,7 @@ export { odeSensitivity } from './sensitivity.js';
 export {
   dFixedPoints,
   dStabilityConditions,
+  finiteTimeLyapunovExponent,
   fixedPointList,
   juliaSetIterationCount,
   juliaSetBoettcher,

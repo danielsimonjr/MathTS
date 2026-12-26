@@ -35,4 +35,4 @@ boundaryMesh(boundaryDiscretizeRegion(ellipsoid([0, 0, 0], [1, 1, 1]))).kind; //
 
 ## See Also
 
-`boundaryDiscretizeRegion`, `discretizeRegion`, and `boundaryMeshRegionQ`.
+[`boundaryDiscretizeRegion`](boundaryDiscretizeRegion.md), [`discretizeRegion`](../d-f/discretizeRegion.md), and [`boundaryMeshRegionQ`](boundaryMeshRegionQ.md).

@@ -46,4 +46,4 @@ isArrayNode([1, 2]); // => false
 
 ## See Also
 
-`isNode`, `isObjectNode`, and `isConstantNode`.
+[`isNode`](isNode.md), [`isObjectNode`](isObjectNode.md), and [`isConstantNode`](isConstantNode.md).

@@ -43,4 +43,4 @@ collatzSteps(6); // => 8
 
 ## See Also
 
-[`digitSum`](digitSum.md) and [`digitalRoot`](digitalRoot.md) for other digit-based integer functions, and `isPrime` for a basic primality test.
+[`digitSum`](digitSum.md) and [`digitalRoot`](digitalRoot.md) for other digit-based integer functions, and [`isPrime`](../../typed/i-1/isPrime.md) for a basic primality test.

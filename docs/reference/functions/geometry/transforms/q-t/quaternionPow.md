@@ -47,4 +47,4 @@ quaternionPow(qz, 2); // => [6.123233975186806e-17, 0, 0, 0.9999999966439368]
 
 ## See Also
 
-`quaternionLog` and `quaternionExp` are the halves this composes; `slerp` interpolates between two quaternions instead of one.
+[`quaternionLog`](quaternionLog.md) and [`quaternionExp`](quaternionExp.md) are the halves this composes; [`slerp`](slerp.md) interpolates between two quaternions instead of one.

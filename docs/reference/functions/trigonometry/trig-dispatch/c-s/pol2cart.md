@@ -48,4 +48,4 @@ pol2cart(Math.PI / 2, 1).x; // => 6.123233995736766e-17
 
 ## See Also
 
-`cart2pol`, `sph2cart`, and `cart2sph`.
+[`cart2pol`](cart2pol.md), [`sph2cart`](sph2cart.md), and [`cart2sph`](cart2sph.md).

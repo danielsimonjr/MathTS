@@ -36,13 +36,10 @@ One-sample Kolmogorov-Smirnov test against a CDF function (the SciPy form).
 
 ### Basic Examples
 
-In a caller that awaits the promise:
-
 ```ts
-// const r = await kolmogorovSmirnovTest([0.1, 0.5, 0.9], (x) => x);
+const r = await kolmogorovSmirnovTest([0.1, 0.5, 0.9], (x) => x);
+r.statistic > 0; // => true
 ```
-
-That tests the sample against the uniform (0, 1) law; the MATLAB name with exact critical values is `kstest`.
 
 ## See Also
 

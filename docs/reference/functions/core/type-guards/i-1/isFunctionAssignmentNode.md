@@ -46,4 +46,4 @@ isFunctionAssignmentNode('f(x) = x^2'); // => false
 
 ## See Also
 
-`isAssignmentNode`, `isFunctionNode`, and `isNode`.
+[`isAssignmentNode`](isAssignmentNode.md), [`isFunctionNode`](isFunctionNode.md), and [`isNode`](isNode.md).

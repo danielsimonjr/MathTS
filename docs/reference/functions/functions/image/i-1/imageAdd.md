@@ -34,4 +34,4 @@ imageAdd([[0.1, 0.2]], [[0.3, 0.4]]); // => [[0.4,0.6000000000000001]]
 
 ## See Also
 
-[`imageSubtract`](../i-2/imageSubtract.md) and [`imageMultiply`](../i-2/imageMultiply.md) run the other arithmetic, and [`imadd`](../i-1/imadd.md) saturates by dtype.
+[`imageSubtract`](../i-3/imageSubtract.md) and [`imageMultiply`](../i-2/imageMultiply.md) run the other arithmetic, and [`imadd`](../i-1/imadd.md) saturates by dtype.

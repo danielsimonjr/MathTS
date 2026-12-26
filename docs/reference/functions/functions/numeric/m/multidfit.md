@@ -43,4 +43,4 @@ multidfit(X, [5, 4, 13, 12], [1, 1], (x, u) => u[0] * x[0] + u[1] * x[1]); // =>
 
 ## See Also
 
-`genfit` handles one variable, and `nlmefit` adds the mixed-effects layer.
+[`genfit`](../g-h/genfit.md) handles one variable, and [`nlmefit`](../n/nlmefit.md) adds the mixed-effects layer.

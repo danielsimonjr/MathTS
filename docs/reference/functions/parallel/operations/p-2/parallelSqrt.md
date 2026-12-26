@@ -32,12 +32,9 @@ Gives the square roots of a `Float64Array`.
 
 ### Basic Examples
 
-The doc-test does not await promises, so this page carries no `ts` example. In a caller that awaits:
-
 ```ts
-// const r = await parallelSqrt(Float64Array.from([9, 2]));
-// Array.from(r.result)
-// expected: [3, 1.4142135623730951]
+const r = await parallelSqrt(Float64Array.from([9, 2]));
+Array.from(r.result); // => [3, 1.4142135623730951]
 ```
 
 ## See Also

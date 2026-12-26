@@ -49,4 +49,4 @@ mod(-8, 3); // => 1
 
 ## See Also
 
-`mod`, `createFloor`, `createGcd`, and `createLcm`.
+[`mod`](../../arith-dispatch/m-s/mod.md), [`createFloor`](createFloor.md), [`createGcd`](createGcd.md), and [`createLcm`](createLcm.md).

@@ -34,4 +34,4 @@ unconstrainedParameters(['a', 'b']).parameters; // => ["a", "b"]
 
 ## See Also
 
-`transformationFunction`, `travelTime`, and `travelDistance`.
+[`transformationFunction`](transformationFunction.md), [`travelTime`](travelTime.md), and [`travelDistance`](travelDistance.md).

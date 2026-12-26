@@ -39,4 +39,4 @@ Offsetting along `x` adds `m·d² = 8` to the `y` and `z` axes and leaves the `x
 
 ## See Also
 
-`rotateTensor` turns the tensor into another frame; `eigSym3` gives the principal axes and moments.
+[`rotateTensor`](../q-t/rotateTensor.md) turns the tensor into another frame; [`eigSym3`](eigSym3.md) gives the principal axes and moments.

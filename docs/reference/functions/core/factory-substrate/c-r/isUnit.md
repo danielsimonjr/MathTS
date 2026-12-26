@@ -43,4 +43,4 @@ isUnit('5 m'); // => false
 
 ## See Also
 
-`Quantity`, `unitInfo`, and `isBigNumber`.
+[`Quantity`](../../types/n-r/Quantity.md), [`unitInfo`](../../types/s-v/unitInfo.md), and [`isBigNumber`](isBigNumber.md).

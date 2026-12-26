@@ -34,4 +34,4 @@ polyhedronDecomposition(Icosahedron()).length; // => 1
 
 ## See Also
 
-`polyhedronCoordinates`, `triangulateMesh`, and `convexPolyhedronQ`.
+[`polyhedronCoordinates`](polyhedronCoordinates.md), [`triangulateMesh`](../t-y/triangulateMesh.md), and [`convexPolyhedronQ`](../c/convexPolyhedronQ.md).

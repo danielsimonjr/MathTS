@@ -55,4 +55,4 @@ rem(7n, -3n); // => 1n
 
 ## See Also
 
-`fmod`, `mod`, and `divmod`.
+[`fmod`](../f-n/fmod.md), [`mod`](../../arith-dispatch/m-s/mod.md), and [`divmod`](../a-e/divmod.md).

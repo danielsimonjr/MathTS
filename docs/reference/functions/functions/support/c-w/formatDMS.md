@@ -34,4 +34,4 @@ formatDMS(-0.5); // => "-0° 30' 0\""
 
 ## See Also
 
-`formatClockTime`, `formatFeetInches`, and `parseClockTime`.
+[`formatClockTime`](formatClockTime.md), [`formatFeetInches`](formatFeetInches.md), and [`parseClockTime`](parseClockTime.md).

@@ -42,4 +42,4 @@ meshCellCount(mengerMesh(1, 3)); // => [64, 144, 96, 20]
 
 ## See Also
 
-`sierpinskiMesh`, `cantorMesh`, and `arrayMesh`.
+[`sierpinskiMesh`](../s/sierpinskiMesh.md), [`cantorMesh`](../c/cantorMesh.md), and [`arrayMesh`](../a-b/arrayMesh.md).

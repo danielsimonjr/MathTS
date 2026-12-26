@@ -33,12 +33,9 @@ Applies one of nine named unary operations element-wise.
 
 ### Basic Examples
 
-The doc-test does not await promises, so this page carries no `ts` example. In a caller that awaits:
-
 ```ts
-// const r = await parallelUnary(Float64Array.from([1, 4]), 'sqrt');
-// Array.from(r.result)
-// expected: [1, 2]
+const r = await parallelUnary(Float64Array.from([1, 4]), 'sqrt');
+Array.from(r.result); // => [1, 2]
 ```
 
 ## See Also

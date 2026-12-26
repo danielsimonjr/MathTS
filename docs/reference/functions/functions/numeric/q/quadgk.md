@@ -36,4 +36,4 @@ quadgk(Math.sin, 0, 3.14159).value; // => 1.999999999996479
 
 ## See Also
 
-`integral` and `definiteIntegral` wrap the rule, `quadVec` serves array-valued integrands, and `romb` works on samples.
+[`integral`](../i/integral.md) and [`definiteIntegral`](../d/definiteIntegral.md) wrap the rule, [`quadVec`](quadVec.md) serves array-valued integrands, and [`romb`](../r-1/romb.md) works on samples.

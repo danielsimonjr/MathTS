@@ -40,4 +40,4 @@ choleskyUpdate(
 
 ## See Also
 
-`choleskyDowndate`, `cholesky`, and `fractionalMatrixPower`.
+[`choleskyDowndate`](choleskyDowndate.md), [`cholesky`](../../../matrix/bridge/c/cholesky.md), and [`fractionalMatrixPower`](fractionalMatrixPower.md).

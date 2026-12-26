@@ -54,4 +54,4 @@ dualAnnealing(
 
 ## See Also
 
-[`simulatedAnnealing`](../s-2/simulatedAnnealing.md) is the pure annealing form, `differentialEvolution` evolves populations instead, and `direct` is deterministic.
+[`simulatedAnnealing`](../s-2/simulatedAnnealing.md) is the pure annealing form, [`differentialEvolution`](differentialEvolution.md) evolves populations instead, and [`direct`](direct.md) is deterministic.

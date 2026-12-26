@@ -42,4 +42,4 @@ ode((t, y) => y)
 
 ## See Also
 
-`complexOde` wraps the same object API for complex states, and `solveIvp` runs a whole interval in one call.
+[`complexOde`](../c-1/complexOde.md) wraps the same object API for complex states, and [`solveIvp`](../s-2/solveIvp.md) runs a whole interval in one call.

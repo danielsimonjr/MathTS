@@ -41,4 +41,4 @@ CanberraDistance([0, 1], [0, 1]); // => 0
 
 ## See Also
 
-`BrayCurtisDistance` and `CorrelationDistance` are the sibling dissimilarities.
+[`BrayCurtisDistance`](BrayCurtisDistance.md) and [`CorrelationDistance`](CorrelationDistance.md) are the sibling dissimilarities.

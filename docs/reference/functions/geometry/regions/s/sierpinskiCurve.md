@@ -34,4 +34,4 @@ sierpinskiCurve(1).length; // => 16
 
 ## See Also
 
-`sierpinskiMesh`, `kochCurve`, and `hilbertCurve`.
+[`sierpinskiMesh`](sierpinskiMesh.md), [`kochCurve`](../i-l/kochCurve.md), and [`hilbertCurve`](../g-h/hilbertCurve.md).

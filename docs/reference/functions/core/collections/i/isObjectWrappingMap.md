@@ -42,4 +42,4 @@ isObjectWrappingMap(null); // => false
 
 ## See Also
 
-`isMap`, `isPartitionedMap`, and `isObject`.
+[`isMap`](../../type-guards/i-1/isMap.md), [`isPartitionedMap`](../../type-guards/i-1/isPartitionedMap.md), and [`isObject`](../../type-guards/i-1/isObject.md).

@@ -33,12 +33,9 @@ Gives e^x for every element of a `Float64Array`.
 
 ### Basic Examples
 
-The doc-test does not await promises, so this page carries no `ts` example. In a caller that awaits:
-
 ```ts
-// const r = await parallelExp(Float64Array.from([0, 1]));
-// Array.from(r.result)
-// expected: [1, 2.718281828459045]
+const r = await parallelExp(Float64Array.from([0, 1]));
+Array.from(r.result); // => [1, 2.718281828459045]
 ```
 
 ## See Also

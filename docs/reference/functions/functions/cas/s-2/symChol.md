@@ -36,4 +36,4 @@ symChol([
 
 ## See Also
 
-`chol`, [`symQr`](../s-3/symQr.md), [`symLu`](symLu.md).
+[`chol`](../../../matrix/operations/c-1/chol.md), [`symQr`](../s-3/symQr.md), [`symLu`](symLu.md).

@@ -41,4 +41,4 @@ isIndependentPhysicalQuantity(QuantityVariable('m', 'Money')); // => false
 
 ## See Also
 
-`IndependentPhysicalQuantity`, `isIndependentUnitDimension`, and `QuantityVariable`.
+[`IndependentPhysicalQuantity`](IndependentPhysicalQuantity.md), [`isIndependentUnitDimension`](isIndependentUnitDimension.md), and [`QuantityVariable`](../n-r/QuantityVariable.md).

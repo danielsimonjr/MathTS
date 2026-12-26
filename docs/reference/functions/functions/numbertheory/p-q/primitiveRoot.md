@@ -43,4 +43,4 @@ primitiveRoot(25); // => 2
 
 ## See Also
 
-[`multiplicativeOrder`](../m-o/multiplicativeOrder.md) for the order test, `eulerPhi` for the size of the unit group, and [`isPrimitiveRoot`](../i-l/isPrimitiveRoot.md) for testing a supplied candidate.
+[`multiplicativeOrder`](../m-o/multiplicativeOrder.md) for the order test, [`eulerPhi`](../../typed/e-1/eulerPhi.md) for the size of the unit group, and [`isPrimitiveRoot`](../i-l/isPrimitiveRoot.md) for testing a supplied candidate.

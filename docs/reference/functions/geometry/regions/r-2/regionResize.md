@@ -41,4 +41,4 @@ regionResize(rectangle([0, 0], [1, 2]), [2, 2]).measure(); // => 4
 
 ## See Also
 
-`regionConvert`, `TransformedRegion`, and `regionBounds`.
+[`regionConvert`](../r-1/regionConvert.md), [`TransformedRegion`](../t-y/TransformedRegion.md), and [`regionBounds`](../r-1/regionBounds.md).

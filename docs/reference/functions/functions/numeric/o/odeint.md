@@ -41,4 +41,4 @@ odeint((y, t) => y, [1], [0, 1]); // => [[1], [2.7182817927999077]]
 
 ## See Also
 
-`lsoda` is the underlying driver, and `solveIvp` is the SciPy `solve_ivp` form.
+[`lsoda`](../l-1/lsoda.md) is the underlying driver, and [`solveIvp`](../s-2/solveIvp.md) is the SciPy `solve_ivp` form.

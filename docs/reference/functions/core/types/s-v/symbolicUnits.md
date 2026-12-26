@@ -42,4 +42,4 @@ symbolicUnits('0.5 * m * v^2', { m: 'kg', v: 'm / s' }).isDimensionless; // => f
 
 ## See Also
 
-`evaluateWithUnits`, `QuantityVariable`, and `checkUnits`.
+[`evaluateWithUnits`](../a-f/evaluateWithUnits.md), [`QuantityVariable`](../n-r/QuantityVariable.md), and [`checkUnits`](../a-f/checkUnits.md).

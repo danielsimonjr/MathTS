@@ -46,4 +46,4 @@ getComputePool() === getComputePool(); // => true
 
 ## See Also
 
-`initializePool`, `terminatePool`, and `shouldParallelize`.
+[`initializePool`](initializePool.md), [`terminatePool`](../t-v/terminatePool.md), and [`shouldParallelize`](../m-s/shouldParallelize.md).

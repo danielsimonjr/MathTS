@@ -55,4 +55,4 @@ divmod(-7n, 2n); // => [-4n, 1n]
 
 ## See Also
 
-`quotient`, `floorDivide`, `mod`, and `fmod`.
+[`quotient`](../p-s/quotient.md), [`floorDivide`](../../arith-dispatch/a-l/floorDivide.md), [`mod`](../../arith-dispatch/m-s/mod.md), and [`fmod`](../f-n/fmod.md).

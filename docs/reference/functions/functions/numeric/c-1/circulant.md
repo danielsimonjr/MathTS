@@ -35,4 +35,4 @@ circulant([1, 2, 3]); // => [[1, 3, 2], [2, 1, 3], [3, 2, 1]]
 
 ## See Also
 
-`toeplitz` of the matrix package shares the displacement structure, and `vander` builds the other classic structured matrix from this module.
+[`toeplitz`](../../../matrix/operations/t-u/toeplitz.md) of the matrix package shares the displacement structure, and [`vander`](../t-w/vander.md) builds the other classic structured matrix from this module.

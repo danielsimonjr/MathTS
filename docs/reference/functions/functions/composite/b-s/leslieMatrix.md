@@ -34,4 +34,4 @@ leslieMatrix([0, 4], [0.5]); // => [[0, 4], [0.5, 0]]
 
 ## See Also
 
-`fiedlerMatrix`, `blockDiag`, and `helmertMatrix`.
+[`fiedlerMatrix`](fiedlerMatrix.md), [`blockDiag`](blockDiag.md), and [`helmertMatrix`](helmertMatrix.md).

@@ -34,4 +34,4 @@ lnfit([1, 2, 3, 4], [1.2, 2.7, 5.1, 8.9]); // => [5.156438244203968, 0.378140421
 
 ## See Also
 
-`lgsfit` and `lspline` cover growth curves and splines, and `linfit` fits arbitrary linear bases.
+[`lgsfit`](lgsfit.md) and [`lspline`](lspline.md) cover growth curves and splines, and [`linfit`](linfit.md) fits arbitrary linear bases.

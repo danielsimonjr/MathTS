@@ -43,4 +43,4 @@ opening(
 
 ## See Also
 
-[`closing`](../c/closing.md) is the dual, and [`imopen`](../i-4/imopen.md) is the MATLAB surface.
+[`closing`](../c/closing.md) is the dual, and [`imopen`](../i-5/imopen.md) is the MATLAB surface.

@@ -57,4 +57,4 @@ typeof qrD.factors.R; // => 'object'
 
 ## See Also
 
-[`lu`](../../../functions/cas/j-l/lu.md), `qr`, and `chol` in the matrix/bridge category expose the single decompositions directly.
+[`lu`](../../../functions/cas/j-l/lu.md), [`qr`](../../../functions/factories/m-r/qr.md), and [`chol`](../c-1/chol.md) in the matrix/bridge category expose the single decompositions directly.

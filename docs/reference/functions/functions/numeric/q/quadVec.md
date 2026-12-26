@@ -39,4 +39,4 @@ quadVec((x) => [x, x * x], 0, 1).value; // => [0.5, 0.3333333333333333]
 
 ## See Also
 
-`quad` carries the scalar form, and `integral` auto-detects the array-valued case.
+[`quad`](quad.md) carries the scalar form, and [`integral`](../i/integral.md) auto-detects the array-valued case.

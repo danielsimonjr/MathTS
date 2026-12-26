@@ -41,4 +41,4 @@ squareSumsKeepDigits(1e-900, 1e-900); // => false
 
 ## See Also
 
-`powerOfTwoScaleOf` supplies the recomputation scale, and [`stdFromSquaredDeviations`](stdFromSquaredDeviations.md) applies the same floor to a single root.
+[`powerOfTwoScaleOf`](../a-r/powerOfTwoScaleOf.md) supplies the recomputation scale, and [`stdFromSquaredDeviations`](stdFromSquaredDeviations.md) applies the same floor to a single root.

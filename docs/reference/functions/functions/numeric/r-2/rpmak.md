@@ -43,4 +43,4 @@ rpmak(
 
 ## See Also
 
-`ppmak` builds the polynomial form, and `fnval` evaluates the rational one.
+[`ppmak`](../p/ppmak.md) builds the polynomial form, and [`fnval`](../f-2/fnval.md) evaluates the rational one.

@@ -52,4 +52,4 @@ genfit([0, 1, 2, 3], [3, 1.8, 1.1, 0.7], [1, 1], (x, u) => [
 
 ## See Also
 
-`linfit` fits linear bases, [`confidence`](../c-1/confidence.md) bounds the parameters, and `multidfit` handles several independent variables.
+[`linfit`](../l-1/linfit.md) fits linear bases, [`confidence`](../c-1/confidence.md) bounds the parameters, and [`multidfit`](../m/multidfit.md) handles several independent variables.

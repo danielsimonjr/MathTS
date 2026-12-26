@@ -35,4 +35,4 @@ shgo((x) => (x[0] - 1) ** 2, [[0, 2]]).x; // => [1.0000000000000524]
 
 ## See Also
 
-[`direct`](../d/direct.md) partitions the box without homotopies, and `simulannealbnd` anneals instead.
+[`direct`](../d/direct.md) partitions the box without homotopies, and [`simulannealbnd`](simulannealbnd.md) anneals instead.

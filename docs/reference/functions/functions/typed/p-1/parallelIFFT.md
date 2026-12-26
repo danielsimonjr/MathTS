@@ -35,7 +35,8 @@ Parallel inverse FFT; async with worker and GPU tiers.
 ### Basic Examples
 
 ```ts
-// `await parallelIFFT(real, imag)` inverts a spectrum computed by parallelFFT.
+const signal = await parallelIFFT(Float64Array.of(2, 0), Float64Array.of(0, 0));
+Array.from(signal.real); // => [1, 1]
 ```
 
 ## See Also

@@ -35,4 +35,4 @@ getScalarBinaryOperator('sin'); // => undefined
 
 ## See Also
 
-`getScalarOperator`, `getScalarUnaryOperator`, and `hasScalarBinaryOperator`.
+[`getScalarOperator`](getScalarOperator.md), [`getScalarUnaryOperator`](getScalarUnaryOperator.md), and [`hasScalarBinaryOperator`](hasScalarBinaryOperator.md).

@@ -34,4 +34,4 @@ config().number; // => 'number'
 
 ## See Also
 
-`runWithConfig`, `evaluate`, and `parser`.
+[`runWithConfig`](runWithConfig.md), [`evaluate`](evaluate.md), and [`parser`](parser.md).

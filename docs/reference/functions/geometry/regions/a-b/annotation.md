@@ -42,4 +42,4 @@ annotation(42, 'answer').value; // => 42
 
 ## See Also
 
-`geometricAssertion`, `geometricTest`, and `GeometricScene`.
+[`geometricAssertion`](../g-h/geometricAssertion.md), [`geometricTest`](../g-h/geometricTest.md), and [`GeometricScene`](../g-h/GeometricScene.md).

@@ -41,4 +41,4 @@ parallelepiped(
 
 ## See Also
 
-`parallelogram`, `cuboid`, and `convexPolyhedronQ`.
+[`parallelogram`](parallelogram.md), [`cuboid`](../c/cuboid.md), and [`convexPolyhedronQ`](../c/convexPolyhedronQ.md).

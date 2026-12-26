@@ -44,4 +44,4 @@ Collinear points give `0`.
 
 ## See Also
 
-`orient3D` is the 3-D tetrahedron counterpart; `polygonIsConvex` chains this predicate around a polygon.
+[`orient3D`](orient3D.md) is the 3-D tetrahedron counterpart; [`polygonIsConvex`](polygonIsConvex.md) chains this predicate around a polygon.

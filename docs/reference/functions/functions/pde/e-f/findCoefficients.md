@@ -38,4 +38,4 @@ const r = findCoefficients(m, 'Face', 1);
 
 ## See Also
 
-[`specifyCoefficients`](../s-w/specifyCoefficients.md) writes the assignments, and `findBoundaryConditions` and [`findInitialConditions`](findInitialConditions.md) are the sibling readers.
+[`specifyCoefficients`](../s-w/specifyCoefficients.md) writes the assignments, and [`findBoundaryConditions`](findBoundaryConditions.md) and [`findInitialConditions`](findInitialConditions.md) are the sibling readers.

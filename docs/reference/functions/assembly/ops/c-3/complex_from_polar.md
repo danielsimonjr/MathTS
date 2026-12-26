@@ -35,4 +35,4 @@ wasm.complex_to_polar(z); // => [2, 1.5707963267948966]
 
 ## See Also
 
-[complex_to_polar](../c-4/complex_to_polar.md) inverts it, and the `types` package kernel `complexFromPolar` is the same construction.
+[complex_to_polar](../c-4/complex_to_polar.md) inverts it, and the `types` package kernel [`complexFromPolar`](../../types/c/complexFromPolar.md) is the same construction.

@@ -54,4 +54,4 @@ fractionalPart(5n); // => 0n
 
 ## See Also
 
-`integerPart`, `mixedFractionParts`, `modf`, and `trunc`.
+[`integerPart`](integerPart.md), [`mixedFractionParts`](mixedFractionParts.md), [`modf`](modf.md), and [`trunc`](../t-v/trunc.md).

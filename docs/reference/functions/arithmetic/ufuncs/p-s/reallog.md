@@ -52,4 +52,4 @@ reallog(NaN); // => NaN
 
 ## See Also
 
-`log`, `realsqrt`, and `realpow`.
+[`log`](<../../../matrix/(root)/d-l/log.md>), [`realsqrt`](realsqrt.md), and [`realpow`](realpow.md).

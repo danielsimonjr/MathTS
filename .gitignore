@@ -157,3 +157,5 @@ docs/Architecture/webgpu-pairing.md
 # `bun run docs:deps` reports above.
 !docs/Architecture/function-inventory.json
 !docs/Architecture/FUNCTION_INVENTORY.md
+
+lean/lake/.lake/

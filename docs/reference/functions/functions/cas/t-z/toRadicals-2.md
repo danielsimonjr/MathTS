@@ -33,4 +33,4 @@ toRadicals('x^2 - 2'); // => ['-sqrt(2)', 'sqrt(2)']
 
 ## See Also
 
-[`ToRadicals`](ToRadicals.md), [`Roots`](../r/Roots.md), `solve`
+[`ToRadicals`](ToRadicals.md), [`Roots`](../r/Roots.md), [`solve`](../s-1/solve-2.md)

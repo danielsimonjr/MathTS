@@ -36,4 +36,4 @@ milp([-1, -1], { integrality: 1, constraints: new LinearConstraint([[2, 2]], -In
 
 ## See Also
 
-[`intlinprog`](../i/intlinprog.md) is the MATLAB-named entry to the same engine, and `integerConstraint` carries the semicontinuous variables.
+[`intlinprog`](../i/intlinprog.md) is the MATLAB-named entry to the same engine, and [`integerConstraint`](../i/integerConstraint.md) carries the semicontinuous variables.

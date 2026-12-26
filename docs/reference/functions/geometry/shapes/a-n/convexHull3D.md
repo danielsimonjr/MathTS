@@ -69,4 +69,4 @@ convexHull3D(cube).every((f) => f.every((i) => i >= 0 && i <= 7)); // => true
 
 ## See Also
 
-`convexHull` (hulls-tessellation) handles 2-D and 3-D with measures; `convexHull2D` is the 2-D counterpart.
+[`convexHull`](../../hulls-tessellation/a-v/convexHull.md) (hulls-tessellation) handles 2-D and 3-D with measures; [`convexHull2D`](convexHull2D.md) is the 2-D counterpart.

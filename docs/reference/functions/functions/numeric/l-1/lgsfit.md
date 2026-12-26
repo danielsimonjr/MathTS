@@ -36,4 +36,4 @@ lgsfit([0, 1, 2, 3], [0, 1, 4, 9], [1, 1, 1]); // => [11.989071872946758, 70.999
 
 ## See Also
 
-`lnfit` fits the log-normal-like curve, and [`confint`](../c-1/confint.md)-style tools read the parameter limits.
+[`lnfit`](lnfit.md) fits the log-normal-like curve, and [`confint`](../c-1/confint.md)-style tools read the parameter limits.

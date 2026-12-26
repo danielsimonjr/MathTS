@@ -14,7 +14,7 @@
 imageOpen(M: Image2D, element: Image2D, options?: ImageMorphOptions): number[][]
 ```
 
-**See Also:** [`grayClose`](../g/grayClose.md) · [`grayDilate`](../g/grayDilate.md) · [`grayErode`](../g/grayErode.md) · [`grayOpen`](../g/grayOpen.md) · [`imageClose`](../i-1/imageClose.md) · [`imageDilate`](../i-1/imageDilate.md) · [`imageErode`](imageErode.md) · [`imageSkeleton`](imageSkeleton.md)
+**See Also:** [`grayClose`](../g/grayClose.md) · [`grayDilate`](../g/grayDilate.md) · [`grayErode`](../g/grayErode.md) · [`grayOpen`](../g/grayOpen.md) · [`imageClose`](../i-1/imageClose.md) · [`imageDilate`](../i-1/imageDilate.md) · [`imageErode`](imageErode.md) · [`imageSkeleton`](../i-3/imageSkeleton.md)
 <!-- END GENERATED -->
 
 Opens a binary image (Mathcad `open`): erosion, then dilation.
@@ -45,4 +45,4 @@ imageOpen(
 
 ## See Also
 
-[`imageClose`](../i-1/imageClose.md) is the dual, and [`imopen`](../i-4/imopen.md) is the N-D MATLAB surface.
+[`imageClose`](../i-1/imageClose.md) is the dual, and [`imopen`](../i-5/imopen.md) is the N-D MATLAB surface.

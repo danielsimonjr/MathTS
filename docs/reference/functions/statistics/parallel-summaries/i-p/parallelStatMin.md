@@ -32,10 +32,9 @@ Parallel minimum, or the smallest of two to four numbers.
 
 ### Basic Examples
 
-In a caller that awaits the promise:
-
 ```ts
-// const minimum = await parallelStatMin([3, 1, 4]);
+const minimum = await parallelStatMin([3, 1, 4]);
+minimum; // => 1
 ```
 
 The sample's minimum is 1.

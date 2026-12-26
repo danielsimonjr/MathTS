@@ -35,4 +35,4 @@ regionGaussianCurvature(sphere([0, 0, 0], 1), [1, 0, 0]); // => 1
 
 ## See Also
 
-`regionMeanCurvature`, `sphere`, and `filledTorus`.
+[`regionMeanCurvature`](../r-2/regionMeanCurvature.md), [`sphere`](../s/sphere.md), and [`filledTorus`](../d-f/filledTorus.md).

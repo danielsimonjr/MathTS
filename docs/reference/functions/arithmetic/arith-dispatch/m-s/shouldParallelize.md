@@ -47,4 +47,4 @@ shouldParallelize(1) === false; // => true
 
 ## See Also
 
-`initializePool`, `getComputePool`, and `terminatePool`.
+[`initializePool`](../a-l/initializePool.md), [`getComputePool`](../a-l/getComputePool.md), and [`terminatePool`](../t-v/terminatePool.md).

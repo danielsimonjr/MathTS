@@ -50,4 +50,4 @@ pre.contains([0.4, 0, 0]); // => true
 
 ## See Also
 
-`TransformedRegion`, `linearFractionalTransform`, and `inverseTransformedRegion` helpers (`inverseFunction`).
+[`TransformedRegion`](../t-y/TransformedRegion.md), [`linearFractionalTransform`](linearFractionalTransform.md), and [`inverseTransformedRegion`](inverseTransformedRegion.md) helpers ([`inverseFunction`](inverseFunction.md)).

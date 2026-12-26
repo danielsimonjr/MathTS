@@ -59,4 +59,4 @@ medfilt2(
 
 ## See Also
 
-[`medianFilter`](medianFilter.md) is the SciPy surface with `mode`/`origin`, and [`medfilt3`](medfilt3.md) is the volume form.
+[`medianFilter`](medianFilter.md) is the SciPy surface with [`mode`](../../../statistics/api-bindings/b-s/mode.md)/`origin`, and [`medfilt3`](medfilt3.md) is the volume form.

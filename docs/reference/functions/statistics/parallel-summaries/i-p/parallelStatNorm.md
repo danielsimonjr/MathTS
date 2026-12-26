@@ -30,10 +30,9 @@ Parallel norm of a vector (Euclidean by default).
 
 ### Basic Examples
 
-In a caller that awaits the promise:
-
 ```ts
-// const n = await parallelStatNorm([3, 4]);
+const n = await parallelStatNorm([3, 4]);
+n; // => 5
 ```
 
 The Euclidean norm of that vector is 5.

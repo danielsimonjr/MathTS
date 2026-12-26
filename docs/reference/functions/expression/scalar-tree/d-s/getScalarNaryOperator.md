@@ -35,4 +35,4 @@ getScalarNaryOperator('max'); // => undefined
 
 ## See Also
 
-`getScalarOperator`, `getScalarBinaryOperator`, and `hasScalarNaryOperator`.
+[`getScalarOperator`](getScalarOperator.md), [`getScalarBinaryOperator`](getScalarBinaryOperator.md), and [`hasScalarNaryOperator`](hasScalarNaryOperator.md).

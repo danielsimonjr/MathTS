@@ -38,4 +38,4 @@ isCenteredInterval(interval(0, 1)); // => false
 
 ## See Also
 
-`interval` builds a bound pair with outward rounding, and `intervalIntersection`, `intervalUnion`, `intervalMemberQ` operate on both forms.
+[`interval`](../i/interval.md) builds a bound pair with outward rounding, and [`intervalIntersection`](../i/intervalIntersection.md), [`intervalUnion`](../i/intervalUnion.md), [`intervalMemberQ`](../i/intervalMemberQ.md) operate on both forms.

@@ -34,4 +34,4 @@ nper(0.07 / 12, -150, 8000); // => 64.07334877066212
 
 ## See Also
 
-`rate`, `cnper`, and `pmt`.
+[`rate`](../p-t/rate.md), [`cnper`](cnper.md), and [`pmt`](../p-t/pmt.md).

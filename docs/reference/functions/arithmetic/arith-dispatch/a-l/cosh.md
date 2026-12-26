@@ -53,4 +53,4 @@ cosh(0); // => 1
 
 ## See Also
 
-`sinh`, `tanh`, `acosh`, and `exp`.
+[`sinh`](../m-s/sinh.md), [`tanh`](../t-v/tanh.md), [`acosh`](../../../trigonometry/trig-dispatch/a/acosh.md), and [`exp`](exp.md).

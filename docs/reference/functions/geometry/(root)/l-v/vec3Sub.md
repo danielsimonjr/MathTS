@@ -43,4 +43,4 @@ restored; // => [1, 2, 3]
 
 ## See Also
 
-`vec3Add` inverts the operation; `vec2Sub` is the 2-D counterpart.
+[`vec3Add`](vec3Add.md) inverts the operation; [`vec2Sub`](vec2Sub.md) is the 2-D counterpart.

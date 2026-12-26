@@ -40,4 +40,4 @@ isVectorAround([1, 2]); // => false
 
 ## See Also
 
-`VectorAround`, `isAround`, and `AroundReplace`.
+[`VectorAround`](../s-v/VectorAround.md), [`isAround`](isAround.md), and [`AroundReplace`](../a-f/AroundReplace.md).

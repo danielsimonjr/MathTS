@@ -42,4 +42,4 @@ gammatone(440, 'fir', { fs: 16000, order: 4, numtaps: 15 }).b.length; // => 15
 
 ## See Also
 
-`iircomb` designs the periodic-notch relative of this auditory filter.
+[`iircomb`](../i-1/iircomb.md) designs the periodic-notch relative of this auditory filter.

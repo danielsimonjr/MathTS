@@ -36,4 +36,4 @@ Object.keys(bc).length > 0; // => true
 
 ## See Also
 
-`RandomPointConfiguration`, `spatialPointSelect`, and `spatialObservationRegionQ`.
+[`RandomPointConfiguration`](../r-1/RandomPointConfiguration.md), [`spatialPointSelect`](spatialPointSelect.md), and [`spatialObservationRegionQ`](spatialObservationRegionQ.md).

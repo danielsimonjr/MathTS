@@ -36,4 +36,4 @@ o; // => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -0.2222222222222222, 0, 0, 0, -1.2222222
 
 ## See Also
 
-`mat4Perspective` is the perspective counterpart; `mat4LookAt` positions the camera first.
+[`mat4Perspective`](mat4Perspective.md) is the perspective counterpart; [`mat4LookAt`](mat4LookAt.md) positions the camera first.

@@ -37,4 +37,4 @@ assertNumpyQuantileMethod('exclusive'); // => 'weibull'
 
 ## See Also
 
-[`parseQuantileThirdArg`](parseQuantileThirdArg.md) applies this to the `quantileSeq` arguments, and [`quantilePlan`](quantilePlan.md) consumes the canonical name.
+[`parseQuantileThirdArg`](parseQuantileThirdArg.md) applies this to the [`quantileSeq`](../../api-bindings/b-s/quantileSeq.md) arguments, and [`quantilePlan`](quantilePlan.md) consumes the canonical name.

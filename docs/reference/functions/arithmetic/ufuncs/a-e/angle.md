@@ -56,4 +56,4 @@ angle([1, -1]); // => [0, 3.141592653589793]
 
 ## See Also
 
-`absArg`, `arg`, and `atan2`.
+[`absArg`](absArg.md), [`arg`](../../../functions/typed/a-1/arg.md), and [`atan2`](../../../trigonometry/trig-dispatch/a/atan2.md).

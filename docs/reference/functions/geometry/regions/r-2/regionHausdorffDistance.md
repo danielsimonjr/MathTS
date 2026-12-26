@@ -35,4 +35,4 @@ regionHausdorffDistance(Disk([0, 0], 1), Disk([0.5, 0], 1)); // => 0.5
 
 ## See Also
 
-`regionDisjoint`, `regionWithin`, and `regionEqual`.
+[`regionDisjoint`](../r-1/regionDisjoint.md), [`regionWithin`](regionWithin.md), and [`regionEqual`](../r-1/regionEqual.md).

@@ -40,4 +40,4 @@ boundaryshape(sq, 0).area(); // => 12
 
 ## See Also
 
-`holes` extracts hole rings the same way; `boundary` returns the coordinates instead of an object.
+[`holes`](holes.md) extracts hole rings the same way; [`boundary`](boundary.md) returns the coordinates instead of an object.

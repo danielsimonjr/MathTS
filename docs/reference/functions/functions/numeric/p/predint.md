@@ -37,4 +37,4 @@ predint(fitCurve([0, 1, 2, 3], [0, 1, 4, 9], 'poly2'), [3.5]);
 
 ## See Also
 
-[`confint`](../c-1/confint.md) bounds the coefficients, and `confidence` the raw parameters.
+[`confint`](../c-1/confint.md) bounds the coefficients, and [`confidence`](../c-1/confidence.md) the raw parameters.

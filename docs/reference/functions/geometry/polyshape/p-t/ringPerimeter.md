@@ -39,4 +39,4 @@ ringPerimeter([
 
 ## See Also
 
-`polygonPerimeter` (shapes) is the public polygon form; `ringCentroid` weights the same loop by area.
+[`polygonPerimeter`](../../shapes/p-x/polygonPerimeter.md) (shapes) is the public polygon form; [`ringCentroid`](ringCentroid.md) weights the same loop by area.

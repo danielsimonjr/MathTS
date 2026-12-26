@@ -14,7 +14,7 @@
 fseminf(fun: (x: number[]) => number, x0: readonly number[], semiInfCons: readonly SemiInfiniteConstraint[], opts: FseminfOptions = {}): OptimizeResult
 ```
 
-**See Also:** [`fminCobyla`](../f-1/fminCobyla.md) · [`fminSlsqp`](../f-1/fminSlsqp.md) · [`fmincon`](../f-1/fmincon.md)
+**See Also:** [`fminCobyla`](../f-1/fminCobyla.md) · [`fminSlsqp`](../f-1/fminSlsqp.md) · [`fmincon`](fmincon.md)
 <!-- END GENERATED -->
 
 Semi-infinite constrained minimization (MATLAB `fseminf`).
@@ -47,4 +47,4 @@ r.x; // => [-0.12499999999977728, 0.9999999999994271, 0.12500000000009526]
 
 ## See Also
 
-[`fminimax`](fminimax.md) finitizes the objectives, and [`fmincon`](../f-1/fmincon.md) carries the inner SQP solve.
+[`fminimax`](fminimax.md) finitizes the objectives, and [`fmincon`](fmincon.md) carries the inner SQP solve.

@@ -43,4 +43,4 @@ JSON.stringify([1.5], replacer); // => "[1.5]"
 
 ## See Also
 
-`isBigNumber`, `isFraction`, and `isComplex` guard the values that the replacer leaves to their own `toJSON()`.
+[`isBigNumber`](isBigNumber.md), [`isFraction`](../../type-guards/i-1/isFraction.md), and [`isComplex`](../../../functions/shared/i/isComplex.md) guard the values that the replacer leaves to their own `toJSON()`.

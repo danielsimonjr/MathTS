@@ -35,4 +35,4 @@ getScalarUnaryOperator('pow_abs'); // => undefined
 
 ## See Also
 
-`getScalarOperator`, `getScalarBinaryOperator`, and `hasScalarUnaryOperator`.
+[`getScalarOperator`](getScalarOperator.md), [`getScalarBinaryOperator`](getScalarBinaryOperator.md), and [`hasScalarUnaryOperator`](hasScalarUnaryOperator.md).

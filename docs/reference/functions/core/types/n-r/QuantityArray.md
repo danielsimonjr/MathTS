@@ -58,4 +58,4 @@ String(
 
 ## See Also
 
-`Quantity`, `QuantityMagnitude`, and `prepareUnitAxis`.
+[`Quantity`](Quantity.md), [`QuantityMagnitude`](QuantityMagnitude.md), and [`prepareUnitAxis`](prepareUnitAxis.md).

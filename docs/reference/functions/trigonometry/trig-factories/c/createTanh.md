@@ -49,4 +49,4 @@ tanh(1); // => 0.7615941559557649
 
 ## See Also
 
-`tanh`, `createSinh`, `createCosh`, and `createAtanh`.
+[`tanh`](../../../arithmetic/arith-dispatch/t-v/tanh.md), [`createSinh`](createSinh.md), [`createCosh`](createCosh.md), and [`createAtanh`](createAtanh.md).

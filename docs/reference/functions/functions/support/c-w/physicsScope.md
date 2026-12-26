@@ -34,4 +34,4 @@ evaluate('e0', physicsScope(undefined, { charge: 'scalar' })); // => 1.602176634
 
 ## See Also
 
-`evaluate`, `config`, and `unitTable`.
+[`evaluate`](evaluate.md), [`config`](config.md), and [`unitTable`](unitTable.md).

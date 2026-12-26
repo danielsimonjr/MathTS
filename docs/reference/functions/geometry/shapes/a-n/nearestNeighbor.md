@@ -50,4 +50,4 @@ nearestNeighbor([[0, 0]], [1, 1]); // => { point: [0, 0], index: 0, distance: 1.
 
 ## See Also
 
-`kdTree` plus `kdTreeNearest` split the two steps; `kdTreeKNN` (hulls-tessellation) returns several neighbors.
+[`kdTree`](kdTree.md) plus [`kdTreeNearest`](kdTreeNearest.md) split the two steps; [`kdTreeKNN`](../../hulls-tessellation/a-v/kdTreeKNN.md) (hulls-tessellation) returns several neighbors.

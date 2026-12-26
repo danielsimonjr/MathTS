@@ -53,4 +53,4 @@ logaddexp(1000, 1000) === 1000 + Math.LN2; // => true
 
 ## See Also
 
-`logaddexp2`, `exp`, and `log1p`.
+[`logaddexp2`](logaddexp2.md), [`exp`](../../arith-dispatch/a-l/exp.md), and [`log1p`](../../arith-dispatch/a-l/log1p.md).

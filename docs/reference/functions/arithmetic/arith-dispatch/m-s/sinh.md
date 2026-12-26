@@ -53,4 +53,4 @@ sinh(0); // => 0
 
 ## See Also
 
-`cosh`, `tanh`, `asinh`, and `exp`.
+[`cosh`](../a-l/cosh.md), [`tanh`](../t-v/tanh.md), [`asinh`](../../../trigonometry/trig-dispatch/a/asinh.md), and [`exp`](../a-l/exp.md).

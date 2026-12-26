@@ -55,4 +55,4 @@ Math.atan(1) === atan(1); // => true
 
 ## See Also
 
-`tan`, `atan2` for the two-argument form, and the degree-based variant `atand`.
+[`tan`](../t/tan.md), [`atan2`](atan2.md) for the two-argument form, and the degree-based variant [`atand`](atand.md).

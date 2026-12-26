@@ -40,4 +40,4 @@ r.converged; // => true
 
 ## See Also
 
-[`lsqnonlin`(../l-2/lsqnonlin.md) exposes the same core as one selectable method, and `curveFit` wraps it for model fitting.
+[`lsqnonlin`(../l-2/lsqnonlin.md) exposes the same core as one selectable method, and [`curveFit`](../c-2/curveFit.md) wraps it for model fitting.

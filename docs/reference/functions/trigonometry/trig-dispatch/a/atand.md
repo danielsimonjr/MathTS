@@ -49,4 +49,4 @@ atand(-Infinity); // => -90
 
 ## See Also
 
-`asind`, `atan2d`, and the radian-based `atan`.
+[`asind`](asind.md), [`atan2d`](atan2d.md), and the radian-based [`atan`](atan.md).

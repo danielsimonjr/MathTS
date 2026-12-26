@@ -37,4 +37,4 @@ sd.contains([0.5, 0]); // => false
 
 ## See Also
 
-`RegionDifference`, `RegionUnion`, and `regionConvert`.
+[`RegionDifference`](../r-1/RegionDifference.md), [`RegionUnion`](../r-1/RegionUnion.md), and [`regionConvert`](../r-1/regionConvert.md).

@@ -37,7 +37,8 @@ const B = new DenseMatrix([
   [1, 0],
   [0, 1],
 ]);
-// `await gpuMatmul(A, B)` gives a DenseMatrix equal to A.
+const result = await gpuMatmul(A, B);
+result.toArray(); // => [[1,2],[3,4]]
 ```
 
 ## See Also

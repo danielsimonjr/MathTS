@@ -29,7 +29,8 @@ Terminate the shared compute pool.
 ### Basic Examples
 
 ```ts
-typeof terminatePool; // => 'function'
+await initializePool();
+await terminatePool();
 ```
 
 ### Scope
@@ -47,4 +48,4 @@ terminatePool.constructor.name; // => 'AsyncFunction'
 
 ## See Also
 
-`initializePool`, `getComputePool`, and `shouldParallelize`.
+[`initializePool`](../a-l/initializePool.md), [`getComputePool`](../a-l/getComputePool.md), and [`shouldParallelize`](../m-s/shouldParallelize.md).

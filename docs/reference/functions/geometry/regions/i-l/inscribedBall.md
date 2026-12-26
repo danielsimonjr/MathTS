@@ -40,4 +40,4 @@ inscribedBall([
 
 ## See Also
 
-`insphere`, `inscribedBall`-like queries in 2-D (`circleThrough`), and `Icosahedron`.
+[`insphere`](insphere.md), [`inscribedBall`](inscribedBall.md)-like queries in 2-D ([`circleThrough`](../c/circleThrough.md)), and [`Icosahedron`](Icosahedron.md).

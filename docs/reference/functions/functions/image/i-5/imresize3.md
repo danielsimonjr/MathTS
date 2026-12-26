@@ -14,7 +14,7 @@
 imresize3(volume: Image3D, size: number | readonly [number, number, number], options?: ResizeOptions): Image3D
 ```
 
-**See Also:** [`impyramid`](../i-4/impyramid.md) · [`imresize`](imresize.md)
+**See Also:** [`impyramid`](impyramid.md) · [`imresize`](imresize.md)
 <!-- END GENERATED -->
 
 Resizes a 3-D volume by scale or to a target size (MATLAB `imresize3`).

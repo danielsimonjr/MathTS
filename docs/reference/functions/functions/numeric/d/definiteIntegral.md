@@ -44,4 +44,4 @@ definiteIntegral(Math.sin, 0, Math.PI, { method: 'romberg' }); // => 1.999999999
 
 ## See Also
 
-[`quadgk`](../q/quadgk.md) exposes the adaptive rule directly, [`romb`](../r-1/romb.md) integrates on samples, and `integral` dispatches the same computation.
+[`quadgk`](../q/quadgk.md) exposes the adaptive rule directly, [`romb`](../r-1/romb.md) integrates on samples, and [`integral`](../i/integral.md) dispatches the same computation.

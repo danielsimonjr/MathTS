@@ -35,4 +35,4 @@ rootsChebys(3).nodes; // => [-1.414213562373095, 1.2246467991473532e-16, 1.41421
 
 ## See Also
 
-`rootsChebyshevT`/`rootsChebyshevU` carry the [-1, 1] rules, and `rootsChebyshevC` the rational-weight variant.
+[`rootsChebyshevT`](rootsChebyshevT.md)/[`rootsChebyshevU`](rootsChebyshevU.md) carry the [-1, 1] rules, and [`rootsChebyshevC`](rootsChebyshevC.md) the rational-weight variant.

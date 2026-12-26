@@ -40,4 +40,4 @@ rscvn([
 
 ## See Also
 
-`cscvn` is the polynomial counterpart, and `rsmak` presets standard shapes.
+[`cscvn`](../c-1/cscvn.md) is the polynomial counterpart, and [`rsmak`](rsmak.md) presets standard shapes.

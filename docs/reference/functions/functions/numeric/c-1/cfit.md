@@ -37,4 +37,4 @@ f.integrate(3, 0); // => 3
 
 ## See Also
 
-[`fittype`](../f-1/fittype.md) defines the type alone, [`fitCurve`](../f-1/fitCurve.md) fits coefficients to data, and `sfit` is the surface counterpart.
+[`fittype`](../f-1/fittype.md) defines the type alone, [`fitCurve`](../f-1/fitCurve.md) fits coefficients to data, and [`sfit`](../s-1/sfit.md) is the surface counterpart.

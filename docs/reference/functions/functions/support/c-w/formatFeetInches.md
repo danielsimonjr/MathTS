@@ -34,4 +34,4 @@ formatFeetInches(unit(76.5, 'in')); // => "6' 4-1/2\""
 
 ## See Also
 
-`parseFeetInches`, `formatDMS`, and `formatClockTime`.
+[`parseFeetInches`](parseFeetInches.md), [`formatDMS`](formatDMS.md), and [`formatClockTime`](formatClockTime.md).

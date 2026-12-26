@@ -37,4 +37,4 @@ odeEvent((t, y) => y[0] - 2, 'both');
 
 ## See Also
 
-`solveIvp`, `dop853` and the other solvers take the spec in `options.events`, and `deval` locates where crossings land.
+[`solveIvp`](../s-2/solveIvp.md), [`dop853`](../d/dop853.md) and the other solvers take the spec in `options.events`, and [`deval`](../d/deval.md) locates where crossings land.

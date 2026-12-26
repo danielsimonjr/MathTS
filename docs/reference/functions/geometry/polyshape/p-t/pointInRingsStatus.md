@@ -57,4 +57,4 @@ pointInRingsStatus(9, 9, [
 
 ## See Also
 
-`inpolygon` is the batch MATLAB-parity form; `pointOnSegment2D` and `pointToSegmentDist2D` are the single-edge primitives.
+[`inpolygon`](../a-o/inpolygon.md) is the batch MATLAB-parity form; [`pointOnSegment2D`](pointOnSegment2D.md) and [`pointToSegmentDist2D`](pointToSegmentDist2D.md) are the single-edge primitives.

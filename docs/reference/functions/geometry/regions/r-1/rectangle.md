@@ -34,4 +34,4 @@ rectangle([0, 0], [1, 2]).measure(); // => 2
 
 ## See Also
 
-`parallelogram`, `cuboid`, and `parallelepiped`.
+[`parallelogram`](../o-p/parallelogram.md), [`cuboid`](../c/cuboid.md), and [`parallelepiped`](../o-p/parallelepiped.md).

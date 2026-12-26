@@ -35,4 +35,4 @@ regionBoundary(Disk([0, 0], 1)).kind; // => "sphere"
 
 ## See Also
 
-`shellRegion`, `boundaryMesh`, and `regionErosion`.
+[`shellRegion`](../s/shellRegion.md), [`boundaryMesh`](../a-b/boundaryMesh.md), and [`regionErosion`](regionErosion.md).

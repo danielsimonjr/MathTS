@@ -36,4 +36,4 @@ rootsShJacobi(3, 3, 2).nodes; // => [0.17267316464601146, 0.5, 0.827326835353988
 
 ## See Also
 
-`rootsJacobi` is the [-1, 1] form, and `rootsShLegendre` is the plain shifted weight.
+[`rootsJacobi`](../r-1/rootsJacobi.md) is the [-1, 1] form, and [`rootsShLegendre`](rootsShLegendre.md) is the plain shifted weight.

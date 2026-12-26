@@ -38,4 +38,4 @@ assertQuantileParams([
 
 ## See Also
 
-[`quantilePlanFromParams`](quantilePlanFromParams.md) plans the rule these parameters define, and [`parseQuantileThirdArg`](parseQuantileThirdArg.md) validates a `quantileSeq` `params` argument with it.
+[`quantilePlanFromParams`](quantilePlanFromParams.md) plans the rule these parameters define, and [`parseQuantileThirdArg`](parseQuantileThirdArg.md) validates a [`quantileSeq`](../../api-bindings/b-s/quantileSeq.md) `params` argument with it.

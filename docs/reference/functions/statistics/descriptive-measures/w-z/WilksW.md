@@ -35,4 +35,4 @@ WilksW([1, 2, 3, 4, 5], [2, 4, 6, 8, 10]); // => 1
 
 ## See Also
 
-[`spearman`](../s/spearman.md), [`kendallTau`](../i-l/kendallTau.md), and `corr` measure pairwise dependence.
+[`spearman`](../s/spearman.md), [`kendallTau`](../i-l/kendallTau.md), and [`corr`](../../api-bindings/b-s/corr.md) measure pairwise dependence.

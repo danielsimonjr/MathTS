@@ -34,15 +34,11 @@ Counts the elements a predicate accepts.
 
 ### Basic Examples
 
-The doc-test does not await promises, so this page carries no `ts` example. In a caller that awaits:
-
 ```ts
-// const evens = await parallelCount([1, 2, 3, 4], (x) => x % 2 === 0);
-// evens.result
-// expected: 2
-// const total = await parallelCount([1, 2, 3, 4]);
-// total.result
-// expected: 4
+const evens = await parallelCount([1, 2, 3, 4], (x) => x % 2 === 0);
+evens.result; // => 2
+const total = await parallelCount([1, 2, 3, 4]);
+total.result; // => 4
 ```
 
 ## See Also

@@ -51,4 +51,4 @@ The `3 x 0.001` hairline region (thickness `0.001`) drops; the square stays.
 
 ## See Also
 
-`rmboundary` removes by index instead of measure; `polybuffer` with a negative distance shrinks a shape but keeps it.
+[`rmboundary`](rmboundary.md) removes by index instead of measure; [`polybuffer`](polybuffer.md) with a negative distance shrinks a shape but keeps it.

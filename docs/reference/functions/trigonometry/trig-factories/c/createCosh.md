@@ -49,4 +49,4 @@ cosh(1); // => 1.5430806348152437
 
 ## See Also
 
-`cosh`, `createSinh`, `createTanh`, and `createAcosh`.
+[`cosh`](../../../arithmetic/arith-dispatch/a-l/cosh.md), [`createSinh`](createSinh.md), [`createTanh`](createTanh.md), and [`createAcosh`](createAcosh.md).

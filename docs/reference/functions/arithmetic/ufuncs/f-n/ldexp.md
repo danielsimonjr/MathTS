@@ -52,4 +52,4 @@ ldexp(1, -3); // => 0.125
 
 ## See Also
 
-`frexp`, `exp2`, and `pow`.
+[`frexp`](frexp.md), [`exp2`](../a-e/exp2.md), and [`pow`](../../arith-dispatch/m-s/pow.md).

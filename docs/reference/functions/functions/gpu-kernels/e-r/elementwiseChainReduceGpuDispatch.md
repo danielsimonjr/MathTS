@@ -37,11 +37,8 @@ Run a fused element-wise chain on the GPU and reduce its output on the device to
 
 ### Basic Examples
 
-In a caller that awaits the promise:
-
 ```ts
-// const total = await elementwiseChainReduceGpuDispatch(['sin', 'exp'], xs, 'sum', { gpu: true });
-// null, or the sum of exp(sin(x)) over every sample, computed in f32.
+await elementwiseChainReduceGpuDispatch(['sin'], Float32Array.of(0), 'sum', { gpu: false }); // => null
 ```
 
 ## See Also

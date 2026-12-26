@@ -41,4 +41,4 @@ isResultSet({ isResultSet: true }); // => false
 
 ## See Also
 
-`isBlockNode`, `isHelp`, and `isChain`.
+[`isBlockNode`](../i-1/isBlockNode.md), [`isHelp`](../i-1/isHelp.md), and [`isChain`](../i-1/isChain.md).

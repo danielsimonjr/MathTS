@@ -50,4 +50,4 @@ create() !== typed; // => true
 
 ## See Also
 
-[`mathTyped`](mathTyped.md) is the MathTS-configured shared instance, [`create`](create.md) builds an isolated plain instance, and [`createTypedFunction`](createTypedFunction.md) declares functions on `mathTyped`.
+[`mathTyped`](mathTyped.md) is the MathTS-configured shared instance, [`create`](create.md) builds an isolated plain instance, and [`createTypedFunction`](createTypedFunction.md) declares functions on [`mathTyped`](mathTyped.md).

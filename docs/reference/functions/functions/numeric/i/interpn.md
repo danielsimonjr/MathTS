@@ -63,8 +63,8 @@ Out-of-bounds queries throw rather than extrapolate:
 
 ## See Also
 
-`griddatan` handles scattered points, `interp2` uses MATLAB indexing, and `RegularGridInterpolator` wraps the same engine.
+[`griddatan`](../g-h/griddatan.md) handles scattered points, [`interp2`](interp2.md) uses MATLAB indexing, and `RegularGridInterpolator` wraps the same engine.
 
 ---
 
-Note: `interp2` and `interp3` pages sit in this bucket too; see their own files.
+Note: [`interp2`](interp2.md) and [`interp3`](interp3.md) pages sit in this bucket too; see their own files.

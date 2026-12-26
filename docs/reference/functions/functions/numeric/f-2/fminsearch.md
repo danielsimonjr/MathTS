@@ -39,4 +39,4 @@ r[1]; // => -2.0000351820156568
 
 ## See Also
 
-`fminunc` uses gradient information, `fminPowell` walks conjugate directions, and `brute` samples a grid.
+[`fminunc`](fminunc.md) uses gradient information, [`fminPowell`](../f-1/fminPowell.md) walks conjugate directions, and [`brute`](../b-1/brute.md) samples a grid.

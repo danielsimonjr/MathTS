@@ -14,14 +14,14 @@
 imclose(image: NDImage, se: StrelInput): NDImage
 ```
 
-**See Also:** [`bwhitmiss`](../b-1/bwhitmiss.md) · [`imbothat`](imbothat.md) · [`imdilate`](imdilate.md) · [`imerode`](imerode.md) · [`imopen`](../i-4/imopen.md) · [`imtophat`](../i-5/imtophat.md)
+**See Also:** [`bwhitmiss`](../b-1/bwhitmiss.md) · [`imbothat`](imbothat.md) · [`imdilate`](../i-4/imdilate.md) · [`imerode`](../i-4/imerode.md) · [`imopen`](../i-5/imopen.md) · [`imtophat`](../i-5/imtophat.md)
 <!-- END GENERATED -->
 
 Closing: dilation followed by erosion (MATLAB `imclose`).
 
 ## Details
 
-- `imclose(image, se)` runs [`imdilate`](imdilate.md) then [`imerode`](imerode.md) with the same element, filling background holes and gaps thinner than the element.
+- `imclose(image, se)` runs [`imdilate`](../i-4/imdilate.md) then [`imerode`](../i-4/imerode.md) with the same element, filling background holes and gaps thinner than the element.
 - Works on binary and grey images with any [`strel`](../s-v/strel.md)-style element; the closing never decreases the image.
 
 ## Examples
@@ -43,4 +43,4 @@ imclose(
 
 ## See Also
 
-[`imopen`](../i-4/imopen.md) is the dual, and [`imbothat`](imbothat.md) reads off what the closing added.
+[`imopen`](../i-5/imopen.md) is the dual, and [`imbothat`](imbothat.md) reads off what the closing added.

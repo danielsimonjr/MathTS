@@ -51,4 +51,4 @@ Both pairs share a simplex (`[0, 2]` is the interior edge, `[0, 3]` the closing 
 
 ## See Also
 
-`vertexAttachments` shows which simplices connect a vertex; `edges` lists the edge set itself.
+[`vertexAttachments`](vertexAttachments.md) shows which simplices connect a vertex; [`edges`](edges.md) lists the edge set itself.

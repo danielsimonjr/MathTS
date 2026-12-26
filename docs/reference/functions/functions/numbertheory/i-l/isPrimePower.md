@@ -43,4 +43,4 @@ isPrimePower(1); // => null
 
 ## See Also
 
-[`isPerfectPower`](isPerfectPower.md) for any integer base, [`factorInteger`](../f-h/factorInteger.md) for all prime factors, and `isPrime` for the primality test.
+[`isPerfectPower`](isPerfectPower.md) for any integer base, [`factorInteger`](../f-h/factorInteger.md) for all prime factors, and [`isPrime`](../../typed/i-1/isPrime.md) for the primality test.

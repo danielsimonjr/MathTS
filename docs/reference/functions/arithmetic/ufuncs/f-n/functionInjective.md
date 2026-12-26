@@ -48,4 +48,4 @@ functionInjective((x) => -2 * x + 1, [-5, 5]); // => true
 
 ## See Also
 
-`functionSign`, `numericalOrder`, and `monotonic`.
+[`functionSign`](functionSign.md), [`numericalOrder`](numericalOrder.md), and `monotonic`.

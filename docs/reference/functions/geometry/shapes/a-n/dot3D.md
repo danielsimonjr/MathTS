@@ -41,4 +41,4 @@ c; // equals vec3Length([2, 3, 6]) squared: 49
 
 ## See Also
 
-`cross3D` completes the vector product pair; `vec3Dot` (root category) is the out-first kernel form.
+[`cross3D`](cross3D.md) completes the vector product pair; [`vec3Dot`](<../../(root)/l-v/vec3Dot.md>) (root category) is the out-first kernel form.

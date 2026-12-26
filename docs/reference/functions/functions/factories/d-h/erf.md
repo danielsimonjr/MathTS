@@ -37,4 +37,4 @@ erf(1); // => 0.8427007929497148
 
 ## See Also
 
-The complement `erfc` and the inverse live in the special functions of the typed dispatch layer.
+The complement [`erfc`](../../../statistics/probability-laws/b-w/erfc.md) and the inverse live in the special functions of the typed dispatch layer.

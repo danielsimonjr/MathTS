@@ -14,7 +14,7 @@
 mandelbrotSetIterationCount(c: OdeComplexInput, maxIter = 1000): number
 ```
 
-**See Also:** [`dFixedPoints`](../d/dFixedPoints.md) · [`dStabilityConditions`](../d/dStabilityConditions.md) · [`fixedPointList`](../f-1/fixedPointList.md) · [`juliaSetBoettcher`](../j-k/juliaSetBoettcher.md) · [`juliaSetIterationCount`](../j-k/juliaSetIterationCount.md) · [`juliaSetPoints`](../j-k/juliaSetPoints.md) · [`mandelbrotSetBoettcher`](mandelbrotSetBoettcher.md) · [`mandelbrotSetDistance`](mandelbrotSetDistance.md)
+**See Also:** [`dFixedPoints`](../d/dFixedPoints.md) · [`dStabilityConditions`](../d/dStabilityConditions.md) · [`finiteTimeLyapunovExponent`](../f-1/finiteTimeLyapunovExponent.md) · [`fixedPointList`](../f-1/fixedPointList.md) · [`juliaSetBoettcher`](../j-k/juliaSetBoettcher.md) · [`juliaSetIterationCount`](../j-k/juliaSetIterationCount.md) · [`juliaSetPoints`](../j-k/juliaSetPoints.md) · [`mandelbrotSetBoettcher`](mandelbrotSetBoettcher.md)
 <!-- END GENERATED -->
 
 Escape-time iteration count in the Mandelbrot parameter plane.
@@ -36,4 +36,4 @@ mandelbrotSetIterationCount(new Complex(0.3, 0.5)); // => 1000
 
 ## See Also
 
-[`juliaSetIterationCount`](../j-k/juliaSetIterationCount.md) iterates the orbit plane instead of the parameter, and `mandelbrotSetMemberQ` reduces the answer to membership.
+[`juliaSetIterationCount`](../j-k/juliaSetIterationCount.md) iterates the orbit plane instead of the parameter, and [`mandelbrotSetMemberQ`](mandelbrotSetMemberQ.md) reduces the answer to membership.

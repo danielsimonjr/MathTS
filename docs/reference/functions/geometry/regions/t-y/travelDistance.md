@@ -40,4 +40,4 @@ travelDistance(
 
 ## See Also
 
-`travelTime`, `geoDirection`, and `geoDisplacement`.
+[`travelTime`](travelTime.md), [`geoDirection`](../g-h/geoDirection.md), and [`geoDisplacement`](../g-h/geoDisplacement.md).

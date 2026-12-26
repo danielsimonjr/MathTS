@@ -43,4 +43,4 @@ hyperplane([1, 0, 0], 5).contains([5, 7, -2]); // => true
 
 ## See Also
 
-`infinitePlane`, `affineHalfSpace`, and `HalfLine`.
+[`infinitePlane`](../i-l/infinitePlane.md), [`affineHalfSpace`](../a-b/affineHalfSpace.md), and [`HalfLine`](HalfLine.md).

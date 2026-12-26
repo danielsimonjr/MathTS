@@ -50,4 +50,4 @@ typeof r.CS; // => 'object'
 
 ## See Also
 
-[`svd`](../s-2/svd.md) gives the other two-sided orthogonal factorization, and `qr` the one-sided one.
+[`svd`](../s-2/svd.md) gives the other two-sided orthogonal factorization, and [`qr`](../../../functions/factories/m-r/qr.md) the one-sided one.

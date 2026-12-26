@@ -33,4 +33,4 @@ unitaryGroupDist(2).dimension; // => 2
 
 ## See Also
 
-[`orthogonalGroupDist`](../n-o/orthogonalGroupDist.md), [`specialOrthogonalGroupDist`](../s/specialOrthogonalGroupDist.md), [`randomCorrelationDist`](../r/randomCorrelationDist.md), and `circularUnitaryMatrixDist`.
+[`orthogonalGroupDist`](../n-o/orthogonalGroupDist.md), [`specialOrthogonalGroupDist`](../s/specialOrthogonalGroupDist.md), [`randomCorrelationDist`](../r/randomCorrelationDist.md), and [`circularUnitaryMatrixDist`](../../random-objects/b-g/circularUnitaryMatrixDist.md).

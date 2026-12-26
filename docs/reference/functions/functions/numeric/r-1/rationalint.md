@@ -35,4 +35,4 @@ rationalint([0, 1, 2], [1, 1.5, 1.8], 0.5); // => [1.2857142857142856, 0.0857142
 
 ## See Also
 
-[`rationalfit`](rationalfit.md) builds the model this integrates, and `fnint` is the spline counterpart.
+[`rationalfit`](rationalfit.md) builds the model this integrates, and [`fnint`](../f-2/fnint.md) is the spline counterpart.

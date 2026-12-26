@@ -54,4 +54,4 @@ ceilTo(5.2) === Math.ceil(5.2); // => true
 
 ## See Also
 
-`floorTo`, `roundTo`, `truncTo`, and `ceil`.
+[`floorTo`](../f-n/floorTo.md), [`roundTo`](../p-s/roundTo.md), [`truncTo`](../t-v/truncTo.md), and [`ceil`](../../arith-dispatch/a-l/ceil.md).

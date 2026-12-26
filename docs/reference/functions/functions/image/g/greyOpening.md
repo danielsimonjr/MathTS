@@ -36,4 +36,4 @@ greyOpening([1, 2, 9, 2, 1], { size: 3, mode: 'constant', cval: 0 }); // => [1,2
 
 ## See Also
 
-[`greyClosing`](greyClosing.md) is the dual, and [`imopen`](../i-4/imopen.md) is the MATLAB surface.
+[`greyClosing`](greyClosing.md) is the dual, and [`imopen`](../i-5/imopen.md) is the MATLAB surface.

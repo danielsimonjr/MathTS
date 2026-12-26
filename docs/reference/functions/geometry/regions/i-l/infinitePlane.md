@@ -40,4 +40,4 @@ pl.contains([5, 7, 0]); // => true
 
 ## See Also
 
-`hyperplane`, `affineSpace`, and `affineHalfSpace`.
+[`hyperplane`](../g-h/hyperplane.md), [`affineSpace`](../a-b/affineSpace.md), and [`affineHalfSpace`](../a-b/affineHalfSpace.md).

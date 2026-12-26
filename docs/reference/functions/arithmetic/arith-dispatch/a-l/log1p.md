@@ -52,4 +52,4 @@ log1p(0); // => 0
 
 ## See Also
 
-`log`, `expm1`, `log10`, and `log2`.
+[`log`](<../../../matrix/(root)/d-l/log.md>), [`expm1`](expm1.md), [`log10`](log10.md), and [`log2`](log2.md).

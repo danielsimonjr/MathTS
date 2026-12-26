@@ -45,4 +45,4 @@ erfcinv(2); // => -Infinity
 
 ## See Also
 
-[`erfinv`](erfinv.md) inverts `erf`; [`erfcx`](erfcx.md) computes the scaled function the inversion iterates on.
+[`erfinv`](erfinv.md) inverts [`erf`](../../../functions/factories/d-h/erf.md); [`erfcx`](erfcx.md) computes the scaled function the inversion iterates on.

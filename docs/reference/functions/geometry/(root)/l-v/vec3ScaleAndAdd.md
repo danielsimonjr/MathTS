@@ -43,4 +43,4 @@ p; // => [1, 1, 4]
 
 ## See Also
 
-`vec3Add` and `vec3Scale` compose into the same arithmetic; `vec2ScaleAndAdd` is the 2-D counterpart.
+[`vec3Add`](vec3Add.md) and [`vec3Scale`](vec3Scale.md) compose into the same arithmetic; [`vec2ScaleAndAdd`](vec2ScaleAndAdd.md) is the 2-D counterpart.

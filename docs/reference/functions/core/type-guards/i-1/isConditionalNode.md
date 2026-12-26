@@ -46,4 +46,4 @@ isConditionalNode(true); // => false
 
 ## See Also
 
-`isNode`, `isOperatorNode`, and `isRelationalNode`.
+[`isNode`](isNode.md), [`isOperatorNode`](isOperatorNode.md), and [`isRelationalNode`](../i-2/isRelationalNode.md).

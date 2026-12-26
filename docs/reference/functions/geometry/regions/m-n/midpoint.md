@@ -34,4 +34,4 @@ midpoint([0, 0], [2, 2]); // => [1, 1]
 
 ## See Also
 
-`perpendicularBisector`, `nearestFunction`, and `hyperplane`.
+[`perpendicularBisector`](../o-p/perpendicularBisector.md), [`nearestFunction`](nearestFunction.md), and [`hyperplane`](../g-h/hyperplane.md).

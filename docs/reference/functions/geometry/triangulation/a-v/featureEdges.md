@@ -65,4 +65,4 @@ Both coplanar faces share a 0° dihedral angle; no edge is sharp at the default 
 
 ## See Also
 
-`faceNormal` supplies the normals the filter compares; `freeBoundary` returns open boundary edges.
+[`faceNormal`](faceNormal.md) supplies the normals the filter compares; [`freeBoundary`](freeBoundary.md) returns open boundary edges.

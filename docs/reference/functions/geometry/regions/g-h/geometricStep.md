@@ -51,4 +51,4 @@ st.apply().points.b; // => [1, 0]
 
 ## See Also
 
-`GeometricScene`, `geometricSolveValues`, and `geometricTest`.
+[`GeometricScene`](GeometricScene.md), [`geometricSolveValues`](geometricSolveValues.md), and [`geometricTest`](geometricTest.md).

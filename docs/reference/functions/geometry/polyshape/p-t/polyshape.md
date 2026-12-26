@@ -63,4 +63,4 @@ The `NaN` separator starts a second ring; the inner CW hole subtracts from the a
 
 ## See Also
 
-`nsidedpoly` builds regular polygons; `addboundary` appends rings; `inpolygon` and `isinterior` test points against the surface.
+[`nsidedpoly`](../a-o/nsidedpoly.md) builds regular polygons; [`addboundary`](../a-o/addboundary.md) appends rings; [`inpolygon`](../a-o/inpolygon.md) and [`isinterior`](../a-o/isinterior-2.md) test points against the surface.

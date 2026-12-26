@@ -58,4 +58,4 @@ hp.contains([5, -1]); // => false
 
 ## See Also
 
-`affineHalfSpace`, `hyperplane`, and `infinitePlane`.
+[`affineHalfSpace`](../a-b/affineHalfSpace.md), [`hyperplane`](hyperplane.md), and [`infinitePlane`](../i-l/infinitePlane.md).

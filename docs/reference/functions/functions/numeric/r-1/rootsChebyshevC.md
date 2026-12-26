@@ -35,4 +35,4 @@ rootsChebyshevC(3, 0.5).nodes; // => [-1.7320508075688772, 0, 1.7320508075688772
 
 ## See Also
 
-`rootsChebyshevT` is the classic first-kind rule, and `rootsJacobi` the general asymmetry.
+[`rootsChebyshevT`](rootsChebyshevT.md) is the classic first-kind rule, and [`rootsJacobi`](rootsJacobi.md) the general asymmetry.

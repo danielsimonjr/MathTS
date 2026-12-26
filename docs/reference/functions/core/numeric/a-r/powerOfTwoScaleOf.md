@@ -41,4 +41,4 @@ powerOfTwoScaleOf([1, NaN]); // => 1
 
 ## See Also
 
-[`divideByScale`](divideByScale.md) applies the scale, and `powerOfTwoBelow` is the single-number form.
+[`divideByScale`](divideByScale.md) applies the scale, and [`powerOfTwoBelow`](powerOfTwoBelow.md) is the single-number form.

@@ -38,4 +38,4 @@ unit('m').toString(); // => "m"
 
 ## See Also
 
-[`splitUnit`](../s-t/splitUnit.md) divides one unit across parts, and `unit` conversions (`to`, `in`) live in the unit registry.
+[`splitUnit`](../s-t/splitUnit.md) divides one unit across parts, and [`unit`](unit.md) conversions ([`to`](../../typed/t-1/to.md), `in`) live in the unit registry.

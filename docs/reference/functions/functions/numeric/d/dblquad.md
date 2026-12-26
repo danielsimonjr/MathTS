@@ -57,4 +57,4 @@ dblquad(
 
 ## See Also
 
-[`cubature`](../c-2/cubature.md) subdivides the box directly, `tplquad` adds a third level, and [`integral2`](../i/integral2.md) is the MATLAB-shaped 2-D form.
+[`cubature`](../c-2/cubature.md) subdivides the box directly, [`tplquad`](../t-w/tplquad.md) adds a third level, and [`integral2`](../i/integral2.md) is the MATLAB-shaped 2-D form.

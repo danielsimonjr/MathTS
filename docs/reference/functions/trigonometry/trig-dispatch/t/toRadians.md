@@ -48,4 +48,4 @@ toRadians(180) === Math.PI; // => true
 
 ## See Also
 
-`toDegrees` for the inverse conversion.
+[`toDegrees`](toDegrees.md) for the inverse conversion.

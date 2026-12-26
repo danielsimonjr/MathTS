@@ -15,7 +15,7 @@ imcomplement(image: number, options?: ImageArithmeticOptions): number
 imcomplement(image: NDImage, options?: ImageArithmeticOptions): NDImage
 ```
 
-**See Also:** [`imabsdiff`](../i-1/imabsdiff.md) · [`imadd`](../i-1/imadd.md) · [`imapplymatrix`](imapplymatrix.md) · [`imdivide`](imdivide.md) · [`imlincomb`](../i-4/imlincomb.md) · [`immultiply`](../i-4/immultiply.md) · [`imsubtract`](../i-5/imsubtract.md) · [`intlut`](../i-5/intlut.md)
+**See Also:** [`imabsdiff`](../i-1/imabsdiff.md) · [`imadd`](../i-1/imadd.md) · [`imapplymatrix`](imapplymatrix.md) · [`imdivide`](../i-4/imdivide.md) · [`imlincomb`](../i-4/imlincomb.md) · [`immultiply`](../i-4/immultiply.md) · [`imsubtract`](../i-5/imsubtract.md) · [`intlut`](../i-5/intlut.md)
 <!-- END GENERATED -->
 
 Intensity complement of an image (MATLAB `imcomplement`).

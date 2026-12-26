@@ -39,4 +39,4 @@ tf.apply([1, 1]); // => [3, 1]
 
 ## See Also
 
-`transformationMatrix`, `linearFractionalTransform`, and `geometricTransformation`.
+[`transformationMatrix`](transformationMatrix.md), [`linearFractionalTransform`](../i-l/linearFractionalTransform.md), and [`geometricTransformation`](../g-h/geometricTransformation.md).

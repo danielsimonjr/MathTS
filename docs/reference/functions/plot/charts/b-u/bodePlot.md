@@ -43,4 +43,4 @@ bodePlot(tf([1], [1, 1, 0]), { plotLayout: 'magnitude' }).includes('Magnitude (d
 
 ## See Also
 
-[`nyquistPlot`](nyquistPlot.md) and [`nicholsPlot`](nicholsPlot.md) plot the same frequency response in the complex plane, [`poleZeroPlot`](poleZeroPlot.md) places the poles and zeros, and `tf` builds the transfer-function models this plot takes.
+[`nyquistPlot`](nyquistPlot.md) and [`nicholsPlot`](nicholsPlot.md) plot the same frequency response in the complex plane, [`poleZeroPlot`](poleZeroPlot.md) places the poles and zeros, and [`tf`](../../../functions/control/t-z/tf.md) builds the transfer-function models this plot takes.

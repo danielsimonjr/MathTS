@@ -34,4 +34,4 @@ readCsv('t,"x, m"\n0,1.5\n1,2'); // => [['t', 'x, m'], [0, 1.5], [1, 2]]
 
 ## See Also
 
-`writeCsv`, `readPrn`, and `writePrn`.
+[`writeCsv`](writeCsv.md), [`readPrn`](readPrn.md), and [`writePrn`](writePrn.md).

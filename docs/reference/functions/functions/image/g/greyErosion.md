@@ -36,4 +36,4 @@ greyErosion([3, 1, 4, 1, 5], { size: 3, mode: 'constant', cval: 9 }); // => [1,1
 
 ## See Also
 
-[`greyDilation`](greyDilation.md) is the paired maximum, and [`imerode`](../i-3/imerode.md) is the MATLAB surface.
+[`greyDilation`](greyDilation.md) is the paired maximum, and [`imerode`](../i-4/imerode.md) is the MATLAB surface.

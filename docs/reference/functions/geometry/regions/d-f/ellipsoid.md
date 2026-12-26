@@ -41,4 +41,4 @@ ellipsoid([0, 0, 0], [1, 1, 1]).contains([0.9, 0, 0]); // => true
 
 ## See Also
 
-`Ball`, `sphere`, and `ellipsoid`-based sampling (`regionFit`).
+[`Ball`](../a-b/Ball.md), [`sphere`](../s/sphere.md), and [`ellipsoid`](ellipsoid.md)-based sampling ([`regionFit`](../r-1/regionFit.md)).

@@ -47,4 +47,4 @@ matmul(new Float64Array([1, 2, 3, 4]), 2, 2, new Float64Array([1, 0, 0, 1]), 2).
 
 ## See Also
 
-`multiply`, `dot`, `transpose`, and `outer`.
+[`multiply`](multiply.md), [`dot`](../a-l/dot.md), [`transpose`](../t-v/transpose.md), and [`outer`](outer.md).

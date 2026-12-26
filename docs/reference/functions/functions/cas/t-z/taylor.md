@@ -40,4 +40,4 @@ taylor('exp(x)', 'x', 0, 4, { exact: true }); // => '1 + x + x^2/2 + x^3/6 + x^4
 
 ## See Also
 
-`series`, [`multivariateTaylor`](../m/multivariateTaylor.md), [`Series`](../s-1/Series.md)
+[`series`](../s-1/series-2.md), [`multivariateTaylor`](../m/multivariateTaylor.md), [`Series`](../s-1/Series.md)

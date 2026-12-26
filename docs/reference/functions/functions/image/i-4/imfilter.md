@@ -96,4 +96,4 @@ imfilter(
 
 ## See Also
 
-[`ndConvolve`](../n-q/ndConvolve.md) is the SciPy-style surface with `mode`/`origin`, and [`imboxfilt`](../i-3/imboxfilt.md) is the fast box special case.
+[`ndConvolve`](../n-q/ndConvolve.md) is the SciPy-style surface with [`mode`](../../../statistics/api-bindings/b-s/mode.md)/`origin`, and [`imboxfilt`](../i-3/imboxfilt.md) is the fast box special case.

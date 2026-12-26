@@ -30,10 +30,9 @@ Parallel Euclidean distance between two vectors, or of two 2-D points.
 
 ### Basic Examples
 
-In a caller that awaits the promise:
-
 ```ts
-// const d = await parallelStatDistance([0, 0], [3, 4]);
+const d = await parallelStatDistance([0, 0], [3, 4]);
+d; // => 5
 ```
 
 The distance of that pair is 5.

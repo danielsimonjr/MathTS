@@ -42,4 +42,4 @@ kochCurve(2).length - kochCurve(1).length; // => 12
 
 ## See Also
 
-`hilbertCurve`, `sierpinskiCurve`, and `findCurvePath`.
+[`hilbertCurve`](../g-h/hilbertCurve.md), [`sierpinskiCurve`](../s/sierpinskiCurve.md), and [`findCurvePath`](../d-f/findCurvePath.md).

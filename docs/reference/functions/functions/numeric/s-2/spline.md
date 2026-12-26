@@ -39,4 +39,4 @@ ppval(spline([0, 1, 2, 3], [0, 1, 4, 9]), 0.5); // => 0.25
 
 ## See Also
 
-`csapi` and `csape` vary the end conditions, [`ppval`](../p/ppval.md) evaluates, and `makima` keeps shape instead.
+[`csapi`](../c-1/csapi.md) and [`csape`](../c-1/csape.md) vary the end conditions, [`ppval`](../p/ppval.md) evaluates, and [`makima`](../m/makima.md) keeps shape instead.

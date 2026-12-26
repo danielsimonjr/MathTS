@@ -50,4 +50,4 @@ Circle([0, 0], 2).signedDistance([1, 1]); // => 0.5857864376269049
 
 ## See Also
 
-`Disk`, `Ball`, and `circleThrough`.
+[`Disk`](../d-f/Disk.md), [`Ball`](../a-b/Ball.md), and [`circleThrough`](circleThrough.md).

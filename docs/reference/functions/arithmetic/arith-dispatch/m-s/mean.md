@@ -61,4 +61,4 @@ mean([1, 2, 3], 'omitnan'); // => 2
 
 ## See Also
 
-`sum`, `median`, `variance`, and `std`.
+[`sum`](sum.md), [`median`](../../../statistics/api-bindings/b-s/median.md), [`variance`](../t-v/variance.md), and [`std`](std.md).

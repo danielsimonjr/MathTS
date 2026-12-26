@@ -55,4 +55,4 @@ mod(8, -3); // => -1
 
 ## See Also
 
-`fmod`, `rem`, `floorDivide`, and `quotient`.
+[`fmod`](../../ufuncs/f-n/fmod.md), [`rem`](../../ufuncs/p-s/rem.md), [`floorDivide`](../a-l/floorDivide.md), and [`quotient`](../../ufuncs/p-s/quotient.md).

@@ -39,4 +39,4 @@ idwt(r.approx, r.detail, 'haar'); // => [1, 2, 3, 4]
 
 ## See Also
 
-`dwt` is the forward transform, [`wavedec`](../w-y/wavedec.md) runs several levels, and [`waverec`](../w-y/waverec.md) reconstructs its bands.
+[`dwt`](../../typed/d-2/dwt.md) is the forward transform, [`wavedec`](../w-y/wavedec.md) runs several levels, and [`waverec`](../w-y/waverec.md) reconstructs its bands.

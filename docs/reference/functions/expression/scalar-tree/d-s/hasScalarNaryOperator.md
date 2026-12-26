@@ -35,4 +35,4 @@ hasScalarNaryOperator('max'); // => false
 
 ## See Also
 
-`getScalarNaryOperator`, `hasScalarBinaryOperator`, and `hasScalarUnaryOperator`.
+[`getScalarNaryOperator`](getScalarNaryOperator.md), [`hasScalarBinaryOperator`](hasScalarBinaryOperator.md), and [`hasScalarUnaryOperator`](hasScalarUnaryOperator.md).

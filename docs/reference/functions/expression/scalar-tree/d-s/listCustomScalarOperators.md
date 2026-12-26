@@ -35,4 +35,4 @@ removeScalarOperator('twice_w3d'); // => true
 
 ## See Also
 
-`defineScalarOperator`, `removeScalarOperator`, and `isCustomScalarOperator`.
+[`defineScalarOperator`](defineScalarOperator.md), [`removeScalarOperator`](removeScalarOperator.md), and [`isCustomScalarOperator`](isCustomScalarOperator.md).

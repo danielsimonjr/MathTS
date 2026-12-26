@@ -47,4 +47,4 @@ The half-circle's length is `π` to the numeric method's accuracy.
 
 ## See Also
 
-`curvature` measures the shape of the same curve; `polygonPerimeter` (shapes) is the polyline path length.
+[`curvature`](curvature.md) measures the shape of the same curve; [`polygonPerimeter`](../../shapes/p-x/polygonPerimeter.md) (shapes) is the polyline path length.

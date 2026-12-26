@@ -51,4 +51,4 @@ bitwiseCount(-255n); // => 8
 
 ## See Also
 
-`bitget`, `bitset`, and `packbits`.
+[`bitget`](bitget.md), [`bitset`](bitset.md), and [`packbits`](../p-s/packbits.md).

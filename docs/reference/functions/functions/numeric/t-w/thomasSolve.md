@@ -38,4 +38,4 @@ thomasSolve([-1, -1], [2, 2, 2], [-1, -1], [1, 0, 1]); // => [0.9999999999999999
 
 ## See Also
 
-`solveBanded` pivots, and `splder`-style banded fits are built on the same elimination.
+[`solveBanded`](../s-2/solveBanded.md) pivots, and [`splder`](../s-2/splder.md)-style banded fits are built on the same elimination.

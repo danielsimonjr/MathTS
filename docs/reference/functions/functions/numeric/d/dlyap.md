@@ -46,4 +46,4 @@ dlyap(
 
 ## See Also
 
-`dare` and `icare` carry the Riccati terms, and `lyap` of the core package solves the continuous equation.
+[`dare`](dare.md) and [`icare`](../../control/i-k/icare.md) carry the Riccati terms, and [`lyap`](../../factories/i-l/lyap.md) of the core package solves the continuous equation.

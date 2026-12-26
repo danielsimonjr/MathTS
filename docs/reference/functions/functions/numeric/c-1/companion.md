@@ -46,4 +46,4 @@ companion([1, 0, -2]).reduce((s, row, i) => s + row[i], 0); // => 0
 
 ## See Also
 
-`rootsLegendre` and the orthogonal-polynomial family return roots directly, and `eig` of the matrix package computes this matrix's eigenvalues.
+[`rootsLegendre`](../r-1/rootsLegendre.md) and the orthogonal-polynomial family return roots directly, and [`eig`](../../../matrix/operations/e/eig.md) of the matrix package computes this matrix's eigenvalues.

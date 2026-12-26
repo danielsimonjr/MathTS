@@ -37,7 +37,7 @@ Gauss-Legendre quadrature with optional worker fan-out.
 ### Basic Examples
 
 ```ts
-// `await parallelGaussQuad((x) => Math.sin(x), 0, Math.PI, 64, 5, { workerCount: 4 })` gives about 2.
+await parallelGaussQuad((x) => x * x, 0, 3); // => 9
 ```
 
 ## See Also

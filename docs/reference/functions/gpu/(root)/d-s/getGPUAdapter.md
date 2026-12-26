@@ -37,8 +37,8 @@ Requests the WebGPU adapter directly.
 ### Basic Examples
 
 ```ts
-// const adapter = await getGPUAdapter();
-// adapter is null in Node, where no navigator.gpu surface exists
+const adapter = await getGPUAdapter();
+adapter === null || typeof adapter.requestDevice === 'function'; // => true
 ```
 
 ## See Also

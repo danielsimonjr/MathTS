@@ -46,4 +46,4 @@ kdTreeRadius(
 
 ## See Also
 
-`kdTreeKNN` selects by count; `nearestNeighbor` (shapes) is the single-nearest wrapper.
+[`kdTreeKNN`](kdTreeKNN.md) selects by count; [`nearestNeighbor`](../../shapes/a-n/nearestNeighbor.md) (shapes) is the single-nearest wrapper.

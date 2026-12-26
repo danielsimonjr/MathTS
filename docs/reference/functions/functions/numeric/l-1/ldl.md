@@ -42,4 +42,4 @@ ldl([
 
 ## See Also
 
-`cholesky` of the matrix package is the positive-definite square-root variant, and `lu` carries the general pivots.
+[`cholesky`](../../../matrix/bridge/c/cholesky.md) of the matrix package is the positive-definite square-root variant, and [`lu`](../../cas/j-l/lu.md) carries the general pivots.

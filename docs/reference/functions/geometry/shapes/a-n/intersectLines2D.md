@@ -53,4 +53,4 @@ intersectLines2D([0, 0], [1, 0], [0, 1], [2, 0]); // => null
 
 ## See Also
 
-`intersectSegments2D` clips to both segments; `segmentSegmentClosest` (intersections) handles the 3-D case.
+[`intersectSegments2D`](intersectSegments2D.md) clips to both segments; [`segmentSegmentClosest`](../../intersections/f-s/segmentSegmentClosest.md) (intersections) handles the 3-D case.

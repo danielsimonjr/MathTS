@@ -32,10 +32,9 @@ Parallel variance with Welford accumulation; unbiased by default.
 
 ### Basic Examples
 
-In a caller that awaits the promise:
-
 ```ts
-// const variance = await parallelStatVariance([1, 2, 3, 4]);
+const variance = await parallelStatVariance([1, 2, 3, 4]);
+variance; // => 1.6666666666666667
 ```
 
 The default gives the sample variance 1.6666666666666667 of that sample; `{ normalization: 'biased' }` would give the population one.

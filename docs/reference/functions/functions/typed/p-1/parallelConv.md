@@ -33,7 +33,7 @@ Parallel 1-D convolution by the convolution theorem: `conv(x, h) = IFFT(FFT(x) *
 ### Basic Examples
 
 ```ts
-// `await parallelConv(Float64Array.of(1, 2), Float64Array.of(1, 1))` gives [1, 3, 2].
+Array.from(await parallelConv(Float64Array.of(1, 2), Float64Array.of(1, 1))); // => [1, 3, 2]
 ```
 
 ## See Also

@@ -36,4 +36,4 @@ interpft([1, 2, 3, 4], 6); // => [1, 1.3839745962155616, 2.3839745962155607, 3, 
 
 ## See Also
 
-The trigonometric interpolation behind it is the FFT in the `signal` domain, and `interp1` handles non-periodic samples.
+The trigonometric interpolation behind it is the FFT in the `signal` domain, and [`interp1`](interp1.md) handles non-periodic samples.

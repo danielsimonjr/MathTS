@@ -39,4 +39,4 @@ The returned `−q` form encodes the same 90° rotation as the positive quaterni
 
 ## See Also
 
-`mat4Decompose` uses the same branch logic over 4x4; `quaternionToRotationMatrix` (transforms) is the inverse conversion.
+[`mat4Decompose`](mat4Decompose.md) uses the same branch logic over 4x4; [`quaternionToRotationMatrix`](../q-t/quaternionToRotationMatrix.md) (transforms) is the inverse conversion.

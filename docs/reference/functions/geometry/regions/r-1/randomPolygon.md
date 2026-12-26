@@ -34,4 +34,4 @@ randomPolygon(3, { seed: 1 }).vertices.length; // => 3
 
 ## See Also
 
-`randomPolyhedron`, `RandomPoint`, and `Polygon`.
+[`randomPolyhedron`](randomPolyhedron.md), [`RandomPoint`](RandomPoint.md), and [`Polygon`](../o-p/Polygon.md).

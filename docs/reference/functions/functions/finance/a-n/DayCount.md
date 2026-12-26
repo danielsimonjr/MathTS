@@ -42,4 +42,4 @@ DayCount('2024-01-01', '2024-07-01'); // => 182
 
 ## See Also
 
-`BusinessDayQ`.
+[`BusinessDayQ`](BusinessDayQ.md).

@@ -35,4 +35,4 @@ parseFeetInches('4.5"').toString(); // => '4.5 in'
 
 ## See Also
 
-`formatFeetInches`, `parseClockTime`, and `formatDMS`.
+[`formatFeetInches`](formatFeetInches.md), [`parseClockTime`](parseClockTime.md), and [`formatDMS`](formatDMS.md).

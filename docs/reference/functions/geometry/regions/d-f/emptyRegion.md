@@ -35,4 +35,4 @@ emptyRegion(2).contains([0, 0]); // => false
 
 ## See Also
 
-`fullRegion`, `RegionUnion`, and `regionQ`.
+[`fullRegion`](fullRegion.md), [`RegionUnion`](../r-1/RegionUnion.md), and [`regionQ`](../r-2/regionQ.md).

@@ -40,4 +40,4 @@ unitImpulse(4, 'mid'); // => [0, 0, 1, 0]
 
 ## See Also
 
-[`lcorr`](../l/lcorr.md) of a signal with `unitImpulse` returns the signal itself.
+[`lcorr`](../l/lcorr.md) of a signal with [`unitImpulse`](unitImpulse.md) returns the signal itself.

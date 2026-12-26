@@ -35,4 +35,4 @@ pointOnSegment2D(2, 0.5, 0, 0, 4, 0); // => false
 
 ## See Also
 
-`pointToSegmentDist2D` measures the distance the test thresholds; `pointInRingsStatus` lifts the test to polygon rings.
+[`pointToSegmentDist2D`](pointToSegmentDist2D.md) measures the distance the test thresholds; [`pointInRingsStatus`](pointInRingsStatus.md) lifts the test to polygon rings.

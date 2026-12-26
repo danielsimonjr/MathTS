@@ -47,4 +47,4 @@ rot; // => [1, 0, 0, 0]
 
 ## See Also
 
-`mat4Compose` is the inverse operation; `mat3ToQuat` extracts only the quaternion from a 3x3.
+[`mat4Compose`](mat4Compose.md) is the inverse operation; [`mat3ToQuat`](mat3ToQuat.md) extracts only the quaternion from a 3x3.

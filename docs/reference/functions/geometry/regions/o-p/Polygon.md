@@ -52,4 +52,4 @@ Polygon([
 
 ## See Also
 
-`RegularPolygon`, `Triangle`, and `simplePolygonQ`.
+[`RegularPolygon`](../r-1/RegularPolygon.md), [`Triangle`](../t-y/Triangle.md), and [`simplePolygonQ`](../s/simplePolygonQ.md).

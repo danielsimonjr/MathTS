@@ -39,4 +39,4 @@ odeJacobian((t, y) => [
 
 ## See Also
 
-`odeMassMatrix` is the mass-matrix twin, and `ode15i`/`BDF` solvers consume the result.
+[`odeMassMatrix`](odeMassMatrix.md) is the mass-matrix twin, and [`ode15i`](ode15i.md)/`BDF` solvers consume the result.

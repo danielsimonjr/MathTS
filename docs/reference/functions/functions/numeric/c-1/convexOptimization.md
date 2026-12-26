@@ -40,4 +40,4 @@ Math.log(2) / 3; // => 0.23104906018664842
 
 ## See Also
 
-[`conicOptimization`](conicOptimization.md) handles cone regions, [`fmincon`](../f-1/fmincon.md) general smoothly constrained programs, and `fminunc` solves unconstrained problems.
+[`conicOptimization`](conicOptimization.md) handles cone regions, [`fmincon`](../f-2/fmincon.md) general smoothly constrained programs, and [`fminunc`](../f-2/fminunc.md) solves unconstrained problems.

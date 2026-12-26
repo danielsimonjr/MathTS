@@ -43,4 +43,4 @@ dmsList('40:30:0'); // => [40, 30, 0]
 
 ## See Also
 
-`fromDMS` for the inverse conversion.
+[`fromDMS`](fromDMS.md) for the inverse conversion.

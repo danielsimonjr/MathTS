@@ -14,7 +14,7 @@
 imageDilate(M: Image2D, element: Image2D, options?: ImageMorphOptions): number[][]
 ```
 
-**See Also:** [`grayClose`](../g/grayClose.md) · [`grayDilate`](../g/grayDilate.md) · [`grayErode`](../g/grayErode.md) · [`grayOpen`](../g/grayOpen.md) · [`imageClose`](imageClose.md) · [`imageErode`](../i-2/imageErode.md) · [`imageOpen`](../i-2/imageOpen.md) · [`imageSkeleton`](../i-2/imageSkeleton.md)
+**See Also:** [`grayClose`](../g/grayClose.md) · [`grayDilate`](../g/grayDilate.md) · [`grayErode`](../g/grayErode.md) · [`grayOpen`](../g/grayOpen.md) · [`imageClose`](imageClose.md) · [`imageErode`](../i-2/imageErode.md) · [`imageOpen`](../i-2/imageOpen.md) · [`imageSkeleton`](../i-3/imageSkeleton.md)
 <!-- END GENERATED -->
 
 Dilates a binary image (Mathcad `dilate`): stamps the structuring element, origin at its centre, on every foreground pixel.
@@ -45,4 +45,4 @@ imageDilate(
 
 ## See Also
 
-[`imageErode`](../i-2/imageErode.md) is the paired erosion, and [`imdilate`](../i-3/imdilate.md) is the N-D MATLAB surface.
+[`imageErode`](../i-2/imageErode.md) is the paired erosion, and [`imdilate`](../i-4/imdilate.md) is the N-D MATLAB surface.

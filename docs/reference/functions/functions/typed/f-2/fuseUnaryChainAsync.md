@@ -33,7 +33,8 @@ Async sibling of `fuseUnaryChain` that may run the chain on the GPU.
 ### Basic Examples
 
 ```ts
-// `await fuseUnaryChainAsync(['sin', 'exp'], xs)` equals fuseUnaryChain(['sin', 'exp'], xs).
+const result = await fuseUnaryChainAsync(['sin', 'exp'], Float64Array.of(0));
+Array.from(result); // => [1]
 ```
 
 ## See Also

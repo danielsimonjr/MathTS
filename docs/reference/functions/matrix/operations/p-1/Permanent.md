@@ -40,4 +40,4 @@ Permanent([
 
 ## See Also
 
-[`permanent`](permanent-2.md) is the lower-case spelling, and `det` swaps the sign pattern.
+[`permanent`](permanent-2.md) is the lower-case spelling, and [`det`](../../../functions/factories/d-h/det.md) swaps the sign pattern.

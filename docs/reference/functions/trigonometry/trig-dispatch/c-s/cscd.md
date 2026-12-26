@@ -48,4 +48,4 @@ cscd(0); // => Infinity
 
 ## See Also
 
-`sind`, `secd`, and the radian-based `csc`.
+[`sind`](sind.md), [`secd`](secd.md), and the radian-based [`csc`](csc.md).

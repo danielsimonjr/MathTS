@@ -35,4 +35,4 @@ hilbertCurve(1); // => [[0, 0], [0, 1], [1, 1], [1, 0]]
 
 ## See Also
 
-`peanoCurve`, `kochCurve`, and `findCurvePath`.
+[`peanoCurve`](../o-p/peanoCurve.md), [`kochCurve`](../i-l/kochCurve.md), and [`findCurvePath`](../d-f/findCurvePath.md).

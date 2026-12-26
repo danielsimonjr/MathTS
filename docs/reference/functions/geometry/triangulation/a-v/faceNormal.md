@@ -46,4 +46,4 @@ The face in the xy-plane with counter-clockwise vertices faces `+z`.
 
 ## See Also
 
-`vertexNormal` averages incident faces per vertex; `featureEdges` compares face normals across shared edges.
+[`vertexNormal`](vertexNormal.md) averages incident faces per vertex; [`featureEdges`](featureEdges.md) compares face normals across shared edges.

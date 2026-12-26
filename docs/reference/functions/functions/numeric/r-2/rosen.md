@@ -35,4 +35,4 @@ rosen([1, 2]); // => 100
 
 ## See Also
 
-`rosenDer` and `rosenHess` give its derivatives, and the line-search solvers chase this valley in their test suites.
+[`rosenDer`](rosenDer.md) and [`rosenHess`](rosenHess.md) give its derivatives, and the line-search solvers chase this valley in their test suites.

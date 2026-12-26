@@ -15,7 +15,7 @@ localtonemap(hdr: Image2D, options?: LocaltonemapOptions): Image2D
 localtonemap(hdr: Image3D, options?: LocaltonemapOptions): Image3D
 ```
 
-**See Also:** [`imlocalbrighten`](../i-4/imlocalbrighten.md) · [`imreducehaze`](../i-4/imreducehaze.md) · [`localcontrast`](localcontrast.md) · [`locallapfilt`](locallapfilt.md)
+**See Also:** [`imlocalbrighten`](../i-4/imlocalbrighten.md) · [`imreducehaze`](../i-5/imreducehaze.md) · [`localcontrast`](localcontrast.md) · [`locallapfilt`](locallapfilt.md)
 <!-- END GENERATED -->
 
 Local HDR tone mapping to an LDR `[0, 1]` image, color-preserving (MATLAB `localtonemap`).

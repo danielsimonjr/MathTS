@@ -49,4 +49,4 @@ The closest vertex to `[1.9, 0.9]` is vertex 2 at `[1, 1]`.
 
 ## See Also
 
-`pointLocation` checks enclosure; `nearestNeighbor` (shapes) is the free point-set form.
+[`pointLocation`](pointLocation.md) checks enclosure; [`nearestNeighbor`](../../shapes/a-n/nearestNeighbor.md) (shapes) is the free point-set form.

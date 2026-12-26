@@ -34,4 +34,4 @@ polyhedronGenus(Icosahedron()); // => 0
 
 ## See Also
 
-`eulerCharacteristic`, `simplePolyhedronQ`, and `torus`.
+[`eulerCharacteristic`](../d-f/eulerCharacteristic.md), [`simplePolyhedronQ`](../s/simplePolyhedronQ.md), and [`torus`](../t-y/torus.md).

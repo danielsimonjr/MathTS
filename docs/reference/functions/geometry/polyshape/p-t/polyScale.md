@@ -56,4 +56,4 @@ Scaling about `[4, 0]` keeps that point fixed.
 
 ## See Also
 
-`translate` and `polyRotate` are the other Euclidean edits; `ScalingTransform` (transforms) is the affine object form.
+[`translate`](translate.md) and [`polyRotate`](polyRotate.md) are the other Euclidean edits; [`ScalingTransform`](../../transforms/q-t/ScalingTransform.md) (transforms) is the affine object form.

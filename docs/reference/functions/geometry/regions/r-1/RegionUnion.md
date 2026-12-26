@@ -51,4 +51,4 @@ u.contains([0.2, 0]); // => true
 
 ## See Also
 
-`RegionDifference`, `BooleanRegion`, and `regionDisjoint`.
+[`RegionDifference`](RegionDifference.md), [`BooleanRegion`](../a-b/BooleanRegion.md), and [`regionDisjoint`](regionDisjoint.md).

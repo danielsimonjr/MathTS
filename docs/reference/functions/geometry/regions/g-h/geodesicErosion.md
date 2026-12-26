@@ -37,4 +37,4 @@ geodesicErosion([1, 1], [0, 1]); // => [1, 1]
 
 ## See Also
 
-`geodesicDilation`, `geodesicClosing`, and `distanceTransform`.
+[`geodesicDilation`](geodesicDilation.md), [`geodesicClosing`](geodesicClosing.md), and [`distanceTransform`](../d-f/distanceTransform.md).

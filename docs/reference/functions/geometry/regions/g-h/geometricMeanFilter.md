@@ -36,4 +36,4 @@ geometricMeanFilter([1, 4, 9]); // => [2, 3.3019272488946263, 6]
 
 ## See Also
 
-`geodesicOpening`, `geodesicClosing`, and `distanceTransform`.
+[`geodesicOpening`](geodesicOpening.md), [`geodesicClosing`](geodesicClosing.md), and [`distanceTransform`](../d-f/distanceTransform.md).

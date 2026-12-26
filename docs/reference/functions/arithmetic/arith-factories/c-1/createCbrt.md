@@ -77,4 +77,4 @@ cbrt(1); // => 1
 
 ## See Also
 
-`cbrt`, `createCube`, `createSqrt`, and `createNthRoot`.
+[`cbrt`](../../arith-dispatch/a-l/cbrt.md), [`createCube`](createCube.md), [`createSqrt`](createSqrt.md), and [`createNthRoot`](createNthRoot.md).

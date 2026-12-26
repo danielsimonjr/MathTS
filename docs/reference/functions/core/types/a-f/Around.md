@@ -45,4 +45,4 @@ String(Around(10, [0.2, 0.3])); // => "(10 +0.3/-0.2)"
 
 ## See Also
 
-`AroundReplace`, `MeanAround`, `VectorAround`, and `isAround`.
+[`AroundReplace`](AroundReplace.md), [`MeanAround`](../g-m/MeanAround.md), [`VectorAround`](../s-v/VectorAround.md), and [`isAround`](../g-m/isAround.md).

@@ -43,4 +43,4 @@ nnls(
 
 ## See Also
 
-`lsqBounded` adds upper bounds, and `lsqLinear`/`lsqlin` the full constraint sets.
+[`lsqBounded`](../l-1/lsqBounded.md) adds upper bounds, and [`lsqLinear`](../l-1/lsqLinear.md)/[`lsqlin`](../l-1/lsqlin.md) the full constraint sets.

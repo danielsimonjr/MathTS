@@ -65,6 +65,7 @@ Generated index of every function in this category. See
 - [`convolveND`](c/convolveND.md)
 - [`correlate1d`](c/correlate1d.md)
 - [`correlateND`](c/correlateND.md)
+- [`currentImage`](c/currentImage.md)
 - [`curvatureFlowFilter`](c/curvatureFlowFilter.md)
 
 ## d-e
@@ -170,25 +171,28 @@ Generated index of every function in this category. See
 - [`imageApplyIndexed`](i-1/imageApplyIndexed.md)
 - [`imageAssemble`](i-1/imageAssemble.md)
 - [`imageBinarize`](i-1/imageBinarize.md)
+- [`imageCases`](i-1/imageCases.md)
 - [`imageClip`](i-1/imageClip.md)
 - [`imageClose`](i-1/imageClose.md)
 - [`imageCompose`](i-1/imageCompose.md)
+- [`imageContents`](i-1/imageContents.md)
 - [`imageCorners`](i-1/imageCorners.md)
 - [`imageCorrespondingPoints`](i-1/imageCorrespondingPoints.md)
 - [`imageCrop`](i-1/imageCrop.md)
 - [`imageDeconvolve`](i-1/imageDeconvolve.md)
 - [`imageDilate`](i-1/imageDilate.md)
 - [`imageDisplacements`](i-1/imageDisplacements.md)
-- [`imageDistance`](i-1/imageDistance.md)
-- [`imageEffect`](i-1/imageEffect.md)
 
 ## i-2
 
+- [`imageDistance`](i-2/imageDistance.md)
+- [`imageEffect`](i-2/imageEffect.md)
 - [`imageErode`](i-2/imageErode.md)
 - [`imageFeatureTrack`](i-2/imageFeatureTrack.md)
 - [`imageFilter`](i-2/imageFilter.md)
 - [`imageForestingComponents`](i-2/imageForestingComponents.md)
 - [`imageForwardTransformation`](i-2/imageForwardTransformation.md)
+- [`imageIdentify`](i-2/imageIdentify.md)
 - [`imageKeypoints`](i-2/imageKeypoints.md)
 - [`imageLines`](i-2/imageLines.md)
 - [`imageMeasurements`](i-2/imageMeasurements.md)
@@ -206,12 +210,13 @@ Generated index of every function in this category. See
 - [`imageScan`](i-2/imageScan.md)
 - [`imageSegmentationComponents`](i-2/imageSegmentationComponents.md)
 - [`imageSegmentationFilter`](i-2/imageSegmentationFilter.md)
-- [`imageSkeleton`](i-2/imageSkeleton.md)
-- [`imageStitch`](i-2/imageStitch.md)
-- [`imageSubtract`](i-2/imageSubtract.md)
 
 ## i-3
 
+- [`imageSkeleton`](i-3/imageSkeleton.md)
+- [`imageStitch`](i-3/imageStitch.md)
+- [`imageSubtract`](i-3/imageSubtract.md)
+- [`imageSynthesize`](i-3/imageSynthesize.md)
 - [`imageTake`](i-3/imageTake.md)
 - [`imageThin`](i-3/imageThin.md)
 - [`imageThreshold`](i-3/imageThreshold.md)
@@ -233,13 +238,13 @@ Generated index of every function in this category. See
 - [`imcrop3`](i-3/imcrop3.md)
 - [`imdiffuseest`](i-3/imdiffuseest.md)
 - [`imdiffusefilt`](i-3/imdiffusefilt.md)
-- [`imdilate`](i-3/imdilate.md)
-- [`imdivide`](i-3/imdivide.md)
-- [`imerode`](i-3/imerode.md)
-- [`imextendedmax`](i-3/imextendedmax.md)
 
 ## i-4
 
+- [`imdilate`](i-4/imdilate.md)
+- [`imdivide`](i-4/imdivide.md)
+- [`imerode`](i-4/imerode.md)
+- [`imextendedmax`](i-4/imextendedmax.md)
 - [`imextendedmin`](i-4/imextendedmin.md)
 - [`imfill`](i-4/imfill.md)
 - [`imfilter`](i-4/imfilter.md)
@@ -261,13 +266,13 @@ Generated index of every function in this category. See
 - [`immultiply`](i-4/immultiply.md)
 - [`imnlmfilt`](i-4/imnlmfilt.md)
 - [`imnoise`](i-4/imnoise.md)
-- [`imopen`](i-4/imopen.md)
-- [`impyramid`](i-4/impyramid.md)
-- [`imreconstruct`](i-4/imreconstruct.md)
-- [`imreducehaze`](i-4/imreducehaze.md)
 
 ## i-5
 
+- [`imopen`](i-5/imopen.md)
+- [`impyramid`](i-5/impyramid.md)
+- [`imreconstruct`](i-5/imreconstruct.md)
+- [`imreducehaze`](i-5/imreducehaze.md)
 - [`imregionalmax`](i-5/imregionalmax.md)
 - [`imregionalmin`](i-5/imregionalmin.md)
 - [`imresize`](i-5/imresize.md)

@@ -83,4 +83,4 @@ polyhedronAngle(v, f, 'solid').length; // => 4
 
 ## See Also
 
-`dihedralAngle`, `solidAngle`, and `polyhedron`.
+[`dihedralAngle`](../a-e/dihedralAngle.md), [`solidAngle`](solidAngle.md), and `polyhedron`.

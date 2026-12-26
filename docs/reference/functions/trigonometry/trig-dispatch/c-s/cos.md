@@ -64,4 +64,4 @@ cos(Math.PI / 2); // => 6.123233995736766e-17
 
 ## See Also
 
-`sin`, `tan`, `acos` for the inverse, and the degree- and pi-scaled variants `cosd` and `cospi`.
+[`sin`](sin.md), [`tan`](../t/tan.md), [`acos`](../a/acos.md) for the inverse, and the degree- and pi-scaled variants [`cosd`](cosd.md) and [`cospi`](cospi.md).

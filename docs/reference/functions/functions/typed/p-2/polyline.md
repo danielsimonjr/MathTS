@@ -33,4 +33,4 @@ polyline(3, 2); // => [3, 2]
 
 ## See Also
 
-[`legline`](../l-2/legline.md) and the family `line` functions map domains.
+[`legline`](../l-2/legline.md) and the family [`line`](../../../plot/charts/b-u/line.md) functions map domains.

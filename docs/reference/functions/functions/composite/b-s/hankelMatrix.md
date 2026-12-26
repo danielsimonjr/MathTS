@@ -34,4 +34,4 @@ hankelMatrix([1, 2, 3]); // => [[1, 2, 3], [2, 3, 0], [3, 0, 0]]
 
 ## See Also
 
-`hilbertMatrix`, `fiedlerMatrix`, and `toeplitz`.
+[`hilbertMatrix`](hilbertMatrix.md), [`fiedlerMatrix`](fiedlerMatrix.md), and [`toeplitz`](../../../matrix/operations/t-u/toeplitz.md).

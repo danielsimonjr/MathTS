@@ -36,4 +36,4 @@ optimexpr(2).size; // => [2]
 
 ## See Also
 
-`optimvar` declares variables rather than expressions, and `evaluateOptimExpr` evaluates finished trees.
+[`optimvar`](optimvar.md) declares variables rather than expressions, and [`evaluateOptimExpr`](../e/evaluateOptimExpr.md) evaluates finished trees.

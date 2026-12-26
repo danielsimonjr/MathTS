@@ -37,4 +37,4 @@ splint(0, 1, { t: [0, 0, 0, 1, 1, 1], c: [0, 0, 1], k: 2 }); // => 0.33333333333
 
 ## See Also
 
-`splantider` builds the antiderivative spline, and `fnint` is the MATLAB-named variant.
+[`splantider`](splantider.md) builds the antiderivative spline, and [`fnint`](../f-2/fnint.md) is the MATLAB-named variant.

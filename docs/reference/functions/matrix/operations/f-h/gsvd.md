@@ -48,4 +48,4 @@ r.generalizedSingularValues.length; // => 2
 
 ## See Also
 
-[`svd`](../s-2/svd.md) is the single-matrix case, and `qr` gives the other two-factor form.
+[`svd`](../s-2/svd.md) is the single-matrix case, and [`qr`](../../../functions/factories/m-r/qr.md) gives the other two-factor form.

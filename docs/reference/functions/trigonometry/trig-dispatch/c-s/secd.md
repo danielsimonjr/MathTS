@@ -48,4 +48,4 @@ secd(90); // => Infinity
 
 ## See Also
 
-`cosd`, `cscd`, and the radian-based `sec`.
+[`cosd`](cosd.md), [`cscd`](cscd.md), and the radian-based [`sec`](sec.md).

@@ -54,4 +54,4 @@ cone(
 
 ## See Also
 
-`cylinder`, `Sphere`, and `tetrahedron`.
+[`cylinder`](cylinder.md), `Sphere`, and [`tetrahedron`](../t-y/tetrahedron.md).

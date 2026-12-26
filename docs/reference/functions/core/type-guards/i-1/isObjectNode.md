@@ -46,4 +46,4 @@ isObjectNode({ a: 1 }); // => false
 
 ## See Also
 
-`isNode`, `isArrayNode`, and `isConstantNode`.
+[`isNode`](isNode.md), [`isArrayNode`](isArrayNode.md), and [`isConstantNode`](isConstantNode.md).

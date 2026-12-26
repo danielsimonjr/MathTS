@@ -64,4 +64,4 @@ crossingCount(
 
 ## See Also
 
-`crossingPolygon`, `windingCount`, and `pointInPolygon`.
+[`crossingPolygon`](crossingPolygon.md), [`windingCount`](../t-y/windingCount.md), and [`pointInPolygon`](../../shapes/p-x/pointInPolygon.md).

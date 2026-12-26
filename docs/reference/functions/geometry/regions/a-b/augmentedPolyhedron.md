@@ -35,4 +35,4 @@ augmentedPolyhedron(Icosahedron()).vertices.length; // => 32
 
 ## See Also
 
-`beveledPolyhedron`, `dualPolyhedron`, and `truncatedPolyhedron`.
+[`beveledPolyhedron`](beveledPolyhedron.md), [`dualPolyhedron`](../d-f/dualPolyhedron.md), and [`truncatedPolyhedron`](../t-y/truncatedPolyhedron.md).

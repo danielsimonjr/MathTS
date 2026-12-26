@@ -27,11 +27,16 @@ Full eigendecomposition, async wrapper (WASM path retired).
 
 ## Examples
 
-Basic Examples
+### Basic Examples
 
 ```ts
-// const result = await eigWasm(parallelMatrix([[2, 0], [0, 3]]));
-// result.values; // [{ re: 2, im: 0 }, { re: 3, im: 0 }]
+const result = await eigWasm(
+  parallelMatrix([
+    [2, 0],
+    [0, 3],
+  ])
+);
+result.values.map((v) => v.re).sort(); // => [2, 3]
 ```
 
 ## See Also

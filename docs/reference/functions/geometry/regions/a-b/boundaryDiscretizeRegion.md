@@ -37,4 +37,4 @@ meshCellCount(boundaryDiscretizeRegion(ellipsoid([0, 0, 0], [2, 1, 1]))); // => 
 
 ## See Also
 
-`discretizeRegion`, `boundaryMesh`, and `boundaryMeshRegionQ`.
+[`discretizeRegion`](../d-f/discretizeRegion.md), [`boundaryMesh`](boundaryMesh.md), and [`boundaryMeshRegionQ`](boundaryMeshRegionQ.md).

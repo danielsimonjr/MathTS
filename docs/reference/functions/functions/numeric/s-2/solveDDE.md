@@ -36,4 +36,4 @@ sol.yInterp(2.5); // => -0.3958333333333332
 
 ## See Also
 
-`ddesd` handles state-dependent delays, and `ddensd` the neutral ones.
+[`ddesd`](../d/ddesd.md) handles state-dependent delays, and [`ddensd`](../d/ddensd.md) the neutral ones.

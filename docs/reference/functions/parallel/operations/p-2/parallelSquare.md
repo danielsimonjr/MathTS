@@ -33,12 +33,9 @@ Squares every element of a `Float64Array`.
 
 ### Basic Examples
 
-The doc-test does not await promises, so this page carries no `ts` example. In a caller that awaits:
-
 ```ts
-// const s = await parallelSquare(Float64Array.from([-2, 3]));
-// Array.from(s.result)
-// expected: [4, 9]
+const s = await parallelSquare(Float64Array.from([-2, 3]));
+Array.from(s.result); // => [4, 9]
 ```
 
 ## See Also

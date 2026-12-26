@@ -24,6 +24,19 @@
         "vitest": "^5.0.5",
       },
     },
+    "algebra": {
+      "name": "@danielsimonjr/mathts-algebra",
+      "version": "0.1.0",
+      "dependencies": {
+        "@danielsimonjr/mathts-core": "^0.33.0",
+      },
+      "devDependencies": {
+        "@types/node": "^26.4.0",
+        "tsdown": "^0.23.0",
+        "typescript": "^7.0.2",
+        "vitest": "^5.0.0",
+      },
+    },
     "arithmetic": {
       "name": "@danielsimonjr/mathts-arithmetic",
       "version": "0.4.0",
@@ -128,7 +141,7 @@
       "name": "@danielsimonjr/mathts-expression",
       "version": "0.16.1",
       "dependencies": {
-        "@danielsimonjr/mathts-core": "^0.33.0",
+        "@danielsimonjr/mathts-core": "^0.33.1",
       },
       "devDependencies": {
         "@types/node": "^26.4.0",
@@ -207,6 +220,21 @@
         "vitest": "^5.0.0",
       },
     },
+    "lean": {
+      "name": "@danielsimonjr/mathts-lean",
+      "version": "0.1.0",
+      "dependencies": {
+        "@danielsimonjr/mathts-core": "^0.33.1",
+        "@danielsimonjr/mathts-expression": "^0.16.1",
+        "@danielsimonjr/mathts-functions": "^0.92.2",
+      },
+      "devDependencies": {
+        "@types/node": "^26.4.0",
+        "tsdown": "^0.23.0",
+        "typescript": "^7.0.2",
+        "vitest": "^5.0.0",
+      },
+    },
     "linalg": {
       "name": "@danielsimonjr/mathts-linalg",
       "version": "0.4.0",
@@ -225,9 +253,9 @@
       "name": "@danielsimonjr/mathts-matrix",
       "version": "0.16.1",
       "dependencies": {
-        "@danielsimonjr/mathts-core": "^0.33.0",
-        "@danielsimonjr/mathts-gpu": "^0.5.0",
-        "@danielsimonjr/mathts-parallel": "^0.14.0",
+        "@danielsimonjr/mathts-core": "^0.33.1",
+        "@danielsimonjr/mathts-gpu": "^0.5.1",
+        "@danielsimonjr/mathts-parallel": "^0.14.1",
       },
       "devDependencies": {
         "@types/node": "^26.4.0",
@@ -255,7 +283,7 @@
       "name": "@danielsimonjr/mathts-parallel",
       "version": "0.14.1",
       "dependencies": {
-        "@danielsimonjr/mathts-core": "^0.33.0",
+        "@danielsimonjr/mathts-core": "^0.33.1",
       },
       "devDependencies": {
         "@types/node": "^26.4.0",
@@ -326,10 +354,10 @@
       "version": "0.8.1",
       "dependencies": {
         "@danielsimonjr/mathts-arithmetic": "^0.4.0",
-        "@danielsimonjr/mathts-core": "^0.33.0",
+        "@danielsimonjr/mathts-core": "^0.33.1",
         "@danielsimonjr/mathts-geometry": "^0.3.0",
-        "@danielsimonjr/mathts-matrix": "^0.16.0",
-        "@danielsimonjr/mathts-parallel": "^0.14.0",
+        "@danielsimonjr/mathts-matrix": "^0.16.1",
+        "@danielsimonjr/mathts-parallel": "^0.14.1",
       },
       "devDependencies": {
         "@types/node": "^26.4.0",
@@ -356,8 +384,8 @@
       "name": "@danielsimonjr/mathts-trigonometry",
       "version": "0.3.1",
       "dependencies": {
-        "@danielsimonjr/mathts-core": "^0.33.0",
-        "@danielsimonjr/mathts-matrix": "^0.16.0",
+        "@danielsimonjr/mathts-core": "^0.33.1",
+        "@danielsimonjr/mathts-matrix": "^0.16.1",
       },
       "devDependencies": {
         "@types/node": "^26.4.0",
@@ -467,6 +495,8 @@
 
     "@clack/prompts": ["@clack/prompts@1.7.0", "", { "dependencies": { "@clack/core": "1.4.3", "fast-string-width": "^3.0.2", "fast-wrap-ansi": "^0.2.0", "sisteransi": "^1.0.5" } }, "sha512-y7/yvZ2TPAnR9+jnc00klvNNLkJiXFFrQA/hlLCcxA9a2A4zQIOimyFQ9XfwYKiGD1fb5GY8vbKIIgO8d5Tb2A=="],
 
+    "@danielsimonjr/mathts-algebra": ["@danielsimonjr/mathts-algebra@workspace:algebra"],
+
     "@danielsimonjr/mathts-arithmetic": ["@danielsimonjr/mathts-arithmetic@workspace:arithmetic"],
 
     "@danielsimonjr/mathts-ast": ["@danielsimonjr/mathts-ast@workspace:ast"],
@@ -488,6 +518,8 @@
     "@danielsimonjr/mathts-gpu": ["@danielsimonjr/mathts-gpu@workspace:gpu"],
 
     "@danielsimonjr/mathts-image": ["@danielsimonjr/mathts-image@workspace:image"],
+
+    "@danielsimonjr/mathts-lean": ["@danielsimonjr/mathts-lean@workspace:lean"],
 
     "@danielsimonjr/mathts-linalg": ["@danielsimonjr/mathts-linalg@workspace:linalg"],
 

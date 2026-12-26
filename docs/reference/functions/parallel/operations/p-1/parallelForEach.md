@@ -25,22 +25,18 @@ Runs a function over every element, for side effects only.
 
 ## Details
 
-- `parallelForEach(data, fn, options?)` returns `Promise<ParallelResult<void[]>>`: one `null` per element, because the loop runs as a map over a wrapper that discards its input.
-- The wrapper embeds the source of `fn`, so the worker path receives a self-contained source text even though `fn` closes over state; the sequential path calls the closure directly and accepts every callable.
-- A function whose source text has a free variable would throw `ReferenceError` in the worker; the inlined source text is what avoids that. Side effects happen in the worker and do not appear on the calling thread.
+- `parallelForEach(data, fn, options?)` returns `Promise<ParallelResult<void[]>>`: one `undefined` per element, because the loop runs as a map over a wrapper that discards its input.
+- Workers receive the source of `fn`, so the callback must be self-contained. Force sequential execution when the callback depends on a local variable.
 - `options` accepts `pool`, `forceParallel` and `forceSequential`.
 
 ## Examples
 
 ### Basic Examples
 
-The doc-test does not await promises, so this page carries no `ts` example.
-In a caller that awaits:
-
 ```ts
-// const done = await parallelForEach([1, 2, 3], (x) => record(x));
-// done.result
-// expected: [null, null, null]
+const seen = [];
+await parallelForEach([1, 2, 3], (x) => seen.push(x), { forceSequential: true });
+seen; // => [1, 2, 3]
 ```
 
 ## See Also

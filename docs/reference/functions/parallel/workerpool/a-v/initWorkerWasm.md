@@ -29,11 +29,9 @@ Initializes the WASM support of the worker task queue and reports the feature st
 
 ### Basic Examples
 
-In a caller that awaits the promise:
-
 ```ts
-// const features = await initWorkerWasm();
-// the object hasWASMThreads is true when WebAssembly and shared memory are both available.
+const features = await initWorkerWasm();
+features === null || typeof features.hasWASMThreads === 'boolean'; // => true
 ```
 
 ## See Also

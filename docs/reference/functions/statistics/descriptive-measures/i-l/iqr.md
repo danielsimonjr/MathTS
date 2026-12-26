@@ -48,4 +48,4 @@ iqr([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], { rng: [10, 90] }); // => 7.2
 
 ## See Also
 
-`quantileSeq`, [`describe`](../d-h/describe.md), and `std`.
+[`quantileSeq`](../../api-bindings/b-s/quantileSeq.md), [`describe`](../d-h/describe.md), and [`std`](../../../arithmetic/arith-dispatch/m-s/std.md).

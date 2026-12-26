@@ -54,4 +54,4 @@ lcm(4n, 6n); // => 12n
 
 ## See Also
 
-`gcd`, `xgcd`, `mod`, and `multiply`.
+[`gcd`](gcd.md), [`xgcd`](../../arith-factories/x/xgcd.md), [`mod`](../m-s/mod.md), and [`multiply`](../m-s/multiply.md).

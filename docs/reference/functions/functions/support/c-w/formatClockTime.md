@@ -34,4 +34,4 @@ formatClockTime(unit(1.5, 'hour')); // => '1:30:00'
 
 ## See Also
 
-`parseClockTime`, `formatDMS`, and `formatFeetInches`.
+[`parseClockTime`](parseClockTime.md), [`formatDMS`](formatDMS.md), and [`formatFeetInches`](formatFeetInches.md).

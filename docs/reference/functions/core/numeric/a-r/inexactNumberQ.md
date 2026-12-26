@@ -45,4 +45,4 @@ inexactNumberQ('1.5'); // => false
 
 ## See Also
 
-`realValuedNumberQ`, `precision`, and `isBigNumber`.
+[`realValuedNumberQ`](realValuedNumberQ.md), [`precision`](precision.md), and [`isBigNumber`](../../factory-substrate/c-r/isBigNumber.md).

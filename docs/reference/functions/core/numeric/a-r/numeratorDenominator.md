@@ -44,4 +44,4 @@ numeratorDenominator(setPrecision(0.75, 4)); // => [3n, 4n]
 
 ## See Also
 
-`realExponent`, `setPrecision`, and `numeratorDenominator` of `Fraction` values.
+[`realExponent`](realExponent.md), [`setPrecision`](../s/setPrecision.md), and [`numeratorDenominator`](numeratorDenominator.md) of `Fraction` values.

@@ -36,4 +36,4 @@ p.evaluate('x^2'); // => 9
 
 ## See Also
 
-`evaluate`, `parse`, and `compileExpr`.
+[`evaluate`](evaluate.md), [`parse`](parse.md), and [`compileExpr`](compileExpr.md).

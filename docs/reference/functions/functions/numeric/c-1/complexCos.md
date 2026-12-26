@@ -35,4 +35,4 @@ complexCos({ re: 0, im: 1 }).re; // => 1.5430806348152437
 
 ## See Also
 
-[`complexSin`](complexSin.md) is the sine kernel, `cosm` builds the matrix cosine on it, and `funm` evaluates general analytic functions of matrices.
+[`complexSin`](complexSin.md) is the sine kernel, [`cosm`](cosm.md) builds the matrix cosine on it, and [`funm`](../f-2/funm.md) evaluates general analytic functions of matrices.

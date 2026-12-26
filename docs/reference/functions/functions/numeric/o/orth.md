@@ -38,4 +38,4 @@ orth([
 
 ## See Also
 
-`svds` of the same module reads the singular values, and the matrix package's `qr` carries the factorized form.
+[`svds`](../s-3/svds.md) of the same module reads the singular values, and the matrix package's [`qr`](../../factories/m-r/qr.md) carries the factorized form.

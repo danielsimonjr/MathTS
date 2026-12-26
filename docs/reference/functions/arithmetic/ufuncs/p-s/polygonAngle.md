@@ -68,4 +68,4 @@ polygonAngle(
 
 ## See Also
 
-`planarAngle`, `polygon`, and `angleBisector`.
+[`planarAngle`](planarAngle.md), `polygon`, and [`angleBisector`](../a-e/angleBisector.md).

@@ -42,4 +42,4 @@ The samples are `1/(x + 1)`, whose continuation reads `1/5 = 0.2` at `x = 4`:
 
 ## See Also
 
-[`Thielecoeff`](Thielecoeff.md) builds the coefficients, and `barycentric_interpolate` is the polynomial route.
+[`Thielecoeff`](Thielecoeff.md) builds the coefficients, and [`barycentric_interpolate`](../b-1/barycentric_interpolate.md) is the polynomial route.

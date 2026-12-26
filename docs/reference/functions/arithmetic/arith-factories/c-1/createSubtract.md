@@ -49,4 +49,4 @@ subtract(5, 2); // => 3
 
 ## See Also
 
-`subtract`, `createAdd`, `createUnaryMinus`, and `createDivide`.
+[`subtract`](../../arith-dispatch/m-s/subtract.md), `createAdd`, [`createUnaryMinus`](../c-2/createUnaryMinus.md), and [`createDivide`](createDivide.md).

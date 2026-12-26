@@ -40,4 +40,4 @@ regionFit(
 
 ## See Also
 
-`ripleyRassonRegion`, `inscribedBall`, and `circumscribedBall`.
+[`ripleyRassonRegion`](../r-2/ripleyRassonRegion.md), [`inscribedBall`](../i-l/inscribedBall.md), and [`circumscribedBall`](../c/circumscribedBall.md).

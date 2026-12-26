@@ -33,7 +33,8 @@ Await the call before the first parallel summary of a session, and the pool
 entries exist from the first dispatch:
 
 ```ts
-initializeStatistics().then(() => terminateStatistics());
+await initializeStatistics();
+await terminateStatistics();
 ```
 
 ## See Also

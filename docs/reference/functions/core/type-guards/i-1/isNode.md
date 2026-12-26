@@ -46,4 +46,4 @@ isNode('x'); // => false
 
 ## See Also
 
-`isConstantNode`, `isOperatorNode`, and `isSymbolNode`.
+[`isConstantNode`](isConstantNode.md), [`isOperatorNode`](isOperatorNode.md), and [`isSymbolNode`](../i-2/isSymbolNode.md).

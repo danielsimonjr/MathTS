@@ -49,4 +49,4 @@ haversineFn(Math.PI) === 1; // => true
 
 ## See Also
 
-`inverseHaversine` for the inverse mapping.
+[`inverseHaversine`](inverseHaversine.md) for the inverse mapping.

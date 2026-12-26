@@ -56,4 +56,4 @@ numericalOrder(1n, 2n); // => 1
 
 ## See Also
 
-`compare`, `smaller`, and `larger`.
+[`compare`](../../arith-dispatch/a-l/compare.md), [`smaller`](../../arith-dispatch/m-s/smaller.md), and [`larger`](../../arith-dispatch/a-l/larger.md).

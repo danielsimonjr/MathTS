@@ -30,12 +30,9 @@ Computes the Euclidean (L2) norm of a `Float64Array`.
 
 ### Basic Examples
 
-The doc-test does not await promises, so this page carries no `ts` example. In a caller that awaits:
-
 ```ts
-// const n = await parallelNorm(Float64Array.from([3, 4]));
-// n.result
-// expected: 5
+const n = await parallelNorm(Float64Array.from([3, 4]));
+n.result; // => 5
 ```
 
 ## See Also

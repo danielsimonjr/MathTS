@@ -31,6 +31,7 @@ function assert(condition, message) {
 
 /** One representative call per published package, keyed by the package directory. */
 const CHECKS = {
+  algebra: (m) => assert(m.formatLaurent(m.quantumInteger(2)) === 'q + q^-1', 'quantumInteger'),
   'typed-function': (m) => {
     const typed = m.create();
     const double = typed('double', { number: (x) => x * 2 });

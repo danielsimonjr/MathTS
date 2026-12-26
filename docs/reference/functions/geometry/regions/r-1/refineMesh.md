@@ -35,4 +35,4 @@ refineMesh(boundaryDiscretizeRegion(ellipsoid([0, 0, 0], [1, 1, 1])), { maxCellM
 
 ## See Also
 
-`meshQualityGoal`, `meshRefinementFunction`, and `maxCellMeasure`.
+[`meshQualityGoal`](../m-n/meshQualityGoal.md), [`meshRefinementFunction`](../m-n/meshRefinementFunction.md), and [`maxCellMeasure`](../m-n/maxCellMeasure.md).

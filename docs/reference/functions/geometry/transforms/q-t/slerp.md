@@ -47,4 +47,4 @@ At `t = 0.5` the magnitudes blend to `3` and the direction splits the 90° arc.
 
 ## See Also
 
-`quaternionSlerp` interpolates rotations instead of directions; `haversine` measures the arc the interpolation follows.
+[`quaternionSlerp`](quaternionSlerp.md) interpolates rotations instead of directions; [`haversine`](../a-p/haversine.md) measures the arc the interpolation follows.

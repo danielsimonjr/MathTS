@@ -35,4 +35,4 @@ simulatedAnnealing((x) => (x[0] - 3) ** 2, [0], { seed: 7 }).x; // => [3.0000000
 
 ## See Also
 
-`simulannealbnd` is the MATLAB-named bounded form, and `basinhopping` hops locally instead of cooling.
+[`simulannealbnd`](../s-1/simulannealbnd.md) is the MATLAB-named bounded form, and [`basinhopping`](../b-1/basinhopping.md) hops locally instead of cooling.

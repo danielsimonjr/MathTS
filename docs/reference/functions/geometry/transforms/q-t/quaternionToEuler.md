@@ -45,4 +45,4 @@ A pure `z` rotation reports its full angle in yaw.
 
 ## See Also
 
-`quaternionFromEuler` inverts the conversion; `rollPitchYawAngles` reads a matrix directly.
+[`quaternionFromEuler`](quaternionFromEuler.md) inverts the conversion; [`rollPitchYawAngles`](rollPitchYawAngles.md) reads a matrix directly.

@@ -47,4 +47,4 @@ The fourth coordinate of the longer vector does not enter the sum.
 
 ## See Also
 
-`distance2D` and `distance3D` are the fixed-dimension fast forms; `distanceMatrix` computes all pairs.
+[`distance2D`](distance2D.md) and [`distance3D`](distance3D.md) are the fixed-dimension fast forms; [`distanceMatrix`](distanceMatrix.md) computes all pairs.

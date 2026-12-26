@@ -41,4 +41,4 @@ isRegExp(new RegExp('a.b')); // => true
 
 ## See Also
 
-`isString`, `isDate`, and `isObject`.
+[`isString`](isString.md), [`isDate`](../i-1/isDate.md), and [`isObject`](../i-1/isObject.md).

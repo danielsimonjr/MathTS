@@ -35,4 +35,4 @@ Cashflow([-1000, 500, 600]).flows.length; // => 3
 
 ## See Also
 
-`Annuity`, `AnnuityDue`, and `TimeValue`.
+[`Annuity`](Annuity.md), [`AnnuityDue`](AnnuityDue.md), and [`TimeValue`](../p-t/TimeValue.md).

@@ -41,4 +41,4 @@ IndependentUnitDimension('MoneyUnit').dimensions; // => [["MoneyUnit", 1]]
 
 ## See Also
 
-`IndependentPhysicalQuantity`, `isIndependentUnitDimension`, and `newUnitSystem`.
+[`IndependentPhysicalQuantity`](IndependentPhysicalQuantity.md), [`isIndependentUnitDimension`](isIndependentUnitDimension.md), and [`newUnitSystem`](../n-r/newUnitSystem.md).

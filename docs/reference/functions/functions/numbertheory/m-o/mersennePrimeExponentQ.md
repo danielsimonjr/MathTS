@@ -50,4 +50,4 @@ mersennePrimeExponentQ(4); // => false
 
 ## See Also
 
-[`mersennePrimeExponent`](mersennePrimeExponent.md) for the known exponents and `isPrime` for ordinary primality.
+[`mersennePrimeExponent`](mersennePrimeExponent.md) for the known exponents and [`isPrime`](../../typed/i-1/isPrime.md) for ordinary primality.

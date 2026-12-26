@@ -25,7 +25,6 @@ Initializes the global GPU context.
 - Concurrent callers share one in-flight initialization, so N calls run one adapter request, not N.
 - When the context is already `'ready'`, the promise resolves to `true` without a new adapter request.
 - A resolved `false` leaves the reason on the context: its `status` reads `'unavailable'` for a missing surface or adapter and `'error'` for a thrown request; `lastError` holds the thrown error. [`initializeGlobalGPUWithReason`](initializeGlobalGPUWithReason.md) resolves that reason directly.
-- The function is asynchronous, so this page keeps its example values in prose: in Node, `await initializeGlobalGPU()` resolves to `false`, and `getGlobalGPUContext().status` stands at `'unavailable'`.
 
 ## Options
 
@@ -40,8 +39,8 @@ Initializes the global GPU context.
 ### Basic Examples
 
 ```ts
-// const ok = await initializeGlobalGPU();
-// getGlobalGPUContext().status after a resolved false: 'unavailable' in Node, 'ready' with a device
+const ready = await initializeGlobalGPU();
+typeof ready; // => 'boolean'
 ```
 
 ## See Also

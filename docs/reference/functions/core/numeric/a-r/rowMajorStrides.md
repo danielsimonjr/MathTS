@@ -39,4 +39,4 @@ rowMajorStrides([]); // => []
 
 ## See Also
 
-The [tensor layout entry points](../../../../functions.md) of `@danielsimonjr/mathts-tensor` consume these strides; `extrema` and `pairwiseSum` are the other single-pass numeric reductions of this category.
+The [tensor layout entry points](../../../../functions.md) of `@danielsimonjr/mathts-tensor` consume these strides; [`extrema`](extrema.md) and [`pairwiseSum`](pairwiseSum.md) are the other single-pass numeric reductions of this category.

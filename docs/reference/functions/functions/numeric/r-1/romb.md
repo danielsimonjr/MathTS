@@ -38,4 +38,4 @@ romb([0, 1, 4, 9, 16]); // => 21.333333333333332
 
 ## See Also
 
-`cumulativeSimpson` carries the running integrals of samples, `trapezoid` the plain rule, and `quadgk` the adaptive function form.
+[`cumulativeSimpson`](../c-2/cumulativeSimpson.md) carries the running integrals of samples, [`trapezoid`](../t-w/trapezoid.md) the plain rule, and [`quadgk`](../q/quadgk.md) the adaptive function form.

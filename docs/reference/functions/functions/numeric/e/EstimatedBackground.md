@@ -44,4 +44,4 @@ EstimatedBackground([1, 1, 1, 10, 1, 1, 1], 2, { method: 'als' }).map((v) => +v.
 
 ## See Also
 
-[`csaps`(../c-1/csaps.md) smooths without peak asymmetry, and `pspline` fits the smoother that ALS approximates.
+[`csaps`(../c-1/csaps.md) smooths without peak asymmetry, and [`pspline`](../p/pspline.md) fits the smoother that ALS approximates.

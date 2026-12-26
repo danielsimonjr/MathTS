@@ -1,7 +1,7 @@
 # MathTS — Component Reference
 
 A TypeScript rewrite of mathjs with WASM / WebGPU / WebWorker acceleration, organized as a Turborepo
-monorepo of 25 public ESM-only packages. This document is the component-level map: what each package is for, its
+monorepo of 27 ESM-only workspaces. This document is the component-level map: what each package is for, its
 key exported types, and how the packages depend on one another. For the always-current dependency data see
 the generated `DEPENDENCY_GRAPH.md` (`bun run docs:deps` writes it; the repository does not commit it); for the higher-level narrative see
 [`ARCHITECTURE.md`](./ARCHITECTURE.md).
@@ -505,6 +505,7 @@ core
     │     ├── arithmetic ── parallel
     │     └── trigonometry ── geometry ── parallel
     │             └── statistics ── arithmetic · core/special · geometry · matrix · parallel
+    ├── algebra ── core
     ├── image ── geometry · matrix · signal
     ├── signal ── arithmetic · geometry · gpu · matrix · parallel · statistics · trigonometry
     ├── functions ── arithmetic · trigonometry · geometry · statistics
@@ -540,3 +541,7 @@ Regenerate: `repo-tools map . --out=<dir>` · Check: `repo-tools check . --docs=
 | Claim        | Value | Source                                                                                                       |
 | ------------ | ----- | ------------------------------------------------------------------------------------------------------------ |
 | totalModules | 6     | `repo-tools map . --out=<tmp>`, `statistics` of its dependency-graph.json; `repo-tools check` fails on drift |
+
+## Exact Laurent arithmetic
+
+`@danielsimonjr/mathts-algebra` depends only on core for Fraction. It keeps sparse Laurent polynomials separate from the existing functions factories. See the [API](../api/algebra.md).

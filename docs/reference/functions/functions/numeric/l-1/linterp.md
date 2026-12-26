@@ -36,4 +36,4 @@ linterp([0, 1, 2, 3], [0, 1, 4, 9], 2.5); // => 6.5
 
 ## See Also
 
-[`interp`](../i/interp.md) is the NumPy-named generalization with clamping options, and `csapi` smooths between the same samples.
+[`interp`](../i/interp.md) is the NumPy-named generalization with clamping options, and [`csapi`](../c-1/csapi.md) smooths between the same samples.

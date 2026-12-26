@@ -50,4 +50,4 @@ gudermannian(-Infinity); // => -1.5707963267948966
 
 ## See Also
 
-`inverseGudermannian` for the inverse mapping.
+[`inverseGudermannian`](inverseGudermannian.md) for the inverse mapping.

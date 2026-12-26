@@ -31,11 +31,18 @@ Evolutionary search over scalar trees with a custom element type.
 
 ### Basic Examples
 
-In a caller that awaits the promise (the doc-test does not await yet, so this page carries no `ts` example):
-
 ```ts
-// const result = await searchTypedScalars(problem, options);
-// result.expressions.at(-1);
+const z = [new Complex(1, 0), new Complex(0, 1), new Complex(1, 1)];
+const result = await searchTypedScalars(
+  { variables: ['z'], columns: [z], observed: z.map((v) => v.multiply(v)) },
+  {
+    type: complexScalarType(),
+    grammar: { variables: ['z'], binary: ['*'], unary: [], maxSize: 5 },
+    seed: 1,
+    maxEvaluations: 200,
+  }
+);
+result.front.at(-1).loss; // => 0
 ```
 
 ## See Also

@@ -44,4 +44,4 @@ Every region starts at `0`, the vertex at infinity: all four cells of a square s
 
 ## See Also
 
-`delaunayn` and `convhulln` are the other MATLAB-parity wrappers; `voronoi` (hulls-tessellation) and `voronoiDiagram` (shapes) are the 2-D forms.
+[`delaunayn`](delaunayn.md) and [`convhulln`](convhulln.md) are the other MATLAB-parity wrappers; [`voronoi`](../../hulls-tessellation/a-v/voronoi.md) (hulls-tessellation) and [`voronoiDiagram`](../../shapes/p-x/voronoiDiagram.md) (shapes) are the 2-D forms.

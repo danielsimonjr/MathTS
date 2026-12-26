@@ -35,4 +35,4 @@ latitudeLongitude(geoPosition(37.8, -122.4)); // => [37.8, -122.4]
 
 ## See Also
 
-`latitude`, `longitude`, and `geoPosition`.
+[`latitude`](latitude.md), [`longitude`](longitude.md), and [`geoPosition`](../g-h/geoPosition.md).

@@ -14,7 +14,7 @@
 fminSlsqp(func: (x: number[]) => number, x0: readonly number[], opts: FminSlsqpOptions = {}): OptimizeResult
 ```
 
-**See Also:** [`fminCobyla`](fminCobyla.md) · [`fmincon`](fmincon.md) · [`fseminf`](../f-2/fseminf.md)
+**See Also:** [`fminCobyla`](fminCobyla.md) · [`fmincon`](../f-2/fmincon.md) · [`fseminf`](../f-2/fseminf.md)
 <!-- END GENERATED -->
 
 Sequential least-squares programming minimization (SciPy `fmin_slsqp`).
@@ -44,4 +44,4 @@ fminSlsqp((x) => (x[0] - 1) ** 2 + (x[1] - 1) ** 2, [0, 0], {
 
 ## See Also
 
-[`fmincon`](fmincon.md) is the MATLAB-shaped equivalent, [`fminCobyla`](fminCobyla.md) works without gradients, and [`convexOptimization`](../c-1/convexOptimization.md) certifies global minima.
+[`fmincon`](../f-2/fmincon.md) is the MATLAB-shaped equivalent, [`fminCobyla`](fminCobyla.md) works without gradients, and [`convexOptimization`](../c-1/convexOptimization.md) certifies global minima.

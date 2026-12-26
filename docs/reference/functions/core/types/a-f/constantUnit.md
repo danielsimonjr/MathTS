@@ -36,4 +36,4 @@ constantUnit('speed of light in vacuum'); // => "m s^-1"
 
 ## See Also
 
-`value`, `constantPrecision`, and `findConstant`.
+[`value`](../s-v/value.md), [`constantPrecision`](constantPrecision.md), and [`findConstant`](findConstant.md).

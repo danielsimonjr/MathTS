@@ -34,4 +34,4 @@ subdivisionRegion(boundaryDiscretizeRegion(ellipsoid([0, 0, 0], [1, 1, 1]))).kin
 
 ## See Also
 
-`triangulateMesh`, `truncatedPolyhedron`, and `beveledPolyhedron`.
+[`triangulateMesh`](../t-y/triangulateMesh.md), [`truncatedPolyhedron`](../t-y/truncatedPolyhedron.md), and [`beveledPolyhedron`](../a-b/beveledPolyhedron.md).

@@ -62,4 +62,4 @@ lsqLinear(
 
 ## See Also
 
-[`lsqBounded`](lsqBounded.md) runs the cheaper projected-gradient loop, and `lsqlin` adds general linear constraints.
+[`lsqBounded`](lsqBounded.md) runs the cheaper projected-gradient loop, and [`lsqlin`](lsqlin.md) adds general linear constraints.

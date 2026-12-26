@@ -52,4 +52,4 @@ Two 90° rotations about `z` compose to 180°: the product is the pure `k` quate
 
 ## See Also
 
-`quatNormalize` re-normalizes composed rotations; `quatRotate` applies one; `quaternionMultiply` in `transforms` exposes the same arithmetic as a plain function.
+[`quatNormalize`](quatNormalize.md) re-normalizes composed rotations; [`quatRotate`](quatRotate.md) applies one; [`quaternionMultiply`](../../transforms/q-t/quaternionMultiply.md) in `transforms` exposes the same arithmetic as a plain function.

@@ -34,4 +34,4 @@ AnnuityDue(1000, 10).kind; // => 'AnnuityDue'
 
 ## See Also
 
-`Annuity`, `Cashflow`, and `TimeValue`.
+[`Annuity`](Annuity.md), [`Cashflow`](Cashflow.md), and [`TimeValue`](../p-t/TimeValue.md).

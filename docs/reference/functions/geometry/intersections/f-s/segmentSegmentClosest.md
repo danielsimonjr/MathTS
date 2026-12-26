@@ -46,4 +46,4 @@ segmentSegmentClosest([0, 0, 0], [2, 0, 0], [1, 1, 1], [1, 1, 5]);
 
 ## See Also
 
-`rayTriangleIntersect` and `rayPlaneIntersect` test exact crossings; `intersectSegments2D` (shapes) is the 2-D counterpart.
+[`rayTriangleIntersect`](rayTriangleIntersect.md) and [`rayPlaneIntersect`](rayPlaneIntersect.md) test exact crossings; [`intersectSegments2D`](../../shapes/a-n/intersectSegments2D.md) (shapes) is the 2-D counterpart.

@@ -41,4 +41,4 @@ filledTorus().contains([0.75, 0, 0]); // => true
 
 ## See Also
 
-`torus`, `annulus`, and `cylinder`.
+[`torus`](../t-y/torus.md), [`annulus`](../a-b/annulus.md), and [`cylinder`](../c/cylinder.md).

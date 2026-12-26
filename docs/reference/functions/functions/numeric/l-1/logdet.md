@@ -39,4 +39,4 @@ logdet([
 
 ## See Also
 
-`det` of the matrix package gives the raw determinant, and this form overflows only where the raw one would.
+[`det`](../../factories/d-h/det.md) of the matrix package gives the raw determinant, and this form overflows only where the raw one would.

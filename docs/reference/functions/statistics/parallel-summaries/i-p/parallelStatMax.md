@@ -32,10 +32,9 @@ Parallel maximum, or the largest of two to four numbers.
 
 ### Basic Examples
 
-In a caller that awaits the promise:
-
 ```ts
-// const maximum = await parallelStatMax([3, 1, 4]);
+const maximum = await parallelStatMax([3, 1, 4]);
+maximum; // => 4
 ```
 
 The sample's maximum is 4.

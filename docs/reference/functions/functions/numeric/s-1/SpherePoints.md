@@ -36,4 +36,4 @@ SpherePoints(4)[0]; // => [0.5773502691896258, 0.5773502691896258, 0.57735026918
 
 ## See Also
 
-`griddatan` samples arbitrary scattered sets, and this function seeds multi-start searches over the sphere.
+[`griddatan`](../g-h/griddatan.md) samples arbitrary scattered sets, and this function seeds multi-start searches over the sphere.

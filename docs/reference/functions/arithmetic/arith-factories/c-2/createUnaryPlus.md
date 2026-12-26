@@ -49,4 +49,4 @@ unaryPlus(true); // => 1
 
 ## See Also
 
-`unaryPlus`, `createUnaryMinus`, `createNumber`, and `createAdd`.
+[`unaryPlus`](../../arith-dispatch/t-v/unaryPlus.md), [`createUnaryMinus`](createUnaryMinus.md), `createNumber`, and `createAdd`.

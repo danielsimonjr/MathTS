@@ -40,4 +40,4 @@ translate(sq, 1, -1).boundingbox(); // => { xlim: [1, 5], ylim: [-1, 2] }
 
 ## See Also
 
-`polyScale` and `polyRotate` are the other Euclidean edits; `TranslationTransform` (transforms) is the general affine object.
+[`polyScale`](polyScale.md) and [`polyRotate`](polyRotate.md) are the other Euclidean edits; [`TranslationTransform`](../../transforms/q-t/TranslationTransform.md) (transforms) is the general affine object.

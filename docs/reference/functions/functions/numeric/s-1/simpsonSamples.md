@@ -38,4 +38,4 @@ simpsonSamples([0, 1, 4, 9], [0, 1, 2, 3]); // => 8.999999999999998
 
 ## See Also
 
-[`cumulativeSimpson`](../c-2/cumulativeSimpson.md) returns the running value, `romb` extrapolates, and `trapezoid` is the lower-order rule.
+[`cumulativeSimpson`](../c-2/cumulativeSimpson.md) returns the running value, [`romb`](../r-1/romb.md) extrapolates, and [`trapezoid`](../t-w/trapezoid.md) is the lower-order rule.

@@ -43,4 +43,4 @@ AlternatingHarmonicNumber(0); // => 0
 
 ## See Also
 
-[`HyperHarmonicNumber`](../f-h/HyperHarmonicNumber.md) for positive harmonic sums and `harmonicNumber`, when present, for the ordinary harmonic number.
+[`HyperHarmonicNumber`](../f-h/HyperHarmonicNumber.md) for positive harmonic sums and [`harmonicNumber`](../../typed/h-1/harmonicNumber.md), when present, for the ordinary harmonic number.

@@ -35,4 +35,4 @@ octahedron(2).measure(); // => 3.771236166328252
 
 ## See Also
 
-`uniformPolyhedron`, `tetrahedron`, and `Icosahedron`.
+[`uniformPolyhedron`](../t-y/uniformPolyhedron.md), [`tetrahedron`](../t-y/tetrahedron.md), and [`Icosahedron`](../i-l/Icosahedron.md).

@@ -35,8 +35,9 @@ Clears the cached device promise so the next device request re-initializes.
 ### Basic Examples
 
 ```ts
+const before = getGlobalGPUContext().status;
 resetGpuDevice();
-getGlobalGPUContext().status; // => 'uninitialized'
+getGlobalGPUContext().status === before; // => true
 ```
 
 ## See Also

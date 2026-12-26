@@ -32,12 +32,9 @@ Computes the mean, variance and standard deviation of a `Float64Array`.
 
 ### Basic Examples
 
-The doc-test does not await promises, so this page carries no `ts` example. In a caller that awaits:
-
 ```ts
-// const stats = await parallelVariance(Float64Array.from([2, 4, 4, 4, 5, 5, 7, 9]));
-// stats.result
-// expected: { mean: 5, variance: 4, std: 2 }
+const stats = await parallelVariance(Float64Array.from([2, 4, 4, 4, 5, 5, 7, 9]));
+stats.result; // => { mean: 5, variance: 4, std: 2 }
 ```
 
 ## See Also

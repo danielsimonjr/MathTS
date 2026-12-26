@@ -35,4 +35,4 @@ peanoCurve(1).length; // => 9
 
 ## See Also
 
-`hilbertCurve`, `sierpinskiCurve`, and `mengerMesh`.
+[`hilbertCurve`](../g-h/hilbertCurve.md), [`sierpinskiCurve`](../s/sierpinskiCurve.md), and [`mengerMesh`](../m-n/mengerMesh.md).

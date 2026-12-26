@@ -34,4 +34,4 @@ smoothMesh(boundaryDiscretizeRegion(ellipsoid([0, 0, 0], [1, 1, 1]))).kind; // =
 
 ## See Also
 
-`subdivisionRegion`, `remesh`, and `gradientFittedMesh`.
+[`subdivisionRegion`](subdivisionRegion.md), [`remesh`](../r-2/remesh.md), and [`gradientFittedMesh`](../g-h/gradientFittedMesh.md).

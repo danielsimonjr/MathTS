@@ -36,4 +36,4 @@ newknt(csapi([0, 1, 2, 3, 4], [0, 1, 4, 9, 16]), 3); // => [0, 0, 0, 0, 1.333333
 
 ## See Also
 
-`ppval`-style refits consume the result, and [`generate_knots`](../g-h/generate_knots.md) searches knots bottom-up.
+[`ppval`](../p/ppval.md)-style refits consume the result, and [`generate_knots`](../g-h/generate_knots.md) searches knots bottom-up.

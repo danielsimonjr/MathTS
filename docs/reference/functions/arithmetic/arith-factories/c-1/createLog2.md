@@ -49,4 +49,4 @@ log2(0.03125); // => -5
 
 ## See Also
 
-`log2`, `createLog`, `createLog10`, and `createLog1p`.
+[`log2`](../../arith-dispatch/a-l/log2.md), [`createLog`](createLog.md), [`createLog10`](createLog10.md), and [`createLog1p`](createLog1p.md).

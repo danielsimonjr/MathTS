@@ -35,4 +35,4 @@ riddersDerivative(Math.sin, 1); // => { value: 0.5403023058681374, error: 1.4232
 
 ## See Also
 
-`differentiate` is the adaptive Fornberg form, and `derivativeNumeric` the classical estimate.
+[`differentiate`](../d/differentiate.md) is the adaptive Fornberg form, and [`derivativeNumeric`](../d/derivativeNumeric.md) the classical estimate.

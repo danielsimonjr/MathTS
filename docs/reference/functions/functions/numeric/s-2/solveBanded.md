@@ -46,4 +46,4 @@ solveBanded(
 
 ## See Also
 
-`thomasSolve` is the tridiagonal special case, `toeplitzSolve` the Toeplitz one, and `linsolve` of the typed layer the dense general form.
+[`thomasSolve`](../t-w/thomasSolve.md) is the tridiagonal special case, [`toeplitzSolve`](../t-w/toeplitzSolve.md) the Toeplitz one, and [`linsolve`](../../typed/l-3/linsolve.md) of the typed layer the dense general form.

@@ -36,4 +36,4 @@ regionQ(42); // => false
 
 ## See Also
 
-`isRegionObject`, `boundedRegionQ`, and `meshRegionQ`.
+[`isRegionObject`](../i-l/isRegionObject.md), [`boundedRegionQ`](../a-b/boundedRegionQ.md), and [`meshRegionQ`](../m-n/meshRegionQ.md).

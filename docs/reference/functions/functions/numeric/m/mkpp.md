@@ -43,4 +43,4 @@ ppval(pp, 1.5); // => 1.25
 
 ## See Also
 
-`unmkpp` is the inverse, [`ppval`](../p/ppval.md) evaluates, and `spline`/`csape` construct from data.
+[`unmkpp`](../t-w/unmkpp.md) is the inverse, [`ppval`](../p/ppval.md) evaluates, and [`spline`](../s-2/spline.md)/[`csape`](../c-1/csape.md) construct from data.

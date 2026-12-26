@@ -49,4 +49,4 @@ acosh(2); // => 1.3169578969248166
 
 ## See Also
 
-`acosh`, `createCosh`, `createAsinh`, and `createAtanh`.
+[`acosh`](../../trig-dispatch/a/acosh.md), [`createCosh`](createCosh.md), [`createAsinh`](createAsinh.md), and [`createAtanh`](createAtanh.md).

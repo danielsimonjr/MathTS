@@ -36,4 +36,4 @@ ThreeSigma([1, 2, 3, 4, 100]); // => [[4, 1.7882666197424677]]
 
 ## See Also
 
-[`Grubbs`](../g-h/Grubbs.md) and `GrubbsClassic` are the sharper tests, and `excludedata` masks points by rule.
+[`Grubbs`](../g-h/Grubbs.md) and [`GrubbsClassic`](../g-h/GrubbsClassic.md) are the sharper tests, and [`excludedata`](../e/excludedata.md) masks points by rule.

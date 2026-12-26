@@ -38,4 +38,4 @@ splev(1, F); // => 0.3333333333333333
 
 ## See Also
 
-`splder` is the inverse operation, and `fnint` the MATLAB-named integral.
+[`splder`](splder.md) is the inverse operation, and [`fnint`](../f-2/fnint.md) the MATLAB-named integral.

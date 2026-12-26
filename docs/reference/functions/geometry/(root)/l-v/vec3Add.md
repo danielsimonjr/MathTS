@@ -45,4 +45,4 @@ restored; // => [1, 2, 3]
 
 ## See Also
 
-`vec3Sub`, `vec3Scale`, `vec3ScaleAndAdd` share the out-first kernel pattern.
+[`vec3Sub`](vec3Sub.md), [`vec3Scale`](vec3Scale.md), [`vec3ScaleAndAdd`](vec3ScaleAndAdd.md) share the out-first kernel pattern.

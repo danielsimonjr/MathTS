@@ -81,6 +81,10 @@
       "runner": "bun",
       "floor": 94
     },
+    "lean": {
+      "runner": "bun",
+      "floor": 99
+    },
     "parallel": {
       "runner": "bun",
       "floor": 95
@@ -103,6 +107,10 @@
     },
     "assembly": {
       "runner": "script"
+    },
+    "algebra": {
+      "runner": "bun",
+      "floor": 99
     }
   }
 }

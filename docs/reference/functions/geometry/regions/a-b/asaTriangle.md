@@ -35,4 +35,4 @@ asaTriangle(Math.PI / 6, 4, Math.PI / 3).measure(); // => 3.464101615137754
 
 ## See Also
 
-`aasTriangle`, `SASTriangle`, and `sssTriangle`.
+[`aasTriangle`](aasTriangle.md), [`SASTriangle`](../s/SASTriangle.md), and [`sssTriangle`](../s/sssTriangle.md).

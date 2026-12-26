@@ -49,4 +49,4 @@ atan2(1, 0); // => 1.5707963267948966
 
 ## See Also
 
-`atan2`, `createAtan`, `createTan`, and `createAcos`.
+[`atan2`](../../trig-dispatch/a/atan2.md), [`createAtan`](createAtan.md), [`createTan`](createTan.md), and [`createAcos`](createAcos.md).

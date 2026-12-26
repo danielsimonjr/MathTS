@@ -54,4 +54,4 @@ subtract(1, new Complex(2, 3)).toString(); // => '-1 - 3i'
 
 ## See Also
 
-`add`, `unaryMinus`, and `divide`.
+[`add`](../a-l/add.md), [`unaryMinus`](../t-v/unaryMinus.md), and [`divide`](../a-l/divide.md).

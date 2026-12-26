@@ -35,4 +35,4 @@ meshCellCount(boundaryDiscretizeRegion(ellipsoid([0, 0, 0], [1, 1, 1]))); // => 
 
 ## See Also
 
-`meshCells`, `eulerCharacteristic`, and `arrayMesh`.
+[`meshCells`](meshCells.md), [`eulerCharacteristic`](../d-f/eulerCharacteristic.md), and [`arrayMesh`](../a-b/arrayMesh.md).

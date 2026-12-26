@@ -42,4 +42,4 @@ constantRegionQ(Disk()); // => false
 
 ## See Also
 
-`boundedRegionQ`, `convexRegionQ`, and `regionQ`.
+[`boundedRegionQ`](../a-b/boundedRegionQ.md), [`convexRegionQ`](convexRegionQ.md), and [`regionQ`](../r-2/regionQ.md).

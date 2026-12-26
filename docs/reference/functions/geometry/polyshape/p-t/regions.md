@@ -48,4 +48,4 @@ regions(two).length; // => 2
 
 ## See Also
 
-`sortregions` orders them; `numRegions` says how many there are.
+[`sortregions`](sortregions.md) orders them; [`numRegions`](../a-o/numRegions.md) says how many there are.

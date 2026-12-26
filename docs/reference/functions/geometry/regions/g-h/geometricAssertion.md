@@ -44,4 +44,4 @@ a.check(); // => true
 
 ## See Also
 
-`geometricTest`, `GeometricScene`, and `annotation`.
+[`geometricTest`](geometricTest.md), [`GeometricScene`](GeometricScene.md), and [`annotation`](../a-b/annotation.md).

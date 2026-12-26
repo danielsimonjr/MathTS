@@ -33,7 +33,14 @@ Betweenness centrality per node, computed from shortest paths.
 ### Basic Examples
 
 ```ts
-// `await betweennessCentrality([[0, 1], [1, 0]])` resolves to the per-node betweenness scores.
+Array.from(
+  (
+    await betweennessCentrality([
+      [0, 1],
+      [1, 0],
+    ])
+  ).centrality
+); // => [0, 0]
 ```
 
 ## See Also

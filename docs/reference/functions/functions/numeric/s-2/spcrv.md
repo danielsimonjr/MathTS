@@ -44,4 +44,4 @@ spcrv(
 
 ## See Also
 
-`cscvn` interpolates through points instead, and `fnval` evaluates built forms.
+[`cscvn`](../c-1/cscvn.md) interpolates through points instead, and [`fnval`](../f-2/fnval.md) evaluates built forms.

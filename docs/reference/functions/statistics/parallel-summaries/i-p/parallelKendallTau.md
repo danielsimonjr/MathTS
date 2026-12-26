@@ -28,10 +28,9 @@ Parallel async sibling of `kendallTau`: Kendall's tau-b through pool bands.
 
 ### Basic Examples
 
-In a caller that awaits the promise:
-
 ```ts
-// const tau = await parallelKendallTau([1, 2, 3], [2, 4, 6]);
+const tau = await parallelKendallTau([1, 2, 3], [2, 4, 6]);
+tau; // => 1
 ```
 
 That pair gives the perfect rank agreement tau = 1.

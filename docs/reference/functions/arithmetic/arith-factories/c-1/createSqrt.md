@@ -49,4 +49,4 @@ sqrt(-4).im; // => 2
 
 ## See Also
 
-`sqrt`, `createSquare`, `createCbrt`, and `createNthRoot`.
+[`sqrt`](../../arith-dispatch/m-s/sqrt.md), [`createSquare`](createSquare.md), [`createCbrt`](createCbrt.md), and [`createNthRoot`](createNthRoot.md).
