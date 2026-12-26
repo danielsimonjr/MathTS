@@ -145,6 +145,8 @@ symbolic layer, see the [simplifier audit](../audit/simplify-rules.md).
 
 ## Certificate and model guides
 
+- [Polynomial results](lean-polynomials.md)
+
 - [Checking equational proofs in Lean](lean-equations.md)
 - [Rational polynomial ideals](lean-ideals.md)
 - [Rational inequality and endpoint evidence](lean-inequalities.md)

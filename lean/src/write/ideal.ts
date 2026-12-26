@@ -411,3 +411,108 @@ export function toLeanIdeal(raw: unknown): LeanIdealProof {
   requireCondition(statement.length <= 65536, 'Oversized polynomial statement');
   return { statement, variables: names, order, claim, identities: identities.length };
 }
+
+// Expand along the first row. Each matrix entry remains a symbolic expression
+// so Lean checks the reported value against the actual determinant expansion.
+function determinant(rows: (string | null)[][]): string {
+  if (!rows.length) return '(1 : Rat)';
+  const terms: string[] = [];
+  rows[0].forEach((entry, j) => {
+    if (entry === null) return;
+    const minor = rows.slice(1).map((row) => row.filter((_, k) => k !== j));
+    const d = determinant(minor);
+    if (d !== '(0 : Rat)') terms.push('(' + (j % 2 ? '-' : '') + entry + ' * ' + d + ')');
+  });
+  return terms.length ? '(' + terms.join(' + ') + ')' : '(0 : Rat)';
+}
+
+function coefficients(p: Poly) {
+  const result: Poly[] = [];
+  for (const { exponents, c } of p.values()) {
+    const [d, ...rest] = exponents;
+    while (result.length <= d) result.push(new Map());
+    insert(result[d], [0, ...rest], c);
+  }
+  return result;
+}
+function sylvester(p: Poly[], q: Poly[]) {
+  if (!p.length || !q.length) return '(0 : Rat)';
+  const m = p.length - 1,
+    n = q.length - 1;
+  requireCondition(m + n <= 5, 'Sylvester matrix size limit');
+  const block = (a: Poly[], count: number) =>
+    Array.from({ length: count }, (_, i) =>
+      Array.from({ length: m + n }, (_, j) => {
+        const c = a[a.length - 1 - (j - i)];
+        return c?.size ? text(c) : null;
+      })
+    );
+  return determinant([...block(p, n), ...block(q, m)]);
+}
+
+function expansion(coeffs: Poly[], derivative: boolean) {
+  const terms = coeffs.flatMap((c, d) => {
+    if (!c.size || (!d && derivative)) return [];
+    const coeff = derivative ? '((' + d + ' : Rat) * ' + text(c) + ')' : text(c);
+    return ['(' + coeff + ' * (x0 ^ (' + (derivative ? d - 1 : d) + ' : Nat)))'];
+  });
+  return terms.length ? '(' + terms.join(' + ') + ')' : '(0 : Rat)';
+}
+
+/** Render a Sylvester determinant or formal polynomial derivative with coefficient reconstruction checks. */
+export function polynomialOperation(fn: string, args: unknown[], result: unknown) {
+  const resultant = fn === 'Resultant';
+  requireCondition(resultant || fn === 'integrate', 'Expected a resultant or antiderivative');
+  const arity = resultant ? 2 : 1;
+  requireCondition(
+    args.length === arity || args.length === arity + 1,
+    'Unsupported polynomial overload'
+  );
+  const input = args.slice(0, arity);
+  const names = variables(input);
+  const x =
+    args.length === arity + 1
+      ? args[arity]
+      : resultant
+        ? names.length === 1
+          ? names[0]
+          : undefined
+        : 'x';
+  requireCondition(typeof x === 'string', 'Expected an explicit variable');
+  const vars = [x, ...names.filter((v) => v !== x)];
+  requireCondition(
+    vars.length <= 3 &&
+      vars.every((v) => /^[A-Za-z_][A-Za-z0-9_]*$/.test(v) && !['i', 'e', 'pi'].includes(v)),
+    'Unsupported polynomial variables'
+  );
+  const ring = new Ring(vars, 'lex');
+  const left = ring.read(input[0]);
+  const answer = ring.read(result);
+  const equations: string[] = [];
+  const extract = (a: Expression) => {
+    const cs = coefficients(a.polynomial);
+    equations.push('(' + a.term + ' = ' + expansion(cs, false) + ')');
+    return cs;
+  };
+  if (resultant) {
+    const p = extract(left),
+      q = extract(ring.read(input[1]));
+    requireCondition(
+      [...answer.polynomial.values()].every((m) => m.exponents[0] === 0),
+      'Result depends on the eliminated variable'
+    );
+    equations.push('(' + answer.term + ' = ' + sylvester(p, q) + ')');
+  } else {
+    const p = extract(answer);
+    equations.push('(' + left.term + ' = ' + expansion(p, true) + ')');
+  }
+  const goal = equations.join(' ∧ ');
+  requireCondition(goal.length <= 65536, 'Polynomial operation statement too large');
+  return {
+    goal,
+    nonzero: [...ring.guards],
+    variables: vars
+      .map((name, i) => ({ name, lean: 'x' + i }))
+      .filter((v) => goal.includes(v.lean)),
+  };
+}

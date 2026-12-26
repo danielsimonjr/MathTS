@@ -5,11 +5,11 @@
  * margin (`Number.EPSILON`) and an absolute margin (`Number.MIN_VALUE`).
  * Addition, subtraction, multiplication and division assume binary64
  * round-to-nearest arithmetic. Square root also assumes correctly rounded
- * `Math.sqrt`. For finite inputs the Lean model proves that enclosing the
- * endpoint results suffices for all rational inputs in the intervals,
- * including all product signs and divisors excluding zero. For square root
- * the model compares squared endpoints. The widening itself has been
- * tested on selected inputs and remains unproved in general.
+ * `Math.sqrt`. For finite inputs the Lean model proves enclosure for
+ * these five operations under explicit nearest-rounding comparisons at
+ * each step, including widening. The divisor must exclude zero. The
+ * center-radius round trip also assumes an exact subtraction residual.
+ * The comparison hypotheses are tested on selected binary64 inputs.
  *
  * Enclosure for `exp`, `log` and integer `pow` requires the engine's
  * `Math.exp`, `Math.log` and `**` errors to fit inside those margins.

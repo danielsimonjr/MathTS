@@ -760,9 +760,13 @@ function proveElementaryInequality(lhs: string, op: RelOp, rhs: string): boolean
  * checking (`symbolicEqual`), domain membership (`inDomain`), and exact CAD
  * universal quantifier elimination (`ForAll`).
  *
+ * Universal validity requires defined operands throughout the assumed domain.
+ * Simplification may cancel an excluded point or change a branch. Verify
+ * those conditions independently when the answer is used in a proof.
+ *
  * @param cond - Symbolic condition string, `SymExpr`, or boolean
  * @param options - Optional `{ unknown?: 'false' | 'error' }`
- * @returns `true` if proven universally valid under active assumptions, `false` otherwise
+ * @returns The decision under active assumptions. By default, unknown also returns `false`.
  * @throws TypeError when `cond` is empty or not a string/`SymExpr`/`boolean`
  * @throws Error when `options.unknown === 'error'` and the condition is undecidable
  */

@@ -70,41 +70,84 @@ links the statement to `TemperleyLiebB.su2_level_k_fusion_rules_proved`.
 This measures source retrieval only. There is no kernel check, compiled
 extraction timing or declaration JSON from this probe.
 
-### Decision
+### Manual 4.33.1 build and decision
 
-Stop before installing dependencies under a 9 GB additional disk budget.
-Repeat the small probe when changing the pin. Defer a build until the
-following two constraints are addressed.
+The larger trial uses [the same upstream commit](https://github.com/formal-math-library/quantum-topology/tree/4934c65b02a1a91fbdcd7ddc4a69bfd1e335ccbf/library),
+the [Lean 4.33.1 Linux release](https://github.com/leanprover/lean4/releases/tag/v4.33.1)
+and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. It runs separately
+from the normal compiler and never edits the 4.37.1 pin. Run from the
+repository root on an unprivileged Linux x86-64 runner with Python 3.10+,
+Node 22.18+, Git, curl, GNU tar, zstd, prlimit and Bubblewrap with user
+namespaces. Use a disposable runner, no secrets or persisted Git credentials,
+and enough space for the compressed assets, sources and unpacked caches.
+The output directory must be new.
 
-1. The upstream [build](https://github.com/formal-math-library/quantum-topology/tree/4934c65b02a1a91fbdcd7ddc4a69bfd1e335ccbf/library)
-   requires Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`.
-   The [extractor](../Extract/README.md) accepts a single standalone module
-   under Lean 4.37.1. Even the small fusion proof imports four Canon modules.
-   A checked multi-module reader for the matching toolchain is required.
-   Keep the current version, path and audit checks intact.
-2. The default full Mathlib cache plus toolchain projects to about 10.8 GB
-   before the source checkout, compressed caches and build output. This is
-   a planning estimate, with uncertain module sizes. The issue estimates
-   another 5.4 GB for a full checkout. A sparse source checkout and
-   [module-specific cache](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Cache/README.md)
-   could reduce that cost. The seven files alone do not determine the
-   transitive build closure.
+```sh
+# Offline checks against the two committed compiler fixtures.
+node lean/tools/quantum/verify.mjs
+python3 -B lean/tools/quantum/test_spike.py
 
-The estimate uses decimal GB. The [4.33.1 Linux archive](https://api.github.com/repos/leanprover/lean4/releases/tags/v4.33.1)
-is 570,405,234 bytes. Scaling by the existing 4.37.1 installation's
-3,484,985,673 bytes divided by its 661,235,214 byte archive gives 3.01 GB.
-As a proxy for cache artifacts, the installed 4.37.1 `lib/lean/{Init,Std,Lean}`
-trees contain 2,336,537,610 regular file bytes for 2,481 `.olean` files.
-Multiplying this average by the 8,311 Mathlib submodules directly listed
-in the pinned index gives 7.83 GB. Neither estimate is a lower bound.
+# Download only the historical toolchain and check the local extractor.
+python3 -B lean/tools/quantum/spike.py --output /tmp/compiler-test
 
-For a future run, stage verified sources and cache blobs separately from
-execution. Use a disposable, disk-quota-limited, network-isolated environment
-for all Lake and Lean steps, including configuration. Start with
-`Check.R0338` alone and collect wall time and peak disk separately for
-staging, cache unpacking, building and extraction. Review the printed axioms
-and exact proof declaration before considering JSON for import. Preserve
-the original licences, notices and strict fault filter.
+# Also audit, stage, compile and inspect the upstream fusion proof.
+python3 -B lean/tools/quantum/spike.py --output /tmp/r0338 --build-r0338
+```
+
+`lean-4.33.1.json` records only MathTS's own `LeanFixture.natSub`,
+`ratSub` and `shadow`. The unchanged extractor produced the same declarations
+as the 4.37.1 fixture apart from trailing spaces in two doc comments.
+The comparison normalizes those spaces across versions. Regeneration for
+4.33.1 must match exactly after JSON parsing.
+
+The host verifies the toolchain SHA-256, fetches the pinned Git tree with
+blob filtering, and runs the strict seven-table audit. It follows the
+reviewed R0338 imports, checks the source path list digest and inspects the
+additional proof dependencies for flagged files. The verified manifest
+pins all nine package revisions. The selected build requires 339 Canon
+files plus the check module and 291 direct Mathlib imports. The 3,748
+transitive cache filenames are computed offline by pinned Mathlib code
+and checked against a committed digest of the sorted list. Only those
+filenames may be requested over HTTPS from Mathlib's master and legacy
+containers. The filename digest checks the request list, not the contents
+of remote binaries. Treat even valid cache archives as untrusted.
+
+Every Lake invocation, cache unpack, compilation and module load runs in a
+network-isolated namespace with an empty home. Only a temporary Lake
+directory and private temporary storage are writable to the compiler.
+No untrusted build executes on the host. The final target is
+`lake build Check.R0338`. The extractor loads the indexed proof module
+directly and requires the full `_proved` name, a matching module and
+compiler, a valid schema and only the usual allowed axioms. Never use the
+statement module as a substitute or enable inspection mode to bypass a
+failure.
+
+The output contains `metrics.json`, `smoke.json` after compiler validation
+and `proof.json` only after a successful strict extraction. Disk figures
+are allocated scratch bytes sampled after each stage, excluding the output
+directory. They are not continuous peak measurements. Do not publish or
+commit upstream JSON automatically. Review the statement, dependencies,
+axioms, attribution and licensing first. A result remains unchecked until
+independent replay.
+
+#### Local measurement and decision
+
+A fresh trial with 17 GB of scratch headroom stopped after 82.196 s. The
+compiler installation took 28.719 s, sparse audit and source staging
+13.062 s, dependencies 14.389 s, compiler compatibility 7.627 s and cache
+resolution 17.702 s. At that point the scratch directory occupied
+3,298,062,336 bytes. The network proxy refused HTTPS CONNECT to
+`lakecache.blob.core.windows.net` with HTTP 403 for both official
+containers. The first cache file, `001270fd056315d0.ltar`, transferred
+zero bytes. A separate uncached build attempt completed 66 dependency
+builds in 57.103 s before the one-minute trial ended. It did not reach
+the proof.
+
+Repeat the selected job only on a runner with access to the official
+cache. The local numbers do not measure the completed R0338 build or
+extraction. Keep this opt-in and outside routine CI until a successful
+run establishes total cost and an independent review justifies importing
+the result.
 
 ## Evidence limits
 

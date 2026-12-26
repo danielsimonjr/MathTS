@@ -14,7 +14,7 @@ TAG = "v4.37.1"
 REVISION = "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
 REMOTE = "https://github.com/leanprover-community/mathlib4.git"
 GIB = 1024**3
-TARGETS = Path(__file__).with_name("Targets.lean")
+TARGETS = Path(__file__).resolve().parents[3] / "lean-mathlib" / "Targets.lean"
 
 
 def inputs(source):

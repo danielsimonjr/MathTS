@@ -159,3 +159,6 @@ docs/Architecture/webgpu-pairing.md
 !docs/Architecture/FUNCTION_INVENTORY.md
 
 lean/lake/.lake/
+
+# Independent real-analysis project
+lean-mathlib/.lake/

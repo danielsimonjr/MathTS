@@ -1,0 +1,334 @@
+{
+  "schemaVersion": 1,
+  "leanVersion": "4.33.1",
+  "declarations": [
+    {
+      "type": {
+        "tag": "forall",
+        "name": "x",
+        "implicit": false,
+        "id": 0,
+        "hypothesis": false,
+        "domain": { "tag": "const", "name": "Nat" },
+        "body": {
+          "tag": "forall",
+          "name": "y",
+          "implicit": false,
+          "id": 1,
+          "hypothesis": false,
+          "domain": { "tag": "const", "name": "Nat" },
+          "body": { "tag": "const", "name": "Nat" }
+        }
+      },
+      "status": "unchecked",
+      "position": { "line": 4, "column": 4 },
+      "name": "LeanFixture.natSub",
+      "module": "LeanFixture",
+      "kind": "def",
+      "isInstance": false,
+      "fields": [],
+      "equations": [
+        {
+          "tag": "forall",
+          "name": "x",
+          "implicit": false,
+          "id": 2,
+          "hypothesis": false,
+          "domain": { "tag": "const", "name": "Nat" },
+          "body": {
+            "tag": "forall",
+            "name": "y",
+            "implicit": false,
+            "id": 3,
+            "hypothesis": false,
+            "domain": { "tag": "const", "name": "Nat" },
+            "body": {
+              "tag": "app",
+              "resultType": "Prop",
+              "name": "Eq",
+              "implicit": [true, false, false],
+              "argumentTypes": ["Type", "Nat", "Nat"],
+              "args": [
+                { "tag": "const", "name": "Nat" },
+                {
+                  "tag": "app",
+                  "resultType": "Nat",
+                  "name": "LeanFixture.natSub",
+                  "implicit": [false, false],
+                  "argumentTypes": ["Nat", "Nat"],
+                  "args": [
+                    { "tag": "var", "id": 2 },
+                    { "tag": "var", "id": 3 }
+                  ]
+                },
+                {
+                  "tag": "app",
+                  "resultType": "Nat",
+                  "name": "HSub.hSub",
+                  "implicit": [true, true, true, true, false, false],
+                  "argumentTypes": ["Type", "Type", "Type", "HSub Nat Nat Nat", "Nat", "Nat"],
+                  "args": [
+                    { "tag": "const", "name": "Nat" },
+                    { "tag": "const", "name": "Nat" },
+                    { "tag": "const", "name": "Nat" },
+                    {
+                      "tag": "app",
+                      "resultType": "HSub Nat Nat Nat",
+                      "name": "instHSub",
+                      "implicit": [true, true],
+                      "argumentTypes": ["Type", "Sub Nat"],
+                      "args": [
+                        { "tag": "const", "name": "Nat" },
+                        { "tag": "const", "name": "instSubNat" }
+                      ]
+                    },
+                    { "tag": "var", "id": 2 },
+                    { "tag": "var", "id": 3 }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "equationReason": null,
+      "doc": "Truncated subtraction on natural numbers. ",
+      "dependencies": ["Nat", "instHSub", "instSubNat", "HSub.hSub"],
+      "constructors": [],
+      "computability": "computable",
+      "axioms": []
+    },
+    {
+      "type": {
+        "tag": "forall",
+        "name": "x",
+        "implicit": false,
+        "id": 4,
+        "hypothesis": false,
+        "domain": { "tag": "const", "name": "Rat" },
+        "body": {
+          "tag": "forall",
+          "name": "y",
+          "implicit": false,
+          "id": 5,
+          "hypothesis": false,
+          "domain": { "tag": "const", "name": "Rat" },
+          "body": { "tag": "const", "name": "Rat" }
+        }
+      },
+      "status": "unchecked",
+      "position": { "line": 6, "column": 4 },
+      "name": "LeanFixture.ratSub",
+      "module": "LeanFixture",
+      "kind": "def",
+      "isInstance": false,
+      "fields": [],
+      "equations": [
+        {
+          "tag": "forall",
+          "name": "x",
+          "implicit": false,
+          "id": 6,
+          "hypothesis": false,
+          "domain": { "tag": "const", "name": "Rat" },
+          "body": {
+            "tag": "forall",
+            "name": "y",
+            "implicit": false,
+            "id": 7,
+            "hypothesis": false,
+            "domain": { "tag": "const", "name": "Rat" },
+            "body": {
+              "tag": "app",
+              "resultType": "Prop",
+              "name": "Eq",
+              "implicit": [true, false, false],
+              "argumentTypes": ["Type", "Rat", "Rat"],
+              "args": [
+                { "tag": "const", "name": "Rat" },
+                {
+                  "tag": "app",
+                  "resultType": "Rat",
+                  "name": "LeanFixture.ratSub",
+                  "implicit": [false, false],
+                  "argumentTypes": ["Rat", "Rat"],
+                  "args": [
+                    { "tag": "var", "id": 6 },
+                    { "tag": "var", "id": 7 }
+                  ]
+                },
+                {
+                  "tag": "app",
+                  "resultType": "Rat",
+                  "name": "HSub.hSub",
+                  "implicit": [true, true, true, true, false, false],
+                  "argumentTypes": ["Type", "Type", "Type", "HSub Rat Rat Rat", "Rat", "Rat"],
+                  "args": [
+                    { "tag": "const", "name": "Rat" },
+                    { "tag": "const", "name": "Rat" },
+                    { "tag": "const", "name": "Rat" },
+                    {
+                      "tag": "app",
+                      "resultType": "HSub Rat Rat Rat",
+                      "name": "instHSub",
+                      "implicit": [true, true],
+                      "argumentTypes": ["Type", "Sub Rat"],
+                      "args": [
+                        { "tag": "const", "name": "Rat" },
+                        { "tag": "const", "name": "Rat.instSub" }
+                      ]
+                    },
+                    { "tag": "var", "id": 6 },
+                    { "tag": "var", "id": 7 }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "equationReason": null,
+      "doc": "Exact subtraction on rational numbers. ",
+      "dependencies": ["Rat", "instHSub", "HSub.hSub", "Rat.instSub"],
+      "constructors": [],
+      "computability": "computable",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "type": {
+        "tag": "forall",
+        "name": "x",
+        "implicit": false,
+        "id": 8,
+        "hypothesis": false,
+        "domain": { "tag": "const", "name": "Nat" },
+        "body": {
+          "tag": "forall",
+          "name": "_h",
+          "implicit": false,
+          "id": 9,
+          "hypothesis": true,
+          "domain": {
+            "tag": "app",
+            "resultType": "Prop",
+            "name": "Eq",
+            "implicit": [true, false, false],
+            "argumentTypes": ["Type", "Nat", "Nat"],
+            "args": [
+              { "tag": "const", "name": "Nat" },
+              { "tag": "var", "id": 8 },
+              {
+                "tag": "app",
+                "resultType": "Nat",
+                "name": "OfNat.ofNat",
+                "implicit": [true, false, true],
+                "argumentTypes": ["Type", "Nat", "OfNat Nat 2"],
+                "args": [
+                  { "tag": "const", "name": "Nat" },
+                  { "value": "2", "tag": "nat" },
+                  {
+                    "tag": "app",
+                    "resultType": "OfNat Nat 2",
+                    "name": "instOfNatNat",
+                    "implicit": [false],
+                    "argumentTypes": ["Nat"],
+                    "args": [{ "value": "2", "tag": "nat" }]
+                  }
+                ]
+              }
+            ]
+          },
+          "body": {
+            "tag": "forall",
+            "name": "x",
+            "implicit": false,
+            "id": 10,
+            "hypothesis": false,
+            "domain": { "tag": "const", "name": "Nat" },
+            "body": {
+              "tag": "forall",
+              "name": "_h",
+              "implicit": false,
+              "id": 11,
+              "hypothesis": true,
+              "domain": {
+                "tag": "app",
+                "resultType": "Prop",
+                "name": "Eq",
+                "implicit": [true, false, false],
+                "argumentTypes": ["Type", "Nat", "Nat"],
+                "args": [
+                  { "tag": "const", "name": "Nat" },
+                  { "tag": "var", "id": 10 },
+                  {
+                    "tag": "app",
+                    "resultType": "Nat",
+                    "name": "OfNat.ofNat",
+                    "implicit": [true, false, true],
+                    "argumentTypes": ["Type", "Nat", "OfNat Nat 3"],
+                    "args": [
+                      { "tag": "const", "name": "Nat" },
+                      { "value": "3", "tag": "nat" },
+                      {
+                        "tag": "app",
+                        "resultType": "OfNat Nat 3",
+                        "name": "instOfNatNat",
+                        "implicit": [false],
+                        "argumentTypes": ["Nat"],
+                        "args": [{ "value": "3", "tag": "nat" }]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "body": {
+                "tag": "app",
+                "resultType": "Prop",
+                "name": "Eq",
+                "implicit": [true, false, false],
+                "argumentTypes": ["Type", "Nat", "Nat"],
+                "args": [
+                  { "tag": "const", "name": "Nat" },
+                  { "tag": "var", "id": 10 },
+                  {
+                    "tag": "app",
+                    "resultType": "Nat",
+                    "name": "OfNat.ofNat",
+                    "implicit": [true, false, true],
+                    "argumentTypes": ["Type", "Nat", "OfNat Nat 3"],
+                    "args": [
+                      { "tag": "const", "name": "Nat" },
+                      { "value": "3", "tag": "nat" },
+                      {
+                        "tag": "app",
+                        "resultType": "OfNat Nat 3",
+                        "name": "instOfNatNat",
+                        "implicit": [false],
+                        "argumentTypes": ["Nat"],
+                        "args": [{ "value": "3", "tag": "nat" }]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "status": "unchecked",
+      "position": { "line": 8, "column": 8 },
+      "name": "LeanFixture.shadow",
+      "module": "LeanFixture",
+      "kind": "theorem",
+      "isInstance": false,
+      "fields": [],
+      "equations": null,
+      "equationReason": "no usable definition",
+      "doc": null,
+      "dependencies": ["Eq", "Nat", "instOfNatNat", "OfNat.ofNat"],
+      "constructors": [],
+      "computability": "unknown",
+      "axioms": []
+    }
+  ]
+}
