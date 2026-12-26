@@ -5,14 +5,13 @@
  * Hadamard (Sylvester), Pascal, DFT, Hankel, block-diagonal, Khatri-Rao,
  * Fiedler, Leslie and Helmert matrices.
  */
-import { checkOptions } from '../signal/spectral/spectral-options.js';
+import { bitReverse, checkOptions } from '@danielsimonjr/mathts-signal/internal';
 import {
   nativeMatrixRows,
   type NativeMatrixInput,
 } from '../matrix-functions/acceleration/native-matrix-rows.js';
 import { Complex } from '@danielsimonjr/mathts-core';
 import { assertAllocSize, assertLoopOrder } from '../shared/limits.js';
-import { bitReverse } from '../signal/transforms/fft-core-f64.js';
 
 type Vec = readonly number[] | Float64Array;
 

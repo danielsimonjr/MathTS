@@ -4,7 +4,7 @@
  * @packageDocumentation
  */
 
-import { dctn, idctn } from '../../signal/dct-dst.js';
+import { dctn, idctn } from '@danielsimonjr/mathts-signal/internal';
 import { type Image2D, assert2DImage, assertImagePositiveInt } from '../img-core/types.js';
 
 function transformSize(

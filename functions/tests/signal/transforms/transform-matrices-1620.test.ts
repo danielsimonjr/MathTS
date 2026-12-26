@@ -12,7 +12,7 @@ import {
   FourierDSTMatrix,
   type TrigTransformType,
   getWindow,
-} from '../../../src/signal/index.js';
+} from '@danielsimonjr/mathts-signal/internal/domain';
 import { periodogram, windowFunction } from '../../../src/typed/signal.js';
 import { wrongType } from '../../cas/exact-text.js';
 import ref from './transform-matrices-1620-ref.json' with { type: 'json' };

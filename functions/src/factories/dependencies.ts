@@ -377,7 +377,7 @@ export { createUsolveAll } from '../algebra/solver/usolveAll.js';
 export { createCatalan } from '../combinatorics/catalan.js';
 export { createSubset } from '../matrix-functions/shape/subset.js';
 export { createBernoulli } from '@danielsimonjr/mathts-statistics/internal/analysis';
-export { createZpk2tf } from '../signal/systems/zpk2tf.js';
+export { createFreqz, createZpk2tf } from '@danielsimonjr/mathts-signal/internal';
 export { createCumSum } from '@danielsimonjr/mathts-statistics';
 export { createBitAnd } from '../bitwise/bitAnd.js';
 export { createBitOr } from '../bitwise/bitOr.js';
@@ -476,7 +476,6 @@ export {
 export { createMedian } from '@danielsimonjr/mathts-statistics';
 export { createQuantileSeq } from '@danielsimonjr/mathts-statistics';
 export { createKldivergence } from '@danielsimonjr/mathts-statistics/internal/analysis';
-export { createFreqz } from '../signal/spectral/freqz.js';
 export { createSetCartesian } from '../set/setCartesian.js';
 export { createSetDifference } from '../set/setDifference.js';
 export { createSetDistinct } from '../set/setDistinct.js';

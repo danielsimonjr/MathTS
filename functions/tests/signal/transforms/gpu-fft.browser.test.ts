@@ -25,7 +25,7 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { fftGpuDispatch } from '../../../src/gpu-kernels/index.js';
 import { parallelFFT } from '../../../src/typed/signal.js';
-import { fftCoreFloat64 } from '../../../src/signal/transforms/fft-core-f64.js';
+import { fftCoreFloat64 } from '@danielsimonjr/mathts-signal/internal';
 import { getGpuDevice, enableGpu, disableGpu } from '@danielsimonjr/mathts-gpu';
 import { REAL_GPU } from '../../helpers/gpu-hardware.js';
 

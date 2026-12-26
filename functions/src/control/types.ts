@@ -7,7 +7,7 @@
 
 import type { Complex } from '@danielsimonjr/mathts-core';
 import type { NativeMatrixInput } from '../matrix-functions/acceleration/native-matrix-rows.js';
-import type { DiscretizeMethod, StateSpace } from '../signal/systems/system-response.js';
+import type { DiscretizeMethod, StateSpace } from '@danielsimonjr/mathts-signal/internal';
 
 export type { DiscretizeMethod, StateSpace };
 

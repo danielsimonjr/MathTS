@@ -24,6 +24,16 @@ const domains = [
   'statistics',
 ];
 
+// A public domain can also forward names from its owning workspace.
+const workspaceOwners = {
+  geometry: ['@danielsimonjr/mathts-geometry'],
+  scalar: ['@danielsimonjr/mathts-expression'],
+  statistics: [
+    '@danielsimonjr/mathts-statistics',
+    '@danielsimonjr/mathts-statistics/internal/analysis',
+  ],
+};
+
 function specifiers(file) {
   const src = readFileSync(file, 'utf8');
   const pattern = /^\s*(?:import|export)\s+(?:[^;]*?\bfrom\s*)?['"]([^'"]+)['"]/gm;
@@ -35,12 +45,14 @@ function toTs(from, spec) {
 }
 
 for (const domain of domains) {
-  const dir = resolve(root, 'functions/src', domain);
+  const dir = resolve(root, domain === 'signal' ? 'signal/src' : 'functions/src', domain);
   const barrel = resolve(dir, 'index.ts');
 
-  test(`${domain}/index.ts re-exports only modules inside its domain`, () => {
-    const outside = specifiers(barrel).filter(
-      (spec) => !spec.startsWith('.') || !toTs(barrel, spec).startsWith(dir + sep)
+  test(`${domain}/index.ts re-exports only domain modules and their workspace owners`, () => {
+    const outside = specifiers(barrel).filter((spec) =>
+      spec.startsWith('.')
+        ? !toTs(barrel, spec).startsWith(dir + sep)
+        : !workspaceOwners[domain]?.includes(spec)
     );
     assert.deepEqual(outside, []);
   });
@@ -62,3 +74,11 @@ for (const domain of domains) {
     assert.deepEqual([...new Set(edges)].sort(), []);
   });
 }
+
+test('the functions root takes its signal domain directly from the signal workspace', () => {
+  const imports = specifiers(resolve(root, 'functions/src/index.ts'));
+  assert.deepEqual(
+    imports.filter((spec) => !spec.startsWith('.')),
+    ['@danielsimonjr/mathts-signal/internal/domain']
+  );
+});
