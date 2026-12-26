@@ -31,6 +31,7 @@ const SIDE_EFFECT_FREE = new Set([
   'statistics',
   'signal',
   'image',
+  'algebra',
   'gpu',
 ]);
 
