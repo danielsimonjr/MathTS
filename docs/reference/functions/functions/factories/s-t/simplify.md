@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-simplify(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...
+simplify(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
 simplify(...args: unknown[]): unknown
 ```
 

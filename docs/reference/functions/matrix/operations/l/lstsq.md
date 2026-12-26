@@ -19,6 +19,8 @@ lstsq(A: DecompositionMatrixInput, b: readonly (readonly number[])[], options?: 
 lstsq(A: DecompositionMatrixInput, b: DenseMatrix | SparseMatrix, options?: LstsqOptions & { fullOutput?: false; }): number[] | number[][]
 lstsq(A: DecompositionMatrixInput, b: readonly number[] | Float64Array | readonly (readonly number[])[] | DenseMatrix | SparseMatrix, options?: LstsqOptions): number[] | number[][] | LstsqResult<number[] | number[][]>
 lstsq(A: DecompositionMatrixInput | NumericOrUnitMatrix, b: readonly NumericOrUnit[], options?: LstsqOptions & { fullOutput?: false; }): NumericOrUnit[]
+lstsq(A: DecompositionMatrixInput | NumericOrUnitMatrix, b: readonly NumericOrUnit[] | NumericOrUnitMatrix, options: LstsqOptions & { fullOutput: true; }): UnitLstsqResult
+lstsq(A: DecompositionMatrixInput | NumericOrUnitMatrix, b: NumericOrUnitMatrix, options?: LstsqOptions & { fullOutput?: false; }): NumericOrUnit[] | NumericOrUnit[][]
 ```
 
 <!-- END GENERATED -->

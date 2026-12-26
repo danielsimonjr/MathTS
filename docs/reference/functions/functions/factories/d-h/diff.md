@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-diff(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...
+diff(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
 diff(...args: unknown[]): unknown
 ```
 

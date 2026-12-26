@@ -19,6 +19,9 @@ tanh(a: number[]): number[]
 tanh(a: number[][]): number[][]
 tanh(a: readonly ElementwiseLeaf[]): unknown[]
 tanh(a: DenseMatrix): DenseMatrix
+tanh(a: SparseMatrix): SparseMatrix
+tanh(a: Fraction): number
+tanh(a: unknown): unknown
 ```
 
 **See Also:** [`cosh`](../a-l/cosh.md) · [`sinh`](../m-s/sinh.md)

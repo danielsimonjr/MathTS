@@ -19,6 +19,14 @@ round(args_0: Complex, args_1: BigNumber): Complex
 round(args_0: Complex, args_1: number): Complex
 round(args_0: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>
 round(args_0: Fraction): Fraction
+round(args_0: Fraction, args_1: BigNumber): Fraction
+round(args_0: Fraction, args_1: number): Fraction
+round(args_0: bigint): bigint
+round(args_0: bigint, args_1: number | bigint | BigNumber): bigint
+round(args_0: number): number
+round(args_0: number, args_1: BigNumber): BigNumber
+round(args_0: number, args_1: number): number
+round(...args: unknown[]): unknown
 ```
 
 **See Also:** [`ceil`](../a-l/ceil.md) · [`fix`](../a-l/fix.md) · [`floor`](../a-l/floor.md) · [`floorDivide`](../a-l/floorDivide.md) · [`gcd`](../a-l/gcd.md) · [`lcm`](../a-l/lcm.md) · [`mod`](mod.md) · [`norm`](norm.md)

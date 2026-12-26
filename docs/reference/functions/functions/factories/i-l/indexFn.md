@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-indexFn(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...
+indexFn(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
 indexFn(...args: unknown[]): unknown
 ```
 

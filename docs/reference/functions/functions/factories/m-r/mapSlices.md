@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-mapSlices(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...
+mapSlices(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
 mapSlices(...args: unknown[]): unknown
 ```
 

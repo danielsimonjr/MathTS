@@ -19,6 +19,7 @@ xgcd(args_0: bigint, args_1: number): [bigint, bigint, bigint]
 xgcd(args_0: number, args_1: BigNumber): [BigNumber, number | BigNumber, BigNumber]
 xgcd(args_0: number, args_1: bigint): [bigint, bigint, bigint]
 xgcd(args_0: number, args_1: number): [number, number, number]
+xgcd(...args: unknown[]): [number, number, number] | [bigint, bigint, bigint] | [BigNumber, number | BigNumber, BigNumber] | [Fraction, number | Fraction, Fraction]
 ```
 
 **See Also:** [`createXgcd`](../c-2/createXgcd.md)

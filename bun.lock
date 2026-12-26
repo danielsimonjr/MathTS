@@ -178,6 +178,19 @@
         "vitest": "^5.0.0",
       },
     },
+    "fusion": {
+      "name": "@danielsimonjr/mathts-fusion",
+      "version": "0.1.0",
+      "dependencies": {
+        "@danielsimonjr/mathts-algebra": "^0.1.0",
+      },
+      "devDependencies": {
+        "@types/node": "^26.4.0",
+        "tsdown": "^0.23.0",
+        "typescript": "^7.0.2",
+        "vitest": "^5.0.0",
+      },
+    },
     "geometry": {
       "name": "@danielsimonjr/mathts-geometry",
       "version": "0.3.0",
@@ -221,6 +234,20 @@
         "vitest": "^5.0.0",
       },
     },
+    "knots": {
+      "name": "@danielsimonjr/mathts-knots",
+      "version": "0.1.0",
+      "dependencies": {
+        "@danielsimonjr/mathts-algebra": "^0.1.0",
+        "@danielsimonjr/mathts-topology": "^0.1.0",
+      },
+      "devDependencies": {
+        "@types/node": "^26.4.0",
+        "tsdown": "^0.23.0",
+        "typescript": "^7.0.2",
+        "vitest": "^5.0.0",
+      },
+    },
     "lean": {
       "name": "@danielsimonjr/mathts-lean",
       "version": "0.1.0",
@@ -228,6 +255,20 @@
         "@danielsimonjr/mathts-core": "^0.33.1",
         "@danielsimonjr/mathts-expression": "^0.16.1",
         "@danielsimonjr/mathts-functions": "^0.92.2",
+      },
+      "devDependencies": {
+        "@types/node": "^26.4.0",
+        "tsdown": "^0.23.0",
+        "typescript": "^7.0.2",
+        "vitest": "^5.0.0",
+      },
+    },
+    "lie": {
+      "name": "@danielsimonjr/mathts-lie",
+      "version": "0.1.0",
+      "dependencies": {
+        "@danielsimonjr/mathts-algebra": "^0.1.0",
+        "@danielsimonjr/mathts-core": "^0.33.1",
       },
       "devDependencies": {
         "@types/node": "^26.4.0",
@@ -381,6 +422,21 @@
         "vitest": "^5.0.0",
       },
     },
+    "topology": {
+      "name": "@danielsimonjr/mathts-topology",
+      "version": "0.1.0",
+      "dependencies": {
+        "@danielsimonjr/mathts-algebra": "^0.1.0",
+        "@danielsimonjr/mathts-geometry": "^0.3.0",
+        "@danielsimonjr/mathts-matrix": "^0.16.0",
+      },
+      "devDependencies": {
+        "@types/node": "^26.4.0",
+        "tsdown": "^0.23.0",
+        "typescript": "^7.0.2",
+        "vitest": "^5.0.0",
+      },
+    },
     "trigonometry": {
       "name": "@danielsimonjr/mathts-trigonometry",
       "version": "0.3.1",
@@ -514,13 +570,19 @@
 
     "@danielsimonjr/mathts-functions": ["@danielsimonjr/mathts-functions@workspace:functions"],
 
+    "@danielsimonjr/mathts-fusion": ["@danielsimonjr/mathts-fusion@workspace:fusion"],
+
     "@danielsimonjr/mathts-geometry": ["@danielsimonjr/mathts-geometry@workspace:geometry"],
 
     "@danielsimonjr/mathts-gpu": ["@danielsimonjr/mathts-gpu@workspace:gpu"],
 
     "@danielsimonjr/mathts-image": ["@danielsimonjr/mathts-image@workspace:image"],
 
+    "@danielsimonjr/mathts-knots": ["@danielsimonjr/mathts-knots@workspace:knots"],
+
     "@danielsimonjr/mathts-lean": ["@danielsimonjr/mathts-lean@workspace:lean"],
+
+    "@danielsimonjr/mathts-lie": ["@danielsimonjr/mathts-lie@workspace:lie"],
 
     "@danielsimonjr/mathts-linalg": ["@danielsimonjr/mathts-linalg@workspace:linalg"],
 
@@ -539,6 +601,8 @@
     "@danielsimonjr/mathts-statistics": ["@danielsimonjr/mathts-statistics@workspace:statistics"],
 
     "@danielsimonjr/mathts-tensor": ["@danielsimonjr/mathts-tensor@workspace:tensor"],
+
+    "@danielsimonjr/mathts-topology": ["@danielsimonjr/mathts-topology@workspace:topology"],
 
     "@danielsimonjr/mathts-trigonometry": ["@danielsimonjr/mathts-trigonometry@workspace:trigonometry"],
 

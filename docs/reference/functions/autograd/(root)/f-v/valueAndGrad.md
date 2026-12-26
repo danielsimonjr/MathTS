@@ -16,3 +16,19 @@ valueAndGrad(fn: ScalarFn, x: NumericInput): { value: number; grad: Float64Array
 
 **See Also:** [`grad`](grad.md)
 <!-- END GENERATED -->
+
+Evaluate a scalar expression and differentiate it in one call.
+
+## Details
+
+The callback builds a scalar result using taped operations. `grad` in the result contains one partial derivative per input entry, in the original storage order.
+
+## Examples
+
+### Basic Examples
+
+```ts
+const result = valueAndGrad((x) => x.mul(x).sum(), [3, 4]);
+result.value; // => 25
+Array.from(result.grad); // => [6,8]
+```

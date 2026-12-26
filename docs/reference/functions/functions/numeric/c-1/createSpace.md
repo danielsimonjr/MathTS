@@ -13,9 +13,8 @@
 ```ts
 createSpace(f: SpaceCurveFunction | SpaceCurveFunctionTuple, options?: CreateSpaceOptions): SpaceResult
 createSpace(f: SpaceCurveFunction | SpaceCurveFunctionTuple, t0: NumericOrUnit, t1: NumericOrUnit, tGrid?: number): SpaceResult
-createSpace(f: MeshFunction | MeshFunctionTuple, options: CreateMeshOptions & { s0: NumericOrUnit; s1: NumericOrUnit }): MeshResult
+createSpace(f: MeshFunction | MeshFunctionTuple, options: CreateMeshOptions & { s0: NumericOrUnit; s1: NumericOrUnit; }): MeshResult
 createSpace(f: MeshFunction | MeshFunctionTuple, s0: NumericOrUnit, s1: NumericOrUnit, t0: NumericOrUnit, t1: NumericOrUnit, sGrid?: number, tGrid?: number): MeshResult
-createSpace(f: SpaceCurveFunction | SpaceCurveFunctionTuple | MeshFunction | MeshFunctionTuple, optionsOrT0?: CreateSpaceOptions | CreateMeshOptions | NumericOrUnit, t1OrS1?: NumericOrUnit, tGridOrT0?: number | NumericOrUnit, t1Arg?: NumericOrUnit,...
 ```
 
 **See Also:** [`createMesh`](createMesh.md)

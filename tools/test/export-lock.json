@@ -74753,6 +74753,442 @@
       }
     }
   },
+  "@danielsimonjr/mathts-topology": {
+    ".": {
+      "ChainMap": {
+        "kind": "type"
+      },
+      "Coefficients": {
+        "kind": "type"
+      },
+      "CubicalComplex": {
+        "kind": "type"
+      },
+      "FacePairing": {
+        "kind": "type"
+      },
+      "FilteredFace": {
+        "kind": "type"
+      },
+      "FiniteChains": {
+        "kind": "type"
+      },
+      "GridCell": {
+        "kind": "type"
+      },
+      "InducedMap": {
+        "kind": "type"
+      },
+      "PairedTriangulation": {
+        "kind": "type"
+      },
+      "PersistenceBar": {
+        "kind": "type"
+      },
+      "Simplex": {
+        "kind": "type"
+      },
+      "SimplicialComplex": {
+        "kind": "type"
+      },
+      "SurfaceType": {
+        "kind": "type"
+      },
+      "alphaFiltration": {
+        "kind": "function"
+      },
+      "barycentricSubdivision": {
+        "kind": "function"
+      },
+      "boundaryFaces": {
+        "kind": "function"
+      },
+      "chainCohomology": {
+        "kind": "function"
+      },
+      "chainHomology": {
+        "kind": "function"
+      },
+      "classifySurface": {
+        "kind": "function"
+      },
+      "closedStar": {
+        "kind": "function"
+      },
+      "cubicalChains": {
+        "kind": "function"
+      },
+      "cubicalComplex": {
+        "kind": "function"
+      },
+      "diagramBottleneckDistance": {
+        "kind": "function"
+      },
+      "diagramWassersteinDistance": {
+        "kind": "function"
+      },
+      "facetsOf": {
+        "kind": "function"
+      },
+      "fundamentalPresentation": {
+        "kind": "function"
+      },
+      "inducedCohomologyMap": {
+        "kind": "function"
+      },
+      "inducedHomologyMap": {
+        "kind": "function"
+      },
+      "lensSpaceHomology": {
+        "kind": "function"
+      },
+      "lensSpaceTriangulation": {
+        "kind": "function"
+      },
+      "lensSpacesHomeomorphic": {
+        "kind": "function"
+      },
+      "pairedTriangulation": {
+        "kind": "function"
+      },
+      "persistenceBarcode": {
+        "kind": "function"
+      },
+      "poincareSphere": {
+        "kind": "function"
+      },
+      "projectivePlaneComplex": {
+        "kind": "function"
+      },
+      "ripsFiltration": {
+        "kind": "function"
+      },
+      "simplexCone": {
+        "kind": "function"
+      },
+      "simplexLink": {
+        "kind": "function"
+      },
+      "simplicialChains": {
+        "kind": "function"
+      },
+      "simplicialComplex": {
+        "kind": "function"
+      },
+      "simplicialEulerCharacteristic": {
+        "kind": "function"
+      },
+      "simplicialHomology": {
+        "kind": "function"
+      },
+      "simplicialJoin": {
+        "kind": "function"
+      },
+      "simplicialSuspension": {
+        "kind": "function"
+      },
+      "skeleton": {
+        "kind": "function"
+      },
+      "sphereComplex": {
+        "kind": "function"
+      },
+      "squareSurface": {
+        "kind": "function"
+      },
+      "validateChains": {
+        "kind": "function"
+      }
+    }
+  },
+  "@danielsimonjr/mathts-lie": {
+    ".": {
+      "CartanData": {
+        "kind": "type"
+      },
+      "LieAnalysis": {
+        "kind": "type"
+      },
+      "LieMatrix": {
+        "kind": "type"
+      },
+      "VectorR": {
+        "kind": "type"
+      },
+      "Weight": {
+        "kind": "type"
+      },
+      "WeightTerm": {
+        "kind": "type"
+      },
+      "WeylElement": {
+        "kind": "type"
+      },
+      "analyzeLieAlgebra": {
+        "kind": "function"
+      },
+      "branchCharacter": {
+        "kind": "function"
+      },
+      "cartanData": {
+        "kind": "function"
+      },
+      "casimirEigenvalue": {
+        "kind": "function"
+      },
+      "crystalOperator": {
+        "kind": "function"
+      },
+      "lieCharacter": {
+        "kind": "function"
+      },
+      "matrixLieBracket": {
+        "kind": "function"
+      },
+      "quantumDimension": {
+        "kind": "function"
+      },
+      "tensorDecomposition": {
+        "kind": "function"
+      },
+      "vectorRMatrix": {
+        "kind": "function"
+      },
+      "weylDimension": {
+        "kind": "function"
+      },
+      "weylElement": {
+        "kind": "function"
+      },
+      "weylOrbit": {
+        "kind": "function"
+      }
+    }
+  },
+  "@danielsimonjr/mathts-knots": {
+    ".": {
+      "ArcPosition": {
+        "kind": "type"
+      },
+      "BracketMethod": {
+        "kind": "type"
+      },
+      "Crossing": {
+        "kind": "type"
+      },
+      "DiagramAnalysis": {
+        "kind": "type"
+      },
+      "DowkerCode": {
+        "kind": "type"
+      },
+      "GarsideForm": {
+        "kind": "type"
+      },
+      "GaussCode": {
+        "kind": "type"
+      },
+      "GoeritzForm": {
+        "kind": "type"
+      },
+      "KhovanovGroup": {
+        "kind": "type"
+      },
+      "PlanarDiagram": {
+        "kind": "type"
+      },
+      "WirtingerPresentation": {
+        "kind": "type"
+      },
+      "alexanderPolynomial": {
+        "kind": "function"
+      },
+      "analyzeDiagram": {
+        "kind": "function"
+      },
+      "braidClosure": {
+        "kind": "function"
+      },
+      "braidEqual": {
+        "kind": "function"
+      },
+      "colouredJonesPolynomial": {
+        "kind": "function"
+      },
+      "connectedSum": {
+        "kind": "function"
+      },
+      "conwayPolynomial": {
+        "kind": "function"
+      },
+      "diagramFromDowker": {
+        "kind": "function"
+      },
+      "diagramFromGauss": {
+        "kind": "function"
+      },
+      "dowkerCode": {
+        "kind": "function"
+      },
+      "foxColourings": {
+        "kind": "function"
+      },
+      "garsideNormalForm": {
+        "kind": "function"
+      },
+      "gaussCode": {
+        "kind": "function"
+      },
+      "goeritzMatrix": {
+        "kind": "function"
+      },
+      "homflyPolynomial": {
+        "kind": "function"
+      },
+      "insertReidemeisterI": {
+        "kind": "function"
+      },
+      "insertReidemeisterII": {
+        "kind": "function"
+      },
+      "jonesPolynomial": {
+        "kind": "function"
+      },
+      "kauffmanBracket": {
+        "kind": "function"
+      },
+      "khovanovHomology": {
+        "kind": "function"
+      },
+      "levineTristramSignature": {
+        "kind": "function"
+      },
+      "linkDeterminant": {
+        "kind": "function"
+      },
+      "linkSignature": {
+        "kind": "function"
+      },
+      "linkingNumber": {
+        "kind": "function"
+      },
+      "mirrorDiagram": {
+        "kind": "function"
+      },
+      "pretzelLink": {
+        "kind": "function"
+      },
+      "primeKnot": {
+        "kind": "function"
+      },
+      "primeKnotNames": {
+        "kind": "object"
+      },
+      "quandleColourings": {
+        "kind": "function"
+      },
+      "reduceBraidWord": {
+        "kind": "function"
+      },
+      "reducedBurau": {
+        "kind": "function"
+      },
+      "reidemeisterMove": {
+        "kind": "function"
+      },
+      "seifertCircles": {
+        "kind": "function"
+      },
+      "seifertGenusBound": {
+        "kind": "function"
+      },
+      "seifertMatrix": {
+        "kind": "function"
+      },
+      "torusLink": {
+        "kind": "function"
+      },
+      "twoBridgeLink": {
+        "kind": "function"
+      },
+      "wirtingerPresentation": {
+        "kind": "function"
+      },
+      "writhe": {
+        "kind": "function"
+      }
+    }
+  },
+  "@danielsimonjr/mathts-fusion": {
+    ".": {
+      "BranchedTriangulation": {
+        "kind": "type"
+      },
+      "FusionRing": {
+        "kind": "type"
+      },
+      "ModularCategory": {
+        "kind": "type"
+      },
+      "braidRepresentation": {
+        "kind": "function"
+      },
+      "centralCharge": {
+        "kind": "function"
+      },
+      "centralChargePhase": {
+        "kind": "function"
+      },
+      "checkHexagon": {
+        "kind": "function"
+      },
+      "checkModularData": {
+        "kind": "function"
+      },
+      "checkPentagon": {
+        "kind": "function"
+      },
+      "cyclicCategory": {
+        "kind": "function"
+      },
+      "fibonacciCategory": {
+        "kind": "function"
+      },
+      "frobeniusPerronDimensions": {
+        "kind": "function"
+      },
+      "fusionProduct": {
+        "kind": "function"
+      },
+      "fusionRing": {
+        "kind": "function"
+      },
+      "fusionRingProduct": {
+        "kind": "function"
+      },
+      "isingCategory": {
+        "kind": "function"
+      },
+      "lensSpaceWRT": {
+        "kind": "function"
+      },
+      "pairedTuraevViro": {
+        "kind": "function"
+      },
+      "su2Category": {
+        "kind": "function"
+      },
+      "turaevViro": {
+        "kind": "function"
+      },
+      "universalGrading": {
+        "kind": "function"
+      },
+      "verlindeDimension": {
+        "kind": "function"
+      }
+    }
+  },
   "@danielsimonjr/mathts-parallel": {
     ".": {
       "BitwiseBinaryOp": {

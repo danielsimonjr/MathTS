@@ -11,6 +11,8 @@ import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
 import { deepEqual, equal, ok } from 'node:assert/strict';
 import test from 'node:test';
+import { dispatchReader } from './dispatch.mjs';
+import { needsUsage, usageReader } from './usage.mjs';
 
 import {
   CATEGORIES,
@@ -160,6 +162,10 @@ const EXPECTED_PER_CATEGORY = {
   'statistics/process-distributions': 3,
   'statistics/smoothed-densities': 2,
   'statistics/learned-distributions': 1,
+  'topology/(root)': 35,
+  'lie/(root)': 13,
+  'knots/(root)': 38,
+  'fusion/(root)': 19,
   'algebra/(root)': 35,
   'functions/image': 373,
   'functions/cas': 418,
@@ -815,7 +821,10 @@ test('a public-API-only category pages the functions-export surface only', () =>
     'expression/node',
     'expression/scalar-tree',
     'expression/worksheet',
+    'fusion/(root)',
     'gpu/(root)',
+    'knots/(root)',
+    'lie/(root)',
     'matrix/(root)',
     'matrix/backends',
     'matrix/operations',
@@ -829,6 +838,7 @@ test('a public-API-only category pages the functions-export surface only', () =>
     'plot/three',
     'statistics/(root)',
     'statistics/descriptive-measures',
+    'topology/(root)',
     'typed-function/(root)',
     'workbook/(root)',
     'workbook/document',
@@ -1661,4 +1671,134 @@ test('See Also links exact names across packages and preserves existing links an
   equal(after, before.replace('`foo`,', '[`foo`](../a/b/foo-2.md),'));
   deepEqual([...missing], ['foo']);
   equal(linkSeeAlso(after, 'c/demo.md', targets), after);
+});
+
+test('optional dispatch follows the actual declaration, its helpers and enabled policy keys', () => {
+  const read = dispatchReader(REPO);
+  const inventory = loadInventory();
+  const routes = (name, pkg) => {
+    const record = inventory.records.find((r) => r.name === name && r.package === pkg);
+    ok(record);
+    return read(record);
+  };
+  deepEqual(routes('sin', 'trigonometry'), ['WASM (`array_sin_ptr`)']);
+  // tan shares the bridge with sin but has no active policy band.
+  deepEqual(routes('tan', 'trigonometry'), []);
+  deepEqual(routes('multiply', 'arithmetic'), ['WASM (matrix multiplication)']);
+  deepEqual(routes('parallelSum', 'parallel'), ['worker pool (`sum`)']);
+  deepEqual(routes('parallelFFT', 'signal'), ['WebGPU (f32)', 'worker pool (`fftBatch`)']);
+  deepEqual(routes('convolveAsync', 'signal'), ['WebGPU (f32)']);
+  deepEqual(routes('convolve', 'signal'), []);
+  deepEqual(routes('fuseUnaryChainAsync', 'functions'), ['WASM (`fused_chain`)', 'WebGPU (f32)']);
+  deepEqual(routes('fuseUnaryChain', 'functions'), ['WASM (`fused_chain`)']);
+  deepEqual(routes('gpuAdd', 'functions'), ['WebGPU (f32)']);
+  deepEqual(routes('chebyshevT', 'functions'), ['WASM (`chebyshev_t_ptr`)']);
+  deepEqual(routes('besselJ', 'functions'), []);
+});
+
+test('optional dispatch ignores comments, unrelated imports and shadowed parameters', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'function-dispatch-'));
+  try {
+    const file = 'functions/src/typed/fast-paths/example.ts';
+    const policy = 'core/src/platform/wasm-policy.ts';
+    mkdirSync(dirname(join(dir, policy)), { recursive: true });
+    mkdirSync(dirname(join(dir, file)), { recursive: true });
+    writeFileSync(join(dir, policy), 'const WASM_DISPATCH_POLICY = { array_abs_ptr: { min: 1 } };');
+    writeFileSync(
+      join(dir, file),
+      [
+        "import { f64UnaryDispatched as evaluate } from '@danielsimonjr/mathts-matrix/internal';",
+        "import { gpuMatrixBackend } from './pretend.js';",
+        "export function actual(a) { return evaluate(a, 'abs', Math.abs); }",
+        'export function dynamic(a, name) { return evaluate(a, name, Math.abs); }',
+        "export function local(a, evaluate) { return evaluate(a, 'abs', Math.abs); }",
+        "export function other(a) { /* evaluate(a, 'abs') */ return gpuMatrixBackend.addAsync(a); }",
+      ].join('\n')
+    );
+    const read = dispatchReader(dir);
+    deepEqual(read({ sourceFile: file, name: 'actual' }), ['WASM (`array_abs_ptr`)']);
+    for (const name of ['dynamic', 'local', 'other', 'abs'])
+      deepEqual(read({ sourceFile: file, name }), []);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('optional dispatch appears in page facts only for detected routes', () => {
+  const context = buildContext(loadInventory()).contexts.get('trigonometry/trig-dispatch');
+  const sin = renderFactsBlock(context.byName.get('sin'), context);
+  ok(sin.includes('**Optional dispatch:** WASM (`array_sin_ptr`).'));
+  ok(sin.indexOf('**Optional dispatch:**') < sin.indexOf('**Usage**'));
+  ok(!renderFactsBlock(context.byName.get('tan'), context).includes('**Optional dispatch:**'));
+});
+
+test('complete usage distinguishes clipped types from rest parameters and tuple spreads', () => {
+  for (const signature of [
+    '(a: number): number',
+    '(...items: number[]): number',
+    '(...perms: readonly [readonly number[], ...(readonly number[])[]]): number[]',
+  ])
+    equal(needsUsage({ signatures: [signature] }), false);
+  for (const signature of [
+    '(a: number): Array<...>',
+    '(a: number): Readonly<...',
+    '(x: A | ... 12 more ... | Z): void',
+  ])
+    equal(needsUsage({ signatures: [signature] }), true);
+});
+
+test('complete usage resolves emitted overloads and runtime declarations without mutating the inventory', () => {
+  const root = mkdtempSync(join(tmpdir(), 'usage-'));
+  try {
+    const sample = {
+      name: 'sample',
+      package: 'example',
+      sourceFile: 'example/src/api.ts',
+      signatures: Array(8).fill('(a:number):number'),
+    };
+    const runtime = { name: '__collect', package: 'assembly', sourceFile: null, signatures: [] };
+    const long = { ...sample, name: 'long', signatures: ['(input:...'] };
+    const data = [sample, long, runtime];
+    const read = usageReader(root, () => data);
+    mkdirSync(join(root, 'example/dist'), { recursive: true });
+    mkdirSync(join(root, 'assembly/build'), { recursive: true });
+    writeFileSync(
+      join(root, 'assembly/build/mathts.d.ts'),
+      'export declare function __collect(): void;'
+    );
+    const longLiteral = 'x'.repeat(300);
+    writeFileSync(
+      join(root, 'example/dist/api.d.ts'),
+      [
+        ...Array.from(
+          { length: 11 },
+          (_, i) => 'export declare function sample(a: ' + i + '): number;'
+        ),
+        "export declare function long(input: '" + longLiteral + "'): Promise<string>;",
+      ].join('\n')
+    );
+    equal(read(sample).length, 11);
+    equal(read(sample)[10], '(a: 10): number');
+    ok(read(long)[0].includes(longLiteral));
+    deepEqual(read(runtime), ['(): void']);
+    equal(sample.signatures.length, 8);
+    deepEqual(long.signatures, ['(input:...']);
+    deepEqual(runtime.signatures, []);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('complete usage restores the public typed overloads and the bundled assembly interface', () => {
+  const context = buildContext(loadInventory());
+  const lines = (name) => usageLines(context.functions.find((r) => r.name === name));
+  ok(lines('add').length > 8);
+  ok(lines('add').includes('add(a: Dual, b: Dual): Dual'));
+  ok(lines('MovingMap')[0].length > 240);
+  ok(lines('ZernikeR').every((line) => !line.includes('<...>')));
+  ok(lines('mathTyped')[0].includes('TypedResult<'));
+  deepEqual(lines('__new'), ['__new(size: number, id: number): number']);
+  deepEqual(lines('__pin'), ['__pin(ptr: number): number']);
+  deepEqual(lines('__unpin'), ['__unpin(ptr: number): void']);
+  deepEqual(lines('__collect'), ['__collect(): void']);
 });

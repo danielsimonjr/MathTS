@@ -11,9 +11,8 @@
 **Usage**
 
 ```ts
-connect(systems: LtiModelInput | readonly LtiModelInput[], connectionsOrInputs: readonly string[] | ConnectNamedSpec | ConnectIndexSpec | readonly (readonly number[])[], outputsOrInputs?: readonly string[] | readonly number[], maybeOutputs?: re...
-connect(systems: DelayStateSpaceModel | readonly DelaySystemInput[], connectionsOrInputs: readonly string[] | ConnectNamedSpec | ConnectIndexSpec | readonly (readonly number[])[], outputsOrInputs?: readonly string[] | readonly number[], maybeOu...
-connect(systems: DelaySystemInput | readonly DelaySystemInput[], connectionsOrInputs: readonly string[] | ConnectNamedSpec | ConnectIndexSpec | readonly (readonly number[])[], outputsOrInputs?: readonly string[] | readonly number[], maybeOutput...
+connect(systems: LtiModelInput | readonly LtiModelInput[], connectionsOrInputs: readonly string[] | ConnectNamedSpec | ConnectIndexSpec | readonly (readonly number[])[], outputsOrInputs?: readonly string[] | readonly number[], maybeOutputs?: readonly number[]): StateSpaceModel
+connect(systems: DelayStateSpaceModel | readonly DelaySystemInput[], connectionsOrInputs: readonly string[] | ConnectNamedSpec | ConnectIndexSpec | readonly (readonly number[])[], outputsOrInputs?: readonly string[] | readonly number[], maybeOutputs?: readonly number[]): StateSpaceModel | DelayStateSpaceModel
 ```
 
 **See Also:** [`feedback`](../e-h/feedback.md) · [`parallel`](../p-r/parallel.md) · [`seriesConnect`](../s-1/seriesConnect.md) · [`systemsModelFeedbackConnect`](../s-1/systemsModelFeedbackConnect.md) · [`systemsModelSeriesConnect`](../s-2/systemsModelSeriesConnect.md)

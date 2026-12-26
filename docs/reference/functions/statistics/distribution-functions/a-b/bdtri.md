@@ -12,7 +12,7 @@
 
 ```ts
 bdtri(k: number, n: number, y: number): number
-bdtri(k: number | Float64Array<ArrayBufferLike>, n: number | Float64Array<ArrayBufferLike>, y: number | Float64Array<...>): Float64Array
+bdtri(k: number | Float64Array<ArrayBufferLike>, n: number | Float64Array<ArrayBufferLike>, y: number | Float64Array<ArrayBufferLike>): Float64Array
 bdtri(k: RealUfuncArg, n: RealUfuncArg, y: RealUfuncArg): number[]
 ```
 

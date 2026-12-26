@@ -12,7 +12,11 @@
         "docs/reference/functions/assembly/(root)",
         "docs/reference/functions/autograd/(root)",
         "docs/reference/functions/statistics/(root)",
-        "docs/reference/functions/packages/typed-function/(root)"
+        "docs/reference/functions/packages/typed-function/(root)",
+        "docs/reference/functions/fusion/(root)",
+        "docs/reference/functions/knots/(root)",
+        "docs/reference/functions/lie/(root)",
+        "docs/reference/functions/topology/(root)"
       ]
     },
     "a": {
@@ -760,7 +764,10 @@
         "core/tests/fixtures",
         "functions/tests/fixtures",
         "parallel/tests/workerpool/fixtures",
-        "trigonometry/tests/fixtures"
+        "trigonometry/tests/fixtures",
+        "algebra/tests/fixtures",
+        "fusion/tests/fixtures",
+        "lie/tests/fixtures"
       ]
     },
     "format": {
@@ -1668,7 +1675,8 @@
       "reason": "First-letter bucket folders for reference categories: docs/reference/functions/core/types/s-v and docs/reference/functions/functions/image/s-v bucket the same letter range of different categories (#3020 wave 7).",
       "paths": [
         "docs/reference/functions/core/types/s-v",
-        "docs/reference/functions/functions/image/s-v"
+        "docs/reference/functions/functions/image/s-v",
+        "docs/reference/functions/topology/(root)/s-v"
       ]
     },
     "scalar": {
@@ -1964,7 +1972,7 @@
     },
     "tools": {
       "reason": "Lean command-line tools are local to the optional workspace. Repository tooling stays at the root.",
-      "paths": ["lean/tools", "tools"]
+      "paths": ["lean/tools", "tools", "knots/tools", "lie/tools", "topology/tools"]
     },
     "transforms": {
       "reason": "Geometry covers coordinate transforms and signal implements FFTs. Functions tests the signal re-exports and symbolic CAS transforms.",
@@ -2146,6 +2154,40 @@
         "docs/reference/functions/statistics/distribution-functions/z",
         "docs/reference/functions/functions/signal/z"
       ]
+    },
+    "a-r": {
+      "paths": [
+        "docs/reference/functions/core/numeric/a-r",
+        "docs/reference/functions/topology/(root)/a-r"
+      ],
+      "reason": "Generated alphabetical buckets group unrelated reference pages in separate packages."
+    },
+    "b-v": {
+      "paths": [
+        "docs/reference/functions/fusion/(root)/b-v",
+        "docs/reference/functions/geometry/spatial/b-v"
+      ],
+      "reason": "Generated alphabetical buckets group unrelated reference pages in separate packages."
+    },
+    "fusion": {
+      "paths": ["docs/reference/functions/fusion", "fusion"],
+      "reason": "Generated function reference matches its workspace name."
+    },
+    "knots": {
+      "paths": ["docs/reference/functions/knots", "knots"],
+      "reason": "Generated function reference matches its workspace name."
+    },
+    "lie": {
+      "paths": ["docs/reference/functions/lie", "lie"],
+      "reason": "Generated alphabetical buckets group unrelated reference pages in separate packages."
+    },
+    "topology": {
+      "paths": ["docs/reference/functions/topology", "topology"],
+      "reason": "Generated function reference matches its workspace name."
+    },
+    "a-m": {
+      "paths": ["docs/reference/functions/knots/(root)/a-m", "docs/reference/guides/a-m"],
+      "reason": "Generated alphabetical buckets group unrelated reference pages in separate packages."
     }
   },
   "forbiddenPaths": {

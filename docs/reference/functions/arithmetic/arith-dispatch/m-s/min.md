@@ -19,6 +19,9 @@ min<T extends ExtremumScalar>(data: readonly T[] | readonly (readonly T[])[]): T
 min<T extends ExtremumScalar>(data: readonly (readonly T[])[], axis: number): T[]
 min(data: readonly number[] | readonly (readonly number[])[], flagOrOpts: string | StatReduceOptions): number | number[] | ExtremumIndexResult
 min(data: readonly number[] | readonly (readonly number[])[], dimOrFlag: number | string, flagOrOpts: string | StatReduceOptions): number | number[] | ExtremumIndexResult
+min(...args: unknown[]): unknown
+min(data: AxisReductionInput, options: AxisReduceOptions): unknown
+min(data: AxisReductionInput, axis: number, options: AxisReduceOptions): unknown
 ```
 
 **Aliases:** `amin`

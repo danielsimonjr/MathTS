@@ -19,6 +19,11 @@ sqrt(a: BigNumber): BigNumber | Complex
 sqrt(a: Fraction): number | Complex
 sqrt(a: Dual): Dual
 sqrt(a: NumberTypedArray): Float64Array
+sqrt(a: number[]): (number | Complex)[]
+sqrt(a: number[][]): (number | Complex)[][]
+sqrt(a: readonly ElementwiseLeaf[]): unknown[]
+sqrt(a: DenseMatrix): DenseMatrix | (number | Complex)[][]
+sqrt(a: SparseMatrix): SparseMatrix | (number | Complex)[][]
 ```
 
 **See Also:** [`cbrt`](../a-l/cbrt.md) · [`cube`](../a-l/cube.md) · [`nthRoot`](nthRoot.md) · [`pow`](pow.md) · [`square`](square.md)

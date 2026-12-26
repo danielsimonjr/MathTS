@@ -11,13 +11,13 @@
 **Usage**
 
 ```ts
-composition(args_0: bigint, args_1: bigint): bigint
-composition(args_0: bigint | Fraction, args_1: Fraction): Fraction
-composition(args_0: Fraction, args_1: bigint): Fraction
-composition(args_0: number, args_1: number | bigint | Fraction): number
-composition(args_0: bigint | Fraction, args_1: number): number
-composition(args_0: Fraction, args_1: BigNumber): never
 composition(args_0: BigNumber, args_1: Fraction): never
+composition(args_0: Fraction, args_1: BigNumber): never
+composition(args_0: Fraction, args_1: bigint): Fraction
+composition(args_0: bigint | Fraction, args_1: Fraction): Fraction
+composition(args_0: bigint | Fraction, args_1: number): number
+composition(args_0: bigint, args_1: bigint): bigint
+composition(args_0: number, args_1: number | bigint | Fraction): number
 composition(...args: unknown[]): unknown
 ```
 

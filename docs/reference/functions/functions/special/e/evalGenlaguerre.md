@@ -12,8 +12,8 @@
 
 ```ts
 evalGenlaguerre(n: number, alpha: number, x: number): number
-evalGenlaguerre(n: number | Float64Array<ArrayBufferLike>, alpha: number | Float64Array<ArrayBufferLike>, x: number | Float64Array<...>): Float64Array
-evalGenlaguerre(n: RealUfuncArg, alpha: RealUfuncArg, x: RealUfuncArg...
+evalGenlaguerre(n: number | Float64Array<ArrayBufferLike>, alpha: number | Float64Array<ArrayBufferLike>, x: number | Float64Array<ArrayBufferLike>): Float64Array
+evalGenlaguerre(n: RealUfuncArg, alpha: RealUfuncArg, x: RealUfuncArg): number[]
 ```
 
 **See Also:** [`assocLaguerre`](../a/assocLaguerre.md) · [`assocLegendrePAll`](../a/assocLegendrePAll.md) · [`evalChebyc`](evalChebyc.md) · [`evalChebys`](evalChebys.md) · [`evalHermitenorm`](evalHermitenorm.md) · [`evalShChebyt`](evalShChebyt.md) · [`evalShChebyu`](evalShChebyu.md) · [`evalShJacobi`](evalShJacobi.md)

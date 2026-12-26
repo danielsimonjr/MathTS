@@ -13,7 +13,6 @@
 ```ts
 spapi(knotsOrOrder: number | SplineVectorInput, x: SplineVectorInput, y: SplineVectorInput): BForm
 spapi(knotsOrOrder: readonly [number | SplineVectorInput, number | SplineVectorInput], x: readonly [SplineVectorInput, SplineVectorInput], y: readonly (readonly number[])[]): BForm2D
-spapi(knotsOrOrder: number | SplineVectorInput | readonly [number | SplineVectorInput, number | SplineVectorInput], x: SplineVectorInput | readonly [SplineVectorInput, SplineVectorInput], y: SplineVectorInput | readonly (readonly number[])[])...
 ```
 
 **See Also:** [`Binterp`](../b-1/Binterp.md) · [`make_interp_spline`](../m/make_interp_spline.md) · [`spap2`](spap2.md) · [`spaps`](spaps.md) · [`spcrv`](spcrv.md) · [`splev`](splev.md) · [`splrep`](../s-3/splrep.md) · [`spmak`](../s-3/spmak.md)

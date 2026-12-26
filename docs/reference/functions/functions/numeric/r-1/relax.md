@@ -12,8 +12,7 @@
 
 ```ts
 relax(f: readonly (readonly number[])[], u: readonly (readonly number[])[], opts?: RelaxOptions): number[][]
-relax(a: readonly (readonly number[])[], b: readonly (readonly number[])[], c: readonly (readonly number[])[], d: readonly (readonly number[])[], e: readonly (readonly number[])[], f: readonly (readonly number[])[], u: readonly (readonly numb...
-relax(a: readonly (readonly number[])[], b: readonly (readonly number[])[], c?: readonly (readonly number[])[] | RelaxOptions, d?: readonly (readonly number[])[], e?: readonly (readonly number[])[], f?: readonly (readonly number[])[], u?: rea...
+relax(a: readonly (readonly number[])[], b: readonly (readonly number[])[], c: readonly (readonly number[])[], d: readonly (readonly number[])[], e: readonly (readonly number[])[], f: readonly (readonly number[])[], u: readonly (readonly number[])[], rjac: number, opts?: RelaxOptions): number[][]
 ```
 
 **See Also:** [`multigrid`](../m/multigrid.md)

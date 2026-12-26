@@ -25,6 +25,19 @@ Factory that builds the `createUnit` typed function for a given function scope.
 - Options carry `prefixes`, `aliases`, `offset`, and `override`; `override: true` replaces an existing unit, which includes built-ins such as `furlong`.
 - The factory requires the `typed` function and the `Unit` type of its instance, both of which must be registered in the caller's typed instance.
 
+## Examples
+
+### Basic Examples
+
+Use `mathTyped` from the core package as `typed` alongside its `Unit` class. Remove the temporary unit after checking the scale.
+
+```ts
+const register = createCreateUnit({ typed, Unit });
+register('doctestspan', '2 m');
+unitInfo('doctestspan').scale; // => 2
+removeUnit('doctestspan');
+```
+
 ## Possible Issues
 
 - Calling the factory without the `typed` and `Unit` dependencies of its instance throws: `Cannot create function "createUnit", some dependencies are missing: "typed", "Unit"`. `createCreateUnit` is normally consumed through the factory wiring of a full mathjs-compatible instance, which supplies both.

@@ -12,7 +12,7 @@
 
 ```ts
 lagvander3d(x: number | readonly number[] | Float64Array, y: number | readonly number[] | Float64Array, z: number | readonly number[] | Float64Array, deg: readonly [number, number, number]): number[][]
-lagvander3d(x: SeriesOperand, y: SeriesOperand, z: SeriesOperand, deg: readonly [number, number, number]): SeriesValue[] | import("@danielsi...
+lagvander3d(x: SeriesOperand, y: SeriesOperand, z: SeriesOperand, deg: readonly [number, number, number]): SeriesValue[] | OutputMatrix
 ```
 
 **See Also:** [`lag2poly`](../l-1/lag2poly.md) · [`lagadd`](../l-1/lagadd.md) · [`lagcompanion`](../l-1/lagcompanion.md) · [`lagder`](../l-1/lagder.md) · [`lagdiv`](../l-1/lagdiv.md) · [`lagfit`](../l-1/lagfit.md) · [`lagfromroots`](../l-1/lagfromroots.md) · [`laggrid2d`](../l-1/laggrid2d.md)

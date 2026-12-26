@@ -11,49 +11,49 @@
   },
   "core/package.json": {
     "dependencies": {
-      "@danielsimonjr/mathts-typed-function": "^0.3.0"
+      "@danielsimonjr/mathts-typed-function": "^0.3.1"
     },
     "peerDependencies": {},
     "optionalDependencies": {}
   },
   "matrix/package.json": {
     "dependencies": {
-      "@danielsimonjr/mathts-core": "^0.32.0",
-      "@danielsimonjr/mathts-gpu": "^0.5.0",
-      "@danielsimonjr/mathts-parallel": "^0.13.0"
+      "@danielsimonjr/mathts-core": "^0.33.1",
+      "@danielsimonjr/mathts-gpu": "^0.5.1",
+      "@danielsimonjr/mathts-parallel": "^0.14.1"
     },
     "peerDependencies": {},
     "optionalDependencies": {}
   },
   "tensor/package.json": {
     "dependencies": {
-      "@danielsimonjr/mathts-core": "^0.32.0",
-      "@danielsimonjr/mathts-matrix": "^0.15.0"
+      "@danielsimonjr/mathts-core": "^0.33.1",
+      "@danielsimonjr/mathts-matrix": "^0.16.1"
     },
     "peerDependencies": {},
     "optionalDependencies": {}
   },
   "autograd/package.json": {
     "dependencies": {
-      "@danielsimonjr/mathts-core": "^0.32.0",
-      "@danielsimonjr/mathts-tensor": "^0.5.5"
+      "@danielsimonjr/mathts-core": "^0.33.0",
+      "@danielsimonjr/mathts-tensor": "^0.6.0"
     },
     "peerDependencies": {},
     "optionalDependencies": {}
   },
   "functions/package.json": {
     "dependencies": {
-      "@danielsimonjr/mathts-arithmetic": "^0.3.0",
-      "@danielsimonjr/mathts-core": "^0.32.0",
-      "@danielsimonjr/mathts-expression": "^0.15.1",
-      "@danielsimonjr/mathts-geometry": "^0.2.1",
-      "@danielsimonjr/mathts-gpu": "^0.5.0",
+      "@danielsimonjr/mathts-arithmetic": "^0.4.0",
+      "@danielsimonjr/mathts-core": "^0.33.1",
+      "@danielsimonjr/mathts-expression": "^0.16.1",
+      "@danielsimonjr/mathts-geometry": "^0.3.0",
+      "@danielsimonjr/mathts-gpu": "^0.5.1",
       "@danielsimonjr/mathts-image": "^0.1.0",
-      "@danielsimonjr/mathts-matrix": "^0.15.0",
-      "@danielsimonjr/mathts-parallel": "^0.13.0",
+      "@danielsimonjr/mathts-matrix": "^0.16.1",
+      "@danielsimonjr/mathts-parallel": "^0.14.1",
       "@danielsimonjr/mathts-signal": "^0.3.0",
-      "@danielsimonjr/mathts-statistics": "^0.7.0",
-      "@danielsimonjr/mathts-trigonometry": "^0.2.6",
+      "@danielsimonjr/mathts-statistics": "^0.8.1",
+      "@danielsimonjr/mathts-trigonometry": "^0.3.1",
       "@danielsimonjr/mathts-units": "^0.10.0"
     },
     "peerDependencies": {},
@@ -61,91 +61,91 @@
   },
   "expression/package.json": {
     "dependencies": {
-      "@danielsimonjr/mathts-core": "^0.32.0"
+      "@danielsimonjr/mathts-core": "^0.33.1"
     },
     "peerDependencies": {},
     "optionalDependencies": {}
   },
   "parser/package.json": {
     "dependencies": {
-      "@danielsimonjr/mathts-core": "^0.32.0",
-      "@danielsimonjr/mathts-expression": "^0.15.1"
+      "@danielsimonjr/mathts-core": "^0.33.0",
+      "@danielsimonjr/mathts-expression": "^0.16.0"
     },
     "peerDependencies": {},
     "optionalDependencies": {}
   },
   "units/package.json": {
     "dependencies": {
-      "@danielsimonjr/mathts-core": "^0.32.0"
+      "@danielsimonjr/mathts-core": "^0.33.0"
     },
     "peerDependencies": {},
     "optionalDependencies": {}
   },
   "numbers/package.json": {
     "dependencies": {
-      "@danielsimonjr/mathts-core": "^0.32.0"
+      "@danielsimonjr/mathts-core": "^0.33.1"
     },
     "peerDependencies": {},
     "optionalDependencies": {}
   },
   "ast/package.json": {
     "dependencies": {
-      "@danielsimonjr/mathts-core": "^0.32.0",
-      "@danielsimonjr/mathts-expression": "^0.15.1"
+      "@danielsimonjr/mathts-core": "^0.33.0",
+      "@danielsimonjr/mathts-expression": "^0.16.0"
     },
     "peerDependencies": {},
     "optionalDependencies": {}
   },
   "evaluator/package.json": {
     "dependencies": {
-      "@danielsimonjr/mathts-core": "^0.32.0",
-      "@danielsimonjr/mathts-expression": "^0.15.1"
+      "@danielsimonjr/mathts-core": "^0.33.0",
+      "@danielsimonjr/mathts-expression": "^0.16.0"
     },
     "peerDependencies": {},
     "optionalDependencies": {}
   },
   "linalg/package.json": {
     "dependencies": {
-      "@danielsimonjr/mathts-core": "^0.32.0",
-      "@danielsimonjr/mathts-matrix": "^0.15.0"
+      "@danielsimonjr/mathts-core": "^0.33.0",
+      "@danielsimonjr/mathts-matrix": "^0.16.0"
     },
     "peerDependencies": {},
     "optionalDependencies": {}
   },
   "arithmetic/package.json": {
     "dependencies": {
-      "@danielsimonjr/mathts-core": "^0.32.0",
-      "@danielsimonjr/mathts-matrix": "^0.15.0",
-      "@danielsimonjr/mathts-parallel": "^0.13.0"
+      "@danielsimonjr/mathts-core": "^0.33.0",
+      "@danielsimonjr/mathts-matrix": "^0.16.0",
+      "@danielsimonjr/mathts-parallel": "^0.14.0"
     },
     "peerDependencies": {},
     "optionalDependencies": {}
   },
   "trigonometry/package.json": {
     "dependencies": {
-      "@danielsimonjr/mathts-core": "^0.32.0",
-      "@danielsimonjr/mathts-matrix": "^0.15.0"
+      "@danielsimonjr/mathts-core": "^0.33.1",
+      "@danielsimonjr/mathts-matrix": "^0.16.1"
     },
     "peerDependencies": {},
     "optionalDependencies": {}
   },
   "geometry/package.json": {
     "dependencies": {
-      "@danielsimonjr/mathts-core": "^0.32.0",
-      "@danielsimonjr/mathts-matrix": "^0.15.0",
-      "@danielsimonjr/mathts-parallel": "^0.13.0",
-      "@danielsimonjr/mathts-trigonometry": "^0.2.6"
+      "@danielsimonjr/mathts-core": "^0.33.0",
+      "@danielsimonjr/mathts-matrix": "^0.16.0",
+      "@danielsimonjr/mathts-parallel": "^0.14.0",
+      "@danielsimonjr/mathts-trigonometry": "^0.3.0"
     },
     "peerDependencies": {},
     "optionalDependencies": {}
   },
   "statistics/package.json": {
     "dependencies": {
-      "@danielsimonjr/mathts-arithmetic": "^0.3.0",
-      "@danielsimonjr/mathts-core": "^0.32.0",
-      "@danielsimonjr/mathts-geometry": "^0.2.1",
-      "@danielsimonjr/mathts-matrix": "^0.15.0",
-      "@danielsimonjr/mathts-parallel": "^0.13.0"
+      "@danielsimonjr/mathts-arithmetic": "^0.4.0",
+      "@danielsimonjr/mathts-core": "^0.33.1",
+      "@danielsimonjr/mathts-geometry": "^0.3.0",
+      "@danielsimonjr/mathts-matrix": "^0.16.1",
+      "@danielsimonjr/mathts-parallel": "^0.14.1"
     },
     "peerDependencies": {},
     "optionalDependencies": {}
@@ -191,19 +191,51 @@
     "peerDependencies": {},
     "optionalDependencies": {}
   },
+  "topology/package.json": {
+    "dependencies": {
+      "@danielsimonjr/mathts-algebra": "^0.1.0",
+      "@danielsimonjr/mathts-geometry": "^0.3.0",
+      "@danielsimonjr/mathts-matrix": "^0.16.0"
+    },
+    "peerDependencies": {},
+    "optionalDependencies": {}
+  },
+  "lie/package.json": {
+    "dependencies": {
+      "@danielsimonjr/mathts-algebra": "^0.1.0",
+      "@danielsimonjr/mathts-core": "^0.33.1"
+    },
+    "peerDependencies": {},
+    "optionalDependencies": {}
+  },
+  "knots/package.json": {
+    "dependencies": {
+      "@danielsimonjr/mathts-algebra": "^0.1.0",
+      "@danielsimonjr/mathts-topology": "^0.1.0"
+    },
+    "peerDependencies": {},
+    "optionalDependencies": {}
+  },
+  "fusion/package.json": {
+    "dependencies": {
+      "@danielsimonjr/mathts-algebra": "^0.1.0"
+    },
+    "peerDependencies": {},
+    "optionalDependencies": {}
+  },
   "parallel/package.json": {
     "dependencies": {
-      "@danielsimonjr/mathts-core": "^0.32.0"
+      "@danielsimonjr/mathts-core": "^0.33.1"
     },
     "peerDependencies": {},
     "optionalDependencies": {}
   },
   "workbook/package.json": {
     "dependencies": {
-      "@danielsimonjr/mathts-core": "^0.32.0",
-      "@danielsimonjr/mathts-expression": "^0.15.1",
-      "@danielsimonjr/mathts-functions": "^0.91.0",
-      "@danielsimonjr/mathts-plot": "^0.5.6",
+      "@danielsimonjr/mathts-core": "^0.33.1",
+      "@danielsimonjr/mathts-expression": "^0.16.1",
+      "@danielsimonjr/mathts-functions": "^0.92.2",
+      "@danielsimonjr/mathts-plot": "^0.6.0",
       "yaml": "^2.3.0"
     },
     "peerDependencies": {},
@@ -216,14 +248,14 @@
   },
   "compat/package.json": {
     "dependencies": {
-      "@danielsimonjr/mathts-core": "^0.32.0",
-      "@danielsimonjr/mathts-expression": "^0.15.1",
-      "@danielsimonjr/mathts-functions": "^0.91.0",
-      "@danielsimonjr/mathts-geometry": "^0.2.1",
-      "@danielsimonjr/mathts-matrix": "^0.15.0",
-      "@danielsimonjr/mathts-numbers": "^0.3.1",
-      "@danielsimonjr/mathts-parallel": "^0.13.0",
-      "@danielsimonjr/mathts-statistics": "^0.7.0"
+      "@danielsimonjr/mathts-core": "^0.33.1",
+      "@danielsimonjr/mathts-expression": "^0.16.1",
+      "@danielsimonjr/mathts-functions": "^0.92.2",
+      "@danielsimonjr/mathts-geometry": "^0.3.0",
+      "@danielsimonjr/mathts-matrix": "^0.16.1",
+      "@danielsimonjr/mathts-numbers": "^0.4.1",
+      "@danielsimonjr/mathts-parallel": "^0.14.1",
+      "@danielsimonjr/mathts-statistics": "^0.8.1"
     },
     "peerDependencies": {},
     "optionalDependencies": {}
@@ -235,9 +267,9 @@
   },
   "plot/package.json": {
     "dependencies": {
-      "@danielsimonjr/mathts-core": "^0.32.0",
-      "@danielsimonjr/mathts-functions": "^0.91.0",
-      "@danielsimonjr/mathts-expression": "^0.15.1"
+      "@danielsimonjr/mathts-core": "^0.33.0",
+      "@danielsimonjr/mathts-functions": "^0.92.0",
+      "@danielsimonjr/mathts-expression": "^0.16.0"
     },
     "peerDependencies": {
       "@resvg/resvg-wasm": "^2.6.2"

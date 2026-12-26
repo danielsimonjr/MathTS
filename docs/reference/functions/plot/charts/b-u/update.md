@@ -32,13 +32,19 @@ Mount a plot in a DOM element and patch a live line chart in place.
 
 ### Basic Examples
 
-In a browser, mount a chart and later push new data to the same element:
+Here a detached document stands in for the dashboard. In a browser you can use an existing chart container instead.
 
-```js
-const el = document.getElementById('chart');
-update(el, [1, 2, 3]); // mounts the SVG
-update(el, [2, 3, 4]); // patches the polyline and points in place
-update(el, [1, 2, 3, 4]); // a longer series replaces the mounted SVG
+```ts
+const doc = new DOMParser().parseFromString('<div id="chart"></div>', 'text/html');
+const el = doc.getElementById('chart');
+if (!el) throw new Error('Missing chart container');
+update(el, [1, 2, 3]);
+const first = el.firstChild;
+first?.nodeName; // => 'svg'
+update(el, [1, 2.5, 3]);
+el.firstChild === first; // => true
+update(el, [1, 2, 3, 4]);
+el.firstChild === first; // => false
 ```
 
 ## See Also

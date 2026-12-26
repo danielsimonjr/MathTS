@@ -11,13 +11,13 @@
 **Usage**
 
 ```ts
-integerDigits(args_0: number): number[]
-integerDigits(args_0: bigint): bigint[]
-integerDigits(args_0: number, args_1: number): number[]
 integerDigits(args_0: Fraction): Fraction[]
-integerDigits(args_0: bigint, args_1: bigint): bigint[]
 integerDigits(args_0: Fraction, args_1: bigint | Fraction): Fraction[]
+integerDigits(args_0: bigint): bigint[]
 integerDigits(args_0: bigint, args_1: Fraction): Fraction[]
+integerDigits(args_0: bigint, args_1: bigint): bigint[]
+integerDigits(args_0: number): number[]
+integerDigits(args_0: number, args_1: number): number[]
 integerDigits(...args: unknown[]): number[] | bigint[] | Fraction[]
 ```
 

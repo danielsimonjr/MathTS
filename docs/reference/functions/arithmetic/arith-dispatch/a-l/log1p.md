@@ -8,6 +8,8 @@
 
 **Surfaces:** functions export · expression scope
 
+**Optional dispatch:** WASM (`array_log1p_ptr`). Availability depends on the input and runtime policy.
+
 **Usage**
 
 ```ts

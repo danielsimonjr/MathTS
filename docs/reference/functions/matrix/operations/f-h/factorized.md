@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-factorized(A: SparseMatrixInput, opts?: SpluOptions): { (b: readonly number[] | Float64Array, trans?: SparseSolveTrans): number[]; (b: ReadonlyArray<readonly number[]> | DenseMatrix | SparseMatrix, trans?: SparseSolveTrans): number[][]; (b: Sparse...
+factorized(A: SparseMatrixInput, opts?: SpluOptions): { (b: readonly number[] | Float64Array, trans?: SparseSolveTrans): number[]; (b: ReadonlyArray<readonly number[]> | DenseMatrix | SparseMatrix, trans?: SparseSolveTrans): number[][]; (b: SparseRhs, trans?: SparseSolveTrans): number[] | number[][]; }
 ```
 
 **See Also:** [`sparseExpm`](../s-1/sparseExpm.md) · [`sparseInv`](../s-2/sparseInv.md) · [`sparseMatrixPower`](../s-2/sparseMatrixPower.md) · [`spilu`](../s-2/spilu.md) · [`splu`](../s-2/splu.md) · [`spnorm`](../s-2/spnorm.md) · [`spsolve`](../s-2/spsolve.md) · [`spsolveTriangular`](../s-2/spsolveTriangular.md)

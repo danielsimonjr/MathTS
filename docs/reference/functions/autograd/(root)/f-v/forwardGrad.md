@@ -16,3 +16,20 @@ forwardGrad(fn: (x: Tensor) => Tensor, x: Tensor): { value: Tensor; jacobian: Te
 
 **See Also:** [`forwardDiagonalGrad`](forwardDiagonalGrad.md)
 <!-- END GENERATED -->
+
+Compute a tensor value and its full Jacobian by forward differentiation.
+
+## Details
+
+Each input direction needs a trace through the callback. The Jacobian shape concatenates output dimensions followed by input dimensions. Use operations on the argument so derivatives propagate.
+
+## Examples
+
+### Basic Examples
+
+```ts
+const point = Tensor.fromNested([2, 3], [2]);
+const result = forwardGrad((x) => x.mul(x), point);
+result.value.toNested(); // => [4,9]
+result.jacobian.toNested(); // => [[4,0],[0,6]]
+```

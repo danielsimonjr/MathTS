@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-statespace(AInput: NativeMatrixInput<number[][]>, BInput: NativeMatrixInput<number[][]> | ScientificVector, CInput: NativeMatrixInput<number[][]> | ScientificVector, DInput: NativeMatrixInput<number[][]> | number, uInput: StateSpaceInputForcing, t...
+statespace(AInput: NativeMatrixInput<number[][]>, BInput: NativeMatrixInput<number[][]> | ScientificVector, CInput: NativeMatrixInput<number[][]> | ScientificVector, DInput: NativeMatrixInput<number[][]> | number, uInput: StateSpaceInputForcing, tspanInput: ScientificVector, x0Input?: ScientificVector, options?: StateSpaceOptions): StateSpaceSolution
 ```
 
 **See Also:** [`Stiffb`](../s-1/Stiffb.md) · [`Stiffr`](../s-1/Stiffr.md) · [`sbval`](../s-1/sbval.md)

@@ -19,6 +19,9 @@ atand(x: number[]): number[]
 atand(x: number[][]): number[][]
 atand(x: readonly ElementwiseLeaf[]): unknown[]
 atand(x: DenseMatrix): DenseMatrix
+atand(x: SparseMatrix): SparseMatrix
+atand(x: TrigMatrix): TrigMatrix
+atand(x: unknown): unknown
 ```
 
 **See Also:** [`acosd`](acosd.md) · [`acotd`](acotd.md) · [`acscd`](acscd.md) · [`asecd`](asecd.md) · [`asind`](asind.md) · [`atan2d`](atan2d.md) · [`cosd`](../c-s/cosd.md) · [`cospi`](../c-s/cospi.md)

@@ -1,7 +1,7 @@
 # MathTS — Component Reference
 
 A TypeScript rewrite of mathjs with WASM / WebGPU / WebWorker acceleration, organized as a Turborepo
-monorepo of 27 ESM-only workspaces. This document is the component-level map: what each package is for, its
+monorepo of 31 ESM-only workspaces. This document is the component-level map: what each package is for, its
 key exported types, and how the packages depend on one another. For the always-current dependency data see
 the generated `DEPENDENCY_GRAPH.md` (`bun run docs:deps` writes it; the repository does not commit it); for the higher-level narrative see
 [`ARCHITECTURE.md`](./ARCHITECTURE.md).
@@ -505,7 +505,11 @@ core
     │     ├── arithmetic ── parallel
     │     └── trigonometry ── geometry ── parallel
     │             └── statistics ── arithmetic · core/special · geometry · matrix · parallel
-    ├── algebra ── core
+    ├── topology ── algebra, matrix, geometry
+    ├── lie ── algebra, core
+    ├── knots ── algebra
+    ├── fusion ── algebra
+    ├── algebra ── core, matrix
     ├── image ── geometry · matrix · signal
     ├── signal ── arithmetic · geometry · gpu · matrix · parallel · statistics · trigonometry
     ├── functions ── arithmetic · trigonometry · geometry · statistics

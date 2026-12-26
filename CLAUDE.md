@@ -61,7 +61,7 @@ bun run prepush
 
 ### Workspaces (in `package.json`)
 
-27 npm workspace packages:
+31 npm workspace packages:
 
 ```
 typed-function/            # @danielsimonjr/mathts-typed-function - forked type dispatch system
@@ -89,6 +89,10 @@ evaluator/                 # @danielsimonjr/mathts-evaluator - compile/evaluate 
 units/                     # @danielsimonjr/mathts-units - Unit / dimensional analysis (re-exports core)
 numbers/                   # @danielsimonjr/mathts-numbers - Complex/Fraction/BigNumber (re-exports core)
 linalg/                    # @danielsimonjr/mathts-linalg - matrix decompositions (re-exports matrix)
+topology/                    # @danielsimonjr/mathts-topology - Finite complexes, homology and persistence
+lie/                    # @danielsimonjr/mathts-lie - Root systems and exact Lie characters
+knots/                    # @danielsimonjr/mathts-knots - Oriented diagrams and link polynomials
+fusion/                    # @danielsimonjr/mathts-fusion - Fusion rings, modular data and invariants
 algebra/                   # @danielsimonjr/mathts-algebra - exact Laurent and quantum arithmetic
 image/                     # @danielsimonjr/mathts-image - image processing, morphology, features and transforms
 lean/                      # Private Lean integration, optional installed toolchain only
@@ -320,7 +324,7 @@ What this means for the codebase today:
 - The **dead** synced remnant (unexported AND unreachable AND untested) was **deleted on 2026-06-27**: 455 files / ~58.6k LOC across `functions/` + `core/` (the bulk being the dead `functions/src/expression/` mirror). See "Code in `functions/`" above.
 - Future upstream additions require manual JS→TS porting, not syncing — the porting workspace lives in `tools/mathjs-port/` (one-off scaffolding/drafts; not a workspace member, not part of the build).
 
-The **active graph** (everything reachable from each package's `src/index.ts`) is type-clean: `bun run typecheck` reports 0 errors (53/53 tasks: the 26 typecheck tasks that have a script and the 27 builds they wait for, `@danielsimonjr/mathts-wasm#build` among them), and `functions` emits its published `.d.ts` tree via `tsc -p tsconfig.dts.json`. All packages compile under `strict: true` (see the functions-layer note above for the 2026-06-27 strict-flip root cause).
+The **active graph** (everything reachable from each package's `src/index.ts`) is type-clean: `bun run typecheck` reports 0 errors (61/61 tasks: the 30 typecheck tasks that have a script and the 31 builds they wait for, `@danielsimonjr/mathts-wasm#build` among them), and `functions` emits its published `.d.ts` tree via `tsc -p tsconfig.dts.json`. All packages compile under `strict: true` (see the functions-layer note above for the 2026-06-27 strict-flip root cause).
 
 ## Known Issues
 

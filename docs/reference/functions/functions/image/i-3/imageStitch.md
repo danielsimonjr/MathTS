@@ -26,6 +26,20 @@ Aligns and joins a list of images (Wolfram `ImageStitch`).
 
 ## Examples
 
+### Basic Examples
+
+Use two copies of a textured frame so the fitted translation is zero.
+
+```ts
+const frame = Array.from({ length: 48 }, (_, i) =>
+  Array.from({ length: 48 }, (_, j) => Math.sin(i * i + j * j * j))
+);
+
+const result = imageStitch([frame, frame], { transformation: 'translation', seed: 1 });
+result.length; // => 48
+Math.abs(result[5][5] - frame[5][5]) < 1e-10; // => true
+```
+
 ### Possible Issues
 
 Tiny single-pixel frames have too little detail to register and throw.

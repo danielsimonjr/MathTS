@@ -36,7 +36,7 @@ file uses the `repo-tools` figures.
 
 ## Packages
 
-The monorepo has **27 workspace packages**, all under the
+The monorepo has **31 workspace packages**, all under the
 `@danielsimonjr/mathts-*` scope. AssemblyScript (`assembly/`) is the sole WASM
 toolchain. The Active Files column counts the `src/` files of each package, per
 `dependency-graph.json` (3,440 `src/` files in total); regenerate with
@@ -53,6 +53,10 @@ toolchain. The Active Files column counts the `src/` files of each package, per
 | `@danielsimonjr/mathts-autograd`       | `autograd/`       | Forward + reverse-mode automatic differentiation over Tensor                     | 14           |
 | `@danielsimonjr/mathts-arithmetic`     | `arithmetic/`     | Typed arithmetic and factories                                                   | 83           |
 | `@danielsimonjr/mathts-trigonometry`   | `trigonometry/`   | Typed trigonometry and factories                                                 | 38           |
+| `@danielsimonjr/mathts-topology`       | `topology/`       | Finite complexes, homology and persistence                                       | 11           |
+| `@danielsimonjr/mathts-lie`            | `lie/`            | Root systems and exact Lie characters                                            | 5            |
+| `@danielsimonjr/mathts-knots`          | `knots/`          | Oriented diagrams and link polynomials                                           | 15           |
+| `@danielsimonjr/mathts-fusion`         | `fusion/`         | Fusion rings, modular data and invariants                                        | 5            |
 | `@danielsimonjr/mathts-algebra`        | `algebra/`        | Polynomials, tableaux, posets, groups, modules and diagram algebras              | 9            |
 | `@danielsimonjr/mathts-geometry`       | `geometry/`       | Distances, hulls, triangulations, intersections, spatial transforms              | 107          |
 | `@danielsimonjr/mathts-functions`      | `functions/`      | Math functions via typed dispatch                                                | 1166         |

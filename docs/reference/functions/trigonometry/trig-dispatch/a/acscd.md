@@ -19,6 +19,9 @@ acscd(x: number[]): (number | Complex)[]
 acscd(x: number[][]): (number | Complex)[][]
 acscd(x: readonly ElementwiseLeaf[]): unknown[]
 acscd(x: DenseMatrix): DenseMatrix | (number | Complex)[][]
+acscd(x: SparseMatrix): SparseMatrix | (number | Complex)[][]
+acscd(x: TrigMatrix): unknown
+acscd(x: unknown): unknown
 ```
 
 **See Also:** [`acosd`](acosd.md) · [`acotd`](acotd.md) · [`asecd`](asecd.md) · [`asind`](asind.md) · [`atan2d`](atan2d.md) · [`atand`](atand.md) · [`cosd`](../c-s/cosd.md) · [`cospi`](../c-s/cospi.md)

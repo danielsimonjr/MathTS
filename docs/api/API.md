@@ -11,7 +11,7 @@
 > under docs/reference/functions when one exists, otherwise to the package docs
 > page.
 
-Totals: **12,834** entries across 27 indexed surfaces. Excluded: 546 `create*` DI factories, 24 namespace aggregates, 1 `default` re-exports.
+Totals: **12,940** entries across 31 indexed surfaces. Excluded: 546 `create*` DI factories, 24 namespace aggregates, 1 `default` re-exports.
 
 ## @danielsimonjr/mathts-core
 
@@ -9909,6 +9909,148 @@ Root exports: 341. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 
 - [`complex`](../reference/functions/functions/factories/a-c/complex.md) · function · `(re: f64, im: f64): Complex`
 - [`complexFromPolar`](../reference/functions/assembly/types/c/complexFromPolar.md) · function · `(r: f64, theta: f64): Complex`
+
+## @danielsimonjr/mathts-topology
+
+Finite complexes, homology and persistence
+
+Root exports: 35. Excluded here: 0 `create*` DI factories, 0 namespace aggregates, 0 `default` re-exports.
+
+### (root) (35)
+
+- [`alphaFiltration`](<../reference/functions/topology/(root)/a-r/alphaFiltration.md>) · function · `(points: readonly (readonly number[])[]): FilteredFace[]`
+- [`barycentricSubdivision`](<../reference/functions/topology/(root)/a-r/barycentricSubdivision.md>) · function · `(complex: SimplicialComplex): SimplicialComplex`
+- [`boundaryFaces`](<../reference/functions/topology/(root)/a-r/boundaryFaces.md>) · function · `(face: Simplex): Simplex[]`
+- [`chainCohomology`](<../reference/functions/topology/(root)/a-r/chainCohomology.md>) · function · `(chains: FiniteChains, coefficients?: Coefficients): AbelianInvariants[]`
+- [`chainHomology`](<../reference/functions/topology/(root)/a-r/chainHomology.md>) · function · `(chains: FiniteChains, coefficients?: Coefficients): AbelianInvariants[]`
+- [`classifySurface`](<../reference/functions/topology/(root)/a-r/classifySurface.md>) · function · `(complex: SimplicialComplex): SurfaceType`
+- [`closedStar`](<../reference/functions/topology/(root)/a-r/closedStar.md>) · function · `(complex: SimplicialComplex, face: Simplex): SimplicialComplex`
+- [`cubicalChains`](<../reference/functions/topology/(root)/a-r/cubicalChains.md>) · function · `(complex: CubicalComplex): FiniteChains`
+- [`cubicalComplex`](<../reference/functions/topology/(root)/a-r/cubicalComplex.md>) · function · `(occupied: readonly (readonly number[])[]): CubicalComplex`
+- [`diagramBottleneckDistance`](<../reference/functions/topology/(root)/a-r/diagramBottleneckDistance.md>) · function · `(a: Diagram, b: Diagram): number`
+- [`diagramWassersteinDistance`](<../reference/functions/topology/(root)/a-r/diagramWassersteinDistance.md>) · function · `(a: Diagram, b: Diagram, order?: number): number`
+- [`facetsOf`](<../reference/functions/topology/(root)/a-r/facetsOf.md>) · function · `(complex: SimplicialComplex): Simplex[]`
+- [`fundamentalPresentation`](<../reference/functions/topology/(root)/a-r/fundamentalPresentation.md>) · function · `(complex: SimplicialComplex): GroupPresentation`
+- [`inducedCohomologyMap`](<../reference/functions/topology/(root)/a-r/inducedCohomologyMap.md>) · function · `(source: SimplicialComplex, target: SimplicialComplex, map: (vertex: number) => number, degree: number): InducedMap`
+- [`inducedHomologyMap`](<../reference/functions/topology/(root)/a-r/inducedHomologyMap.md>) · function · `(source: SimplicialComplex, target: SimplicialComplex, map: (vertex: number) => number, degree: number): InducedMap`
+- [`lensSpaceHomology`](<../reference/functions/topology/(root)/a-r/lensSpaceHomology.md>) · function · `(p: number, q?: number): AbelianInvariants[]`
+- [`lensSpacesHomeomorphic`](<../reference/functions/topology/(root)/a-r/lensSpacesHomeomorphic.md>) · function · `(p: number, q: number, qPrime: number, oriented?: boolean): boolean`
+- [`lensSpaceTriangulation`](<../reference/functions/topology/(root)/a-r/lensSpaceTriangulation.md>) · function · `(p: number, q?: number): PairedTriangulation`
+- [`pairedTriangulation`](<../reference/functions/topology/(root)/a-r/pairedTriangulation.md>) · function · `(pairs: readonly FacePairing[]): PairedTriangulation`
+- [`persistenceBarcode`](<../reference/functions/topology/(root)/a-r/persistenceBarcode.md>) · function · `(filtration: readonly FilteredFace[], prime: number): PersistenceBar[]`
+- [`poincareSphere`](<../reference/functions/topology/(root)/a-r/poincareSphere.md>) · function · `(): PairedTriangulation`
+- [`projectivePlaneComplex`](<../reference/functions/topology/(root)/a-r/projectivePlaneComplex.md>) · function · `(): SimplicialComplex`
+- [`ripsFiltration`](<../reference/functions/topology/(root)/a-r/ripsFiltration.md>) · function · `(points: readonly (readonly number[])[], dimension: number, diameter?: number): FilteredFace[]`
+- [`simplexCone`](<../reference/functions/topology/(root)/s-v/simplexCone.md>) · function · `(complex: SimplicialComplex, apex: number): SimplicialComplex`
+- [`simplexLink`](<../reference/functions/topology/(root)/s-v/simplexLink.md>) · function · `(complex: SimplicialComplex, face: Simplex): SimplicialComplex`
+- [`simplicialChains`](<../reference/functions/topology/(root)/s-v/simplicialChains.md>) · function · `(complex: SimplicialComplex, relative?: SimplicialComplex): FiniteChains`
+- [`simplicialComplex`](<../reference/functions/topology/(root)/s-v/simplicialComplex.md>) · function · `(facets: Iterable<Simplex>): SimplicialComplex`
+- [`simplicialEulerCharacteristic`](<../reference/functions/topology/(root)/s-v/simplicialEulerCharacteristic.md>) · function · `(complex: SimplicialComplex): number`
+- [`simplicialHomology`](<../reference/functions/topology/(root)/s-v/simplicialHomology.md>) · function · `(complex: SimplicialComplex, coefficients?: Coefficients, relative?: SimplicialComplex): AbelianInvariants[]`
+- [`simplicialJoin`](<../reference/functions/topology/(root)/s-v/simplicialJoin.md>) · function · `(a: SimplicialComplex, b: SimplicialComplex): SimplicialComplex`
+- [`simplicialSuspension`](<../reference/functions/topology/(root)/s-v/simplicialSuspension.md>) · function · `(complex: SimplicialComplex, a: number, b: number): SimplicialComplex`
+- [`skeleton`](<../reference/functions/topology/(root)/s-v/skeleton.md>) · function · `(complex: SimplicialComplex, k: number): SimplicialComplex`
+- [`sphereComplex`](<../reference/functions/topology/(root)/s-v/sphereComplex.md>) · function · `(n: number): SimplicialComplex`
+- [`squareSurface`](<../reference/functions/topology/(root)/s-v/squareSurface.md>) · function · `(kind: 'torus' | 'klein'): SimplicialComplex`
+- [`validateChains`](<../reference/functions/topology/(root)/s-v/validateChains.md>) · function · `(chains: FiniteChains, coefficients?: Coefficients): void`
+
+## @danielsimonjr/mathts-lie
+
+Root systems and exact Lie characters
+
+Root exports: 13. Excluded here: 0 `create*` DI factories, 0 namespace aggregates, 0 `default` re-exports.
+
+### (root) (13)
+
+- [`analyzeLieAlgebra`](<../reference/functions/lie/(root)/a-w/analyzeLieAlgebra.md>) · function · `(matrices: readonly LieMatrix[]): LieAnalysis`
+- [`branchCharacter`](<../reference/functions/lie/(root)/a-w/branchCharacter.md>) · function · `(type: string, highest: Weight, target: string, nodes: Weight): WeightTerm[]`
+- [`cartanData`](<../reference/functions/lie/(root)/a-w/cartanData.md>) · function · `(type: string): CartanData`
+- [`casimirEigenvalue`](<../reference/functions/lie/(root)/a-w/casimirEigenvalue.md>) · function · `(type: string, highest: Weight): Fraction`
+- [`crystalOperator`](<../reference/functions/lie/(root)/a-w/crystalOperator.md>) · function · `(tableau: readonly (readonly number[])[], i: number, operator: 'e' | 'f'): number[][] | null`
+- [`lieCharacter`](<../reference/functions/lie/(root)/a-w/lieCharacter.md>) · function · `(type: string, highest: Weight): WeightTerm[]`
+- [`matrixLieBracket`](<../reference/functions/lie/(root)/a-w/matrixLieBracket.md>) · function · `(x: LieMatrix, y: LieMatrix): bigint[][]`
+- [`quantumDimension`](<../reference/functions/lie/(root)/a-w/quantumDimension.md>) · function · `(type: string, highest: Weight): LaurentPolynomial`
+- [`tensorDecomposition`](<../reference/functions/lie/(root)/a-w/tensorDecomposition.md>) · function · `(type: string, left: Weight, right: Weight): WeightTerm[]`
+- [`vectorRMatrix`](<../reference/functions/lie/(root)/a-w/vectorRMatrix.md>) · function · `(n: number, normalization?: 'gl' | 'sl'): VectorR`
+- [`weylDimension`](<../reference/functions/lie/(root)/a-w/weylDimension.md>) · function · `(type: string, highest: Weight): bigint`
+- [`weylElement`](<../reference/functions/lie/(root)/a-w/weylElement.md>) · function · `(type: string, word: Weight | 'longest'): WeylElement`
+- [`weylOrbit`](<../reference/functions/lie/(root)/a-w/weylOrbit.md>) · function · `(type: string, weight: Weight): number[][]`
+
+## @danielsimonjr/mathts-knots
+
+Oriented diagrams and link polynomials
+
+Root exports: 39. Excluded here: 0 `create*` DI factories, 0 namespace aggregates, 0 `default` re-exports.
+
+### (root) (39)
+
+- [`alexanderPolynomial`](<../reference/functions/knots/(root)/a-m/alexanderPolynomial.md>) · function · `(strands: number, word: readonly number[]): LaurentPolynomial`
+- [`analyzeDiagram`](<../reference/functions/knots/(root)/a-m/analyzeDiagram.md>) · function · `(diagram: PlanarDiagram): DiagramAnalysis`
+- [`braidClosure`](<../reference/functions/knots/(root)/a-m/braidClosure.md>) · function · `(strands: number, word: readonly number[]): PlanarDiagram`
+- [`braidEqual`](<../reference/functions/knots/(root)/a-m/braidEqual.md>) · function · `(strands: number, left: readonly number[], right: readonly number[]): boolean`
+- [`colouredJonesPolynomial`](<../reference/functions/knots/(root)/a-m/colouredJonesPolynomial.md>) · function · `(diagram: PlanarDiagram, colour: number): LaurentPolynomial`
+- [`connectedSum`](<../reference/functions/knots/(root)/a-m/connectedSum.md>) · function · `(a: PlanarDiagram, b: PlanarDiagram): PlanarDiagram`
+- [`conwayPolynomial`](<../reference/functions/knots/(root)/a-m/conwayPolynomial.md>) · function · `(strands: number, word: readonly number[]): LaurentPolynomial`
+- [`diagramFromDowker`](<../reference/functions/knots/(root)/a-m/diagramFromDowker.md>) · function · `(code: DowkerCode): PlanarDiagram`
+- [`diagramFromGauss`](<../reference/functions/knots/(root)/a-m/diagramFromGauss.md>) · function · `(code: GaussCode): PlanarDiagram`
+- [`dowkerCode`](<../reference/functions/knots/(root)/a-m/dowkerCode.md>) · function · `(diagram: PlanarDiagram): DowkerCode`
+- [`foxColourings`](<../reference/functions/knots/(root)/a-m/foxColourings.md>) · function · `(diagram: PlanarDiagram, p: number): bigint`
+- [`garsideNormalForm`](<../reference/functions/knots/(root)/a-m/garsideNormalForm.md>) · function · `(strands: number, word: readonly number[]): GarsideForm`
+- [`gaussCode`](<../reference/functions/knots/(root)/a-m/gaussCode.md>) · function · `(diagram: PlanarDiagram): GaussCode`
+- [`goeritzMatrix`](<../reference/functions/knots/(root)/a-m/goeritzMatrix.md>) · function · `(diagram: PlanarDiagram): GoeritzForm`
+- [`homflyPolynomial`](<../reference/functions/knots/(root)/a-m/homflyPolynomial.md>) · function · `(strands: number, word: readonly number[]): LaurentPolynomial`
+- [`insertReidemeisterI`](<../reference/functions/knots/(root)/a-m/insertReidemeisterI.md>) · function · `(diagram: PlanarDiagram, position: ArcPosition, sign?: 1 | -1, overFirst?: boolean): PlanarDiagram`
+- [`insertReidemeisterII`](<../reference/functions/knots/(root)/a-m/insertReidemeisterII.md>) · function · `(diagram: PlanarDiagram, over: ArcPosition, under: ArcPosition, sign?: 1 | -1): PlanarDiagram`
+- [`jonesPolynomial`](<../reference/functions/knots/(root)/a-m/jonesPolynomial.md>) · function · `(diagram: PlanarDiagram, method?: BracketMethod): LaurentPolynomial`
+- [`kauffmanBracket`](<../reference/functions/knots/(root)/a-m/kauffmanBracket.md>) · function · `(diagram: PlanarDiagram, method?: BracketMethod): LaurentPolynomial`
+- [`khovanovHomology`](<../reference/functions/knots/(root)/a-m/khovanovHomology.md>) · function · `(diagram: PlanarDiagram, coefficients?: 'Z' | 'Q'): KhovanovGroup[]`
+- [`levineTristramSignature`](<../reference/functions/knots/(root)/a-m/levineTristramSignature.md>) · function · `(strands: number, word: readonly number[], order: number, power?: number): number`
+- [`linkDeterminant`](<../reference/functions/knots/(root)/a-m/linkDeterminant.md>) · function · `(diagram: PlanarDiagram): bigint`
+- [`linkingNumber`](<../reference/functions/knots/(root)/a-m/linkingNumber.md>) · function · `(diagram: PlanarDiagram, first?: number, second?: number): number`
+- [`linkSignature`](<../reference/functions/knots/(root)/a-m/linkSignature.md>) · function · `(diagram: PlanarDiagram): number`
+- [`mirrorDiagram`](<../reference/functions/knots/(root)/a-m/mirrorDiagram.md>) · function · `(diagram: PlanarDiagram): PlanarDiagram`
+- [`pretzelLink`](<../reference/functions/knots/(root)/p-w/pretzelLink.md>) · function · `(twists: readonly number[]): PlanarDiagram`
+- [`primeKnot`](<../reference/functions/knots/(root)/p-w/primeKnot.md>) · function · `(name: string): PlanarDiagram`
+- [`primeKnotNames`](knots.md) · constant
+- [`quandleColourings`](<../reference/functions/knots/(root)/p-w/quandleColourings.md>) · function · `(diagram: PlanarDiagram, table: readonly (readonly number[])[]): bigint`
+- [`reduceBraidWord`](<../reference/functions/knots/(root)/p-w/reduceBraidWord.md>) · function · `(strands: number, word: readonly number[]): number[]`
+- [`reducedBurau`](<../reference/functions/knots/(root)/p-w/reducedBurau.md>) · function · `(strands: number, word: readonly number[]): LaurentPolynomial[][]`
+- [`reidemeisterMove`](<../reference/functions/knots/(root)/p-w/reidemeisterMove.md>) · function · `(diagram: PlanarDiagram, crossings: readonly number[]): PlanarDiagram`
+- [`seifertCircles`](<../reference/functions/knots/(root)/p-w/seifertCircles.md>) · function · `(diagram: PlanarDiagram): number[][]`
+- [`seifertGenusBound`](<../reference/functions/knots/(root)/p-w/seifertGenusBound.md>) · function · `(diagram: PlanarDiagram): number`
+- [`seifertMatrix`](<../reference/functions/knots/(root)/p-w/seifertMatrix.md>) · function · `(strands: number, word: readonly number[]): bigint[][]`
+- [`torusLink`](<../reference/functions/knots/(root)/p-w/torusLink.md>) · function · `(p: number, q: number): PlanarDiagram`
+- [`twoBridgeLink`](<../reference/functions/knots/(root)/p-w/twoBridgeLink.md>) · function · `(twists: readonly number[]): PlanarDiagram`
+- [`wirtingerPresentation`](<../reference/functions/knots/(root)/p-w/wirtingerPresentation.md>) · function · `(diagram: PlanarDiagram): WirtingerPresentation`
+- [`writhe`](<../reference/functions/knots/(root)/p-w/writhe.md>) · function · `(diagram: PlanarDiagram): number`
+
+## @danielsimonjr/mathts-fusion
+
+Fusion rings, modular data and invariants
+
+Root exports: 19. Excluded here: 0 `create*` DI factories, 0 namespace aggregates, 0 `default` re-exports.
+
+### (root) (19)
+
+- [`braidRepresentation`](<../reference/functions/fusion/(root)/b-v/braidRepresentation.md>) · function · `(m: ModularCategory, particle: number, strands: number, total: number, word: readonly number[]): { paths: number[][]; matrix: C[][]; }`
+- [`centralCharge`](<../reference/functions/fusion/(root)/b-v/centralCharge.md>) · function · `(m: ModularCategory): { numerator: number; denominator: number; }`
+- [`centralChargePhase`](<../reference/functions/fusion/(root)/b-v/centralChargePhase.md>) · function · `(m: ModularCategory): C`
+- [`checkHexagon`](<../reference/functions/fusion/(root)/b-v/checkHexagon.md>) · function · `(m: ModularCategory): boolean`
+- [`checkModularData`](<../reference/functions/fusion/(root)/b-v/checkModularData.md>) · function · `(m: ModularCategory): boolean`
+- [`checkPentagon`](<../reference/functions/fusion/(root)/b-v/checkPentagon.md>) · function · `(m: ModularCategory): boolean`
+- [`cyclicCategory`](<../reference/functions/fusion/(root)/b-v/cyclicCategory.md>) · function · `(n: number, m?: number): ModularCategory`
+- [`fibonacciCategory`](<../reference/functions/fusion/(root)/b-v/fibonacciCategory.md>) · function · `(): ModularCategory`
+- [`frobeniusPerronDimensions`](<../reference/functions/fusion/(root)/b-v/frobeniusPerronDimensions.md>) · function · `(ring: FusionRing, tolerance?: number): number[]`
+- [`fusionProduct`](<../reference/functions/fusion/(root)/b-v/fusionProduct.md>) · function · `(ring: FusionRing, left: readonly bigint[], right: readonly bigint[]): bigint[]`
+- [`fusionRing`](<../reference/functions/fusion/(root)/b-v/fusionRing.md>) · function · `(N: FusionRing['N']): FusionRing`
+- [`fusionRingProduct`](<../reference/functions/fusion/(root)/b-v/fusionRingProduct.md>) · function · `(a: FusionRing, b: FusionRing): FusionRing`
+- [`isingCategory`](<../reference/functions/fusion/(root)/b-v/isingCategory.md>) · function · `(): ModularCategory`
+- [`lensSpaceWRT`](<../reference/functions/fusion/(root)/b-v/lensSpaceWRT.md>) · function · `(m: ModularCategory, p: number, q?: number): C`
+- [`pairedTuraevViro`](<../reference/functions/fusion/(root)/b-v/pairedTuraevViro.md>) · function · `(m: ModularCategory, triangulation: BranchedTriangulation, maxStates?: number): C`
+- [`su2Category`](<../reference/functions/fusion/(root)/b-v/su2Category.md>) · function · `(level: number): ModularCategory`
+- [`turaevViro`](<../reference/functions/fusion/(root)/b-v/turaevViro.md>) · function · `(m: ModularCategory, tetrahedra: readonly Tet[], maxStates?: number): C`
+- [`universalGrading`](<../reference/functions/fusion/(root)/b-v/universalGrading.md>) · function · `(ring: FusionRing): { degrees: number[]; table: number[][]; }`
+- [`verlindeDimension`](<../reference/functions/fusion/(root)/b-v/verlindeDimension.md>) · function · `(m: ModularCategory, genus: number, points?: readonly number[]): bigint`
 
 ## @danielsimonjr/mathts-algebra
 

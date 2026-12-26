@@ -11,14 +11,20 @@
 **Usage**
 
 ```ts
-besselI(args_0: number, args_1: number): number
-besselI(args_0: number, args_1: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>
 besselI(args_0: Complex, args_1: Complex): Complex
-besselI(args_0: bigint | Fraction | BigNumber, args_1: number): number
-besselI(args_0: number, args_1: bigint | Fraction | BigNumber): number
-besselI(args_0: bigint | Fraction | BigNumber, args_1: bigint | Fraction | BigNumber): number
-besselI(args_0: number, args_1: Complex): Complex
+besselI(args_0: Complex, args_1: Complex, args_2: number | boolean): Complex
 besselI(args_0: Complex, args_1: number): Complex
+besselI(args_0: Complex, args_1: number, args_2: number | boolean): Complex
+besselI(args_0: bigint | BigNumber | Fraction, args_1: bigint | BigNumber | Fraction): number
+besselI(args_0: bigint | BigNumber | Fraction, args_1: number): number
+besselI(args_0: number, args_1: Complex): Complex
+besselI(args_0: number, args_1: Complex, args_2: number | boolean): Complex
+besselI(args_0: number, args_1: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>
+besselI(args_0: number, args_1: Float64Array<ArrayBufferLike>, args_2: number | boolean): Float64Array<ArrayBufferLike>
+besselI(args_0: number, args_1: bigint | BigNumber | Fraction): number
+besselI(args_0: number, args_1: number): number
+besselI(args_0: number, args_1: number, args_2: number | boolean): number
+besselI(...args: unknown[]): number | Complex | Float64Array<ArrayBufferLike>
 ```
 
 **See Also:** [`besselIe`](besselIe.md) · [`besselJ`](besselJ.md) · [`besselJ0`](besselJ0.md) · [`besselJ1`](besselJ1.md) · [`besselJe`](besselJe.md) · [`besselK`](besselK.md) · [`besselKe`](besselKe.md) · [`besselY`](besselY.md)

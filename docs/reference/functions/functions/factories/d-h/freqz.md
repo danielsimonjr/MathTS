@@ -11,9 +11,9 @@
 **Usage**
 
 ```ts
-freqz(b: number[] | Float64Array<ArrayBufferLike> | PublicMatrix<number | bigint | Fraction | BigNumber | import("@danie...
-freqz(b: number[] | Float64Array<ArrayBufferLike> | PublicMatrix<number | bigint | Fraction | BigNumber | import("@danie...
-freqz(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...
+freqz(b: FrequencyVector, a?: FrequencyVector): FrequencyResponse
+freqz(b: FrequencyVector, a: FrequencyVector, wOrOpts?: FrequencyVector | number | FreqzOptions | "whole" | "half", wholeOrFsOrOpts?: boolean | "whole" | "half" | number | FreqzOptions, fs?: number): FrequencyResponse
+freqz(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
 freqz(...args: unknown[]): unknown
 ```
 

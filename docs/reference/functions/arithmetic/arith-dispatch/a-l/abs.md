@@ -8,6 +8,8 @@
 
 **Surfaces:** functions export · expression scope
 
+**Optional dispatch:** WASM (`array_abs_ptr`). Availability depends on the input and runtime policy.
+
 **Usage**
 
 ```ts
@@ -19,6 +21,11 @@ abs(a: BigNumber): BigNumber
 abs(a: Dual): Dual
 abs(a: UnitInstance): UnitInstance
 abs(a: NumberTypedArray): Float64Array
+abs(a: number[]): number[]
+abs(a: number[][]): number[][]
+abs(a: readonly ElementwiseLeaf[]): unknown[]
+abs(a: DenseMatrix): DenseMatrix
+abs(a: SparseMatrix): SparseMatrix
 ```
 
 **See Also:** [`divide`](divide.md) · [`multiply`](../m-s/multiply.md) · [`sign`](../m-s/sign.md) · [`unaryMinus`](../t-v/unaryMinus.md) · [`unaryPlus`](../t-v/unaryPlus.md)

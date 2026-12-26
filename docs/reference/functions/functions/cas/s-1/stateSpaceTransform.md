@@ -27,6 +27,24 @@ A model in new state coordinates.
 
 ### Basic Examples
 
+```ts
+const model = ss(
+  [
+    [0, 1],
+    [-2, -3],
+  ],
+  [[0], [1]],
+  [[1, 0]],
+  [[0]]
+);
+const transformed = stateSpaceTransform(model, [
+  [1, 1],
+  [-1, -2],
+]);
+transformed.A; // => [[-1,0],[0,-2]]
+transformed.B; // => [[1],[-1]]
+```
+
 `stateSpaceTransform(ss([[0, 1], [-2, -3]], [[0], [1]], [[1, 0]], [[0]]), [[1, 1], [-1, -2]])` gives a model whose `A` is `diag(-1, -2)`: it composes with the model builders (`ss`, `affineStateSpaceModel`, `nonlinearStateSpaceModel`).
 
 ## See Also

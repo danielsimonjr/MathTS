@@ -19,6 +19,8 @@ inverseGudermannian(x: number[][]): number[][]
 inverseGudermannian(x: readonly ElementwiseLeaf[]): unknown[]
 inverseGudermannian(x: DenseMatrix): DenseMatrix
 inverseGudermannian(x: SparseMatrix): SparseMatrix
+inverseGudermannian(x: TrigMatrix): TrigMatrix
+inverseGudermannian(x: unknown): unknown
 ```
 
 **See Also:** [`dmsList`](dmsList.md) · [`fromDMS`](fromDMS.md) · [`gudermannian`](gudermannian.md) · [`haversineFn`](haversineFn.md) · [`inverseHaversine`](inverseHaversine.md) · [`sincUnnormalized`](sincUnnormalized.md)

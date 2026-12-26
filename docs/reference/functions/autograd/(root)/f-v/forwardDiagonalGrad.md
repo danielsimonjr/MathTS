@@ -16,3 +16,20 @@ forwardDiagonalGrad(fn: (x: DualTensor) => DualTensor, x: Tensor): { value: Tens
 
 **See Also:** [`forwardGrad`](forwardGrad.md)
 <!-- END GENERATED -->
+
+Compute the derivatives of an elementwise tensor function in one forward pass.
+
+## Details
+
+Each output must depend only on the corresponding input. The trace uses an all-ones tangent, so mixing coordinates gives row sums instead of the diagonal. The input and output shapes must match.
+
+## Examples
+
+### Basic Examples
+
+```ts
+const point = Tensor.fromNested([2, 3], [2]);
+const result = forwardDiagonalGrad((x) => x.mul(x), point);
+result.value.toNested(); // => [4,9]
+result.diagonal.toNested(); // => [4,6]
+```

@@ -8,6 +8,8 @@
 
 **Surfaces:** functions export · expression scope
 
+**Optional dispatch:** WASM (`array_atanh_ptr`). Availability depends on the input and runtime policy.
+
 **Usage**
 
 ```ts
@@ -19,6 +21,9 @@ atanh(a: number[]): (number | Complex)[]
 atanh(a: number[][]): (number | Complex)[][]
 atanh(a: readonly ElementwiseLeaf[]): unknown[]
 atanh(a: DenseMatrix): DenseMatrix | (number | Complex)[][]
+atanh(a: SparseMatrix): SparseMatrix | (number | Complex)[][]
+atanh(a: Fraction): number | Complex
+atanh(a: unknown): unknown
 ```
 
 **See Also:** [`acos`](acos.md) · [`acosh`](acosh.md) · [`acot`](acot.md) · [`acsc`](acsc.md) · [`asec`](asec.md) · [`asin`](asin.md) · [`asinh`](asinh.md) · [`atan`](atan.md)

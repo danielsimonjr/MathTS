@@ -1242,3 +1242,19 @@ Regenerate: `repo-tools map . --out=<dir>` · Check: `repo-tools check . --docs=
 ## Algebra
 
 The [algebra package](../api/algebra.md) exposes exact Laurent arithmetic, symmetric quantum numbers, Young tableaux, Schur polynomials, finite posets, cyclotomic numbers, integer modules, group presentations, exact character tables, Temperley–Lieb diagrams and Hecke algebras. Import it directly from `@danielsimonjr/mathts-algebra`.
+
+## Finite complexes, homology and persistence
+
+See the [topology package](../api/topology.md) and import from `@danielsimonjr/mathts-topology`.
+
+## Root systems and exact Lie characters
+
+See the [lie package](../api/lie.md) and import from `@danielsimonjr/mathts-lie`.
+
+## Oriented diagrams and link polynomials
+
+See the [knots package](../api/knots.md) and import from `@danielsimonjr/mathts-knots`.
+
+## Fusion rings, modular data and invariants
+
+See the [fusion package](../api/fusion.md) and import from `@danielsimonjr/mathts-fusion`.

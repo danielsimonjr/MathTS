@@ -11,13 +11,13 @@
 **Usage**
 
 ```ts
-xor(args_0: number, args_1: number): boolean
-xor(args_0: bigint, args_1: bigint): boolean
 xor(args_0: BigNumber, args_1: BigNumber): boolean
 xor(args_0: Complex, args_1: Complex): boolean
 xor(args_0: Fraction, args_1: Fraction): boolean
 xor(args_0: Fraction, args_1: number): boolean
+xor(args_0: bigint, args_1: bigint): boolean
 xor(args_0: number, args_1: Fraction): boolean
+xor(args_0: number, args_1: number): boolean
 xor(...args: unknown[]): boolean | SymValue
 ```
 

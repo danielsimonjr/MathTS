@@ -12,7 +12,7 @@
 
 ```ts
 betainccinv(a: number, b: number, y: number): number
-betainccinv(a: number | Float64Array<ArrayBufferLike>, b: number | Float64Array<ArrayBufferLike>, y: number | Float64Array<...>): Float64Array
+betainccinv(a: number | Float64Array<ArrayBufferLike>, b: number | Float64Array<ArrayBufferLike>, y: number | Float64Array<ArrayBufferLike>): Float64Array
 betainccinv(a: RealUfuncArg, b: RealUfuncArg, y: RealUfuncArg): number[]
 ```
 

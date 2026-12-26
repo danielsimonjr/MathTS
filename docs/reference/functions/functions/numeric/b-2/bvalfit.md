@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-bvalfit(v1: readonly number[], v2: readonly number[], x1: number, x2: number, xf: number, D: OdeRhs, load1: (x1: number, v1: number[]) => number[], load2: (x2: number, v2: number[]) => number[], score?: (xf: number, yLeft: number[], yRight: num...
+bvalfit(v1: readonly number[], v2: readonly number[], x1: number, x2: number, xf: number, D: OdeRhs, load1: (x1: number, v1: number[]) => number[], load2: (x2: number, v2: number[]) => number[], score?: (xf: number, yLeft: number[], yRight: number[]) => number[], options?: BvalfitOptions): BvalfitResult
 ```
 
 **See Also:** [`bvp4c`](bvp4c.md) · [`bvp5c`](bvp5c.md) · [`bvpinit`](bvpinit.md) · [`bvpxtend`](bvpxtend.md)

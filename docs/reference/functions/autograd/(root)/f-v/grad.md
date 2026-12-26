@@ -16,3 +16,19 @@ grad(fn: ScalarFn): (x: NumericInput) => Float64Array
 
 **See Also:** [`valueAndGrad`](valueAndGrad.md)
 <!-- END GENERATED -->
+
+Build a function that computes the gradient of a scalar expression.
+
+## Details
+
+Use operations on the taped argument to record derivatives. Reduce a vector result to one element before returning it. The gradient is a flat `Float64Array` even for scalar inputs.
+
+## Examples
+
+### Basic Examples
+
+```ts
+const slope = grad((x) => x.mul(x).sum());
+Array.from(slope([2, -3])); // => [4,-6]
+slope(5)[0]; // => 10
+```

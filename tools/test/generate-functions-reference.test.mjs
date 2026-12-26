@@ -231,3 +231,39 @@ test('missingInventoryExports reports runtime names absent from the inventory', 
   assert.deepEqual(missingInventoryExports(inventory, ['add']), []);
   assert.deepEqual(missingInventoryExports(null, ['add']), ['add']);
 });
+
+import {
+  referenceNavigation,
+  embedReferencePages,
+} from '../function-pages/reference-navigation.mjs';
+test('guides link only the declaring functions export and include package-only indexes', () => {
+  const reference = [
+    '## Complete export index',
+    '(2 exports)',
+    '### Functions by category',
+    '**Arithmetic** (2):',
+    '| `add` | exported |',
+    '| `constant` | other |',
+  ].join('\n');
+  const pages = new Map([
+    ['functions/functions/a/add.md', '# add\n\n**Surfaces:** functions export, package root'],
+    ['functions/core/(root)/add.md', '# add\n\n**Surfaces:** package root'],
+    ['functions/core/(root)/index.md', '# core'],
+  ]);
+  const { guides, markdown } = referenceNavigation(reference, pages);
+  assert.ok(markdown.includes('[Arithmetic](guides/a-m/arithmetic.md)'));
+  assert.ok(markdown.includes('[core · package root](functions/core/%28root%29/index.md)'));
+  const guide = guides.get('guides/a-m/arithmetic.md');
+  assert.ok(guide.includes('[`add`](../../functions/functions/a/add.md)'));
+  assert.ok(guide.includes('- `constant`\n'));
+  pages.set('functions/other/add.md', '# add\n\n**Surfaces:** functions export');
+  assert.throws(() => referenceNavigation(reference, pages), /duplicate/);
+});
+test('offline page data round trips without closing the script', () => {
+  const start = '<script id="pages" type="application/json">';
+  const data = [['functions/foo.md', 'before </script> after']];
+  const html = embedReferencePages(start + '[]</script>', data);
+  assert.equal(html.split('</script>').length, 2);
+  assert.deepEqual(JSON.parse(html.slice(start.length, -9)), data);
+  assert.equal(embedReferencePages(html, data), html);
+});

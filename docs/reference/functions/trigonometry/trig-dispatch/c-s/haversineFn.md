@@ -19,6 +19,8 @@ haversineFn(x: number[][]): number[][]
 haversineFn(x: readonly ElementwiseLeaf[]): unknown[]
 haversineFn(x: DenseMatrix): DenseMatrix
 haversineFn(x: SparseMatrix): SparseMatrix
+haversineFn(x: TrigMatrix): TrigMatrix
+haversineFn(x: unknown): unknown
 ```
 
 **See Also:** [`dmsList`](dmsList.md) · [`fromDMS`](fromDMS.md) · [`gudermannian`](gudermannian.md) · [`inverseGudermannian`](inverseGudermannian.md) · [`inverseHaversine`](inverseHaversine.md) · [`sincUnnormalized`](sincUnnormalized.md)

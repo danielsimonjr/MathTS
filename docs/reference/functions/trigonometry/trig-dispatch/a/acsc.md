@@ -19,6 +19,8 @@ acsc(a: number[][]): (number | Complex)[][]
 acsc(a: readonly ElementwiseLeaf[]): unknown[]
 acsc(a: DenseMatrix): DenseMatrix | (number | Complex)[][]
 acsc(a: SparseMatrix): SparseMatrix | (number | Complex)[][]
+acsc(a: Fraction): number | Complex
+acsc(a: unknown): unknown
 ```
 
 **See Also:** [`acos`](acos.md) · [`acosh`](acosh.md) · [`acot`](acot.md) · [`asec`](asec.md) · [`asin`](asin.md) · [`asinh`](asinh.md) · [`atan`](atan.md) · [`atan2`](atan2.md)

@@ -28,3 +28,7 @@ Kronecker delta: `1` when the two arguments are equal, `0` otherwise.
 kroneckerDelta(1, 1); // => 1
 kroneckerDelta(1, 2); // => 0
 ```
+
+## See Also
+
+[`identity`](../../factories/i-l/identity.md)

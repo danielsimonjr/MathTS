@@ -28,6 +28,10 @@ CI (`--check`). This README stays the maintainer's package map.
 | `@danielsimonjr/mathts-typed-function`         | typed-function helpers for runtime dispatch         | [API Reference](./typed-function.md)      |
 | `@danielsimonjr/mathts-parallel` (worker pool) | MathWorkerPool and worker helpers                   | [API Reference](./parallel-workerpool.md) |
 | `@danielsimonjr/mathts-wasm`                   | AssemblyScript WASM backend                         | [API Reference](./wasm.md)                |
+| `@danielsimonjr/mathts-topology`               | Finite complexes, homology and persistence          | [API Reference](./topology.md)            |
+| `@danielsimonjr/mathts-lie`                    | Root systems and exact Lie characters               | [API Reference](./lie.md)                 |
+| `@danielsimonjr/mathts-knots`                  | Oriented diagrams and link polynomials              | [API Reference](./knots.md)               |
+| `@danielsimonjr/mathts-fusion`                 | Fusion rings, modular data and invariants           | [API Reference](./fusion.md)              |
 | `@danielsimonjr/mathts-algebra`                | Exact algebra, tableaux, groups and posets          | [API Reference](./algebra.md)             |
 | `@danielsimonjr/mathts-arithmetic`             | Typed arithmetic functions                          | [API Reference](./arithmetic.md)          |
 | `@danielsimonjr/mathts-trigonometry`           | Typed trigonometric functions                       | [API Reference](./trigonometry.md)        |

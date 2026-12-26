@@ -16,9 +16,8 @@ simpson(f: (x: UnitInstance) => UnitInstance, a: UnitInstance, b: UnitInstance, 
 simpson(f: (x: UnitInstance) => number, a: UnitInstance, b: UnitInstance, n?: number): NumericOrUnit
 simpson(f: (x: number) => UnitInstance, a: number, b: number, n?: number): NumericOrUnit
 simpson(f: (x: NumericOrUnit) => NumericOrUnit, a: NumericOrUnit, b: NumericOrUnit, n?: number): NumericOrUnit
-simpson(y: readonly number[] | Float64Array, xOrDxOrOpts?: NDNumericInput | number | SampleIntegralOptions, opts?: { axis?: number }): number
-simpson(y: NDNumericInput, xOrDxOrOpts?: NDNumericInput | number | SampleIntegralOptions, opts?: { axis?: number }): NDNumericArray
-simpson(fOrY: ((x: never) => unknown) | NDNumericInput, aOrX?: NumericOrUnit | NDNumericInput | SampleIntegralOptions, bOrOpts?: NumericOrUnit | { axis?: number }, n: number = 100): NDNumericArray | NumericOrUnit
+simpson(y: readonly number[] | Float64Array, xOrDxOrOpts?: NDNumericInput | number | SampleIntegralOptions, opts?: { axis?: number; }): number
+simpson(y: NDNumericInput, xOrDxOrOpts?: NDNumericInput | number | SampleIntegralOptions, opts?: { axis?: number; }): NDNumericArray
 ```
 
 **Aliases:** `simpsons`

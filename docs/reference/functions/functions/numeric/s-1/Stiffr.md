@@ -11,9 +11,8 @@
 **Usage**
 
 ```ts
-Stiffr(y0: number | ScientificVector, x1: number, x2: number, npoints: number, D: (x: number, y: number[]) => number[] | number, J?: ((x: number, y: number[]) => number[][]) | MathcadStiffOptions, options?: MathcadStiffOptions): MathcadODESolu...
+Stiffr(y0: number | ScientificVector, x1: number, x2: number, npoints: number, D: (x: number, y: number[]) => number[] | number, J?: ((x: number, y: number[]) => number[][]) | MathcadStiffOptions, options?: MathcadStiffOptions): MathcadODESolution
 Stiffr(f: ForcingFunction | ((t: number, y: number[]) => number[] | number), tspan: [number, number], y0: number | number[], options?: MathcadStiffOptions): MathcadODESolution
-Stiffr(...args: unknown[]): MathcadODESolution
 ```
 
 **See Also:** [`Stiffb`](Stiffb.md) · [`sbval`](sbval.md) · [`statespace`](../s-3/statespace.md)

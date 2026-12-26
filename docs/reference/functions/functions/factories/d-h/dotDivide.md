@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-dotDivide(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...
+dotDivide(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
 dotDivide(...args: unknown[]): unknown
 ```
 

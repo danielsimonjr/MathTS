@@ -28,6 +28,15 @@ The tracker of the relative degrees of an affine system.
 
 ### Basic Examples
 
+Track a ramp with a single integrator and place the error pole at −1.
+
+```ts
+const model = ss([[0]], [[1]], [[1]], [[0]]);
+const tracker = asymptoticOutputTracker(model, ['t'], [-1]);
+tracker.relativeOrders; // => [1]
+tracker.residualOrder; // => 0
+```
+
 `asymptoticOutputTracker` composes with `affineStateSpaceModel`: the tracker reads the vector relative orders from the model and returns the control law and closed loop.
 
 ## See Also

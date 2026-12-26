@@ -19,6 +19,9 @@ ceilTo(args_0: Float64Array<ArrayBufferLike>, args_1: number): Float64Array<Arra
 ceilTo(args_0: Fraction): Fraction
 ceilTo(args_0: Fraction, args_1: Fraction): Fraction
 ceilTo(args_0: number): number
+ceilTo(args_0: number, args_1: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>
+ceilTo(args_0: number, args_1: number): number
+ceilTo(...args: unknown[]): unknown
 ```
 
 **See Also:** [`around`](around.md) · [`divmod`](divmod.md) · [`floorTo`](../f-n/floorTo.md) · [`fmod`](../f-n/fmod.md) · [`fractionalPart`](../f-n/fractionalPart.md) · [`idivide`](../f-n/idivide.md) · [`integerPart`](../f-n/integerPart.md) · [`mixedFractionParts`](../f-n/mixedFractionParts.md)

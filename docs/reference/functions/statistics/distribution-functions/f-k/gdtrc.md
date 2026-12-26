@@ -12,7 +12,7 @@
 
 ```ts
 gdtrc(a: number, b: number, x: number): number
-gdtrc(a: number | Float64Array<ArrayBufferLike>, b: number | Float64Array<ArrayBufferLike>, x: number | Float64Array<...>): Float64Array
+gdtrc(a: number | Float64Array<ArrayBufferLike>, b: number | Float64Array<ArrayBufferLike>, x: number | Float64Array<ArrayBufferLike>): Float64Array
 gdtrc(a: RealUfuncArg, b: RealUfuncArg, x: RealUfuncArg): number[]
 ```
 

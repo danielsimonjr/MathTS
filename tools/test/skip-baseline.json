@@ -30,6 +30,10 @@
     "@danielsimonjr/mathts-typed-function": 0,
     "@danielsimonjr/mathts-units": 0,
     "@danielsimonjr/mathts-workbook": 0,
-    "@danielsimonjr/mathts-algebra": 0
+    "@danielsimonjr/mathts-algebra": 0,
+    "@danielsimonjr/mathts-topology": 0,
+    "@danielsimonjr/mathts-lie": 0,
+    "@danielsimonjr/mathts-knots": 0,
+    "@danielsimonjr/mathts-fusion": 0
   }
 }

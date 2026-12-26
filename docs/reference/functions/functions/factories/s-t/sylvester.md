@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-sylvester(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...
+sylvester(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
 sylvester(...args: unknown[]): unknown
 ```
 

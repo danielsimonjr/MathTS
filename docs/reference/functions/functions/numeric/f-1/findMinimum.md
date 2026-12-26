@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-findMinimum(f: (x: number, index: number) => number, brackets: | readonly [readonly number[], readonly number[]] | readonly [readonly number[], readonly number[], readonly number[]] | readonly (readonly [number, number])[], opts: ElementwiseSolveOp...
+findMinimum(f: (x: number, index: number) => number, brackets: readonly [readonly number[], readonly number[]] | readonly [readonly number[], readonly number[], readonly number[]] | readonly (readonly [number, number])[], opts?: ElementwiseSolveOptions): ElementwiseSolveResult
 ```
 
 **See Also:** [`LaGuerre`](../l-1/LaGuerre.md) · [`bisect`](../b-1/bisect.md) · [`bracketMinimum`](../b-1/bracketMinimum.md) · [`bracketRoot`](../b-1/bracketRoot.md) · [`brenth`](../b-1/brenth.md) · [`findRootElementwise`](findRootElementwise.md) · [`fminbnd`](fminbnd.md) · [`fzero`](../f-2/fzero.md)

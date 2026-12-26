@@ -26,6 +26,20 @@ Registers one image onto a reference (Wolfram `ImageAlign`).
 
 ## Examples
 
+### Basic Examples
+
+Use two copies of a textured frame so the fitted translation is zero.
+
+```ts
+const frame = Array.from({ length: 48 }, (_, i) =>
+  Array.from({ length: 48 }, (_, j) => Math.sin(i * i + j * j * j))
+);
+
+const result = imageAlign(frame, frame, { transformation: 'translation', seed: 1 });
+result.length; // => 48
+Math.abs(result[5][5] - frame[5][5]) < 1e-10; // => true
+```
+
 ### Possible Issues
 
 The registration needs at least the minimum pairs of the chosen transformation model, so tiny identical copies can error out before fitting.

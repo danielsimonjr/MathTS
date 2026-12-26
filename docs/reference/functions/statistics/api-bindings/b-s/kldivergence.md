@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-kldivergence(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...
+kldivergence(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
 kldivergence(...args: unknown[]): unknown
 ```
 

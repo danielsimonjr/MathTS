@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-createInstanceEvaluator(importedExpressionScope: Record<string, unknown>, hiddenNames: Iterable<string> = [], matrixLiterals = false, constants: Readonly<Record<string, () => unknown>> = {}, compatSyntax = false, decimalLiteral?: (value: unknown) => unknown, e...
+createInstanceEvaluator(importedExpressionScope: Record<string, unknown>, hiddenNames?: Iterable<string>, matrixLiterals?: boolean, constants?: Readonly<Record<string, () => unknown>>, compatSyntax?: boolean, decimalLiteral?: (value: unknown) => unknown, expressionUnsafeBindings?: Record<string, unknown>): { evaluate: typeof evaluate; compile: typeof compileExpr; parse: typeof parse; }
 ```
 
 **See Also:** [`compileExpr`](compileExpr.md) · [`evaluate`](evaluate.md) · [`parse`](parse.md) · [`parser`](parser.md) · [`physicsScope`](physicsScope.md) · [`reviver`](reviver.md)

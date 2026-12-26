@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-tf(numOrSys: | LtiModel | StateSpaceRecord | number | ControlVectorInput | readonly (readonly ControlVectorInput[])[], denOrDt?: ControlVectorInput | readonly (readonly ControlVectorInput[])[] | DtOrOptions, dtOrOpts?: DtOrOptions): Transf...
+tf(numOrSys: LtiModel | StateSpaceRecord | number | ControlVectorInput | readonly (readonly ControlVectorInput[])[], denOrDt?: ControlVectorInput | readonly (readonly ControlVectorInput[])[] | DtOrOptions, dtOrOpts?: DtOrOptions): TransferFunctionModel
 ```
 
 **See Also:** [`dlti`](../d/dlti.md) · [`isLtiModel`](../i-k/isLtiModel.md) · [`lti`](../l-m/lti.md) · [`ss`](../s-1/ss.md) · [`zpk`](zpk.md)

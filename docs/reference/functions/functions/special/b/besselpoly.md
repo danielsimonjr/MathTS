@@ -12,8 +12,8 @@
 
 ```ts
 besselpoly(a: number, lmb: number, nu: number): number
-besselpoly(a: number | Float64Array<ArrayBufferLike>, lmb: number | Float64Array<ArrayBufferLike>, nu: number | Float64Array<...>): Float64Array
-besselpoly(a: RealUfuncArg, lmb: RealUfuncArg, nu: RealUfuncArg)...
+besselpoly(a: number | Float64Array<ArrayBufferLike>, lmb: number | Float64Array<ArrayBufferLike>, nu: number | Float64Array<ArrayBufferLike>): Float64Array
+besselpoly(a: RealUfuncArg, lmb: RealUfuncArg, nu: RealUfuncArg): number[]
 ```
 
 **See Also:** [`AngerJ`](../a/AngerJ.md) · [`h1vp`](../h-1/h1vp.md)

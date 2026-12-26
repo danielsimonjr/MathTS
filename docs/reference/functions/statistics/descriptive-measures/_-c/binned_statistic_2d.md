@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-binned_statistic_2d(x: NumericSequence, y: NumericSequence, values: NumericSequence | readonly (readonly number[])[], statOrOpts?: BinnedStatisticKind | BinnedStatistic2DOptions, bins?: BinnedStatistic2DOptions['bins'], range?: readonly [readonly [number, ...
+binned_statistic_2d(x: NumericSequence, y: NumericSequence, values: NumericSequence | readonly (readonly number[])[], statOrOpts?: BinnedStatisticKind | BinnedStatistic2DOptions, bins?: BinnedStatistic2DOptions["bins"], range?: readonly [readonly [number, number], readonly [number, number]]): BinnedStatistic2DResult
 ```
 
 **See Also:** [`binned_statistic`](binned_statistic.md) · [`binned_statistic_dd`](binned_statistic_dd.md) · [`hist`](../d-h/hist.md)

@@ -19,6 +19,13 @@ divide(args_0: Float64Array<ArrayBufferLike>, args_1: Float64Array<ArrayBufferLi
 divide(args_0: Fraction, args_1: Fraction): Fraction
 divide(args_0: Fraction, args_1: number): Fraction
 divide(args_0: bigint, args_1: bigint): Fraction
+divide(args_0: bigint, args_1: number): number
+divide(args_0: number, args_1: BigNumber): BigNumber
+divide(args_0: number, args_1: Complex): Complex
+divide(args_0: number, args_1: Fraction): Fraction
+divide(args_0: number, args_1: bigint): number
+divide(args_0: number, args_1: number): number
+divide(...args: unknown[]): unknown
 ```
 
 **See Also:** [`abs`](abs.md) · [`multiply`](../m-s/multiply.md) · [`sign`](../m-s/sign.md) · [`unaryMinus`](../t-v/unaryMinus.md) · [`unaryPlus`](../t-v/unaryPlus.md)

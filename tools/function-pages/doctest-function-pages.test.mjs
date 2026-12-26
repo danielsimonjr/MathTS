@@ -13,6 +13,7 @@
  * `bun run build`.
  */
 import { readdirSync, readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
@@ -22,6 +23,10 @@ import * as trig from '@danielsimonjr/mathts-trigonometry';
 import * as trigInternal from '@danielsimonjr/mathts-trigonometry/internal';
 import * as geo from '@danielsimonjr/mathts-geometry';
 import * as geoInternal from '@danielsimonjr/mathts-geometry/internal';
+import * as knots from '@danielsimonjr/mathts-knots';
+import * as lie from '@danielsimonjr/mathts-lie';
+import * as fusion from '@danielsimonjr/mathts-fusion';
+import * as topology from '@danielsimonjr/mathts-topology';
 import * as algebra from '@danielsimonjr/mathts-algebra';
 import * as arithmetic from '@danielsimonjr/mathts-arithmetic';
 import * as autograd from '@danielsimonjr/mathts-autograd';
@@ -240,7 +245,14 @@ function pageScopeFor(rel) {
  * examples. Algebra adds its own package-only exports, and plot overrides names that
  * other packages export in the base scope.
  */
-const packageSurfaces = { algebra, plot };
+const packageSurfaces = {
+  algebra,
+  plot,
+  knots: { ...algebra, ...knots },
+  lie: { ...algebra, ...lie },
+  fusion: { ...algebra, ...fusion },
+  topology: { ...algebra, ...topology },
+};
 
 /**
  * The example scope of one page: the page's base scope (the workbook scope for a workbook
@@ -465,6 +477,21 @@ export async function runBlock(block, label, failures, pageScope = scope) {
   });
 }
 
+async function runPageBlock(block, rel, failures) {
+  const pageScope = scopeFor(rel);
+  if (!rel.startsWith('plot/') || !rel.endsWith('/update.md') || 'DOMParser' in globalThis) {
+    return runBlock(block, rel, failures, pageScope);
+  }
+  // Borrow plot's DOM test dependency only for the SVG mounting example.
+  const requirePlot = createRequire(new URL('../../plot/package.json', import.meta.url));
+  globalThis.DOMParser = requirePlot('@xmldom/xmldom').DOMParser;
+  try {
+    await runBlock(block, rel, failures, pageScope);
+  } finally {
+    delete globalThis.DOMParser;
+  }
+}
+
 test('every function-page example matches its // => value', async () => {
   const pages = discoverPages(PAGES_ROOT);
   assert.ok(pages.length > 0, 'no function pages found under docs/reference/functions');
@@ -489,7 +516,7 @@ test('every function-page example matches its // => value', async () => {
       if (/await terminate(?:Statistics|Signal|ParallelMatrix|Pool)\(/.test(block)) {
         lifecycle.push({ block, rel });
       } else {
-        await runBlock(block, rel, failures, scopeFor(rel));
+        await runPageBlock(block, rel, failures);
       }
     }
   }

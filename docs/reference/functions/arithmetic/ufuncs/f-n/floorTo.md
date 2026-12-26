@@ -19,6 +19,9 @@ floorTo(args_0: Float64Array<ArrayBufferLike>, args_1: number): Float64Array<Arr
 floorTo(args_0: Fraction): Fraction
 floorTo(args_0: Fraction, args_1: Fraction): Fraction
 floorTo(args_0: number): number
+floorTo(args_0: number, args_1: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>
+floorTo(args_0: number, args_1: number): number
+floorTo(...args: unknown[]): unknown
 ```
 
 **See Also:** [`around`](../a-e/around.md) · [`ceilTo`](../a-e/ceilTo.md) · [`divmod`](../a-e/divmod.md) · [`fmod`](fmod.md) · [`fractionalPart`](fractionalPart.md) · [`idivide`](idivide.md) · [`integerPart`](integerPart.md) · [`mixedFractionParts`](mixedFractionParts.md)

@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-issortedrows(a: SortableInput, columnOrOptions?: | number | readonly number[] | NumericTypedArray | IssortedDirection | readonly IssortedDirection[] | IssortedrowsOptions, directionOrOptions?: IssortedDirection | readonly IssortedDirection[] | Issor...
+issortedrows(a: SortableInput, columnOrOptions?: number | readonly number[] | NumericTypedArray | IssortedDirection | readonly IssortedDirection[] | IssortedrowsOptions, directionOrOptions?: IssortedDirection | readonly IssortedDirection[] | IssortedrowsOptions, options?: IssortedrowsOptions): boolean
 ```
 
 **See Also:** [`csort`](../c-4/csort.md) · [`issorted`](issorted.md) · [`order`](../o/order.md) · [`reverse`](../r-1/reverse.md) · [`rsort`](../r-2/rsort.md) · [`sortrows`](../s-2/sortrows.md)

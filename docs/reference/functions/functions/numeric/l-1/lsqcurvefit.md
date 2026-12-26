@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-lsqcurvefit(f: (x: number, params: number[]) => number, x0: readonly number[], xdata: readonly number[], ydata: readonly number[], lb?: readonly (number | null | undefined)[], ub?: readonly (number | null | undefined)[], opts: LsqnonlinOptions = {}...
+lsqcurvefit(f: (x: number, params: number[]) => number, x0: readonly number[], xdata: readonly number[], ydata: readonly number[], lb?: readonly (number | null | undefined)[], ub?: readonly (number | null | undefined)[], opts?: LsqnonlinOptions): MatlabLsqResult
 ```
 
 **See Also:** [`curveFit`](../c-2/curveFit.md) · [`leastSquaresNonlinear`](leastSquaresNonlinear.md) · [`lsqLinear`](lsqLinear.md) · [`lsqlin`](lsqlin.md) · [`lsqnonlin`](../l-2/lsqnonlin.md) · [`minerr`](../m/minerr.md)

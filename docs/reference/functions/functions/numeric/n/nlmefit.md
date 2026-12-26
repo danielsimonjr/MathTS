@@ -12,8 +12,7 @@
 
 ```ts
 nlmefit(X: SplineVectorInput, y: SplineVectorInput, group: readonly (string | number)[], V: readonly (readonly number[])[] | null, model: MixedEffectsModel<number>, beta0: SplineVectorInput, options?: NlmefitOptions): MixedEffectsResult
-nlmefit(X: readonly (readonly number[])[], y: SplineVectorInput, group: readonly (string | number)[], V: readonly (readonly number[])[] | null, model: MixedEffectsModel<number[]>, beta0: SplineVectorInput, options?: NlmefitOptions): MixedEffect...
-nlmefit(X: PredictorInput, y: SplineVectorInput, group: readonly (string | number)[], V: readonly (readonly number[])[] | null, model: MixedEffectsModel<number> | MixedEffectsModel<number[]>, beta0: SplineVectorInput, options: NlmefitOptions = ...
+nlmefit(X: readonly (readonly number[])[], y: SplineVectorInput, group: readonly (string | number)[], V: readonly (readonly number[])[] | null, model: MixedEffectsModel<number[]>, beta0: SplineVectorInput, options?: NlmefitOptions): MixedEffectsResult
 ```
 
 **See Also:** [`nlmefitsa`](nlmefitsa.md)

@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-isInteger(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...
+isInteger(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
 isInteger(...args: unknown[]): unknown
 ```
 

@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-dotMultiply(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...
+dotMultiply(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
 dotMultiply(...args: unknown[]): unknown
 ```
 

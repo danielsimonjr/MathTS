@@ -19,6 +19,9 @@ chop(x: Fraction, delta?: number): Fraction
 chop(x: Float64Array, delta?: number): Float64Array
 chop(x: Float32Array, delta?: number): Float32Array
 chop<M extends MappableMatrix<number>>(x: M, delta?: number): M
+chop<M extends MappableMatrix<unknown>>(x: M, delta?: number): M
+chop<T extends ChopInput>(x: readonly T[], delta?: number): T[]
+chop(x: ChopInput, delta?: number): ChopInput
 ```
 
 **See Also:** [`accuracy`](accuracy.md) · [`digits`](digits.md) · [`inexactNumberQ`](inexactNumberQ.md) · [`numeratorDenominator`](numeratorDenominator.md) · [`precision`](precision.md) · [`realExponent`](realExponent.md) · [`realValuedNumberQ`](realValuedNumberQ.md) · [`setAccuracy`](../s/setAccuracy.md)

@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-binned_statistic_dd(sample: readonly (readonly number[])[], values: NumericSequence | readonly (readonly number[])[], statOrOpts?: BinnedStatisticKind | BinnedStatisticDDOptions, bins?: BinnedStatisticDDOptions['bins'], range?: readonly (readonly [number, ...
+binned_statistic_dd(sample: readonly (readonly number[])[], values: NumericSequence | readonly (readonly number[])[], statOrOpts?: BinnedStatisticKind | BinnedStatisticDDOptions, bins?: BinnedStatisticDDOptions["bins"], range?: readonly (readonly [number, number] | null | undefined)[]): BinnedStatisticDDResult
 ```
 
 **See Also:** [`binned_statistic`](binned_statistic.md) · [`binned_statistic_2d`](binned_statistic_2d.md) · [`hist`](../d-h/hist.md)

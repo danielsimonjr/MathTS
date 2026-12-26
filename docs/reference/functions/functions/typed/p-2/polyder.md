@@ -19,6 +19,7 @@ polyder(coeffs: readonly (readonly number[])[], mOrOptions?: number | PolyDerOpt
 polyder(a: readonly number[] | Float64Array, b: readonly number[] | Float64Array, options?: { quotient?: false; order?: PolynomialOrder; }): number[]
 polyder(a: readonly number[] | Float64Array | VectorMatrix, b: readonly number[] | Float64Array | VectorMatrix, options: { quotient: true; order?: PolynomialOrder; }): PolyDerQuotientResult
 polyder(a: VectorMatrix, b: readonly number[] | Float64Array | VectorMatrix, options?: { quotient?: false; order?: PolynomialOrder; }): OutputMatrix
+polyder(a: readonly number[] | Float64Array, b: VectorMatrix, options?: { quotient?: false; order?: PolynomialOrder; }): OutputMatrix
 ```
 
 **See Also:** [`apart`](../a-1/apart.md) · [`cancel`](../c-1/cancel.md) · [`coefficientList`](../c-3/coefficientList.md) · [`degree`](../d-1/degree.md) · [`discriminant`](../d-1/discriminant.md) · [`factor`](../f-1/factor.md) · [`polyadd`](polyadd.md) · [`polymul`](polymul.md)

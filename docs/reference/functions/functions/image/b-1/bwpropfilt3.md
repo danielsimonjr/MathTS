@@ -26,6 +26,16 @@ Keeps the connected regions of a binary volume by a region property (MATLAB `bwp
 
 ## Examples
 
+### Basic Examples
+
+Compare the largest component with the components containing exactly one voxel.
+
+```ts
+const volume = [[[1, 1, 0, 1]]];
+bwpropfilt3(volume, 'Volume', 1); // => [[[1,1,0,0]]]
+bwpropfilt3(volume, 'Volume', [1, 1]); // => [[[0,0,0,1]]]
+```
+
 ### Possible Issues
 
 The property names differ from the 2-D surface: volumes use `'Volume'` where 2-D uses `'Area'`.

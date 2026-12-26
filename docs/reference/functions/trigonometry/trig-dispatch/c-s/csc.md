@@ -19,6 +19,10 @@ csc(a: NumberTypedArray): Float64Array
 csc(a: number[]): number[]
 csc(a: number[][]): number[][]
 csc(a: readonly ElementwiseLeaf[]): unknown[]
+csc(a: DenseMatrix): DenseMatrix
+csc(a: SparseMatrix): SparseMatrix
+csc(a: Fraction): number
+csc(a: unknown): unknown
 ```
 
 **See Also:** [`acos`](../a/acos.md) · [`acosh`](../a/acosh.md) · [`acot`](../a/acot.md) · [`acsc`](../a/acsc.md) · [`asec`](../a/asec.md) · [`asin`](../a/asin.md) · [`asinh`](../a/asinh.md) · [`atan`](../a/atan.md)

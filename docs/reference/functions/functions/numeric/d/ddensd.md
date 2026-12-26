@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-ddensd(ddefun: (t: number, y: number[], ydel: number[][], ypdel: number[][]) => number[] | number, dely: ((t: number, y: number[]) => number[] | number) | readonly number[] | number | null, delyp: ((t: number, y: number[]) => number[] | number...
+ddensd(ddefun: (t: number, y: number[], ydel: number[][], ypdel: number[][]) => number[] | number, dely: ((t: number, y: number[]) => number[] | number) | readonly number[] | number | null, delyp: ((t: number, y: number[]) => number[] | number) | readonly number[] | number | null, history: DdeHistoryInput, tspan: readonly number[], options?: DdeAdvancedOptions): DdeAdvancedSolution
 ```
 
 **See Also:** [`ddesd`](ddesd.md)
