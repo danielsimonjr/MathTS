@@ -53,7 +53,7 @@ toolchain. The Active Files column counts the `src/` files of each package, per
 | `@danielsimonjr/mathts-autograd`       | `autograd/`       | Forward + reverse-mode automatic differentiation over Tensor                     | 14           |
 | `@danielsimonjr/mathts-arithmetic`     | `arithmetic/`     | Typed arithmetic and factories                                                   | 83           |
 | `@danielsimonjr/mathts-trigonometry`   | `trigonometry/`   | Typed trigonometry and factories                                                 | 38           |
-| `@danielsimonjr/mathts-topology`       | `topology/`       | Finite complexes, homology and persistence                                       | 10           |
+| `@danielsimonjr/mathts-topology`       | `topology/`       | Finite complexes, homology and persistence                                       | 11           |
 | `@danielsimonjr/mathts-lie`            | `lie/`            | Root systems and exact Lie characters                                            | 5            |
 | `@danielsimonjr/mathts-knots`          | `knots/`          | Oriented diagrams and link polynomials                                           | 15           |
 | `@danielsimonjr/mathts-fusion`         | `fusion/`         | Fusion rings, modular data and invariants                                        | 5            |

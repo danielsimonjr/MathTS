@@ -47,7 +47,8 @@ procedure for comparing groups.
 ## Limits and reference data
 
 - Complexes have at most 16,384 nonempty faces and 14 vertices per face.
-  The integral chain solver accepts ranks up to 128 in each degree.
+  Dense boundary matrices accept ranks up to 128 in each degree.
+  `simplicialHomology` applies this cap after cancellation.
   Barycentric subdivision can reach the face limit quickly.
 - Rips filtration values are Euclidean diameters computed with binary64
   coordinates. The limits are 256 points, 1,024 coordinates and 2,048
@@ -61,6 +62,38 @@ procedure for comparing groups.
   `persistence(homology_coeff_field=p, persistence_dim_max=True)` for
   p equal to 2 and 3. The unfilled tetrahedron boundary accounts for
   the surviving degree-two class in this truncated filtration.
+
+### Reduction before Smith decomposition
+
+`simplicialHomology` builds sparse boundaries and cancels unit pivots
+in rows or columns containing one or two entries, all equal to ±1.
+For a pivot p the remaining matrix changes by subtracting the outer
+product of the remaining column and row times p. This splits off a
+two-term summand with differential ±1, so it preserves homology over
+all supported coefficients. The same procedure applies after quotienting
+by a subcomplex. The output keeps the original degree range.
+
+A cancellation cannot increase the number of nonzero entries. Reduction
+stops when no eligible pivot remains or the next cancellation would exceed
+two million coefficient updates. The remaining ranks must fit the 128
+limit of `integerModuleMap`. There is no guarantee that a complex will
+shrink enough. `simplicialChains` and induced maps retain the original
+bases and apply the cap before reduction.
+
+Run `bun topology/tools/chain-reduction.ts` from the repository root to
+compare the two paths. These are median milliseconds from five runs
+after one warmup on a shared Linux x64 host with Bun 1.4.2. Both paths
+include chain construction and exact homology. Timings vary with load.
+
+| Complex          | Original ranks | Final ranks | Dense ms   | With cancellation ms |
+| ---------------- | -------------- | ----------- | ---------- | -------------------- |
+| 32-edge cycle    | 32/32          | 1/1         | 10.95      | 1.20                 |
+| 64-edge cycle    | 64/64          | 1/1         | 35.08      | 0.84                 |
+| 128-edge cycle   | 128/128        | 1/1         | 71.43      | 0.69                 |
+| 4,096-edge cycle | 4096/4096      | 1/1         | over limit | 68.04                |
+| Projective plane | 6/15/10        | 1/1/1       | 0.69       | 0.13                 |
+| One subdivision  | 31/90/60       | 1/1/1       | 79.78      | 0.68                 |
+| Two subdivisions | 181/540/360    | 1/1/1       | over limit | 18.21                |
 
 ## Maps and cubical data
 

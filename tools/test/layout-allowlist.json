@@ -1972,7 +1972,7 @@
     },
     "tools": {
       "reason": "Lean command-line tools are local to the optional workspace. Repository tooling stays at the root.",
-      "paths": ["lean/tools", "tools", "knots/tools", "lie/tools"]
+      "paths": ["lean/tools", "tools", "knots/tools", "lie/tools", "topology/tools"]
     },
     "transforms": {
       "reason": "Geometry covers coordinate transforms and signal implements FFTs. Functions tests the signal re-exports and symbolic CAS transforms.",

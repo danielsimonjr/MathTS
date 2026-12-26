@@ -1,4 +1,5 @@
 import { integerModuleMap, type AbelianInvariants } from '@danielsimonjr/mathts-algebra';
+import { cancelSimplices } from './reduction.js';
 import { boundaryFaces, type Simplex, type SimplicialComplex } from './complex.js';
 
 /** A differential from a free module on columns to one on rows. */
@@ -117,5 +118,5 @@ export function simplicialHomology(
   coefficients: Coefficients = 'Z',
   relative?: SimplicialComplex
 ): AbelianInvariants[] {
-  return chainHomology(simplicialChains(complex, relative), coefficients);
+  return chainHomology(cancelSimplices(complex, relative), coefficients);
 }
