@@ -50484,8 +50484,8 @@
       "canonicalName": "expressionChiSquareTest",
       "aliasOf": "expressionChiSquareTest",
       "signatures": [
-        "(observed: import(\"@danielsimonjr/mathts-geometry/internal\").NativeMatrixInput<import(\"../../../node_modules/@danielsimonjr/mathts-statistics/dist/tests-of-significance/shared.js\").f64[] | import(\"../../../node_modules/@danielsimonjr/mat...",
-        "(observed: import(\"@danielsimonjr/mathts-geometry/internal\").NativeMatrixInput<import(\"../../../node_modules/@danielsimonjr/mathts-statistics/dist/tests-of-significance/shared.js\").f64[] | import(\"../../../node_modules/@danielsimonjr/mat..."
+        "(observed: NativeMatrixInput<f64[] | f64[][]>, expected?: f64[] | VectorMatrix, opts?: NoBootstrap): Promise<ChiSquareResult>",
+        "(observed: NativeMatrixInput<f64[] | f64[][]>, expected?: f64[] | VectorMatrix, opts?: BootstrapOptions): Promise<ChiSquareResult | ChiSquareBootstrapResult>"
       ],
       "surfaces": {
         "functionsExport": false,
@@ -70747,7 +70747,7 @@
       "canonicalName": "elementwiseChainReduceGpuDispatch",
       "aliasOf": null,
       "signatures": [
-        "(ops: readonly string[], xs: Float32Array<ArrayBufferLike> | Float64Array<ArrayBufferLike>, reduce: import(\"@danielsimonjr/mathts-gpu/internal\").GpuReduceOp, options?: import(\"@danielsimonjr/mathts-gpu/internal\").GpuChainOptions | undefi..."
+        "(ops: readonly string[], xs: Float32Array<ArrayBufferLike> | Float64Array<ArrayBufferLike>, reduce: GpuReduceOp, options?: GpuChainOptions | undefined): Promise<number | null>"
       ],
       "surfaces": {
         "functionsExport": true,
@@ -75852,7 +75852,7 @@
       "canonicalName": "fftGpuDispatch",
       "aliasOf": null,
       "signatures": [
-        "(real: Float64Array<ArrayBufferLike>, imag: Float64Array<ArrayBufferLike>, inverse?: boolean | undefined, options?: import(\"@danielsimonjr/mathts-gpu/internal\").GpuFftOptions | undefined): Promise<import(\"@danielsimonjr/mathts-gpu/intern..."
+        "(real: Float64Array<ArrayBufferLike>, imag: Float64Array<ArrayBufferLike>, inverse?: boolean | undefined, options?: GpuFftOptions | undefined): Promise<GpuFftResult | null>"
       ],
       "surfaces": {
         "functionsExport": true,

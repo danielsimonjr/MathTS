@@ -11,7 +11,12 @@
 **Usage**
 
 ```ts
-elementwiseChainReduceGpuDispatch(ops: readonly string[], xs: Float32Array<ArrayBufferLike> | Float64Array<ArrayBufferLike>, reduce: GpuReduceOp, options?: GpuChainOptions | undefi...
+function elementwiseChainReduceGpuDispatch(
+  ops: readonly string[],
+  xs: Float32Array<ArrayBufferLike> | Float64Array<ArrayBufferLike>,
+  reduce: GpuReduceOp,
+  options?: GpuChainOptions | undefined
+): Promise<number | null>;
 ```
 
 **See Also:** [`elementwiseChainGpuDispatch`](elementwiseChainGpuDispatch.md) · [`fftGpuDispatch`](fftGpuDispatch.md)

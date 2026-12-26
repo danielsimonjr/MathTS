@@ -11,7 +11,12 @@
 **Usage**
 
 ```ts
-function fftGpuDispatch(real: Float64Array<ArrayBufferLike>, imag: Float64Array<ArrayBufferLike>, inverse?: boolean | undefined, options?: GpuFftOptions | undefined): Promise<import("@danielsimonjr/mathts-gpu/intern...;
+function fftGpuDispatch(
+  real: Float64Array<ArrayBufferLike>,
+  imag: Float64Array<ArrayBufferLike>,
+  inverse?: boolean | undefined,
+  options?: GpuFftOptions | undefined
+): Promise<GpuFftResult | null>;
 ```
 
 **See Also:** [`elementwiseChainGpuDispatch`](elementwiseChainGpuDispatch.md) · [`elementwiseChainReduceGpuDispatch`](elementwiseChainReduceGpuDispatch.md)
