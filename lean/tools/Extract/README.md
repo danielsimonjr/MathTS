@@ -64,3 +64,11 @@ hypothesis before creating a callback. It returns provenance and property
 test source for inspection. It never runs that source or registers any
 rule. The declaration status remains unchecked. Review the theorem and
 its intended arithmetic domain before passing the callback to simplify.
+
+## Statement review
+
+The requester [approved all 30 golden statements](https://github.com/danielsimonjr/MathTS/issues/3047#issuecomment-8099309438).
+The review compared the source, Markdown, notes, ordered hypothesis IDs,
+LaTeX and MathML. It applies to the recorded golden file, not to arbitrary
+imports or proof status. The [English comparison](../quantum/english-comparison.md)
+documents additional gaps in the rendering of upstream statements.
