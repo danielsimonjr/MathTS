@@ -737,7 +737,6 @@
     "filters": {
       "reason": "Signal implements the filters routines. Functions retains the public imports and integration tests for the same domain.",
       "paths": [
-        "functions/src/signal/filters",
         "functions/tests/signal/filters",
         "signal/src/signal/filters",
         "signal/tests/signal/filters"
@@ -1742,7 +1741,6 @@
       "paths": [
         "docs/reference/functions/functions/signal",
         "expression/src/embeddedDocs/function/signal",
-        "functions/src/signal",
         "functions/src/wasm/signal",
         "functions/tests/signal",
         "functions/tests/wasm/signal",
@@ -1809,10 +1807,9 @@
       ]
     },
     "spectral": {
-      "reason": "Two different concerns of the frequency domain in functions: functions/src/matrix-functions/spectral holds the mathjs fft and ifft matrix factories (N-dimensional transforms of matrices bound by the factory host) and the complex-array packing they share (#2757 PR #38); functions/src/signal/spectral holds spectral analysis of 1-D signals built on the transform: freqz, the Lomb-Scargle periodogram, peak finding and widths, cross-spectral density, coherence, the STFT and the shared Welch segment windows (#2757 PR #39). The transform is not in signal/spectral and the analysis is not in matrix-functions/spectral. Wave 6 adds `functions/tests/matrix-functions/spectral`, `functions/tests/signal/spectral` (#3020). Signal implements the spectral routines. Functions retains the public imports and integration tests for the same domain.",
+      "reason": "Functions owns the matrix FFT factories. Signal owns one-dimensional spectral analysis. Both packages test their public entry points.",
       "paths": [
         "functions/src/matrix-functions/spectral",
-        "functions/src/signal/spectral",
         "functions/tests/matrix-functions/spectral",
         "functions/tests/signal/spectral",
         "signal/src/signal/spectral",
@@ -1897,7 +1894,6 @@
     "systems": {
       "reason": "Signal implements the systems routines. Functions retains the public imports and integration tests for the same domain.",
       "paths": [
-        "functions/src/signal/systems",
         "functions/tests/signal/systems",
         "signal/src/signal/systems",
         "signal/tests/signal/systems"
@@ -1960,10 +1956,9 @@
       "paths": ["docs/reference/functions/plot/three", "plot/src/three", "plot/tests/three"]
     },
     "transforms": {
-      "reason": "The CAS tests cover symbolic transforms (#2757 PR #45). The other folders cover geometry and signals: geometry/src/transforms holds geometric transformations (quaternions, the 4x4 matrix kernels, the symmetric 3x3 eigen-decomposition and inertia-tensor rotation, geodesy), and docs/reference/functions/geometry/transforms holds their reference pages (#3020 wave 3); functions/src/signal/transforms holds the FFT of signal processing (the internal Complex-object FFT toolkit and the Float64 FFT core). Coordinate transforms of space and frequency transforms of signals share no code or concern (#2757 PR #39). Wave 6 adds `functions/tests/signal/transforms` (#3020). Signal implements the transforms routines. Functions retains the public imports and integration tests for the same domain.",
+      "reason": "Geometry covers coordinate transforms and signal implements FFTs. Functions tests the signal re-exports and symbolic CAS transforms.",
       "paths": [
         "docs/reference/functions/geometry/transforms",
-        "functions/src/signal/transforms",
         "functions/tests/cas/transforms",
         "functions/tests/signal/transforms",
         "geometry/src/transforms",
@@ -2103,16 +2098,11 @@
     },
     "wavelets": {
       "reason": "Signal implements the wavelets routines. Functions retains the public imports and integration tests for the same domain.",
-      "paths": [
-        "functions/src/signal/wavelets",
-        "functions/tests/signal/wavelets",
-        "signal/src/signal/wavelets"
-      ]
+      "paths": ["functions/tests/signal/wavelets", "signal/src/signal/wavelets"]
     },
     "windows-waveforms": {
       "reason": "Signal implements the windows-waveforms routines. Functions retains the public imports and integration tests for the same domain.",
       "paths": [
-        "functions/src/signal/windows-waveforms",
         "functions/tests/signal/windows-waveforms",
         "signal/src/signal/windows-waveforms",
         "signal/tests/signal/windows-waveforms"
@@ -2149,7 +2139,8 @@
   },
   "forbiddenPaths": {
     "functions/src/plain": "active",
-    "functions/src/native": "active"
+    "functions/src/native": "active",
+    "functions/src/signal": "active"
   },
   "flatDirectoryExceptions": [
     {

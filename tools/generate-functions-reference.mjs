@@ -201,13 +201,20 @@ export function missingInventoryExports(inventory, surfaceNames) {
   );
   return surfaceNames.filter((name) => !known.has(name)).sort((a, b) => a.localeCompare(b));
 }
-/** Follow local star exports. Explicit root selections take precedence over stars. */
-function functionLayers() {
+/** Follow domain barrels in source order. Explicit root selections take precedence over stars. */
+export function functionLayers() {
   const layers = new Map();
   function collect(file, layer) {
     const source = stripComments(readFileSync(file, 'utf8'));
-    for (const match of source.matchAll(/export\s+\*\s+from\s+['"](\.[^'"]+)\.js['"]/g)) {
-      collect(resolve(dirname(file), match[1] + '.ts'), layer ?? match[1].split('/')[1]);
+    for (const [, specifier] of source.matchAll(/export\s+\*\s+from\s+['"]([^'"]+)['"]/g)) {
+      if (specifier === '@danielsimonjr/mathts-signal/internal/domain') {
+        collect(join(packageDirForTarget('signal'), 'src/domain.ts'), 'signal');
+      } else if (specifier.startsWith('.') && specifier.endsWith('.js')) {
+        collect(
+          resolve(dirname(file), specifier.slice(0, -3) + '.ts'),
+          layer ?? specifier.split('/')[1]
+        );
+      }
     }
     if (layer) {
       for (const name of runtimeExportNames(source)) layers.set(name, layer);
@@ -221,6 +228,18 @@ function functionLayers() {
   }
   collect(join(packageDirForTarget('functions'), 'src/index.ts'));
   return layers;
+}
+
+/**
+ * The graph records names per workspace. A star re-export contributes no local
+ * declarations, so check the signal domain against its own source inventory.
+ */
+export function missingSourceExports(names, surfaces, layers = functionLayers()) {
+  const local = new Set(surfaces?.functions ?? []);
+  const signal = new Set(surfaces?.signal ?? []);
+  return names
+    .filter((name) => !(layers.get(name) === 'signal' ? signal : local).has(name))
+    .sort((a, b) => a.localeCompare(b));
 }
 
 const PASCAL = /^[A-Z][A-Za-z0-9]*$/;
@@ -4250,10 +4269,9 @@ async function runMain() {
   let reconcile = { skipped: true, orphans: [] };
   if (functionsSurface && existsSync(SURFACES)) {
     const { surfaces } = JSON.parse(readFileSync(SURFACES, 'utf8'));
-    const source = new Set(surfaces?.functions ?? []);
     reconcile = {
       skipped: false,
-      orphans: functionsSurface.filter((n) => !source.has(n)).sort((a, b) => a.localeCompare(b)),
+      orphans: missingSourceExports(functionsSurface, surfaces),
     };
   }
   const reconcileMsg = reconcile.skipped

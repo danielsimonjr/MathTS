@@ -24,7 +24,7 @@ export * from './numbertheory/index.js';
 export * from './numeric/index.js';
 export * from './pde/index.js';
 export * from './scalar/index.js';
-export * from './signal/index.js';
+export * from '@danielsimonjr/mathts-signal/internal/domain';
 export * from './special/index.js';
 export * from './statistics/index.js';
 

@@ -5,7 +5,7 @@
  * @packageDocumentation
  */
 
-import { getWaveletFilters } from '../../signal/wavelets/wavelet-filters.js';
+import { getWaveletFilters } from '@danielsimonjr/mathts-signal/internal';
 import {
   type FlatND,
   type Image2D,

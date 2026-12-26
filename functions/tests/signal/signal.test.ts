@@ -1,12 +1,20 @@
 import { describe, it, expect } from 'vitest';
 import * as fnMod from '../../src/index.js';
 import * as mod from '@danielsimonjr/mathts-signal';
+import * as domain from '@danielsimonjr/mathts-signal/internal/domain';
 
 /**
  * Verify the signal domain re-exported by `@danielsimonjr/mathts-functions`.
  * Verifies every domain symbol is exported and reference-identical (`===`).
  */
 describe('@danielsimonjr/mathts-signal re-export surface', () => {
+  it('preserves every domain binding on the functions entry point', () => {
+    const functionsRecord: Record<string, unknown> = fnMod;
+    for (const [name, operation] of Object.entries(domain)) {
+      expect(functionsRecord[name], name).toBe(operation);
+    }
+  });
+
   it('shares every signal binding, allowing the two documented FFT aliases', () => {
     const functionsRecord: Record<string, unknown> = fnMod;
     for (const [key, operation] of Object.entries(mod)) {

@@ -56,7 +56,6 @@ const DOMAINS = [
   'numeric',
   'pde',
   'scalar',
-  'signal',
   'special',
   'statistics',
 ];
@@ -67,6 +66,7 @@ function isDomainModule(path) {
 
 /** Declared barrels allowed in `functions/src/index.ts`. */
 export const ALLOWED_INDEX_REEXPORT_TARGETS = new Set([
+  '@danielsimonjr/mathts-signal/internal/domain',
   './typed/index.js',
   './typed/public-type-exports.js',
   './factories/index.js',
@@ -189,7 +189,7 @@ export function analyzeFunctionsLayers(graph) {
   }
   for (const dep of indexInfo.workspaceDependencies ?? []) {
     const target = dep.subpath ? `${dep.package}/${dep.subpath}` : dep.package;
-    directIndexExports.add(target);
+    if (!ALLOWED_INDEX_REEXPORT_TARGETS.has(target)) directIndexExports.add(target);
   }
 
   for (const [filePath, info] of fnFiles) {

@@ -6,7 +6,7 @@
  */
 
 import { type Image2D, assert2DImage, flatTo2D } from '../img-core/types.js';
-import { fftExactFloat64 } from '../../signal/transforms/fft-core-f64.js';
+import { fftExactFloat64 } from '@danielsimonjr/mathts-signal/internal';
 import { fft2Flat, psf2otf2DFlat } from '../img-core/fft-nd.js';
 
 /**

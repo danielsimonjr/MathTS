@@ -221,29 +221,43 @@ export {
 
 // Signal processing functions (parallel-first)
 export * from './signal.js';
-export { firls, remez, savgol, wiener, deconvolve } from '../signal/filters/fir-smoothing.js';
-export { zpk2sos, sosfilt, bilinear } from '../signal/filters/iir-design.js';
+export { typedSignal } from './signal.js';
 export { chirpZExpression as chirpZTransform } from './expression-adapters/chirp-z-expression.js';
-export { cwt, idwt, wavedec, waverec } from '../signal/wavelets/wavelet-transforms.js';
-// The inverse of cwt (#1622).
-export { icwt } from '../signal/wavelets/inverse-cwt.js';
 export {
+  firls,
+  remez,
+  savgol,
+  wiener,
+  deconvolve,
+  zpk2sos,
+  sosfilt,
+  bilinear,
+  lfilter,
+  lfilterZi,
+  filtfilt,
+  decimate,
+  cwt,
+  icwt,
+  idwt,
+  wavedec,
+  waverec,
   findPeaks,
   peakWidths,
   csd,
   coherence,
   stft,
   istft,
-} from '../signal/spectral/spectral-peaks.js';
-export { typedSignal } from './signal.js';
-
-export {
   chirp,
   squareWave,
   sawtooth,
   gaussPulse,
   sweepPoly,
-} from '../signal/windows-waveforms/waveforms.js';
+  fftshift,
+  ifftshift,
+  rfft,
+  irfft,
+  fftn,
+} from '@danielsimonjr/mathts-signal/internal/domain';
 
 // Bitwise functions (Int32Array elementwise via ComputePool)
 export * from './bitwise.js';
@@ -323,8 +337,6 @@ export {
   quaternionPow,
   quaternionFromEuler,
 } from '@danielsimonjr/mathts-geometry';
-
-export { fftshift, ifftshift, rfft, irfft } from '../signal/fft-helpers.js';
 
 // Algebra functions (polynomial, expression manipulation)
 export * from './algebra.js';
@@ -413,7 +425,7 @@ export {
   ss2tf,
   sos2tf,
   cont2discrete,
-} from '../signal/systems/system-response.js';
+} from '@danielsimonjr/mathts-signal/internal/domain';
 
 // Distribution objects (factory functions returning Distribution objects)
 export * from './dist-objects.js';
@@ -465,9 +477,6 @@ export {
   correlationMatrixExpression as corrcoef,
 } from './expression-adapters/covariance-expressions.js';
 
-export { lfilter } from '../signal/filters/filter-design.js';
-export { lfilterZi, filtfilt, decimate } from '../signal/signal-filter-extra.js';
-export { fftn } from '../signal/fft-helpers.js';
 export { bsplineFit, bsplineEval } from '../numeric/elementwise-and-fitting/bspline.js';
 export { dlyap, care, dare } from '../numeric/matrix-numerics/control-equations.js';
 export { orth } from '../numeric/linalg-svd-extra.js';

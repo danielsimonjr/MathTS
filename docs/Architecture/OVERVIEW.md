@@ -23,10 +23,10 @@ The active graph starts at the workspace build entries.
 
 | Metric                       | Value                                                           |
 | ---------------------------- | --------------------------------------------------------------- |
-| TypeScript Files             | 3,459 (0 unused)                                                |
-| Lines of Code                | 1,018,717                                                       |
-| Total Exports                | 41,929 (25,867 re-exports)                                      |
-| Modules                      | 176                                                             |
+| TypeScript Files             | 3,440 (0 unused)                                                |
+| Lines of Code                | 1,017,889                                                       |
+| Total Exports                | 41,138 (25,069 re-exports)                                      |
+| Modules                      | 175                                                             |
 | Circular Dependencies        | 1 runtime (1 type-only)                                         |
 | Classes / Interfaces / Funcs | 310 / 4,088 / 13,481 (501 type guards, 3,280 constants, 1 enum) |
 
@@ -39,7 +39,7 @@ file uses the `repo-tools` figures.
 The monorepo has **24 public npm packages**, all under the
 `@danielsimonjr/mathts-*` scope. AssemblyScript (`assembly/`) is the sole WASM
 toolchain. The Active Files column counts the `src/` files of each package, per
-`dependency-graph.json` (3,459 `src/` files in total); regenerate with
+`dependency-graph.json` (3,440 `src/` files in total); regenerate with
 `bun run docs:deps`.
 
 | Package                                | Directory         | Description                                                                      | Active Files |
@@ -54,7 +54,7 @@ toolchain. The Active Files column counts the `src/` files of each package, per
 | `@danielsimonjr/mathts-arithmetic`     | `arithmetic/`     | Typed arithmetic and factories                                                   | 83           |
 | `@danielsimonjr/mathts-trigonometry`   | `trigonometry/`   | Typed trigonometry and factories                                                 | 38           |
 | `@danielsimonjr/mathts-geometry`       | `geometry/`       | Distances, hulls, triangulations, intersections, spatial transforms              | 107          |
-| `@danielsimonjr/mathts-functions`      | `functions/`      | Math functions via typed dispatch                                                | 1269         |
+| `@danielsimonjr/mathts-functions`      | `functions/`      | Math functions via typed dispatch                                                | 1250         |
 | `@danielsimonjr/mathts-parallel`       | `parallel/`       | ComputePool, WebWorker operations, `MathWorkerPool` (in `src/workerpool/`)       | 36           |
 | `@danielsimonjr/mathts-expression`     | `expression/`     | Parser, AST, compiler and evaluator                                              | 519          |
 | `@danielsimonjr/mathts-plot`           | `plot/`           | Headless SVG 2D/3D plotting for MathTS                                           | 26           |
@@ -185,7 +185,7 @@ math.add(1, 2);
 
 The mathjs-derived factory layer is wired into the graph via
 `functions/src/factories/index.ts` (reachable from `functions/src/index.ts`). The
-codebase is one active graph of 1,269 files (0 unused).
+codebase is one active graph of 1,250 files (0 unused).
 
 ### Bridges in Place
 

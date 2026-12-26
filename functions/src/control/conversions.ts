@@ -36,7 +36,7 @@ import {
   zerosMat,
 } from './linalg-helpers.js';
 import { nativeMatrixRows } from '../matrix-functions/acceleration/native-matrix-rows.js';
-import { cont2discrete } from '../signal/systems/system-response.js';
+import { cont2discrete } from '@danielsimonjr/mathts-signal/internal';
 
 /** Input accepted by {@link abcdNormalize}: scalar, 1D vector, 2D matrix, MathTS matrix, or null/undefined. */
 export type AbcdMatrixInput = number | ControlVectorInput | ControlMatrixInput | null | undefined;

@@ -54,7 +54,7 @@ table here mirrors that file with prose.
 
 **What it covers:** every file under
 `functions/src/{arithmetic, algebra, bitwise, logical, relational,
-trigonometry, statistics, set, special, matrix, signal, combinatorics,
+trigonometry, statistics, set, special, matrix, combinatorics,
 complex, probability, string, geometry, unit, numeric}/`, plus five
 files listed by name that left the former `functions/src/utils/` and
 `functions/src/type/` folders (#2757 PR #35): `factories/emitter.ts`,

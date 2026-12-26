@@ -5,7 +5,7 @@
  * @packageDocumentation
  */
 
-import { fftExactFloat64 } from '../../signal/transforms/fft-core-f64.js';
+import { fftExactFloat64 } from '@danielsimonjr/mathts-signal/internal';
 import {
   type ComplexImage2D,
   type ComplexNDImage,

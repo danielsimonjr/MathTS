@@ -8,6 +8,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   deriveDomains,
+  functionLayers,
   escapeMarkdownTableCell,
   renderMarkdownTable,
   formatInventoryClassification,
@@ -16,7 +17,34 @@ import {
   formatInventorySummary,
   buildInventoryGapSection,
   missingInventoryExports,
+  missingSourceExports,
 } from '../generate-functions-reference.mjs';
+
+test('signal domain exports keep their layer alongside typed and factory FFTs', () => {
+  const layers = functionLayers();
+  assert.equal(layers.get('ac2poly'), 'signal');
+  assert.equal(layers.get('rfft'), 'signal');
+  assert.equal(layers.get('parallelFFT'), 'typed');
+  assert.equal(layers.get('fft'), 'factories');
+  assert.equal(layers.get('freqz'), 'factories');
+});
+
+test('a name in the wrong workspace cannot mask a missing source export', () => {
+  const names = ['fft', 'ac2poly', 'rfft'];
+  const layers = new Map([
+    ['fft', 'factories'],
+    ['ac2poly', 'signal'],
+    ['rfft', 'signal'],
+  ]);
+  assert.deepEqual(
+    missingSourceExports(names, { functions: ['fft'], signal: ['ac2poly', 'rfft'] }, layers),
+    []
+  );
+  assert.deepEqual(
+    missingSourceExports(names, { functions: ['rfft'], signal: ['fft', 'ac2poly'] }, layers),
+    ['fft', 'rfft']
+  );
+});
 
 const doc = [
   '## Statistics',

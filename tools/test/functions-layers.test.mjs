@@ -41,7 +41,7 @@ describe('functions-layers', () => {
               { file: './numbertheory/index.js', imports: ['*'], reExport: true },
               { file: './numeric/index.js', imports: ['*'], reExport: true },
               { file: './scalar/index.js', imports: ['*'], reExport: true },
-              { file: './signal/index.js', imports: ['*'], reExport: true },
+              { file: './pde/index.js', imports: ['*'], reExport: true },
               { file: './special/index.js', imports: ['*'], reExport: true },
               { file: './statistics/index.js', imports: ['*'], reExport: true },
               { file: './support/index.js', imports: ['*'], reExport: true },
@@ -66,6 +66,25 @@ describe('functions-layers', () => {
       './numeric/fsolve.js',
       '@danielsimonjr/mathts-core/internal',
       '@danielsimonjr/mathts-matrix',
+    ]);
+  });
+
+  it('permits the signal domain entry only, rejecting the old local barrel and sibling entry points', () => {
+    const pkg = '@danielsimonjr/mathts-signal';
+    const index = {
+      internalDependencies: [{ file: './signal/index.js', imports: ['*'], reExport: true }],
+      workspaceDependencies: [
+        { package: pkg, subpath: 'internal/domain', imports: ['butter'] },
+        { package: pkg, subpath: 'internal/domain', imports: ['*'] },
+        { package: pkg, subpath: 'internal', imports: ['interp1d'] },
+        { package: pkg, imports: ['*'] },
+      ],
+    };
+    const graph = { modules: { functions: { 'functions/src/index.ts': index } } };
+    assert.deepEqual(analyzeFunctionsLayers(graph).directIndexExports, [
+      './signal/index.js',
+      pkg,
+      `${pkg}/internal`,
     ]);
   });
 
@@ -107,7 +126,7 @@ describe('functions-layers', () => {
               { file: '../numbertheory/modular.js', imports: ['modPow'] },
               { file: '../numeric/fsolve.js', imports: ['fsolve'] },
               { file: '../scalar/scalar-eval.js', imports: ['scalar'] },
-              { file: '../signal/dtw.js', imports: ['dtw'] },
+              { file: '../pde/pde-core/quadrature.js', imports: ['quadrature'] },
               { file: '../special/mathieu.js', imports: ['mathieuA'] },
             ],
           },
@@ -122,9 +141,9 @@ describe('functions-layers', () => {
             internalDependencies: [{ file: '../factories/index.js', imports: ['sin'] }],
           },
         },
-        'functions/signal': {
-          'functions/src/signal/conv.ts': {
-            internalDependencies: [{ file: '../factories/index.js', imports: ['fft'] }],
+        'functions/pde': {
+          'functions/src/pde/pde-core/quadrature.ts': {
+            internalDependencies: [{ file: '../../factories/index.js', imports: ['fft'] }],
           },
         },
         'functions/special': {
@@ -168,8 +187,8 @@ describe('functions-layers', () => {
       'functions/src/shared/scope.ts -> functions/src/ml/ols.ts',
       'functions/src/shared/scope.ts -> functions/src/numbertheory/modular.ts',
       'functions/src/shared/scope.ts -> functions/src/numeric/fsolve.ts',
+      'functions/src/shared/scope.ts -> functions/src/pde/pde-core/quadrature.ts',
       'functions/src/shared/scope.ts -> functions/src/scalar/scalar-eval.ts',
-      'functions/src/shared/scope.ts -> functions/src/signal/dtw.ts',
       'functions/src/shared/scope.ts -> functions/src/special/mathieu.ts',
       'functions/src/shared/scope.ts -> functions/src/typed/typed-bridge.ts',
     ]);
@@ -179,8 +198,8 @@ describe('functions-layers', () => {
       'functions/src/ml/ols.ts -> functions/src/factories/index.ts',
       'functions/src/numbertheory/modular.ts -> functions/src/factories/index.ts',
       'functions/src/numeric/fsolve.ts -> functions/src/factories/index.ts',
+      'functions/src/pde/pde-core/quadrature.ts -> functions/src/factories/index.ts',
       'functions/src/scalar/scalar-eval.ts -> functions/src/factories/index.ts',
-      'functions/src/signal/conv.ts -> functions/src/factories/index.ts',
       'functions/src/special/mathieu.ts -> functions/src/factories/index.ts',
     ]);
   });
@@ -336,7 +355,7 @@ describe('functions-layers', () => {
               { file: './numbertheory/index.js', imports: ['*'], reExport: true },
               { file: './numeric/index.js', imports: ['*'], reExport: true },
               { file: './scalar/index.js', imports: ['*'], reExport: true },
-              { file: './signal/index.js', imports: ['*'], reExport: true },
+              { file: './pde/index.js', imports: ['*'], reExport: true },
               { file: './special/index.js', imports: ['*'], reExport: true },
               { file: './statistics/index.js', imports: ['*'], reExport: true },
               { file: './composite/index.js', imports: ['*'], reExport: true },
@@ -372,10 +391,10 @@ describe('functions-layers', () => {
               { file: '../typed/numeric.js', imports: ['linsolve'], reExport: true },
             ],
           },
-          'functions/src/signal/index.ts': {
+          'functions/src/pde/index.ts': {
             internalDependencies: [
-              { file: './dtw.js', imports: ['dtw'], reExport: true },
-              { file: '../typed/signal.js', imports: ['dwt'], reExport: true },
+              { file: './pde-core/quadrature.js', imports: ['quadrature'], reExport: true },
+              { file: '../typed/numeric.js', imports: ['linsolve'], reExport: true },
             ],
           },
           'functions/src/special/index.ts': {
@@ -405,10 +424,8 @@ describe('functions-layers', () => {
           'functions/src/composite/clustering-extra.ts': {
             internalDependencies: [{ file: './linalg-extra.js', imports: ['laplacianMatrix'] }],
           },
-          'functions/src/signal/iir-design.ts': {
-            internalDependencies: [
-              { file: '../composite/signal-filter-extra.js', imports: ['butter'] },
-            ],
+          'functions/src/pde/pde-core/linear-solver.ts': {
+            internalDependencies: [{ file: '../../composite/linalg-extra2.js', imports: ['tril'] }],
           },
         },
       },
@@ -416,7 +433,7 @@ describe('functions-layers', () => {
 
     const result = analyzeFunctionsLayers(graph);
     assert.deepEqual(result.layerImportsComposite, [
-      'functions/src/signal/iir-design.ts -> functions/src/composite/signal-filter-extra.ts',
+      'functions/src/pde/pde-core/linear-solver.ts -> functions/src/composite/linalg-extra2.ts',
     ]);
     assert.deepEqual(result.barrelReexportsOutsideLayer, [
       'functions/src/composite/index.ts -> functions/src/numeric/fsolve.ts',
@@ -425,8 +442,8 @@ describe('functions-layers', () => {
       'functions/src/ml/index.ts -> functions/src/descriptive-stats.ts',
       'functions/src/numbertheory/index.ts -> functions/src/typed/numeric.ts',
       'functions/src/numeric/index.ts -> functions/src/typed/numeric.ts',
+      'functions/src/pde/index.ts -> functions/src/typed/numeric.ts',
       'functions/src/scalar/index.ts -> functions/src/typed/numeric.ts',
-      'functions/src/signal/index.ts -> functions/src/typed/signal.ts',
       'functions/src/special/index.ts -> functions/src/typed/special.ts',
       'functions/src/statistics/index.ts -> functions/src/typed/special.ts',
     ]);

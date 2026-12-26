@@ -4,8 +4,12 @@ import {
   factoryIsBigNumber as isBigNumber,
   type TypedFunction,
 } from '@danielsimonjr/mathts-core/factory-substrate';
-import { fftExactFloat64 } from '../../signal/transforms/fft-core-f64.js';
-import { runBoxedFft1D, type Fft1DOptions, type FftNorm } from '../../signal/fft-axis-core.js';
+import {
+  fftExactFloat64,
+  runBoxedFft1D,
+  type Fft1DOptions,
+  type FftNorm,
+} from '@danielsimonjr/mathts-signal/internal';
 import { complexToSplit } from './complex-to-interleaved.js';
 
 // Below this length the recursive path runs, so short inputs keep the values they had before

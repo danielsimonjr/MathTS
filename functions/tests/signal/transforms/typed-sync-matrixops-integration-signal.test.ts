@@ -21,7 +21,7 @@ import {
   spectrogram,
   windowFunction,
 } from '../../../src/index.js';
-import { fftCoreFloat64, fftExactFloat64 } from '../../../src/signal/transforms/fft-core-f64.js';
+import { fftCoreFloat64, fftExactFloat64 } from '@danielsimonjr/mathts-signal/internal';
 
 // Other files that run in the same process (bun test) read the shared pool: restore its
 // configuration (a later file calls initialize() to start it again).

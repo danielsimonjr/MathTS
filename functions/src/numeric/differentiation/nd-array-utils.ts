@@ -8,7 +8,7 @@
  * @packageDocumentation
  */
 
-import { axisStrides, normalizeSignalAxis } from '../../signal/fft-axis-core.js';
+import { axisStrides, normalizeSignalAxis } from '@danielsimonjr/mathts-signal/internal';
 import { isNumericTypedArray, type NumericTypedArray } from '../../typed/array-creation/helpers.js';
 
 /**

@@ -8,12 +8,11 @@
 import { describe, it, expect, vi } from 'vitest';
 
 // Wrap the flat kernel so a test sees which `fft` inputs reach it. The wrapper calls through.
-vi.mock('../../../src/signal/transforms/fft-core-f64.js', async (importOriginal) => {
-  const real =
-    await importOriginal<typeof import('../../../src/signal/transforms/fft-core-f64.js')>();
+vi.mock('@danielsimonjr/mathts-signal/internal', async (importOriginal) => {
+  const real = await importOriginal<typeof import('@danielsimonjr/mathts-signal/internal')>();
   return { ...real, fftExactFloat64: vi.fn(real.fftExactFloat64) };
 });
-import { fftExactFloat64 } from '../../../src/signal/transforms/fft-core-f64.js';
+import { fftExactFloat64 } from '@danielsimonjr/mathts-signal/internal';
 import { fft, median, parallelStatMedian } from '../../../src/index.js';
 
 function lcg(seed: number): () => number {

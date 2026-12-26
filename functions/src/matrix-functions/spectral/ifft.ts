@@ -1,7 +1,11 @@
 import { Complex } from '@danielsimonjr/mathts-core';
 import { arraySize, factory } from '@danielsimonjr/mathts-core/internal';
-import { fftCoreFloat64 } from '../../signal/transforms/fft-core-f64.js';
-import { runBoxedFft1D, type Fft1DOptions, type FftNorm } from '../../signal/fft-axis-core.js';
+import {
+  fftCoreFloat64,
+  runBoxedFft1D,
+  type Fft1DOptions,
+  type FftNorm,
+} from '@danielsimonjr/mathts-signal/internal';
 import { complexToInterleaved } from './complex-to-interleaved.js';
 import { isMatrix } from '../../shared/is.js';
 

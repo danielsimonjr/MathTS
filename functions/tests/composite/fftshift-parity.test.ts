@@ -2,9 +2,9 @@
  * fftshift/ifftshift consolidation guard.
  *
  * There are two typed surfaces over the SAME roll algorithm:
- *   - the PUBLIC `number[]` contract (`../../src/signal/fft-helpers.ts`,
+ *   - the PUBLIC `number[]` contract (`signal/src/signal/fft-helpers.ts`,
  *     re-exported from the package `index.ts`), and
- *   - the generic `<T>` toolkit member (`../../src/signal/transforms/fft.ts`), used by the
+ *   - the generic `<T>` toolkit member (`signal/src/signal/transforms/fft.ts`), used by the
  *     complex-FFT toolkit and its own tests.
  *
  * After the dedup consolidation (one `rollBy` algorithm, two thin typed
@@ -18,11 +18,9 @@ import {
   irfft,
   fftshift as fftshiftPublic,
   ifftshift as ifftshiftPublic,
-} from '../../src/signal/fft-helpers.js';
-import {
   fftshiftVector as fftshiftGeneric,
   ifftshiftVector as ifftshiftGeneric,
-} from '../../src/signal/transforms/fft.js';
+} from '@danielsimonjr/mathts-signal/internal';
 
 // Shared corpus: even and odd lengths (the floor/ceil split only matters for odd
 // lengths), plus empty and single-element edge cases.

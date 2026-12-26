@@ -3,7 +3,7 @@
  *
  * Two copies of the core exist: `signal/src/signal/transforms/fft-core-f64.ts` and
  * `parallel/src/workerpool/numeric-kernels/fft-core.ts`. The parallel package is published without the
- * functions package, so the two cannot share code. These tests pin the copies to the same
+ * signal package. These tests pin the copies to the same
  * bits, bound the round-trip error of each copy, and pin the cache rules of each copy.
  */
 import { describe, expect, it } from 'vitest';
@@ -12,7 +12,7 @@ import {
   fftCoreFloat64,
   setTwiddleCacheMaxBytes,
   twiddleCacheState,
-} from '../../../src/signal/transforms/fft-core-f64.js';
+} from '@danielsimonjr/mathts-signal/internal';
 import {
   TWIDDLE_CACHE_DEFAULT_MAX_BYTES as POOL_DEFAULT_MAX_BYTES,
   fftFrameInPlace,

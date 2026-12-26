@@ -1,7 +1,7 @@
 {
   "$schema": "./coverage-policy.schema.json",
   "description": "Test-coverage exclusions used by tools/create-dependency-graph/ to compute an 'effective coverage' metric alongside the raw CDG number. Files matched by any category below are intentionally not direct-imported by a vitest *.test.ts file but are exercised through one of the documented indirect paths. NOTE (2026-06-27): the unexported/unreachable dormant synced-mathjs layer (455 files, ~58.6k LOC — most of it the dead functions/src/expression mirror) was deleted after the mathjs TS-split broke the .ts->.ts sync model; the prefixes/exactPaths that pointed at it have been pruned. What remains under these categories is the synced code that was ACTIVATED into the live graph via functions/src/factories/index.ts (reachable from functions/src/index.ts) but is still exercised indirectly through the typed/ dispatch layer rather than by a direct *.test.ts. See docs/Architecture/COVERAGE_POLICY.md for the full policy.",
-  "updated": "2026-06-27",
+  "updated": "2026-12-26",
   "categories": {
     "synced_mathjs_functions": {
       "label": "Synced mathjs categories in functions/",
@@ -16,7 +16,6 @@
         "functions/src/set/",
         "functions/src/special/",
         "functions/src/matrix-functions/",
-        "functions/src/signal/",
         "functions/src/combinatorics/",
         "functions/src/complex/",
         "functions/src/string/",

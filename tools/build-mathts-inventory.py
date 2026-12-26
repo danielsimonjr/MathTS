@@ -345,6 +345,7 @@ def build_synced_factories():
             "arithmetic": ROOT / "arithmetic/src/arith-factories",
             "trigonometry": ROOT / "trigonometry/src/trig-factories",
             "matrix": funcs_dir / "matrix-functions",
+            "signal": ROOT / "signal/src/signal",
             "unit": funcs_dir / "unit-functions",
         }.get(cat, funcs_dir / cat)
         if not cat_dir.exists():
