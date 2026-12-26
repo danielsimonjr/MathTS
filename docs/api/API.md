@@ -11,7 +11,7 @@
 > under docs/reference/functions when one exists, otherwise to the package docs
 > page.
 
-Totals: **12,936** entries across 31 indexed surfaces. Excluded: 546 `create*` DI factories, 24 namespace aggregates, 1 `default` re-exports.
+Totals: **12,940** entries across 31 indexed surfaces. Excluded: 546 `create*` DI factories, 24 namespace aggregates, 1 `default` re-exports.
 
 ## @danielsimonjr/mathts-core
 
@@ -9980,45 +9980,49 @@ Root exports: 13. Excluded here: 0 `create*` DI factories, 0 namespace aggregate
 
 Oriented diagrams and link polynomials
 
-Root exports: 35. Excluded here: 0 `create*` DI factories, 0 namespace aggregates, 0 `default` re-exports.
+Root exports: 39. Excluded here: 0 `create*` DI factories, 0 namespace aggregates, 0 `default` re-exports.
 
-### (root) (35)
+### (root) (39)
 
-- [`alexanderPolynomial`](<../reference/functions/knots/(root)/a-q/alexanderPolynomial.md>) · function · `(strands: number, word: readonly number[]): LaurentPolynomial`
-- [`analyzeDiagram`](<../reference/functions/knots/(root)/a-q/analyzeDiagram.md>) · function · `(diagram: PlanarDiagram): DiagramAnalysis`
-- [`braidClosure`](<../reference/functions/knots/(root)/a-q/braidClosure.md>) · function · `(strands: number, word: readonly number[]): PlanarDiagram`
-- [`braidEqual`](<../reference/functions/knots/(root)/a-q/braidEqual.md>) · function · `(strands: number, left: readonly number[], right: readonly number[]): boolean`
-- [`colouredJonesPolynomial`](<../reference/functions/knots/(root)/a-q/colouredJonesPolynomial.md>) · function · `(diagram: PlanarDiagram, colour: number): LaurentPolynomial`
-- [`connectedSum`](<../reference/functions/knots/(root)/a-q/connectedSum.md>) · function · `(a: PlanarDiagram, b: PlanarDiagram): PlanarDiagram`
-- [`conwayPolynomial`](<../reference/functions/knots/(root)/a-q/conwayPolynomial.md>) · function · `(strands: number, word: readonly number[]): LaurentPolynomial`
-- [`diagramFromDowker`](<../reference/functions/knots/(root)/a-q/diagramFromDowker.md>) · function · `(code: DowkerCode): PlanarDiagram`
-- [`diagramFromGauss`](<../reference/functions/knots/(root)/a-q/diagramFromGauss.md>) · function · `(code: GaussCode): PlanarDiagram`
-- [`dowkerCode`](<../reference/functions/knots/(root)/a-q/dowkerCode.md>) · function · `(diagram: PlanarDiagram): DowkerCode`
-- [`foxColourings`](<../reference/functions/knots/(root)/a-q/foxColourings.md>) · function · `(diagram: PlanarDiagram, p: number): bigint`
-- [`garsideNormalForm`](<../reference/functions/knots/(root)/a-q/garsideNormalForm.md>) · function · `(strands: number, word: readonly number[]): GarsideForm`
-- [`gaussCode`](<../reference/functions/knots/(root)/a-q/gaussCode.md>) · function · `(diagram: PlanarDiagram): GaussCode`
-- [`goeritzMatrix`](<../reference/functions/knots/(root)/a-q/goeritzMatrix.md>) · function · `(diagram: PlanarDiagram): GoeritzForm`
-- [`homflyPolynomial`](<../reference/functions/knots/(root)/a-q/homflyPolynomial.md>) · function · `(strands: number, word: readonly number[]): LaurentPolynomial`
-- [`jonesPolynomial`](<../reference/functions/knots/(root)/a-q/jonesPolynomial.md>) · function · `(diagram: PlanarDiagram, method?: BracketMethod): LaurentPolynomial`
-- [`kauffmanBracket`](<../reference/functions/knots/(root)/a-q/kauffmanBracket.md>) · function · `(diagram: PlanarDiagram, method?: BracketMethod): LaurentPolynomial`
-- [`khovanovHomology`](<../reference/functions/knots/(root)/a-q/khovanovHomology.md>) · function · `(diagram: PlanarDiagram, coefficients?: 'Z' | 'Q'): KhovanovGroup[]`
-- [`levineTristramSignature`](<../reference/functions/knots/(root)/a-q/levineTristramSignature.md>) · function · `(strands: number, word: readonly number[], order: number, power?: number): number`
-- [`linkDeterminant`](<../reference/functions/knots/(root)/a-q/linkDeterminant.md>) · function · `(diagram: PlanarDiagram): bigint`
-- [`linkingNumber`](<../reference/functions/knots/(root)/a-q/linkingNumber.md>) · function · `(diagram: PlanarDiagram, first?: number, second?: number): number`
-- [`linkSignature`](<../reference/functions/knots/(root)/a-q/linkSignature.md>) · function · `(diagram: PlanarDiagram): number`
-- [`mirrorDiagram`](<../reference/functions/knots/(root)/a-q/mirrorDiagram.md>) · function · `(diagram: PlanarDiagram): PlanarDiagram`
-- [`pretzelLink`](<../reference/functions/knots/(root)/a-q/pretzelLink.md>) · function · `(twists: readonly number[]): PlanarDiagram`
-- [`quandleColourings`](<../reference/functions/knots/(root)/a-q/quandleColourings.md>) · function · `(diagram: PlanarDiagram, table: readonly (readonly number[])[]): bigint`
-- [`reduceBraidWord`](<../reference/functions/knots/(root)/r-w/reduceBraidWord.md>) · function · `(strands: number, word: readonly number[]): number[]`
-- [`reducedBurau`](<../reference/functions/knots/(root)/r-w/reducedBurau.md>) · function · `(strands: number, word: readonly number[]): LaurentPolynomial[][]`
-- [`reidemeisterMove`](<../reference/functions/knots/(root)/r-w/reidemeisterMove.md>) · function · `(diagram: PlanarDiagram, crossings: readonly number[]): PlanarDiagram`
-- [`seifertCircles`](<../reference/functions/knots/(root)/r-w/seifertCircles.md>) · function · `(diagram: PlanarDiagram): number[][]`
-- [`seifertGenusBound`](<../reference/functions/knots/(root)/r-w/seifertGenusBound.md>) · function · `(diagram: PlanarDiagram): number`
-- [`seifertMatrix`](<../reference/functions/knots/(root)/r-w/seifertMatrix.md>) · function · `(strands: number, word: readonly number[]): bigint[][]`
-- [`torusLink`](<../reference/functions/knots/(root)/r-w/torusLink.md>) · function · `(p: number, q: number): PlanarDiagram`
-- [`twoBridgeLink`](<../reference/functions/knots/(root)/r-w/twoBridgeLink.md>) · function · `(twists: readonly number[]): PlanarDiagram`
-- [`wirtingerPresentation`](<../reference/functions/knots/(root)/r-w/wirtingerPresentation.md>) · function · `(diagram: PlanarDiagram): WirtingerPresentation`
-- [`writhe`](<../reference/functions/knots/(root)/r-w/writhe.md>) · function · `(diagram: PlanarDiagram): number`
+- [`alexanderPolynomial`](<../reference/functions/knots/(root)/a-m/alexanderPolynomial.md>) · function · `(strands: number, word: readonly number[]): LaurentPolynomial`
+- [`analyzeDiagram`](<../reference/functions/knots/(root)/a-m/analyzeDiagram.md>) · function · `(diagram: PlanarDiagram): DiagramAnalysis`
+- [`braidClosure`](<../reference/functions/knots/(root)/a-m/braidClosure.md>) · function · `(strands: number, word: readonly number[]): PlanarDiagram`
+- [`braidEqual`](<../reference/functions/knots/(root)/a-m/braidEqual.md>) · function · `(strands: number, left: readonly number[], right: readonly number[]): boolean`
+- [`colouredJonesPolynomial`](<../reference/functions/knots/(root)/a-m/colouredJonesPolynomial.md>) · function · `(diagram: PlanarDiagram, colour: number): LaurentPolynomial`
+- [`connectedSum`](<../reference/functions/knots/(root)/a-m/connectedSum.md>) · function · `(a: PlanarDiagram, b: PlanarDiagram): PlanarDiagram`
+- [`conwayPolynomial`](<../reference/functions/knots/(root)/a-m/conwayPolynomial.md>) · function · `(strands: number, word: readonly number[]): LaurentPolynomial`
+- [`diagramFromDowker`](<../reference/functions/knots/(root)/a-m/diagramFromDowker.md>) · function · `(code: DowkerCode): PlanarDiagram`
+- [`diagramFromGauss`](<../reference/functions/knots/(root)/a-m/diagramFromGauss.md>) · function · `(code: GaussCode): PlanarDiagram`
+- [`dowkerCode`](<../reference/functions/knots/(root)/a-m/dowkerCode.md>) · function · `(diagram: PlanarDiagram): DowkerCode`
+- [`foxColourings`](<../reference/functions/knots/(root)/a-m/foxColourings.md>) · function · `(diagram: PlanarDiagram, p: number): bigint`
+- [`garsideNormalForm`](<../reference/functions/knots/(root)/a-m/garsideNormalForm.md>) · function · `(strands: number, word: readonly number[]): GarsideForm`
+- [`gaussCode`](<../reference/functions/knots/(root)/a-m/gaussCode.md>) · function · `(diagram: PlanarDiagram): GaussCode`
+- [`goeritzMatrix`](<../reference/functions/knots/(root)/a-m/goeritzMatrix.md>) · function · `(diagram: PlanarDiagram): GoeritzForm`
+- [`homflyPolynomial`](<../reference/functions/knots/(root)/a-m/homflyPolynomial.md>) · function · `(strands: number, word: readonly number[]): LaurentPolynomial`
+- [`insertReidemeisterI`](<../reference/functions/knots/(root)/a-m/insertReidemeisterI.md>) · function · `(diagram: PlanarDiagram, position: ArcPosition, sign?: 1 | -1, overFirst?: boolean): PlanarDiagram`
+- [`insertReidemeisterII`](<../reference/functions/knots/(root)/a-m/insertReidemeisterII.md>) · function · `(diagram: PlanarDiagram, over: ArcPosition, under: ArcPosition, sign?: 1 | -1): PlanarDiagram`
+- [`jonesPolynomial`](<../reference/functions/knots/(root)/a-m/jonesPolynomial.md>) · function · `(diagram: PlanarDiagram, method?: BracketMethod): LaurentPolynomial`
+- [`kauffmanBracket`](<../reference/functions/knots/(root)/a-m/kauffmanBracket.md>) · function · `(diagram: PlanarDiagram, method?: BracketMethod): LaurentPolynomial`
+- [`khovanovHomology`](<../reference/functions/knots/(root)/a-m/khovanovHomology.md>) · function · `(diagram: PlanarDiagram, coefficients?: 'Z' | 'Q'): KhovanovGroup[]`
+- [`levineTristramSignature`](<../reference/functions/knots/(root)/a-m/levineTristramSignature.md>) · function · `(strands: number, word: readonly number[], order: number, power?: number): number`
+- [`linkDeterminant`](<../reference/functions/knots/(root)/a-m/linkDeterminant.md>) · function · `(diagram: PlanarDiagram): bigint`
+- [`linkingNumber`](<../reference/functions/knots/(root)/a-m/linkingNumber.md>) · function · `(diagram: PlanarDiagram, first?: number, second?: number): number`
+- [`linkSignature`](<../reference/functions/knots/(root)/a-m/linkSignature.md>) · function · `(diagram: PlanarDiagram): number`
+- [`mirrorDiagram`](<../reference/functions/knots/(root)/a-m/mirrorDiagram.md>) · function · `(diagram: PlanarDiagram): PlanarDiagram`
+- [`pretzelLink`](<../reference/functions/knots/(root)/p-w/pretzelLink.md>) · function · `(twists: readonly number[]): PlanarDiagram`
+- [`primeKnot`](<../reference/functions/knots/(root)/p-w/primeKnot.md>) · function · `(name: string): PlanarDiagram`
+- [`primeKnotNames`](knots.md) · constant
+- [`quandleColourings`](<../reference/functions/knots/(root)/p-w/quandleColourings.md>) · function · `(diagram: PlanarDiagram, table: readonly (readonly number[])[]): bigint`
+- [`reduceBraidWord`](<../reference/functions/knots/(root)/p-w/reduceBraidWord.md>) · function · `(strands: number, word: readonly number[]): number[]`
+- [`reducedBurau`](<../reference/functions/knots/(root)/p-w/reducedBurau.md>) · function · `(strands: number, word: readonly number[]): LaurentPolynomial[][]`
+- [`reidemeisterMove`](<../reference/functions/knots/(root)/p-w/reidemeisterMove.md>) · function · `(diagram: PlanarDiagram, crossings: readonly number[]): PlanarDiagram`
+- [`seifertCircles`](<../reference/functions/knots/(root)/p-w/seifertCircles.md>) · function · `(diagram: PlanarDiagram): number[][]`
+- [`seifertGenusBound`](<../reference/functions/knots/(root)/p-w/seifertGenusBound.md>) · function · `(diagram: PlanarDiagram): number`
+- [`seifertMatrix`](<../reference/functions/knots/(root)/p-w/seifertMatrix.md>) · function · `(strands: number, word: readonly number[]): bigint[][]`
+- [`torusLink`](<../reference/functions/knots/(root)/p-w/torusLink.md>) · function · `(p: number, q: number): PlanarDiagram`
+- [`twoBridgeLink`](<../reference/functions/knots/(root)/p-w/twoBridgeLink.md>) · function · `(twists: readonly number[]): PlanarDiagram`
+- [`wirtingerPresentation`](<../reference/functions/knots/(root)/p-w/wirtingerPresentation.md>) · function · `(diagram: PlanarDiagram): WirtingerPresentation`
+- [`writhe`](<../reference/functions/knots/(root)/p-w/writhe.md>) · function · `(diagram: PlanarDiagram): number`
 
 ## @danielsimonjr/mathts-fusion
 

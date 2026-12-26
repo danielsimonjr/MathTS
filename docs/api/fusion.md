@@ -62,7 +62,9 @@ turaevViro(model, sphere).equals(wrt.mul(wrt.conjugate())); // true
 
 ## Reference checks
 
-- [SageMath 10.6 A1 level 2 solver example](https://github.com/sagemath/sage/blob/10.6/src/sage/algebras/fusion_rings/f_matrix.py#L475-L489). Compare the diagonal entries and the product of the two off-diagonal entries, which are invariant under changes of trivalent bases.
+- [SageMath 10.6 A1 level 2 solver example](https://github.com/sagemath/sage/blob/10.6/src/sage/algebras/fusion_rings/f_matrix.py#L475-L489). In the block with four spin-½ labels, match the unit entry and explicitly rescale row and column 2 to compare all four entries. The ratio of the diagonal product to the off-diagonal product is −1 in both bases. The two products individually depend on the choice of basis.
 - [SageMath Gauss sum and central charge](https://github.com/sagemath/sage/blob/10.6/src/sage/algebras/fusion_rings/fusion_ring.py#L716-L725).
 - [Rowell, Stong and Wang, On classification of modular tensor categories, section 5](https://arxiv.org/abs/0712.1377). Compare Fibonacci and Ising dimensions, spins and braiding.
 - For six spins equal to one the normalized quantum 6j reduces to ([5]−1)/[4]!. The integration test checks this identity numerically at two finite levels and compares its large-level limit with MathTS `wigner6j(1,1,1,1,1,1)` = 1/6.
+
+The [GAP 4.14.0 fixtures](../../fusion/tests/reference.test.ts) cover all eight supported SU(2) levels. They compare every normalized S entry, ribbon twist and fusion coefficient, as well as dimensions computed by sewing handles. See the [reproduction guide](../../tools/reference-data/README.md) for the pins and comparison with quantum-topology results 338 and 565.

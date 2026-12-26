@@ -55,7 +55,7 @@ toolchain. The Active Files column counts the `src/` files of each package, per
 | `@danielsimonjr/mathts-trigonometry`   | `trigonometry/`   | Typed trigonometry and factories                                                 | 38           |
 | `@danielsimonjr/mathts-topology`       | `topology/`       | Finite complexes, homology and persistence                                       | 10           |
 | `@danielsimonjr/mathts-lie`            | `lie/`            | Root systems and exact Lie characters                                            | 5            |
-| `@danielsimonjr/mathts-knots`          | `knots/`          | Oriented diagrams and link polynomials                                           | 13           |
+| `@danielsimonjr/mathts-knots`          | `knots/`          | Oriented diagrams and link polynomials                                           | 15           |
 | `@danielsimonjr/mathts-fusion`         | `fusion/`         | Fusion rings, modular data and invariants                                        | 5            |
 | `@danielsimonjr/mathts-algebra`        | `algebra/`        | Polynomials, tableaux, posets, groups, modules and diagram algebras              | 9            |
 | `@danielsimonjr/mathts-geometry`       | `geometry/`       | Distances, hulls, triangulations, intersections, spatial transforms              | 107          |

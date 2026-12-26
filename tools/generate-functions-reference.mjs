@@ -14,9 +14,14 @@
  *
  * To cover a new package, add a row to TARGETS.
  */
-import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { mkdirSync, existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
+import { listFunctionPages } from './site-function-pages.mjs';
+import {
+  referenceNavigation,
+  embedReferencePages,
+} from './function-pages/reference-navigation.mjs';
 import { packageDotEntry } from './package-dot-entry.mjs';
 // The label of the catch-all group is defined once, in the module that reads the index back.
 import { UNCATEGORIZED as OTHER } from './reference-index.mjs';
@@ -4227,15 +4232,36 @@ async function runMain() {
       : null;
     const docPaths = [t.refDoc, t.apiDoc].filter(Boolean);
     let mdForHtml = null;
+    const pages = new Map();
     for (const rel of docPaths) {
       const file = resolve(REPO, rel);
       const prev = readFileSync(file, 'utf8');
       // The curated "Coverage" paragraph of the reference doc quotes the export
       // count in prose; rewrite it from `total` so it cannot drift from the index.
-      const next = spliceIndex(prev, rel === t.refDoc && refBlock ? refBlock : block).replace(
+      let next = spliceIndex(prev, rel === t.refDoc && refBlock ? refBlock : block).replace(
         /(\[export index\]\(#complete-export-index\) below lists \*\*)\d+(\*\* exports)/,
         `$1${total}$2`
       );
+      if (rel === t.refDoc) {
+        const root = dirname(file);
+        for (const path of listFunctionPages()) {
+          const key = 'functions/' + path;
+          pages.set(key, norm(readFileSync(join(root, key), 'utf8')));
+        }
+        const navigation = referenceNavigation(next, pages);
+        next = navigation.markdown;
+        for (const [key, text] of navigation.guides) {
+          const guide = join(root, key);
+          jobs.push({
+            file: guide,
+            prev: existsSync(guide) ? readFileSync(guide, 'utf8') : '',
+            next: text,
+            label: key,
+            isMd: true,
+          });
+          pages.set(key, text);
+        }
+      }
       jobs.push({ file, prev, next, label: `${rel} export index (${total} exports)`, isMd: true });
       if (rel === t.refDoc) mdForHtml = next;
     }
@@ -4245,7 +4271,7 @@ async function runMain() {
       jobs.push({
         file,
         prev,
-        next: embedMarkdown(prev, mdForHtml),
+        next: embedReferencePages(embedMarkdown(prev, mdForHtml), pages),
         label: `${t.html} embedded markdown`,
         isMd: false,
       });
@@ -4325,6 +4351,7 @@ async function runMain() {
       continue;
     }
     const eol = j.prev.includes('\r\n') ? '\r\n' : '\n';
+    mkdirSync(dirname(j.file), { recursive: true });
     writeFileSync(j.file, eol === '\r\n' ? norm(j.next).replace(/\n/g, '\r\n') : norm(j.next));
     console.log(`Wrote ${j.label}.`);
   }

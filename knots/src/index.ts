@@ -23,3 +23,5 @@ export * from './moves.js';
 export * from './khovanov.js';
 export * from './coloured.js';
 export * from './seifert.js';
+export * from './prime.js';
+export * from './insertions.js';

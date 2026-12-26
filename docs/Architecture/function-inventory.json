@@ -2,22 +2,22 @@
   "schemaVersion": 1,
   "note": "One record per (name, sourceFile, canonicalName) on any user surface. signatures holds at most 8 rendered call/constructor signatures (each capped at 240 chars); a constant has none. sourceFile is null when the checker cannot tie a name to a declaration (the kind then comes from runtime typeof). surfaces.packageRoot is true when a public entry point that docs/api/README.md lists exports the name. Classification: function = a callable whose surface name is its own declaration name; alias = a re-export of a differently named declaration; helper = a class, constant or unresolved name.",
   "summary": {
-    "records": 9125,
+    "records": 9129,
     "surfaces": {
       "functionsExport": 7004,
       "expressionScope": 1441,
       "compatAll": 402,
-      "packageRoot": 8370
+      "packageRoot": 8374
     },
     "byClassification": {
-      "function": 7649,
+      "function": 7652,
       "alias": 461,
-      "helper": 1015
+      "helper": 1016
     },
     "byKind": {
-      "function": 7897,
+      "function": 7900,
       "class": 335,
-      "constant": 770,
+      "constant": 771,
       "type-guard": 123
     },
     "byPackage": {
@@ -34,7 +34,7 @@
       "geometry": 440,
       "gpu": 30,
       "image": 372,
-      "knots": 35,
+      "knots": 39,
       "lie": 13,
       "matrix": 474,
       "parallel": 98,
@@ -1031,11 +1031,11 @@
       {
         "package": "knots",
         "category": "(root)",
-        "total": 35,
+        "total": 39,
         "byClassification": {
-          "function": 35,
+          "function": 38,
           "alias": 0,
-          "helper": 0
+          "helper": 1
         }
       },
       {
@@ -99423,6 +99423,44 @@
       "classification": "function"
     },
     {
+      "name": "insertReidemeisterI",
+      "package": "knots",
+      "category": "(root)",
+      "sourceFile": "knots/src/insertions.ts",
+      "kind": "function",
+      "canonicalName": "insertReidemeisterI",
+      "aliasOf": null,
+      "signatures": [
+        "(diagram: PlanarDiagram, position: ArcPosition, sign?: 1 | -1, overFirst?: boolean): PlanarDiagram"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "insertReidemeisterII",
+      "package": "knots",
+      "category": "(root)",
+      "sourceFile": "knots/src/insertions.ts",
+      "kind": "function",
+      "canonicalName": "insertReidemeisterII",
+      "aliasOf": null,
+      "signatures": [
+        "(diagram: PlanarDiagram, over: ArcPosition, under: ArcPosition, sign?: 1 | -1): PlanarDiagram"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "insphere",
       "package": "geometry",
       "category": "regions",
@@ -144997,6 +145035,42 @@
         "packageRoot": true
       },
       "classification": "function"
+    },
+    {
+      "name": "primeKnot",
+      "package": "knots",
+      "category": "(root)",
+      "sourceFile": "knots/src/prime.ts",
+      "kind": "function",
+      "canonicalName": "primeKnot",
+      "aliasOf": null,
+      "signatures": [
+        "(name: string): PlanarDiagram"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "primeKnotNames",
+      "package": "knots",
+      "category": "(root)",
+      "sourceFile": "knots/src/prime.ts",
+      "kind": "constant",
+      "canonicalName": "primeKnotNames",
+      "aliasOf": null,
+      "signatures": [],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "helper"
     },
     {
       "name": "primePi",

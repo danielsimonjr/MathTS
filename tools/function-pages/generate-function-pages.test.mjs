@@ -162,7 +162,7 @@ const EXPECTED_PER_CATEGORY = {
   'statistics/learned-distributions': 1,
   'topology/(root)': 35,
   'lie/(root)': 13,
-  'knots/(root)': 35,
+  'knots/(root)': 38,
   'fusion/(root)': 19,
   'algebra/(root)': 35,
   'functions/image': 373,

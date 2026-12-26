@@ -16,3 +16,18 @@ mergeArrayChunks<T>(chunks: T[][]): T[]
 
 **See Also:** [`calculateOptimalChunks`](calculateOptimalChunks.md) · [`chunkArray`](chunkArray.md) · [`chunkFloat64Array`](chunkFloat64Array.md) · [`mergeFloat64Chunks`](mergeFloat64Chunks.md) · [`partition2D`](partition2D.md) · [`partitionRange`](partitionRange.md)
 <!-- END GENERATED -->
+
+Concatenate array chunks in their supplied order.
+
+## Details
+
+The function flattens one level. Restore the original chunk order first when workers finish out of order.
+
+## Examples
+
+### Basic Examples
+
+```ts
+mergeArrayChunks([[1], [], [2, 3]]); // => [1,2,3]
+mergeArrayChunks([]); // => []
+```

@@ -196,3 +196,73 @@ khovanovHomology(knot, 'Q').length; // 4
 ```
 
 The tests compare the Seifert form against Goeritz signatures, Fox determinants and Alexander evaluations. They compare coloured trefoil coefficients with an independent two-strand channel sum. For a nonempty link with c components, the graded Euler characteristic is (−1)^(c−1) (T + T⁻¹) times the Jones polynomial in this package's convention.
+
+## Prime knots through eight crossings
+
+`primeKnotNames` lists the 35 Rolfsen names from 3_1 through 8_21.
+`primeKnot(name)` returns a fresh diagram. The choices of handedness match
+the checked Jones and signature conventions of the reference. The table
+contains one representative per name, with mirror images available via
+`mirrorDiagram`. An invariant match alone cannot establish knot equivalence.
+
+```ts node
+import { primeKnot, linkSignature, linkDeterminant } from '@danielsimonjr/mathts-knots';
+
+linkSignature(primeKnot('3_1')); // -2
+linkDeterminant(primeKnot('4_1')); // 5n
+```
+
+The projection codes in `src/prime.ts` were generated for MathTS and use
+its MIT licence. The enumeration in `tools/prime-knots.mjs` builds odd-to-even
+partner permutations, eliminates cyclically decomposable words and keeps a
+dihedral representative. It checks the planar crossing signs and explores
+crossing changes at eight crossings. The lookup keys prefer the fewest changes
+from the alternating projection and then the least enumeration key.
+
+The independent reference is Charles Livingston and Allison H. Moore,
+[KnotInfo](https://knotinfo.org/), accessed via Sebastian Oehms's
+[database-knotinfo 2026.12.16](https://pypi.org/project/database-knotinfo/2026.12.16/)
+distribution (GPL). It is installed separately for verification. No database
+rows, reference diagrams or GPL code are distributed here. The test compares
+a digest of ordered tuples of name, nonzero Jones coefficients in ascending
+powers of t, signature and determinant. Convert T powers to t powers by halving
+each exponent. Both Jones algorithms are checked on every listed diagram.
+
+To reproduce the comparison after building the workspace, run these commands
+from the package directory with Python 3.10 or later in a virtual environment.
+
+```sh
+python -m pip install database-knotinfo==2026.12.16
+node tools/prime-knots.mjs > /tmp/mathts-candidates.json
+python tools/compare-knotinfo.py /tmp/mathts-candidates.json
+```
+
+## Inserting Reidemeister moves
+
+Use `insertReidemeisterI` to add a signed kink and `insertReidemeisterII`
+to insert a cancelling pair. Each position is a zero-based pair of component
+and incoming edge index in the traversal returned by `analyzeDiagram`.
+For a free circle, use edge index zero. The functions rebuild the diagram
+from the signed traversal, so edge labels may change. The original crossings
+retain their numbers. The inserted crossings come last.
+
+```ts node
+import {
+  braidClosure,
+  insertReidemeisterI,
+  insertReidemeisterII,
+  reidemeisterMove,
+} from '@danielsimonjr/mathts-knots';
+
+const unlink = braidClosure(2, []);
+insertReidemeisterI(unlink, [0, 0], -1).crossings.length; // 1
+const bigon = insertReidemeisterII(unlink, [0, 0], [1, 0]);
+reidemeisterMove(bigon, [1, 2]).circles; // 2
+```
+
+For move I the sign defaults to positive and the first pass goes over
+unless the fourth argument is false. For move II the first selected arc
+passes over the second twice. The optional fourth argument fixes the sign
+of the first crossing along the overpassing arc. The two signs are opposite.
+The algorithm tries local orders and checks for a planar embedding with a
+removable two-sided face. Incompatible positions or signs throw.

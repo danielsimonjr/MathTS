@@ -50,17 +50,25 @@ describe('modular categories', () => {
   it('matches SU(2) level 2 fusion and the explicit sine matrix', () => {
     const m = su2Category(2);
     expect(m.N).toEqual(ising.N);
-    // SageMath 10.6 fusion_rings/f_matrix.py lines 475–489. A change of
-    // trivalent bases preserves these diagonals and the cross product.
-    const diag = C.root(32, 12).sub(C.root(32, 4)).div(2n);
-    expect(m.F(1, 1, 1, 1, 0, 0).equals(diag)).toBe(true);
-    expect(m.F(1, 1, 1, 1, 2, 2).equals(diag.mul(-1n))).toBe(true);
-    expect(
-      m
-        .F(1, 1, 1, 1, 0, 2)
-        .mul(m.F(1, 1, 1, 1, 2, 0))
-        .equals(diag.mul(diag))
-    ).toBe(true);
+    // SageMath 10.6 f_matrix.py:475–489, in channel order [0, 2].
+    // Allow independent basis changes on the left and right fusion trees.
+    const d = C.root(32, 12).sub(C.root(32, 4)).div(2n);
+    const one = C.root(32, 0);
+    const sage = [
+      [d, d.mul(-1n)],
+      [d, d],
+    ];
+    const actual = [0, 2].map((x) => [0, 2].map((y) => m.F(1, 1, 1, 1, x, y)));
+    const row = [one, actual[1][0].div(sage[1][0])];
+    const column = [one, actual[0][1].div(sage[0][1])];
+    expect(row[1].equals(0n) || column[1].equals(0n)).toBe(false);
+    for (const i of [0, 1])
+      for (const j of [0, 1])
+        expect(sage[i][j].mul(row[i]).mul(column[j]).equals(actual[i][j])).toBe(true);
+    // Each scale appears once in both products of the cross ratio.
+    expect(actual[0][0].mul(actual[1][1]).div(actual[0][1].mul(actual[1][0])).equals(-1n)).toBe(
+      true
+    );
     expect(centralChargePhase(m).mul(m.D).equals(C.root(32, 6).mul(2n))).toBe(true);
     expect(m.T[1].equals(C.root(16, 3).embed(32))).toBe(true);
     expect(centralCharge(m)).toEqual({ numerator: 3, denominator: 2 });

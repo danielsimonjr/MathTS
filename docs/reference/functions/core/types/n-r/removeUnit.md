@@ -23,8 +23,22 @@ Remove a user-defined unit from the unit registry.
 
 - Only units added at runtime (for example through the compat `createUnit`) are removable; a built-in unit throws `RangeError` unless `{ force: true }` is passed.
 - The call deletes the unit and its conversions, so parsing that spelling afterwards fails until it is registered again.
-- Because a removal is session-wide state, this function is not exercised in a doc-test example.
-- A non-string name or an unregistered unit throws `RangeError`.
+- The registry is shared across the session. Use a temporary unit name and remove it after use.
+- A non-string name throws `TypeError`. An unregistered name throws `RangeError`.
+
+## Examples
+
+### Basic Examples
+
+Check a temporary registration before and after removal. Here `typed` is the core package’s `mathTyped`.
+
+```ts
+const register = createCreateUnit({ typed, Unit });
+register('docteststep', '3 m');
+Object.hasOwn(Unit.UNITS, 'docteststep'); // => true
+removeUnit('docteststep');
+Object.hasOwn(Unit.UNITS, 'docteststep'); // => false
+```
 
 ## See Also
 

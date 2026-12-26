@@ -16,24 +16,24 @@ Classification: **function** = a callable whose surface name is its own declarat
 | functionsExport | 7004 |
 | expressionScope | 1441 |
 | compatAll | 402 |
-| packageRoot | 8370 |
-| **records** | **9125** |
+| packageRoot | 8374 |
+| **records** | **9129** |
 
 ## Counts by classification
 
 | Classification | Records |
 | --- | ---: |
-| function | 7649 |
+| function | 7652 |
 | alias | 461 |
-| helper | 1015 |
+| helper | 1016 |
 
 ## Counts by kind
 
 | Kind | Records |
 | --- | ---: |
-| function | 7897 |
+| function | 7900 |
 | class | 335 |
-| constant | 770 |
+| constant | 771 |
 | type-guard | 123 |
 
 ## Counts by package and category
@@ -138,7 +138,7 @@ Classification: **function** = a callable whose surface name is its own declarat
 | image | img-spatial | 15 | 0 | 0 | 15 |
 | image | img-transform | 19 | 0 | 0 | 19 |
 | image | img-wolfram | 7 | 0 | 0 | 7 |
-| knots | (root) | 35 | 0 | 0 | 35 |
+| knots | (root) | 38 | 0 | 1 | 39 |
 | lie | (root) | 13 | 0 | 0 | 13 |
 | matrix | (root) | 71 | 0 | 1 | 72 |
 | matrix | backends | 14 | 0 | 18 | 32 |

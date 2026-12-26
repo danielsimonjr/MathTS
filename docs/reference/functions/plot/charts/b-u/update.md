@@ -37,7 +37,7 @@ In a browser, mount a chart and later push new data to the same element:
 ```js
 const el = document.getElementById('chart');
 update(el, [1, 2, 3]); // mounts the SVG
-update(el, [2, 3, 4]); // patches the polyline and points in place
+update(el, [1, 2.5, 3]); // patches the polyline and points in place
 update(el, [1, 2, 3, 4]); // a longer series replaces the mounted SVG
 ```
 

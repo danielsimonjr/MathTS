@@ -258,3 +258,5 @@ Catalan and factorial growth. Tests compare the
 and [diagram products](https://github.com/sagemath/sage/blob/10.6/src/sage/combinat/diagram_algebras.py#L4175-L4182)
 with x = δ. The [Hecke multiplication rule](https://github.com/sagemath/sage/blob/10.6/src/sage/algebras/iwahori_hecke_algebra.py#L172-L192)
 uses parameters q and −q⁻¹ here.
+
+The [GAP 4.14.0 fixtures](../../algebra/tests/reference.test.ts) compare Smith invariants and symmetric quantum numbers at five exact specializations, including q = ±1. Root-of-unity tests close each Jones–Wenzl projector below the first vanishing quantum integer. See the [reproduction guide](../../tools/reference-data/README.md) for pins and conventions.

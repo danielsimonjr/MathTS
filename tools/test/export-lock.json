@@ -74967,6 +74967,9 @@
   },
   "@danielsimonjr/mathts-knots": {
     ".": {
+      "ArcPosition": {
+        "kind": "type"
+      },
       "BracketMethod": {
         "kind": "type"
       },
@@ -75042,6 +75045,12 @@
       "homflyPolynomial": {
         "kind": "function"
       },
+      "insertReidemeisterI": {
+        "kind": "function"
+      },
+      "insertReidemeisterII": {
+        "kind": "function"
+      },
       "jonesPolynomial": {
         "kind": "function"
       },
@@ -75068,6 +75077,12 @@
       },
       "pretzelLink": {
         "kind": "function"
+      },
+      "primeKnot": {
+        "kind": "function"
+      },
+      "primeKnotNames": {
+        "kind": "object"
       },
       "quandleColourings": {
         "kind": "function"

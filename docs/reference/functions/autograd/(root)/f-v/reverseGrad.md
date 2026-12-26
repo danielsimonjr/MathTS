@@ -15,3 +15,20 @@ reverseGrad(fn: (x: Tensor) => Tensor, x: Tensor, cotangent?: Tensor): { value: 
 ```
 
 <!-- END GENERATED -->
+
+Compute a tensor value and a vector–Jacobian product by reverse differentiation.
+
+## Details
+
+The cotangent weights the outputs and must match their shape. Here the second output carries twice the weight of the first. The returned gradient has the input shape.
+
+## Examples
+
+### Basic Examples
+
+```ts
+const point = Tensor.fromNested([2, 3], [2]);
+const result = reverseGrad((x) => x.mul(x), point, Tensor.fromNested([1, 2], [2]));
+result.value.toNested(); // => [4,9]
+result.gradient.toNested(); // => [4,12]
+```

@@ -764,7 +764,10 @@
         "core/tests/fixtures",
         "functions/tests/fixtures",
         "parallel/tests/workerpool/fixtures",
-        "trigonometry/tests/fixtures"
+        "trigonometry/tests/fixtures",
+        "algebra/tests/fixtures",
+        "fusion/tests/fixtures",
+        "lie/tests/fixtures"
       ]
     },
     "format": {
@@ -1564,8 +1567,7 @@
         "docs/reference/functions/statistics/distribution-functions/r-w",
         "docs/reference/functions/statistics/experimental-design/r-w",
         "docs/reference/functions/statistics/named-distributions/r-w",
-        "docs/reference/functions/statistics/statistical-inference/r-w",
-        "docs/reference/functions/knots/(root)/r-w"
+        "docs/reference/functions/statistics/statistical-inference/r-w"
       ]
     },
     "random-generators": {
@@ -1970,7 +1972,7 @@
     },
     "tools": {
       "reason": "Lean command-line tools are local to the optional workspace. Repository tooling stays at the root.",
-      "paths": ["lean/tools", "tools"]
+      "paths": ["lean/tools", "tools", "knots/tools", "lie/tools"]
     },
     "transforms": {
       "reason": "Geometry covers coordinate transforms and signal implements FFTs. Functions tests the signal re-exports and symbolic CAS transforms.",
@@ -2182,6 +2184,10 @@
     "topology": {
       "paths": ["docs/reference/functions/topology", "topology"],
       "reason": "Generated function reference matches its workspace name."
+    },
+    "a-m": {
+      "paths": ["docs/reference/functions/knots/(root)/a-m", "docs/reference/guides/a-m"],
+      "reason": "Generated alphabetical buckets group unrelated reference pages in separate packages."
     }
   },
   "forbiddenPaths": {
