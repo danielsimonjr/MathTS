@@ -156,3 +156,12 @@ test('concrete evaluations expose branch changes and removed singularities', () 
     assert.ok(Number.isNaN(evaluate(expr, { x })), expr);
   }
 });
+
+test('both constant callbacks expose the binary64 limit of exact folding', () => {
+  const expression = '9007199254740992 + 1';
+  for (const position of [23, 39]) {
+    const folded = simplify(expression, [simplify.rules[position - 1]]).evaluate();
+    assert.equal(folded, 2 ** 53);
+    assert.equal(9007199254740992n + 1n - BigInt(folded), 1n);
+  }
+});

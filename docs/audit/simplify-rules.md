@@ -24,6 +24,16 @@ The rational lemmas give no assurance about arbitrary callback evaluations
 (1, 23 and 39), logarithms (2), noncommuting matrices, floating-point
 rounding or more general real and complex powers. See #3034 and #3040.
 
+## Coverage of the four remaining positions
+
+The [counterexample report](https://github.com/danielsimonjr/MathTS/issues/3034#issuecomment-8099243934)
+records the removed singularity at position 1 and rounding at positions
+23 and 39. Run the isolated callbacks in the source test to reproduce
+them. Position 2 is the real logarithm identity from target 1 of the
+[Mathlib checks](../../lean-mathlib/Targets.lean), subject to resolving
+the symbol to Euler’s number. The same report discusses the invalid
+real-power extension at position 13 and the dormant guard at 51.
+
 ## Definedness decision for proof consumers
 
 Use **equality everywhere on the stated input domain** for a universal claim from `isAlways`. Require the two original expressions to be defined at every allowed input and to have the same value there. Evaluate domain conditions before cancellation. An unresolved condition must remain a hypothesis or yield an unknown result. The current boolean API can conflate unknown with false.
