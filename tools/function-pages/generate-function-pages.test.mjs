@@ -177,6 +177,10 @@ const EXPECTED_PER_CATEGORY = {
   'assembly/matrix-kernels': 5,
   'assembly/types': 1,
   'matrix/operations': 313,
+  'workbook/(root)': 1,
+  'workbook/document': 16, // `topologicalSort` is paged by `functions/typed`; the root stays name-unique
+  'workbook/execution': 2,
+  'workbook/render': 3,
   'statistics/statistical-models': 169,
   'statistics/stochastic-processes': 103,
   'statistics/statistical-inference': 68,
@@ -759,7 +763,8 @@ test('a public-API-only category pages the functions-export surface only', () =>
   // are the gpu package root, the five assembly pairs, the seven core pairs, the four
   // matrix pairs, the four parallel pairs of the parallel lane, the five expression pairs
   // of the expression lane, the three plot pairs, the autograd package root, the
-  // packages/typed-function package root and the two statistics kernels pairs.
+  // packages/typed-function package root, the two statistics kernels pairs and the four
+  // workbook pairs, which page the package-root surface only.
   equal(PUBLIC_API_ONLY_CATEGORIES.size, 30);
   for (const pair of PUBLIC_API_ONLY_CATEGORIES) ok(pair.startsWith('statistics/'), pair);
   // Wave 7 pages the package-root surface through the package-root pairs (#3020): the
@@ -802,6 +807,10 @@ test('a public-API-only category pages the functions-export surface only', () =>
     'plot/three',
     'statistics/(root)',
     'statistics/descriptive-measures',
+    'workbook/(root)',
+    'workbook/document',
+    'workbook/execution',
+    'workbook/render',
   ]);
 });
 
@@ -1209,9 +1218,10 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
   // the AS package-root wave adds the 286 package-root pages of assembly outside the set, the
   // expression lane adds the 32 package-root pages of its five pairs outside the set, and the
   // statistics kernels lane adds the 4 kernels pages of `descriptive-measures` (the 22
-  // `statistics/(root)` records sit inside the public-only set):
-  // 4486 + 767 + 286 + 143 + 32 + 18 + 73 + 85 + 74 + 21 + 19 + 5 + 2 + 286 + 4 = 6301.
-  equal(outside.length, 6301);
+  // `statistics/(root)` records sit inside the public-only set), and the workbook lane adds
+  // the 22 package-root pages of the four wave-7 workbook categories outside the set:
+  // 4486 + 767 + 286 + 143 + 32 + 18 + 73 + 85 + 74 + 21 + 19 + 5 + 2 + 286 + 4 + 22 = 6323.
+  equal(outside.length, 6323);
 });
 
 test('selectedFunctions pages the 24 listed workerpool names and the two pool-lifecycle re-exports stay out', () => {

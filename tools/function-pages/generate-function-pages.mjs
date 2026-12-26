@@ -103,7 +103,8 @@ const END = '<!-- END GENERATED -->';
  * package root through the same set (#3020). That wave also pages the worker-pool surface
  * of `@danielsimonjr/mathts-parallel` as `parallel/workerpool`, which joins {@link CATEGORIES}
  * and {@link PACKAGE_ROOT_PAGED_CATEGORIES}, so the package-root-only records of the
- * worker-pool surface take their pages.
+ * worker-pool surface take their pages. Wave 7 also pages the four `workbook` categories
+ * joined to this list, whose records carry the package-root surface only (#3020).
  */
 export const CATEGORIES = [
   'trigonometry/trig-dispatch',
@@ -208,6 +209,10 @@ export const CATEGORIES = [
   'expression/evaluator',
   'expression/node',
   'expression/worksheet',
+  'workbook/(root)',
+  'workbook/document',
+  'workbook/execution',
+  'workbook/render',
   'plot/charts',
   'plot/three',
   'plot/render',
@@ -319,8 +324,10 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * merge (#3090) the `autograd` package root is here too: its AD entry points `derivative`,
  * `forwardDiagonalGrad`, `forwardGrad`, `grad`, `jacobian`, `reverseGrad` and
  * `valueAndGrad` are listed only under the
- * `## @danielsimonjr/mathts-autograd` section of `docs/api/API.md`, and the two
- * `statistics` pairs that the `@danielsimonjr/mathts-statistics/kernels` subpath
+ * `## @danielsimonjr/mathts-autograd` section of `docs/api/API.md`. Wave 7 also pages the
+ * `(root)`, `document`, `execution` and `render` categories of
+ * `@danielsimonjr/mathts-workbook`, whose records carry the package-root surface only, and
+ * the two `statistics` pairs that the `@danielsimonjr/mathts-statistics/kernels` subpath
  * re-exports: the wave-7 inventory recorded the quantile/numeric kernels of
  * `statistics/(root)` and the Kendall and moment cores of
  * `statistics/descriptive-measures` with only the package-root surface (their names sit in
@@ -391,6 +398,10 @@ export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([
   'core/numeric',
   'core/typed-function',
   'core/types',
+  'workbook/(root)',
+  'workbook/document',
+  'workbook/execution',
+  'workbook/render',
   ...PLOT_PACKAGE_ROOT_PAGED_CATEGORIES,
   'autograd/(root)',
   'statistics/(root)',

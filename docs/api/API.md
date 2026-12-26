@@ -4095,7 +4095,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 
 - [`AcousticPDEComponent`](../reference/functions/functions/pde/a-d/AcousticPDEComponent.md) · function · `(vars: PDEVariablesInput, pars?: PDEAcousticParams): PDEComponentDescriptor`
 - [`adaptmesh`](../reference/functions/functions/pde/a-d/adaptmesh.md) · function · `(modelOrGeom: PDEModel | PDEGeometry | number[][], coeffsOrOpts?: PDECoefficientsOptions | PDEAdaptOptions, optionsArg?: PDEAdaptOptions): AdaptMeshResult`
-- [`addCell`](functions.md) · alias · `(gm: PDEGeometry, cellOrGeom: PDEGeometry | { x: [number, number]; y: [number, number]; z?: [number, number] }): DiscreteGeometry`
+- [`addCell`](../reference/functions/workbook/document/a-t/addCell.md) · alias · `(gm: PDEGeometry, cellOrGeom: PDEGeometry | { x: [number, number]; y: [number, number]; z?: [number, number] }): DiscreteGeometry`
 - [`addFace`](../reference/functions/functions/pde/a-d/addFace.md) · function · `(gm: PDEGeometry, faceSpec: | ReadonlyArray<readonly number[]> | { vertices: ReadonlyArray<readonly number[]>; cells?: number[] }): DiscreteGeometry`
 - [`addGeometryCell`](../reference/functions/functions/pde/a-d/addGeometryCell.md) · function · `(gm: PDEGeometry, cellOrGeom: PDEGeometry | { x: [number, number]; y: [number, number]; z?: [number, number] }): DiscreteGeometry`
 - [`addGeometryVertex`](../reference/functions/functions/pde/a-d/addGeometryVertex.md) · function · `(gm: PDEGeometry, coordinates: readonly number[] | ReadonlyArray<readonly number[]>): DiscreteGeometry`
@@ -8463,43 +8463,43 @@ Root exports: 28. Excluded here: 0 `create*` DI factories, 0 namespace aggregate
 
 ### (root) (2)
 
-- [`runWorkbookWithTimeout`](workbook.md) · function · `(source: string, options: RunWorkbookWithTimeoutOptions): Promise<SerializedRunResult>`
+- [`runWorkbookWithTimeout`](<../reference/functions/workbook/(root)/r/runWorkbookWithTimeout.md>) · function · `(source: string, options: RunWorkbookWithTimeoutOptions): Promise<SerializedRunResult>`
 - [`WorkbookTimeoutError`](workbook.md) · class · `new (timeoutMs: number)`
 
 ### document (19)
 
-- [`addCell`](workbook.md) · function · `(wb: Workbook, spec: { id: string; type: CellType; content?: string; dependsOn?: string[]; }, position?: CellPosition): Workbook`
-- [`buildDependencyGraph`](workbook.md) · function · `(cells: Cell[]): DependencyGraph`
-- [`detectCellType`](workbook.md) · function · `(cell: Record<string, unknown>): CellType`
-- [`detectCycles`](workbook.md) · function · `(graph: DependencyGraph): string[][]`
-- [`editCell`](workbook.md) · function · `(wb: Workbook, id: string, changes: { content?: string; type?: CellType; dependsOn?: string[]; }): Workbook`
-- [`getAncestors`](workbook.md) · function · `(graph: DependencyGraph, id: string): string[]`
-- [`getDependents`](workbook.md) · function · `(graph: DependencyGraph, cellId: string): string[]`
-- [`moveCell`](workbook.md) · function · `(wb: Workbook, id: string, position: CellPosition): Workbook`
-- [`parseWorkbook`](workbook.md) · function · `(content: string): ParseResult`
-- [`removeCell`](workbook.md) · function · `(wb: Workbook, id: string, options?: { force?: boolean; }): RemoveResult`
-- [`renameCell`](workbook.md) · function · `(wb: Workbook, oldId: string, newId: string): Workbook`
+- [`addCell`](../reference/functions/workbook/document/a-t/addCell.md) · function · `(wb: Workbook, spec: { id: string; type: CellType; content?: string; dependsOn?: string[]; }, position?: CellPosition): Workbook`
+- [`buildDependencyGraph`](../reference/functions/workbook/document/a-t/buildDependencyGraph.md) · function · `(cells: Cell[]): DependencyGraph`
+- [`detectCellType`](../reference/functions/workbook/document/a-t/detectCellType.md) · function · `(cell: Record<string, unknown>): CellType`
+- [`detectCycles`](../reference/functions/workbook/document/a-t/detectCycles.md) · function · `(graph: DependencyGraph): string[][]`
+- [`editCell`](../reference/functions/workbook/document/a-t/editCell.md) · function · `(wb: Workbook, id: string, changes: { content?: string; type?: CellType; dependsOn?: string[]; }): Workbook`
+- [`getAncestors`](../reference/functions/workbook/document/a-t/getAncestors.md) · function · `(graph: DependencyGraph, id: string): string[]`
+- [`getDependents`](../reference/functions/workbook/document/a-t/getDependents.md) · function · `(graph: DependencyGraph, cellId: string): string[]`
+- [`moveCell`](../reference/functions/workbook/document/a-t/moveCell.md) · function · `(wb: Workbook, id: string, position: CellPosition): Workbook`
+- [`parseWorkbook`](../reference/functions/workbook/document/a-t/parseWorkbook.md) · function · `(content: string): ParseResult`
+- [`removeCell`](../reference/functions/workbook/document/a-t/removeCell.md) · function · `(wb: Workbook, id: string, options?: { force?: boolean; }): RemoveResult`
+- [`renameCell`](../reference/functions/workbook/document/a-t/renameCell.md) · function · `(wb: Workbook, oldId: string, newId: string): Workbook`
 - [`SCHEMA_VERSION`](workbook.md) · constant
-- [`serializeWorkbook`](workbook.md) · function · `(workbook: Workbook): string`
-- [`setMetadata`](workbook.md) · function · `(wb: Workbook, changes: { title?: string; author?: string; description?: string; tags?: string[]; }): Workbook`
-- [`stripOutputs`](workbook.md) · function · `(workbook: Workbook): Workbook`
-- [`toDOT`](workbook.md) · function · `(graph: DependencyGraph): string`
-- [`toMermaid`](workbook.md) · function · `(graph: DependencyGraph): string`
+- [`serializeWorkbook`](../reference/functions/workbook/document/a-t/serializeWorkbook.md) · function · `(workbook: Workbook): string`
+- [`setMetadata`](../reference/functions/workbook/document/a-t/setMetadata.md) · function · `(wb: Workbook, changes: { title?: string; author?: string; description?: string; tags?: string[]; }): Workbook`
+- [`stripOutputs`](../reference/functions/workbook/document/a-t/stripOutputs.md) · function · `(workbook: Workbook): Workbook`
+- [`toDOT`](../reference/functions/workbook/document/a-t/toDOT.md) · function · `(graph: DependencyGraph): string`
+- [`toMermaid`](../reference/functions/workbook/document/a-t/toMermaid.md) · function · `(graph: DependencyGraph): string`
 - [`topologicalSort`](../reference/functions/functions/typed/t-1/topologicalSort.md) · function · `(nodes: Map<string, DependencyNode>): string[]`
 - [`VERSION`](workbook.md) · constant
 
 ### execution (4)
 
-- [`createExecutor`](workbook.md) · function · `(workbook: Workbook): WorkbookExecutor`
-- [`handleRequest`](workbook.md) · function · `(session: Session, request: JsonRpcRequest): Promise<HandleResult>`
+- [`createExecutor`](../reference/functions/workbook/execution/c-h/createExecutor.md) · function · `(workbook: Workbook): WorkbookExecutor`
+- [`handleRequest`](../reference/functions/workbook/execution/c-h/handleRequest.md) · function · `(session: Session, request: JsonRpcRequest): Promise<HandleResult>`
 - [`Session`](workbook.md) · class · `new (): Session`
 - [`WorkbookExecutor`](workbook.md) · class · `new (workbook: Workbook)`
 
 ### render (3)
 
-- [`formatResult`](workbook.md) · function · `(value: unknown): string`
-- [`mathMLToSVG`](workbook.md) · function · `(mathml: string, options?: MathSvgOptions): string`
-- [`toTeX`](workbook.md) · function · `(doc: RenderDoc, options?: ToTexOptions): string`
+- [`formatResult`](../reference/functions/workbook/render/f-t/formatResult.md) · function · `(value: unknown): string`
+- [`mathMLToSVG`](../reference/functions/workbook/render/f-t/mathMLToSVG.md) · function · `(mathml: string, options?: MathSvgOptions): string`
+- [`toTeX`](../reference/functions/workbook/render/f-t/toTeX.md) · function · `(doc: RenderDoc, options?: ToTexOptions): string`
 
 ## @danielsimonjr/mathts-plot
 
