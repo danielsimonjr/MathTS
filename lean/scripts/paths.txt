@@ -1,1 +1,1 @@
-^(lean/|\.github/workflows/lean\.yml$|functions/src/(algebra|typed/cas)|expression/src/|core/src/types/fraction/)
+^(parallel/src/strategies/chunk\.ts$|lean/|\.github/workflows/lean\.yml$|functions/src/(algebra|typed/cas)|expression/src/|core/src/types/fraction/)

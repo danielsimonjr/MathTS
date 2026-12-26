@@ -318,42 +318,75 @@ describe('chunks cover the input with whole, non-empty ranges (#3063)', () => {
     ]);
   });
 
-  it('holds for a grid of lengths and options', () => {
-    const sizes = [0.3, 0.5, 1, 1.5, 2.5, 7, 1000];
-    const bad: string[] = [];
-    for (const n of [1, 2, 3, 7, 8, 9, 10, 64, 100, 257]) {
-      const values = Array.from({ length: n }, (_, i) => i);
-      for (const minChunkSize of sizes) {
-        for (const targetChunkSize of [0, ...sizes]) {
-          for (const maxChunks of [1, 2, 3, 8, 300]) {
-            for (const balanced of [true, false]) {
-              const options = { minChunkSize, targetChunkSize, maxChunks, balanced };
-              for (const result of [
-                chunkArray(values, options),
-                chunkFloat64Array(Float64Array.from(values), options),
-              ]) {
-                let next = 0;
-                const ranges = result.chunkInfo.every((c, i) => {
-                  const ok =
-                    c.startIndex === next &&
-                    Number.isInteger(c.endIndex) &&
-                    c.length === c.endIndex - c.startIndex &&
-                    c.length > 0 &&
-                    result.chunks[i].length === c.length;
-                  next = c.endIndex;
-                  return ok;
-                });
-                const joined = result.chunks.flatMap((c) => Array.from(c));
-                const same = joined.length === n && joined.every((v, i) => v === i);
-                if (!ranges || next !== n || !same || result.numChunks > maxChunks) {
-                  bad.push(JSON.stringify({ n, ...options }));
-                }
+  function checkPlans(values: number[], typed: Float64Array, options: Required<ChunkOptions>) {
+    const n = values.length;
+    for (const result of [chunkArray(values, options), chunkFloat64Array(typed, options)]) {
+      let next = 0;
+      let shortest = n;
+      let longest = 0;
+      const ranges = result.chunkInfo.every((c, i) => {
+        const chunk = result.chunks[i];
+        if (
+          c.startIndex !== next ||
+          c.chunkIndex !== i ||
+          !Number.isInteger(c.endIndex) ||
+          c.length !== c.endIndex - c.startIndex ||
+          c.length <= 0 ||
+          chunk.length !== c.length
+        )
+          return false;
+        for (let k = 0; k < chunk.length; k++) if (chunk[k] !== next + k) return false;
+        next = c.endIndex;
+        shortest = Math.min(shortest, c.length);
+        longest = Math.max(longest, c.length);
+        return true;
+      });
+      if (
+        !ranges ||
+        next !== n ||
+        result.numChunks > options.maxChunks ||
+        result.numChunks !== result.chunkInfo.length ||
+        result.chunks.length !== result.numChunks ||
+        (options.balanced && longest - shortest > 1)
+      )
+        throw new Error(JSON.stringify({ n, ...options }));
+    }
+  }
+
+  const sizes = [0.3, 0.5, 1, 1.5, 2.5, 7, 1000];
+  for (let start = 0; start <= 300; start += 50) {
+    const end = Math.min(300, start + 49);
+    it('covers the option grid for lengths ' + start + ' through ' + end, () => {
+      for (let n = start; n <= end; n++) {
+        const values = Array.from({ length: n }, (_, i) => i);
+        const typed = Float64Array.from(values);
+        for (const minChunkSize of sizes) {
+          for (const targetChunkSize of [0, ...sizes]) {
+            for (const maxChunks of [1, 2, 3, 8, 300]) {
+              for (const balanced of [true, false]) {
+                checkPlans(values, typed, { minChunkSize, targetChunkSize, maxChunks, balanced });
               }
             }
           }
         }
       }
+    });
+  }
+  it('covers seeded larger inputs in both modes', () => {
+    let seed = 3039;
+    const next = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0);
+    for (let trial = 0; trial < 16; trial++) {
+      const n = 10000 + (next() % 90000);
+      const values = Array.from({ length: n }, (_, i) => i);
+      const typed = Float64Array.from(values);
+      for (const balanced of [true, false]) {
+        checkPlans(values, typed, {
+          minChunkSize: sizes[next() % sizes.length],
+          targetChunkSize: next() % 3 ? 0 : sizes[next() % sizes.length],
+          maxChunks: 1 + (next() % 300),
+          balanced,
+        });
+      }
     }
-    expect(bad.slice(0, 5)).toEqual([]);
   });
 });

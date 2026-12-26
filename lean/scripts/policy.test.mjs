@@ -29,6 +29,7 @@ test('workflow paths include proof inputs and exclude unrelated changes', () => 
   const pattern = new RegExp(readFileSync(new URL('./paths.txt', import.meta.url), 'utf8').trim());
   assert.ok(pattern.test('lean/lake/' + path));
   assert.ok(pattern.test('.github/workflows/lean.yml'));
+  assert.ok(pattern.test('parallel/src/strategies/chunk.ts'));
   assert.equal(pattern.test('docs/api/plot.md'), false);
 });
 

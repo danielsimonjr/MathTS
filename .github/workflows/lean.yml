@@ -73,4 +73,9 @@ jobs:
             --proc /proc --dev /dev --tmpfs /tmp --setenv HOME /tmp \
             --ro-bind "$LEAN_SYSROOT" /lean --ro-bind "$(command -v bun)" /bun \
             --ro-bind "$PWD" /work --chdir /work --setenv PATH /lean/bin:/usr/bin \
-            -- /bun lean/tools/check-export.ts
+            -- /bin/sh -ec "/bun lean/tools/check-export.ts && /bun lean/tools/check-chunk-model.ts"
+      - name: Check polynomial certificates against generated challenges
+        run: |
+          node --test lean/scripts/comparator.test.mjs
+          bun test lean/scripts/batch.test.mjs
+          bun lean/scripts/polynomials.mjs
