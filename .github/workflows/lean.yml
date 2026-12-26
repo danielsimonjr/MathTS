@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   mathlib-cost:
-    if: github.event_name == 'workflow_dispatch' && inputs.mathlib_spike
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mathlib_spike)
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -30,7 +30,7 @@ jobs:
         run: |
           set -euo pipefail
           args=()
-          if (( $(df -B1 --output=avail "$RUNNER_TEMP" | tail -1) >= 24*1024*1024*1024 )); then
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]] && (( $(df -B1 --output=avail "$RUNNER_TEMP" | tail -1) >= 24*1024*1024*1024 )); then
             args+=(--full)
           fi
           python3 lean/tools/mathlib-spike/measure.py "${args[@]}"
