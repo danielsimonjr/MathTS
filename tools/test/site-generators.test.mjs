@@ -105,6 +105,12 @@ test('landing shows the public API index counts and one card per indexed surface
     assert.equal(statValue(html, 'Packages'), String(surfaces));
     // One card per indexed surface, matching the API index section headings.
     assert.equal(html.match(/class="cat-card"/g)?.length, surfaces);
+    const page = (key) => readFileSync(join(out, 'functions', key + '.html'), 'utf8');
+    assert.match(page('ast'), /ast\.md#exports">See all AST exports/);
+    assert.doesNotMatch(page('ast'), /oninput="filterFuncs/);
+    assert.match(page('core'), /mathts-core">npm<\/a>/);
+    assert.match(page('algebra'), /algebra\/README\.md">README<\/a>/);
+    assert.match(page('parallel-worker'), /mathts-parallel">npm<\/a>/);
     const { version } = packageIdentity(join(REPO, 'functions', 'package.json'));
     assert.equal(statValue(html, 'functions Version'), `v${version}`);
     assert.doesNotMatch(html, /Tests Passing/, 'the site must not show a test count');
@@ -374,6 +380,57 @@ test('api index lists every package page with an absolute GitHub link from packa
     assert.match(html, /<title>MathTS API Index<\/title>/);
   } finally {
     rmSync(out, { recursive: true, force: true });
+  }
+});
+
+test('API guide summaries render complete paragraphs with links relative to the source guide', () => {
+  const dir = scratch();
+  try {
+    const repoFile = join(dir, 'package.json');
+    writeFileSync(repoFile, JSON.stringify({ repository: 'https://example.test/org/repo' }));
+    const base = 'https://example.test/org/repo/blob/dev';
+    const generate = () => {
+      const result = run(API, [
+        `--out=${join(dir, 'api')}`,
+        `--repo-package=${repoFile}`,
+        '--ref=dev',
+      ]);
+      assert.equal(result.status, 0, result.stderr);
+      return readFileSync(join(dir, 'api', 'index.html'), 'utf8');
+    };
+    const standalone = generate();
+    const summaries = [...standalone.matchAll(/<p class="summary">(.+?)<\/p>/g)].map((m) => m[1]);
+    assert.equal(
+      summaries.length,
+      readdirSync(join(REPO, 'docs/api')).filter(
+        (file) => file.endsWith('.md') && !['README.md', 'API.md'].includes(file)
+      ).length
+    );
+    const prose = summaries.join('\n');
+    assert.doesNotMatch(prose, /\*\*|\]\(|`/);
+    assert.match(prose, /<strong>forward-mode<\/strong>/);
+    assert.match(prose, /<code>DualTensor<\/code>/);
+    assert.ok(prose.includes(`href="${base}/knots/README.md"`));
+    assert.ok(prose.includes(`href="${base}/docs/reference/lean.md"`));
+    assert.ok(prose.includes(`href="${base}/docs/api/functions.md#complete-export-index"`));
+    assert.ok(standalone.includes(`href="${base}/docs/api/API.md"`));
+    assert.doesNotMatch(standalone, /href="\.\.\//);
+    writeFileSync(join(dir, 'index.html'), '');
+    mkdirSync(join(dir, 'functions'));
+    writeFileSync(join(dir, 'functions/assembly.html'), '');
+    writeFileSync(join(dir, 'functions/parallel-worker.html'), '');
+    const site = generate();
+    for (const target of [
+      'index.html',
+      'API.html',
+      'functions/assembly.html',
+      'functions/parallel-worker.html',
+    ]) {
+      assert.ok(site.includes(`href="../${target}"`), target);
+    }
+    assert.doesNotMatch(site, /href="\.\.\/functions\/(?:API|lean)\.html"/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
   }
 });
 
@@ -662,7 +719,16 @@ test('the site publishes only public function pages, category indexes and linked
       const html = readFileSync(join(root, file), 'utf8');
       const name = html.match(/<h1>([^<]+)<\/h1>/)?.[1];
       assert.ok(name, file);
-      const scoped = file.split('/')[0] + '/' + name;
+      const [slug, , page] = file.split('/');
+      const path = html.match(
+        /\/blob\/main\/(docs\/reference\/exports\/[^"]+)">Page source \(Markdown\)<\/a>/
+      )?.[1];
+      assert.ok(path?.startsWith('docs/reference/exports/' + slug + '/'), file);
+      assert.ok(path.endsWith('/' + page.replace(/\.html$/, '.md')), file);
+      const md = readFileSync(join(REPO, path), 'utf8');
+      assert.equal(md.split('\n')[0].trim(), '# ' + name, file);
+      assert.ok(md.includes('import { ' + name + ' } from '), file);
+      const scoped = slug + '/' + name;
       const key = Object.hasOwn(descriptions, scoped) ? scoped : name;
       if (!Object.hasOwn(descriptions, key)) continue; // Embedded help and dependency bundles.
       const text = descriptions[key];

@@ -3,8 +3,8 @@
  * Generate (and CI-check) the public API index: every export a user can import from the
  * public packages, plus the site page that renders the same data.
  *
- *   node tools/generate-public-api-index.mjs            # (re)write docs/api/API.md
- *   node tools/generate-public-api-index.mjs --check    # fail when docs/api/API.md is stale (CI)
+ *   node tools/generate-public-api-index.mjs            # (re)write docs/api/API.md and docs/reference/exports/
+ *   node tools/generate-public-api-index.mjs --check    # fail on stale index or export sources (CI)
  *   node tools/generate-public-api-index.mjs --out=site [--html-only]
  *                                                       # also/only write <out>/API.html (site build)
  *
@@ -27,8 +27,8 @@
  * - `typed<Capital>` namespace aggregates (namespace objects whose members are already
  *   listed as individual exports).
  *
- * The Markdown index links each export to a function page or its package guide.
- * On the site, exports without matching function pages get local detail pages. A name's
+ * The Markdown and HTML indexes link each export to the same reference page.
+ * Exports without matching function pages get dedicated local pages. A name's
  * category, kind and first signature come from the committed inventory
  * (docs/Architecture/function-inventory.json) when it holds the name, otherwise from the
  * runtime value.
@@ -41,9 +41,17 @@ import { basename, dirname, join, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { fileURLToPath } from 'node:url';
 import { DEFAULT_REF, DEFAULT_REPO_FILE, packageLink, repositoryUrl } from './site-config.mjs';
-import { exportPagePath, exportUsage, surfaceSlug } from './site-export-pages.mjs';
+import {
+  exportPagePath,
+  exportSourcePath,
+  exportSources,
+  exportUsage,
+  surfaceSlug,
+} from './site-export-pages.mjs';
 import {
   PLOT_PACKAGE_ROOT_PAGED_CATEGORIES,
+  bucketFunctions,
+  MAX_DIRECT_FILES,
   simplifyType,
 } from './function-pages/generate-function-pages.mjs';
 
@@ -702,7 +710,7 @@ const distinctExports = new Set([
 
 const functionPrefix = '../reference/functions/';
 
-/** Keep the Markdown destination intact while giving each site entry a local detail page. */
+/** Does this export need its own reference instead of an existing function page? */
 function useExportPage(pkgKey, name, href, record) {
   if (!href.startsWith(functionPrefix)) return true;
   const path = href.slice(functionPrefix.length).replace(/^packages\//, '');
@@ -913,6 +921,30 @@ async function loadRowMods(rows, npmNameToKey, wsDirs, apiDir) {
   return mods;
 }
 
+/**
+ * Preserve the original function lookup for the landing generator. Dedicated
+ * export sources live in a separate tree and share their published filenames,
+ * including suffixes for case collisions and reserved names.
+ */
+export function markdownHref(entry) {
+  return entry.detail ? `../${exportSourcePath(entry)}` : entry.href;
+}
+
+/** The AST entry point exposes node factories exclusively. */
+export function astFactoryNote(pkg) {
+  if (pkg.key !== 'ast' || pkg.entryCount || !pkg.excluded.createDiFactories) return '';
+  return `All ${pkg.excluded.createDiFactories} AST exports are factories that take a dependency object and return a node class. This index omits dependency-injection factories.`;
+}
+
+/** Use the same declarations and call patterns in the two API indexes. */
+function entrySummary(entry) {
+  if (!entry.detail) return entry;
+  return {
+    kind: entry.record ? kindOf(entry.record) : entry.kind,
+    summary: exportUsage(entry)[0],
+  };
+}
+
 /** Render the assembled data as the Markdown API index. */
 export function renderMarkdown(data) {
   const { totals, packages, repoUrl, ref } = data;
@@ -926,9 +958,8 @@ export function renderMarkdown(data) {
   lines.push('> subpath. Excluded, each with a counted reason: `create*` DI factories of');
   lines.push('> the factory-injected (mathjs-style) path, exports that only an internal surface');
   lines.push('> exposes, the ESM `default` re-exports, and `typed<Capital>` namespace aggregates');
-  lines.push('> whose members are listed individually. An export links to its per-function page');
-  lines.push('> under docs/reference/functions when one exists, otherwise to the package docs');
-  lines.push('> page.');
+  lines.push('> whose members are listed individually. Each export links to its reference');
+  lines.push('> page under `docs/reference/functions` or `docs/reference/exports`.');
   lines.push('');
   lines.push(
     `Totals: **${totals.entries.toLocaleString('en-US')}** entries across ${totals.packages} indexed surfaces. Excluded: ${totals.createDiFactories.toLocaleString('en-US')} \`create*\` DI factories, ${totals.namespaces} namespace aggregates, ${totals.defaults} \`default\` re-exports.`
@@ -942,6 +973,11 @@ export function renderMarkdown(data) {
       lines.push(pkg.description);
       lines.push('');
     }
+    const factoryNote = astFactoryNote(pkg);
+    if (factoryNote) {
+      lines.push(`${factoryNote} [See all AST exports](${pkg.docPage}#exports).`, '');
+      continue;
+    }
     const methodNote =
       pkg.surface.method === 'doc-page'
         ? `Documented worker surface: the names the row's docs page lists, read against the package namespace. Excluded here: ${pkg.excluded.createDiFactories} \`create*\` DI factories, ${pkg.excluded.namespaces} namespace aggregates, ${pkg.excluded.defaults} \`default\` re-exports.`
@@ -952,8 +988,10 @@ export function renderMarkdown(data) {
       lines.push(`### ${cat.label} (${cat.names.length.toLocaleString('en-US')})`);
       lines.push('');
       for (const n of cat.names) {
-        const sig = n.summary ? ` · \`${n.summary}\`` : '';
-        lines.push(`- [\`${n.name}\`](${n.href}) · ${n.kind}${sig}`);
+        const { kind, summary } = entrySummary(n);
+        // Keep literal values such as package versions on their own pages.
+        const sig = summary && n.detail?.value === undefined ? ` · \`${summary}\`` : '';
+        lines.push(`- [\`${n.name}\`](${markdownHref(n)}) · ${kind}${sig}`);
       }
       lines.push('');
     }
@@ -968,8 +1006,7 @@ export function renderMarkdown(data) {
 
 /** Use the same public declaration and dispatch types as the linked export page. */
 function renderHtmlEntry(n) {
-  const kind = n.detail && n.record ? kindOf(n.record) : n.kind;
-  const summary = n.detail ? exportUsage(n)[0] : n.summary;
+  const { kind, summary } = entrySummary(n);
   return `        <div class="entry-row" data-name="${esc(n.name.toLowerCase())}"><a href="${esc(
     n.htmlHref
   )}" class="entry-name"><code>${esc(n.name)}</code></a><span class="kind kind-${esc(
@@ -986,6 +1023,8 @@ export function renderHtml(data, { themeCss }) {
       const heading = pkg.subpath ? `${pkg.npmName}${pkg.subpath.replace(/^\./, '')}` : pkg.npmName;
       const sectionId = `pkg-${heading.replace(/[^A-Za-z0-9]/g, '-')}`;
       const home = packageLink(pkg.key, pkg.npmName, `${repoUrl}/blob/${ref}`);
+      const factoryNote = astFactoryNote(pkg);
+      const guide = `${repoUrl}/blob/${ref}/docs/api/${pkg.docPage ?? ''}${factoryNote ? '#exports' : ''}`;
       const catBlocks = pkg.categories
         .map(
           (
@@ -998,10 +1037,8 @@ ${cat.names.map(renderHtmlEntry).join('\n')}
         .join('\n\n');
       return `  <section class="pkg" id="${sectionId}">
     <h2>${esc(heading)} <span class="pkg-count">${pkg.entryCount}</span></h2>
-    ${pkg.description ? `<p class="pkg-desc">${esc(pkg.description)}</p>` : ''}
-    <p class="pkg-meta"><a href="functions/${surfaceSlug(pkg)}.html">Browse descriptions</a> · <a href="${esc(home.href)}">${home.label}</a> · <a href="${esc(
-      repoUrl
-    )}/blob/${esc(ref)}/docs/api/${esc(pkg.docPage ?? '')}">docs page</a> · ${
+    ${factoryNote || pkg.description ? `<p class="pkg-desc">${esc(factoryNote || pkg.description)}</p>` : ''}
+    <p class="pkg-meta"><a href="functions/${surfaceSlug(pkg)}.html">${pkg.entryCount ? 'Browse descriptions' : 'About this package'}</a> · <a href="${esc(home.href)}">${home.label}</a> · <a href="${esc(guide)}">${factoryNote ? 'See all AST exports' : 'docs page'}</a> · ${
       pkg.surface.method === 'doc-page' ? 'documented worker surface' : 'runtime root namespace'
     } · excluded: ${pkg.excluded.createDiFactories} create* DI, ${pkg.excluded.namespaces} namespace aggregates, ${pkg.excluded.defaults} default</p>
 ${catBlocks
@@ -1174,7 +1211,8 @@ export async function assembleData(flags) {
   const pageIndex = buildPageIndexMap(pagesRoot, inventory.fallback);
   const data = await buildData({ rows, npmNameToKey, pageIndex, inventory, mods, ref, repoUrl });
 
-  // Attach the site-relative hrefs the HTML renderer needs alongside the md ones.
+  // Resolve the public path once for both indexes. Keep the function-page
+  // lookup in n.href separate from generated exports for the landing generator.
   for (const pkg of data.packages) {
     for (const cat of pkg.categories) {
       for (const n of cat.names) {
@@ -1183,8 +1221,53 @@ export async function assembleData(flags) {
           : n.href.replace(/^\.\.\//, '').replace(/\.md$/, '.html');
       }
     }
+    // Keep the same 25-file limit as category pages, without changing public URLs.
+    const extras = pkg.categories.flatMap((cat) => cat.names).filter((entry) => entry.detail);
+    if (extras.length > MAX_DIRECT_FILES) {
+      const byFile = new Map(extras.map((entry) => [basename(entry.htmlHref), entry]));
+      for (const bucket of bucketFunctions([...byFile.keys()], MAX_DIRECT_FILES)) {
+        for (const file of bucket.names) byFile.get(file).sourceBucket = bucket.dir;
+      }
+    }
   }
   return data;
+}
+
+/**
+ * The API index owns the package-specific sources. Check every file and detect
+ * obsolete exports without removing user files or touching the category tree.
+ */
+export async function syncExportSources(data, docsRoot, check) {
+  const root = join(docsRoot, 'reference', 'exports');
+  const expected = new Map();
+  const problems = [];
+  for (const { path, content } of exportSources(data)) {
+    const file = join(docsRoot, path);
+    const folded = file.toLowerCase();
+    if (expected.has(folded)) throw new Error('Duplicate export page: ' + path);
+    expected.set(folded, file);
+    const wanted = norm(await formatMarkdown(content, file));
+    if (existsSync(file) && norm(readFileSync(file, 'utf8')) === wanted) continue;
+    if (check) problems.push(`missing or stale: ${path}`);
+    else {
+      mkdirSync(dirname(file), { recursive: true });
+      writeFileSync(file, wanted);
+    }
+  }
+  if (existsSync(root)) {
+    for (const file of readdirSync(root, { recursive: true })) {
+      const absolute = join(root, file);
+      if (file.endsWith('.md') && expected.get(absolute.toLowerCase()) !== absolute) {
+        problems.push(`orphan: ${file}`);
+      }
+    }
+  }
+  if (problems.length) {
+    throw new Error(
+      `Export sources need attention. Run bun run docs:api-index and review obsolete files.\n${problems.join('\n')}`
+    );
+  }
+  return expected.size;
 }
 
 async function runMain() {
@@ -1196,11 +1279,13 @@ async function runMain() {
     throw new Error('--check with --out: check mode verifies the committed file only');
   }
   const apiDirName = String(flags['api-dir'] ?? DEFAULT_API_DIR);
-  const mdPath = join(REPO, apiDirName, 'API.md');
+  const mdPath = resolve(REPO, apiDirName, 'API.md');
 
   if (!htmlOnly) {
     const data = await assembleData(flags);
     const md = await formatMarkdown(renderMarkdown(data), mdPath);
+    const count = await syncExportSources(data, resolve(dirname(mdPath), '..'), check);
+    console.log(`api index: ${count} export descriptions ${check ? 'verified' : 'generated'}`);
     if (check) {
       const committed = existsSync(mdPath) ? norm(readFileSync(mdPath, 'utf8')) : '';
       if (committed !== norm(md)) {

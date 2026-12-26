@@ -1,14 +1,20 @@
 # MathTS API Reference
 
-Per-package **markdown** API indexes for all 26 public MathTS packages (maintained in this repo on
-`main`). There is no generated TypeDoc site: `danielsimonjr.com/MathTS` is a searchable
-**functions** landing page (`bun run docs:site`). The published index at `/api/` lists these
-pages and links each one to GitHub. Browse the `docs/api/*.md` files on GitHub or in a clone for
-package-level export lists and usage notes.
+Start with the [public API index](./API.md) to look up an export by package.
+Each listed name links to its description, import and available usage information.
+The [searchable function reference](https://danielsimonjr.com/MathTS/) uses the same
+listings, including the documented worker helpers. The [package guides](https://danielsimonjr.com/MathTS/api/)
+cover installation and package-specific usage.
 
-**Developers start at [`API.md`](./API.md)** — the generated public API index: every export
-reachable from each package's `.` entry, grouped, linked, and kept in sync with the packages by
-CI (`--check`). This README stays the maintainer's package map.
+## Updating the reference
+
+After building the packages, run `bun run docs:api-index` to refresh the index and
+the [package-specific export pages](../reference/exports/). These pages cover constants,
+classes, compatibility wrappers and other exports without a matching
+[function page](../reference/functions/). Descriptions come from package help and the
+[export descriptions](../../tools/function-pages/export-descriptions.json).
+Run `bun run docs:api-index:check` to check for missing or stale sources and
+`bun run docs:site` to build the website.
 
 ## Packages
 

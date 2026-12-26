@@ -19,6 +19,7 @@ import { THEME_CSS } from './site-theme.mjs';
 import { dirname, basename, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DEFAULT_REF, DEFAULT_REPO_FILE, repositoryUrl } from './site-config.mjs';
+import { escapeHtml as esc, renderInline } from './site-function-pages.mjs';
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = Object.fromEntries(
@@ -40,15 +41,21 @@ const API_PATH = relative(REPO, API_DIR).split(sep).join('/');
 const GITHUB_BLOB = `${GITHUB}/blob/${REF}/${API_PATH}`;
 const GITHUB_TREE = `${GITHUB}/tree/${REF}/${API_PATH}`;
 
-const esc = (s) =>
-  String(s)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+/** Summary links are relative to their source guide on GitHub, including same-page fragments. */
+function guideLink(file, href) {
+  if (/^https?:\/\//i.test(href)) return href;
+  if (/^(?:[a-z][a-z0-9+.-]*:|\/)/i.test(href)) return null;
+  // renderInline rewrites local Markdown paths for the static function reference.
+  // Package guides stay in the repository, so restore the Markdown extension.
+  const [path] = href.split(/[?#]/, 1);
+  const source = resolve(API_DIR, path ? path.replace(/\.html$/, '.md') : file);
+  const target = relative(REPO, source).split(sep).join('/');
+  if (target.startsWith('..') || isAbsolute(target) || !existsSync(source)) return null;
+  return `${esc(GITHUB)}/blob/${esc(REF)}/${target}${href.slice(path.length)}`;
+}
 
-/** First paragraph after the level-one heading, one line, at most 240 characters. */
-function summarize(lines) {
+/** Render the complete opening paragraph so a cutoff cannot split a link or a code span. */
+function summarize(file, lines) {
   const out = [];
   for (const line of lines) {
     const t = line.trim();
@@ -62,12 +69,11 @@ function summarize(lines) {
     }
     out.push(t);
   }
-  const text = out.join(' ').replace(/`/g, '');
-  return text.length > 240 ? `${text.slice(0, 237).replace(/\s+\S*$/, '')}…` : text;
+  return renderInline(out.join(' '), (href) => guideLink(file, href));
 }
 
 const pages = readdirSync(API_DIR)
-  .filter((f) => f.endsWith('.md') && f !== 'README.md')
+  .filter((f) => f.endsWith('.md') && f !== 'README.md' && f !== 'API.md')
   .sort();
 if (!pages.length) {
   throw new Error(`api-index: no package pages in ${API_DIR}`);
@@ -94,19 +100,32 @@ const entries = pages.map((file) => {
     listing: existsSync(resolve(OUT, listing)) ? listing : null,
     file,
     title: lines[h1].replace(/^# /, '').trim(),
-    summary: summarize(lines.slice(h1 + 1)),
+    summary: summarize(file, lines.slice(h1 + 1)),
   };
 });
 
 const items = entries
   .map(
     (e) => `  <li class="entry">
-    <a class="title" href="${GITHUB_BLOB}/${esc(e.file)}">${esc(e.title)}</a>
-    <p class="summary">${esc(e.summary)}</p>
-    <span class="file">${esc(API_PATH)}/${esc(e.file)}</span>${e.listing ? ` · <a href="${esc(e.listing)}">Browse descriptions</a>` : ''}
+    <a class="title" href="${esc(GITHUB_BLOB)}/${esc(e.file)}">${esc(e.title)}</a>
+    <p class="summary">${e.summary}</p>
+    <span class="file">${esc(API_PATH)}/${esc(e.file)}</span>${e.listing ? ` · <a href="${esc(e.listing)}">${e.file === 'ast.md' ? 'About this package' : 'Browse descriptions'}</a>` : ''}
   </li>`
   )
   .join('\n');
+
+// docs:site builds the landing page before this directory and API.html afterwards.
+const inSite = existsSync(resolve(OUT, '../index.html'));
+const nav = [
+  inSite && '<a href="../index.html">MathTS Reference</a>',
+  (inSite || existsSync(resolve(OUT, '../API.html'))) &&
+    '<a href="../API.html">Public API index</a>',
+  existsSync(join(API_DIR, 'API.md')) &&
+    `<a href="${esc(GITHUB_BLOB)}/API.md">API index on GitHub</a>`,
+  `<a href="${esc(GITHUB)}/blob/${esc(REF)}/docs/getting-started.md">Getting started</a>`,
+]
+  .filter(Boolean)
+  .join(' · ');
 
 const html = `<!DOCTYPE html>
 <html lang="en">
@@ -117,7 +136,7 @@ const html = `<!DOCTYPE html>
 <meta name="description" content="Index of the per-package API reference for MathTS.">
 <style>
 ${THEME_CSS}
-.container { max-width: 960px; margin: 0 auto; padding: 2rem 16px; }
+.container { max-width: 960px; margin: 0 auto; padding: 2rem 16px; overflow-wrap: anywhere; }
 h1 { font-size: 1.75rem; font-weight: 600; }
 a { color: var(--accent); }
 .nav { font-size: 0.9rem; margin-top: 0.5rem; }
@@ -132,15 +151,15 @@ ul { list-style: none; }
 <body>
 <div class="container">
 <header>
-  <h1>MathTS API Index</h1>
-  <p class="nav"><a href="../API.html">MathTS API index</a> · <a href="${GITHUB}/blob/${REF}/docs/getting-started.md">Getting started</a></p>
-  <p class="intro">Per-package API reference for the public MathTS packages. Each entry opens the page in the repository, where the export lists and usage notes are kept.</p>
+  <h1>MathTS package guides</h1>
+  <nav class="nav" aria-label="Reference">${nav}</nav>
+  <p class="intro">Open a guide on GitHub for installation instructions, export lists and usage notes.</p>
 </header>
 <ul>
 ${items}
 </ul>
 <footer>
-  <p>Generated from <a href="${GITHUB_TREE}">${esc(API_PATH)}</a> · ${entries.length} packages</p>
+  <p>Generated from <a href="${esc(GITHUB_TREE)}">${esc(API_PATH)}</a> · ${entries.length} guides</p>
 </footer>
 </div>
 </body>
@@ -150,5 +169,5 @@ ${items}
 mkdirSync(OUT, { recursive: true });
 writeFileSync(join(OUT, 'index.html'), html);
 console.log(
-  `api index: ${entries.length} packages (${basename(API_DIR)}/) → ${join(OUT, 'index.html')}`
+  `api index: ${entries.length} guides (${basename(API_DIR)}/) → ${join(OUT, 'index.html')}`
 );
