@@ -603,6 +603,13 @@ test('a package page lists one card per API index entry and links its reference 
     assert.match(detail('core', 'Complex'), /new Complex\(re: number, im\?: number\)/);
     assert.match(detail('core', 'ObjectWrappingMap'), /plain object/);
 
+    assert.match(detail('compat', 'factory'), /factory\(name, dependencies, create, meta\?\)/);
+    assert.doesNotMatch(detail('compat', 'FunctionNode'), /evaluate\(scope/);
+    assert.match(detail('compat', 'transpose'), /transpose\(x\)/);
+    assert.match(detail('compat', 'dot'), /dot\(Array, Array\)/);
+    assert.doesNotMatch(detail('compat', 'config'), /config\(options\)/);
+    assert.match(detail('compat', 'config'), /config\(\)/);
+
     // No create* DI factory name in any package page (the audit examples at least).
     const banned = ['createAbs', 'createSin', 'createPow', 'createTranspose', 'createConstantNode'];
     const allPages = readdirSync(join(out, 'functions'));

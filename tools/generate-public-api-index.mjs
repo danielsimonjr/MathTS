@@ -679,7 +679,15 @@ export function exportRecord(pkgKey, records, fallback) {
 // These packages implement a separate API even when an identically named
 // function has a reference page elsewhere (e.g. an in-place WASM transform,
 // a tensor reduction, or a chart that renders a histogram).
-const separateApis = new Set(['assembly', 'autograd', 'parallel', 'plot', 'tensor', 'workbook']);
+const separateApis = new Set([
+  'assembly',
+  'autograd',
+  'compat',
+  'parallel',
+  'plot',
+  'tensor',
+  'workbook',
+]);
 const distinctExports = new Set([
   'compat/all',
   'compat/compile',
@@ -791,6 +799,21 @@ async function buildData({ rows, npmNameToKey, pageIndex, inventory, mods, ref, 
       if (declaration?.kind === 'constant' && typeof value === 'function') {
         declaration = { ...declaration, kind: 'function' };
       }
+      const detail = useExportPage(pkgKey, name, href, declaration)
+        ? exportDetail(pkgKey, name, value)
+        : undefined;
+      // Compatibility wrappers can have different arity, types and indexing
+      // rules from the native functions. Read help from the same built entry.
+      if (detail && pkgKey === 'compat' && href.startsWith(functionPrefix)) {
+        const doc = entry.docs?.[name];
+        if (doc?.description) {
+          const text = Array.isArray(doc.description) ? doc.description.join(' ') : doc.description;
+          detail.description = text.replaceAll('`', '').replace(/\s+/g, ' ').trim();
+          detail.calls = (doc.syntax ?? [])
+            .map((s) => s.replace(/^x=/, ''))
+            .filter((s) => s.startsWith(name + '('));
+        }
+      }
       if (!byCategory.has(category)) byCategory.set(category, []);
       byCategory.get(category).push({
         name,
@@ -798,9 +821,7 @@ async function buildData({ rows, npmNameToKey, pageIndex, inventory, mods, ref, 
         summary,
         href,
         record: declaration,
-        ...(useExportPage(pkgKey, name, href, declaration)
-          ? { detail: exportDetail(pkgKey, name, value) }
-          : {}),
+        detail,
       });
     }
     const categories = [...byCategory.entries()]

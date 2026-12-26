@@ -27,6 +27,7 @@ export function exportPagePath(pkg, name) {
 /** Compact usage for declarations whose type expansion exceeds the inventory limit. */
 const compactUsage = {
   chain: 'chain(value)',
+  factory: 'factory(name, dependencies, create, meta?)',
   ImmutableDenseMatrix: 'new ImmutableDenseMatrix(data?, datatype?)',
   importFactory:
     'importFactory(typed, load, math, importedFactories, instantiateFactory?, includeFactoryContext?)',
@@ -47,9 +48,26 @@ const abstractClasses = new Set([
   'QMCEngine',
 ]);
 
+// A constructor's expanded result can contain methods and nested functions.
+// Only trim after the outer parameter list, and skip clipped parameter types.
+function constructorParameters(signature) {
+  let depth = 0;
+  for (let i = signature.indexOf('('); i >= 0 && i < signature.length; i++) {
+    if (signature[i] === '(') depth++;
+    if (signature[i] === ')' && --depth === 0) return signature.slice(4, i + 1);
+  }
+  return '';
+}
+
 /** Keep constructors readable even when TypeScript expands their entire return object. */
 export function exportUsage(entry) {
   const { name, record, detail } = entry;
+  if (record?.package === 'compat' && name === 'config') return ['config()'];
+  if (record?.package === 'compat' && name === 'sparse')
+    return ['sparse()', 'sparse(data)', 'sparse(data, datatype)'];
+  if (record?.package === 'compat' && name === 'subset')
+    return ['subset(value, index)', 'subset(value, index, replacement)'];
+  if (detail.calls?.length) return detail.calls;
   if (detail.usage) return [detail.usage];
   if (record?.kind === 'class') {
     if (abstractClasses.has(name) || (name === 'Matrix' && record.package === 'matrix')) return [];
@@ -66,8 +84,8 @@ export function exportUsage(entry) {
       : [];
   for (const raw of record?.signatures ?? []) {
     const constructor = raw.startsWith('new ');
-    const signature = simplifyType(constructor ? raw.slice(4).replace(/\): .*/, ')') : raw);
-    if (signature.endsWith('...') || signature.includes('<...>')) continue;
+    const signature = simplifyType(constructor ? constructorParameters(raw) : raw);
+    if (!signature || signature.endsWith('...') || signature.includes('<...>')) continue;
     const line = (constructor ? 'new ' : '') + name + signature;
     if (!calls.includes(line)) calls.push(line);
   }
@@ -81,7 +99,7 @@ function describe(pkg, entry, descriptions) {
     return `Pass this dependency bundle to create() to include ${product} in a custom math instance.`;
   }
   const key = surfaceSlug(pkg) + '/' + name;
-  const description = descriptions[key] ?? descriptions[name];
+  const description = descriptions[key] ?? detail.description ?? descriptions[name];
   if (typeof description !== 'string' || !description.trim())
     throw new Error(`Missing export description: ${key}`);
   return description;
@@ -117,6 +135,9 @@ export function renderExportPages(outDir, data, cards) {
           ? `<a href="${relative(links.get(key))}"><code>${esc(key)}</code></a>`
           : `<code>${esc(key)}</code>`;
       const members = detail.keys?.map(renderMember).join(', ');
+      const dispatch =
+        detail.calls?.length &&
+        detail.dispatch?.map((pattern) => name + '(' + pattern.split(',').join(', ') + ')');
       const product = detail.keys && name.slice(0, -'Dependencies'.length);
       const html = `<!DOCTYPE html>
 <html lang="en">
@@ -138,6 +159,7 @@ ${FUNCTION_PAGE_CSS}
 <h2 id="import">Import</h2>
 ${code(statement)}
 ${lines.length ? '<h2 id="usage">' + (detail.value !== undefined ? 'Value' : 'Usage') + '</h2>\n' + code(lines.join('\n')) : ''}
+${dispatch ? '<h2 id="types">Registered argument types</h2>\n' + code(dispatch.join('\n')) : ''}
 ${members ? '<h2 id="dependencies">Bundle contents</h2>\n<p>' + members + '</p>' : ''}
 ${product && links.has(product) ? '<p>See the reference for ' + renderMember(product) + '.</p>' : ''}
 <h2 id="reference">Reference</h2>
