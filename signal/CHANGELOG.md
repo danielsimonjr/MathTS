@@ -1,5 +1,22 @@
 # @danielsimonjr/mathts-signal
 
+## 0.3.1
+
+### Patch Changes
+
+- ee84e28: Install signal processing independently of the functions package. Existing functions exports and the signal package’s parallel FFT aliases are preserved.
+- Updated dependencies [ee84e28]
+- Updated dependencies [cf03d7a]
+- Updated dependencies [cf03d7a]
+- Updated dependencies [ee84e28]
+- Updated dependencies [cb88b95]
+- Updated dependencies [ee84e28]
+  - @danielsimonjr/mathts-core@0.33.2
+  - @danielsimonjr/mathts-matrix@0.16.2
+  - @danielsimonjr/mathts-parallel@0.14.2
+  - @danielsimonjr/mathts-statistics@0.9.0
+  - @danielsimonjr/mathts-gpu@0.5.2
+
 ## 0.3.0
 
 ### Minor Changes

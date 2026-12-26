@@ -1,5 +1,41 @@
 # @danielsimonjr/mathts-functions
 
+## 0.93.0
+
+### Minor Changes
+
+- 0513456: Add explicit camera, detection, classification and generation adapters for normalized images.
+- 0513456: Estimate finite-time Lyapunov exponents for differentiable real scalar maps with an optional burn-in.
+
+### Patch Changes
+
+- ee84e28: Share the boxed matrix guard through core and move matrix factories into the matrix package. Existing functions and compat imports continue to work.
+- ee84e28: Install signal processing independently of the functions package. Existing functions exports and the signal package’s parallel FFT aliases are preserved.
+- ee84e28: Import native statistics kernels from `@danielsimonjr/mathts-statistics` by dropping the former `/kernels` suffix. The root also exports `RankedMin` and `RankedMax`. Sampling factories now live in statistics, with configuration and optional acceleration supplied by functions.
+- 245220b: Install image processing independently with `@danielsimonjr/mathts-image`. Existing imports from `@danielsimonjr/mathts-functions` continue to work.
+- ee84e28: Move conversion factories to the units package while retaining the functions and compat signatures.
+- ee84e28: Move implicit dispatch and WebGL2 fallback into the GPU package. Keep deterministic mode controlled by each caller.
+- dff26e9: Keep interval arithmetic enclosing the true result when an endpoint overflows, and round the radius of `CenteredInterval.fromInterval` up.
+- c76e912: Use the signal workspace directly for transforms, filters, spectral analysis and wavelets. Existing functions imports and FFT behavior are unchanged.
+- Updated dependencies [0513456]
+- Updated dependencies [ee84e28]
+- Updated dependencies [cf03d7a]
+- Updated dependencies [ee84e28]
+- Updated dependencies [cf03d7a]
+- Updated dependencies [ee84e28]
+- Updated dependencies [245220b]
+- Updated dependencies [cb88b95]
+- Updated dependencies [ee84e28]
+- Updated dependencies [ee84e28]
+  - @danielsimonjr/mathts-image@0.2.0
+  - @danielsimonjr/mathts-core@0.33.2
+  - @danielsimonjr/mathts-matrix@0.16.2
+  - @danielsimonjr/mathts-parallel@0.14.2
+  - @danielsimonjr/mathts-signal@0.3.1
+  - @danielsimonjr/mathts-statistics@0.9.0
+  - @danielsimonjr/mathts-units@0.10.1
+  - @danielsimonjr/mathts-gpu@0.5.2
+
 ## 0.92.2
 
 ### Patch Changes

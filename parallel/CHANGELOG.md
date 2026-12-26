@@ -1,5 +1,15 @@
 # @danielsimonjr/mathts-parallel
 
+## 0.14.2
+
+### Patch Changes
+
+- cf03d7a: Never plan more chunks than elements, and round a fractional `minChunkSize` up, so no chunk is empty and every index is an integer.
+- Updated dependencies [ee84e28]
+- Updated dependencies [cf03d7a]
+- Updated dependencies [cb88b95]
+  - @danielsimonjr/mathts-core@0.33.2
+
 ## 0.14.1
 
 ### Patch Changes

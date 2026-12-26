@@ -1,5 +1,15 @@
 # @danielsimonjr/mathts-units
 
+## 0.10.1
+
+### Patch Changes
+
+- ee84e28: Move conversion factories to the units package while retaining the functions and compat signatures.
+- Updated dependencies [ee84e28]
+- Updated dependencies [cf03d7a]
+- Updated dependencies [cb88b95]
+  - @danielsimonjr/mathts-core@0.33.2
+
 ## 0.10.0
 
 ### Minor Changes

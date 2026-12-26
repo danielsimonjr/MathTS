@@ -1,5 +1,19 @@
 # @danielsimonjr/mathts-matrix
 
+## 0.16.2
+
+### Patch Changes
+
+- ee84e28: Share the boxed matrix guard through core and move matrix factories into the matrix package. Existing functions and compat imports continue to work.
+- Updated dependencies [ee84e28]
+- Updated dependencies [cf03d7a]
+- Updated dependencies [cf03d7a]
+- Updated dependencies [cb88b95]
+- Updated dependencies [ee84e28]
+  - @danielsimonjr/mathts-core@0.33.2
+  - @danielsimonjr/mathts-parallel@0.14.2
+  - @danielsimonjr/mathts-gpu@0.5.2
+
 ## 0.16.1
 
 ### Patch Changes

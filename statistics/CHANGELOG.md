@@ -1,5 +1,21 @@
 # @danielsimonjr/mathts-statistics
 
+## 0.9.0
+
+### Minor Changes
+
+- ee84e28: Import native statistics kernels from `@danielsimonjr/mathts-statistics` by dropping the former `/kernels` suffix. The root also exports `RankedMin` and `RankedMax`. Sampling factories now live in statistics, with configuration and optional acceleration supplied by functions.
+
+### Patch Changes
+
+- Updated dependencies [ee84e28]
+- Updated dependencies [cf03d7a]
+- Updated dependencies [cf03d7a]
+- Updated dependencies [cb88b95]
+  - @danielsimonjr/mathts-core@0.33.2
+  - @danielsimonjr/mathts-matrix@0.16.2
+  - @danielsimonjr/mathts-parallel@0.14.2
+
 ## 0.8.1
 
 ### Patch Changes
