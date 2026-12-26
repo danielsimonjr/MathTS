@@ -133,6 +133,24 @@ commit upstream JSON automatically. Review the statement, dependencies,
 axioms, attribution and licensing first. A result remains unchecked until
 independent replay.
 
+#### Hosted build and display limits
+
+The [first hosted trial](https://github.com/danielsimonjr/MathTS/actions/runs/51982020408)
+downloaded the selected cache in 91.117 seconds and unpacked it in 17.095
+seconds. The proof target built in 547.853 seconds. The scratch tree
+occupied 7,809,011,712 bytes. Full extraction then exceeded the 2 MiB
+output limit. No JSON proof was accepted in that run.
+
+The retry uses a theorem-only display mode for the selected proof. Its
+axiom checks and size limit are identical. It retains binder identities,
+explicit arguments and the positions and printed types of implicit
+arguments. Applications inside implicit arguments become unsupported
+nodes containing pretty-printed text. The result uses compact JSON.
+This loses details of instance construction, so it is unsuitable for
+translation or verification. The regular extractor remains unchanged
+for definitions and for strict, full theorem output. After extraction,
+compare the display in all three formats against the English catalogue.
+
 #### Local measurement and decision
 
 A fresh trial with 17 GB of scratch headroom stopped after 82.196 s. The

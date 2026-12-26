@@ -133,13 +133,16 @@ def compare(root, proof=None, show=None):
         cue = "biproduct"
         present = bool(re.search(r"\b" + cue + r"\b", rendered["proof"]["statement"], re.I))
         print("R0338 English cue in compiled view:", present)
-        print("R0338 compiler rendering", json.dumps(rendered["proof"]))
+        print("R0338 rendered characters:", len(rendered["proof"]["statement"]))
+        print("R0338 hypothesis IDs:", rendered["proof"]["hypotheses"])
+        if show == 338:
+            print("R0338 compiler rendering", json.dumps(rendered["proof"]))
     print(f"Checked {len(reviewed)} source projections in three formats against {len(matched)} English records.")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--proof", type=Path, help="Optional strict R0338 extraction")
+    parser.add_argument("--proof", type=Path, help="Optional strict display extraction of R0338")
     parser.add_argument("--show", type=int, help="Inspect one pair locally by result number")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as directory:

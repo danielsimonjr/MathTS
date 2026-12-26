@@ -90,8 +90,10 @@ def run(root, output, full):
                 isolated(root, ["lake", "build", "Check.R0338"], 1800)
             with measure("extractProof"):
                 raw = isolated(root, ["lake", "env", "lean", "--run", "/job/Extract.lean",
-                                      MODULE, PROOF, "strict", "no", ""], 300)
+                                      MODULE, PROOF, "display", "no", ""], 300)
                 verify(output, "proof", raw)
+                metrics["proofBytes"] = len(raw)
+                print("Validated display bytes", len(raw), flush=True)
         metrics["complete"] = True
     finally:
         metrics["elapsedSeconds"] = round(time.monotonic() - started, 3)
