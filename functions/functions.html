@@ -55,7 +55,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
 <div class="container">
 <header>
   <div class="breadcrumb"><a href="../index.html">MathTS Reference</a> &rsaquo; @danielsimonjr/mathts-functions</div>
-  <h1><span>@danielsimonjr/mathts-functions</span> (6917)</h1>
+  <h1><span>@danielsimonjr/mathts-functions</span> (6919)</h1>
   <p><a href="../API.html">Public API index</a> · <a href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/functions.md">Package guide</a></p>
   <p class="cat-desc">Mathematical functions with typed dispatch</p>
 </header>
@@ -1066,7 +1066,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
     <div class="example">cholesky(input: DecompositionMatrixInput, options?: 'lower' | { lower?: true; upper?: false; checkFinite?: boolean; }): CholeskyResult</div>
   </div>
 </div>
-<h2 class="cat-heading" id="cat-cas">cas <span class="cat-count">443</span></h2>
+<h2 class="cat-heading" id="cat-cas">cas <span class="cat-count">445</span></h2>
 <div class="func-card" id="addSides" data-name="addsides">
   <div class="func-name"><a href="../reference/functions/functions/cas/a-1/addSides.html">addSides</a></div>
   <div class="func-desc">Add to both sides of an equation or inequality.</div>
@@ -2507,6 +2507,14 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
     <div class="example">gt(a: unknown, b: unknown): unknown</div>
   </div>
 </div>
+<div class="func-card" id="hamiltonianVectorField" data-name="hamiltonianvectorfield">
+  <div class="func-name"><a href="../reference/functions/functions/cas/g-h/hamiltonianVectorField.html">hamiltonianVectorField</a></div>
+  <div class="func-desc">Derive the rates of change of positions and momenta from a Hamiltonian.</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">hamiltonianVectorField(hamiltonian: SymInput, coordinates: readonly string[], momenta: readonly string[]): string[]</div>
+  </div>
+</div>
 <div class="func-card" id="HankelTransform" data-name="hankeltransform">
   <div class="func-name"><a href="../reference/functions/functions/cas/g-h/HankelTransform.html">HankelTransform</a></div>
   <div class="func-desc">The Hankel transform of an expression.</div>
@@ -3393,6 +3401,14 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">piecewise(conditions: string[], values: string[]): (scope: Record&lt;string, f64&gt;) =&gt; f64</div>
+  </div>
+</div>
+<div class="func-card" id="poissonBracket" data-name="poissonbracket">
+  <div class="func-name"><a href="../reference/functions/functions/cas/p-q/poissonBracket.html">poissonBracket</a></div>
+  <div class="func-desc">Compute the canonical Poisson bracket of two expressions in paired position and momentum variables.</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">poissonBracket(f: SymInput, g: SymInput, coordinates: readonly string[], momenta: readonly string[]): string</div>
   </div>
 </div>
 <div class="func-card" id="poles" data-name="poles">
