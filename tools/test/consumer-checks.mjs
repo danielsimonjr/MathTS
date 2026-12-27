@@ -30,14 +30,13 @@ export function isBuiltin(specifier) {
 /**
  * ESM `import()` and CJS `require()` of each entry point, in a fresh Node process per mode.
  * An entry in `requireExempt` must fail `require()` with ERR_REQUIRE_ASYNC_MODULE and no other
- * code; an entry in `workerScripts` is skipped (loading it registers a pool worker).
+ * code.
  * @param {string} consumer consumer project folder
  * @param {string[]} specifiers JavaScript entry points
- * @param {{ requireExempt: Record<string,string>, workerScripts: Record<string,string> }} policy
+ * @param {{ requireExempt: Record<string,string> }} policy
  * @returns {string[]} problems
  */
 export function loadProblems(consumer, specifiers, policy) {
-  const specs = specifiers.filter((s) => !(s in policy.workerScripts));
   const outFile = join(consumer, '.load-problems.json');
   const script = [
     'import { writeFileSync } from "node:fs";',
@@ -57,7 +56,7 @@ export function loadProblems(consumer, specifiers, policy) {
   try {
     execFileSync(
       process.execPath,
-      ['--input-type=module', '-e', script, JSON.stringify(specs), outFile],
+      ['--input-type=module', '-e', script, JSON.stringify(specifiers), outFile],
       { cwd: consumer, stdio: 'inherit' }
     );
     rows = JSON.parse(readFileSync(outFile, 'utf8'));
@@ -68,11 +67,16 @@ export function loadProblems(consumer, specifiers, policy) {
   for (const [spec, mode, code, message] of rows) {
     if (mode === 'require' && spec in policy.requireExempt) {
       if (code !== 'ERR_REQUIRE_ASYNC_MODULE') {
-        problems.push(`require('${spec}') is exempt only for ERR_REQUIRE_ASYNC_MODULE, got ${code ?? 'success'}`);
+        problems.push(
+          `require('${spec}') is exempt only for ERR_REQUIRE_ASYNC_MODULE, got ${code ?? 'success'}`
+        );
       }
       continue;
     }
-    if (code !== null) problems.push(`${mode === 'import' ? 'import()' : 'require()'} of '${spec}' failed: ${code} ${message}`);
+    if (code !== null)
+      problems.push(
+        `${mode === 'import' ? 'import()' : 'require()'} of '${spec}' failed: ${code} ${message}`
+      );
   }
   return problems;
 }
@@ -146,7 +150,10 @@ export function minifiedBundleSize(consumer, importLine, { platform = 'node', ou
   mkdirSync(dir, { recursive: true });
   const entry = join(dir, `size-${Math.abs(hash(importLine))}.mjs`);
   const outfile = entry.replace(/\.mjs$/, '.out.js');
-  writeFileSync(entry, `${importLine}\nglobalThis.__keep = [${bindingsOf(importLine).join(', ')}];\n`);
+  writeFileSync(
+    entry,
+    `${importLine}\nglobalThis.__keep = [${bindingsOf(importLine).join(', ')}];\n`
+  );
   const driver = join(dir, 'size.mjs');
   writeFileSync(
     driver,
@@ -156,7 +163,10 @@ export function minifiedBundleSize(consumer, importLine, { platform = 'node', ou
       'buildSync({ entryPoints: [entry], bundle: true, minify: true, format: "esm", platform, outfile, logLevel: "silent" });',
     ].join('\n')
   );
-  execFileSync(process.execPath, [driver, entry, outfile, platform], { cwd: consumer, stdio: 'pipe' });
+  execFileSync(process.execPath, [driver, entry, outfile, platform], {
+    cwd: consumer,
+    stdio: 'pipe',
+  });
   return statSync(outfile).size;
 }
 
@@ -174,7 +184,13 @@ function hash(text) {
  */
 function bindingsOf(importLine) {
   const named = importLine.match(/import\s*\{([^}]+)\}\s*from/);
-  if (named) return named[1].split(',').map((p) => p.trim().split(/\s+as\s+/i).pop());
+  if (named)
+    return named[1].split(',').map((p) =>
+      p
+        .trim()
+        .split(/\s+as\s+/i)
+        .pop()
+    );
   const ns = importLine.match(/import\s+\*\s+as\s+(\w+)/);
   return ns ? [ns[1]] : [];
 }

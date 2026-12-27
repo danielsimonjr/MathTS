@@ -782,8 +782,6 @@
   "nothing": "Sentinel that removes an entry from a constructed list or the result of a sequence replacement.",
   "nuclearMagneton": "Unit of nuclear magnetic moment in joules per tesla, defined using the proton mass.",
   "numericJacobian": "Estimates the Jacobian of a vector-valued function at a point using central differences in each coordinate.",
-  "parallel-worker/initializePool": "Start the shared pool of math workers with the supplied configuration and return a promise for the pool.",
-  "parallel-worker/terminatePool": "Shut down the shared math worker pool. Pass true to force termination.",
   "parallel/bitAnd": "Apply bitwise AND to corresponding elements of two Int32Array inputs in chunks.",
   "parallel/bitNot": "Invert the bits of each signed 32-bit integer in the input, processing the array in chunks.",
   "parallel/bitOr": "Apply bitwise OR to corresponding elements of two Int32Array inputs in chunks.",

@@ -8,14 +8,8 @@
  *   node tools/generate-public-api-index.mjs --out=site [--html-only]
  *                                                       # also/only write <out>/API.html (site build)
  *
- * The index covers the public workspace packages in docs/api/README.md and the
- * documented worker-pool subpath of parallel. Each surface's export list is the runtime namespace
- * of its built entry:
- *
- * - a package row imports the `.` entry;
- * - a subpath row imports the subpath entry; when that entry cannot run on the host (the
- *   `./worker` bundle runs only as a worker script), the row falls back to the names its
- *   docs page documents, intersected with the base package's `.` namespace.
+ * Each row in docs/api/README.md lists a package or public subpath. Index only
+ * the runtime exports of that built entry. A missing entry is a build error.
  *
  * Excluded from the index, each with a counted reason:
  *
@@ -95,7 +89,7 @@ export const CREATE_FACTORY_KEEP = {
     'createWASMBackend',
   ],
   parallel: [
-    // User-facing zero-copy helpers (documented in docs/api/parallel-workerpool.md).
+    // User-facing zero-copy helpers (documented in docs/api/parallel.md).
     'createSharedBuffer',
     'createSharedFloat64Array',
   ],
@@ -254,18 +248,6 @@ export function collectEntry(pkgKey, mod) {
   }
   names.sort((a, b) => a.name.localeCompare(b.name));
   return { names, excluded };
-}
-
-/** The documented export names of a subpath docs page (its `## Exports` section). */
-export function docPageFallbackNames(docText) {
-  const idx = docText.indexOf('## Exports');
-  const section = idx === -1 ? '' : docText.slice(idx);
-  const names = new Set();
-  for (const line of section.split('\n')) {
-    if (line.startsWith('#')) continue;
-    for (const m of line.matchAll(/`([A-Za-z_$][\w$]*)`/g)) names.add(m[1]);
-  }
-  return [...names].sort((a, b) => a.localeCompare(b));
 }
 
 /**
@@ -622,7 +604,7 @@ function loadInventory(inventoryPath) {
  * `__PKG_VERSION__` define does not exist. The build must have run first.
  *
  * @param {string} base npm package name
- * @param {string|null} subpath exports key (`./worker`), or null for the root entry
+ * @param {string|null} subpath exports key (`./render`), or null for the root entry
  * @param {string[]} wsDirs workspace directories (from root package.json workspaces)
  * @returns {string} absolute file path
  */
@@ -792,7 +774,7 @@ async function buildData({ rows, npmNameToKey, pageIndex, inventory, mods, ref, 
   const packages = [];
   for (let i = 0; i < rows.length; i++) {
     const row = rows[i];
-    const { entry, method, names, excluded } = mods.get(i);
+    const { entry, names, excluded } = mods.get(i);
     const pkgKey = npmNameToKey.get(row.base);
     const byCategory = new Map();
     for (const { name } of names) {
@@ -861,8 +843,7 @@ async function buildData({ rows, npmNameToKey, pageIndex, inventory, mods, ref, 
       description: row.description,
       docPage: row.docPage,
       surface: {
-        method,
-        specifier: method === 'doc-page' ? row.base : row.base + (row.subpath?.slice(1) ?? ''),
+        specifier: row.base + (row.subpath?.slice(1) ?? ''),
       },
       entryCount: categories.reduce((s, c) => s + c.names.length, 0),
       excluded,
@@ -877,63 +858,6 @@ async function buildData({ rows, npmNameToKey, pageIndex, inventory, mods, ref, 
     defaults: packages.reduce((s, p) => s + p.excluded.defaults, 0),
   };
   return { totals, packages, ref, repoUrl };
-}
-
-/** Import every resolved row and collect its raw indexable names. */
-async function loadRowMods(rows, npmNameToKey, wsDirs, apiDir) {
-  const mods = new Map();
-  for (let i = 0; i < rows.length; i++) {
-    const row = rows[i];
-    const mods_i = { entry: null, method: 'import', names: null, excluded: null };
-    if (!row.subpath) {
-      mods_i.entry = await import(pathToFileURL(builtEntryFile(row.base, null, wsDirs)).href);
-    } else {
-      // The exports key keeps its own leading '/': strip only its dot.
-      try {
-        const file = builtEntryFile(row.base, row.subpath, wsDirs);
-        const imported = await import(pathToFileURL(file).href);
-        if (Object.keys(imported).length === 0 && row.docPage) {
-          // Some runtimes load a subpath bundle they cannot run (the worker script)
-          // without error but expose nothing: treat that like the import failure below.
-          throw new Error('imported without exports');
-        }
-        mods_i.entry = imported;
-      } catch (err) {
-        // A subpath bundle the host cannot run (the worker script): the names its docs
-        // page documents, intersected with the base package's built `.` namespace.
-        if (!row.docPage) {
-          throw new Error(
-            `api index: cannot import ${row.subpath} of ${row.base} and the row names no docs page for a fallback` +
-              ` (${String(err?.message ?? err)})`
-          );
-        }
-        const docText = readFileSync(join(apiDir, row.docPage), 'utf8');
-        const base = await import(pathToFileURL(builtEntryFile(row.base, null, wsDirs)).href);
-        const baseKeys = new Set(Object.keys(base));
-        // The docs page is the authority for the documented subpath surface. Names that
-        // run in the base root namespace get their runtime value; the rest (documented
-        // subpath-only names) are indexed with the `export` kind and no signature.
-        const plain = docPageFallbackNames(docText);
-        const missing = plain.filter((n) => !baseKeys.has(n));
-        if (missing.length) {
-          console.warn(
-            `api index: ${missing.length} documented ${row.docPage} name(s) are not on the base package namespace: ${missing.join(', ')}`
-          );
-        }
-        mods_i.names = plain.map((n) => ({ name: n, kind: undefined }));
-        mods_i.entry = Object.fromEntries(plain.map((n) => [n, base[n]]));
-        mods_i.method = 'doc-page';
-        mods_i.excluded = { createDiFactories: 0, defaults: 0, namespaces: 0 };
-      }
-    }
-    if (mods_i.method === 'import') {
-      const collected = collectEntry(npmNameToKey.get(row.base), mods_i.entry);
-      mods_i.names = collected.names;
-      mods_i.excluded = collected.excluded;
-    }
-    mods.set(i, mods_i);
-  }
-  return mods;
 }
 
 /**
@@ -968,9 +892,8 @@ export function renderMarkdown(data) {
   lines.push('');
   lines.push('> **Generated** — do not edit by hand. `bun run docs:api-index` regenerates this');
   lines.push('> file and `node tools/generate-public-api-index.mjs --check` fails CI on drift.');
-  lines.push('> Every export reachable from the `.` entry point of each public package that');
-  lines.push('> [docs/api/README.md](./README.md) lists is here, with the documented worker-pool');
-  lines.push('> subpath. Excluded, each with a counted reason: `create*` DI factories of');
+  lines.push('> This index covers the runtime exports of the public entry points listed in');
+  lines.push('> [docs/api/README.md](./README.md). It excludes `create*` DI factories of');
   lines.push('> the factory-injected (mathjs-style) path, exports that only an internal surface');
   lines.push('> exposes, the ESM `default` re-exports, and `typed<Capital>` namespace aggregates');
   lines.push('> whose members are listed individually. Each export links to its reference');
@@ -993,11 +916,10 @@ export function renderMarkdown(data) {
       lines.push(`${factoryNote} [See all AST exports](${pkg.docPage}#exports).`, '');
       continue;
     }
-    const methodNote =
-      pkg.surface.method === 'doc-page'
-        ? `Documented worker surface: the names the row's docs page lists, read against the package namespace. Excluded here: ${pkg.excluded.createDiFactories} \`create*\` DI factories, ${pkg.excluded.namespaces} namespace aggregates, ${pkg.excluded.defaults} \`default\` re-exports.`
-        : `Root exports: ${pkg.entryCount.toLocaleString('en-US')}. Excluded here: ${pkg.excluded.createDiFactories} \`create*\` DI factories, ${pkg.excluded.namespaces} namespace aggregates, ${pkg.excluded.defaults} \`default\` re-exports.`;
-    lines.push(methodNote);
+    const label = pkg.subpath ? 'Subpath exports' : 'Root exports';
+    lines.push(
+      `${label}: ${pkg.entryCount.toLocaleString('en-US')}. Excluded here: ${pkg.excluded.createDiFactories} \`create*\` DI factories, ${pkg.excluded.namespaces} namespace aggregates, ${pkg.excluded.defaults} \`default\` re-exports.`
+    );
     lines.push('');
     for (const cat of pkg.categories) {
       lines.push(`### ${cat.label} (${cat.names.length.toLocaleString('en-US')})`);
@@ -1054,7 +976,7 @@ ${cat.names.map(renderHtmlEntry).join('\n')}
     <h2>${esc(heading)} <span class="pkg-count">${pkg.entryCount}</span></h2>
     ${factoryNote || pkg.description ? `<p class="pkg-desc">${esc(factoryNote || pkg.description)}</p>` : ''}
     <p class="pkg-meta"><a href="functions/${surfaceSlug(pkg)}.html">${pkg.entryCount ? 'Browse descriptions' : 'About this package'}</a> · <a href="${esc(home.href)}">${home.label}</a> · <a href="${esc(guide)}">${factoryNote ? 'See all AST exports' : 'docs page'}</a> · ${
-      pkg.surface.method === 'doc-page' ? 'documented worker surface' : 'runtime root namespace'
+      pkg.subpath ? 'runtime subpath namespace' : 'runtime root namespace'
     } · excluded: ${pkg.excluded.createDiFactories} create* DI, ${pkg.excluded.namespaces} namespace aggregates, ${pkg.excluded.defaults} default</p>
 ${catBlocks
   .split('\n')
@@ -1138,7 +1060,7 @@ function filterRows() {
  *   holds the `README.md` package map
  * @returns {Promise<Array<{npmName: string, base: string, subpath: string|null,
  *   docPage: string|null, description: string, note: string, packageKey: string,
- *   packageDir: string, entryFile: string|null, method: string, names: string[],
+ *   packageDir: string, entryFile: string, names: string[],
  *   values: Record<string, unknown>, excluded: object}>>} one item per documented row
  */
 export async function resolvePublicEntryPoints(options = {}) {
@@ -1149,33 +1071,28 @@ export async function resolvePublicEntryPoints(options = {}) {
   const npmNameToKey = workspaceNameMap(wsDirs);
   const rawRows = parseApiReadmeRows(readFileSync(join(apiDir, 'README.md'), 'utf8'));
   const rows = resolveRows(rawRows, wsDirs);
-  const mods = await loadRowMods(rows, npmNameToKey, wsDirs, apiDir);
-
-  return rows.map((row, index) => {
-    const mod = mods.get(index);
-    let entryFile = null;
-    try {
-      entryFile = builtEntryFile(row.base, row.subpath, wsDirs);
-    } catch {
-      // A row whose entry is missing or unimportable is already handled by the fallback
-      // above; it simply has no built entry to name.
-    }
-    return {
+  const entries = [];
+  for (const row of rows) {
+    const entryFile = builtEntryFile(row.base, row.subpath, wsDirs);
+    const values = await import(pathToFileURL(entryFile).href);
+    const packageKey = npmNameToKey.get(row.base);
+    const { names, excluded } = collectEntry(packageKey, values);
+    entries.push({
       npmName: row.name,
       base: row.base,
       subpath: row.subpath ?? null,
       docPage: row.docPage,
       description: row.description,
       note: row.note,
-      packageKey: npmNameToKey.get(row.base),
+      packageKey,
       packageDir: dirForBase(wsDirs, row.base),
       entryFile,
-      method: mod.method,
-      names: mod.names.map((entry) => entry.name),
-      values: mod.entry,
-      excluded: mod.excluded,
-    };
-  });
+      names: names.map((entry) => entry.name),
+      values,
+      excluded,
+    });
+  }
+  return entries;
 }
 
 /**
@@ -1215,7 +1132,6 @@ export async function assembleData(flags) {
       index,
       {
         entry: entry.values,
-        method: entry.method,
         names: entry.names.map((name) => ({ name })),
         excluded: entry.excluded,
       },

@@ -11,11 +11,7 @@
  * - `deps.alwaysBundle` / `noExternal` on the core barrel inlines core's
  *   pre-bundled `dist/index.js` (typed-function, Unit, factory, …), not the
  *   numeric functions.
- * - This package exports `../worker` types from `dist/worker.d.ts`. A source
- *   import of core would make those types depend on core without a published
- *   dependency.
  *
- * `@danielsimonjr/mathts-core` is a **devDependency** only (parity test).
  * Keep the bodies in lockstep with core; `tests/numeric-kernels/worker-numerics.test.ts` pins
  * that.
  */

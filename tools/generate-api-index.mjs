@@ -72,8 +72,11 @@ function summarize(file, lines) {
   return renderInline(out.join(' '), (href) => guideLink(file, href));
 }
 
+// The old pool guide exists only for bookmarks. Its contents are now in parallel.md.
 const pages = readdirSync(API_DIR)
-  .filter((f) => f.endsWith('.md') && f !== 'README.md' && f !== 'API.md')
+  .filter(
+    (f) => f.endsWith('.md') && !['README.md', 'API.md', 'parallel-workerpool.md'].includes(f)
+  )
   .sort();
 if (!pages.length) {
   throw new Error(`api-index: no package pages in ${API_DIR}`);
@@ -92,9 +95,7 @@ const entries = pages.map((file) => {
   }
   // The stand-alone docs index can be built without the public package listings.
   // When built as part of the site, expose those listings beside the guides.
-  const slug =
-    { 'wasm.md': 'assembly', 'parallel-workerpool.md': 'parallel-worker' }[file] ??
-    basename(file, '.md');
+  const slug = file === 'wasm.md' ? 'assembly' : basename(file, '.md');
   const listing = '../functions/' + slug + '.html';
   return {
     listing: existsSync(resolve(OUT, listing)) ? listing : null,

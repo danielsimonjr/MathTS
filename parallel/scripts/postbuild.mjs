@@ -8,15 +8,7 @@
 // This script runs strictly AFTER `tsc -p tsconfig.dts.json` and fails the build when a
 // declaration file still imports `workerpool`, has a triple-slash path reference, or names
 // the DOM `Transferable`.
-import {
-  copyFileSync,
-  cpSync,
-  existsSync,
-  mkdirSync,
-  readdirSync,
-  readFileSync,
-  writeFileSync,
-} from 'node:fs';
+import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -50,28 +42,13 @@ if (problems.length > 0) {
   );
 }
 
-// The `"./worker"` export names `./dist/worker.d.ts`, but `tsc` emits the worker
-// declaration next to its source, at `dist/workerpool/worker.d.ts`. Copy it (and its
-// declaration map) to the path the export names.
-for (const name of ['worker.d.ts', 'worker.d.ts.map']) {
-  const from = path.join(dist, 'workerpool', name);
-  if (!existsSync(from)) {
-    throw new Error(`postbuild: expected ${from} to exist (run after the tsc declaration step)`);
+// The pool resolves these private scripts relative to its own bundle. Neither
+// script has a public export, so check them here alongside the declarations.
+for (const name of ['worker.js', 'worker.browser.js']) {
+  if (!existsSync(path.join(dist, name))) {
+    throw new Error(`postbuild: missing worker script ${name}`);
   }
-  copyFileSync(from, path.join(dist, name));
 }
-
-// The copied declaration map still holds paths relative to `dist/workerpool/`
-// (`../../src/...`). One directory up, each source path needs one `../` fewer.
-const copiedMap = path.join(dist, 'worker.d.ts.map');
-const map = JSON.parse(readFileSync(copiedMap, 'utf8'));
-map.sources = map.sources.map((source) => {
-  if (!source.startsWith('../')) {
-    throw new Error(`postbuild: unexpected source path ${source} in ${copiedMap}`);
-  }
-  return source.slice('../'.length);
-});
-writeFileSync(copiedMap, JSON.stringify(map));
 
 // Copy the vendored CommonJS workerpool runtime into `dist/vendored-workerpool/` so
 // `ensure-js-sourcemaps.mjs` emits maps for every packed `.js` file and the build-only

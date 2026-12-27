@@ -23,9 +23,6 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { repoRoot, workspaceDirs } from './workspaces.mjs';
 
-/** Entry points that cannot be imported in the main process (worker scripts). */
-const SKIP_RUNTIME_IMPORT = new Set(['@danielsimonjr/mathts-parallel/worker']);
-
 /** @typedef {{ kind: string }} ExportEntry */
 /** @typedef {Record<string, Record<string, Record<string, ExportEntry>>>} LockTree */
 
@@ -215,7 +212,7 @@ export function collectLockTree(root = repoRoot) {
       const declared = parseDeclarationFile(files.types, resolveWorkspace);
       /** @type {Record<string, string>} */
       let live = {};
-      if (files.runtime && !SKIP_RUNTIME_IMPORT.has(specifier)) {
+      if (files.runtime) {
         try {
           live = runtimeKinds(files.runtime);
         } catch (error) {

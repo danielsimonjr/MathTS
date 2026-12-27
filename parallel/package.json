@@ -15,12 +15,6 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
-    "./worker": {
-      "browser": "./dist/worker.browser.js",
-      "import": "./dist/worker.js",
-      "types": "./dist/worker.d.ts",
-      "default": "./dist/worker.js"
-    },
     "./package.json": "./package.json"
   },
   "files": [

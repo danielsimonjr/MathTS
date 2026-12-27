@@ -99,13 +99,6 @@ function shippedWasmProblems(consumerDir, selectedNames) {
 }
 
 /**
- * Entry points the callability check cannot import: a worker script registers the
- * importing process as a pool worker (and throws outside a worker). They are still
- * type-checked by step 5.
- */
-const WORKER_ENTRIES = new Set(Object.keys(readEntryPolicy().workerScripts));
-
-/**
  * The exports of each entry point that are functions at runtime, read by importing the
  * installed packages in Node from the consumer directory.
  * @returns {Record<string, string[]>} specifier -> export names
@@ -432,9 +425,8 @@ try {
   } else if (wasmChecked > 0) {
     console.log(`consumer-typecheck: shipped wasm OK in ${wasmChecked} package(s)`);
   }
-  const importable = specifiers.filter((s) => !WORKER_ENTRIES.has(s));
-  const functionsBySpecifier = runtimeFunctionExports(consumer, importable);
-  const callable = callableAssertions(importable, functionsBySpecifier);
+  const functionsBySpecifier = runtimeFunctionExports(consumer, specifiers);
+  const callable = callableAssertions(specifiers, functionsBySpecifier);
   writeFileSync(join(consumer, 'callable.ts'), callable.text);
   console.log(
     `consumer-typecheck: asserting ${callable.lineNames.size} runtime-function exports are callable`

@@ -110,7 +110,7 @@ test('landing shows the public API index counts and one card per indexed surface
     assert.doesNotMatch(page('ast'), /oninput="filterFuncs/);
     assert.match(page('core'), /mathts-core">npm<\/a>/);
     assert.match(page('algebra'), /mathts-algebra">npm<\/a>/);
-    assert.match(page('parallel-worker'), /mathts-parallel">npm<\/a>/);
+    assert.match(page('parallel'), /mathts-parallel">npm<\/a>/);
     const { version } = packageIdentity(join(REPO, 'functions', 'package.json'));
     assert.equal(statValue(html, 'functions Version'), `v${version}`);
     assert.doesNotMatch(html, /Tests Passing/, 'the site must not show a test count');
@@ -365,9 +365,10 @@ test('api index lists every package page with an absolute GitHub link from packa
     const html = readFileSync(join(out, 'index.html'), 'utf8');
     const base = repositoryUrl(join(REPO, 'package.json'));
     const pages = readdirSync(join(REPO, 'docs', 'api')).filter(
-      (f) => f.endsWith('.md') && f !== 'README.md'
+      (f) => f.endsWith('.md') && !['README.md', 'parallel-workerpool.md'].includes(f)
     );
     assert.ok(pages.length > 0);
+    assert.doesNotMatch(html, /parallel-workerpool\.md/);
     for (const page of pages) {
       assert.ok(
         html.includes(`href="${base}/blob/main/docs/api/${page}"`),
@@ -403,7 +404,8 @@ test('API guide summaries render complete paragraphs with links relative to the 
     assert.equal(
       summaries.length,
       readdirSync(join(REPO, 'docs/api')).filter(
-        (file) => file.endsWith('.md') && !['README.md', 'API.md'].includes(file)
+        (file) =>
+          file.endsWith('.md') && !['README.md', 'API.md', 'parallel-workerpool.md'].includes(file)
       ).length
     );
     const prose = summaries.join('\n');
@@ -418,13 +420,13 @@ test('API guide summaries render complete paragraphs with links relative to the 
     writeFileSync(join(dir, 'index.html'), '');
     mkdirSync(join(dir, 'functions'));
     writeFileSync(join(dir, 'functions/assembly.html'), '');
-    writeFileSync(join(dir, 'functions/parallel-worker.html'), '');
+    writeFileSync(join(dir, 'functions/parallel.html'), '');
     const site = generate();
     for (const target of [
       'index.html',
       'API.html',
       'functions/assembly.html',
-      'functions/parallel-worker.html',
+      'functions/parallel.html',
     ]) {
       assert.ok(site.includes(`href="../${target}"`), target);
     }
@@ -608,7 +610,12 @@ test('a package page lists one card per API index entry and links its reference 
     assert.equal(slugs.length, countsFromApiIndex().surfaces);
     assert.ok(slugs.includes('statistics.html'));
     assert.ok(!slugs.includes('statistics-kernels.html'));
-    assert.ok(slugs.includes('parallel-worker.html'));
+    assert.ok(slugs.includes('parallel.html'));
+    assert.ok(!slugs.includes('parallel-worker.html'));
+    const parallel = readFileSync(join(out, 'functions', 'parallel.html'), 'utf8');
+    for (const name of ['ComputePool', 'MathWorkerPool', 'chunkTyped', 'initializePool']) {
+      assert.equal(parallel.split(`class="func-card" id="${name}"`).length - 1, 1, name);
+    }
     const slugSet = new Set(slugs);
     assert.equal(slugSet.size, slugs.length, 'one page per surface, no slug collisions');
     for (const file of slugSet) {
@@ -653,10 +660,7 @@ test('a package page lists one card per API index entry and links its reference 
     assert.doesNotMatch(detail('matrix', 'Matrix'), /new Matrix/);
     assert.match(detail('statistics', 'Covariance'), /Covariance\.fromDiagonal/);
     assert.match(detail('geometry', 'Rotation'), /Rotation\.identity/);
-    assert.match(
-      detail('parallel-worker', 'MathWorkerPool'),
-      /from '@danielsimonjr\/mathts-parallel'/
-    );
+    assert.match(detail('parallel', 'MathWorkerPool'), /from '@danielsimonjr\/mathts-parallel'/);
     assert.match(detail('compat', 'addDependencies'), /createAdd/);
     assert.match(detail('core', 'Complex'), /new Complex\(re: number, im\?: number\)/);
     assert.match(detail('core', 'ObjectWrappingMap'), /plain object/);

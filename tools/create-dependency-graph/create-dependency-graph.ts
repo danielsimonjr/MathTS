@@ -5348,10 +5348,7 @@ if (
 ) {
   main()
     .then(() => {
-      // One-shot CLI: exit explicitly, whatever pending handle the runtime holds (the
-      // function inventory reads every public package entry, and the worker-pool bundle it
-      // imports registers a handler that outlives the run; the `docs:deps:derive` step of
-      // `bun run docs:deps` then never starts while this process lives).
+      // End the one-shot CLI so pending runtime handles cannot delay docs:deps:derive.
       process.exit(0);
     })
     .catch((err) => {

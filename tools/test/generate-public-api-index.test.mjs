@@ -12,7 +12,6 @@ import {
   classifyEntry,
   collectEntry,
   dispatchRecord,
-  docPageFallbackNames,
   exportDetail,
   exportRecord,
   isCreateFactory,
@@ -21,6 +20,7 @@ import {
   parseApiReadmeRows,
   renderHtml,
   renderMarkdown,
+  resolvePublicEntryPoints,
   resolveRowSpecifier,
   syncExportSources,
 } from '../generate-public-api-index.mjs';
@@ -477,7 +477,7 @@ function onePackageData() {
         subpath: null,
         description: 'Beta math',
         docPage: 'beta.md',
-        surface: { method: 'import', specifier: '@danielsimonjr/mathts-beta' },
+        surface: { specifier: '@danielsimonjr/mathts-beta' },
         entryCount: 2,
         excluded: { createDiFactories: 1, defaults: 1, namespaces: 1 },
         categories: [
@@ -599,6 +599,18 @@ test('the HTML and Markdown indexes link every export to its matching reference'
     'cas/src/domain/vector-fields/symbolic-operators.ts'
   );
   assert.equal(get('cas', 'hessian').htmlHref, get('functions', 'hessian').htmlHref);
+  assert.deepEqual(
+    data.packages.filter((p) => p.key === 'parallel').map((p) => p.surface.specifier),
+    ['@danielsimonjr/mathts-parallel']
+  );
+  assert.equal(
+    get('parallel', 'MathWorkerPool').htmlHref,
+    'reference/functions/parallel/exports/MathWorkerPool.html'
+  );
+  assert.match(
+    get('parallel', 'chunkTyped').htmlHref,
+    /^reference\/functions\/parallel\/workerpool\//
+  );
   const scatter = get('tensor', 'scatter');
   assert.equal(scatter.href, 'tensor.md', 'the original function lookup stays unchanged');
   assert.match(markdownHref(scatter), /\/exports\/tensor-api\/tensor-[^/]+\/scatter\.md$/);
@@ -644,28 +656,25 @@ test('the API index links the six newly published workspaces to npm', () => {
   }
 });
 
-test('docPageFallbackNames reads the documented names of a subpath docs page', () => {
-  const text = [
-    '# Worker pool',
-    'Intro.',
-    '- **Package:** `@danielsimonjr/mathts-beta`',
-    '## Exports',
-    '',
-    '### class (1)',
-    '',
-    '`MathPool`',
-    '',
-    '### function (2)',
-    '',
-    '`makeThings`, `takeThings`',
-    '',
-    '### number (1)',
-    '',
-    '`EPS`',
-    '',
-  ].join('\n');
-  const fallback = docPageFallbackNames(text);
-  assert.deepEqual(fallback, ['EPS', 'makeThings', 'MathPool', 'takeThings']);
+test('subpath rows use the built entry and cannot invent exports from a guide', async () => {
+  const apiDir = mkdtempSync(join(tmpdir(), 'api-subpath-'));
+  try {
+    const row = (subpath) =>
+      writeFileSync(
+        join(apiDir, 'README.md'),
+        `| \`@danielsimonjr/mathts-plot/${subpath}\` | Rendering | [API Reference](./plot.md) |`
+      );
+    writeFileSync(join(apiDir, 'plot.md'), '# Plot\n## Exports\n`missingHelper`\n');
+    row('render');
+    const [entry] = await resolvePublicEntryPoints({ apiDir });
+    assert.equal(entry.subpath, './render');
+    assert.ok(entry.names.includes('renderToFile'));
+    assert.ok(!entry.names.includes('missingHelper'));
+    row('missing');
+    await assert.rejects(resolvePublicEntryPoints({ apiDir }), /has no exports key to import/);
+  } finally {
+    rmSync(apiDir, { recursive: true, force: true });
+  }
 });
 
 test('the API generator checks missing, stale, orphaned and case-colliding export sources', async () => {

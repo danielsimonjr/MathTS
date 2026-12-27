@@ -1146,17 +1146,17 @@ test('loadPublicApiNames reads every section of a package, subpath rows included
       '',
       '- [`tensorContract`](../reference/functions/matrix/math/t/tensorContract.md) · function',
       '',
-      '## @danielsimonjr/mathts-parallel/worker (1)',
+      '## @danielsimonjr/mathts-plot/render (1)',
       '',
-      '- [`chunkTyped`](parallel-workerpool.md) · function',
+      '- [`renderToFile`](plot.md) · function',
     ].join('\n')
   );
   try {
     const names = loadPublicApiNames(apiPath);
     deepEqual([...names.get('@danielsimonjr/mathts-matrix')].sort(), ['matMul', 'tensorContract']);
-    // A subpath row documents names of the base package: the inventory records them under
-    // the base package, so the root section of that package is the lookup the gate needs.
-    deepEqual([...names.get('@danielsimonjr/mathts-parallel/worker')], ['chunkTyped']);
+    // A subpath-only export does not create a root package entry.
+    equal(names.get('@danielsimonjr/mathts-plot'), undefined);
+    deepEqual([...names.get('@danielsimonjr/mathts-plot/render')], ['renderToFile']);
     equal(names.get('@danielsimonjr/mathts-absent'), undefined);
   } finally {
     rmSync(apiPath, { force: true });

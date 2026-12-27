@@ -54,7 +54,7 @@ export function writeSiteRedirects(root) {
     if (existsSync(join(root, from))) return;
     if (!to || !existsSync(join(root, to))) throw new Error(`No published target for ${from}`);
     const href = posix.relative(posix.dirname(from), to);
-    if (!/^(?:\.\.\/)?[A-Za-z0-9_()-]+(?:\/[A-Za-z0-9_()-]+)?\.html$/.test(href)) {
+    if (!/^(?:\.\.\/){0,2}(?:[A-Za-z0-9_()-]+\/){0,2}[A-Za-z0-9_()-]+\.html$/.test(href)) {
       throw new Error(`Invalid redirect from ${from} to ${href}`);
     }
     mkdirSync(join(root, posix.dirname(from)), { recursive: true });
@@ -64,6 +64,7 @@ export function writeSiteRedirects(root) {
       `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Page moved | MathTS</title>
+<meta name="robots" content="noindex">
 <link rel="canonical" href="${href}">
 <script>location.replace("${href}" + location.search + location.hash)</script>
 <noscript><meta http-equiv="refresh" content="0; url=${href}"></noscript>
@@ -90,6 +91,22 @@ export function writeSiteRedirects(root) {
     }
   }
   redirect('functions/statistics-kernels.html', 'functions/statistics.html');
+  redirect('functions/parallel-worker.html', 'functions/parallel.html');
+  // The other worker helpers already linked to shared function pages.
+  for (const stem of [
+    'DEFAULT_WORKER_CONFIG',
+    'MIN_WORKER_CHUNK',
+    'MathWorkerPool',
+    'Transfer',
+    'initializePool',
+    'mathWorkerPool-2',
+    'terminatePool',
+  ]) {
+    redirect(
+      `${reference}/parallel-worker/exports/${stem}.html`,
+      `${reference}/parallel/exports/${stem}.html`
+    );
+  }
   return redirects;
 }
 

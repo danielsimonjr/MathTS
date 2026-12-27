@@ -248,8 +248,8 @@ export interface ComputePoolConfig {
   /** Default task timeout in milliseconds */
   taskTimeout: number;
   /**
-   * Worker script URL or filesystem path. In Vite, pass
-   * `import workerUrl from '@danielsimonjr/mathts-parallel/worker?url'`.
+   * Optional worker script URL or filesystem path. Omit to load the bundled
+   * worker automatically. Use `await resolveDefaultWorkerScript()` to inspect it.
    */
   workerScript?: string;
 }

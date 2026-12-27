@@ -79730,8 +79730,7 @@
       "viteDepsWorkerFallback": {
         "kind": "function"
       }
-    },
-    "./worker": {}
+    }
   },
   "@danielsimonjr/mathts-workbook": {
     ".": {

@@ -654,7 +654,12 @@ bashTest('the deploy steps accept the output of the real generators', () => {
     // Former addresses are entry points for bookmarks. Only canonical pages
     // belong in the navigation graph checked above.
     const redirects = writeSiteRedirects(root);
-    assert.equal(redirects.size, 253);
+    assert.equal(redirects.size, 261);
+    assert.equal(redirects.get('functions/parallel-worker.html'), 'functions/parallel.html');
+    assert.equal(
+      redirects.get('reference/functions/parallel-worker/exports/mathWorkerPool-2.html'),
+      'reference/functions/parallel/exports/mathWorkerPool-2.html'
+    );
     assert.equal(redirects.get('functions/statistics-kernels.html'), 'functions/statistics.html');
     for (const [from, to] of redirects) {
       assert.ok(!redirects.has(to), `redirect chain at ${from}`);
@@ -665,6 +670,8 @@ bashTest('the deploy steps accept the output of the real generators', () => {
         html.includes(`location.replace("${href}" + location.search + location.hash)`),
         from
       );
+      assert.ok(html.includes(`<link rel="canonical" href="${href}">`), from);
+      assert.ok(html.includes('<meta name="robots" content="noindex">'), from);
       assert.ok(html.includes(`content="0; url=${href}"`), from);
       assert.ok(html.includes(`<a href="${href}">`), from);
     }
