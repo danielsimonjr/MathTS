@@ -30188,6 +30188,9 @@
       "haltonset": {
         "kind": "function"
       },
+      "hamiltonianVectorField": {
+        "kind": "function"
+      },
       "hamming": {
         "kind": "function"
       },
@@ -36272,6 +36275,9 @@
       "poissonBinomialDist": {
         "kind": "function"
       },
+      "poissonBracket": {
+        "kind": "function"
+      },
       "poissonConsulDist": {
         "kind": "function"
       },
@@ -41306,6 +41312,2075 @@
         "kind": "function"
       }
     },
+    "./internal/cas": {
+      "$Assumptions": {
+        "kind": "object"
+      },
+      "AffineEquations": {
+        "kind": "type"
+      },
+      "AffineStateSpaceModel": {
+        "kind": "function"
+      },
+      "AlgebraicInputValue": {
+        "kind": "type"
+      },
+      "Algebraics": {
+        "kind": "object"
+      },
+      "AnalysisDomain": {
+        "kind": "type"
+      },
+      "ApartSquareFree": {
+        "kind": "function"
+      },
+      "ArcCurvature": {
+        "kind": "function"
+      },
+      "Area": {
+        "kind": "function"
+      },
+      "AssumeOptions": {
+        "kind": "type"
+      },
+      "AssumptionBounds": {
+        "kind": "type"
+      },
+      "AssumptionDomain": {
+        "kind": "type"
+      },
+      "AssumptionInput": {
+        "kind": "type"
+      },
+      "AsymptoticDSolveValue": {
+        "kind": "function"
+      },
+      "AsymptoticDistribution": {
+        "kind": "type"
+      },
+      "AsymptoticEqual": {
+        "kind": "function"
+      },
+      "AsymptoticEquivalent": {
+        "kind": "function"
+      },
+      "AsymptoticExpectation": {
+        "kind": "function"
+      },
+      "AsymptoticGreater": {
+        "kind": "function"
+      },
+      "AsymptoticGreaterEqual": {
+        "kind": "function"
+      },
+      "AsymptoticIntegrate": {
+        "kind": "function"
+      },
+      "AsymptoticLess": {
+        "kind": "function"
+      },
+      "AsymptoticLessEqual": {
+        "kind": "function"
+      },
+      "AsymptoticOptions": {
+        "kind": "type"
+      },
+      "AsymptoticProbability": {
+        "kind": "function"
+      },
+      "AsymptoticProduct": {
+        "kind": "function"
+      },
+      "AsymptoticRSolveValue": {
+        "kind": "function"
+      },
+      "AsymptoticSolve": {
+        "kind": "function"
+      },
+      "AsymptoticSolveOptions": {
+        "kind": "type"
+      },
+      "AsymptoticSum": {
+        "kind": "function"
+      },
+      "BigO": {
+        "kind": "function"
+      },
+      "BilateralLaplaceTransform": {
+        "kind": "function"
+      },
+      "BilateralZTransform": {
+        "kind": "function"
+      },
+      "BilateralZTransformResult": {
+        "kind": "type"
+      },
+      "Booleans": {
+        "kind": "object"
+      },
+      "BuchbergerOptions": {
+        "kind": "type"
+      },
+      "CAS_BATCH_THRESHOLD": {
+        "kind": "number"
+      },
+      "CarlemanLinearization": {
+        "kind": "type"
+      },
+      "CasSimplifyOptions": {
+        "kind": "type"
+      },
+      "Casoratian": {
+        "kind": "function"
+      },
+      "CircleCurve": {
+        "kind": "type"
+      },
+      "CirclePath": {
+        "kind": "type"
+      },
+      "ClosedInterval": {
+        "kind": "type"
+      },
+      "Coefficient": {
+        "kind": "function"
+      },
+      "CoefficientArrays": {
+        "kind": "function"
+      },
+      "CoefficientList": {
+        "kind": "function"
+      },
+      "CoefficientRule": {
+        "kind": "type"
+      },
+      "CoefficientRules": {
+        "kind": "function"
+      },
+      "CoefficientTensor": {
+        "kind": "type"
+      },
+      "CoeffsMode": {
+        "kind": "type"
+      },
+      "CoeffsWithTermsResult": {
+        "kind": "type"
+      },
+      "Collect": {
+        "kind": "function"
+      },
+      "Complexes": {
+        "kind": "object"
+      },
+      "ComplexityFunction": {
+        "kind": "type"
+      },
+      "ComposeSeries": {
+        "kind": "function"
+      },
+      "ConfracOptions": {
+        "kind": "type"
+      },
+      "ConfracResult": {
+        "kind": "type"
+      },
+      "ContinuedFractionK": {
+        "kind": "function"
+      },
+      "ContinuedFractionOptions": {
+        "kind": "type"
+      },
+      "ContourIntegrateResult": {
+        "kind": "type"
+      },
+      "ControlModelInput": {
+        "kind": "type"
+      },
+      "ConvergenceCondition": {
+        "kind": "type"
+      },
+      "Convergents": {
+        "kind": "function"
+      },
+      "CumulativeDirection": {
+        "kind": "type"
+      },
+      "CumulativeInput": {
+        "kind": "type"
+      },
+      "CumulativeResult": {
+        "kind": "type"
+      },
+      "CurveInput": {
+        "kind": "type"
+      },
+      "Cyclotomic": {
+        "kind": "function"
+      },
+      "CylindricalDecomposition": {
+        "kind": "function"
+      },
+      "CylindricalDecompositionFunction": {
+        "kind": "function"
+      },
+      "CylindricalDecompositionFunctionResult": {
+        "kind": "type"
+      },
+      "D": {
+        "kind": "function"
+      },
+      "DEigensystem": {
+        "kind": "function"
+      },
+      "DEigenvalues": {
+        "kind": "function"
+      },
+      "DSolve": {
+        "kind": "function"
+      },
+      "DSolveChangeVariables": {
+        "kind": "function"
+      },
+      "DSolveResult": {
+        "kind": "type"
+      },
+      "DSolveValue": {
+        "kind": "function"
+      },
+      "DaeCallback": {
+        "kind": "type"
+      },
+      "DaeOptions": {
+        "kind": "type"
+      },
+      "DaeToOdeResult": {
+        "kind": "type"
+      },
+      "DecompOptions": {
+        "kind": "type"
+      },
+      "DecompPart": {
+        "kind": "type"
+      },
+      "DecompResult": {
+        "kind": "type"
+      },
+      "Decompose": {
+        "kind": "function"
+      },
+      "DecoupledBlocks": {
+        "kind": "type"
+      },
+      "DerivativeOptions": {
+        "kind": "type"
+      },
+      "DerivativeRelation": {
+        "kind": "type"
+      },
+      "DerivativeResult": {
+        "kind": "type"
+      },
+      "DerivativeSpec": {
+        "kind": "type"
+      },
+      "DifferenceDelta": {
+        "kind": "function"
+      },
+      "DifferenceQuotient": {
+        "kind": "function"
+      },
+      "DifferenceRootReduce": {
+        "kind": "function"
+      },
+      "DifferenceRootReduction": {
+        "kind": "type"
+      },
+      "DifferentialRootForm": {
+        "kind": "type"
+      },
+      "DifferentialRootReduce": {
+        "kind": "function"
+      },
+      "DirichletConvolve": {
+        "kind": "function"
+      },
+      "DirichletTransform": {
+        "kind": "function"
+      },
+      "DiscontinuityKind": {
+        "kind": "type"
+      },
+      "DiscontinuityPoint": {
+        "kind": "type"
+      },
+      "DiscreteAsymptotic": {
+        "kind": "function"
+      },
+      "DiscreteConvolve": {
+        "kind": "function"
+      },
+      "DiscreteDelta": {
+        "kind": "function"
+      },
+      "DiscreteLimit": {
+        "kind": "function"
+      },
+      "DiscreteLimitOptions": {
+        "kind": "type"
+      },
+      "DiscreteMaxLimit": {
+        "kind": "function"
+      },
+      "DiscreteMinLimit": {
+        "kind": "function"
+      },
+      "DiscreteRatio": {
+        "kind": "function"
+      },
+      "DiscreteShift": {
+        "kind": "function"
+      },
+      "Discriminant": {
+        "kind": "function"
+      },
+      "DomainName": {
+        "kind": "type"
+      },
+      "DomainValue": {
+        "kind": "type"
+      },
+      "DsolveOptions": {
+        "kind": "type"
+      },
+      "Dt": {
+        "kind": "function"
+      },
+      "EigensystemOptions": {
+        "kind": "type"
+      },
+      "Eliminate": {
+        "kind": "function"
+      },
+      "EquationMatrix": {
+        "kind": "type"
+      },
+      "ExactSolution": {
+        "kind": "type"
+      },
+      "ExcludedFormPattern": {
+        "kind": "type"
+      },
+      "ExcludedFormsSpec": {
+        "kind": "type"
+      },
+      "Exists": {
+        "kind": "function"
+      },
+      "Exponent": {
+        "kind": "function"
+      },
+      "ExponentialGeneratingFunction": {
+        "kind": "function"
+      },
+      "ExtractedSymbolicPoly": {
+        "kind": "type"
+      },
+      "ExtremumPoint": {
+        "kind": "type"
+      },
+      "Factor": {
+        "kind": "function"
+      },
+      "FactorList": {
+        "kind": "function"
+      },
+      "FactorListEntry": {
+        "kind": "type"
+      },
+      "FactorOptions": {
+        "kind": "type"
+      },
+      "FactorSquareFree": {
+        "kind": "function"
+      },
+      "FactorSquareFreeList": {
+        "kind": "function"
+      },
+      "FactorTerms": {
+        "kind": "function"
+      },
+      "FactorTermsList": {
+        "kind": "function"
+      },
+      "FeedbackLinearization": {
+        "kind": "type"
+      },
+      "FieldChart": {
+        "kind": "type"
+      },
+      "FindGeneratingFunction": {
+        "kind": "function"
+      },
+      "FindInstance": {
+        "kind": "function"
+      },
+      "FindLinearRecurrence": {
+        "kind": "function"
+      },
+      "FindRepeat": {
+        "kind": "function"
+      },
+      "FindSequenceFunction": {
+        "kind": "function"
+      },
+      "FindTransientRepeat": {
+        "kind": "function"
+      },
+      "FiniteField": {
+        "kind": "function"
+      },
+      "FiniteFieldElement": {
+        "kind": "function"
+      },
+      "FiniteFieldElementNorm": {
+        "kind": "function"
+      },
+      "FiniteFieldElementPrimitiveQ": {
+        "kind": "function"
+      },
+      "FiniteFieldElementTrace": {
+        "kind": "function"
+      },
+      "FiniteFieldEmbedding": {
+        "kind": "function"
+      },
+      "FiniteFieldEmbeddingMap": {
+        "kind": "type"
+      },
+      "FiniteFieldIndex": {
+        "kind": "function"
+      },
+      "FiniteFieldObject": {
+        "kind": "type"
+      },
+      "FiniteFieldOptions": {
+        "kind": "type"
+      },
+      "FiniteFieldRepresentation": {
+        "kind": "type"
+      },
+      "FiniteFieldSource": {
+        "kind": "type"
+      },
+      "FiniteFieldValue": {
+        "kind": "type"
+      },
+      "ForAll": {
+        "kind": "function"
+      },
+      "FourierCosCoefficient": {
+        "kind": "function"
+      },
+      "FourierCosSeries": {
+        "kind": "function"
+      },
+      "FourierCosTransform": {
+        "kind": "function"
+      },
+      "FourierSequenceTransform": {
+        "kind": "function"
+      },
+      "FourierSeriesOptions": {
+        "kind": "type"
+      },
+      "FourierSinCoefficient": {
+        "kind": "function"
+      },
+      "FourierSinSeries": {
+        "kind": "function"
+      },
+      "FourierSinTransform": {
+        "kind": "function"
+      },
+      "FourierTransform": {
+        "kind": "function"
+      },
+      "FourierTransformOptions": {
+        "kind": "type"
+      },
+      "FourierTrigSeries": {
+        "kind": "function"
+      },
+      "FoxHForm": {
+        "kind": "type"
+      },
+      "FoxHParam": {
+        "kind": "type"
+      },
+      "FrobeniusAutomorphism": {
+        "kind": "function"
+      },
+      "FromFiniteField": {
+        "kind": "function"
+      },
+      "FromFiniteFieldIndex": {
+        "kind": "function"
+      },
+      "FunctionAnalysis": {
+        "kind": "type"
+      },
+      "FunctionConvexityResult": {
+        "kind": "type"
+      },
+      "FunctionDiscontinuitiesResult": {
+        "kind": "type"
+      },
+      "FunctionDomain": {
+        "kind": "function"
+      },
+      "FunctionMonotonicity": {
+        "kind": "function"
+      },
+      "FunctionPeriod": {
+        "kind": "function"
+      },
+      "FunctionPole": {
+        "kind": "type"
+      },
+      "FunctionPolesOptions": {
+        "kind": "type"
+      },
+      "FunctionRange": {
+        "kind": "function"
+      },
+      "FunctionSingularitiesOptions": {
+        "kind": "type"
+      },
+      "FunctionSingularitiesResult": {
+        "kind": "type"
+      },
+      "FunctionSingularity": {
+        "kind": "type"
+      },
+      "GaussianIntegers": {
+        "kind": "object"
+      },
+      "GeneratedConditionsResult": {
+        "kind": "type"
+      },
+      "GeneratingFunction": {
+        "kind": "function"
+      },
+      "GenericCylindricalDecomposition": {
+        "kind": "function"
+      },
+      "GenericDecomposition": {
+        "kind": "type"
+      },
+      "GreenFunction": {
+        "kind": "function"
+      },
+      "GroebnerBasis": {
+        "kind": "function"
+      },
+      "HankelTransform": {
+        "kind": "function"
+      },
+      "HankelTransformOptions": {
+        "kind": "type"
+      },
+      "HypergeometricOrders": {
+        "kind": "type"
+      },
+      "InstanceDomain": {
+        "kind": "type"
+      },
+      "Integers": {
+        "kind": "object"
+      },
+      "IntegrateChangeVariables": {
+        "kind": "function"
+      },
+      "InterpolatedField": {
+        "kind": "type"
+      },
+      "InterpolatedSolution": {
+        "kind": "type"
+      },
+      "InverseBilateralLaplaceOptions": {
+        "kind": "type"
+      },
+      "InverseBilateralLaplaceTransform": {
+        "kind": "function"
+      },
+      "InverseBilateralZTransform": {
+        "kind": "function"
+      },
+      "InverseBilateralZTransformOptions": {
+        "kind": "type"
+      },
+      "InverseFourierCosTransform": {
+        "kind": "function"
+      },
+      "InverseFourierSequenceTransform": {
+        "kind": "function"
+      },
+      "InverseFourierSinTransform": {
+        "kind": "function"
+      },
+      "InverseFourierTransform": {
+        "kind": "function"
+      },
+      "InverseHankelTransform": {
+        "kind": "function"
+      },
+      "InverseHilbertTransform": {
+        "kind": "function"
+      },
+      "InverseLaplaceTransform": {
+        "kind": "function"
+      },
+      "InverseMellinOptions": {
+        "kind": "type"
+      },
+      "InverseMellinTransform": {
+        "kind": "function"
+      },
+      "InverseRadonTransform": {
+        "kind": "function"
+      },
+      "InverseSeries": {
+        "kind": "function"
+      },
+      "InverseZTransform": {
+        "kind": "function"
+      },
+      "IrreducibleOptions": {
+        "kind": "type"
+      },
+      "IrreduciblePolynomialQ": {
+        "kind": "function"
+      },
+      "IsAlwaysOptions": {
+        "kind": "type"
+      },
+      "IsolateOptions": {
+        "kind": "type"
+      },
+      "IsolatingInterval": {
+        "kind": "function"
+      },
+      "IsolatingRectangle": {
+        "kind": "type"
+      },
+      "LaplaceTransform": {
+        "kind": "function"
+      },
+      "Limit": {
+        "kind": "function"
+      },
+      "LimitBoundOptions": {
+        "kind": "type"
+      },
+      "LimitDirection": {
+        "kind": "type"
+      },
+      "LimitOptions": {
+        "kind": "type"
+      },
+      "LineIntegrate": {
+        "kind": "function"
+      },
+      "LinearRecurrence": {
+        "kind": "function"
+      },
+      "ListZTransform": {
+        "kind": "function"
+      },
+      "ListZTransformEntry": {
+        "kind": "type"
+      },
+      "LogicalExpand": {
+        "kind": "function"
+      },
+      "MassMatrixForm": {
+        "kind": "type"
+      },
+      "MaxLimit": {
+        "kind": "function"
+      },
+      "MeijerGForm": {
+        "kind": "type"
+      },
+      "MellinConvolve": {
+        "kind": "function"
+      },
+      "MellinTransform": {
+        "kind": "function"
+      },
+      "MinLimit": {
+        "kind": "function"
+      },
+      "ModelLinearity": {
+        "kind": "type"
+      },
+      "MonomialList": {
+        "kind": "function"
+      },
+      "MonomialOrder": {
+        "kind": "type"
+      },
+      "MonomialOrderOptions": {
+        "kind": "type"
+      },
+      "MonotonicityOptions": {
+        "kind": "type"
+      },
+      "MonotonicityResult": {
+        "kind": "type"
+      },
+      "NDEigenOptions": {
+        "kind": "type"
+      },
+      "NDEigensystem": {
+        "kind": "function"
+      },
+      "NDEigenvalues": {
+        "kind": "function"
+      },
+      "NDSolve": {
+        "kind": "function"
+      },
+      "NDSolveOptions": {
+        "kind": "type"
+      },
+      "NDSolveResult": {
+        "kind": "type"
+      },
+      "NDSolveValue": {
+        "kind": "function"
+      },
+      "NLineIntegrate": {
+        "kind": "function"
+      },
+      "NProduct": {
+        "kind": "function"
+      },
+      "NRoots": {
+        "kind": "function"
+      },
+      "NSolve": {
+        "kind": "function"
+      },
+      "NSolveValues": {
+        "kind": "function"
+      },
+      "NSum": {
+        "kind": "function"
+      },
+      "NSumMethod": {
+        "kind": "type"
+      },
+      "NSumOptions": {
+        "kind": "type"
+      },
+      "NSurfaceIntegrate": {
+        "kind": "function"
+      },
+      "NegativeIntegers": {
+        "kind": "object"
+      },
+      "NegativeRationals": {
+        "kind": "object"
+      },
+      "NegativeReals": {
+        "kind": "object"
+      },
+      "NestedCoefficientList": {
+        "kind": "type"
+      },
+      "NoClosedFormError": {
+        "kind": "function"
+      },
+      "NonNegativeIntegers": {
+        "kind": "object"
+      },
+      "NonNegativeRationals": {
+        "kind": "object"
+      },
+      "NonNegativeReals": {
+        "kind": "object"
+      },
+      "NonPositiveIntegers": {
+        "kind": "object"
+      },
+      "NonPositiveRationals": {
+        "kind": "object"
+      },
+      "NonPositiveReals": {
+        "kind": "object"
+      },
+      "NonlinearEquations": {
+        "kind": "type"
+      },
+      "NonlinearModelOptions": {
+        "kind": "type"
+      },
+      "NonlinearStateSpaceModel": {
+        "kind": "function"
+      },
+      "NonlinearTransformation": {
+        "kind": "type"
+      },
+      "NorlundB": {
+        "kind": "function"
+      },
+      "Normalize": {
+        "kind": "function"
+      },
+      "NumberFieldElement": {
+        "kind": "type"
+      },
+      "NumericEigensystem": {
+        "kind": "type"
+      },
+      "NumericPdeCoefficient": {
+        "kind": "type"
+      },
+      "OdeBlockFunction": {
+        "kind": "type"
+      },
+      "OdeBlockOptions": {
+        "kind": "type"
+      },
+      "OdeCallback": {
+        "kind": "type"
+      },
+      "OdeFunctionOptions": {
+        "kind": "type"
+      },
+      "OdeSolutionFunction": {
+        "kind": "type"
+      },
+      "OdeState": {
+        "kind": "type"
+      },
+      "OdeVectorField": {
+        "kind": "type"
+      },
+      "OutputTracker": {
+        "kind": "type"
+      },
+      "ParameterRange": {
+        "kind": "type"
+      },
+      "ParametricCurve": {
+        "kind": "type"
+      },
+      "ParametricNDSolve": {
+        "kind": "function"
+      },
+      "ParametricNDSolveValue": {
+        "kind": "function"
+      },
+      "ParametricSolid": {
+        "kind": "type"
+      },
+      "ParametricSolution": {
+        "kind": "type"
+      },
+      "ParametricSolutionValue": {
+        "kind": "type"
+      },
+      "ParametricSurface": {
+        "kind": "type"
+      },
+      "ParametricValue": {
+        "kind": "type"
+      },
+      "PartialFractionDecomposition": {
+        "kind": "type"
+      },
+      "PartialFractionTerm": {
+        "kind": "type"
+      },
+      "PdeCoefficientState": {
+        "kind": "type"
+      },
+      "PdeCoefficients": {
+        "kind": "type"
+      },
+      "PdeCoefficientsOptions": {
+        "kind": "type"
+      },
+      "PeriodicSingularity": {
+        "kind": "type"
+      },
+      "PoleRegion": {
+        "kind": "type"
+      },
+      "PoleResult": {
+        "kind": "type"
+      },
+      "PolygonPath": {
+        "kind": "type"
+      },
+      "PolynomialDegreeError": {
+        "kind": "function"
+      },
+      "PolynomialExtendedGCD": {
+        "kind": "function"
+      },
+      "PolynomialGCD": {
+        "kind": "function"
+      },
+      "PolynomialGCDOptions": {
+        "kind": "type"
+      },
+      "PolynomialMod": {
+        "kind": "function"
+      },
+      "PolynomialModulusOption": {
+        "kind": "type"
+      },
+      "PolynomialQuotientRemainder": {
+        "kind": "function"
+      },
+      "PolynomialReduce": {
+        "kind": "function"
+      },
+      "PolynomialReduceResult": {
+        "kind": "type"
+      },
+      "PolynomialReduction": {
+        "kind": "function"
+      },
+      "PolynomialSizeError": {
+        "kind": "function"
+      },
+      "PolynomialSumOfSquaresList": {
+        "kind": "function"
+      },
+      "PositiveIntegers": {
+        "kind": "object"
+      },
+      "PositiveRationals": {
+        "kind": "object"
+      },
+      "PositiveReals": {
+        "kind": "object"
+      },
+      "PrimitivePolynomialQ": {
+        "kind": "function"
+      },
+      "QuadraticIrrationalQ": {
+        "kind": "function"
+      },
+      "QuantifierDomain": {
+        "kind": "type"
+      },
+      "RFixedPoints": {
+        "kind": "function"
+      },
+      "RSolve": {
+        "kind": "function"
+      },
+      "RSolveResult": {
+        "kind": "type"
+      },
+      "RSolveValue": {
+        "kind": "function"
+      },
+      "RStabilityConditions": {
+        "kind": "function"
+      },
+      "RadicalOptions": {
+        "kind": "type"
+      },
+      "RadonTransform": {
+        "kind": "function"
+      },
+      "Reals": {
+        "kind": "object"
+      },
+      "RecurrenceSolution": {
+        "kind": "type"
+      },
+      "RecurrenceTable": {
+        "kind": "function"
+      },
+      "RecurrenceTableOptions": {
+        "kind": "type"
+      },
+      "Reduce": {
+        "kind": "function"
+      },
+      "ReducedIndexSystem": {
+        "kind": "type"
+      },
+      "ReducedOrderSystem": {
+        "kind": "type"
+      },
+      "ReducedRedundancies": {
+        "kind": "type"
+      },
+      "RegionPredicate": {
+        "kind": "type"
+      },
+      "ReplacedFunction": {
+        "kind": "type"
+      },
+      "ResidueSum": {
+        "kind": "function"
+      },
+      "ResidueSumOptions": {
+        "kind": "type"
+      },
+      "Resolve": {
+        "kind": "function"
+      },
+      "Resultant": {
+        "kind": "function"
+      },
+      "RootApproximant": {
+        "kind": "function"
+      },
+      "RootReduce": {
+        "kind": "function"
+      },
+      "RootSum": {
+        "kind": "function"
+      },
+      "RootSumResult": {
+        "kind": "type"
+      },
+      "Roots": {
+        "kind": "function"
+      },
+      "SemialgebraicComponentInstances": {
+        "kind": "function"
+      },
+      "SequenceEntry": {
+        "kind": "type"
+      },
+      "Series": {
+        "kind": "function"
+      },
+      "SeriesCenter": {
+        "kind": "type"
+      },
+      "SeriesCoefficient": {
+        "kind": "function"
+      },
+      "SeriesData": {
+        "kind": "function"
+      },
+      "SeriesNormal": {
+        "kind": "function"
+      },
+      "SeriesOptions": {
+        "kind": "type"
+      },
+      "ShiftSpec": {
+        "kind": "type"
+      },
+      "SimplifyFractionOptions": {
+        "kind": "type"
+      },
+      "SingularityKind": {
+        "kind": "type"
+      },
+      "Solve": {
+        "kind": "function"
+      },
+      "SolveAlways": {
+        "kind": "function"
+      },
+      "SolveBlock": {
+        "kind": "type"
+      },
+      "SolveBlockDefinition": {
+        "kind": "type"
+      },
+      "SolveBlockFunction": {
+        "kind": "type"
+      },
+      "SolveBlockGuess": {
+        "kind": "type"
+      },
+      "SolveBlockMethod": {
+        "kind": "type"
+      },
+      "SolveBlockMultiStart": {
+        "kind": "type"
+      },
+      "SolveBlockObjective": {
+        "kind": "type"
+      },
+      "SolveBlockParameters": {
+        "kind": "type"
+      },
+      "SolveBlockSolution": {
+        "kind": "type"
+      },
+      "SolveBlockValues": {
+        "kind": "type"
+      },
+      "SolveOptions": {
+        "kind": "type"
+      },
+      "SolveResult": {
+        "kind": "type"
+      },
+      "SolveValue": {
+        "kind": "type"
+      },
+      "SolveValues": {
+        "kind": "function"
+      },
+      "SphereSurface": {
+        "kind": "type"
+      },
+      "StabilityCondition": {
+        "kind": "type"
+      },
+      "StateTransformationLinearization": {
+        "kind": "type"
+      },
+      "SubexprReplacement": {
+        "kind": "type"
+      },
+      "SubexprResult": {
+        "kind": "type"
+      },
+      "SubresultantPolynomialRemainders": {
+        "kind": "function"
+      },
+      "SubresultantPolynomials": {
+        "kind": "function"
+      },
+      "Subresultants": {
+        "kind": "function"
+      },
+      "SumBound": {
+        "kind": "type"
+      },
+      "SumConvergence": {
+        "kind": "function"
+      },
+      "SurfaceInput": {
+        "kind": "type"
+      },
+      "SurfaceIntegrate": {
+        "kind": "function"
+      },
+      "SymArrayInput": {
+        "kind": "type"
+      },
+      "SymEntryInput": {
+        "kind": "type"
+      },
+      "SymExpr": {
+        "kind": "function"
+      },
+      "SymFlag": {
+        "kind": "type"
+      },
+      "SymFunction": {
+        "kind": "function"
+      },
+      "SymInput": {
+        "kind": "type"
+      },
+      "SymMatrixExpr": {
+        "kind": "function"
+      },
+      "SymMatrixFunction": {
+        "kind": "function"
+      },
+      "SymMatrixInput": {
+        "kind": "type"
+      },
+      "SymMatrixOperand": {
+        "kind": "type"
+      },
+      "SymNormOrder": {
+        "kind": "type"
+      },
+      "SymOrthOptions": {
+        "kind": "type"
+      },
+      "SymPreferenceName": {
+        "kind": "type"
+      },
+      "SymPreferences": {
+        "kind": "type"
+      },
+      "SymSortOptions": {
+        "kind": "type"
+      },
+      "SymSortResult": {
+        "kind": "type"
+      },
+      "SymbolicBound": {
+        "kind": "type"
+      },
+      "SymbolicDomain": {
+        "kind": "type"
+      },
+      "SymbolicEigResult": {
+        "kind": "type"
+      },
+      "SymbolicEigensystem": {
+        "kind": "type"
+      },
+      "SymbolicJordanResult": {
+        "kind": "type"
+      },
+      "SymbolicLinearSolution": {
+        "kind": "type"
+      },
+      "SymbolicLuResult": {
+        "kind": "type"
+      },
+      "SymbolicMatrix": {
+        "kind": "function"
+      },
+      "SymbolicQrResult": {
+        "kind": "type"
+      },
+      "SymbolicReduceOptions": {
+        "kind": "type"
+      },
+      "SymbolicSolution": {
+        "kind": "type"
+      },
+      "SymbolicSolveOptions": {
+        "kind": "type"
+      },
+      "SymbolicSvdResult": {
+        "kind": "type"
+      },
+      "SymmetricPolynomial": {
+        "kind": "function"
+      },
+      "SymmetricReduction": {
+        "kind": "function"
+      },
+      "TimeConstraintSpec": {
+        "kind": "type"
+      },
+      "ToFiniteField": {
+        "kind": "function"
+      },
+      "ToNumberField": {
+        "kind": "function"
+      },
+      "ToRadicals": {
+        "kind": "function"
+      },
+      "TotalDerivativeOptions": {
+        "kind": "type"
+      },
+      "TransformationFunctionsSpec": {
+        "kind": "type"
+      },
+      "TransformationStep": {
+        "kind": "type"
+      },
+      "TransformedField": {
+        "kind": "function"
+      },
+      "TriangleSurface": {
+        "kind": "type"
+      },
+      "TruncateSum": {
+        "kind": "function"
+      },
+      "UncertaintyExpression": {
+        "kind": "type"
+      },
+      "UncertaintyPropagationOptions": {
+        "kind": "type"
+      },
+      "UncertaintyPropagationResult": {
+        "kind": "type"
+      },
+      "UnilateralConvolve": {
+        "kind": "function"
+      },
+      "UnilateralDiscreteConvolve": {
+        "kind": "function"
+      },
+      "UnitStep": {
+        "kind": "function"
+      },
+      "Volume": {
+        "kind": "function"
+      },
+      "VpaIntegralOptions": {
+        "kind": "type"
+      },
+      "VpaOptions": {
+        "kind": "type"
+      },
+      "WorksheetHostOptions": {
+        "kind": "type"
+      },
+      "Wronskian": {
+        "kind": "function"
+      },
+      "WronskianOptions": {
+        "kind": "type"
+      },
+      "ZTransform": {
+        "kind": "function"
+      },
+      "addSides": {
+        "kind": "function"
+      },
+      "adjoint": {
+        "kind": "function"
+      },
+      "affineStateSpaceModel": {
+        "kind": "function"
+      },
+      "all": {
+        "kind": "function"
+      },
+      "any": {
+        "kind": "function"
+      },
+      "applySides": {
+        "kind": "function"
+      },
+      "argnames": {
+        "kind": "function"
+      },
+      "assume": {
+        "kind": "function"
+      },
+      "assumeAlso": {
+        "kind": "function"
+      },
+      "assumeFunction": {
+        "kind": "function"
+      },
+      "assumptionsOf": {
+        "kind": "function"
+      },
+      "asymptotic": {
+        "kind": "function"
+      },
+      "asymptoticOutputTracker": {
+        "kind": "function"
+      },
+      "between": {
+        "kind": "function"
+      },
+      "carlemanLinearize": {
+        "kind": "function"
+      },
+      "casDerivative": {
+        "kind": "function"
+      },
+      "casExpand": {
+        "kind": "function"
+      },
+      "casFactor": {
+        "kind": "function"
+      },
+      "casSimplify": {
+        "kind": "function"
+      },
+      "cat": {
+        "kind": "function"
+      },
+      "changeIntegrationVariable": {
+        "kind": "function"
+      },
+      "chol": {
+        "kind": "function"
+      },
+      "clearAssumptions": {
+        "kind": "function"
+      },
+      "coeffs": {
+        "kind": "function"
+      },
+      "coeffsWithTerms": {
+        "kind": "function"
+      },
+      "colon": {
+        "kind": "function"
+      },
+      "colspace": {
+        "kind": "function"
+      },
+      "complexityFunction": {
+        "kind": "function"
+      },
+      "compose": {
+        "kind": "function"
+      },
+      "computeUncertainty": {
+        "kind": "function"
+      },
+      "confrac": {
+        "kind": "function"
+      },
+      "contourIntegrate": {
+        "kind": "function"
+      },
+      "curl": {
+        "kind": "function"
+      },
+      "daeFunction": {
+        "kind": "function"
+      },
+      "daeIncidenceMatrix": {
+        "kind": "function"
+      },
+      "decomp": {
+        "kind": "function"
+      },
+      "denom": {
+        "kind": "function"
+      },
+      "directionalDerivative": {
+        "kind": "function"
+      },
+      "discontPoints": {
+        "kind": "function"
+      },
+      "divergence": {
+        "kind": "function"
+      },
+      "divideSides": {
+        "kind": "function"
+      },
+      "dsolve": {
+        "kind": "function"
+      },
+      "eig": {
+        "kind": "function"
+      },
+      "eq": {
+        "kind": "function"
+      },
+      "equationsToMatrix": {
+        "kind": "function"
+      },
+      "excludedForms": {
+        "kind": "function"
+      },
+      "expandDenominator": {
+        "kind": "function"
+      },
+      "expandNumerator": {
+        "kind": "function"
+      },
+      "explicit": {
+        "kind": "function"
+      },
+      "extractSymbolicPolynomial": {
+        "kind": "function"
+      },
+      "feedbackLinearize": {
+        "kind": "function"
+      },
+      "findDecoupledBlocks": {
+        "kind": "function"
+      },
+      "findSymType": {
+        "kind": "function"
+      },
+      "finverse": {
+        "kind": "function"
+      },
+      "floatDigits": {
+        "kind": "function"
+      },
+      "fold": {
+        "kind": "function"
+      },
+      "formula": {
+        "kind": "function"
+      },
+      "fourierSeries": {
+        "kind": "function"
+      },
+      "foxHReduce": {
+        "kind": "function"
+      },
+      "functionAnalysis": {
+        "kind": "function"
+      },
+      "functionAnalytic": {
+        "kind": "function"
+      },
+      "functionBijective": {
+        "kind": "function"
+      },
+      "functionContinuous": {
+        "kind": "function"
+      },
+      "functionConvexity": {
+        "kind": "function"
+      },
+      "functionDiscontinuities": {
+        "kind": "function"
+      },
+      "functionMeromorphic": {
+        "kind": "function"
+      },
+      "functionPoles": {
+        "kind": "function"
+      },
+      "functionSingularities": {
+        "kind": "function"
+      },
+      "functionSurjective": {
+        "kind": "function"
+      },
+      "functionalDerivative": {
+        "kind": "function"
+      },
+      "ge": {
+        "kind": "function"
+      },
+      "generateConditions": {
+        "kind": "function"
+      },
+      "getAssumptionBounds": {
+        "kind": "function"
+      },
+      "getAssumptions": {
+        "kind": "function"
+      },
+      "globalExtrema": {
+        "kind": "function"
+      },
+      "globalMaxima": {
+        "kind": "function"
+      },
+      "globalMinima": {
+        "kind": "function"
+      },
+      "gradientSymbolic": {
+        "kind": "function"
+      },
+      "groebnerBasis": {
+        "kind": "function"
+      },
+      "gt": {
+        "kind": "function"
+      },
+      "hamiltonianVectorField": {
+        "kind": "function"
+      },
+      "has": {
+        "kind": "function"
+      },
+      "hasAssumption": {
+        "kind": "function"
+      },
+      "hasSymType": {
+        "kind": "function"
+      },
+      "hessian": {
+        "kind": "function"
+      },
+      "horner": {
+        "kind": "function"
+      },
+      "horzcat": {
+        "kind": "function"
+      },
+      "htrans": {
+        "kind": "function"
+      },
+      "ifourier": {
+        "kind": "function"
+      },
+      "ihtrans": {
+        "kind": "function"
+      },
+      "ilaplace": {
+        "kind": "function"
+      },
+      "implicitDiff": {
+        "kind": "function"
+      },
+      "inDomain": {
+        "kind": "function"
+      },
+      "integrate": {
+        "kind": "function"
+      },
+      "integrateByParts": {
+        "kind": "function"
+      },
+      "inverseLaplace": {
+        "kind": "function"
+      },
+      "inverseLaplaceTransform": {
+        "kind": "function"
+      },
+      "isAlways": {
+        "kind": "function"
+      },
+      "isContinuous": {
+        "kind": "function"
+      },
+      "isLowIndexDAE": {
+        "kind": "function"
+      },
+      "isStrictInequality": {
+        "kind": "function"
+      },
+      "isSymType": {
+        "kind": "function"
+      },
+      "isequaln": {
+        "kind": "function"
+      },
+      "isfinite": {
+        "kind": "function"
+      },
+      "isinf": {
+        "kind": "function"
+      },
+      "isnan": {
+        "kind": "function"
+      },
+      "isolate": {
+        "kind": "function"
+      },
+      "iztrans": {
+        "kind": "function"
+      },
+      "jacobian": {
+        "kind": "function"
+      },
+      "jordan": {
+        "kind": "function"
+      },
+      "laplace": {
+        "kind": "function"
+      },
+      "laplacian": {
+        "kind": "function"
+      },
+      "ldivide": {
+        "kind": "function"
+      },
+      "le": {
+        "kind": "function"
+      },
+      "lhs": {
+        "kind": "function"
+      },
+      "limit": {
+        "kind": "function"
+      },
+      "localExtrema": {
+        "kind": "function"
+      },
+      "localMaxima": {
+        "kind": "function"
+      },
+      "localMinima": {
+        "kind": "function"
+      },
+      "logical": {
+        "kind": "function"
+      },
+      "logm": {
+        "kind": "function"
+      },
+      "lt": {
+        "kind": "function"
+      },
+      "lu": {
+        "kind": "function"
+      },
+      "mapSymType": {
+        "kind": "function"
+      },
+      "massMatrixForm": {
+        "kind": "function"
+      },
+      "meijerGReduce": {
+        "kind": "function"
+      },
+      "minimalPolynomial": {
+        "kind": "function"
+      },
+      "mldivide": {
+        "kind": "function"
+      },
+      "mpower": {
+        "kind": "function"
+      },
+      "mrdivide": {
+        "kind": "function"
+      },
+      "mtimes": {
+        "kind": "function"
+      },
+      "multiplySides": {
+        "kind": "function"
+      },
+      "multivariateTaylor": {
+        "kind": "function"
+      },
+      "ne": {
+        "kind": "function"
+      },
+      "nonlinearStateSpaceModel": {
+        "kind": "function"
+      },
+      "notElement": {
+        "kind": "function"
+      },
+      "numden": {
+        "kind": "function"
+      },
+      "numer": {
+        "kind": "function"
+      },
+      "odeFunction": {
+        "kind": "function"
+      },
+      "odeGeneral": {
+        "kind": "function"
+      },
+      "odeToVectorField": {
+        "kind": "function"
+      },
+      "partialDerivative": {
+        "kind": "function"
+      },
+      "partialFractionElements": {
+        "kind": "function"
+      },
+      "partialFractions": {
+        "kind": "function"
+      },
+      "pdeCoefficients": {
+        "kind": "function"
+      },
+      "pdeCoefficientsToDouble": {
+        "kind": "function"
+      },
+      "piecewise": {
+        "kind": "function"
+      },
+      "poissonBracket": {
+        "kind": "function"
+      },
+      "poles": {
+        "kind": "function"
+      },
+      "poly2sym": {
+        "kind": "function"
+      },
+      "polynomialDegree": {
+        "kind": "function"
+      },
+      "polynomialExpressionQ": {
+        "kind": "function"
+      },
+      "polynomialReduce": {
+        "kind": "function"
+      },
+      "potential": {
+        "kind": "function"
+      },
+      "propagateUncertainty": {
+        "kind": "function"
+      },
+      "rationalExpressionQ": {
+        "kind": "function"
+      },
+      "rectangular": {
+        "kind": "function"
+      },
+      "reduceDAEIndex": {
+        "kind": "function"
+      },
+      "reduceDAEToODE": {
+        "kind": "function"
+      },
+      "reduceDifferentialOrder": {
+        "kind": "function"
+      },
+      "reduceRedundancies": {
+        "kind": "function"
+      },
+      "refine": {
+        "kind": "function"
+      },
+      "regionFunction": {
+        "kind": "function"
+      },
+      "rhs": {
+        "kind": "function"
+      },
+      "series": {
+        "kind": "function"
+      },
+      "seriesCoefficient": {
+        "kind": "function"
+      },
+      "simplifyFraction": {
+        "kind": "function"
+      },
+      "solve": {
+        "kind": "function"
+      },
+      "solveBlock": {
+        "kind": "function"
+      },
+      "solveExact": {
+        "kind": "function"
+      },
+      "solveRecurrence": {
+        "kind": "function"
+      },
+      "stateSpaceTransform": {
+        "kind": "function"
+      },
+      "stateTransformationLinearize": {
+        "kind": "function"
+      },
+      "strictInequalities": {
+        "kind": "function"
+      },
+      "subexpr": {
+        "kind": "function"
+      },
+      "subtractSides": {
+        "kind": "function"
+      },
+      "summation": {
+        "kind": "function"
+      },
+      "sym": {
+        "kind": "function"
+      },
+      "sym2poly": {
+        "kind": "function"
+      },
+      "symCat": {
+        "kind": "function"
+      },
+      "symChol": {
+        "kind": "function"
+      },
+      "symColspace": {
+        "kind": "function"
+      },
+      "symCond": {
+        "kind": "function"
+      },
+      "symCtranspose": {
+        "kind": "function"
+      },
+      "symCumprod": {
+        "kind": "function"
+      },
+      "symCumsum": {
+        "kind": "function"
+      },
+      "symDet": {
+        "kind": "function"
+      },
+      "symDiag": {
+        "kind": "function"
+      },
+      "symEig": {
+        "kind": "function"
+      },
+      "symExpm": {
+        "kind": "function"
+      },
+      "symFunType": {
+        "kind": "function"
+      },
+      "symFunm": {
+        "kind": "function"
+      },
+      "symIn": {
+        "kind": "function"
+      },
+      "symInv": {
+        "kind": "function"
+      },
+      "symJordan": {
+        "kind": "function"
+      },
+      "symLinsolve": {
+        "kind": "function"
+      },
+      "symLogm": {
+        "kind": "function"
+      },
+      "symLu": {
+        "kind": "function"
+      },
+      "symMatrix": {
+        "kind": "function"
+      },
+      "symMax": {
+        "kind": "function"
+      },
+      "symMin": {
+        "kind": "function"
+      },
+      "symNorm": {
+        "kind": "function"
+      },
+      "symNthroot": {
+        "kind": "function"
+      },
+      "symOrth": {
+        "kind": "function"
+      },
+      "symPinv": {
+        "kind": "function"
+      },
+      "symQr": {
+        "kind": "function"
+      },
+      "symRank": {
+        "kind": "function"
+      },
+      "symReshape": {
+        "kind": "function"
+      },
+      "symRref": {
+        "kind": "function"
+      },
+      "symSort": {
+        "kind": "function"
+      },
+      "symSqrtm": {
+        "kind": "function"
+      },
+      "symSvd": {
+        "kind": "function"
+      },
+      "symTranspose": {
+        "kind": "function"
+      },
+      "symTril": {
+        "kind": "function"
+      },
+      "symTriu": {
+        "kind": "function"
+      },
+      "symVertcat": {
+        "kind": "function"
+      },
+      "symbolicEvaluate": {
+        "kind": "function"
+      },
+      "symbolicFourier": {
+        "kind": "function"
+      },
+      "symbolicIntegral": {
+        "kind": "function"
+      },
+      "symbolicPrincipalValue": {
+        "kind": "function"
+      },
+      "symbolicProd": {
+        "kind": "function"
+      },
+      "symbolicProduct": {
+        "kind": "function"
+      },
+      "symbolicSum": {
+        "kind": "function"
+      },
+      "symfalse": {
+        "kind": "object"
+      },
+      "symfun": {
+        "kind": "function"
+      },
+      "symfunmatrix": {
+        "kind": "function"
+      },
+      "symfunmatrix2symfun": {
+        "kind": "function"
+      },
+      "symmatrix": {
+        "kind": "function"
+      },
+      "symmatrix2sym": {
+        "kind": "function"
+      },
+      "sympref": {
+        "kind": "function"
+      },
+      "symprod": {
+        "kind": "function"
+      },
+      "syms": {
+        "kind": "function"
+      },
+      "symsum": {
+        "kind": "function"
+      },
+      "symtrue": {
+        "kind": "object"
+      },
+      "systemsModelLinearity": {
+        "kind": "function"
+      },
+      "systemsModelVectorRelativeOrders": {
+        "kind": "function"
+      },
+      "taylor": {
+        "kind": "function"
+      },
+      "timeConstraint": {
+        "kind": "function"
+      },
+      "toRadicals": {
+        "kind": "function"
+      },
+      "transformationFunctions": {
+        "kind": "function"
+      },
+      "vectorPotential": {
+        "kind": "function"
+      },
+      "vpa": {
+        "kind": "function"
+      },
+      "vpaintegral": {
+        "kind": "function"
+      },
+      "vpasum": {
+        "kind": "function"
+      },
+      "withAssumptions": {
+        "kind": "function"
+      },
+      "worksheet": {
+        "kind": "function"
+      },
+      "zTransform": {
+        "kind": "function"
+      },
+      "ztrans": {
+        "kind": "function"
+      }
+    },
     "./internal/dot": {
       "orderedDenseDot": {
         "kind": "function"
@@ -41533,6 +43608,2077 @@
         "kind": "function"
       },
       "sumNumberLeaves": {
+        "kind": "function"
+      }
+    }
+  },
+  "@danielsimonjr/mathts-cas": {
+    ".": {
+      "$Assumptions": {
+        "kind": "object"
+      },
+      "AffineEquations": {
+        "kind": "type"
+      },
+      "AffineStateSpaceModel": {
+        "kind": "function"
+      },
+      "AlgebraicInputValue": {
+        "kind": "type"
+      },
+      "Algebraics": {
+        "kind": "object"
+      },
+      "AnalysisDomain": {
+        "kind": "type"
+      },
+      "ApartSquareFree": {
+        "kind": "function"
+      },
+      "ArcCurvature": {
+        "kind": "function"
+      },
+      "Area": {
+        "kind": "function"
+      },
+      "AssumeOptions": {
+        "kind": "type"
+      },
+      "AssumptionBounds": {
+        "kind": "type"
+      },
+      "AssumptionDomain": {
+        "kind": "type"
+      },
+      "AssumptionInput": {
+        "kind": "type"
+      },
+      "AsymptoticDSolveValue": {
+        "kind": "function"
+      },
+      "AsymptoticDistribution": {
+        "kind": "type"
+      },
+      "AsymptoticEqual": {
+        "kind": "function"
+      },
+      "AsymptoticEquivalent": {
+        "kind": "function"
+      },
+      "AsymptoticExpectation": {
+        "kind": "function"
+      },
+      "AsymptoticGreater": {
+        "kind": "function"
+      },
+      "AsymptoticGreaterEqual": {
+        "kind": "function"
+      },
+      "AsymptoticIntegrate": {
+        "kind": "function"
+      },
+      "AsymptoticLess": {
+        "kind": "function"
+      },
+      "AsymptoticLessEqual": {
+        "kind": "function"
+      },
+      "AsymptoticOptions": {
+        "kind": "type"
+      },
+      "AsymptoticProbability": {
+        "kind": "function"
+      },
+      "AsymptoticProduct": {
+        "kind": "function"
+      },
+      "AsymptoticRSolveValue": {
+        "kind": "function"
+      },
+      "AsymptoticSolve": {
+        "kind": "function"
+      },
+      "AsymptoticSolveOptions": {
+        "kind": "type"
+      },
+      "AsymptoticSum": {
+        "kind": "function"
+      },
+      "BigO": {
+        "kind": "function"
+      },
+      "BilateralLaplaceTransform": {
+        "kind": "function"
+      },
+      "BilateralZTransform": {
+        "kind": "function"
+      },
+      "BilateralZTransformResult": {
+        "kind": "type"
+      },
+      "Booleans": {
+        "kind": "object"
+      },
+      "BuchbergerOptions": {
+        "kind": "type"
+      },
+      "CAS_BATCH_THRESHOLD": {
+        "kind": "number"
+      },
+      "CarlemanLinearization": {
+        "kind": "type"
+      },
+      "CasSimplifyOptions": {
+        "kind": "type"
+      },
+      "Casoratian": {
+        "kind": "function"
+      },
+      "CircleCurve": {
+        "kind": "type"
+      },
+      "CirclePath": {
+        "kind": "type"
+      },
+      "ClosedInterval": {
+        "kind": "type"
+      },
+      "Coefficient": {
+        "kind": "function"
+      },
+      "CoefficientArrays": {
+        "kind": "function"
+      },
+      "CoefficientList": {
+        "kind": "function"
+      },
+      "CoefficientRule": {
+        "kind": "type"
+      },
+      "CoefficientRules": {
+        "kind": "function"
+      },
+      "CoefficientTensor": {
+        "kind": "type"
+      },
+      "CoeffsMode": {
+        "kind": "type"
+      },
+      "CoeffsWithTermsResult": {
+        "kind": "type"
+      },
+      "Collect": {
+        "kind": "function"
+      },
+      "Complexes": {
+        "kind": "object"
+      },
+      "ComplexityFunction": {
+        "kind": "type"
+      },
+      "ComposeSeries": {
+        "kind": "function"
+      },
+      "ConfracOptions": {
+        "kind": "type"
+      },
+      "ConfracResult": {
+        "kind": "type"
+      },
+      "ContinuedFractionK": {
+        "kind": "function"
+      },
+      "ContinuedFractionOptions": {
+        "kind": "type"
+      },
+      "ContourIntegrateResult": {
+        "kind": "type"
+      },
+      "ControlModelInput": {
+        "kind": "type"
+      },
+      "ConvergenceCondition": {
+        "kind": "type"
+      },
+      "Convergents": {
+        "kind": "function"
+      },
+      "CumulativeDirection": {
+        "kind": "type"
+      },
+      "CumulativeInput": {
+        "kind": "type"
+      },
+      "CumulativeResult": {
+        "kind": "type"
+      },
+      "CurveInput": {
+        "kind": "type"
+      },
+      "Cyclotomic": {
+        "kind": "function"
+      },
+      "CylindricalDecomposition": {
+        "kind": "function"
+      },
+      "CylindricalDecompositionFunction": {
+        "kind": "function"
+      },
+      "CylindricalDecompositionFunctionResult": {
+        "kind": "type"
+      },
+      "D": {
+        "kind": "function"
+      },
+      "DEigensystem": {
+        "kind": "function"
+      },
+      "DEigenvalues": {
+        "kind": "function"
+      },
+      "DSolve": {
+        "kind": "function"
+      },
+      "DSolveChangeVariables": {
+        "kind": "function"
+      },
+      "DSolveResult": {
+        "kind": "type"
+      },
+      "DSolveValue": {
+        "kind": "function"
+      },
+      "DaeCallback": {
+        "kind": "type"
+      },
+      "DaeOptions": {
+        "kind": "type"
+      },
+      "DaeToOdeResult": {
+        "kind": "type"
+      },
+      "DecompOptions": {
+        "kind": "type"
+      },
+      "DecompPart": {
+        "kind": "type"
+      },
+      "DecompResult": {
+        "kind": "type"
+      },
+      "Decompose": {
+        "kind": "function"
+      },
+      "DecoupledBlocks": {
+        "kind": "type"
+      },
+      "DerivativeOptions": {
+        "kind": "type"
+      },
+      "DerivativeRelation": {
+        "kind": "type"
+      },
+      "DerivativeResult": {
+        "kind": "type"
+      },
+      "DerivativeSpec": {
+        "kind": "type"
+      },
+      "DifferenceDelta": {
+        "kind": "function"
+      },
+      "DifferenceQuotient": {
+        "kind": "function"
+      },
+      "DifferenceRootReduce": {
+        "kind": "function"
+      },
+      "DifferenceRootReduction": {
+        "kind": "type"
+      },
+      "DifferentialRootForm": {
+        "kind": "type"
+      },
+      "DifferentialRootReduce": {
+        "kind": "function"
+      },
+      "DirichletConvolve": {
+        "kind": "function"
+      },
+      "DirichletTransform": {
+        "kind": "function"
+      },
+      "DiscontinuityKind": {
+        "kind": "type"
+      },
+      "DiscontinuityPoint": {
+        "kind": "type"
+      },
+      "DiscreteAsymptotic": {
+        "kind": "function"
+      },
+      "DiscreteConvolve": {
+        "kind": "function"
+      },
+      "DiscreteDelta": {
+        "kind": "function"
+      },
+      "DiscreteLimit": {
+        "kind": "function"
+      },
+      "DiscreteLimitOptions": {
+        "kind": "type"
+      },
+      "DiscreteMaxLimit": {
+        "kind": "function"
+      },
+      "DiscreteMinLimit": {
+        "kind": "function"
+      },
+      "DiscreteRatio": {
+        "kind": "function"
+      },
+      "DiscreteShift": {
+        "kind": "function"
+      },
+      "Discriminant": {
+        "kind": "function"
+      },
+      "DomainName": {
+        "kind": "type"
+      },
+      "DomainValue": {
+        "kind": "type"
+      },
+      "DsolveOptions": {
+        "kind": "type"
+      },
+      "Dt": {
+        "kind": "function"
+      },
+      "EigensystemOptions": {
+        "kind": "type"
+      },
+      "Eliminate": {
+        "kind": "function"
+      },
+      "EquationMatrix": {
+        "kind": "type"
+      },
+      "ExactSolution": {
+        "kind": "type"
+      },
+      "ExcludedFormPattern": {
+        "kind": "type"
+      },
+      "ExcludedFormsSpec": {
+        "kind": "type"
+      },
+      "Exists": {
+        "kind": "function"
+      },
+      "Exponent": {
+        "kind": "function"
+      },
+      "ExponentialGeneratingFunction": {
+        "kind": "function"
+      },
+      "ExtractedSymbolicPoly": {
+        "kind": "type"
+      },
+      "ExtremumPoint": {
+        "kind": "type"
+      },
+      "Factor": {
+        "kind": "function"
+      },
+      "FactorList": {
+        "kind": "function"
+      },
+      "FactorListEntry": {
+        "kind": "type"
+      },
+      "FactorOptions": {
+        "kind": "type"
+      },
+      "FactorSquareFree": {
+        "kind": "function"
+      },
+      "FactorSquareFreeList": {
+        "kind": "function"
+      },
+      "FactorTerms": {
+        "kind": "function"
+      },
+      "FactorTermsList": {
+        "kind": "function"
+      },
+      "FeedbackLinearization": {
+        "kind": "type"
+      },
+      "FieldChart": {
+        "kind": "type"
+      },
+      "FindGeneratingFunction": {
+        "kind": "function"
+      },
+      "FindInstance": {
+        "kind": "function"
+      },
+      "FindLinearRecurrence": {
+        "kind": "function"
+      },
+      "FindRepeat": {
+        "kind": "function"
+      },
+      "FindSequenceFunction": {
+        "kind": "function"
+      },
+      "FindTransientRepeat": {
+        "kind": "function"
+      },
+      "FiniteField": {
+        "kind": "function"
+      },
+      "FiniteFieldElement": {
+        "kind": "function"
+      },
+      "FiniteFieldElementNorm": {
+        "kind": "function"
+      },
+      "FiniteFieldElementPrimitiveQ": {
+        "kind": "function"
+      },
+      "FiniteFieldElementTrace": {
+        "kind": "function"
+      },
+      "FiniteFieldEmbedding": {
+        "kind": "function"
+      },
+      "FiniteFieldEmbeddingMap": {
+        "kind": "type"
+      },
+      "FiniteFieldIndex": {
+        "kind": "function"
+      },
+      "FiniteFieldObject": {
+        "kind": "type"
+      },
+      "FiniteFieldOptions": {
+        "kind": "type"
+      },
+      "FiniteFieldRepresentation": {
+        "kind": "type"
+      },
+      "FiniteFieldSource": {
+        "kind": "type"
+      },
+      "FiniteFieldValue": {
+        "kind": "type"
+      },
+      "ForAll": {
+        "kind": "function"
+      },
+      "FourierCosCoefficient": {
+        "kind": "function"
+      },
+      "FourierCosSeries": {
+        "kind": "function"
+      },
+      "FourierCosTransform": {
+        "kind": "function"
+      },
+      "FourierSequenceTransform": {
+        "kind": "function"
+      },
+      "FourierSeriesOptions": {
+        "kind": "type"
+      },
+      "FourierSinCoefficient": {
+        "kind": "function"
+      },
+      "FourierSinSeries": {
+        "kind": "function"
+      },
+      "FourierSinTransform": {
+        "kind": "function"
+      },
+      "FourierTransform": {
+        "kind": "function"
+      },
+      "FourierTransformOptions": {
+        "kind": "type"
+      },
+      "FourierTrigSeries": {
+        "kind": "function"
+      },
+      "FoxHForm": {
+        "kind": "type"
+      },
+      "FoxHParam": {
+        "kind": "type"
+      },
+      "FrobeniusAutomorphism": {
+        "kind": "function"
+      },
+      "FromFiniteField": {
+        "kind": "function"
+      },
+      "FromFiniteFieldIndex": {
+        "kind": "function"
+      },
+      "FunctionAnalysis": {
+        "kind": "type"
+      },
+      "FunctionConvexityResult": {
+        "kind": "type"
+      },
+      "FunctionDiscontinuitiesResult": {
+        "kind": "type"
+      },
+      "FunctionDomain": {
+        "kind": "function"
+      },
+      "FunctionMonotonicity": {
+        "kind": "function"
+      },
+      "FunctionPeriod": {
+        "kind": "function"
+      },
+      "FunctionPole": {
+        "kind": "type"
+      },
+      "FunctionPolesOptions": {
+        "kind": "type"
+      },
+      "FunctionRange": {
+        "kind": "function"
+      },
+      "FunctionSingularitiesOptions": {
+        "kind": "type"
+      },
+      "FunctionSingularitiesResult": {
+        "kind": "type"
+      },
+      "FunctionSingularity": {
+        "kind": "type"
+      },
+      "GaussianIntegers": {
+        "kind": "object"
+      },
+      "GeneratedConditionsResult": {
+        "kind": "type"
+      },
+      "GeneratingFunction": {
+        "kind": "function"
+      },
+      "GenericCylindricalDecomposition": {
+        "kind": "function"
+      },
+      "GenericDecomposition": {
+        "kind": "type"
+      },
+      "GreenFunction": {
+        "kind": "function"
+      },
+      "GroebnerBasis": {
+        "kind": "function"
+      },
+      "HankelTransform": {
+        "kind": "function"
+      },
+      "HankelTransformOptions": {
+        "kind": "type"
+      },
+      "HypergeometricOrders": {
+        "kind": "type"
+      },
+      "InstanceDomain": {
+        "kind": "type"
+      },
+      "Integers": {
+        "kind": "object"
+      },
+      "IntegrateChangeVariables": {
+        "kind": "function"
+      },
+      "InterpolatedField": {
+        "kind": "type"
+      },
+      "InterpolatedSolution": {
+        "kind": "type"
+      },
+      "InverseBilateralLaplaceOptions": {
+        "kind": "type"
+      },
+      "InverseBilateralLaplaceTransform": {
+        "kind": "function"
+      },
+      "InverseBilateralZTransform": {
+        "kind": "function"
+      },
+      "InverseBilateralZTransformOptions": {
+        "kind": "type"
+      },
+      "InverseFourierCosTransform": {
+        "kind": "function"
+      },
+      "InverseFourierSequenceTransform": {
+        "kind": "function"
+      },
+      "InverseFourierSinTransform": {
+        "kind": "function"
+      },
+      "InverseFourierTransform": {
+        "kind": "function"
+      },
+      "InverseHankelTransform": {
+        "kind": "function"
+      },
+      "InverseHilbertTransform": {
+        "kind": "function"
+      },
+      "InverseLaplaceTransform": {
+        "kind": "function"
+      },
+      "InverseMellinOptions": {
+        "kind": "type"
+      },
+      "InverseMellinTransform": {
+        "kind": "function"
+      },
+      "InverseRadonTransform": {
+        "kind": "function"
+      },
+      "InverseSeries": {
+        "kind": "function"
+      },
+      "InverseZTransform": {
+        "kind": "function"
+      },
+      "IrreducibleOptions": {
+        "kind": "type"
+      },
+      "IrreduciblePolynomialQ": {
+        "kind": "function"
+      },
+      "IsAlwaysOptions": {
+        "kind": "type"
+      },
+      "IsolateOptions": {
+        "kind": "type"
+      },
+      "IsolatingInterval": {
+        "kind": "function"
+      },
+      "IsolatingRectangle": {
+        "kind": "type"
+      },
+      "LaplaceTransform": {
+        "kind": "function"
+      },
+      "Limit": {
+        "kind": "function"
+      },
+      "LimitBoundOptions": {
+        "kind": "type"
+      },
+      "LimitDirection": {
+        "kind": "type"
+      },
+      "LimitOptions": {
+        "kind": "type"
+      },
+      "LineIntegrate": {
+        "kind": "function"
+      },
+      "LinearRecurrence": {
+        "kind": "function"
+      },
+      "ListZTransform": {
+        "kind": "function"
+      },
+      "ListZTransformEntry": {
+        "kind": "type"
+      },
+      "LogicalExpand": {
+        "kind": "function"
+      },
+      "MassMatrixForm": {
+        "kind": "type"
+      },
+      "MaxLimit": {
+        "kind": "function"
+      },
+      "MeijerGForm": {
+        "kind": "type"
+      },
+      "MellinConvolve": {
+        "kind": "function"
+      },
+      "MellinTransform": {
+        "kind": "function"
+      },
+      "MinLimit": {
+        "kind": "function"
+      },
+      "ModelLinearity": {
+        "kind": "type"
+      },
+      "MonomialList": {
+        "kind": "function"
+      },
+      "MonomialOrder": {
+        "kind": "type"
+      },
+      "MonomialOrderOptions": {
+        "kind": "type"
+      },
+      "MonotonicityOptions": {
+        "kind": "type"
+      },
+      "MonotonicityResult": {
+        "kind": "type"
+      },
+      "NDEigenOptions": {
+        "kind": "type"
+      },
+      "NDEigensystem": {
+        "kind": "function"
+      },
+      "NDEigenvalues": {
+        "kind": "function"
+      },
+      "NDSolve": {
+        "kind": "function"
+      },
+      "NDSolveOptions": {
+        "kind": "type"
+      },
+      "NDSolveResult": {
+        "kind": "type"
+      },
+      "NDSolveValue": {
+        "kind": "function"
+      },
+      "NLineIntegrate": {
+        "kind": "function"
+      },
+      "NProduct": {
+        "kind": "function"
+      },
+      "NRoots": {
+        "kind": "function"
+      },
+      "NSolve": {
+        "kind": "function"
+      },
+      "NSolveValues": {
+        "kind": "function"
+      },
+      "NSum": {
+        "kind": "function"
+      },
+      "NSumMethod": {
+        "kind": "type"
+      },
+      "NSumOptions": {
+        "kind": "type"
+      },
+      "NSurfaceIntegrate": {
+        "kind": "function"
+      },
+      "NegativeIntegers": {
+        "kind": "object"
+      },
+      "NegativeRationals": {
+        "kind": "object"
+      },
+      "NegativeReals": {
+        "kind": "object"
+      },
+      "NestedCoefficientList": {
+        "kind": "type"
+      },
+      "NoClosedFormError": {
+        "kind": "function"
+      },
+      "NonNegativeIntegers": {
+        "kind": "object"
+      },
+      "NonNegativeRationals": {
+        "kind": "object"
+      },
+      "NonNegativeReals": {
+        "kind": "object"
+      },
+      "NonPositiveIntegers": {
+        "kind": "object"
+      },
+      "NonPositiveRationals": {
+        "kind": "object"
+      },
+      "NonPositiveReals": {
+        "kind": "object"
+      },
+      "NonlinearEquations": {
+        "kind": "type"
+      },
+      "NonlinearModelOptions": {
+        "kind": "type"
+      },
+      "NonlinearStateSpaceModel": {
+        "kind": "function"
+      },
+      "NonlinearTransformation": {
+        "kind": "type"
+      },
+      "NorlundB": {
+        "kind": "function"
+      },
+      "Normalize": {
+        "kind": "function"
+      },
+      "NumberFieldElement": {
+        "kind": "type"
+      },
+      "NumericEigensystem": {
+        "kind": "type"
+      },
+      "NumericPdeCoefficient": {
+        "kind": "type"
+      },
+      "OdeBlockFunction": {
+        "kind": "type"
+      },
+      "OdeBlockOptions": {
+        "kind": "type"
+      },
+      "OdeCallback": {
+        "kind": "type"
+      },
+      "OdeFunctionOptions": {
+        "kind": "type"
+      },
+      "OdeSolutionFunction": {
+        "kind": "type"
+      },
+      "OdeState": {
+        "kind": "type"
+      },
+      "OdeVectorField": {
+        "kind": "type"
+      },
+      "OutputTracker": {
+        "kind": "type"
+      },
+      "ParameterRange": {
+        "kind": "type"
+      },
+      "ParametricCurve": {
+        "kind": "type"
+      },
+      "ParametricNDSolve": {
+        "kind": "function"
+      },
+      "ParametricNDSolveValue": {
+        "kind": "function"
+      },
+      "ParametricSolid": {
+        "kind": "type"
+      },
+      "ParametricSolution": {
+        "kind": "type"
+      },
+      "ParametricSolutionValue": {
+        "kind": "type"
+      },
+      "ParametricSurface": {
+        "kind": "type"
+      },
+      "ParametricValue": {
+        "kind": "type"
+      },
+      "PartialFractionDecomposition": {
+        "kind": "type"
+      },
+      "PartialFractionTerm": {
+        "kind": "type"
+      },
+      "PdeCoefficientState": {
+        "kind": "type"
+      },
+      "PdeCoefficients": {
+        "kind": "type"
+      },
+      "PdeCoefficientsOptions": {
+        "kind": "type"
+      },
+      "PeriodicSingularity": {
+        "kind": "type"
+      },
+      "PoleRegion": {
+        "kind": "type"
+      },
+      "PoleResult": {
+        "kind": "type"
+      },
+      "PolygonPath": {
+        "kind": "type"
+      },
+      "PolynomialDegreeError": {
+        "kind": "function"
+      },
+      "PolynomialExtendedGCD": {
+        "kind": "function"
+      },
+      "PolynomialGCD": {
+        "kind": "function"
+      },
+      "PolynomialGCDOptions": {
+        "kind": "type"
+      },
+      "PolynomialMod": {
+        "kind": "function"
+      },
+      "PolynomialModulusOption": {
+        "kind": "type"
+      },
+      "PolynomialQuotientRemainder": {
+        "kind": "function"
+      },
+      "PolynomialReduce": {
+        "kind": "function"
+      },
+      "PolynomialReduceResult": {
+        "kind": "type"
+      },
+      "PolynomialReduction": {
+        "kind": "function"
+      },
+      "PolynomialSizeError": {
+        "kind": "function"
+      },
+      "PolynomialSumOfSquaresList": {
+        "kind": "function"
+      },
+      "PositiveIntegers": {
+        "kind": "object"
+      },
+      "PositiveRationals": {
+        "kind": "object"
+      },
+      "PositiveReals": {
+        "kind": "object"
+      },
+      "PrimitivePolynomialQ": {
+        "kind": "function"
+      },
+      "QuadraticIrrationalQ": {
+        "kind": "function"
+      },
+      "QuantifierDomain": {
+        "kind": "type"
+      },
+      "RFixedPoints": {
+        "kind": "function"
+      },
+      "RSolve": {
+        "kind": "function"
+      },
+      "RSolveResult": {
+        "kind": "type"
+      },
+      "RSolveValue": {
+        "kind": "function"
+      },
+      "RStabilityConditions": {
+        "kind": "function"
+      },
+      "RadicalOptions": {
+        "kind": "type"
+      },
+      "RadonTransform": {
+        "kind": "function"
+      },
+      "Reals": {
+        "kind": "object"
+      },
+      "RecurrenceSolution": {
+        "kind": "type"
+      },
+      "RecurrenceTable": {
+        "kind": "function"
+      },
+      "RecurrenceTableOptions": {
+        "kind": "type"
+      },
+      "Reduce": {
+        "kind": "function"
+      },
+      "ReducedIndexSystem": {
+        "kind": "type"
+      },
+      "ReducedOrderSystem": {
+        "kind": "type"
+      },
+      "ReducedRedundancies": {
+        "kind": "type"
+      },
+      "RegionPredicate": {
+        "kind": "type"
+      },
+      "ReplacedFunction": {
+        "kind": "type"
+      },
+      "ResidueSum": {
+        "kind": "function"
+      },
+      "ResidueSumOptions": {
+        "kind": "type"
+      },
+      "Resolve": {
+        "kind": "function"
+      },
+      "Resultant": {
+        "kind": "function"
+      },
+      "RootApproximant": {
+        "kind": "function"
+      },
+      "RootReduce": {
+        "kind": "function"
+      },
+      "RootSum": {
+        "kind": "function"
+      },
+      "RootSumResult": {
+        "kind": "type"
+      },
+      "Roots": {
+        "kind": "function"
+      },
+      "SemialgebraicComponentInstances": {
+        "kind": "function"
+      },
+      "SequenceEntry": {
+        "kind": "type"
+      },
+      "Series": {
+        "kind": "function"
+      },
+      "SeriesCenter": {
+        "kind": "type"
+      },
+      "SeriesCoefficient": {
+        "kind": "function"
+      },
+      "SeriesData": {
+        "kind": "function"
+      },
+      "SeriesNormal": {
+        "kind": "function"
+      },
+      "SeriesOptions": {
+        "kind": "type"
+      },
+      "ShiftSpec": {
+        "kind": "type"
+      },
+      "SimplifyFractionOptions": {
+        "kind": "type"
+      },
+      "SingularityKind": {
+        "kind": "type"
+      },
+      "Solve": {
+        "kind": "function"
+      },
+      "SolveAlways": {
+        "kind": "function"
+      },
+      "SolveBlock": {
+        "kind": "type"
+      },
+      "SolveBlockDefinition": {
+        "kind": "type"
+      },
+      "SolveBlockFunction": {
+        "kind": "type"
+      },
+      "SolveBlockGuess": {
+        "kind": "type"
+      },
+      "SolveBlockMethod": {
+        "kind": "type"
+      },
+      "SolveBlockMultiStart": {
+        "kind": "type"
+      },
+      "SolveBlockObjective": {
+        "kind": "type"
+      },
+      "SolveBlockParameters": {
+        "kind": "type"
+      },
+      "SolveBlockSolution": {
+        "kind": "type"
+      },
+      "SolveBlockValues": {
+        "kind": "type"
+      },
+      "SolveOptions": {
+        "kind": "type"
+      },
+      "SolveResult": {
+        "kind": "type"
+      },
+      "SolveValue": {
+        "kind": "type"
+      },
+      "SolveValues": {
+        "kind": "function"
+      },
+      "SphereSurface": {
+        "kind": "type"
+      },
+      "StabilityCondition": {
+        "kind": "type"
+      },
+      "StateTransformationLinearization": {
+        "kind": "type"
+      },
+      "SubexprReplacement": {
+        "kind": "type"
+      },
+      "SubexprResult": {
+        "kind": "type"
+      },
+      "SubresultantPolynomialRemainders": {
+        "kind": "function"
+      },
+      "SubresultantPolynomials": {
+        "kind": "function"
+      },
+      "Subresultants": {
+        "kind": "function"
+      },
+      "SumBound": {
+        "kind": "type"
+      },
+      "SumConvergence": {
+        "kind": "function"
+      },
+      "SurfaceInput": {
+        "kind": "type"
+      },
+      "SurfaceIntegrate": {
+        "kind": "function"
+      },
+      "SymArrayInput": {
+        "kind": "type"
+      },
+      "SymEntryInput": {
+        "kind": "type"
+      },
+      "SymExpr": {
+        "kind": "function"
+      },
+      "SymFlag": {
+        "kind": "type"
+      },
+      "SymFunction": {
+        "kind": "function"
+      },
+      "SymInput": {
+        "kind": "type"
+      },
+      "SymMatrixExpr": {
+        "kind": "function"
+      },
+      "SymMatrixFunction": {
+        "kind": "function"
+      },
+      "SymMatrixInput": {
+        "kind": "type"
+      },
+      "SymMatrixOperand": {
+        "kind": "type"
+      },
+      "SymNormOrder": {
+        "kind": "type"
+      },
+      "SymOrthOptions": {
+        "kind": "type"
+      },
+      "SymPreferenceName": {
+        "kind": "type"
+      },
+      "SymPreferences": {
+        "kind": "type"
+      },
+      "SymSortOptions": {
+        "kind": "type"
+      },
+      "SymSortResult": {
+        "kind": "type"
+      },
+      "SymbolicBound": {
+        "kind": "type"
+      },
+      "SymbolicDomain": {
+        "kind": "type"
+      },
+      "SymbolicEigResult": {
+        "kind": "type"
+      },
+      "SymbolicEigensystem": {
+        "kind": "type"
+      },
+      "SymbolicJordanResult": {
+        "kind": "type"
+      },
+      "SymbolicLinearSolution": {
+        "kind": "type"
+      },
+      "SymbolicLuResult": {
+        "kind": "type"
+      },
+      "SymbolicMatrix": {
+        "kind": "function"
+      },
+      "SymbolicQrResult": {
+        "kind": "type"
+      },
+      "SymbolicReduceOptions": {
+        "kind": "type"
+      },
+      "SymbolicSolution": {
+        "kind": "type"
+      },
+      "SymbolicSolveOptions": {
+        "kind": "type"
+      },
+      "SymbolicSvdResult": {
+        "kind": "type"
+      },
+      "SymmetricPolynomial": {
+        "kind": "function"
+      },
+      "SymmetricReduction": {
+        "kind": "function"
+      },
+      "TimeConstraintSpec": {
+        "kind": "type"
+      },
+      "ToFiniteField": {
+        "kind": "function"
+      },
+      "ToNumberField": {
+        "kind": "function"
+      },
+      "ToRadicals": {
+        "kind": "function"
+      },
+      "TotalDerivativeOptions": {
+        "kind": "type"
+      },
+      "TransformationFunctionsSpec": {
+        "kind": "type"
+      },
+      "TransformationStep": {
+        "kind": "type"
+      },
+      "TransformedField": {
+        "kind": "function"
+      },
+      "TriangleSurface": {
+        "kind": "type"
+      },
+      "TruncateSum": {
+        "kind": "function"
+      },
+      "UncertaintyExpression": {
+        "kind": "type"
+      },
+      "UncertaintyPropagationOptions": {
+        "kind": "type"
+      },
+      "UncertaintyPropagationResult": {
+        "kind": "type"
+      },
+      "UnilateralConvolve": {
+        "kind": "function"
+      },
+      "UnilateralDiscreteConvolve": {
+        "kind": "function"
+      },
+      "UnitStep": {
+        "kind": "function"
+      },
+      "Volume": {
+        "kind": "function"
+      },
+      "VpaIntegralOptions": {
+        "kind": "type"
+      },
+      "VpaOptions": {
+        "kind": "type"
+      },
+      "WorksheetHostOptions": {
+        "kind": "type"
+      },
+      "Wronskian": {
+        "kind": "function"
+      },
+      "WronskianOptions": {
+        "kind": "type"
+      },
+      "ZTransform": {
+        "kind": "function"
+      },
+      "addSides": {
+        "kind": "function"
+      },
+      "adjoint": {
+        "kind": "function"
+      },
+      "affineStateSpaceModel": {
+        "kind": "function"
+      },
+      "all": {
+        "kind": "function"
+      },
+      "any": {
+        "kind": "function"
+      },
+      "applySides": {
+        "kind": "function"
+      },
+      "argnames": {
+        "kind": "function"
+      },
+      "assume": {
+        "kind": "function"
+      },
+      "assumeAlso": {
+        "kind": "function"
+      },
+      "assumeFunction": {
+        "kind": "function"
+      },
+      "assumptionsOf": {
+        "kind": "function"
+      },
+      "asymptotic": {
+        "kind": "function"
+      },
+      "asymptoticOutputTracker": {
+        "kind": "function"
+      },
+      "between": {
+        "kind": "function"
+      },
+      "carlemanLinearize": {
+        "kind": "function"
+      },
+      "casDerivative": {
+        "kind": "function"
+      },
+      "casExpand": {
+        "kind": "function"
+      },
+      "casFactor": {
+        "kind": "function"
+      },
+      "casSimplify": {
+        "kind": "function"
+      },
+      "cat": {
+        "kind": "function"
+      },
+      "changeIntegrationVariable": {
+        "kind": "function"
+      },
+      "chol": {
+        "kind": "function"
+      },
+      "clearAssumptions": {
+        "kind": "function"
+      },
+      "coeffs": {
+        "kind": "function"
+      },
+      "coeffsWithTerms": {
+        "kind": "function"
+      },
+      "colon": {
+        "kind": "function"
+      },
+      "colspace": {
+        "kind": "function"
+      },
+      "complexityFunction": {
+        "kind": "function"
+      },
+      "compose": {
+        "kind": "function"
+      },
+      "computeUncertainty": {
+        "kind": "function"
+      },
+      "confrac": {
+        "kind": "function"
+      },
+      "contourIntegrate": {
+        "kind": "function"
+      },
+      "curl": {
+        "kind": "function"
+      },
+      "daeFunction": {
+        "kind": "function"
+      },
+      "daeIncidenceMatrix": {
+        "kind": "function"
+      },
+      "decomp": {
+        "kind": "function"
+      },
+      "denom": {
+        "kind": "function"
+      },
+      "directionalDerivative": {
+        "kind": "function"
+      },
+      "discontPoints": {
+        "kind": "function"
+      },
+      "divergence": {
+        "kind": "function"
+      },
+      "divideSides": {
+        "kind": "function"
+      },
+      "dsolve": {
+        "kind": "function"
+      },
+      "eig": {
+        "kind": "function"
+      },
+      "eq": {
+        "kind": "function"
+      },
+      "equationsToMatrix": {
+        "kind": "function"
+      },
+      "excludedForms": {
+        "kind": "function"
+      },
+      "expandDenominator": {
+        "kind": "function"
+      },
+      "expandNumerator": {
+        "kind": "function"
+      },
+      "explicit": {
+        "kind": "function"
+      },
+      "extractSymbolicPolynomial": {
+        "kind": "function"
+      },
+      "feedbackLinearize": {
+        "kind": "function"
+      },
+      "findDecoupledBlocks": {
+        "kind": "function"
+      },
+      "findSymType": {
+        "kind": "function"
+      },
+      "finverse": {
+        "kind": "function"
+      },
+      "floatDigits": {
+        "kind": "function"
+      },
+      "fold": {
+        "kind": "function"
+      },
+      "formula": {
+        "kind": "function"
+      },
+      "fourierSeries": {
+        "kind": "function"
+      },
+      "foxHReduce": {
+        "kind": "function"
+      },
+      "functionAnalysis": {
+        "kind": "function"
+      },
+      "functionAnalytic": {
+        "kind": "function"
+      },
+      "functionBijective": {
+        "kind": "function"
+      },
+      "functionContinuous": {
+        "kind": "function"
+      },
+      "functionConvexity": {
+        "kind": "function"
+      },
+      "functionDiscontinuities": {
+        "kind": "function"
+      },
+      "functionMeromorphic": {
+        "kind": "function"
+      },
+      "functionPoles": {
+        "kind": "function"
+      },
+      "functionSingularities": {
+        "kind": "function"
+      },
+      "functionSurjective": {
+        "kind": "function"
+      },
+      "functionalDerivative": {
+        "kind": "function"
+      },
+      "ge": {
+        "kind": "function"
+      },
+      "generateConditions": {
+        "kind": "function"
+      },
+      "getAssumptionBounds": {
+        "kind": "function"
+      },
+      "getAssumptions": {
+        "kind": "function"
+      },
+      "globalExtrema": {
+        "kind": "function"
+      },
+      "globalMaxima": {
+        "kind": "function"
+      },
+      "globalMinima": {
+        "kind": "function"
+      },
+      "gradientSymbolic": {
+        "kind": "function"
+      },
+      "groebnerBasis": {
+        "kind": "function"
+      },
+      "gt": {
+        "kind": "function"
+      },
+      "hamiltonianVectorField": {
+        "kind": "function"
+      },
+      "has": {
+        "kind": "function"
+      },
+      "hasAssumption": {
+        "kind": "function"
+      },
+      "hasSymType": {
+        "kind": "function"
+      },
+      "hessian": {
+        "kind": "function"
+      },
+      "horner": {
+        "kind": "function"
+      },
+      "horzcat": {
+        "kind": "function"
+      },
+      "htrans": {
+        "kind": "function"
+      },
+      "ifourier": {
+        "kind": "function"
+      },
+      "ihtrans": {
+        "kind": "function"
+      },
+      "ilaplace": {
+        "kind": "function"
+      },
+      "implicitDiff": {
+        "kind": "function"
+      },
+      "inDomain": {
+        "kind": "function"
+      },
+      "integrate": {
+        "kind": "function"
+      },
+      "integrateByParts": {
+        "kind": "function"
+      },
+      "inverseLaplace": {
+        "kind": "function"
+      },
+      "inverseLaplaceTransform": {
+        "kind": "function"
+      },
+      "isAlways": {
+        "kind": "function"
+      },
+      "isContinuous": {
+        "kind": "function"
+      },
+      "isLowIndexDAE": {
+        "kind": "function"
+      },
+      "isStrictInequality": {
+        "kind": "function"
+      },
+      "isSymType": {
+        "kind": "function"
+      },
+      "isequaln": {
+        "kind": "function"
+      },
+      "isfinite": {
+        "kind": "function"
+      },
+      "isinf": {
+        "kind": "function"
+      },
+      "isnan": {
+        "kind": "function"
+      },
+      "isolate": {
+        "kind": "function"
+      },
+      "iztrans": {
+        "kind": "function"
+      },
+      "jacobian": {
+        "kind": "function"
+      },
+      "jordan": {
+        "kind": "function"
+      },
+      "laplace": {
+        "kind": "function"
+      },
+      "laplacian": {
+        "kind": "function"
+      },
+      "ldivide": {
+        "kind": "function"
+      },
+      "le": {
+        "kind": "function"
+      },
+      "lhs": {
+        "kind": "function"
+      },
+      "limit": {
+        "kind": "function"
+      },
+      "localExtrema": {
+        "kind": "function"
+      },
+      "localMaxima": {
+        "kind": "function"
+      },
+      "localMinima": {
+        "kind": "function"
+      },
+      "logical": {
+        "kind": "function"
+      },
+      "logm": {
+        "kind": "function"
+      },
+      "lt": {
+        "kind": "function"
+      },
+      "lu": {
+        "kind": "function"
+      },
+      "mapSymType": {
+        "kind": "function"
+      },
+      "massMatrixForm": {
+        "kind": "function"
+      },
+      "meijerGReduce": {
+        "kind": "function"
+      },
+      "minimalPolynomial": {
+        "kind": "function"
+      },
+      "mldivide": {
+        "kind": "function"
+      },
+      "mpower": {
+        "kind": "function"
+      },
+      "mrdivide": {
+        "kind": "function"
+      },
+      "mtimes": {
+        "kind": "function"
+      },
+      "multiplySides": {
+        "kind": "function"
+      },
+      "multivariateTaylor": {
+        "kind": "function"
+      },
+      "ne": {
+        "kind": "function"
+      },
+      "nonlinearStateSpaceModel": {
+        "kind": "function"
+      },
+      "notElement": {
+        "kind": "function"
+      },
+      "numden": {
+        "kind": "function"
+      },
+      "numer": {
+        "kind": "function"
+      },
+      "odeFunction": {
+        "kind": "function"
+      },
+      "odeGeneral": {
+        "kind": "function"
+      },
+      "odeToVectorField": {
+        "kind": "function"
+      },
+      "partialDerivative": {
+        "kind": "function"
+      },
+      "partialFractionElements": {
+        "kind": "function"
+      },
+      "partialFractions": {
+        "kind": "function"
+      },
+      "pdeCoefficients": {
+        "kind": "function"
+      },
+      "pdeCoefficientsToDouble": {
+        "kind": "function"
+      },
+      "piecewise": {
+        "kind": "function"
+      },
+      "poissonBracket": {
+        "kind": "function"
+      },
+      "poles": {
+        "kind": "function"
+      },
+      "poly2sym": {
+        "kind": "function"
+      },
+      "polynomialDegree": {
+        "kind": "function"
+      },
+      "polynomialExpressionQ": {
+        "kind": "function"
+      },
+      "polynomialReduce": {
+        "kind": "function"
+      },
+      "potential": {
+        "kind": "function"
+      },
+      "propagateUncertainty": {
+        "kind": "function"
+      },
+      "rationalExpressionQ": {
+        "kind": "function"
+      },
+      "rectangular": {
+        "kind": "function"
+      },
+      "reduceDAEIndex": {
+        "kind": "function"
+      },
+      "reduceDAEToODE": {
+        "kind": "function"
+      },
+      "reduceDifferentialOrder": {
+        "kind": "function"
+      },
+      "reduceRedundancies": {
+        "kind": "function"
+      },
+      "refine": {
+        "kind": "function"
+      },
+      "regionFunction": {
+        "kind": "function"
+      },
+      "rhs": {
+        "kind": "function"
+      },
+      "series": {
+        "kind": "function"
+      },
+      "seriesCoefficient": {
+        "kind": "function"
+      },
+      "simplifyFraction": {
+        "kind": "function"
+      },
+      "solve": {
+        "kind": "function"
+      },
+      "solveBlock": {
+        "kind": "function"
+      },
+      "solveExact": {
+        "kind": "function"
+      },
+      "solveRecurrence": {
+        "kind": "function"
+      },
+      "stateSpaceTransform": {
+        "kind": "function"
+      },
+      "stateTransformationLinearize": {
+        "kind": "function"
+      },
+      "strictInequalities": {
+        "kind": "function"
+      },
+      "subexpr": {
+        "kind": "function"
+      },
+      "subtractSides": {
+        "kind": "function"
+      },
+      "summation": {
+        "kind": "function"
+      },
+      "sym": {
+        "kind": "function"
+      },
+      "sym2poly": {
+        "kind": "function"
+      },
+      "symCat": {
+        "kind": "function"
+      },
+      "symChol": {
+        "kind": "function"
+      },
+      "symColspace": {
+        "kind": "function"
+      },
+      "symCond": {
+        "kind": "function"
+      },
+      "symCtranspose": {
+        "kind": "function"
+      },
+      "symCumprod": {
+        "kind": "function"
+      },
+      "symCumsum": {
+        "kind": "function"
+      },
+      "symDet": {
+        "kind": "function"
+      },
+      "symDiag": {
+        "kind": "function"
+      },
+      "symEig": {
+        "kind": "function"
+      },
+      "symExpm": {
+        "kind": "function"
+      },
+      "symFunType": {
+        "kind": "function"
+      },
+      "symFunm": {
+        "kind": "function"
+      },
+      "symIn": {
+        "kind": "function"
+      },
+      "symInv": {
+        "kind": "function"
+      },
+      "symJordan": {
+        "kind": "function"
+      },
+      "symLinsolve": {
+        "kind": "function"
+      },
+      "symLogm": {
+        "kind": "function"
+      },
+      "symLu": {
+        "kind": "function"
+      },
+      "symMatrix": {
+        "kind": "function"
+      },
+      "symMax": {
+        "kind": "function"
+      },
+      "symMin": {
+        "kind": "function"
+      },
+      "symNorm": {
+        "kind": "function"
+      },
+      "symNthroot": {
+        "kind": "function"
+      },
+      "symOrth": {
+        "kind": "function"
+      },
+      "symPinv": {
+        "kind": "function"
+      },
+      "symQr": {
+        "kind": "function"
+      },
+      "symRank": {
+        "kind": "function"
+      },
+      "symReshape": {
+        "kind": "function"
+      },
+      "symRref": {
+        "kind": "function"
+      },
+      "symSort": {
+        "kind": "function"
+      },
+      "symSqrtm": {
+        "kind": "function"
+      },
+      "symSvd": {
+        "kind": "function"
+      },
+      "symTranspose": {
+        "kind": "function"
+      },
+      "symTril": {
+        "kind": "function"
+      },
+      "symTriu": {
+        "kind": "function"
+      },
+      "symVertcat": {
+        "kind": "function"
+      },
+      "symbolicEvaluate": {
+        "kind": "function"
+      },
+      "symbolicFourier": {
+        "kind": "function"
+      },
+      "symbolicIntegral": {
+        "kind": "function"
+      },
+      "symbolicPrincipalValue": {
+        "kind": "function"
+      },
+      "symbolicProd": {
+        "kind": "function"
+      },
+      "symbolicProduct": {
+        "kind": "function"
+      },
+      "symbolicSum": {
+        "kind": "function"
+      },
+      "symfalse": {
+        "kind": "object"
+      },
+      "symfun": {
+        "kind": "function"
+      },
+      "symfunmatrix": {
+        "kind": "function"
+      },
+      "symfunmatrix2symfun": {
+        "kind": "function"
+      },
+      "symmatrix": {
+        "kind": "function"
+      },
+      "symmatrix2sym": {
+        "kind": "function"
+      },
+      "sympref": {
+        "kind": "function"
+      },
+      "symprod": {
+        "kind": "function"
+      },
+      "syms": {
+        "kind": "function"
+      },
+      "symsum": {
+        "kind": "function"
+      },
+      "symtrue": {
+        "kind": "object"
+      },
+      "systemsModelLinearity": {
+        "kind": "function"
+      },
+      "systemsModelVectorRelativeOrders": {
+        "kind": "function"
+      },
+      "taylor": {
+        "kind": "function"
+      },
+      "timeConstraint": {
+        "kind": "function"
+      },
+      "toRadicals": {
+        "kind": "function"
+      },
+      "transformationFunctions": {
+        "kind": "function"
+      },
+      "vectorPotential": {
+        "kind": "function"
+      },
+      "vpa": {
+        "kind": "function"
+      },
+      "vpaintegral": {
+        "kind": "function"
+      },
+      "vpasum": {
+        "kind": "function"
+      },
+      "withAssumptions": {
+        "kind": "function"
+      },
+      "worksheet": {
+        "kind": "function"
+      },
+      "zTransform": {
+        "kind": "function"
+      },
+      "ztrans": {
         "kind": "function"
       }
     }

@@ -13,17 +13,17 @@ Classification: **function** = a callable whose surface name is its own declarat
 
 | Surface | Names |
 | --- | ---: |
-| functionsExport | 7004 |
+| functionsExport | 7006 |
 | expressionScope | 1441 |
 | compatAll | 402 |
-| packageRoot | 8374 |
-| **records** | **9129** |
+| packageRoot | 8376 |
+| **records** | **9131** |
 
 ## Counts by classification
 
 | Classification | Records |
 | --- | ---: |
-| function | 7652 |
+| function | 7654 |
 | alias | 461 |
 | helper | 1016 |
 
@@ -31,7 +31,7 @@ Classification: **function** = a callable whose surface name is its own declarat
 
 | Kind | Records |
 | --- | ---: |
-| function | 7900 |
+| function | 7902 |
 | class | 335 |
 | constant | 771 |
 | type-guard | 123 |
@@ -53,6 +53,7 @@ Classification: **function** = a callable whose surface name is its own declarat
 | assembly | types | 2 | 0 | 0 | 2 |
 | autograd | (root) | 7 | 0 | 1 | 8 |
 | autograd | tape | 0 | 0 | 2 | 2 |
+| cas | domain | 420 | 8 | 17 | 445 |
 | compat | (root) | 2 | 5 | 0 | 7 |
 | compat | complex | 0 | 1 | 0 | 1 |
 | compat | dispatch | 0 | 4 | 0 | 4 |
@@ -88,7 +89,6 @@ Classification: **function** = a callable whose surface name is its own declarat
 | expression | sandbox | 0 | 0 | 1 | 1 |
 | expression | scalar-tree | 25 | 0 | 10 | 35 |
 | expression | worksheet | 1 | 0 | 4 | 5 |
-| functions | cas | 418 | 8 | 17 | 443 |
 | functions | combinatorics | 128 | 0 | 0 | 128 |
 | functions | composite | 17 | 1 | 0 | 18 |
 | functions | control | 181 | 1 | 11 | 193 |
@@ -296,7 +296,7 @@ Classification: **function** = a callable whose surface name is its own declarat
 | `bohrRadius` | `compatBohrRadius` | compat | units | compatAll, packageRoot |
 | `boltzmann` | `compatBoltzmann` | compat | units | compatAll, packageRoot |
 | `boolean` | `namedBoolean` | compat | factories | compatAll, packageRoot |
-| `cat` | `unifiedCat` | functions | cas | functionsExport, packageRoot |
+| `cat` | `unifiedCat` | cas | domain | functionsExport, packageRoot |
 | `catalan` | `namedCatalan` | compat | factories | compatAll, packageRoot |
 | `cbrt` | `forwardedCbrt` | compat | factories | compatAll, packageRoot |
 | `ceil` | `forwardedCeil` | compat | factories | compatAll, packageRoot |
@@ -304,7 +304,7 @@ Classification: **function** = a callable whose surface name is its own declarat
 | `chain` | `publicChain` | functions | support | functionsExport, packageRoot |
 | `chiSquareTest` | `expressionChiSquareTest` | functions | typed | expressionScope |
 | `chirpZTransform` | `chirpZExpression` | functions | typed | expressionScope |
-| `chol` | `unifiedChol` | functions | cas | functionsExport, packageRoot |
+| `chol` | `unifiedChol` | cas | domain | functionsExport, packageRoot |
 | `classicalElectronRadius` | `compatClassicalElectronRadius` | compat | units | compatAll, packageRoot |
 | `clone` | `namedClone` | compat | factories | compatAll, packageRoot |
 | `column` | `columnBoundary` | compat | errors | compatAll, packageRoot |
@@ -363,7 +363,7 @@ Classification: **function** = a callable whose surface name is its own declarat
 | `e` | `E` | core | numeric | packageRoot |
 | `ecdf` | `ecdfExpression` | functions | typed | expressionScope |
 | `efimovFactor` | `compatEfimovFactor` | compat | units | compatAll, packageRoot |
-| `eig` | `unifiedEig` | functions | cas | functionsExport, packageRoot |
+| `eig` | `unifiedEig` | cas | domain | functionsExport, packageRoot |
 | `electricConstant` | `compatElectricConstant` | compat | units | compatAll, packageRoot |
 | `electronMass` | `compatElectronMass` | compat | units | compatAll, packageRoot |
 | `elementaryCharge` | `compatElementaryCharge` | compat | units | compatAll, packageRoot |
@@ -391,7 +391,7 @@ Classification: **function** = a callable whose surface name is its own declarat
 | `fix` | `forwardedFix` | compat | factories | compatAll, packageRoot |
 | `flatten` | `compatFlatten` | compat | matrix | compatAll, packageRoot |
 | `floor` | `forwardedFloor` | compat | factories | compatAll, packageRoot |
-| `fold` | `unifiedFold` | functions | cas | functionsExport, packageRoot |
+| `fold` | `unifiedFold` | cas | domain | functionsExport, packageRoot |
 | `forEach` | `namedForEach` | compat | factories | compatAll, packageRoot |
 | `format` | `namedFormat` | compat | factories | compatAll, packageRoot |
 | `fraction` | `fractionFn` | arithmetic | factory-scope | expressionScope |
@@ -415,7 +415,7 @@ Classification: **function** = a callable whose surface name is its own declarat
 | `hex` | `namedHex` | compat | instance | compatAll, packageRoot |
 | `histogram` | `histogramExpression` | functions | typed | expressionScope |
 | `hmean` | `hmeanExpression` | functions | typed | expressionScope |
-| `horzcat` | `unifiedHorzcat` | functions | cas | functionsExport, packageRoot |
+| `horzcat` | `unifiedHorzcat` | cas | domain | functionsExport, packageRoot |
 | `hyperu` | `HypergeometricU` | functions | special | functionsExport, packageRoot |
 | `hypot` | `forwardedHypot` | compat | factories | compatAll, packageRoot |
 | `i` | `I` | core | types | expressionScope, packageRoot |
@@ -515,7 +515,7 @@ Classification: **function** = a callable whose surface name is its own declarat
 | `mean` | `namedMean` | compat | factories | compatAll, packageRoot |
 | `median` | `namedMedian` | compat | factories | compatAll, packageRoot |
 | `min` | `namedMin` | compat | factories | compatAll, packageRoot |
-| `mldivide` | `unifiedMldivide` | functions | cas | functionsExport, packageRoot |
+| `mldivide` | `unifiedMldivide` | cas | domain | functionsExport, packageRoot |
 | `mod` | `forwardedMod` | compat | factories | compatAll, packageRoot |
 | `mode` | `namedMode` | compat | factories | compatAll, packageRoot |
 | `molarMass` | `compatMolarMass` | compat | units | compatAll, packageRoot |
@@ -523,8 +523,8 @@ Classification: **function** = a callable whose surface name is its own declarat
 | `molarPlanckConstant` | `compatMolarPlanckConstant` | compat | units | compatAll, packageRoot |
 | `molarVolume` | `compatMolarVolume` | compat | units | compatAll, packageRoot |
 | `moment` | `momentExpression` | functions | typed | expressionScope |
-| `mpower` | `unifiedMpower` | functions | cas | functionsExport, packageRoot |
-| `mrdivide` | `unifiedMrdivide` | functions | cas | functionsExport, packageRoot |
+| `mpower` | `unifiedMpower` | cas | domain | functionsExport, packageRoot |
+| `mrdivide` | `unifiedMrdivide` | cas | domain | functionsExport, packageRoot |
 | `multinomial` | `namedMultinomial` | compat | factories | compatAll, packageRoot |
 | `multiply` | `forwardedMultiply` | compat | factories | compatAll, packageRoot |
 | `multiplyScalar` | `forwardedMultiplyScalar` | compat | factories | compatAll, packageRoot |

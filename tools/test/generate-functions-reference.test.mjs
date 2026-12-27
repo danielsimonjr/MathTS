@@ -22,8 +22,10 @@ import {
   missingSourceExports,
 } from '../generate-functions-reference.mjs';
 
-test('workspace exports keep their image and signal layers alongside typed and factory FFTs', () => {
+test('workspace exports keep their CAS, image and signal layers alongside typed and factory FFTs', () => {
   const layers = functionLayers();
+  assert.equal(layers.get('poissonBracket'), 'cas');
+  assert.equal(layers.get('hessian'), 'cas');
   assert.equal(layers.get('gaussianFilter'), 'image');
   assert.equal(layers.get('padarray'), 'image');
   assert.equal(layers.get('ac2poly'), 'signal');

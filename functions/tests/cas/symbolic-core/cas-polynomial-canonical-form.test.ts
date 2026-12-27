@@ -16,7 +16,7 @@ import {
   toRadicals,
   PolynomialDegreeError,
 } from '../../../src/index.js';
-import { integratePolynomial } from '../../../src/cas/integration/rational-integrate.js';
+import { integratePolynomial } from '../../../../cas/src/domain/integration/rational-integrate.js';
 import { coefficientTexts, renderPolynomial } from '../../../src/typed/polynomial/render.js';
 import { polyFromExpression, polyToString } from '../../../src/typed/polynomial/ideal.js';
 import {

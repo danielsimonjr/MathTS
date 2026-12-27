@@ -5,7 +5,7 @@
  * and the exponent `i*s*w*t`.
  */
 import { afterEach, describe, expect, it } from 'vitest';
-import { Roots, ToRadicals, symbolicFourier, sympref } from '../../../src/cas/index.js';
+import { Roots, ToRadicals, symbolicFourier, sympref } from '../../../../cas/src/domain/index.js';
 import { Root } from '../../../src/special/wave-and-other/holonomic-roots.js';
 import { pairOf, wrongType } from '../exact-text.js';
 

@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/cas/solve-block/solve-block.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/solve-block/solve-block.ts)
+**Source:** [`cas/src/domain/solve-block/solve-block.ts`](https://github.com/danielsimonjr/MathTS/blob/main/cas/src/domain/solve-block/solve-block.ts)
 
 **Surfaces:** functions export
 

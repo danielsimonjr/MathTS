@@ -22,6 +22,9 @@ export function declarationPath(record) {
   const file = record.sourceFile;
   if (!file || !/^[a-z-]+\/src\/[\w/-]+\.ts$/.test(file))
     throw new Error('No declaration path for ' + record.name);
+  // The functions host emits both source trees under one declaration root.
+  if (file.startsWith('functions/src/') || file.startsWith('cas/src/domain/'))
+    return 'functions/dist/declarations/' + file.replace(/\.ts$/, '.d.ts');
   return file.replace('/src/', '/dist/').replace(/\.ts$/, '.d.ts');
 }
 

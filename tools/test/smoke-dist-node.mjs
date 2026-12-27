@@ -53,6 +53,7 @@ const CHECKS = {
   },
   autograd: (m) => assert(m.derivative((x) => x.mul(x), 3) === 6, 'd/dx x^2 at 3 === 6'),
   functions: (m) => assert(m.add(2, 3) === 5 && m.sqrt(16) === 4, 'add(2,3) and sqrt(16)'),
+  cas: (m) => assert(m.Coefficient('3*x^2 + 5*x + 1', 'x', 2) === '3', 'quadratic coefficient'),
   expression: (m) => assert(m.createParse.isFactory === true, 'createParse is a factory'),
   parser: (m) => assert(m.createParse.isFactory === true, 'createParse is a factory'),
   units: (m) => assert(m.isUnit(m.Unit.parse('5 cm')), "Unit.parse('5 cm') is a Unit"),

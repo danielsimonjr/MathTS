@@ -19,14 +19,17 @@
     "tensor/package.json": 2304,
     "autograd/dist/index.js": 75776,
     "autograd/package.json": 2304,
-    "functions/dist/index.js": 8126464,
+    "functions/dist/index.js": 8257536,
     "functions/dist/subpath-evaluate.js": 2686976,
+    "functions/dist/cas/index.js": 5636096,
     "functions/dist/dot.js": 256,
     "functions/dist/factories/internal.js": 917504,
     "functions/dist/matrix/kron-arrays.js": 256,
     "functions/dist/statistics/ordered-reductions.js": 256,
     "functions/package.json": 4352,
     "functions/dist/wasm/mathts-as.wasm": 79872,
+    "cas/dist/index.js": 256,
+    "cas/package.json": 2304,
     "expression/dist/index.js": 499712,
     "expression/dist/internal.js": 4608,
     "expression/package.json": 2560,
@@ -153,6 +156,10 @@
       "export": "Parser",
       "treeShake": true
     },
+    "functions/dist/cas/index.js": {
+      "export": "AffineStateSpaceModel",
+      "treeShake": true
+    },
     "functions/dist/dot.js": {
       "export": "orderedDenseDot",
       "treeShake": true
@@ -167,6 +174,10 @@
     },
     "functions/dist/statistics/ordered-reductions.js": {
       "export": "countNumberLeaves",
+      "treeShake": true
+    },
+    "cas/dist/index.js": {
+      "export": "AffineStateSpaceModel",
       "treeShake": true
     },
     "expression/dist/index.js": {
@@ -343,7 +354,7 @@
       "label": "functions barrel evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions';",
       "platform": "node",
-      "maxBytes": 3342336
+      "maxBytes": 3407872
     },
     {
       "label": "expression evaluate",

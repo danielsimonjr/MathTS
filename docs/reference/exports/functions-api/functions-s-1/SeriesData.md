@@ -20,4 +20,4 @@ new SeriesData(variable: string, center: SeriesCenter, coefficients: ReadonlyArr
 
 - [Public API index](../../../../api/API.md)
 - [`@danielsimonjr/mathts-functions` package guide](../../../../api/functions.md)
-- Source [`functions/src/cas/series/series-data.ts`](../../../../../functions/src/cas/series/series-data.ts)
+- Source [`cas/src/domain/series/series-data.ts`](../../../../../cas/src/domain/series/series-data.ts)

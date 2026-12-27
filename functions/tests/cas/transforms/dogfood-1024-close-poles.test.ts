@@ -4,7 +4,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import { evaluate } from '../../../src/support/evaluate.js';
-import { inverseLaplace } from '../../../src/cas/symbolic-core/symbolic.js';
+import { inverseLaplace } from '../../../../cas/src/domain/symbolic-core/symbolic.js';
 
 describe('#1024 inverseLaplace: close distinct poles', () => {
   it.each(['1/((s-1e-7)*(s+1e-7))', '1/(s^2-1e-14)'])('%s has two exponentials', (expr) => {

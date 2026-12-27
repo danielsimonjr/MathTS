@@ -75,6 +75,15 @@ test('computeGapLists finds non-functions surface names and missing reference do
 test('mapDeclarationPathToSource maps dist .d.ts back to src .ts and ignores external files', () => {
   const root = mkdtempSync(join(tmpdir(), 'func-inv-'));
   try {
+    mkdirSync(join(root, 'cas/src/domain'), { recursive: true });
+    writeFileSync(join(root, 'cas/src/domain/index.ts'), 'export {};\n');
+    assert.equal(
+      mapDeclarationPathToSource(
+        root,
+        join(root, 'functions/dist/declarations/cas/src/domain/index.d.ts')
+      ),
+      'cas/src/domain/index.ts'
+    );
     mkdirSync(join(root, 'core/src/math'), { recursive: true });
     mkdirSync(join(root, 'core/dist/math'), { recursive: true });
     mkdirSync(join(root, 'typed-function/src'), { recursive: true });
@@ -346,5 +355,16 @@ test('packageRootEntryKey separates two entries of one package', () => {
   assert.equal(
     packageRootEntryKey(kernels),
     ['statistics', './kernels', '@danielsimonjr/mathts-statistics'].join('\u0000')
+  );
+});
+
+test('the shared declaration directory does not cost a public overload its return type', () => {
+  const module =
+    '../../../node_modules/@danielsimonjr/mathts-functions/dist/declarations/functions/src/support/evaluate.js';
+  const signature = `(expression: readonly string[], options?: import("../instance/instance-api.js").CompatEvaluateOptions): import("${module}").CompiledExpressionResult[]`;
+  assert.ok(signature.length > MAX_SIGNATURE_LENGTH);
+  assert.equal(
+    normalizeWhitespaceAndBound(signature),
+    '(expression: readonly string[], options?: CompatEvaluateOptions): CompiledExpressionResult[]'
   );
 });

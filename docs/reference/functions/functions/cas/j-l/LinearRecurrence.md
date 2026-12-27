@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/cas/recurrences/linear-recurrences.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/recurrences/linear-recurrences.ts)
+**Source:** [`cas/src/domain/recurrences/linear-recurrences.ts`](https://github.com/danielsimonjr/MathTS/blob/main/cas/src/domain/recurrences/linear-recurrences.ts)
 
 **Surfaces:** functions export
 

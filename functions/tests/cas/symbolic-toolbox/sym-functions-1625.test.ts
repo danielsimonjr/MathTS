@@ -20,7 +20,7 @@ import {
   sympref,
   symsum,
   symtrue,
-} from '../../../src/cas/index.js';
+} from '../../../../cas/src/domain/index.js';
 import { evaluate } from '../../../src/support/evaluate.js';
 import { heaviside } from '../../../src/index.js';
 import { not, or, xor } from '../../../src/typed/logical.js';

@@ -237,6 +237,32 @@ test('a push with a pending changeset creates no tag and no release', (t) => {
   assert.match(result.stdout, /^HEAD=[0-9a-f]{40}$/m);
 });
 
+test('the functions release guard tracks the CAS domain separately from its facade', (t) => {
+  const fixture = makeFixture(t);
+  const guard = 'tools/test/check-release-source-versions.mjs';
+  for (const file of [guard, 'tools/test/workspaces.mjs']) {
+    fixture.write(file, readFileSync(join(repoRoot, file), 'utf8'));
+  }
+  fixture.write('package.json', { private: true, workspaces: ['functions', 'cas'] });
+  fixture.write('functions/package.json', { name: '@fixture/functions', version: '1.0.0' });
+  fixture.write('cas/package.json', { name: '@fixture/cas', version: '0.1.0' });
+  fixture.write('cas/src/domain/index.ts', 'export const degree = 1;');
+  fixture.commit('build the CAS domain in functions');
+  fixture.tagAs(BOT, '@fixture/functions@1.0.0');
+  const check = () => run(process.execPath, [guard], { cwd: fixture.work, env: fixture.env });
+
+  fixture.write('cas/src/index.ts', "export * from '@fixture/functions/internal/cas';");
+  fixture.commit('change only the CAS facade');
+  const facade = check();
+  assert.equal(facade.status, 0, failure(facade));
+
+  fixture.write('cas/src/domain/index.ts', 'export const degree = 2;');
+  fixture.commit('change the shared CAS domain');
+  const domain = check();
+  assert.equal(domain.status, 1, failure(domain));
+  assert.match(domain.stderr, /@fixture\/functions@1\.0\.0 .*\ncas\/src\/domain\/index\.ts/);
+});
+
 test('a new workspace waits for the version PR before triggering npm publication', (t) => {
   const fixture = makeFixture(t);
   fixture.write('packages/image/package.json', {

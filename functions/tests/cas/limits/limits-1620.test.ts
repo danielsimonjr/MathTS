@@ -10,7 +10,7 @@ import {
   DiscreteMinLimit,
   Limit,
   limit,
-} from '../../../src/cas/index.js';
+} from '../../../../cas/src/domain/index.js';
 import { expectPair, pairOf } from '../exact-text.js';
 import ref from '../series/series-1620-ref.json' with { type: 'json' };
 

@@ -23,4 +23,4 @@ mldivide(A: unknown, B: unknown): unknown
 
 - [Public API index](../../../../api/API.md)
 - [`@danielsimonjr/mathts-functions` package guide](../../../../api/functions.md)
-- Source [`functions/src/cas/symbolic-toolbox/sym-operators.ts`](../../../../../functions/src/cas/symbolic-toolbox/sym-operators.ts)
+- Source [`cas/src/domain/symbolic-toolbox/sym-operators.ts`](../../../../../cas/src/domain/symbolic-toolbox/sym-operators.ts)

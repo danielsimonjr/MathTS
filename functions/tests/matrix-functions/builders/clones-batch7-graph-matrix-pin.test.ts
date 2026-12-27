@@ -23,7 +23,7 @@ import { BridgeSparseMatrix, createMatrixBridge } from '@danielsimonjr/mathts-ma
 import { fft, ifft } from '../../../src/index.js';
 import { kdTreeKNN } from '@danielsimonjr/mathts-geometry';
 import { knnClassify, rankNearest } from '../../../src/ml/dbscan-knn.js';
-import { renderCoeffTimes } from '../../../src/cas/symbolic-core/render-coeff-times.js';
+import { renderCoeffTimes } from '../../../../cas/src/domain/symbolic-core/render-coeff-times.js';
 import { complexToInterleaved } from '../../../src/matrix-functions/spectral/complex-to-interleaved.js';
 function splitSeed(baseSeed: number, k: number): number {
   return ((baseSeed ^ (((k * 0x9e3779b9) | 0) >>> 0)) >>> 0) | 0;

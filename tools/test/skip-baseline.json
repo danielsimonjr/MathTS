@@ -8,6 +8,7 @@
     "@danielsimonjr/mathts-arithmetic": 0,
     "@danielsimonjr/mathts-ast": 0,
     "@danielsimonjr/mathts-autograd": 0,
+    "@danielsimonjr/mathts-cas": 0,
     "@danielsimonjr/mathts-compat": 0,
     "@danielsimonjr/mathts-core": 0,
     "@danielsimonjr/mathts-evaluator": 0,

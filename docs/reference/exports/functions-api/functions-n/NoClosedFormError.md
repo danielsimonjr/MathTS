@@ -20,4 +20,4 @@ new NoClosedFormError(message: string)
 
 - [Public API index](../../../../api/API.md)
 - [`@danielsimonjr/mathts-functions` package guide](../../../../api/functions.md)
-- Source [`functions/src/cas/symbolic-core/no-closed-form.ts`](../../../../../functions/src/cas/symbolic-core/no-closed-form.ts)
+- Source [`cas/src/domain/symbolic-core/no-closed-form.ts`](../../../../../cas/src/domain/symbolic-core/no-closed-form.ts)

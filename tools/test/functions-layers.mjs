@@ -10,8 +10,8 @@
  *     (excluding named registration hooks)
  *   - sharedImportsLayer: shared modules importing typed, factories or a domain
  *   - nativeImportsFactories: domain modules importing `functions/src/factories/**`
- *   - layerImportsCas: every `functions/src/**` module outside `cas/` (except the
- *     root `index.ts`, which re-exports the `cas/index.ts` barrel) importing `functions/src/cas/**`
+ *   - layerImportsCas: every `functions/src/**` module (except the
+ *     root `index.ts`, which re-exports the `cas/src/domain/index.ts` barrel) importing `cas/src/domain/**`
  *   - layerImportsComposite: every `functions/src/**` module outside `composite/` (except the
  *     root `index.ts`) importing `functions/src/composite/**`
  *   - barrelReexportsOutsideLayer: a domain, composite or CAS barrel
@@ -72,7 +72,7 @@ export const ALLOWED_INDEX_REEXPORT_TARGETS = new Set([
   './factories/index.js',
   ...DOMAINS.map((domain) => `./${domain}/index.js`),
   './composite/index.js',
-  './cas/index.js',
+  '../../cas/src/domain/index.js',
   './support/index.js',
 ]);
 
@@ -90,7 +90,7 @@ export const ALLOWED_REGISTRATION_HOOKS = new Set([
 export const LAYER_BARRELS = [
   ...DOMAINS.map((domain) => `functions/src/${domain}/index.ts`),
   'functions/src/composite/index.ts',
-  'functions/src/cas/index.ts',
+  'cas/src/domain/index.ts',
 ];
 
 export const VIOLATION_CATEGORIES = [
@@ -143,7 +143,7 @@ export function analyzeFunctionsLayers(graph) {
   for (const files of Object.values(modules)) {
     if (!files || typeof files !== 'object') continue;
     for (const [filePath, info] of Object.entries(files)) {
-      if (filePath.startsWith('functions/src/')) {
+      if (filePath.startsWith('functions/src/') || filePath.startsWith('cas/src/domain/')) {
         fnFiles.set(filePath, info);
       }
     }
@@ -227,8 +227,8 @@ export function analyzeFunctionsLayers(graph) {
 
       if (
         filePath !== 'functions/src/index.ts' &&
-        !filePath.startsWith('functions/src/cas/') &&
-        target.startsWith('functions/src/cas/')
+        !filePath.startsWith('cas/src/domain/') &&
+        target.startsWith('cas/src/domain/')
       ) {
         layerImportsCas.add(edge);
       }

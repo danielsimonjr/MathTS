@@ -20,4 +20,4 @@ new SymFunction(fnName: string, params: readonly string[], body?: string)
 
 - [Public API index](../../../../api/API.md)
 - [`@danielsimonjr/mathts-functions` package guide](../../../../api/functions.md)
-- Source [`functions/src/cas/symbolic-toolbox/sym-core.ts`](../../../../../functions/src/cas/symbolic-toolbox/sym-core.ts)
+- Source [`cas/src/domain/symbolic-toolbox/sym-core.ts`](../../../../../cas/src/domain/symbolic-toolbox/sym-core.ts)

@@ -2,8 +2,8 @@
  * The hand-written scanners from #3006 stay aligned with the patterns they replaced.
  */
 import { describe, expect, it } from 'vitest';
-import { primesToDiff } from '../../src/cas/calculus-kernel/ex-text.js';
-import { calledNames } from '../../src/cas/recurrences/difference-root-reduce.js';
+import { primesToDiff } from '../../../cas/src/domain/calculus-kernel/ex-text.js';
+import { calledNames } from '../../../cas/src/domain/recurrences/difference-root-reduce.js';
 import { parseFeetInches } from '../../src/support/measure-text.js';
 
 const ALPHABET = [

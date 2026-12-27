@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/cas/equation-solving/equation-tools.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/equation-solving/equation-tools.ts)
+**Source:** [`cas/src/domain/equation-solving/equation-tools.ts`](https://github.com/danielsimonjr/MathTS/blob/main/cas/src/domain/equation-solving/equation-tools.ts)
 
 **Surfaces:** functions export
 

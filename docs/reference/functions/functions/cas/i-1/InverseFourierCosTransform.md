@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/cas/integral-transforms/fourier-transforms.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/integral-transforms/fourier-transforms.ts)
+**Source:** [`cas/src/domain/integral-transforms/fourier-transforms.ts`](https://github.com/danielsimonjr/MathTS/blob/main/cas/src/domain/integral-transforms/fourier-transforms.ts)
 
 **Surfaces:** functions export
 

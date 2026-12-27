@@ -20,7 +20,7 @@ import {
   FromFiniteFieldIndex,
   PrimitivePolynomialQ,
   ToFiniteField,
-} from '../../../src/cas/index.js';
+} from '../../../../cas/src/domain/index.js';
 import { wrongType } from '../exact-text.js';
 import ref from './finite-fields-1625-ref.json' with { type: 'json' };
 

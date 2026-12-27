@@ -22,7 +22,7 @@ import {
   symTril,
   symTriu,
   symVertcat,
-} from '../../../src/cas/index.js';
+} from '../../../../cas/src/domain/index.js';
 import { pairOf, wrongType } from '../exact-text.js';
 import ref from './symbolic-matrix-1625-ref.json' with { type: 'json' };
 

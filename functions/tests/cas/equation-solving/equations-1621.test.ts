@@ -21,7 +21,7 @@ import {
   solve,
   solveExact,
   symLinsolve,
-} from '../../../src/cas/index.js';
+} from '../../../../cas/src/domain/index.js';
 import { Root } from '../../../src/special/wave-and-other/holonomic-roots.js';
 import {
   type Pair,

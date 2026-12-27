@@ -216,9 +216,13 @@ function kindOf(record, value) {
  * @returns {{category: string, kind: string, summary: string}}
  */
 export function classifyEntry(pkgKey, name, value, record) {
-  void pkgKey;
   void name;
-  const category = record?.category ?? ROOT_CATEGORY;
+  let category = record?.category ?? ROOT_CATEGORY;
+  if (record?.package === 'cas' && category === 'domain') {
+    // The aggregate API keeps its CAS category. The focused reference groups
+    // hundreds of entries by subject rather than one implementation directory.
+    category = pkgKey === 'cas' ? (record.sourceFile?.split('/')[3] ?? 'cas') : 'cas';
+  }
   const kind = kindOf(record, value);
   const signatures = Array.isArray(record?.signatures) ? record.signatures : [];
   const summary = signatures[0] ? simplifyType(String(signatures[0])) : '';
@@ -337,6 +341,10 @@ export function pageHref(
     ctx = {};
   }
   const record = ctx?.record ?? ('package' in (ctx ?? {}) ? ctx : null);
+  if (pkgKey === 'cas') {
+    const shared = pageIndex.get(`functions|cas|${name}`);
+    if (shared) return `../reference/functions/${shared}`;
+  }
   const full = pageIndex.get(`${pkgKey}|${category}|${name}`);
   if (full) return `../reference/functions/${full}`;
   // The key of the row's record's package: a row that re-exports another package's
@@ -791,7 +799,14 @@ async function buildData({ rows, npmNameToKey, pageIndex, inventory, mods, ref, 
       const value = entry[name];
       const direct = inventory.byKey.get(`${pkgKey}|${name}`);
       const candidates = inventory.fallback.get(name) ?? [];
-      const record = dispatchRecord(pkgKey, candidates) ?? direct ?? pickRecord(candidates, pkgKey);
+      // An expression-only declaration in functions (such as numeric hessian)
+      // must not shadow the public re-export of the CAS overloads.
+      const cas =
+        pkgKey === 'functions'
+          ? candidates.find((r) => r.package === 'cas' && r.surfaces?.functionsExport)
+          : undefined;
+      const record =
+        dispatchRecord(pkgKey, candidates) ?? cas ?? direct ?? pickRecord(candidates, pkgKey);
       const { category, kind, summary } = classifyEntry(pkgKey, name, value, record);
       const href = pageHref(
         pkgKey,

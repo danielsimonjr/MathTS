@@ -20,7 +20,7 @@ import {
   localExtrema,
   localMaxima,
   localMinima,
-} from '../../../src/cas/index.js';
+} from '../../../../cas/src/domain/index.js';
 import { expectPair, pairOf, wrongType } from '../exact-text.js';
 import ref from './function-analysis-1620-ref.json' with { type: 'json' };
 

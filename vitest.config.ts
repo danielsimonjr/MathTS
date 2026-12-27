@@ -84,6 +84,7 @@ export default defineConfig({
         'core/src/**',
         'matrix/src/**',
         'functions/src/**',
+        'cas/src/**',
         'gpu/src/**',
         'parallel/src/**',
         'workbook/src/**',

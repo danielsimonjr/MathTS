@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/cas/formula/formula-ops.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/formula/formula-ops.ts)
+**Source:** [`cas/src/domain/formula/formula-ops.ts`](https://github.com/danielsimonjr/MathTS/blob/main/cas/src/domain/formula/formula-ops.ts)
 
 **Surfaces:** functions export
 

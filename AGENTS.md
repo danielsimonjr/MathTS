@@ -8,7 +8,7 @@
 
 MathTS is a TypeScript rewrite of mathjs with WASM / WebGPU / WebWorker
 acceleration, plus a reactive `.mtsw` Scientific Workbook. npm-workspaces
-monorepo (31 packages) orchestrated by Turborepo. All packages are ESM-only,
+monorepo (32 packages) orchestrated by Turborepo. All packages are ESM-only,
 target ES2022, bundle with `tsdown`, test with `vitest`. See `README.md` for the
 human-facing overview.
 
@@ -20,7 +20,7 @@ human-facing overview.
 | ------------- | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Install       | `bun install`                                            | Bun is the package manager (`bun.lock`) and script runtime; Node is not needed for development                                                       |
 | Build all     | `bun run build`                                          | turbo, respects dep graph                                                                                                                            |
-| Typecheck all | `bun run typecheck`                                      | turbo; **green baseline = 61/61, 0 errors** (includes the builds it waits for)                                                                       |
+| Typecheck all | `bun run typecheck`                                      | Turborepo runs **63 tasks** including builds. All must pass with zero errors.                                                                        |
 | Test all      | `bun run test`                                           | turbo runs each package's own runner (`bun test`, or vitest in `functions`), then root vitest                                                        |
 | Lint / format | `bun run lint` · `bun run format`                        | oxlint (`--deny-warnings`: a warning fails) + prettier                                                                                               |
 | Coverage      | `bun run test:coverage`                                  | measurement scoped to an include-list in vitest.config.ts; now also runs the root vitest suites (same suites as `bun run test`, once, with coverage) |
@@ -50,7 +50,9 @@ synced-mathjs code — was deleted (**455 files / ~58.6k LOC** across `functions
 What remains in `functions/src/` is **all reachable from
 `functions/src/index.ts`** — one active graph:
 
-- ✅ `typed/` (typed-dispatch impls) + `typed/cas.ts`
+- ✅ `typed/` (typed-dispatch impls)
+- ✅ `cas/src/domain/` (from the repository root) holds the symbolic operations.
+  The functions build compiles them once for both package roots.
 - ✅ `factories/` — **activated** mathjs leaf factories, re-exported from
   `index.ts` (these import the surviving category dirs `algebra/`,
   `type/`, `utils/`, … — those are now ACTIVE, edit them normally)
@@ -107,7 +109,8 @@ input-position param types). Trust the **export surface in
 | **GPU kernels** (element-wise chain, fused chain+reduce, FFT)                              | `gpu/src/dispatch/`                                                                             |
 | Rank-N Tensor (Float64Array)                                                               | `tensor/src/`                                                                                   |
 | Autodiff (forward DualTensor, reverse Tape)                                                | `autograd/src/`                                                                                 |
-| **Live** math functions (stats, signal, CAS, …)                                            | `functions/src/typed/`, `functions/src/factories/`                                              |
+| **Live** math functions (stats, signal, …)                                                 | `functions/src/typed/`, `functions/src/factories/`                                              |
+| Computer algebra, symbolic calculus and equation solving                                   | `cas/src/domain/` via [the CAS workspace](cas/README.md)                                        |
 | ComputePool / WebWorker ops                                                                | `parallel/src/`                                                                                 |
 | Expression parser/compiler/evaluator                                                       | `expression/src/` (wired via `functions/src/factories/evaluate.ts`)                             |
 | `.mtsw` notebook runtime (parser, graph, executor)                                         | `workbook/src/`                                                                                 |

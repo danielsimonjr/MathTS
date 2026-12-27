@@ -1,5 +1,5 @@
 /**
- * Coverage tests for functions/src/cas/symbolic-core/symbolic.ts.
+ * Coverage tests for cas/src/domain/symbolic-core/symbolic.ts.
  *
  * These tests target branches not exercised by the existing cas.test.ts and
  * typed-cas-batch-workers.test.ts suites:
@@ -23,7 +23,7 @@
  */
 
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
-import { NoClosedFormError } from '../../../src/cas/symbolic-core/no-closed-form.js';
+import { NoClosedFormError } from '../../../../cas/src/domain/symbolic-core/no-closed-form.js';
 import { computePool } from '@danielsimonjr/mathts-parallel';
 import { parse, evaluate } from '../../../src/support/evaluate.js';
 import { derivative } from '../../../src/factories/index.js';
@@ -46,7 +46,7 @@ import {
   casExpand,
   casFactor,
   CAS_BATCH_THRESHOLD,
-} from '../../../src/cas/symbolic-core/symbolic.js';
+} from '../../../../cas/src/domain/symbolic-core/symbolic.js';
 
 // =============================================================================
 // integrate — symbolic-form branches

@@ -168,7 +168,7 @@ const EXPECTED_PER_CATEGORY = {
   'fusion/(root)': 19,
   'algebra/(root)': 35,
   'functions/image': 373,
-  'functions/cas': 418,
+  'functions/cas': 420,
   'functions/factories': 117,
   'functions/gpu-kernels': 6,
   'functions/matrix-functions': 6,
@@ -231,6 +231,7 @@ test('selectedFunctions covers every category with the committed inventory count
 test('#3094 moved implementations keep their functions page and link to the owner', () => {
   const pages = selectedFunctions(loadInventory());
   for (const [name, category, prefix] of [
+    ['poissonBracket', 'cas', 'cas/src/domain/vector-fields/'],
     ['argrelmin', 'signal', 'signal/src/signal/'],
     ['parallelFFT', 'typed', 'signal/src/typed/'],
     ['interpft', 'numeric', 'signal/src/numeric/'],

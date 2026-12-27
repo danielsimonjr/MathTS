@@ -20,4 +20,4 @@ new AffineStateSpaceModel(parts: { a: readonly Expr[]; b: readonly (readonly Exp
 
 - [Public API index](../../../../api/API.md)
 - [`@danielsimonjr/mathts-functions` package guide](../../../../api/functions.md)
-- Source [`functions/src/cas/control-symbolic/nonlinear-models.ts`](../../../../../functions/src/cas/control-symbolic/nonlinear-models.ts)
+- Source [`cas/src/domain/control-symbolic/nonlinear-models.ts`](../../../../../cas/src/domain/control-symbolic/nonlinear-models.ts)

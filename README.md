@@ -11,13 +11,13 @@ ESM-only npm workspaces monorepo. It accelerates computation through an Assembly
 WASM backend, a WebWorker parallel-execution layer (`ComputePool`), and optional
 WebGPU paths (caller opt-in, f32). Each kernel picks JS, workers, WASM, or GPU
 from measured thresholds — not one fixed cascade.
-Of the **31 workspace packages**, **30 are on npm** under the `@danielsimonjr/mathts-*` scope.
-The [Lean workspace](lean/README.md) is private. See the [package guides](docs/api/README.md)
-for imports and examples.
+Of the **32 workspace packages**, **30 are on npm** under the `@danielsimonjr/mathts-*` scope.
+The [CAS workspace](cas/README.md) is available from source. The [Lean workspace](lean/README.md)
+is private. See the [package guides](docs/api/README.md) for imports and examples.
 
 <!-- BEGIN GENERATED FUNCTIONS STATS (tools/sync-readme-functions-stats.mjs) -->
 
-The function layer (`@danielsimonjr/mathts-functions` 0.93.0) exposes **7,004 exports** in
+The function layer (`@danielsimonjr/mathts-functions` 0.93.0) exposes **7,006 exports** in
 30 categories — arithmetic through CAS, special functions, statistics and hypothesis tests,
 quadrature and optimisation, number theory, signal processing, linear algebra and geometry.
 <!-- END GENERATED FUNCTIONS STATS -->
@@ -275,7 +275,8 @@ override is merged over the defaults per op (set an op to `undefined` to send it
 | `@danielsimonjr/mathts-gpu`            | Shared WebGPU foundation — `GPUContext`, `BufferPool`, `detect`, generic `ShaderManager` (no domain kernels); WebGL2 fallback backend at `./webgl`                |
 | `@danielsimonjr/mathts-tensor`         | Rank-N Float64Array-backed dense Tensor; einsum/contraction                                                                                                       |
 | `@danielsimonjr/mathts-autograd`       | Forward-mode (DualTensor) + reverse-mode (Tape) AD over Tensor                                                                                                    |
-| `@danielsimonjr/mathts-functions`      | 7,004 exports in 30 categories; typed dispatch + `evaluate()` — see `docs/reference/functions.md` / [danielsimonjr.com/MathTS](https://danielsimonjr.com/MathTS/) |
+| `@danielsimonjr/mathts-functions`      | 7,006 exports in 30 categories; typed dispatch + `evaluate()` — see `docs/reference/functions.md` / [danielsimonjr.com/MathTS](https://danielsimonjr.com/MathTS/) |
+| `@danielsimonjr/mathts-cas`            | [Computer algebra](./docs/api/cas.md), symbolic calculus, equation solving and Hamiltonian dynamics                                                               |
 | `@danielsimonjr/mathts-image`          | [Image processing](./docs/api/image.md), morphology, transforms and feature detection                                                                             |
 | `@danielsimonjr/mathts-topology`       | [Finite complexes, homology and persistence](./docs/api/topology.md)                                                                                              |
 | `@danielsimonjr/mathts-lie`            | [Root systems and exact Lie characters](./docs/api/lie.md)                                                                                                        |
@@ -301,6 +302,7 @@ typed-function <- core <- matrix <- functions
 matrix <- tensor <- autograd
 gpu <- matrix
 signal <- image <- functions
+functions <- cas
 core, functions, expression <- plot
 core, functions, expression, plot <- workbook
 core, matrix, functions, parallel <- compat
@@ -411,7 +413,7 @@ cd functions && bunx vitest run
 
 ## Status
 
-MathTS is an actively developed monorepo of 31 workspace packages.
+MathTS is an actively developed monorepo of 32 workspace packages.
 The dependency graph has **1 runtime circular dependency** (verified by
 `tools/create-dependency-graph` and `repo-tools check`; see
 `docs/Architecture/DEPENDENCY_GRAPH.md`, which `bun run docs:deps` generates and the
@@ -477,7 +479,7 @@ message conventions (Conventional Commits), and the pre-commit hook setup.
 | [`docs/migration-guide.md`](./docs/migration-guide.md)                                 | Migrating from mathjs v15                                                 |
 | [`docs/reference/scalar-search.md`](./docs/reference/scalar-search.md)                 | ScalarNode toolkit, Pareto selection, and search                          |
 | [`TODO.md`](./TODO.md)                                                                 | Open items and deferred decisions                                         |
-| [`docs/reference/functions.md`](./docs/reference/functions.md)                         | Full typed-function export reference (7,004 exports) with Accel column    |
+| [`docs/reference/functions.md`](./docs/reference/functions.md)                         | Full typed-function export reference (7,006 exports) with Accel column    |
 | [`docs/README.md`](./docs/README.md)                                                   | Index of every document in `docs/`                                        |
 | [`docs/getting-started.md`](./docs/getting-started.md)                                 | Install, first computations, function categories                          |
 | [danielsimonjr.com/MathTS](https://danielsimonjr.com/MathTS/)                          | Searchable **functions** reference (`bun run docs:site`)                  |

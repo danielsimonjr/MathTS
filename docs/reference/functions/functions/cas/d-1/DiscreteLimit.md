@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/cas/limits/exact-limit.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/limits/exact-limit.ts)
+**Source:** [`cas/src/domain/limits/exact-limit.ts`](https://github.com/danielsimonjr/MathTS/blob/main/cas/src/domain/limits/exact-limit.ts)
 
 **Surfaces:** functions export
 

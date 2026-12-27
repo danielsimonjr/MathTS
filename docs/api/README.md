@@ -21,6 +21,7 @@ Run `bun run docs:api-index:check` to check for missing or stale sources and
 | Package                                        | Description                                         | Documentation                             |
 | ---------------------------------------------- | --------------------------------------------------- | ----------------------------------------- |
 | `@danielsimonjr/mathts-core`                   | Core types: Complex, Fraction, BigNumber            | [API Reference](./core.md)                |
+| `@danielsimonjr/mathts-cas`                    | Computer algebra, calculus and equation solving     | [API Reference](./cas.md)                 |
 | `@danielsimonjr/mathts-functions`              | Mathematical functions with typed dispatch          | [API Reference](./functions.md)           |
 | `@danielsimonjr/mathts-matrix`                 | Dense and sparse matrices                           | [API Reference](./matrix.md)              |
 | `@danielsimonjr/mathts-gpu`                    | Shared WebGPU foundation (no domain kernels)        | [API Reference](./gpu.md)                 |

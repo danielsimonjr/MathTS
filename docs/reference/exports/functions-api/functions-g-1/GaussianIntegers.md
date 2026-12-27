@@ -14,4 +14,4 @@ import { GaussianIntegers } from '@danielsimonjr/mathts-functions';
 
 - [Public API index](../../../../api/API.md)
 - [`@danielsimonjr/mathts-functions` package guide](../../../../api/functions.md)
-- Source [`functions/src/cas/symbolic-logic/domains.ts`](../../../../../functions/src/cas/symbolic-logic/domains.ts)
+- Source [`cas/src/domain/symbolic-logic/domains.ts`](../../../../../cas/src/domain/symbolic-logic/domains.ts)

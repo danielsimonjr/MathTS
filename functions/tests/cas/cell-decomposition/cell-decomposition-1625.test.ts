@@ -18,7 +18,7 @@ import {
   Resolve,
   SemialgebraicComponentInstances,
   isAlways,
-} from '../../../src/cas/index.js';
+} from '../../../../cas/src/domain/index.js';
 import { evaluate } from '../../../src/support/evaluate.js';
 import { realRoots } from '../../../src/typed/polynomial/real-roots.js';
 import { asPair, pairOf, wrongType } from '../exact-text.js';

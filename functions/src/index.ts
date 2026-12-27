@@ -34,7 +34,7 @@ export * from './composite/index.js';
 // CAS barrel — its own layer rather than part of `typed/index.js` so the module
 // graph stays acyclic: the CAS depends on the expression evaluator, which
 // depends on the `typed/index.js` barrel.
-export * from './cas/index.js';
+export * from '../../cas/src/domain/index.js';
 
 // Activated mathjs leaf factory functions (factory_* and factory_compatBridge live on ./internal/factories)
 export {
@@ -305,4 +305,4 @@ export { to, toBest } from './typed/unit.js';
 // Explicit re-export to resolve the `hessian` ambiguity: the CAS version (#1619) takes an
 // expression with variable names, and hands a function with a point to the numeric version of
 // typed/index.js.
-export { hessian } from './cas/index.js';
+export { hessian } from '../../cas/src/domain/index.js';

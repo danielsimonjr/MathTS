@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/cas/finite-fields/finite-field-maps.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/finite-fields/finite-field-maps.ts)
+**Source:** [`cas/src/domain/finite-fields/finite-field-maps.ts`](https://github.com/danielsimonjr/MathTS/blob/main/cas/src/domain/finite-fields/finite-field-maps.ts)
 
 **Surfaces:** functions export
 

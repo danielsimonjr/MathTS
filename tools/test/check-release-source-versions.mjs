@@ -18,6 +18,9 @@ for (const dir of workspaceDirs()) {
   const sourcePaths = ['src', 'types', 'package.json', 'asconfig.json', 'tsdown.config.ts'].map(
     (p) => join(dir, p)
   );
+  // Functions builds the CAS domain as a shared entry for both public packages.
+  // Editing the facade alone only affects the cas package.
+  if (dir === 'functions') sourcePaths.push('cas/src/domain');
   const changed = git(['diff', '--name-only', tag, 'HEAD', '--', ...sourcePaths]);
   if (changed) failures.push(`${tag} already exists but its package sources differ:\n${changed}`);
 }

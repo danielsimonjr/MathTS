@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/cas/function-properties/derivative-operator.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/function-properties/derivative-operator.ts)
+**Source:** [`cas/src/domain/function-properties/derivative-operator.ts`](https://github.com/danielsimonjr/MathTS/blob/main/cas/src/domain/function-properties/derivative-operator.ts)
 
 **Surfaces:** functions export
 

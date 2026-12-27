@@ -6,9 +6,9 @@
  * substitution.
  */
 import { describe, expect, it } from 'vitest';
-import { DSolve, ParametricNDSolveValue, dsolve } from '../../../src/cas/index.js';
-import { solveSystem } from '../../../src/cas/equation-solving/exact-system.js';
-import { parseSx, printSx } from '../../../src/cas/exact-expression/sx-text.js';
+import { DSolve, ParametricNDSolveValue, dsolve } from '../../../../cas/src/domain/index.js';
+import { solveSystem } from '../../../../cas/src/domain/equation-solving/exact-system.js';
+import { parseSx, printSx } from '../../../../cas/src/domain/exact-expression/sx-text.js';
 import { expectPair, pairOf, wrongType } from '../exact-text.js';
 import ref from './matlab-dsolve-1623-ref.json' with { type: 'json' };
 

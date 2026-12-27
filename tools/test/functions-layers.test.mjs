@@ -329,19 +329,27 @@ describe('functions-layers', () => {
       modules: {
         functions: {
           'functions/src/index.ts': {
-            internalDependencies: [{ file: './cas/index.js', imports: ['*'], reExport: true }],
+            internalDependencies: [
+              { file: '../../cas/src/domain/index.js', imports: ['*'], reExport: true },
+            ],
           },
-          'functions/src/cas/symbolic.ts': {
+          'cas/src/domain/symbolic.ts': {
             internalDependencies: [{ file: './real-roots.js', imports: ['realRoots'] }],
           },
           'functions/src/typed/algebra.ts': {
             internalDependencies: [
-              { file: '../cas/render-polynomial.js', imports: ['renderPolynomial'] },
+              {
+                file: '../../../cas/src/domain/render-polynomial.js',
+                imports: ['renderPolynomial'],
+              },
             ],
           },
           'functions/src/algebra/simplify.ts': {
             internalDependencies: [
-              { file: '../cas/polynomial-canonical.js', imports: ['tryPolynomialCanonicalForm'] },
+              {
+                file: '../../../cas/src/domain/polynomial-canonical.js',
+                imports: ['tryPolynomialCanonicalForm'],
+              },
             ],
           },
           'functions/src/numeric/numeric-jacobian.ts': {
@@ -353,8 +361,8 @@ describe('functions-layers', () => {
 
     const result = analyzeFunctionsLayers(graph);
     assert.deepEqual(result.layerImportsCas, [
-      'functions/src/algebra/simplify.ts -> functions/src/cas/polynomial-canonical.ts',
-      'functions/src/typed/algebra.ts -> functions/src/cas/render-polynomial.ts',
+      'functions/src/algebra/simplify.ts -> cas/src/domain/polynomial-canonical.ts',
+      'functions/src/typed/algebra.ts -> cas/src/domain/render-polynomial.ts',
     ]);
     assert.deepEqual(result.directIndexExports, []);
   });

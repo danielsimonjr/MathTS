@@ -25,6 +25,10 @@
       "runner": "vitest",
       "floor": 51
     },
+    "cas": {
+      "runner": "bun",
+      "floor": 99
+    },
     "expression": {
       "runner": "bun",
       "floor": 86

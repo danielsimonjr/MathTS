@@ -235,6 +235,30 @@ describe('packed consumer', () => {
     assert.deepEqual(loadProblems(consumer, specifiers(), policy), []);
   });
 
+  it('CAS and functions share symbolic bindings and assumptions in a packed install', () => {
+    execFileSync(
+      process.execPath,
+      [
+        '--input-type=module',
+        '-e',
+        `
+      import assert from 'node:assert/strict';
+      import * as cas from '@danielsimonjr/mathts-cas';
+      import * as functions from '@danielsimonjr/mathts-functions';
+      for (const [name, operation] of Object.entries(cas)) {
+        assert.equal(functions[name], operation, name);
+      }
+      assert.deepEqual(cas.hessian('x^2 + x*y + y^2', ['x', 'y']), [['2', '1'], ['1', '2']]);
+      cas.assume('x', 'positive');
+      assert.equal(functions.fullSimplify('sqrt(x^2)'), 'x');
+      functions.clearAssumptions('x');
+      assert.equal(functions.fullSimplify('sqrt(x^2)'), 'sqrt(x^2)');
+    `,
+      ],
+      { cwd: consumer }
+    );
+  });
+
   it('the functions bundle forwards every signal domain binding by identity', () => {
     execFileSync(
       process.execPath,

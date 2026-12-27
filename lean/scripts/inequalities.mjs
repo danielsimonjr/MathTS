@@ -10,7 +10,7 @@ import {
   isolateRealRoots,
   PolynomialSumOfSquaresList,
 } from '@danielsimonjr/mathts-functions';
-import { rationalSquares } from '../../functions/src/cas/polynomial-algebra/sum-of-squares.ts';
+import { rationalSquares } from '../../cas/src/domain/polynomial-algebra/sum-of-squares.ts';
 import { encodeValue } from '../src/write/certificate.ts';
 import { toLeanInequality } from '../src/write/inequality.ts';
 import { toLeanEndpointEvidence } from '../src/write/endpoints.ts';

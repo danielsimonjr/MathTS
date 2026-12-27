@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/cas/differential-equations/differential-root.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/differential-equations/differential-root.ts)
+**Source:** [`cas/src/domain/differential-equations/differential-root.ts`](https://github.com/danielsimonjr/MathTS/blob/main/cas/src/domain/differential-equations/differential-root.ts)
 
 **Surfaces:** functions export
 

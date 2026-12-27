@@ -35,7 +35,7 @@ import {
   polynomialDegree,
   polynomialReduce,
   sym2poly,
-} from '../../../src/cas/index.js';
+} from '../../../../cas/src/domain/index.js';
 import { asPair, expectPair, pairOf, wrongType } from '../exact-text.js';
 import ref from './polynomials-1625-ref.json' with { type: 'json' };
 

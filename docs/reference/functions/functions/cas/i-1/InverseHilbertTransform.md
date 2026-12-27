@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/cas/integral-transforms/hilbert-transforms.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/integral-transforms/hilbert-transforms.ts)
+**Source:** [`cas/src/domain/integral-transforms/hilbert-transforms.ts`](https://github.com/danielsimonjr/MathTS/blob/main/cas/src/domain/integral-transforms/hilbert-transforms.ts)
 
 **Surfaces:** functions export
 

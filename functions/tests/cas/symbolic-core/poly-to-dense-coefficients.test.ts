@@ -4,9 +4,9 @@ import {
   polyToDenseCoefficients,
   type Poly,
 } from '../../../src/typed/polynomial/ideal.js';
-import { parseRationalFunction } from '../../../src/cas/integration/rational-integrate.js';
+import { parseRationalFunction } from '../../../../cas/src/domain/integration/rational-integrate.js';
 import { factorPolynomialUnivariate } from '../../../src/typed/factorization/index.js';
-import { symbolicIntegral } from '../../../src/cas/integration/symbolic-integral.js';
+import { symbolicIntegral } from '../../../../cas/src/domain/integration/symbolic-integral.js';
 
 /**
  * Independent dense-fill oracle (the pre-consolidation loop). Expected values

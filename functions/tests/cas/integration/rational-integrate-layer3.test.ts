@@ -1,11 +1,11 @@
 import { describe, it, expect } from 'vitest';
 import { symbolicIntegral, evaluate } from '../../../src/index.js';
-import { integrateRationalFunction } from '../../../src/cas/integration/rational-integrate.js';
+import { integrateRationalFunction } from '../../../../cas/src/domain/integration/rational-integrate.js';
 import {
   resultantZ,
   rothsteinResultant,
   hermiteReduce,
-} from '../../../src/cas/integration/hermite-rothstein-trager.js';
+} from '../../../../cas/src/domain/integration/hermite-rothstein-trager.js';
 
 const f = (e: string, x: number) => evaluate(e, { x }) as number;
 function dF(F: string, x: number): number {

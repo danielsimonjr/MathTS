@@ -26,6 +26,22 @@ import {
 } from '../generate-public-api-index.mjs';
 import { exportSources } from '../site-export-pages.mjs';
 
+test('CAS groups entries by subject and reuses the published functions pages', () => {
+  const record = {
+    package: 'cas',
+    category: 'domain',
+    sourceFile: 'cas/src/domain/vector-fields/hamiltonian.ts',
+  };
+  const name = 'poissonBracket';
+  assert.equal(classifyEntry('cas', name, () => {}, record).category, 'vector-fields');
+  assert.equal(classifyEntry('functions', name, () => {}, record).category, 'cas');
+  const index = new Map([['functions|cas|poissonBracket', 'functions/cas/p-q/poissonBracket.md']]);
+  assert.equal(
+    pageHref('cas', 'vector-fields', name, index, './cas.md'),
+    '../reference/functions/functions/cas/p-q/poissonBracket.md'
+  );
+});
+
 test('site declarations prefer public package records over expression aliases and namesakes', () => {
   const alias = { package: 'matrix', surfaces: { expressionScope: true } };
   const compat = { package: 'compat', surfaces: { packageRoot: true } };
@@ -578,6 +594,11 @@ test('the HTML and Markdown indexes link every export to its matching reference'
   const entries = (key) =>
     data.packages.find((p) => p.key === key).categories.flatMap((c) => c.names);
   const get = (key, name) => entries(key).find((n) => n.name === name);
+  assert.equal(
+    get('functions', 'hessian').record.sourceFile,
+    'cas/src/domain/vector-fields/symbolic-operators.ts'
+  );
+  assert.equal(get('cas', 'hessian').htmlHref, get('functions', 'hessian').htmlHref);
   const scatter = get('tensor', 'scatter');
   assert.equal(scatter.href, 'tensor.md', 'the original function lookup stays unchanged');
   assert.match(markdownHref(scatter), /\/exports\/tensor-api\/tensor-[^/]+\/scatter\.md$/);

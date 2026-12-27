@@ -365,12 +365,8 @@
       ]
     },
     "cas": {
-      "reason": "The package source folders functions/src/cas and functions/tests/cas mirror each other, and the reference pages of the same category sit at docs/reference/functions/functions/cas (#3020 wave 5).",
-      "paths": [
-        "docs/reference/functions/functions/cas",
-        "functions/src/cas",
-        "functions/tests/cas"
-      ]
+      "reason": "The CAS workspace owns symbolic computations. The functions integration tests and public reference pages keep their existing category paths.",
+      "paths": ["cas", "docs/reference/functions/functions/cas", "functions/tests/cas"]
     },
     "chain": {
       "reason": "compat/tests/instance/chain holds the tests of compat's mathjs Chain (compat/src/instance/chain-create.ts, chain-methods.ts); core/src/factory-substrate/chain holds the mathjs Chain factory and class of the shared factory substrate (#2757 PR #27). Same domain name, one per package.",
@@ -998,11 +994,11 @@
       ]
     },
     "integration": {
-      "reason": "Two meanings of integration in different trees: functions/src/cas/integration holds the CAS symbolic integration (symbolicIntegral, the shared antiderivatives, the Layer 1 rational-function integrator and the Layer 3 Hermite reduction with Rothstein-Trager); tests/integration holds the repository's cross-package integration tests (section 2 rule 3 of the #2757 plan). One is a calculus concern inside the functions package, the other a test tier at the repository root (#2757 PR #39). Wave 6 adds `functions/tests/cas/integration` (#3020).",
+      "reason": "The CAS workspace implements symbolic integration with integration tests in functions. The repository test tier covers cross-package behavior.",
       "paths": [
-        "functions/src/cas/integration",
-        "tests/integration",
-        "functions/tests/cas/integration"
+        "cas/src/domain/integration",
+        "functions/tests/cas/integration",
+        "tests/integration"
       ]
     },
     "intersections": {
@@ -2190,13 +2186,132 @@
     "a-m": {
       "paths": ["docs/reference/functions/knots/(root)/a-m", "docs/reference/guides/a-m"],
       "reason": "Generated alphabetical buckets group unrelated reference pages in separate packages."
+    },
+    "antiderivative-rules": {
+      "reason": "The functions integration tests mirror the CAS domain implementation.",
+      "paths": ["cas/src/domain/antiderivative-rules", "functions/tests/cas/antiderivative-rules"]
+    },
+    "asymptotic-analysis": {
+      "reason": "The functions integration tests mirror the CAS domain implementation.",
+      "paths": ["cas/src/domain/asymptotic-analysis", "functions/tests/cas/asymptotic-analysis"]
+    },
+    "cell-decomposition": {
+      "reason": "The functions integration tests mirror the CAS domain implementation.",
+      "paths": ["cas/src/domain/cell-decomposition", "functions/tests/cas/cell-decomposition"]
+    },
+    "dae-systems": {
+      "reason": "The functions integration tests mirror the CAS domain implementation.",
+      "paths": ["cas/src/domain/dae-systems", "functions/tests/cas/dae-systems"]
+    },
+    "differential-equations": {
+      "reason": "The functions integration tests mirror the CAS domain implementation.",
+      "paths": [
+        "cas/src/domain/differential-equations",
+        "functions/tests/cas/differential-equations"
+      ]
+    },
+    "discrete-calculus": {
+      "reason": "The functions integration tests mirror the CAS domain implementation.",
+      "paths": ["cas/src/domain/discrete-calculus", "functions/tests/cas/discrete-calculus"]
+    },
+    "domain-and-range": {
+      "reason": "The functions integration tests mirror the CAS domain implementation.",
+      "paths": ["cas/src/domain/domain-and-range", "functions/tests/cas/domain-and-range"]
+    },
+    "equation-solving": {
+      "reason": "The functions integration tests mirror the CAS domain implementation.",
+      "paths": ["cas/src/domain/equation-solving", "functions/tests/cas/equation-solving"]
+    },
+    "expression-forms": {
+      "reason": "The functions integration tests mirror the CAS domain implementation.",
+      "paths": ["cas/src/domain/expression-forms", "functions/tests/cas/expression-forms"]
+    },
+    "finite-fields": {
+      "reason": "The functions integration tests mirror the CAS domain implementation.",
+      "paths": ["cas/src/domain/finite-fields", "functions/tests/cas/finite-fields"]
+    },
+    "formula": {
+      "reason": "The functions integration tests mirror the CAS domain implementation.",
+      "paths": ["cas/src/domain/formula", "functions/tests/cas/formula"]
+    },
+    "function-properties": {
+      "reason": "The functions integration tests mirror the CAS domain implementation.",
+      "paths": ["cas/src/domain/function-properties", "functions/tests/cas/function-properties"]
+    },
+    "integral-transforms": {
+      "reason": "The functions integration tests mirror the CAS domain implementation.",
+      "paths": ["cas/src/domain/integral-transforms", "functions/tests/cas/integral-transforms"]
+    },
+    "integration-transforms": {
+      "reason": "The functions integration tests mirror the CAS domain implementation.",
+      "paths": [
+        "cas/src/domain/integration-transforms",
+        "functions/tests/cas/integration-transforms"
+      ]
+    },
+    "limits": {
+      "reason": "The functions integration tests mirror the CAS domain implementation.",
+      "paths": ["cas/src/domain/limits", "functions/tests/cas/limits"]
+    },
+    "number-fields": {
+      "reason": "The functions integration tests mirror the CAS domain implementation.",
+      "paths": ["cas/src/domain/number-fields", "functions/tests/cas/number-fields"]
+    },
+    "polynomial-algebra": {
+      "reason": "The functions integration tests mirror the CAS domain implementation.",
+      "paths": ["cas/src/domain/polynomial-algebra", "functions/tests/cas/polynomial-algebra"]
+    },
+    "recurrence-equations": {
+      "reason": "The functions integration tests mirror the CAS domain implementation.",
+      "paths": ["cas/src/domain/recurrence-equations", "functions/tests/cas/recurrence-equations"]
+    },
+    "recurrences": {
+      "reason": "The functions integration tests mirror the CAS domain implementation.",
+      "paths": ["cas/src/domain/recurrences", "functions/tests/cas/recurrences"]
+    },
+    "series": {
+      "reason": "The functions integration tests mirror the CAS domain implementation.",
+      "paths": ["cas/src/domain/series", "functions/tests/cas/series"]
+    },
+    "symbolic-asymptotics": {
+      "reason": "The functions integration tests mirror the CAS domain implementation.",
+      "paths": ["cas/src/domain/symbolic-asymptotics", "functions/tests/cas/symbolic-asymptotics"]
+    },
+    "symbolic-core": {
+      "reason": "The functions integration tests mirror the CAS domain implementation.",
+      "paths": ["cas/src/domain/symbolic-core", "functions/tests/cas/symbolic-core"]
+    },
+    "symbolic-matrix": {
+      "reason": "The functions integration tests mirror the CAS domain implementation.",
+      "paths": ["cas/src/domain/symbolic-matrix", "functions/tests/cas/symbolic-matrix"]
+    },
+    "symbolic-sums": {
+      "reason": "The functions integration tests mirror the CAS domain implementation.",
+      "paths": ["cas/src/domain/symbolic-sums", "functions/tests/cas/symbolic-sums"]
+    },
+    "symbolic-toolbox": {
+      "reason": "The functions integration tests mirror the CAS domain implementation.",
+      "paths": ["cas/src/domain/symbolic-toolbox", "functions/tests/cas/symbolic-toolbox"]
+    },
+    "vector-fields": {
+      "reason": "The functions integration tests mirror the CAS domain implementation.",
+      "paths": ["cas/src/domain/vector-fields", "functions/tests/cas/vector-fields"]
+    },
+    "vpa-calculus": {
+      "reason": "The functions integration tests mirror the CAS domain implementation.",
+      "paths": ["cas/src/domain/vpa-calculus", "functions/tests/cas/vpa-calculus"]
+    },
+    "worksheet-host": {
+      "reason": "The functions integration tests mirror the CAS domain implementation.",
+      "paths": ["cas/src/domain/worksheet-host", "functions/tests/cas/worksheet-host"]
     }
   },
   "forbiddenPaths": {
     "functions/src/plain": "active",
     "functions/src/native": "active",
     "functions/src/signal": "active",
-    "functions/src/image": "active"
+    "functions/src/image": "active",
+    "functions/src/cas": "active"
   },
   "flatDirectoryExceptions": [
     {

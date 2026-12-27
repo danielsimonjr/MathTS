@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/cas/symbolic-solve/parametric-system-solve.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-solve/parametric-system-solve.ts)
+**Source:** [`cas/src/domain/symbolic-solve/parametric-system-solve.ts`](https://github.com/danielsimonjr/MathTS/blob/main/cas/src/domain/symbolic-solve/parametric-system-solve.ts)
 
 **Surfaces:** functions export
 

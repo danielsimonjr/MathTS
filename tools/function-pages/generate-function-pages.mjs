@@ -705,6 +705,10 @@ function functionsPage(record) {
   }
   const owner = record.package;
   const category = record.category;
+  // Keep the published functions/cas URLs while linking back to the moved sources.
+  if (owner === 'cas') {
+    return { ...record, package: 'functions', category: 'cas' };
+  }
   if (owner === 'image') {
     return { ...record, package: 'functions', category: 'image' };
   }

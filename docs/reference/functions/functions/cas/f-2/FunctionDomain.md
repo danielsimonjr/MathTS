@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/cas/domain-and-range/function-domain.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/domain-and-range/function-domain.ts)
+**Source:** [`cas/src/domain/domain-and-range/function-domain.ts`](https://github.com/danielsimonjr/MathTS/blob/main/cas/src/domain/domain-and-range/function-domain.ts)
 
 **Surfaces:** functions export
 

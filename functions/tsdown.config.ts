@@ -111,6 +111,7 @@ export default defineConfig({
   ],
   entry: {
     index: 'src/index.ts',
+    'cas/index': '../cas/src/domain/index.ts',
     'subpath-evaluate': 'src/subpath-evaluate.ts',
     dot: 'src/matrix-functions/dot-traversal.ts',
     'factories/internal': 'src/factories/internal.ts',

@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/cas/number-fields/number-field-forms.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/number-fields/number-field-forms.ts)
+**Source:** [`cas/src/domain/number-fields/number-field-forms.ts`](https://github.com/danielsimonjr/MathTS/blob/main/cas/src/domain/number-fields/number-field-forms.ts)
 
 **Surfaces:** functions export
 

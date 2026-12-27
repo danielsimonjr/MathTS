@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/cas/discrete-calculus/shift-operators.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/discrete-calculus/shift-operators.ts)
+**Source:** [`cas/src/domain/discrete-calculus/shift-operators.ts`](https://github.com/danielsimonjr/MathTS/blob/main/cas/src/domain/discrete-calculus/shift-operators.ts)
 
 **Surfaces:** functions export
 

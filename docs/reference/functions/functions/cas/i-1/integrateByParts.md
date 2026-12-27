@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/cas/integration-transforms/change-variables.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/integration-transforms/change-variables.ts)
+**Source:** [`cas/src/domain/integration-transforms/change-variables.ts`](https://github.com/danielsimonjr/MathTS/blob/main/cas/src/domain/integration-transforms/change-variables.ts)
 
 **Surfaces:** functions export
 
