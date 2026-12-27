@@ -10,10 +10,10 @@ Version of the workbook engine reported by the command line, server and capabili
 import { VERSION } from '@danielsimonjr/mathts-workbook';
 ```
 
-## Value
+## Usage
 
-```text
-VERSION  // "0.6.8"
+```ts
+console.log(VERSION);
 ```
 
 ## Reference

@@ -10,10 +10,10 @@ The version string for the installed MathTS core package.
 import { VERSION } from '@danielsimonjr/mathts-core';
 ```
 
-## Value
+## Usage
 
-```text
-VERSION  // "0.33.1"
+```ts
+console.log(VERSION);
 ```
 
 ## Reference

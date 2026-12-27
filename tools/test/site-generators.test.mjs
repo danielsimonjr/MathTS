@@ -109,7 +109,7 @@ test('landing shows the public API index counts and one card per indexed surface
     assert.match(page('ast'), /ast\.md#exports">See all AST exports/);
     assert.doesNotMatch(page('ast'), /oninput="filterFuncs/);
     assert.match(page('core'), /mathts-core">npm<\/a>/);
-    assert.match(page('algebra'), /algebra\/README\.md">README<\/a>/);
+    assert.match(page('algebra'), /mathts-algebra">npm<\/a>/);
     assert.match(page('parallel-worker'), /mathts-parallel">npm<\/a>/);
     const { version } = packageIdentity(join(REPO, 'functions', 'package.json'));
     assert.equal(statValue(html, 'functions Version'), `v${version}`);

@@ -2,7 +2,7 @@
 
 <!-- BEGIN GENERATED (tools/function-pages/generate-function-pages.mjs) -->
 
-**Package:** [`@danielsimonjr/mathts-knots`](https://github.com/danielsimonjr/MathTS/blob/main/knots/README.md)
+**Package:** [`@danielsimonjr/mathts-knots`](https://www.npmjs.com/package/@danielsimonjr/mathts-knots)
 
 **Source:** [`knots/src/surfaces.ts`](https://github.com/danielsimonjr/MathTS/blob/main/knots/src/surfaces.ts)
 

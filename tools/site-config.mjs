@@ -23,9 +23,9 @@ export const DEFAULT_REF = 'main';
 /** Base of an npm package page. */
 export const NPM_PACKAGE_PAGE = 'https://www.npmjs.com/package/';
 
-// These workspaces have no npm listing yet. Remove a key after its first
-// publication. Keep reference generation reproducible without registry access.
-const sourceOnly = new Set(['algebra', 'fusion', 'image', 'knots', 'lie', 'topology']);
+// Add unpublished workspace keys here until their first npm release.
+// Keep reference generation reproducible without registry access.
+const sourceOnly = new Set();
 
 /**
  * Choose the package landing page for the API index and the reference pages.

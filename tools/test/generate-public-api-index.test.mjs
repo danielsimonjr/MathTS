@@ -24,6 +24,7 @@ import {
   resolveRowSpecifier,
   syncExportSources,
 } from '../generate-public-api-index.mjs';
+import { exportSources } from '../site-export-pages.mjs';
 
 test('site declarations prefer public package records over expression aliases and namesakes', () => {
   const alias = { package: 'matrix', surfaces: { expressionScope: true } };
@@ -517,6 +518,28 @@ test('renderMarkdown output is deterministic and carries the header counts', () 
   assert.ok(!a.includes('3.141592653589793'), 'literal values stay on their own pages');
 });
 
+test('export Markdown shows how to read installed versions and keeps fixed values literal', () => {
+  const data = onePackageData();
+  const pkg = data.packages[0];
+  const pi = pkg.categories[0].names[0];
+  pi.detail.description = 'Ratio of circumference to diameter.';
+  for (const name of ['VERSION', 'compatVersion']) {
+    const version = {
+      ...pi,
+      name,
+      htmlHref: pi.htmlHref.replace('PI.html', name + '.html'),
+      detail: { value: '"1.2.3"' },
+    };
+    pkg.categories = [{ label: '(root)', names: [pi, version] }];
+    const pages = [...exportSources(data)];
+    assert.ok(pages[0].content.includes('PI  // 3.141592653589793'));
+    assert.ok(pages[1].content.includes(`console.log(${name});`));
+    version.detail.value = '"1.2.4"';
+    assert.deepEqual([...exportSources(data)], pages);
+    assert.ok(renderHtml(data, { themeCss: '' }).includes('1.2.4'));
+  }
+});
+
 test('renderHtml output is deterministic and links per-function pages', () => {
   const data = onePackageData();
   const a = renderHtml(data, { themeCss: '#theme' });
@@ -589,17 +612,15 @@ test('the HTML and Markdown indexes link every export to its matching reference'
   }
 });
 
-test('workspace links lead to the configured source ref before the first npm release', () => {
+test('the API index links the six newly published workspaces to npm', () => {
   const data = onePackageData();
-  data.ref = 'preview';
   const pkg = data.packages[0];
-  pkg.key = 'algebra';
-  pkg.npmName = '@danielsimonjr/mathts-algebra';
-  const html = renderHtml(data, { themeCss: '' });
-  assert.ok(
-    html.includes('href="https://example.test/org/repo/blob/preview/algebra/README.md">README</a>')
-  );
-  assert.ok(!html.includes('npmjs.com/package/' + pkg.npmName));
+  for (const key of ['algebra', 'fusion', 'image', 'knots', 'lie', 'topology']) {
+    pkg.key = key;
+    pkg.npmName = '@danielsimonjr/mathts-' + key;
+    const html = renderHtml(data, { themeCss: '' });
+    assert.ok(html.includes(`href="https://www.npmjs.com/package/${pkg.npmName}">npm</a>`), key);
+  }
 });
 
 test('docPageFallbackNames reads the documented names of a subpath docs page', () => {
