@@ -16,6 +16,14 @@ import { re } from '@danielsimonjr/mathts-compat';
 re(x)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(re(2.4));
+```
+
 ## Registered argument types
 
 ```text

@@ -16,6 +16,19 @@ import { bool } from '@danielsimonjr/mathts-tensor';
 bool(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor
 ```
 
+## Examples
+
+Measure the storage in bytes for two entries after conversion.
+
+```ts
+const values = bool([0, 1]);
+console.log(values.dtype, values.nbytes);
+```
+
+```text
+bool 2
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

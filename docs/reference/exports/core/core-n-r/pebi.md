@@ -16,6 +16,28 @@ import { pebi } from '@danielsimonjr/mathts-core';
 pebi  // 1125899906842624
 ```
 
+## Examples
+
+Convert two pebibytes to an exact number of bytes.
+
+```ts
+console.log((2n * BigInt(pebi)).toString());
+```
+
+```text
+2251799813685248
+```
+
+## Other imports
+
+```ts
+import { pebi } from '@danielsimonjr/mathts-functions';
+```
+
+```ts
+import { pebi } from '@danielsimonjr/mathts-units';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

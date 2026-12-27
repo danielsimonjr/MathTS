@@ -10,6 +10,30 @@ Symbolic result for indeterminate expressions such as zero divided by zero or in
 import { indeterminate } from '@danielsimonjr/mathts-arithmetic';
 ```
 
+## Details
+
+```text
+indeterminate: IndeterminateValue
+```
+
+## Examples
+
+Check the numeric coercion of an indeterminate result.
+
+```ts
+console.log(Number.isNaN(Number(indeterminate)));
+```
+
+```text
+true
+```
+
+## Other imports
+
+```ts
+import { indeterminate } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

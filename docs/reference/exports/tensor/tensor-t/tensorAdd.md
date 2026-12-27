@@ -16,6 +16,21 @@ import { tensorAdd } from '@danielsimonjr/mathts-tensor';
 tensorAdd(...terms: ReadonlyArray<TensorExpr>): TensorAddExpr
 ```
 
+## Examples
+
+Build a symbolic sum with two terms.
+
+```ts
+import { tensorSymbol } from '@danielsimonjr/mathts-tensor';
+
+const x = tensorSymbol('X', [2, 2]);
+console.log(tensorAdd(x, x).terms.length);
+```
+
+```text
+2
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

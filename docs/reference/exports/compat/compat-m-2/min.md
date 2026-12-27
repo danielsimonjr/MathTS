@@ -18,6 +18,14 @@ min(A)
 min(A, dimension)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(min(2, 3, 4, 1));
+```
+
 ## Registered argument types
 
 ```text

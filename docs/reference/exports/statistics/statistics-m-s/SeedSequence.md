@@ -16,6 +16,47 @@ import { SeedSequence } from '@danielsimonjr/mathts-statistics';
 new SeedSequence(entropyOrOptions?: EntropyInput | SeedSequenceOptions, options?: Omit<SeedSequenceOptions, 'entropy'>)
 ```
 
+## Examples
+
+Create two child sequences for independent simulations.
+
+```ts
+const [left, right] = new SeedSequence(42).spawn(2);
+console.log(left.generateState(1)[0], right.generateState(1)[0]);
+```
+
+```text
+2684470948 4091952314
+```
+
+## Public members
+
+```text
+// Original entropy passed to the constructor, or the generated 128-bit bigint entropy.
+readonly entropy: number | bigint | number[] | null
+// Tuple of non-negative spawn indices distinguishing child streams.
+readonly spawnKey: readonly number[]
+// Number of 32-bit words in the internal entropy pool (minimum 4).
+readonly poolSize: number
+// Number of child sequences spawned so far from this sequence.
+nChildrenSpawned: number
+// Copy of the internal 32-bit mixing pool (identical to NumPy `SeedSequence.pool`).
+get pool(): Uint32Array
+// Serializable snapshot of this sequence's parameters.
+get state(): SeedSequenceState
+// Generate `nWords` pseudorandom unsigned words from the mixed pool. Matches `numpy.random.SeedSequence.generate_state(n_words, dtype)` bit-for-bit.
+generateState(nWords: number, dtype?: 'uint32'): Uint32Array
+generateState(nWords: number, dtype: 'uint64'): BigUint64Array
+// Spawn `nChildren` independent child SeedSequence instances with distinct spawn keys. Matches `numpy.random.SeedSequence.spawn(n_children)` bit-for-bit.
+spawn(nChildren: number): SeedSequence[]
+```
+
+## Other imports
+
+```ts
+import { SeedSequence } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -10,6 +10,18 @@ Magnitude of the charge of a proton, exactly 1.602176634 × 10⁻¹⁹ coulombs.
 import { elementaryCharge } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Express this quantity using SI base units.
+
+```ts
+console.log(elementaryCharge.toSI().toString());
+```
+
+```text
+1.602176634e-19 s A
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

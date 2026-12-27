@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include quantumOfCirculation in a cus
 import { quantumOfCirculationDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(quantumOfCirculationDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`UnitDependencies`](../compat-u-w/UnitDependencies.md), `createQuantumOfCirculation`
 
-See the reference for [`quantumOfCirculation`](quantumOfCirculation.md).
+## See also
+
+[`quantumOfCirculation`](quantumOfCirculation.md)
 
 ## Reference
 

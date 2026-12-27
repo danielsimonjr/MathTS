@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include cos in a custom math instance
 import { cosDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use cos in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(cosDependencies);
+console.log(math.cos(2));
+```
+
 ## Bundle contents
 
 `createCos`, `typedDependencies`
 
-See the reference for [`cos`](cos.md).
+## See also
+
+[`cos`](cos.md)
 
 ## Reference
 

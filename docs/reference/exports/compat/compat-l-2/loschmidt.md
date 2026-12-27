@@ -10,6 +10,18 @@ Number of particles per cubic metre in an ideal gas at 273.15 K and 101325 Pa.
 import { loschmidt } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Express this quantity using SI base units.
+
+```ts
+console.log(loschmidt.toSI().toString());
+```
+
+```text
+2.686780111798444e+25 m^-3
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include ConditionalNode in a custom m
 import { ConditionalNodeDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(ConditionalNodeDependencies);
+```
+
 ## Bundle contents
 
 [`NodeDependencies`](../compat-n-1/NodeDependencies.md), `createConditionalNode`
 
-See the reference for [`ConditionalNode`](ConditionalNode.md).
+## See also
+
+[`ConditionalNode`](ConditionalNode.md)
 
 ## Reference
 

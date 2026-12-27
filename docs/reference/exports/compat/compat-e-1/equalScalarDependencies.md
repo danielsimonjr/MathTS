@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include equalScalar in a custom math 
 import { equalScalarDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(equalScalarDependencies);
+```
+
 ## Bundle contents
 
 `createEqualScalar`, `typedDependencies`
 
-See the reference for [`equalScalar`](equalScalar.md).
+## See also
+
+[`equalScalar`](equalScalar.md)
 
 ## Reference
 

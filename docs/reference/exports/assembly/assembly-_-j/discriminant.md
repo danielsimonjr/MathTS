@@ -16,6 +16,18 @@ import { discriminant } from '@danielsimonjr/mathts-wasm';
 discriminant(coeffs: Float64Array): number
 ```
 
+## Examples
+
+Detect the repeated root of x² − 2x + 1.
+
+```ts
+console.log(discriminant(Float64Array.of(1, -2, 1)));
+```
+
+```text
+0
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

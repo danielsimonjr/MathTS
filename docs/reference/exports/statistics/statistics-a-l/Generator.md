@@ -16,6 +16,125 @@ import { Generator } from '@danielsimonjr/mathts-statistics';
 new Generator(bitGenerator: BitGenerator)
 ```
 
+## Examples
+
+Produce repeatable uniform samples by supplying a seeded bit generator.
+
+```ts
+import { PCG64 } from '@danielsimonjr/mathts-statistics';
+
+const rng = new Generator(new PCG64(17));
+console.log(Array.from(rng.random(3), (x) => x.toFixed(4)).join(', '));
+```
+
+```text
+0.8451, 0.1610, 0.5577
+```
+
+## Public members
+
+```text
+// Underlying BitGenerator providing raw pseudo-random bits.
+readonly bitGenerator: BitGenerator
+// Spawn `nChildren` independent child Generator instances backed by spawned child BitGenerators (`numpy.random.Generator.spawn`).
+spawn(nChildren: number): Generator[]
+// Return random floats in the half-open interval `[0.0, 1.0)` (`numpy.random.Generator.random`, bit-exact with NumPy 2.5.5 for both `'float64'` and `'float32'`).
+random(): number
+random(size: undefined, options: RandomOptions & { out: FloatArrayOutput; }): FloatArrayOutput
+random(size: undefined, options?: RandomOptions): number
+random(size: number, options?: RandomOptions): FloatArrayOutput
+random(size: readonly number[], options?: RandomOptions): NestedArray<number>
+random(size?: RandomSize, options?: RandomOptions): number | FloatArrayOutput | NestedArray<number>
+// Return random integers from `low` (inclusive) to `high` (exclusive, or inclusive when `endpoint: true`), bit-exact with `numpy.random.Generator.integers` across all integer dtypes.
+integers(low: number | bigint, highOrOptions?: number | bigint | IntegersOptions, sizeOrOptions?: RandomSize | IntegersOptions, options?: Omit<IntegersOptions, 'size'>): number | bigint | boolean | IntegerTypedArray | boolean[] | NestedArray<number | bigint | boolean>
+// Return `length` random bytes packed little-endian from `nextUint32()`, bit-exact with `numpy.random.Generator.bytes(length)`.
+bytes(length: number): Uint8Array
+// Modify an array or TypedArray in place by shuffling its contents along `axis` (default `0`), bit-exact with `numpy.random.Generator.shuffle`.
+shuffle(x: unknown[] | MutableTypedArray, axis?: number): void
+// Randomly permute a sequence or return a permuted range `[0, ..., x - 1]` without mutating the input (`numpy.random.Generator.permutation`, bit-exact with NumPy 2.5.5).
+permutation(x: number): number[]
+permutation(x: MutableTypedArray): MutableTypedArray
+permutation<T>(x: readonly T[], axis?: number): T[]
+permuted(x: readonly unknown[], options?: PermutedOptions): unknown[]
+// Generate a random sample from a 1-D/N-D array or integer range `0..a-1` (`numpy.random.Generator.choice`).
+choice(a: number, size?: RandomSize, options?: ChoiceOptions): unknown
+choice<T>(a: readonly T[], size?: RandomSize, options?: ChoiceOptions): unknown
+// Draw samples from a normal (Gaussian) distribution `N(loc, scale^2)` (`numpy.random.Generator.normal`).
+normal(loc?: number, scale?: number, size?: RandomSize): number | Float64Array | NestedArray<number>
+// Draw samples from a standard normal distribution `N(0, 1)` (`numpy.random.Generator.standard_normal`, 256-layer Ziggurat).
+standardNormal(size?: RandomSize, options?: RandomOptions): number | FloatArrayOutput | NestedArray<number>
+// Draw samples from a uniform distribution on `[low, high)` (`numpy.random.Generator.uniform`).
+uniform(low?: number, high?: number, size?: RandomSize): number | Float64Array | NestedArray<number>
+// Draw samples from a Beta distribution `Beta(a, b)` (`numpy.random.Generator.beta`).
+beta(a: number, b: number, size?: RandomSize): number | Float64Array | NestedArray<number>
+// Draw samples from a Chi-square distribution with `df` degrees of freedom (`numpy.random.Generator.chisquare`, exact for both integer and non-integer `df > 0`).
+chisquare(df: number, size?: RandomSize): number | Float64Array | NestedArray<number>
+exponential(scale?: number, size?: RandomSize): number | Float64Array | NestedArray<number>
+// Draw samples from a standard exponential distribution `Exp(scale = 1)` (`numpy.random.Generator.standard_exponential`).
+standardExponential(size?: RandomSize, options?: StandardExponentialOptions): number | FloatArrayOutput | NestedArray<number>
+// Draw samples from a Gamma distribution with `shape` and **scale** parameters (mean = `shape * scale`, matching `numpy.random.Generator.gamma`).
+gamma(shape: number, scale?: number, size?: RandomSize): number | Float64Array | NestedArray<number>
+// Draw samples from a standard Gamma distribution `Gamma(shape, scale = 1)` (`numpy.random.Generator.standard_gamma`).
+standardGamma(shape: number, size?: RandomSize, options?: RandomOptions): number | FloatArrayOutput | NestedArray<number>
+// Draw samples from a log-normal distribution (`numpy.random.Generator.lognormal`).
+lognormal(mean?: number, sigma?: number, size?: RandomSize): number | Float64Array | NestedArray<number>
+multivariateNormal(mean: readonly number[], cov: readonly (readonly number[])[], size?: RandomSize, options?: MultivariateNormalGenOptions): number[] | NestedArray<number>
+// Draw samples from a Student's t distribution with `df` degrees of freedom (`numpy.random.Generator.standard_t`).
+standardT(df: number, size?: RandomSize): number | Float64Array | NestedArray<number>
+// Draw samples on the simplex from a Dirichlet distribution `Dirichlet(alpha)` (`numpy.random.Generator.dirichlet`).
+dirichlet(alpha: readonly number[], size?: RandomSize): number[] | NestedArray<number>
+// Draw samples from an F distribution (`numpy.random.Generator.f`).
+f(dfnum: number, dfden: number, size?: RandomSize): number | Float64Array | NestedArray<number>
+// Draw samples from a Gumbel (right-skewed extreme value type I) distribution (`numpy.random.Generator.gumbel`).
+gumbel(loc?: number, scale?: number, size?: RandomSize): number | Float64Array | NestedArray<number>
+// Draw samples from a Laplace (double exponential) distribution (`numpy.random.Generator.laplace`).
+laplace(loc?: number, scale?: number, size?: RandomSize): number | Float64Array | NestedArray<number>
+// Draw samples from a logistic distribution (`numpy.random.Generator.logistic`).
+logistic(loc?: number, scale?: number, size?: RandomSize): number | Float64Array | NestedArray<number>
+// Draw samples from a noncentral chi-square distribution (`numpy.random.Generator.noncentral_chisquare`).
+noncentralChisquare(df: number, nonc: number, size?: RandomSize): number | Float64Array | NestedArray<number>
+// Draw samples from a noncentral F distribution (`numpy.random.Generator.noncentral_f`).
+noncentralF(dfnum: number, dfden: number, nonc: number, size?: RandomSize): number | Float64Array | NestedArray<number>
+pareto(a: number, size?: RandomSize): number | Float64Array | NestedArray<number>
+// Draw samples on `[0, 1]` from a power distribution with positive exponent `a` (`numpy.random.Generator.power`, density `a * x^(a - 1)`).
+power(a: number, size?: RandomSize): number | Float64Array | NestedArray<number>
+// Draw samples from a Rayleigh distribution (`numpy.random.Generator.rayleigh`).
+rayleigh(scale?: number, size?: RandomSize): number | Float64Array | NestedArray<number>
+// Draw samples from a standard Cauchy distribution with mode 0 (`numpy.random.Generator.standard_cauchy`).
+standardCauchy(size?: RandomSize): number | Float64Array | NestedArray<number>
+// Draw samples from a triangular distribution over `[left, right]` with mode `mode` (`numpy.random.Generator.triangular`).
+triangular(left: number, mode: number, right: number, size?: RandomSize): number | Float64Array | NestedArray<number>
+// Draw samples from a von Mises circular distribution on `[-pi, pi]` (`numpy.random.Generator.vonmises`).
+vonmises(mu: number, kappa: number, size?: RandomSize): number | Float64Array | NestedArray<number>
+// Draw samples from a Wald (inverse Gaussian) distribution (`numpy.random.Generator.wald`).
+wald(mean: number, scale: number, size?: RandomSize): number | Float64Array | NestedArray<number>
+// Draw samples from a 1-parameter Weibull distribution (`numpy.random.Generator.weibull`).
+weibull(a: number, size?: RandomSize): number | Float64Array | NestedArray<number>
+// Draw samples from a binomial distribution `Binomial(n, p)` (`numpy.random.Generator.binomial`, O(1) expected time via BTPE for large `n`).
+binomial(n: number, p: number, size?: RandomSize): number | Float64Array | NestedArray<number>
+// Draw samples from a Poisson distribution `Poisson(lam)` (`numpy.random.Generator.poisson`, O(1) expected time via PTRS for `lam >= 10`).
+poisson(lam?: number, size?: RandomSize): number | Float64Array | NestedArray<number>
+// Draw samples from a geometric distribution on `{1, 2, ...}` (`numpy.random.Generator.geometric`).
+geometric(p: number, size?: RandomSize): number | Float64Array | NestedArray<number>
+// Draw samples from a hypergeometric distribution using NumPy's `(ngood, nbad, nsample)` parameter convention (`numpy.random.Generator.hypergeometric`).
+hypergeometric(ngood: number, nbad: number, nsample: number, size?: RandomSize): number | Float64Array | NestedArray<number>
+// Draw samples from a logarithmic series distribution on `{1, 2, ...}` (`numpy.random.Generator.logseries`).
+logseries(p: number, size?: RandomSize): number | Float64Array | NestedArray<number>
+// Draw samples from a multinomial distribution (`numpy.random.Generator.multinomial`).
+multinomial(n: number, pvals: readonly number[], size?: RandomSize): number[] | NestedArray<number>
+// Draw samples from a multivariate hypergeometric distribution (`numpy.random.Generator.multivariate_hypergeometric`).
+multivariateHypergeometric(colors: readonly number[], nsample: number, size?: RandomSize, method?: MultivariateHypergeometricMethod): number[] | NestedArray<number>
+negativeBinomial(n: number, p: number, size?: RandomSize): number | Float64Array | NestedArray<number>
+// Draw samples from a Zipf (zeta) distribution on `{1, 2, ...}` (`numpy.random.Generator.zipf`).
+zipf(a: number, size?: RandomSize): number | Float64Array | NestedArray<number>
+```
+
+## Other imports
+
+```ts
+import { Generator } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

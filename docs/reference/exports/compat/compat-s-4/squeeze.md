@@ -16,6 +16,18 @@ import { squeeze } from '@danielsimonjr/mathts-compat';
 squeeze(x)
 ```
 
+## Examples
+
+Remove singleton axes around a vector.
+
+```ts
+console.log(JSON.stringify(squeeze([[[1], [2], [3]]])));
+```
+
+```text
+[1,2,3]
+```
+
 ## Registered argument types
 
 ```text

@@ -16,6 +16,14 @@ import { sign } from '@danielsimonjr/mathts-compat';
 sign(x)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(sign(3.5));
+```
+
 ## Registered argument types
 
 ```text

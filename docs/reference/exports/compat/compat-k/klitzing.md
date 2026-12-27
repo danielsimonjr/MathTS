@@ -10,6 +10,18 @@ Von Klitzing constant in ohms, the resistance scale of the integer quantum Hall 
 import { klitzing } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Express this quantity using SI base units.
+
+```ts
+console.log(klitzing.toSI().toString());
+```
+
+```text
+25812.807459304513 (kg m^2) / (s^3 A^2)
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

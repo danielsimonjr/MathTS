@@ -16,6 +16,70 @@ import { PDEGeometry } from '@danielsimonjr/mathts-functions';
 new PDEGeometry(data: PDEGeometryData)
 ```
 
+## Examples
+
+Inspect the dimension and number of faces of a solid block.
+
+```ts
+import { multicuboid } from '@danielsimonjr/mathts-functions';
+
+const block = multicuboid(2, 3, 4);
+console.log(block instanceof PDEGeometry, block.Dimension, block.NumFaces);
+```
+
+```text
+true 3 6
+```
+
+## Public members
+
+```text
+// Spatial dimension (`2` or `3`).
+readonly Dimension: PDEDimension
+// Vertex coordinates (`nVertices × Dimension`).
+readonly Vertices: number[][]
+// Topological edges (1-based IDs).
+readonly Edges: PDEGeometryEdge[]
+// Topological faces (1-based IDs).
+readonly Faces: PDEGeometryFace[]
+// Topological 3-D cells (1-based IDs; empty for 2-D geometry).
+readonly Cells: PDEGeometryCell[]
+// Optional MATLAB 2-D decomposed geometry matrix `dl`.
+readonly DecomposedMatrix?: number[][]
+// Optional embedded mesh connectivity (1-based vertex indices).
+readonly SourceElements?: number[][]
+// Optional subdomain ID per source element.
+readonly SourceElementRegions?: number[]
+// Number of 3-D cells (`0` for 2-D geometries).
+get NumCells(): number
+// Number of faces (2-D subdomains or 3-D boundary faces).
+get NumFaces(): number
+// Number of geometric edges.
+get NumEdges(): number
+// Number of geometric vertices.
+get NumVertices(): number
+// Compute axis-aligned bounding box `[[xmin, xmax], [ymin, ymax], (zmin, zmax)?]`.
+bounds(): Array<[ number, number ]>
+// Compute total area or area of specific 1-based face ID(s). In 2-D, returns domain area; in 3-D, returns surface area.
+area(faceID?: number | number[]): number
+// Compute 3-D volume of the geometry or specified cell ID(s) (`0` in 2-D).
+volume(cellID?: number | number[]): number
+// Return sorted 1-based face IDs bounding the given 3-D cell ID(s).
+cellFaces(cellID: number | number[]): number[]
+// Return sorted 1-based edge IDs belonging to the given cell ID(s) (or 2-D face IDs).
+cellEdges(cellID: number | number[]): number[]
+// Return sorted 1-based edge IDs bounding the given face ID(s).
+faceEdges(faceID: number | number[]): number[]
+// Return sorted 1-based face IDs adjacent to the given edge ID(s).
+facesAttachedToEdges(edgeID: number | number[]): number[]
+// Locate the 1-based cell ID (3-D) or face/subdomain ID (2-D) containing point `p`. Returns `0` when `p` lies outside the domain, or `NaN` when any coordinate is non-finite.
+findCellPoint(p: readonly number[]): number
+// Test whether point `p` lies inside the geometry domain.
+containsPoint(p: readonly number[]): boolean
+// Create a shallow-immutable data snapshot for functional geometry transformations.
+toData(): PDEGeometryData
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

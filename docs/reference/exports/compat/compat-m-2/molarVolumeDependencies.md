@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include molarVolume in a custom math 
 import { molarVolumeDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(molarVolumeDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`UnitDependencies`](../compat-u-w/UnitDependencies.md), `createMolarVolume`
 
-See the reference for [`molarVolume`](molarVolume.md).
+## See also
+
+[`molarVolume`](molarVolume.md)
 
 ## Reference
 

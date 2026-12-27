@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include simplifyConstant in a custom 
 import { simplifyConstantDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(simplifyConstantDependencies);
+```
+
 ## Bundle contents
 
 [`AccessorNodeDependencies`](../compat-a-1/AccessorNodeDependencies.md), [`ArrayNodeDependencies`](../compat-a-1/ArrayNodeDependencies.md), [`ConstantNodeDependencies`](../compat-c-1/ConstantNodeDependencies.md), [`FunctionNodeDependencies`](../compat-f-1/FunctionNodeDependencies.md), [`IndexNodeDependencies`](../compat-i-1/IndexNodeDependencies.md), [`ObjectNodeDependencies`](../compat-o/ObjectNodeDependencies.md), [`OperatorNodeDependencies`](../compat-o/OperatorNodeDependencies.md), [`SymbolNodeDependencies`](../compat-s-1/SymbolNodeDependencies.md), [`bignumberDependencies`](../compat-b-1/bignumberDependencies-2.md), `createSimplifyConstant`, [`fractionDependencies`](../compat-f-2/fractionDependencies-2.md), [`isBoundedDependencies`](../compat-i-2/isBoundedDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), `typedDependencies`
 
-See the reference for [`simplifyConstant`](simplifyConstant.md).
+## See also
+
+[`simplifyConstant`](simplifyConstant.md)
 
 ## Reference
 

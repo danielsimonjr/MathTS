@@ -16,6 +16,24 @@ import { stack } from '@danielsimonjr/mathts-tensor';
 stack(tensors: Tensor[], axis?: number, opts?: StackOpts): Tensor
 ```
 
+## Examples
+
+Add an outer axis for two copies of the matrix.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+const a = float64([
+  [1, 2],
+  [3, 4],
+]);
+console.log(JSON.stringify(stack([a, a]).shape));
+```
+
+```text
+[2,2,2]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

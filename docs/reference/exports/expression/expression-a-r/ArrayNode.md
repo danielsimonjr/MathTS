@@ -16,6 +16,27 @@ import { ArrayNode } from '@danielsimonjr/mathts-expression';
 new ArrayNode(items?: MathNode[])
 ```
 
+## Details
+
+```text
+ArrayNode: ReturnType<typeof createArrayNode>
+```
+
+## Examples
+
+Build a two-element array expression.
+
+```ts
+import { ConstantNode } from '@danielsimonjr/mathts-expression';
+
+const node = new ArrayNode([new ConstantNode(2), new ConstantNode(3)]);
+console.log(node.toString());
+```
+
+```text
+[2, 3]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

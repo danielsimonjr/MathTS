@@ -16,6 +16,21 @@ import { hermitian } from '@danielsimonjr/mathts-tensor';
 hermitian(slots: ReadonlyArray<number>): Hermitian
 ```
 
+## Examples
+
+Count independent component positions in a three-by-three matrix with this symmetry.
+
+```ts
+import { symmetrizedIndependentComponents } from '@danielsimonjr/mathts-tensor';
+
+const symmetry = hermitian([0, 1]);
+console.log(symmetrizedIndependentComponents([3, 3], symmetry).length);
+```
+
+```text
+6
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

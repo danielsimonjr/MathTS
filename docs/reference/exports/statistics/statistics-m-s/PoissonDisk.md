@@ -16,6 +16,45 @@ import { PoissonDisk } from '@danielsimonjr/mathts-statistics';
 new PoissonDisk(d: number, options?: PoissonDiskOptions)
 ```
 
+## Examples
+
+Verify the distance between the first two points for a minimum radius of 0.1.
+
+```ts
+const engine = new PoissonDisk(2, { radius: 0.1, seed: 7 });
+const [a, b] = engine.random(2);
+console.log(Math.hypot(a[0] - b[0], a[1] - b[1]) >= 0.1);
+```
+
+```text
+true
+```
+
+## Public members
+
+```text
+// Minimum Euclidean distance between generated points.
+readonly radius: number
+// Candidate generation geometry (`'volume'` or `'surface'`).
+readonly hypersphere: PoissonDiskHypersphere
+// Number of candidate points evaluated around each active sample.
+readonly ncandidates: number
+// Lower domain bounds (length `d`).
+readonly lBounds: readonly number[]
+// Upper domain bounds (length `d`).
+readonly uBounds: readonly number[]
+// Fill the remaining domain until the active pool is exhausted and no more candidates fit.
+fillSpace(): number[][]
+// Reset the spatial grid, active pool, PRNG, and sample counter.
+reset(): this
+```
+
+## Other imports
+
+```ts
+import { PoissonDisk } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

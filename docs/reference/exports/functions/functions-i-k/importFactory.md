@@ -16,6 +16,25 @@ import { importFactory } from '@danielsimonjr/mathts-functions';
 importFactory(typed, load, math, importedFactories, instantiateFactory?, includeFactoryContext?)
 ```
 
+## Examples
+
+Register a numeric constant in a new JavaScript namespace. The current TypeScript declaration expects a dispatcher with an additional signatures property.
+
+```js
+import { typed } from '@danielsimonjr/mathts-core';
+const math = {
+  expression: { transform: {}, mathWithTransform: {} },
+  emit() {},
+};
+const register = importFactory(typed, (factory) => factory.fn, math, {});
+register({ dozen: 12 });
+console.log(Reflect.get(math, 'dozen'));
+```
+
+```text
+12
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

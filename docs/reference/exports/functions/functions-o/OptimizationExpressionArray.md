@@ -16,6 +16,31 @@ import { OptimizationExpressionArray } from '@danielsimonjr/mathts-functions';
 new OptimizationExpressionArray(shape: ArrayShape)
 ```
 
+## Examples
+
+Fill a two-element expression with a variable and its square.
+
+```ts
+import { optimexpr, optimvar } from '@danielsimonjr/mathts-functions';
+
+const x = optimvar('x');
+const terms = optimexpr(2);
+terms.set(0, x);
+terms.set(1, x.power(2));
+console.log(terms instanceof OptimizationExpressionArray, JSON.stringify(terms.evaluate({ x: 3 })));
+```
+
+```text
+true [3,9]
+```
+
+## Public members
+
+```text
+// Assign elements, as MATLAB `expr(i, j) = value`.
+set(indices: ArrayIndex | readonly ArrayIndex[], value: ExpressionOperand): this
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

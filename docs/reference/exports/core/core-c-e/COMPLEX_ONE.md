@@ -10,6 +10,34 @@ The exact value 1 represented as a Complex for use in arithmetic.
 import { COMPLEX_ONE } from '@danielsimonjr/mathts-core';
 ```
 
+## Details
+
+```text
+COMPLEX_ONE: Complex
+```
+
+## Examples
+
+Write this constant as a string without coercing it to a JavaScript number.
+
+```ts
+console.log(COMPLEX_ONE.toString());
+```
+
+```text
+1
+```
+
+## Other imports
+
+```ts
+import { COMPLEX_ONE } from '@danielsimonjr/mathts-compat';
+```
+
+```ts
+import { COMPLEX_ONE } from '@danielsimonjr/mathts-numbers';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

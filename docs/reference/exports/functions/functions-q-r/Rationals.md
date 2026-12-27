@@ -10,6 +10,24 @@ Domain of numbers expressible as a ratio of two integers with a nonzero denomina
 import { Rationals } from '@danielsimonjr/mathts-functions';
 ```
 
+## Details
+
+```text
+Rationals: NumberDomainDescriptor
+```
+
+## Examples
+
+Test whether the value belongs to this domain.
+
+```ts
+console.log(Rationals.contains(5n));
+```
+
+```text
+true
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

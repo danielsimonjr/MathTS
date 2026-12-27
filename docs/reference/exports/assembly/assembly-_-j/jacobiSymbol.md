@@ -16,6 +16,18 @@ import { jacobiSymbol } from '@danielsimonjr/mathts-wasm';
 jacobiSymbol(a: number, n: number): number
 ```
 
+## Examples
+
+Check the symbol for a perfect square modulo seven.
+
+```ts
+console.log(jacobiSymbol(4, 7));
+```
+
+```text
+1
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

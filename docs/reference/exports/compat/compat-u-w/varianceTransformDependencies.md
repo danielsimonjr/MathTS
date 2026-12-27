@@ -10,9 +10,19 @@ Pass this dependency bundle to create() to include varianceTransform in a custom
 import { varianceTransformDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(varianceTransformDependencies);
+```
+
 ## Bundle contents
 
-[`addDependencies`](../compat-a-1/addDependencies.md), `createVarianceTransform`, [`divideDependencies`](../compat-d-1/divideDependencies.md), [`isNaNDependencies`](../compat-i-3/isNaNDependencies.md), [`mapSlicesDependencies`](../compat-m-1/mapSlicesDependencies.md), [`multiplyDependencies`](../compat-m-2/multiplyDependencies.md), [`subtractDependencies`](../compat-s-4/subtractDependencies.md), `typedDependencies`
+[`addDependencies`](../compat-a-1/addDependencies.md), `createVarianceTransform`, [`divideDependencies`](../compat-d-1/divideDependencies.md), [`isNaNDependencies`](../compat-i-2/isNaNDependencies.md), [`mapSlicesDependencies`](../compat-m-1/mapSlicesDependencies.md), [`multiplyDependencies`](../compat-m-2/multiplyDependencies.md), [`subtractDependencies`](../compat-s-4/subtractDependencies.md), `typedDependencies`
 
 ## Reference
 

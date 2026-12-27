@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include size in a custom math instanc
 import { sizeDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use size in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(sizeDependencies);
+console.log(math.size(2.3));
+```
+
 ## Bundle contents
 
 `createSize`, `typedDependencies`
 
-See the reference for [`size`](size.md).
+## See also
+
+[`size`](size.md)
 
 ## Reference
 

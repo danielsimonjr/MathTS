@@ -16,6 +16,24 @@ import { tensorSvd } from '@danielsimonjr/mathts-tensor';
 tensorSvd(t: Tensor, rowAxes: ReadonlyArray<number>, opts?: TensorSvdOpts): TensorSvdResult
 ```
 
+## Examples
+
+Read the singular values in descending order.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+const a = float64([
+  [4, 0],
+  [0, 9],
+]);
+console.log(JSON.stringify(tensorSvd(a, [0]).S.toArray()));
+```
+
+```text
+[9,4]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

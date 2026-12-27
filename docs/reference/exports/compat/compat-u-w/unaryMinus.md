@@ -16,6 +16,18 @@ import { unaryMinus } from '@danielsimonjr/mathts-compat';
 unaryMinus(x)
 ```
 
+## Examples
+
+Reverse the sign of a negative number.
+
+```ts
+console.log(unaryMinus(-3));
+```
+
+```text
+3
+```
+
 ## Registered argument types
 
 ```text

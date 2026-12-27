@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include nuclearMagneton in a custom m
 import { nuclearMagnetonDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(nuclearMagnetonDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`UnitDependencies`](../compat-u-w/UnitDependencies.md), `createNuclearMagneton`
 
-See the reference for [`nuclearMagneton`](nuclearMagneton.md).
+## See also
+
+[`nuclearMagneton`](nuclearMagneton.md)
 
 ## Reference
 

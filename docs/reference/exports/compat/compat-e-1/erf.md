@@ -16,6 +16,14 @@ import { erf } from '@danielsimonjr/mathts-compat';
 erf(x)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(erf(0.2));
+```
+
 ## Registered argument types
 
 ```text

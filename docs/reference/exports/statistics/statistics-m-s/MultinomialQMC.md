@@ -17,6 +17,45 @@ new MultinomialQMC(pvals: readonly number[], nTrials: number, options?: Multinom
 new MultinomialQMC(config: MultinomialQMCConfig)
 ```
 
+## Examples
+
+Check that every sample assigns all ten trials to the three categories.
+
+```ts
+const model = new MultinomialQMC([0.2, 0.3, 0.5], 10, { seed: 7 });
+console.log(
+  model
+    .random(4)
+    .map((row) => row.reduce((a, b) => a + b, 0))
+    .join(', ')
+);
+```
+
+```text
+10, 10, 10, 10
+```
+
+## Public members
+
+```text
+// Category probabilities summing to `1`.
+readonly pvals: readonly number[]
+// Number of trials per multinomial sample.
+readonly nTrials: number
+// Underlying 1-D QMC engine.
+readonly engine: QMCEngine
+// Reset the underlying 1-D QMC engine and sample counter.
+reset(): this
+// Advance the underlying 1-D QMC engine by `n * nTrials` draws.
+fastForward(n: number): this
+```
+
+## Other imports
+
+```ts
+import { MultinomialQMC } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

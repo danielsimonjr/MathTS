@@ -8,6 +8,7 @@ Chooses an execution strategy using the operation category, amount of data and c
 
 ```ts
 import { ThresholdDispatcher } from '@danielsimonjr/mathts-parallel';
+import { thresholdDispatcher } from '@danielsimonjr/mathts-parallel';
 ```
 
 ## Usage
@@ -15,6 +16,58 @@ import { ThresholdDispatcher } from '@danielsimonjr/mathts-parallel';
 ```text
 new ThresholdDispatcher(thresholds?: Partial<ThresholdConfig>, pool?: ComputePool)
 ```
+
+## Shared instance
+
+`thresholdDispatcher`
+
+Shared dispatcher that selects sequential or parallel execution based on workload thresholds.
+
+## Details
+
+The shared thresholdDispatcher uses the default compute pool. An uninitialized or disabled pool selects sequential execution regardless of input size.
+
+A category cutoff applies to a group of operations. ComputePool also consults individual operation thresholds.
+
+## Examples
+
+Set a sorting threshold without changing the shared dispatcher.
+
+```ts
+const local = new ThresholdDispatcher({ sort: 2000 });
+console.log(local.getThreshold('sort'));
+```
+
+```text
+2000
+```
+
+Inspect the reason for the current recommendation.
+
+```ts
+console.log(thresholdDispatcher.dispatch(500, 'sort').reason);
+```
+
+## Public members
+
+```text
+// Get threshold for a specific operation category
+getThreshold(category: OperationCategory): number
+// Update thresholds
+setThresholds(thresholds: Partial<ThresholdConfig>): void
+// Get current threshold configuration
+getThresholds(): ThresholdConfig
+// Determine execution mode based on operation and data size
+dispatch(elementCount: number, category?: OperationCategory): DispatchResult
+// Simple boolean check for parallel execution
+shouldParallelize(elementCount: number, category?: OperationCategory): boolean
+// Calculate optimal chunk count based on operation and data size
+calculateChunks(elementCount: number, category?: OperationCategory): number
+```
+
+## See also
+
+[`DEFAULT_THRESHOLDS`](DEFAULT_THRESHOLDS.md), [`shouldParallelize`](shouldParallelize.md), [`ComputePool`](ComputePool.md)
 
 ## Reference
 

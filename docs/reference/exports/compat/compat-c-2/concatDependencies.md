@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include concat in a custom math insta
 import { concatDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use concat in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(concatDependencies);
+console.log(math.concat('hello', ' ', 'world'));
+```
+
 ## Bundle contents
 
-`createConcat`, [`isIntegerDependencies`](../compat-i-3/isIntegerDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), `typedDependencies`
+`createConcat`, [`isIntegerDependencies`](../compat-i-2/isIntegerDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), `typedDependencies`
 
-See the reference for [`concat`](concat.md).
+## See also
+
+[`concat`](concat.md)
 
 ## Reference
 

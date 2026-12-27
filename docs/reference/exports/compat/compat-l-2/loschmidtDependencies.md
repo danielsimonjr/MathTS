@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include loschmidt in a custom math in
 import { loschmidtDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(loschmidtDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`UnitDependencies`](../compat-u-w/UnitDependencies.md), `createLoschmidt`
 
-See the reference for [`loschmidt`](loschmidt.md).
+## See also
+
+[`loschmidt`](loschmidt.md)
 
 ## Reference
 

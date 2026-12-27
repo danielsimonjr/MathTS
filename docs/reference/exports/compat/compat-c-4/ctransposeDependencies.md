@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include ctranspose in a custom math i
 import { ctransposeDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(ctransposeDependencies);
+```
+
 ## Bundle contents
 
-[`conjDependencies`](../compat-c-3/conjDependencies.md), `createCtranspose`, [`transposeDependencies`](../compat-t/transposeDependencies.md), `typedDependencies`
+[`conjDependencies`](../compat-c-2/conjDependencies.md), `createCtranspose`, [`transposeDependencies`](../compat-t/transposeDependencies.md), `typedDependencies`
 
-See the reference for [`ctranspose`](ctranspose.md).
+## See also
+
+[`ctranspose`](ctranspose.md)
 
 ## Reference
 

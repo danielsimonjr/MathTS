@@ -18,6 +18,18 @@ compileExpr(expression: readonly string[], options?: CompatEvaluateOptions): Com
 compileExpr(expression: mathFunctions.BridgeMatrix, options?: CompatEvaluateOptions): mathFunctions.BridgeMatrix
 ```
 
+## Examples
+
+Substitute the base and height in a compiled triangle area formula.
+
+```ts
+console.log(compileExpr('b * h / 2').evaluate({ b: 4, h: 3 }));
+```
+
+```text
+6
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

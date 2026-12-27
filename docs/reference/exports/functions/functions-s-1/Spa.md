@@ -16,6 +16,20 @@ import { Spa } from '@danielsimonjr/mathts-functions';
 new Spa()
 ```
 
+## Examples
+
+Read an entry of a sparse accumulator.
+
+```ts
+const entries = new Spa();
+entries.set(2, 5);
+console.log(entries.get(2));
+```
+
+```text
+5
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

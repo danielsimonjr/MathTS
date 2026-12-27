@@ -16,6 +16,18 @@ import { intmax } from '@danielsimonjr/mathts-tensor';
 intmax(dtype?: TensorDtypeInput | Tensor): number | bigint
 ```
 
+## Examples
+
+Read the largest unsigned byte.
+
+```ts
+console.log(intmax('uint8'));
+```
+
+```text
+255
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

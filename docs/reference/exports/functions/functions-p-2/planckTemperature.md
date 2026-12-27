@@ -10,6 +10,20 @@ Temperature in kelvins at which the thermal energy scale equals the rest energy 
 import { planckTemperature } from '@danielsimonjr/mathts-functions';
 ```
 
+## Details
+
+```text
+planckTemperature: CoreUnit
+```
+
+## Examples
+
+Express the quantity in SI base units.
+
+```ts
+console.log(planckTemperature.toSI().toString());
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

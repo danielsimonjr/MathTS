@@ -16,6 +16,18 @@ import { unequal } from '@danielsimonjr/mathts-compat';
 unequal(x, y)
 ```
 
+## Examples
+
+Check whether two lengths differ.
+
+```ts
+console.log(unequal(3, 5));
+```
+
+```text
+true
+```
+
 ## Registered argument types
 
 ```text

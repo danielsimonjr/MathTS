@@ -10,6 +10,18 @@ Speed of light in vacuum, exactly 299792458 metres per second.
 import { speedOfLight } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Express this quantity using SI base units.
+
+```ts
+console.log(speedOfLight.toSI().toString());
+```
+
+```text
+2.99792458e+8 m / s
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

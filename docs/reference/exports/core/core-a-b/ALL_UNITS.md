@@ -10,6 +10,30 @@ A lookup table combining base and derived unit definitions by symbol.
 import { ALL_UNITS } from '@danielsimonjr/mathts-core';
 ```
 
+## Details
+
+```text
+ALL_UNITS: Record<string, UnitDef>
+```
+
+## Examples
+
+Look up the length exponent of the metre.
+
+```ts
+console.log(ALL_UNITS.m.dimensions.length);
+```
+
+```text
+1
+```
+
+## Other imports
+
+```ts
+import { ALL_UNITS } from '@danielsimonjr/mathts-units';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

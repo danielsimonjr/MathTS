@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include phi in a custom math instance
 import { phiDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(phiDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), `createPhi`
 
-See the reference for [`phi`](phi.md).
+## See also
+
+[`phi`](phi.md)
 
 ## Reference
 

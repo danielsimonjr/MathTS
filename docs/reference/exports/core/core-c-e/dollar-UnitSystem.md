@@ -10,6 +10,30 @@ Reads or changes the default unit system through its value property. The set met
 import { $UnitSystem } from '@danielsimonjr/mathts-core';
 ```
 
+## Details
+
+```text
+$UnitSystem: UnitSystemAccessor
+```
+
+## Examples
+
+Read the preferred unit system without changing it.
+
+```ts
+console.log($UnitSystem.get());
+```
+
+## Other imports
+
+```ts
+import { $UnitSystem } from '@danielsimonjr/mathts-functions';
+```
+
+```ts
+import { $UnitSystem } from '@danielsimonjr/mathts-units';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

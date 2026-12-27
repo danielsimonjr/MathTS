@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include cube in a custom math instanc
 import { cubeDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use cube in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(cubeDependencies);
+console.log(math.cube(2));
+```
+
 ## Bundle contents
 
 `createCube`, `typedDependencies`
 
-See the reference for [`cube`](cube.md).
+## See also
+
+[`cube`](cube.md)
 
 ## Reference
 

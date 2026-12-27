@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include planckTime in a custom math i
 import { planckTimeDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(planckTimeDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`UnitDependencies`](../compat-u-w/UnitDependencies.md), `createPlanckTime`
 
-See the reference for [`planckTime`](planckTime.md).
+## See also
+
+[`planckTime`](planckTime.md)
 
 ## Reference
 

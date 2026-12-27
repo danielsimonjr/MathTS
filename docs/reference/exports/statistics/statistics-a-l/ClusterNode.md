@@ -16,6 +16,53 @@ import { ClusterNode } from '@danielsimonjr/mathts-statistics';
 new ClusterNode(id: number, left?: ClusterNode | null, right?: ClusterNode | null, dist?: number, count?: number)
 ```
 
+## Examples
+
+Merge two leaves at distance three and count their members.
+
+```ts
+const pair = new ClusterNode(2, new ClusterNode(0), new ClusterNode(1), 3);
+console.log(pair.isLeaf(), pair.getCount());
+```
+
+```text
+false 2
+```
+
+## Public members
+
+```text
+// Cluster identifier (`0..n-1` for leaves, `n..2n-2` for merged clusters).
+readonly id: number
+// Left child node, or `null` for a leaf.
+readonly left: ClusterNode | null
+// Right child node, or `null` for a leaf.
+readonly right: ClusterNode | null
+// Distance between the left and right child clusters (`0` for leaves).
+readonly dist: number
+// Number of original leaf observations contained in this cluster.
+readonly count: number
+// Returns this node's integer cluster identifier.
+getId(): number
+// Returns the number of leaf observations beneath this node.
+getCount(): number
+// Returns the left child node, or `null` if this node is a leaf.
+getLeft(): ClusterNode | null
+// Returns the right child node, or `null` if this node is a leaf.
+getRight(): ClusterNode | null
+// Returns `true` if this node is a leaf (has no children).
+isLeaf(): boolean
+// Performs a left-to-right pre-order traversal of all leaf nodes beneath this node, applying `func` to each leaf (defaults to returning each leaf's `id`).
+preOrder(): number[]
+preOrder<R>(func: (node: ClusterNode) => R): R[]
+```
+
+## Other imports
+
+```ts
+import { ClusterNode } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

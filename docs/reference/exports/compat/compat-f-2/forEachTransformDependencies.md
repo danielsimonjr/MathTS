@@ -10,6 +10,16 @@ Pass this dependency bundle to create() to include forEachTransform in a custom 
 import { forEachTransformDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(forEachTransformDependencies);
+```
+
 ## Bundle contents
 
 `createForEachTransform`, `typedDependencies`

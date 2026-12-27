@@ -16,6 +16,27 @@ import { slu } from '@danielsimonjr/mathts-compat';
 slu(A, order, threshold)
 ```
 
+## Examples
+
+Find a sparse factorization of a diagonal matrix.
+
+```ts
+import { sparse } from '@danielsimonjr/mathts-compat';
+const lu = slu(
+  sparse([
+    [2, 0],
+    [0, 3],
+  ]),
+  0,
+  1
+);
+console.log(lu.U.get([0, 0]));
+```
+
+```text
+2
+```
+
 ## Registered argument types
 
 ```text

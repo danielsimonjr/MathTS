@@ -10,6 +10,18 @@ Time in seconds that light in vacuum takes to travel one Planck length.
 import { planckTime } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Express this quantity using SI base units.
+
+```ts
+console.log(planckTime.toSI().toString());
+```
+
+```text
+5.391245e-44 s
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

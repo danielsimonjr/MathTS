@@ -16,6 +16,27 @@ import { NoMatchingSignatureError } from '@danielsimonjr/mathts-typed-function';
 new NoMatchingSignatureError(functionName: string, actualTypes: string[], availableSignatures: string[])
 ```
 
+## Examples
+
+Explain why an input type did not match the registered signature.
+
+```ts
+const error = new NoMatchingSignatureError('square', ['string'], ['number']);
+console.log(error.message);
+```
+
+```text
+No matching signature found for square(string). Available signatures: number
+```
+
+## Public members
+
+```text
+readonly functionName: string
+readonly actualTypes: string[]
+readonly availableSignatures: string[]
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

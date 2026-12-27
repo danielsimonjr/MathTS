@@ -16,6 +16,23 @@ import { det } from '@danielsimonjr/mathts-compat';
 det(x)
 ```
 
+## Examples
+
+Compute the signed area multiplier of a linear map.
+
+```ts
+console.log(
+  det([
+    [1, 2],
+    [3, 4],
+  ])
+);
+```
+
+```text
+-2
+```
+
 ## Registered argument types
 
 ```text

@@ -16,6 +16,18 @@ import { logIntegral } from '@danielsimonjr/mathts-wasm';
 logIntegral(x: number): number
 ```
 
+## Examples
+
+Evaluate the logarithmic integral at two.
+
+```ts
+console.log(logIntegral(2).toFixed(5));
+```
+
+```text
+1.04516
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

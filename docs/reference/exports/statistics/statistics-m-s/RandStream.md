@@ -16,6 +16,61 @@ import { RandStream } from '@danielsimonjr/mathts-statistics';
 new RandStream(type?: RandStreamType, options?: RandStreamOptions)
 ```
 
+## Examples
+
+Reset a stream and repeat its first draw.
+
+```ts
+const stream = new RandStream('mt19937ar', { seed: 42 });
+const first = stream.rand();
+stream.reset();
+console.log(stream.rand() === first);
+```
+
+```text
+true
+```
+
+## Public members
+
+```text
+// Canonical generator family name.
+readonly type: RandStreamType
+// Seed used when this stream was initialized or last reset.
+get seed(): number
+// Underlying Generator instance backed by this stream's BitGenerator.
+get generator(): Generator
+// Current 1-based substream index. Setting it jumps deterministically to that substream.
+get substream(): number
+set substream(value: number)
+// Reset this stream to its original seed (or a new `seed`) at substream `1`.
+reset(seed?: number | 'shuffle'): void
+// Capture a deep-copied state snapshot of this stream for exact later restoration.
+getState(): RandStreamState
+// Restore this stream to a previously captured RandStreamState.
+setState(state: RandStreamState): void
+// Draw uniform `[0, 1)` values from this stream using MATLAB dimension rules.
+rand(...args: unknown[]): number | NestedArray<number>
+// Draw standard normal `N(0, 1)` values from this stream using MATLAB dimension rules.
+randn(...args: unknown[]): number | NestedArray<number>
+// Draw 1-based inclusive random integers from this stream using MATLAB `randi` rules.
+randi(imax: number | readonly [ number, number ], ...args: unknown[]): number | NestedArray<number>
+// Draw a 1-based random permutation of `1..n` (or `k` unique draws) from this stream.
+randperm(n: number, k?: number): number[]
+// Create one or more independent RandStream instances (`RandStream.create`).
+static create(type?: RandStreamType, options?: RandStreamCreateOptions): RandStream | RandStream[]
+// Return the active global MATLAB RandStream (lazily initialized to `'twister'`, seed `0`).
+static getGlobalStream(): RandStream
+// Replace the global MATLAB RandStream used by rand, randn, randi, randperm, and rng.
+static setGlobalStream(stream: RandStream): RandStream
+```
+
+## Other imports
+
+```ts
+import { RandStream } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

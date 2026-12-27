@@ -17,6 +17,14 @@ mad(a, b, c, ...)
 mad(A)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(mad(10, 20, 30));
+```
+
 ## Registered argument types
 
 ```text

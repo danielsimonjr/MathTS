@@ -16,6 +16,38 @@ import { RootResults } from '@danielsimonjr/mathts-functions';
 new RootResults(init: RootResultsInit)
 ```
 
+## Examples
+
+Find the positive square root of two with a bracketed scalar solver.
+
+```ts
+import { rootScalar } from '@danielsimonjr/mathts-functions';
+
+const result = rootScalar((x) => x * x - 2, { bracket: [1, 2] });
+console.log(result instanceof RootResults, result.converged, result.root.toFixed(5));
+```
+
+```text
+true true 1.41421
+```
+
+## Public members
+
+```text
+// Estimated root location.
+readonly root: number
+// Number of iterations needed to find the root.
+readonly iterations: number
+// Number of times the function was evaluated.
+readonly functionCalls: number
+// True if the routine converged.
+readonly converged: boolean
+// Description of the cause of termination.
+readonly flag: string
+// Scalar root-finding method name.
+readonly method: string
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

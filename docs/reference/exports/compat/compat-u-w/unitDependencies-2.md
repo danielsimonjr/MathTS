@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include unit in a custom math instanc
 import { unitDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use unit in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(unitDependencies);
+console.log(math.unit(7.1, 'kilogram'));
+```
+
 ## Bundle contents
 
 [`UnitDependencies`](UnitDependencies.md), `createUnitFunction`, `typedDependencies`
 
-See the reference for [`unit`](unit-2.md).
+## See also
+
+[`unit`](unit-2.md)
 
 ## Reference
 

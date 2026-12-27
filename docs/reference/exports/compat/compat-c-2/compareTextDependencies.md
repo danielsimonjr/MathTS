@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include compareText in a custom math 
 import { compareTextDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use compareText in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(compareTextDependencies);
+console.log(math.compareText('B', 'A'));
+```
+
 ## Bundle contents
 
 `createCompareText`, [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), `typedDependencies`
 
-See the reference for [`compareText`](compareText.md).
+## See also
+
+[`compareText`](compareText.md)
 
 ## Reference
 

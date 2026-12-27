@@ -16,6 +16,21 @@ import { zeroSymmetric } from '@danielsimonjr/mathts-tensor';
 zeroSymmetric(slots?: ReadonlyArray<number>): ZeroSymmetric
 ```
 
+## Examples
+
+Count independent component positions in a three-by-three matrix with this symmetry.
+
+```ts
+import { symmetrizedIndependentComponents } from '@danielsimonjr/mathts-tensor';
+
+const symmetry = zeroSymmetric();
+console.log(symmetrizedIndependentComponents([3, 3], symmetry).length);
+```
+
+```text
+0
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

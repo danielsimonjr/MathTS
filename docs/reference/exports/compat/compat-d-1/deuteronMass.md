@@ -10,6 +10,18 @@ Rest mass of a deuterium nucleus in kilograms.
 import { deuteronMass } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Express this quantity using SI base units.
+
+```ts
+console.log(deuteronMass.toSI().toString());
+```
+
+```text
+3.3435830926e-27 kg
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

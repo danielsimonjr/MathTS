@@ -16,6 +16,18 @@ import { ImmutableDenseMatrix } from '@danielsimonjr/mathts-compat';
 new ImmutableDenseMatrix(data?, datatype?)
 ```
 
+## Examples
+
+Inspect the dimensions of a read-only matrix.
+
+```ts
+console.log(JSON.stringify(new ImmutableDenseMatrix([[1, 2, 3]]).size()));
+```
+
+```text
+[1,3]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

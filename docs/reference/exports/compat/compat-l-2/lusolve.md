@@ -17,6 +17,28 @@ lusolve(A, b)
 lusolve(lu, b)
 ```
 
+## Examples
+
+Solve a two-equation system using LU factors.
+
+```ts
+console.log(
+  JSON.stringify(
+    lusolve(
+      [
+        [2, 1],
+        [1, 1],
+      ],
+      [5, 3]
+    )
+  )
+);
+```
+
+```text
+[[2],[1]]
+```
+
 ## Registered argument types
 
 ```text

@@ -16,6 +16,47 @@ import { PDEInterpolant } from '@danielsimonjr/mathts-functions';
 new PDEInterpolant(mesh: FEMesh, u: number[] | number[][])
 ```
 
+## Examples
+
+Interpolate the linear field x + y inside a triangular element.
+
+```ts
+import { FEMesh } from '@danielsimonjr/mathts-functions';
+
+const mesh = new FEMesh({
+  dimension: 2,
+  nodes: [
+    [0, 1, 0],
+    [0, 0, 1],
+  ],
+  elements: [[1], [2], [3]],
+  geometricOrder: 'linear',
+  maxElementSize: Math.SQRT2,
+  minElementSize: 1,
+  elementRegions: [1],
+});
+const field = new PDEInterpolant(mesh, [0, 1, 1]);
+console.log(field.evaluate(0.25, 0.5));
+```
+
+```text
+0.75
+```
+
+## Public members
+
+```text
+// Runtime kind tag.
+readonly kind: 'PDEInterpolant'
+// Underlying finite-element mesh.
+readonly Mesh: FEMesh
+// Nodal solution values (`nNodes` for scalar or `nNodes × nCols` matrix).
+readonly Values: number[][]
+// Evaluate the interpolated field at query coordinates `(xq, yq, zq?)`.
+evaluate(xq: number, yq: number, zq?: number): number | number[]
+evaluate(xq: number[], yq: number[], zq?: number[]): number[] | number[][]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

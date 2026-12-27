@@ -10,6 +10,18 @@ Natural unit of length in metres derived from the reduced Planck constant, gravi
 import { planckLength } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Express this quantity using SI base units.
+
+```ts
+console.log(planckLength.toSI().toString());
+```
+
+```text
+1.616255e-35 m
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

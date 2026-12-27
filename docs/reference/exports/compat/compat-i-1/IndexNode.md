@@ -16,6 +16,27 @@ import { IndexNode } from '@danielsimonjr/mathts-compat';
 new IndexNode<T extends MathNode[]>(dimensions: [...T], dotNotation?: boolean)
 ```
 
+## Details
+
+```text
+IndexNode: Symbols['IndexNode']
+```
+
+## Examples
+
+Write a row and column index.
+
+```ts
+import { ConstantNode } from '@danielsimonjr/mathts-compat';
+
+const node = new IndexNode([new ConstantNode(2), new ConstantNode(3)]);
+console.log(node.toString());
+```
+
+```text
+[2, 3]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

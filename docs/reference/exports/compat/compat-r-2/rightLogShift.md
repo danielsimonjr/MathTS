@@ -16,6 +16,18 @@ import { rightLogShift } from '@danielsimonjr/mathts-compat';
 rightLogShift(x, y)
 ```
 
+## Examples
+
+Shift a negative integer right with zero fill.
+
+```ts
+console.log(rightLogShift(-8, 1));
+```
+
+```text
+2147483644
+```
+
 ## Registered argument types
 
 ```text

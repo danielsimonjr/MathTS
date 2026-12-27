@@ -16,6 +16,51 @@ import { DisjointSet } from '@danielsimonjr/mathts-statistics';
 new DisjointSet(elements?: Iterable<T>)
 ```
 
+## Examples
+
+Connect two vertices while keeping a third vertex separate.
+
+```ts
+const groups = new DisjointSet(['a', 'b', 'c']);
+groups.merge('a', 'b');
+console.log(groups.connected('a', 'b'), groups.connected('a', 'c'));
+```
+
+```text
+true false
+```
+
+## Public members
+
+```text
+// Total number of elements stored in the structure.
+get size(): number
+// Current number of disjoint subsets.
+get nSubsets(): number
+// Checks whether `x` is present in the disjoint-set structure.
+has(x: T): boolean
+// Adds `x` as a new singleton subset if not already present.
+add(x: T): void
+// Finds the canonical root representative for element `x` (with path halving).
+find(x: T): T
+// Merges the subsets containing `x` and `y`.
+merge(x: T, y: T): boolean
+// Tests whether `x` and `y` belong to the same subset.
+connected(x: T, y: T): boolean
+// Returns the size of the subset containing `x`.
+subsetSize(x: T): number
+// Returns all elements in the subset containing `x`.
+subset(x: T): Set<T>
+// Returns all disjoint subsets as an array of `Set<T>`.
+subsets(): Set<T>[]
+```
+
+## Other imports
+
+```ts
+import { DisjointSet } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

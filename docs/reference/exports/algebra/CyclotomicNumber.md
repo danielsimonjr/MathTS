@@ -16,6 +16,48 @@ import { CyclotomicNumber } from '@danielsimonjr/mathts-algebra';
 new CyclotomicNumber(order: number, coefficients: readonly Scalar[])
 ```
 
+## Examples
+
+Square a primitive fourth root of unity and compare it to the exact integer −1.
+
+```ts
+const i = CyclotomicNumber.root(4);
+console.log(i.mul(i).equals(-1n));
+```
+
+```text
+true
+```
+
+## Public members
+
+```text
+readonly order: number
+readonly coefficients: readonly Fraction[]
+// A signed integer power of the distinguished n-th root of unity.
+static root(order: number, power?: number): CyclotomicNumber
+// Embed in a larger field via zeta_n = zeta_m^(m/n).
+embed(order: number): CyclotomicNumber
+// Rational value when the nonconstant coordinates vanish.
+rational(): Fraction | null
+// Exact equality in the same field.
+equals(other: Operand): boolean
+// Sum with a scalar or another element of this field.
+add(other: Operand): CyclotomicNumber
+// Subtract a scalar or another element of this field.
+sub(other: Operand): CyclotomicNumber
+// Multiply and reduce powers modulo the order.
+mul(other: Operand): CyclotomicNumber
+// Apply the automorphism zeta_n -> zeta_n^k for k coprime to n.
+galois(k: number): CyclotomicNumber
+// Complex conjugation in the specified embedding.
+conjugate(): CyclotomicNumber
+// Invert via the product of nonidentity conjugates divided by the rational norm.
+inverse(): CyclotomicNumber
+// Exact division by a nonzero scalar or field element.
+div(other: Operand): CyclotomicNumber
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

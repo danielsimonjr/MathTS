@@ -16,6 +16,24 @@ import { any } from '@danielsimonjr/mathts-tensor';
 any(t: Tensor, axis?: number | ReadonlyArray<number>, opts?: AxisReductionOptions): Tensor
 ```
 
+## Examples
+
+Test whether at least one entry is nonzero.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+const a = float64([
+  [1, 2],
+  [3, 4],
+]);
+console.log(JSON.stringify(any(a).toArray()));
+```
+
+```text
+true
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

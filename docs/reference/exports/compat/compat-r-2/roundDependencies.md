@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include round in a custom math instan
 import { roundDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use round in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(roundDependencies);
+console.log(math.round(3.2));
+```
+
 ## Bundle contents
 
-[`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`DenseMatrixDependencies`](../compat-d-1/DenseMatrixDependencies.md), `createRound`, [`isZeroDependencies`](../compat-i-4/isZeroDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), `typedDependencies`, [`zerosDependencies`](../compat-x-z/zerosDependencies.md)
+[`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`DenseMatrixDependencies`](../compat-d-1/DenseMatrixDependencies.md), `createRound`, [`isZeroDependencies`](../compat-i-3/isZeroDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), `typedDependencies`, [`zerosDependencies`](../compat-x-z/zerosDependencies.md)
 
-See the reference for [`round`](round.md).
+## See also
+
+[`round`](round.md)
 
 ## Reference
 

@@ -16,6 +16,24 @@ import { compress } from '@danielsimonjr/mathts-tensor';
 compress(t: Tensor, condition: ReadonlyArray<boolean | number> | Tensor, axis?: number): Tensor
 ```
 
+## Examples
+
+Keep the second row using a Boolean mask.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+const a = float64([
+  [1, 2],
+  [3, 4],
+]);
+console.log(JSON.stringify(compress(a, [false, true], 0).toArray()));
+```
+
+```text
+[[3,4]]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -16,6 +16,23 @@ import { trace } from '@danielsimonjr/mathts-compat';
 trace(A)
 ```
 
+## Examples
+
+Add the diagonal entries of a matrix.
+
+```ts
+console.log(
+  trace([
+    [1, 2],
+    [3, 4],
+  ])
+);
+```
+
+```text
+5
+```
+
 ## Registered argument types
 
 ```text

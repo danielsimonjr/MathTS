@@ -16,6 +16,28 @@ import { TypeConversionError } from '@danielsimonjr/mathts-typed-function';
 new TypeConversionError(fromType: string, toType: string, originalError?: Error | undefined)
 ```
 
+## Examples
+
+Preserve the original reason for a failed conversion.
+
+```ts
+const cause = new Error('Expected a decimal numeral');
+const error = new TypeConversionError('string', 'number', cause);
+console.log(error.message);
+```
+
+```text
+Cannot convert from string to number: Expected a decimal numeral
+```
+
+## Public members
+
+```text
+readonly fromType: string
+readonly toType: string
+readonly originalError?: Error | undefined
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

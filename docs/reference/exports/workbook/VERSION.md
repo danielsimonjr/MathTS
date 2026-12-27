@@ -16,6 +16,15 @@ import { VERSION } from '@danielsimonjr/mathts-workbook';
 console.log(VERSION);
 ```
 
+## Examples
+
+Record the workbook engine version alongside a run identifier.
+
+```ts
+const run = { id: 'trial-01', engine: VERSION };
+console.log(JSON.stringify(run));
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

@@ -16,6 +16,18 @@ import { idx } from '@danielsimonjr/mathts-tensor';
 idx(dim: number, name?: string, opts?: Omit<IndexOpts, 'name'>): Index
 ```
 
+## Examples
+
+Give the column axis a name and dimension.
+
+```ts
+console.log(idx(3, 'column').dim);
+```
+
+```text
+3
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

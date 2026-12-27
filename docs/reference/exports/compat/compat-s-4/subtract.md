@@ -16,6 +16,18 @@ import { subtract } from '@danielsimonjr/mathts-compat';
 subtract(x, y)
 ```
 
+## Examples
+
+Calculate a displacement from two coordinate pairs.
+
+```ts
+console.log(JSON.stringify(subtract([5, 7], [2, 3])));
+```
+
+```text
+[3,4]
+```
+
 ## Registered argument types
 
 ```text

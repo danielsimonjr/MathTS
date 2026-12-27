@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include det in a custom math instance
 import { detDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(detDependencies);
+```
+
 ## Bundle contents
 
-`createDet`, [`divideScalarDependencies`](divideScalarDependencies.md), [`isZeroDependencies`](../compat-i-4/isZeroDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`multiplyDependencies`](../compat-m-2/multiplyDependencies.md), [`subtractScalarDependencies`](../compat-s-4/subtractScalarDependencies.md), `typedDependencies`, [`unaryMinusDependencies`](../compat-u-w/unaryMinusDependencies.md)
+`createDet`, [`divideScalarDependencies`](divideScalarDependencies.md), [`isZeroDependencies`](../compat-i-3/isZeroDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`multiplyDependencies`](../compat-m-2/multiplyDependencies.md), [`subtractScalarDependencies`](../compat-s-4/subtractScalarDependencies.md), `typedDependencies`, [`unaryMinusDependencies`](../compat-u-w/unaryMinusDependencies.md)
 
-See the reference for [`det`](det.md).
+## See also
+
+[`det`](det.md)
 
 ## Reference
 

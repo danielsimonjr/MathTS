@@ -16,6 +16,34 @@ import { SensitivityAnalysis } from '@danielsimonjr/mathts-functions';
 new SensitivityAnalysis(f: ProgramVector, constraints: LinearConstraintFields = {})
 ```
 
+## Examples
+
+Minimize a linear objective with an active upper constraint.
+
+```ts
+const analysis = new SensitivityAnalysis([-2], { A: [[1]], b: [4], lb: [0] });
+console.log(analysis.x[0], analysis.fun);
+```
+
+```text
+4 -8
+```
+
+## Public members
+
+```text
+// Optimal point.
+readonly x: number[]
+// Optimal value.
+readonly fun: number
+// One entry per variable.
+readonly variables: VariableSensitivity[]
+// One entry per row of `A`.
+readonly inequalities: ConstraintSensitivity[]
+// One entry per row of `Aeq`.
+readonly equalities: ConstraintSensitivity[]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

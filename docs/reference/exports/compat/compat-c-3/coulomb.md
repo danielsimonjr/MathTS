@@ -10,6 +10,18 @@ Deprecated name for coulombConstant, the electrostatic force constant in N·m²/
 import { coulomb } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Express this quantity using SI base units.
+
+```ts
+console.log(coulomb.toSI().toString());
+```
+
+```text
+8.987551792261171e+9 (kg m^3) / (s^4 A^2)
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

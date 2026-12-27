@@ -16,6 +16,21 @@ import { FibonacciHeap } from '@danielsimonjr/mathts-functions';
 new FibonacciHeap<T = unknown>()
 ```
 
+## Examples
+
+Extract the entry with the smaller priority.
+
+```ts
+const queue = new FibonacciHeap();
+queue.insert(7, 'later');
+queue.insert(2, 'first');
+console.log(queue.extractMinimum()?.value);
+```
+
+```text
+first
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

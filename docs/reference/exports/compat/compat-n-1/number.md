@@ -17,6 +17,14 @@ number(x)
 number(unit, valuelessUnit)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(number(2));
+```
+
 ## Registered argument types
 
 ```text

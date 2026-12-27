@@ -16,6 +16,25 @@ import { InterpolatedUnivariateSpline } from '@danielsimonjr/mathts-functions';
 new InterpolatedUnivariateSpline(x: SplineVectorInput, y: SplineVectorInput, options: InterpolatedUnivariateSplineOptions = {})
 ```
 
+## Examples
+
+Interpolate a line halfway between two sample points.
+
+```ts
+console.log(
+  Number(
+    new InterpolatedUnivariateSpline(
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [1, 3, 5, 7, 9, 11, 13, 15]
+    ).evaluate(1.5)
+  ).toFixed(2)
+);
+```
+
+```text
+4.00
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

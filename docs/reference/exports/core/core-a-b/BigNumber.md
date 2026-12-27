@@ -16,6 +16,232 @@ import { BigNumber } from '@danielsimonjr/mathts-core';
 new BigNumber(value?: number | string | bigint | BigNumber)
 ```
 
+## Examples
+
+Add decimal strings without first rounding them to binary floating point.
+
+```ts
+console.log(new BigNumber('0.1').add('0.2').toString());
+```
+
+```text
+0.3
+```
+
+## Public members
+
+```text
+readonly type = "BigNumber"
+readonly isBigNumber = true
+// Create a BigNumber from a number, string, bigint, or existing instance (mathjs / Decimal.js style).
+static from(value: number | string | bigint | BigNumber): BigNumber
+// Create a BigNumber from a number
+static fromNumber(n: number): BigNumber
+// Create a BigNumber from a string
+static parse(str: string): BigNumber
+// Create the exact decimal for a binary fraction, mantissa × 2^(-scale).
+static fromBinaryFraction(mantissa: bigint, scale: number): BigNumber
+static fromFraction(f: { numerator: bigint; denominator: bigint; n?: bigint; d?: bigint; s?: bigint; }): BigNumber
+// Create from bigint
+static fromBigInt(n: bigint): BigNumber
+// Sample from [0, 1) on the decimal grid with the given number of places. The optional source must supply uniform numbers in [0, 1).
+static randomDecimal(places?: number, random?: () => number): BigNumber
+// Create a BigNumber from a JSON object
+static fromJSON(json: { value: string; }): BigNumber
+// Get/set global configuration
+static config(newConfig?: Partial<BigNumberConfig>): BigNumberConfig
+// Reset configuration to defaults
+static resetConfig(): void
+// Apply inclusive decimal exponent bounds to an existing value.
+withExponentBounds(min: number, max: number): BigNumber
+// Compare two BigNumbers
+static compare(a: BigNumber, b: BigNumber): number
+valueOf(): number
+// Convert to a JS number. Alias for `valueOf()` — provided for Decimal.js / mathjs formatter duck-typing compatibility.
+toNumber(): number
+toString(): string
+toJSON(): JsonTagged<'BigNumber', { value: string; }>
+// Convert to fixed-point notation.
+toFixed(decimalPlaces?: number, roundingMode?: number): string
+// Convert to exponential notation with an optional numeric decimal rounding code.
+toExponential(decimalPlaces?: number, roundingMode?: number): string
+// Convert to the requested precision with an optional numeric decimal rounding code.
+toPrecision(significantDigits?: number, roundingMode?: number): string
+// Convert to bigint (truncated toward zero).
+toBigInt(): bigint
+// Binary string representation, e.g. `255 -> '0b11111111'`, `0.5 -> '0b0.1'`. Mirrors Decimal.js `toBinary()`. Negatives carry a leading `-`.
+toBinary(significantDigits?: number): string
+// Octal string representation, e.g. `8 -> '0o10'`. Mirrors Decimal.js `toOctal()`.
+toOctal(significantDigits?: number): string
+// Hexadecimal string representation, e.g. `255 -> '0xff'`, `10.5 -> '0xa.8'`. Mirrors Decimal.js `toHexadecimal()`.
+toHexadecimal(significantDigits?: number): string
+// Format fixed-point hexadecimal, rounding half up to the requested number of hex digits.
+toFixedHexadecimal(precision: number): string
+// Return the nearest rational pair with denominator at most maxDenominator.
+toFraction(maxDenominator?: number | string | bigint | BigNumber): [ BigNumber, BigNumber ] | BigNumber
+// Addition
+add(other: Scalar | BigNumber | number | string): BigNumber
+// Subtraction
+subtract(other: Scalar | BigNumber | number | string): BigNumber
+// Alias for subtract — mathjs / Decimal.js compatibility.
+sub(other: Scalar | BigNumber | number | string): BigNumber
+// Multiplication
+multiply(other: Scalar | BigNumber | number | string): BigNumber
+// Multiply at an explicit significant-digit precision, using the configured rounding mode.
+multiplyAtPrecision(other: BigNumber, precision: number): BigNumber
+// Alias for multiply — mathjs / Decimal.js compatibility.
+mul(other: Scalar | BigNumber | number | string): BigNumber
+// Alias for multiply — Decimal.js calling convention (used by the Unit).
+times(other: Scalar | BigNumber | number | string): BigNumber
+// Division
+divide(other: Scalar | BigNumber | number | string): BigNumber
+// Divide, truncate toward zero, then round the integer half up to the requested precision.
+divideToInteger(other: BigNumber, precision?: number): BigNumber
+// Alias for divide — Decimal.js calling convention (used by the Unit).
+div(other: Scalar | BigNumber | number | string): BigNumber
+// Negation
+negate(): BigNumber
+// Absolute value
+abs(): BigNumber
+pow(n: number | bigint | BigNumber): BigNumber
+// Square root
+sqrt(): BigNumber
+equals(other: BigNumber | number | string): boolean
+lessThan(other: BigNumber | number | string): boolean
+lessThanOrEqual(other: BigNumber | number | string): boolean
+greaterThan(other: BigNumber | number | string): boolean
+greaterThanOrEqual(other: BigNumber | number | string): boolean
+compareTo(other: BigNumber | number | string): number
+compare(other: BigNumber | number | string): number
+// Returns true iff this > other. Accepts the same argument types as `add`/`multiply` (BigNumber, number, or string). Named `gt` for Decimal.js / mathjs formatter compatibility.
+gt(other: BigNumber | number | string): boolean
+// decimal.js `gte`: true when this >= other.
+gte(other: BigNumber | number | string): boolean
+// decimal.js `lt`: true when this < other.
+lt(other: BigNumber | number | string): boolean
+// decimal.js `lte`: true when this <= other.
+lte(other: BigNumber | number | string): boolean
+// decimal.js `eq`: true when this equals other.
+eq(other: BigNumber | number | string): boolean
+// decimal.js `cmp`: -1, 0 or 1, and NaN when an operand is NaN.
+cmp(other: BigNumber | number | string): number
+// decimal.js `isInt`: true when this is an integer.
+isInt(): boolean
+// decimal.js `isNeg`: true when this is less than zero.
+isNeg(): boolean
+// decimal.js `isPos`: true when this is greater than zero.
+isPos(): boolean
+// decimal.js `minus`: this − other.
+minus(other: Scalar | BigNumber | number | string): BigNumber
+// decimal.js `plus`: this + other.
+plus(other: Scalar | BigNumber | number | string): BigNumber
+// decimal.js `neg`: −this.
+neg(): BigNumber
+// decimal.js `dividedBy`: this / other.
+dividedBy(other: Scalar | BigNumber | number | string): BigNumber
+toDecimalPlaces(decimalPlaces?: number, mode?: number | RoundingMode): BigNumber
+// decimal.js `log`: the logarithm to `base`, default 10.
+log(base?: BigNumber | number): BigNumber
+// decimal.js static `atan2`: the angle of the point (x, y).
+static atan2(y: BigNumber, x: BigNumber): BigNumber
+// The active native decimal rounding mode.
+static get roundingMode(): RoundingMode
+// decimal.js static `precision`: the configured number of significant digits.
+static get precision(): number
+// π to `precision` digits (Machin: 16·atan(1/5) − 4·atan(1/239)).
+static piAt(precision?: number): BigNumber
+// e to `precision` digits (the sum of 1/k!).
+static eAt(precision?: number): BigNumber
+// ln 2 to `precision` digits (2·atanh(1/3)).
+static ln2At(precision?: number): BigNumber
+// ln 10 to `precision` digits (3·ln 2 + 2·atanh(1/9), since 10 = 2³ · 1.25).
+static ln10At(precision?: number): BigNumber
+// Round to a multiple of step using the rounding mode of the quotient. The integer rounding decision uses the exact decimal operands.
+toNearest(step?: BigNumber | string | number | bigint, mode?: RoundingMode | number): BigNumber
+// Round to specified decimal places
+round(decimalPlaces?: number, mode?: RoundingMode): BigNumber
+// Round to specified precision (significant digits)
+roundToPrecision(precision: number, mode?: RoundingMode): BigNumber
+floor(): BigNumber
+ceil(): BigNumber
+trunc(): BigNumber
+// Number of fractional decimal places in this value after normalization.
+decimalPlaces(): number
+// Count significant digits, optionally including trailing integer zeros.
+significantDigits(includeIntegerZeros?: boolean): number
+// Limit this decimal to inclusive bounds using exact BigNumber comparisons.
+clamp(min: BigNumber | number | string | bigint, max: BigNumber | number | string | bigint): BigNumber
+// Round to `n` significant decimal digits and return a new BigNumber. Delegates to `roundToPrecision`, using the global rounding mode unless an explicit `roundingMode` is supplied.
+toSignificantDigits(n?: number, roundingMode?: number | RoundingMode): BigNumber
+// The decimal exponent of this number: `floor(log10(|x|))`.
+get e(): number
+coefficientWords(wordSize: number): number[] | null
+// Modulo (remainder after division) Result has the same sign as the dividend (this).
+mod(other: Scalar | BigNumber | number | string): BigNumber
+// Return a decimal remainder after rounding the quotient to an integer in the given mode.
+remainderWithQuotientRounding(other: BigNumber, mode: RoundingMode): BigNumber
+// Return the Euclidean remainder, rounded at the requested decimal precision.
+euclideanMod(other: BigNumber, precision?: number, rounding?: RoundingMode): BigNumber
+// Sine of this BigNumber (in radians) Uses Taylor series: sin(x) = x - x^3/3! + x^5/5! - ...
+sin(): BigNumber
+// Cosine of this BigNumber (in radians) Uses Taylor series: cos(x) = 1 - x^2/2! + x^4/4! - ...
+cos(): BigNumber
+// Tangent of this BigNumber (in radians) tan(x) = sin(x) / cos(x)
+tan(): BigNumber
+// Arcsine of this BigNumber Returns value in [-PI/2, PI/2]
+asin(): BigNumber
+// Arccosine of this BigNumber Returns value in [0, PI]
+acos(): BigNumber
+// Arctangent of this BigNumber Returns value in (-PI/2, PI/2) Uses Taylor series with argument reduction for convergence.
+atan(): BigNumber
+// Two-argument arctangent: atan2(y, x) this = y, argument = x Returns angle in (-PI, PI]
+atan2(x: BigNumber): BigNumber
+// Hyperbolic sine: sinh(x) = (e^x - e^(-x)) / 2, computed through expm1 to keep a small x
+sinh(): BigNumber
+// Hyperbolic cosine: cosh(x) = (e^x + e^(-x)) / 2
+cosh(): BigNumber
+// Hyperbolic tangent: tanh(x) = sinh(x) / cosh(x)
+tanh(): BigNumber
+// Inverse hyperbolic sine: asinh(x) = ln(x + sqrt(x^2 + 1))
+asinh(): BigNumber
+// Inverse hyperbolic cosine: acosh(x) = ln(x + sqrt(x^2 - 1)) Domain: x >= 1
+acosh(): BigNumber
+// Inverse hyperbolic tangent: atanh(x) = 0.5 * ln((1+x)/(1-x)) Domain: -1 < x < 1
+atanh(): BigNumber
+// Exponential function: e^x Uses Taylor series: e^x = 1 + x + x^2/2! + x^3/3! + ... With argument reduction: e^x = (e^(x/2^k))^(2^k) for faster convergence.
+exp(): BigNumber
+// Natural logarithm: ln(x) Uses the AGM (arithmetic-geometric mean) method for fast convergence. Fallback: series ln((1+y)/(1-y)) = 2*(y + y^3/3 + y^5/5 + ...) where y = (x-1)/(x+1)
+ln(): BigNumber
+// Base-10 logarithm: log10(x) = ln(x) / ln(10)
+log10(): BigNumber
+// Base-2 logarithm: log2(x) = ln(x) / ln(2)
+log2(): BigNumber
+// Cube root, rounded once to the configured precision and mode.
+cbrt(): BigNumber
+// e^x - 1 (more precise than exp(x) - 1 for small x) Uses Taylor series directly: expm1(x) = x + x^2/2! + x^3/3! + ...
+expm1(): BigNumber
+// ln(1 + x), with the full precision for a small x
+log1p(): BigNumber
+// Hypotenuse: sqrt(this^2 + other^2)
+hypot(other: BigNumber): BigNumber
+static hypotN(values: readonly BigNumber[]): BigNumber
+isNaN(): boolean
+isFinite(): boolean
+isInfinite(): boolean
+isZero(): boolean
+isPositive(): boolean
+isNegative(): boolean
+isInteger(): boolean
+sign(): number
+clone(): BigNumber
+```
+
+## Other imports
+
+```ts
+import { BigNumber } from '@danielsimonjr/mathts-numbers';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -21,6 +21,28 @@ usolveAll(Array, Array)
 usolveAll(Array, Matrix)
 ```
 
+## Examples
+
+List solutions of an upper triangular system.
+
+```ts
+console.log(
+  JSON.stringify(
+    usolveAll(
+      [
+        [2, 1],
+        [0, 3],
+      ],
+      [5, 3]
+    )
+  )
+);
+```
+
+```text
+[[[2],[1]]]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

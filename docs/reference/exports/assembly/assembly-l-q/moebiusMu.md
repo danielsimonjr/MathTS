@@ -16,6 +16,18 @@ import { moebiusMu } from '@danielsimonjr/mathts-wasm';
 moebiusMu(n: number): number
 ```
 
+## Examples
+
+Evaluate the Möbius function on a number with a squared prime factor.
+
+```ts
+console.log(moebiusMu(12));
+```
+
+```text
+0
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

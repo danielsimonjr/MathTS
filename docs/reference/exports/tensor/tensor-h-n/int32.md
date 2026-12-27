@@ -16,6 +16,19 @@ import { int32 } from '@danielsimonjr/mathts-tensor';
 int32(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor
 ```
 
+## Examples
+
+Measure the storage in bytes for two entries after conversion.
+
+```ts
+const values = int32([0, 1]);
+console.log(values.dtype, values.nbytes);
+```
+
+```text
+int32 8
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

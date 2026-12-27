@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include tau in a custom math instance
 import { tauDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(tauDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), `createTau`
 
-See the reference for [`tau`](tau.md).
+## See also
+
+[`tau`](tau.md)
 
 ## Reference
 

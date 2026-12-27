@@ -17,6 +17,14 @@ unit(value, unit)
 unit(string)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(unit(7.1, 'kilogram'));
+```
+
 ## Registered argument types
 
 ```text

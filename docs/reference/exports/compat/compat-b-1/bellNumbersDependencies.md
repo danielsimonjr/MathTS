@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include bellNumbers in a custom math 
 import { bellNumbersDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use bellNumbers in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(bellNumbersDependencies);
+console.log(math.bellNumbers(3));
+```
+
 ## Bundle contents
 
-[`addScalarDependencies`](../compat-a-1/addScalarDependencies.md), `createBellNumbers`, [`isIntegerDependencies`](../compat-i-3/isIntegerDependencies.md), [`isNegativeDependencies`](../compat-i-3/isNegativeDependencies.md), [`stirlingS2Dependencies`](../compat-s-4/stirlingS2Dependencies.md), `typedDependencies`
+[`addScalarDependencies`](../compat-a-1/addScalarDependencies.md), `createBellNumbers`, [`isIntegerDependencies`](../compat-i-2/isIntegerDependencies.md), [`isNegativeDependencies`](../compat-i-2/isNegativeDependencies.md), [`stirlingS2Dependencies`](../compat-s-4/stirlingS2Dependencies.md), `typedDependencies`
 
-See the reference for [`bellNumbers`](bellNumbers.md).
+## See also
+
+[`bellNumbers`](bellNumbers.md)
 
 ## Reference
 

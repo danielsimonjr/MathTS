@@ -16,6 +16,18 @@ import { atan2 } from '@danielsimonjr/mathts-compat';
 atan2(y, x)
 ```
 
+## Examples
+
+Find the polar angle of a point on the positive vertical axis.
+
+```ts
+console.log(atan2(1, 0));
+```
+
+```text
+1.5707963267948966
+```
+
 ## Registered argument types
 
 ```text

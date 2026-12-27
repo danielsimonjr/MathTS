@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include sech in a custom math instanc
 import { sechDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use sech in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(sechDependencies);
+console.log(math.sech(2));
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), `createSech`, `typedDependencies`
 
-See the reference for [`sech`](sech.md).
+## See also
+
+[`sech`](sech.md)
 
 ## Reference
 

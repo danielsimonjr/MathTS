@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include print in a custom math instan
 import { printDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use print in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(printDependencies);
+console.log(math.print('Values: $1, $2, $3', [6, 9, 4]));
+```
+
 ## Bundle contents
 
 `createPrint`, `typedDependencies`
 
-See the reference for [`print`](print.md).
+## See also
+
+[`print`](print.md)
 
 ## Reference
 

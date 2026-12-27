@@ -16,6 +16,34 @@ import { MonteCarloMethod } from '@danielsimonjr/mathts-statistics';
 new MonteCarloMethod(opts?: MonteCarloMethodConfig)
 ```
 
+## Examples
+
+Divide a simulation into equal batches to bound memory use.
+
+```ts
+const method = new MonteCarloMethod({ nResamples: 10000, batch: 500 });
+console.log(method.nResamples / (method.batch ?? method.nResamples));
+```
+
+```text
+20
+```
+
+## Public members
+
+```text
+readonly nResamples: number
+readonly batch: number | undefined
+readonly rvs: ((n: number, rng: () => number) => Float64Array) | undefined
+readonly seed: number | undefined
+```
+
+## Other imports
+
+```ts
+import { MonteCarloMethod } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

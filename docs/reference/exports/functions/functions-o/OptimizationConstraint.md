@@ -16,6 +16,45 @@ import { OptimizationConstraint } from '@danielsimonjr/mathts-functions';
 new OptimizationConstraint(shape: ArrayShape, elements?: readonly (ConstraintElement | null)[])
 ```
 
+## Examples
+
+Measure how much a trial point exceeds a shared budget.
+
+```ts
+import { optimvar } from '@danielsimonjr/mathts-functions';
+
+const x = optimvar('x', 2);
+const budget = x.sum().le(5);
+console.log(budget instanceof OptimizationConstraint, budget.infeasibility({ x: [3, 4] }));
+```
+
+```text
+true 2
+```
+
+## Public members
+
+```text
+// Length of each dimension; empty for a scalar.
+readonly size: readonly number[]
+// Names of the indices of each dimension.
+readonly indexNames: readonly (readonly string[])[]
+// Number of elements.
+get length(): number
+// The elements in row-major order; `null` where nothing has been assigned.
+get elements(): readonly (ConstraintElement | null)[]
+// The variables of the constraints by name.
+get variables(): Record<string, OptimizationVariable>
+// Elements by position or index name.
+at(...indices: ArrayIndex[]): OptimizationConstraint
+// Assign elements, as MATLAB `constr(i) = x(i) <= 3`.
+set(indices: ArrayIndex | readonly ArrayIndex[], value: OptimizationConstraint): this
+// Violation of each constraint at a point: `max(0, left - right)` for `≤`, `|left - right|` for `=`. An unassigned element has violation 0.
+infeasibility(point: OptimPoint): NestedNumbers
+// Text of every element.
+toString(): string
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

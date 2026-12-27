@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include secondRadiation in a custom m
 import { secondRadiationDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(secondRadiationDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`UnitDependencies`](../compat-u-w/UnitDependencies.md), `createSecondRadiation`
 
-See the reference for [`secondRadiation`](secondRadiation.md).
+## See also
+
+[`secondRadiation`](secondRadiation.md)
 
 ## Reference
 

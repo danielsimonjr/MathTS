@@ -16,6 +16,18 @@ import { idivide } from '@danielsimonjr/mathts-tensor';
 idivide(a: Tensor | number | bigint, b: Tensor | number | bigint, opt?: IdivideRounding): Tensor
 ```
 
+## Examples
+
+Compute the integer quotient of seven and two.
+
+```ts
+console.log(idivide(7, 2).toArray());
+```
+
+```text
+3
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

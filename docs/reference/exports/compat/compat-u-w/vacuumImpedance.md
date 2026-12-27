@@ -10,6 +10,18 @@ Ratio of electric to magnetic field strength in a plane wave in vacuum, in ohms.
 import { vacuumImpedance } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Express this quantity using SI base units.
+
+```ts
+console.log(vacuumImpedance.toSI().toString());
+```
+
+```text
+376.730313667 (kg m^2) / (s^3 A^2)
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

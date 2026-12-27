@@ -16,6 +16,18 @@ import { smaller } from '@danielsimonjr/mathts-compat';
 smaller(x, y)
 ```
 
+## Examples
+
+Check a strict upper bound.
+
+```ts
+console.log(smaller(4, 5));
+```
+
+```text
+true
+```
+
 ## Registered argument types
 
 ```text

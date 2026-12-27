@@ -16,6 +16,34 @@ import { initializePool } from '@danielsimonjr/mathts-parallel';
 initializePool(config?: Partial<WorkerPoolConfig>): Promise<MathWorkerPool>
 ```
 
+## Details
+
+These lifecycle helpers manage the shared mathWorkerPool. Pools created directly remain under the caller’s control.
+
+## Examples
+
+Start a shared pool, submit a reduction and shut the workers down.
+
+```ts
+import { terminatePool } from '@danielsimonjr/mathts-parallel';
+
+const pool = await initializePool({ maxWorkers: 1 });
+try {
+  const data = new Float64Array([5, 7]);
+  console.log(await pool.exec('sumChunk', [data.buffer, 0, 2]));
+} finally {
+  await terminatePool();
+}
+```
+
+```text
+12
+```
+
+## See also
+
+[`terminatePool`](terminatePool.md), [`MathWorkerPool`](MathWorkerPool.md), [`getPoolStats`](workerpool/a-v/getPoolStats.md)
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

@@ -10,6 +10,24 @@ Minimal set of bindings for evaluating arithmetic expressions without loading th
 import { defaultMathScope } from '@danielsimonjr/mathts-expression';
 ```
 
+## Details
+
+```text
+defaultMathScope: Record<string, unknown>
+```
+
+## Examples
+
+Check whether multiplication is defined in the default scope.
+
+```ts
+console.log(Object.hasOwn(defaultMathScope, 'multiply'));
+```
+
+```text
+true
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

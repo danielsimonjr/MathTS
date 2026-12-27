@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include atan2 in a custom math instan
 import { atan2Dependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(atan2Dependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`DenseMatrixDependencies`](../compat-d-1/DenseMatrixDependencies.md), `createAtan2`, [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), `typedDependencies`
 
-See the reference for [`atan2`](atan2.md).
+## See also
+
+[`atan2`](atan2.md)
 
 ## Reference
 

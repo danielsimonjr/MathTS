@@ -16,6 +16,18 @@ import { EPSILON } from '@danielsimonjr/mathts-wasm';
 EPSILON.value  // 2.220446049250313e-16
 ```
 
+## Examples
+
+Inspect the precision of the WebAssembly kernel.
+
+```ts
+console.log(EPSILON.value);
+```
+
+```text
+2.220446049250313e-16
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

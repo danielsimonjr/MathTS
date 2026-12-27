@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include subset in a custom math insta
 import { subsetDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(subsetDependencies);
+```
+
 ## Bundle contents
 
 [`addDependencies`](../compat-a-1/addDependencies.md), `createSubset`, [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), `typedDependencies`, [`zerosDependencies`](../compat-x-z/zerosDependencies.md)
 
-See the reference for [`subset`](subset.md).
+## See also
+
+[`subset`](subset.md)
 
 ## Reference
 

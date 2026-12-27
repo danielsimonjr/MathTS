@@ -16,6 +16,53 @@ import { Covariance } from '@danielsimonjr/mathts-statistics';
 Covariance.fromDiagonal([1, 2])
 ```
 
+## Examples
+
+Whiten a vector by dividing each coordinate by its standard deviation.
+
+```ts
+const model = Covariance.fromDiagonal([4, 9]);
+console.log(model.whiten([2, 6]).join(', '));
+```
+
+```text
+1, 2
+```
+
+## Public members
+
+```text
+// Full `d x d` covariance matrix.
+readonly covariance: readonly (readonly f64[])[]
+// Matrix dimensions `[d, d]`.
+readonly shape: readonly [ number, number ]
+// Numerical rank (number of strictly positive eigenvalues).
+readonly rank: number
+// Natural logarithm of the pseudo-determinant `sum_{lambda_i > 0} ln(lambda_i)`.
+readonly logPdet: f64
+// Whiten a vector `x` (length `d`) or row-major matrix of vectors (`m x d`) by `Sigma^{-1/2}`.
+whiten(x: readonly f64[]): f64[]
+whiten(x: readonly (readonly f64[])[]): f64[][]
+// Colorize a whitened vector `y` (length `rank` or `d`) or matrix (`m x rank`) by `Sigma^{1/2}`.
+colorize(y: readonly f64[]): f64[]
+colorize(y: readonly (readonly f64[])[]): f64[][]
+// Construct a Covariance from a diagonal variance vector (`d_i >= 0`). Matches `scipy.stats.Covariance.from_diagonal`.
+static fromDiagonal(diagonal: readonly f64[]): Covariance
+// Construct a Covariance from a lower-triangular Cholesky factor `L` (`Sigma = L L^T`). Matches `scipy.stats.Covariance.from_cholesky`.
+static fromCholesky(cholesky: readonly (readonly f64[])[]): Covariance
+// Construct a Covariance from a symmetric positive-definite precision matrix `P = Sigma^{-1}`. Matches `scipy.stats.Covariance.from_precision`.
+static fromPrecision(precision: readonly (readonly f64[])[], covariance?: readonly (readonly f64[])[]): Covariance
+static fromEigendecomposition(input: EigendecompositionInput): Covariance
+// Construct a Covariance directly from any symmetric positive-semidefinite matrix.
+static fromMatrix(matrix: readonly (readonly f64[])[]): Covariance
+```
+
+## Other imports
+
+```ts
+import { Covariance } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

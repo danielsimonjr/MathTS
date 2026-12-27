@@ -16,6 +16,14 @@ import { compatVersion } from '@danielsimonjr/mathts-compat';
 console.log(compatVersion);
 ```
 
+## Examples
+
+Read the installed compatibility package release.
+
+```ts
+console.log(compatVersion);
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

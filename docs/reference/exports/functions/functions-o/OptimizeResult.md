@@ -16,6 +16,72 @@ import { OptimizeResult } from '@danielsimonjr/mathts-functions';
 new OptimizeResult(init: OptimizeResultInit)
 ```
 
+## Examples
+
+Inspect the solution returned by a local minimizer.
+
+```ts
+import { minimizeResult } from '@danielsimonjr/mathts-functions';
+
+const result = minimizeResult((x) => (x[0] - 2) ** 2, [0]);
+console.log(result instanceof OptimizeResult, result.x[0].toFixed(2));
+```
+
+```text
+true 2.00
+```
+
+## Public members
+
+```text
+// The solution of the optimization.
+readonly x: number[]
+// Value of the objective function at `x`.
+readonly fun: number
+// Alias of `fun` preserved for backward compatibility with `nelderMead` / `gradientDescent`.
+readonly fx: number
+// Whether or not the optimizer exited successfully.
+readonly success: boolean
+// Alias of `success` preserved for backward compatibility.
+readonly converged: boolean
+// Termination status of the optimizer (0 indicates success).
+readonly status: number
+// Description of the cause of the termination.
+readonly message: string
+// Number of iterations performed by the optimizer.
+readonly nit: number
+// Alias of `nit` preserved for backward compatibility.
+readonly iterations: number
+// Number of evaluations of the objective function.
+readonly nfev: number
+// Number of evaluations of the gradient / Jacobian, when tracked.
+readonly njev?: number
+// Number of evaluations of the Hessian / Hessian-vector product, when tracked.
+readonly nhev?: number
+// Value of the gradient or Jacobian at `x`, when available.
+readonly jac?: number[] | number[][]
+// Value of the Hessian at `x`, when available.
+readonly hess?: number[][]
+// Inverse Hessian estimate (dense matrix or `LbfgsInvHessProduct`), when available.
+readonly hessInv?: number[][] | InverseHessianOperatorLike
+// Maximum constraint violation at `x` (for constrained problems).
+readonly maxcv?: number
+// Value of the least-squares cost function at `x`.
+readonly cost?: number
+// Residual vector at `x` (for nonlinear least squares / root systems).
+readonly residuals?: number[]
+// First-order optimality measure at `x`.
+readonly optimality?: number
+// Active bound indicators (`-1` lower, `0` interior, `+1` upper).
+readonly activeMask?: number[]
+// Unconstrained least-squares solution (for `lsqLinear`).
+readonly unboundedSol?: number[]
+// Lagrange multipliers at `x` (for constrained optimizers).
+readonly lagrangeMultipliers?: LagrangeMultipliers
+// Optimization method identifier.
+readonly method?: string
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

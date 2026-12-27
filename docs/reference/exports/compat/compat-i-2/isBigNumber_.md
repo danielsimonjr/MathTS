@@ -16,6 +16,20 @@ import { isBigNumber_ } from '@danielsimonjr/mathts-compat';
 isBigNumber_(x: unknown): x is BigNumber
 ```
 
+## Examples
+
+Recognize a high-precision decimal.
+
+```ts
+import { bignumber } from '@danielsimonjr/mathts-compat';
+
+console.log(isBigNumber_(bignumber('1.234')));
+```
+
+```text
+true
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

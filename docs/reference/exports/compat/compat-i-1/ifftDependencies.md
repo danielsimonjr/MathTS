@@ -10,11 +10,29 @@ Pass this dependency bundle to create() to include ifft in a custom math instanc
 import { ifftDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use ifft in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(ifftDependencies);
+console.log(
+  math.ifft([
+    [2, 2],
+    [0, 0],
+  ])
+);
+```
+
 ## Bundle contents
 
-[`conjDependencies`](../compat-c-3/conjDependencies.md), `createIfft`, [`dotDivideDependencies`](../compat-d-2/dotDivideDependencies.md), [`fftDependencies`](../compat-f-1/fftDependencies.md), `typedDependencies`
+[`conjDependencies`](../compat-c-2/conjDependencies.md), `createIfft`, [`dotDivideDependencies`](../compat-d-2/dotDivideDependencies.md), [`fftDependencies`](../compat-f-1/fftDependencies.md), `typedDependencies`
 
-See the reference for [`ifft`](ifft.md).
+## See also
+
+[`ifft`](ifft.md)
 
 ## Reference
 

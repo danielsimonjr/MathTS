@@ -16,6 +16,14 @@ import { asin } from '@danielsimonjr/mathts-compat';
 asin(x)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(asin(0.5));
+```
+
 ## Registered argument types
 
 ```text

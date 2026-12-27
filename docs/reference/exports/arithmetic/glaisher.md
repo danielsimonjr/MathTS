@@ -16,6 +16,24 @@ import { glaisher } from '@danielsimonjr/mathts-arithmetic';
 glaisher  // 1.2824271291006226
 ```
 
+## Examples
+
+Find the natural logarithm of the Glaisher–Kinkelin constant.
+
+```ts
+console.log(Math.log(glaisher).toFixed(6));
+```
+
+```text
+0.248754
+```
+
+## Other imports
+
+```ts
+import { glaisher } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

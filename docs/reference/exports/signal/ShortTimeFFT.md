@@ -16,6 +16,105 @@ import { ShortTimeFFT } from '@danielsimonjr/mathts-signal';
 new ShortTimeFFT(win: unknown, hop: number, fs: number, opts?: ShortTimeFFTOptions)
 ```
 
+## Examples
+
+Find the spacing of time frames and frequency bins.
+
+```ts
+const transform = new ShortTimeFFT([1, 1, 1, 1], 2, 8);
+console.log(transform.deltaT, transform.deltaF);
+```
+
+```text
+0.25 2
+```
+
+## Public members
+
+```text
+// Hop between two slices in samples.
+readonly hop: number
+// Sample rate.
+readonly fs: number
+// Frequencies of the transform.
+readonly fftMode: FftMode
+// DFT length.
+readonly mfft: number
+// Phase reference in samples from the window center, or `null`.
+readonly phaseShift: number | null
+// Transform whose window is the canonical dual of `dualWin` — SciPy `from_dual`.
+static fromDual(dualWin: unknown, hop: number, fs: number, opts?: Omit<ShortTimeFFTOptions, 'dualWin'>): ShortTimeFFT
+// Transform with a named window — SciPy `from_window`.
+static fromWindow(window: WindowSpec, fs: number, nperseg: number, noverlap: number, opts?: Omit<ShortTimeFFTOptions, 'dualWin'> & { symmetricWin?: boolean; }): ShortTimeFFT
+// Transform whose window equals its dual up to a constant — SciPy `from_win_equals_dual`: the window closest to `desiredWin` with that property.
+static fromWinEqualsDual(desiredWin: unknown, hop: number, fs: number, opts?: Omit<ShortTimeFFTOptions, 'dualWin' | 'scaleTo'> & { scaleTo?: ShortTimeScaling; }): ShortTimeFFT
+// Window, with the scaling applied.
+get win(): number[] | Complex[]
+// Dual window for the inverse transform. It throws when the transform has no inverse.
+get dualWin(): number[] | Complex[]
+// Whether the transform has an inverse.
+get invertible(): boolean
+// Scaling of the window, or `null`.
+get scaling(): ShortTimeScaling | null
+// Scale the window (and its dual) to a `'magnitude'` or a `'psd'` spectrum.
+scaleTo(scaling: 'magnitude' | 'psd'): void
+// Factor that turns the transform into a magnitude spectrum: `1 / |sum win|`.
+get facMagnitude(): number
+// Factor that turns the transform into a power spectral density: `1 / sqrt(fs sum |win|²)`.
+get facPsd(): number
+// Window length.
+get mNum(): number
+// Index of the window center.
+get mNumMid(): number
+// Sampling interval `1 / fs`.
+get T(): number
+// Time between two slices.
+get deltaT(): number
+// Distance between two frequency bins.
+get deltaF(): number
+// Whether the transform has only non-negative frequencies.
+get onesidedFft(): boolean
+// Number of frequency bins.
+get fPts(): number
+// Frequency of each row of the transform.
+get f(): number[]
+// First slice whose window touches a sample `k >= 0`.
+get pMin(): number
+// First sample of slice pMin.
+get kMin(): number
+// End of the slices, not included, for a signal of `n` samples.
+pMax(n: number): number
+// End of the samples that the last slice touches, for a signal of `n` samples.
+kMax(n: number): number
+// Number of slices for a signal of `n` samples.
+pNum(n: number): number
+// Check a range of slices and fill in its defaults.
+pRange(n: number, p0?: number, p1?: number): [ number, number ]
+// End of the border effects at the start of a signal: `[k, p]` is the first sample and the first slice that no window which sticks out to the left touches.
+get lowerBorderEnd(): [ number, number ]
+// Start of the border effects at the end of a signal of `n` samples: `[k, p]` is the first sample and the first slice that a window which sticks out to the right touches.
+upperBorderBegin(n: number): [ number, number ]
+// Time of each slice of the transform of `n` samples.
+t(n: number, p0?: number, p1?: number, kOffset?: number): number[]
+// Multiple of the hop next to sample `k`: at or below it, or at or above it.
+nearestKP(k: number, left?: boolean): number
+// Limits of the transform of `n` samples for an image plot.
+extent(n: number, axesSeq?: 'tf' | 'ft', centerBins?: boolean): [ number, number, number, number ]
+// Short-time Fourier transform.
+stft(x: unknown, opts?: StftRangeOptions): Complex[][]
+// Spectrogram: the squared magnitude of the STFT, or the cross-spectrogram `Sx · conj(Sy)`.
+spectrogram(x: unknown, opts?: StftRangeOptions): number[][]
+spectrogram(x: unknown, opts: StftRangeOptions | undefined, y: unknown): Complex[][]
+// Inverse transform.
+istft(S: readonly (readonly unknown[])[], k0?: number, k1?: number): number[] | Complex[]
+```
+
+## Other imports
+
+```ts
+import { ShortTimeFFT } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

@@ -16,6 +16,14 @@ import { bellNumbers } from '@danielsimonjr/mathts-compat';
 bellNumbers(n)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(bellNumbers(3));
+```
+
 ## Registered argument types
 
 ```text

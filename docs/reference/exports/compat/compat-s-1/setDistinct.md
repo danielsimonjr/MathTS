@@ -16,6 +16,14 @@ import { setDistinct } from '@danielsimonjr/mathts-compat';
 setDistinct(set)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(setDistinct([1, 1, 1, 2, 2, 3]));
+```
+
 ## Registered argument types
 
 ```text

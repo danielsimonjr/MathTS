@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include fineStructure in a custom mat
 import { fineStructureDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(fineStructureDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), `createFineStructure`
 
-See the reference for [`fineStructure`](fineStructure.md).
+## See also
+
+[`fineStructure`](fineStructure.md)
 
 ## Reference
 

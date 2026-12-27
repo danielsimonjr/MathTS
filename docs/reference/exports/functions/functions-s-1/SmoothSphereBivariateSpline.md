@@ -16,6 +16,29 @@ import { SmoothSphereBivariateSpline } from '@danielsimonjr/mathts-functions';
 new SmoothSphereBivariateSpline(theta: SplineVectorInput, phi: SplineVectorInput, r: SplineVectorInput, options: SmoothSphereBivariateSplineOptions = {})
 ```
 
+## Examples
+
+Fit a constant field sampled in spherical coordinates.
+
+```ts
+const theta = Array.from({ length: 100 }, (_, i) => 0.15 + 0.3 * (i % 10));
+const phi = theta.map((_, i) => 0.6 * Math.floor(i / 10));
+const values = theta.map(() => 2);
+const fit = new SmoothSphereBivariateSpline(theta, phi, values, { s: 1 });
+console.log(fit.ev(1, 2).toFixed(2));
+```
+
+```text
+2.00
+```
+
+## Public members
+
+```text
+// `0` residual equal to `s`, `-1` interpolating, `-2` a function of `theta` alone suffices.
+readonly ier: SurfaceStatus
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

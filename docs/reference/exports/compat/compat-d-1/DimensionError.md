@@ -16,6 +16,18 @@ import { DimensionError } from '@danielsimonjr/mathts-compat';
 new DimensionError(actual: number | number[] | string, expected?: number | number[], relation?: string)
 ```
 
+## Examples
+
+Identify this error in a catch clause.
+
+```ts
+console.log(new DimensionError(2, 3).name);
+```
+
+```text
+DimensionError
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

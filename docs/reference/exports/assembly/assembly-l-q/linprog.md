@@ -16,6 +16,19 @@ import { linprog } from '@danielsimonjr/mathts-wasm';
 linprog(c: Float64Array, n: number, a: Float64Array, b: Float64Array, m: number): Float64Array
 ```
 
+## Examples
+
+Minimize −x for 0 ≤ x ≤ 4.
+
+```ts
+const result = linprog(Float64Array.of(-1), 1, Float64Array.of(1), Float64Array.of(4), 1);
+console.log(result.join(', '));
+```
+
+```text
+4
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

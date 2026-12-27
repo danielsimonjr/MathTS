@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include bitNot in a custom math insta
 import { bitNotDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use bitNot in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(bitNotDependencies);
+console.log(math.bitNot([2, -3, 4]));
+```
+
 ## Bundle contents
 
 `createBitNot`, `typedDependencies`
 
-See the reference for [`bitNot`](bitNot.md).
+## See also
+
+[`bitNot`](bitNot.md)
 
 ## Reference
 

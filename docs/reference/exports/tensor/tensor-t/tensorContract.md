@@ -17,6 +17,24 @@ tensorContract(input: Tensor, pairs: ReadonlyArray<readonly [number, number]>): 
 tensorContract(input: TensorExpr, pairs: ReadonlyArray<readonly [number, number]>): TensorContractExpr
 ```
 
+## Examples
+
+Contract axes 0 and 1 to get the trace.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+const a = float64([
+  [1, 2],
+  [3, 4],
+]);
+console.log(JSON.stringify(tensorContract(a, [[0, 1]]).toArray()));
+```
+
+```text
+5
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

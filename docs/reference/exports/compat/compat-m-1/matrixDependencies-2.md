@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include matrix in a custom math insta
 import { matrixDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use matrix in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(matrixDependencies);
+console.log(math.matrix([3, 4]));
+```
+
 ## Bundle contents
 
 [`DenseMatrixDependencies`](../compat-d-1/DenseMatrixDependencies.md), [`MatrixDependencies`](MatrixDependencies.md), [`SparseMatrixDependencies`](../compat-s-1/SparseMatrixDependencies.md), `createMatrix`, `typedDependencies`
 
-See the reference for [`matrix`](matrix-2.md).
+## See also
+
+[`matrix`](matrix-2.md)
 
 ## Reference
 

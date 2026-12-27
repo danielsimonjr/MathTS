@@ -10,6 +10,24 @@ The complete compatibility factory bundle. Pass it to create to include all avai
 import { all } from '@danielsimonjr/mathts-compat';
 ```
 
+## Details
+
+```text
+all: typeof allFactories
+```
+
+## Examples
+
+Check whether the complete factory collection includes addition.
+
+```ts
+console.log(Object.hasOwn(all, 'createAdd'));
+```
+
+```text
+true
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

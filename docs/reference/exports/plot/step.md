@@ -16,6 +16,19 @@ import { step } from '@danielsimonjr/mathts-plot';
 step(x: Layer2D['x'], y: Layer2D['y'], opts?: PlotOptions): string
 ```
 
+## Examples
+
+Draw a signal that changes at discrete sample times.
+
+```ts
+const svg = step([0, 1, 2, 3], [0, 2, 2, 1]);
+console.log(svg.includes('<svg'));
+```
+
+```text
+true
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include and in a custom math instance
 import { andDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(andDependencies);
+```
+
 ## Bundle contents
 
 `createAnd`, [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`notDependencies`](../compat-n-1/notDependencies.md), `typedDependencies`, [`zerosDependencies`](../compat-x-z/zerosDependencies.md)
 
-See the reference for [`and`](and.md).
+## See also
+
+[`and`](and.md)
 
 ## Reference
 

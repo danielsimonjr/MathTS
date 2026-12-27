@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include parse in a custom math instan
 import { parseDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(parseDependencies);
+```
+
 ## Bundle contents
 
 [`AccessorNodeDependencies`](../compat-a-1/AccessorNodeDependencies.md), [`ArrayNodeDependencies`](../compat-a-1/ArrayNodeDependencies.md), [`AssignmentNodeDependencies`](../compat-a-1/AssignmentNodeDependencies.md), [`BlockNodeDependencies`](../compat-b-1/BlockNodeDependencies.md), [`ConditionalNodeDependencies`](../compat-c-1/ConditionalNodeDependencies.md), [`ConstantNodeDependencies`](../compat-c-1/ConstantNodeDependencies.md), [`FunctionAssignmentNodeDependencies`](../compat-f-1/FunctionAssignmentNodeDependencies.md), [`FunctionNodeDependencies`](../compat-f-1/FunctionNodeDependencies.md), [`IndexNodeDependencies`](../compat-i-1/IndexNodeDependencies.md), [`ObjectNodeDependencies`](../compat-o/ObjectNodeDependencies.md), [`OperatorNodeDependencies`](../compat-o/OperatorNodeDependencies.md), [`ParenthesisNodeDependencies`](ParenthesisNodeDependencies.md), [`RangeNodeDependencies`](../compat-r-1/RangeNodeDependencies.md), [`RelationalNodeDependencies`](../compat-r-1/RelationalNodeDependencies.md), [`SymbolNodeDependencies`](../compat-s-1/SymbolNodeDependencies.md), `createParse`, [`numericDependencies`](../compat-n-2/numericDependencies.md), `typedDependencies`
 
-See the reference for [`parse`](parse.md).
+## See also
+
+[`parse`](parse.md)
 
 ## Reference
 

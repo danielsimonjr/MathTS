@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include compare in a custom math inst
 import { compareDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use compare in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(compareDependencies);
+console.log(math.compare(2, 3));
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`DenseMatrixDependencies`](../compat-d-1/DenseMatrixDependencies.md), [`FractionDependencies`](../compat-f-1/FractionDependencies.md), `createCompare`, [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), `typedDependencies`
 
-See the reference for [`compare`](compare.md).
+## See also
+
+[`compare`](compare.md)
 
 ## Reference
 

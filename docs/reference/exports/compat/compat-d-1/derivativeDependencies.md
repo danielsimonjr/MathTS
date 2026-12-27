@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include derivative in a custom math i
 import { derivativeDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use derivative in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(derivativeDependencies);
+console.log(math.derivative('2x^3', 'x'));
+```
+
 ## Bundle contents
 
-[`ConstantNodeDependencies`](../compat-c-1/ConstantNodeDependencies.md), [`FunctionNodeDependencies`](../compat-f-1/FunctionNodeDependencies.md), [`OperatorNodeDependencies`](../compat-o/OperatorNodeDependencies.md), [`ParenthesisNodeDependencies`](../compat-p-1/ParenthesisNodeDependencies.md), [`SymbolNodeDependencies`](../compat-s-1/SymbolNodeDependencies.md), `createDerivative`, [`equalDependencies`](../compat-e-1/equalDependencies.md), [`isZeroDependencies`](../compat-i-4/isZeroDependencies.md), [`numericDependencies`](../compat-n-2/numericDependencies.md), [`parseDependencies`](../compat-p-1/parseDependencies.md), [`simplifyDependencies`](../compat-s-2/simplifyDependencies.md), `typedDependencies`
+[`ConstantNodeDependencies`](../compat-c-1/ConstantNodeDependencies.md), [`FunctionNodeDependencies`](../compat-f-1/FunctionNodeDependencies.md), [`OperatorNodeDependencies`](../compat-o/OperatorNodeDependencies.md), [`ParenthesisNodeDependencies`](../compat-p-1/ParenthesisNodeDependencies.md), [`SymbolNodeDependencies`](../compat-s-1/SymbolNodeDependencies.md), `createDerivative`, [`equalDependencies`](../compat-e-1/equalDependencies.md), [`isZeroDependencies`](../compat-i-3/isZeroDependencies.md), [`numericDependencies`](../compat-n-2/numericDependencies.md), [`parseDependencies`](../compat-p-1/parseDependencies.md), [`simplifyDependencies`](../compat-s-2/simplifyDependencies.md), `typedDependencies`
 
-See the reference for [`derivative`](derivative.md).
+## See also
+
+[`derivative`](derivative.md)
 
 ## Reference
 

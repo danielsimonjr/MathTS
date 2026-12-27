@@ -16,6 +16,40 @@ import { WorkbookExecutor } from '@danielsimonjr/mathts-workbook';
 new WorkbookExecutor(workbook: Workbook)
 ```
 
+## Examples
+
+Execute a single calculation and read the result by cell ID.
+
+```ts
+import { parseWorkbook } from '@danielsimonjr/mathts-workbook';
+
+const { workbook } = parseWorkbook('cells: [{ id: total, code: "6 * 7" }]');
+if (!workbook) throw new Error('Invalid workbook');
+const executor = new WorkbookExecutor(workbook);
+await executor.runAll();
+console.log(executor.getOutput('total'));
+```
+
+```text
+42
+```
+
+## Public members
+
+```text
+// Subscribe to execution events
+on(handler: EventHandler): () => void
+// Run all cells in order
+runAll(): Promise<void>
+// Run a specific cell
+runCell(cellId: string): Promise<unknown>
+// Run every cell in dependency order and return a structured report.
+seedOutputs(entries: Map<string, unknown>): void
+runReport(options?: { only?: string; runIds?: Set<string>; }): Promise<RunResult>
+// Get output from a previous cell
+getOutput(cellId: string): unknown
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

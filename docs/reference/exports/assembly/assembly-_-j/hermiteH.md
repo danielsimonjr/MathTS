@@ -16,6 +16,18 @@ import { hermiteH } from '@danielsimonjr/mathts-wasm';
 hermiteH(n: number, x: number): number
 ```
 
+## Examples
+
+Evaluate the second Hermite polynomial at the origin.
+
+```ts
+console.log(hermiteH(2, 0));
+```
+
+```text
+-2
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

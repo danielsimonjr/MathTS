@@ -16,6 +16,24 @@ import { cummax } from '@danielsimonjr/mathts-statistics';
 cummax(any)
 ```
 
+## Examples
+
+Track the highest temperature seen so far.
+
+```ts
+console.log(cummax([18, 24, 21, 26]).join(', '));
+```
+
+```text
+18, 24, 24, 26
+```
+
+## Other imports
+
+```ts
+import { cummax } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

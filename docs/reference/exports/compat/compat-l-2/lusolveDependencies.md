@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include lusolve in a custom math inst
 import { lusolveDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(lusolveDependencies);
+```
+
 ## Bundle contents
 
 [`DenseMatrixDependencies`](../compat-d-1/DenseMatrixDependencies.md), `createLusolve`, [`lsolveDependencies`](lsolveDependencies.md), [`lupDependencies`](lupDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`sluDependencies`](../compat-s-3/sluDependencies.md), `typedDependencies`, [`usolveDependencies`](../compat-u-w/usolveDependencies.md)
 
-See the reference for [`lusolve`](lusolve.md).
+## See also
+
+[`lusolve`](lusolve.md)
 
 ## Reference
 

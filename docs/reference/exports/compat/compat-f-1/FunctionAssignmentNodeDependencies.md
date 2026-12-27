@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include FunctionAssignmentNode in a c
 import { FunctionAssignmentNodeDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(FunctionAssignmentNodeDependencies);
+```
+
 ## Bundle contents
 
 [`NodeDependencies`](../compat-n-1/NodeDependencies.md), `createFunctionAssignmentNode`, `typedDependencies`
 
-See the reference for [`FunctionAssignmentNode`](FunctionAssignmentNode.md).
+## See also
+
+[`FunctionAssignmentNode`](FunctionAssignmentNode.md)
 
 ## Reference
 

@@ -16,6 +16,24 @@ import { tensorRank } from '@danielsimonjr/mathts-tensor';
 tensorRank(input: unknown): number
 ```
 
+## Examples
+
+Count tensor axes independently of the linear independence of the rows.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+const a = float64([
+  [1, 2],
+  [3, 4],
+]);
+console.log(JSON.stringify(tensorRank(a)));
+```
+
+```text
+2
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

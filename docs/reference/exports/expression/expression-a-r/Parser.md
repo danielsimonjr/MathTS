@@ -16,6 +16,26 @@ import { Parser } from '@danielsimonjr/mathts-expression';
 new Parser(options?: Readonly<Record<string, unknown>>)
 ```
 
+## Details
+
+```text
+Parser: ParserConstructor
+```
+
+## Examples
+
+Set a variable before evaluating an expression.
+
+```ts
+const parser = new Parser();
+parser.set('x', 6);
+console.log(parser.evaluate('x * 7'));
+```
+
+```text
+42
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

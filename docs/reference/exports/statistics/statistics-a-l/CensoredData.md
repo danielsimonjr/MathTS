@@ -16,6 +16,48 @@ import { CensoredData } from '@danielsimonjr/mathts-statistics';
 new CensoredData(init?: CensoredDataInit)
 ```
 
+## Examples
+
+Mark the final observation as right-censored.
+
+```ts
+const data = CensoredData.rightCensored([2, 5, 7], [false, false, true]);
+console.log(data.length, data.numCensored());
+```
+
+```text
+3 1
+```
+
+## Public members
+
+```text
+// Exact (uncensored) observations.
+readonly uncensored: readonly f64[]
+// Left-censored upper bounds (`X <= value`).
+readonly left: readonly f64[]
+// Right-censored lower bounds (`X >= value`).
+readonly right: readonly f64[]
+// Interval-censored bounds `[low, high]` with `low < high`.
+readonly interval: readonly (readonly [ f64, f64 ])[]
+// Total number of observations (uncensored + censored).
+get length(): number
+// Total number of censored observations (`left + right + interval`).
+numCensored(): number
+// Create a CensoredData instance from right-censored data (`scipy.stats.CensoredData.right_censored`).
+static rightCensored(x: ArrayLike<f64>, censored: ArrayLike<boolean | number>): CensoredData
+// Create a CensoredData instance from left-censored data (`scipy.stats.CensoredData.left_censored`).
+static leftCensored(x: ArrayLike<f64>, censored: ArrayLike<boolean | number>): CensoredData
+// Create a CensoredData instance from interval-censored bounds (`scipy.stats.CensoredData.interval_censored`).
+static intervalCensored(low: ArrayLike<f64>, high: ArrayLike<f64>): CensoredData
+```
+
+## Other imports
+
+```ts
+import { CensoredData } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

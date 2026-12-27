@@ -16,6 +16,24 @@ import { take } from '@danielsimonjr/mathts-tensor';
 take(t: Tensor, indices: number | Tensor | NestedTensorValue, axis?: number, opts?: IndexModeOptions): Tensor
 ```
 
+## Examples
+
+Select the first row and keep the row axis.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+const a = float64([
+  [1, 2],
+  [3, 4],
+]);
+console.log(JSON.stringify(take(a, [0], 0).toArray()));
+```
+
+```text
+[[1,2]]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

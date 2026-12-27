@@ -17,6 +17,19 @@ complex64(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorVal
 complex64(re: number, im: number): Tensor
 ```
 
+## Examples
+
+Measure the storage in bytes for two entries after conversion.
+
+```ts
+const values = complex64([0, 1]);
+console.log(values.dtype, values.nbytes);
+```
+
+```text
+complex64 16
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

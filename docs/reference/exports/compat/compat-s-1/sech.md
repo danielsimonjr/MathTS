@@ -16,6 +16,14 @@ import { sech } from '@danielsimonjr/mathts-compat';
 sech(x)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(sech(2));
+```
+
 ## Registered argument types
 
 ```text

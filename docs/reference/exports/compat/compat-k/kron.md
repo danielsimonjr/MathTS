@@ -16,6 +16,25 @@ import { kron } from '@danielsimonjr/mathts-compat';
 kron(x, y)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(
+  kron(
+    [
+      [1, 0],
+      [0, 1],
+    ],
+    [
+      [1, 2],
+      [3, 4],
+    ]
+  )
+);
+```
+
 ## Registered argument types
 
 ```text

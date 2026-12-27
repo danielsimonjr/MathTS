@@ -10,6 +10,18 @@ Classical electron radius in metres, a length scale set by the electron’s char
 import { classicalElectronRadius } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Express this quantity using SI base units.
+
+```ts
+console.log(classicalElectronRadius.toSI().toString());
+```
+
+```text
+2.8179403262e-15 m
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

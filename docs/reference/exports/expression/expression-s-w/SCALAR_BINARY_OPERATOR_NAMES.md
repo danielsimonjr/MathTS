@@ -10,6 +10,24 @@ Ordered names of built-in scalar operations that take two arguments.
 import { SCALAR_BINARY_OPERATOR_NAMES } from '@danielsimonjr/mathts-expression';
 ```
 
+## Details
+
+```text
+SCALAR_BINARY_OPERATOR_NAMES: readonly ScalarBinaryOperatorName[]
+```
+
+## Examples
+
+Look up multiplication by symbol.
+
+```ts
+console.log(SCALAR_BINARY_OPERATOR_NAMES.includes('*'));
+```
+
+```text
+true
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

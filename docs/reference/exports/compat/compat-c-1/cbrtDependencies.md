@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include cbrt in a custom math instanc
 import { cbrtDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use cbrt in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(cbrtDependencies);
+console.log(math.cbrt(64));
+```
+
 ## Bundle contents
 
-[`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`ComplexDependencies`](ComplexDependencies.md), [`FractionDependencies`](../compat-f-1/FractionDependencies.md), `createCbrt`, [`isNegativeDependencies`](../compat-i-3/isNegativeDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), `typedDependencies`, [`unaryMinusDependencies`](../compat-u-w/unaryMinusDependencies.md)
+[`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`ComplexDependencies`](ComplexDependencies.md), [`FractionDependencies`](../compat-f-1/FractionDependencies.md), `createCbrt`, [`isNegativeDependencies`](../compat-i-2/isNegativeDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), `typedDependencies`, [`unaryMinusDependencies`](../compat-u-w/unaryMinusDependencies.md)
 
-See the reference for [`cbrt`](cbrt.md).
+## See also
+
+[`cbrt`](cbrt.md)
 
 ## Reference
 

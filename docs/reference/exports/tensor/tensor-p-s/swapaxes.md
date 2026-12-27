@@ -16,6 +16,24 @@ import { swapaxes } from '@danielsimonjr/mathts-tensor';
 swapaxes(t: Tensor, axis1: number, axis2: number): Tensor
 ```
 
+## Examples
+
+Exchange the row and column axes.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+const a = float64([
+  [1, 2],
+  [3, 4],
+]);
+console.log(JSON.stringify(swapaxes(a, 0, 1).toArray()));
+```
+
+```text
+[[1,3],[2,4]]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

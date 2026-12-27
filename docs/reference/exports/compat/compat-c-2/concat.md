@@ -18,6 +18,14 @@ concat(A, B, ..., dim)
 concat(str1, str2, ...)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(concat('hello', ' ', 'world'));
+```
+
 ## Registered argument types
 
 ```text

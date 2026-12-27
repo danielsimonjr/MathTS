@@ -16,6 +16,18 @@ import { largerEq } from '@danielsimonjr/mathts-compat';
 largerEq(x, y)
 ```
 
+## Examples
+
+Check that a measurement at the lower bound is accepted.
+
+```ts
+console.log(largerEq(3, 3));
+```
+
+```text
+true
+```
+
 ## Registered argument types
 
 ```text

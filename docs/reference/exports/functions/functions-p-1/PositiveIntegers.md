@@ -10,6 +10,30 @@ Symbolic domain of integers starting at one.
 import { PositiveIntegers } from '@danielsimonjr/mathts-functions';
 ```
 
+## Details
+
+```text
+PositiveIntegers: AssumptionDomain
+```
+
+## Examples
+
+Test whether the value belongs to this domain.
+
+```ts
+console.log(PositiveIntegers.contains(2));
+```
+
+```text
+true
+```
+
+## Other imports
+
+```ts
+import { PositiveIntegers } from '@danielsimonjr/mathts-cas';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

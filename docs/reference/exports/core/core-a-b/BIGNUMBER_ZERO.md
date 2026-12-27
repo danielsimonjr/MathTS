@@ -10,6 +10,34 @@ The exact value 0 represented as a BigNumber for use in arithmetic.
 import { BIGNUMBER_ZERO } from '@danielsimonjr/mathts-core';
 ```
 
+## Details
+
+```text
+BIGNUMBER_ZERO: BigNumber
+```
+
+## Examples
+
+Write this constant as a string without coercing it to a JavaScript number.
+
+```ts
+console.log(BIGNUMBER_ZERO.toString());
+```
+
+```text
+0
+```
+
+## Other imports
+
+```ts
+import { BIGNUMBER_ZERO } from '@danielsimonjr/mathts-compat';
+```
+
+```ts
+import { BIGNUMBER_ZERO } from '@danielsimonjr/mathts-numbers';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

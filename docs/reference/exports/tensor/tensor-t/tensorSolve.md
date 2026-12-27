@@ -16,6 +16,24 @@ import { tensorSolve } from '@danielsimonjr/mathts-tensor';
 tensorSolve(A: Tensor, b: Tensor, opts?: TensorSolveOpts): TensorSolveResult
 ```
 
+## Examples
+
+Solve the equations 4x = 8 and 9y = 27 together.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+const a = float64([
+  [4, 0],
+  [0, 9],
+]);
+console.log(JSON.stringify(tensorSolve(a, float64([8, 27])).x.toArray()));
+```
+
+```text
+[2,3]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

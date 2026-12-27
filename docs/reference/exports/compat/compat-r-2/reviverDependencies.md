@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include reviver in a custom math inst
 import { reviverDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(reviverDependencies);
+```
+
 ## Bundle contents
 
 `createReviver`
 
-See the reference for [`reviver`](reviver.md).
+## See also
+
+[`reviver`](reviver.md)
 
 ## Reference
 

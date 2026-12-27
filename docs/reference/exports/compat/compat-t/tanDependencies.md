@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include tan in a custom math instance
 import { tanDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use tan in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(tanDependencies);
+console.log(math.tan(0.5));
+```
+
 ## Bundle contents
 
 `createTan`, `typedDependencies`
 
-See the reference for [`tan`](tan.md).
+## See also
+
+[`tan`](tan.md)
 
 ## Reference
 

@@ -10,11 +10,30 @@ Pass this dependency bundle to create() to include pinv in a custom math instanc
 import { pinvDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use pinv in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(pinvDependencies);
+console.log(
+  math.pinv([
+    [1, 0],
+    [0, 1],
+    [0, 1],
+  ])
+);
+```
+
 ## Bundle contents
 
 [`ComplexDependencies`](../compat-c-1/ComplexDependencies.md), [`addDependencies`](../compat-a-1/addDependencies.md), `createPinv`, [`ctransposeDependencies`](../compat-c-4/ctransposeDependencies.md), [`deepEqualDependencies`](../compat-d-1/deepEqualDependencies.md), [`divideScalarDependencies`](../compat-d-1/divideScalarDependencies.md), [`dotDependencies`](../compat-d-2/dotDependencies.md), [`dotDivideDependencies`](../compat-d-2/dotDivideDependencies.md), [`equalDependencies`](../compat-e-1/equalDependencies.md), [`invDependencies`](../compat-i-1/invDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`multiplyDependencies`](../compat-m-2/multiplyDependencies.md), `typedDependencies`
 
-See the reference for [`pinv`](pinv.md).
+## See also
+
+[`pinv`](pinv.md)
 
 ## Reference
 

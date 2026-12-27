@@ -16,6 +16,28 @@ import { maxExtraPrecision } from '@danielsimonjr/mathts-core';
 maxExtraPrecision  // 10
 ```
 
+## Examples
+
+Check whether five guard digits fit the configured limit.
+
+```ts
+console.log(maxExtraPrecision >= 5);
+```
+
+```text
+true
+```
+
+## Other imports
+
+```ts
+import { maxExtraPrecision } from '@danielsimonjr/mathts-functions';
+```
+
+```ts
+import { maxExtraPrecision } from '@danielsimonjr/mathts-numbers';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

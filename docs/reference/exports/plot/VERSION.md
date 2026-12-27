@@ -16,6 +16,15 @@ import { VERSION } from '@danielsimonjr/mathts-plot';
 console.log(VERSION);
 ```
 
+## Examples
+
+Include the installed plot version in the figure metadata.
+
+```ts
+const metadata = { renderer: 'MathTS Plot', version: VERSION };
+console.log(JSON.stringify(metadata));
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

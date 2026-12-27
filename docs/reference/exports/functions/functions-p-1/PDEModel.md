@@ -16,6 +16,72 @@ import { PDEModel } from '@danielsimonjr/mathts-functions';
 new PDEModel(N = 1)
 ```
 
+## Examples
+
+Set the size of a coupled two-equation PDE system.
+
+```ts
+const model = new PDEModel(2);
+console.log(model.PDESystemSize);
+```
+
+```text
+2
+```
+
+## Public members
+
+```text
+// Runtime kind tag.
+readonly kind: 'PDEModel'
+// Number of coupled PDE equations `N >= 1`.
+readonly PDESystemSize: number
+// Attached 2-D or 3-D geometry (if set).
+Geometry?: PDEGeometry
+// Generated or imported finite-element mesh (if set).
+Mesh?: FEMesh
+// Recorded PDE coefficient assignments (last-match wins).
+readonly EquationCoefficients: PDECoefficientAssignment[]
+// Recorded boundary conditions (last-match wins per region).
+readonly BoundaryConditions: PDEBoundaryCondition[]
+// Recorded initial conditions (last-match wins per region).
+readonly InitialConditions: PDEInitialCondition[]
+// Optional linear-elasticity physics metadata for structural FEModel translation.
+Elasticity?: { YoungsModulus: number; PoissonsRatio: number; PlaneType: 'planeStress' | 'planeStrain'; MassDensity: number; }
+// Optional point/vertex loads `[nodeOrVertexId, eqIndex1Based, value]`.
+readonly PointLoads: Array<{ vertexID: number; value: number[]; }>
+// Attach geometry to this model (internal hook used by geometry constructors).
+_attachGeometry(geom: PDEGeometry): void
+// Attach mesh to this model (internal hook used by `generateMesh`).
+_attachMesh(mesh: FEMesh): void
+// Attach a 2-D `dl` geometry via geometryFromEdges.
+geometryFromEdges(dl: number[][]): this
+// Attach a 2-D or 3-D discrete geometry from mesh arrays via geometryFromMesh.
+geometryFromMesh(nodes: number[][], elements: number[][]): this
+// Import a 3-D STL/OBJ surface geometry via importGeometry.
+importGeometry(source: string | Uint8Array | ArrayBuffer | { vertices: number[][]; triangles: Array<[ number, number, number ]>; }): this
+// Attach any geometry supported by fegeometry.
+setGeometry(source: PDEGeometryInput): this
+// Specify PDE coefficients via specifyCoefficients.
+specifyCoefficients(options: PDECoefficientsOptions): PDECoefficientAssignment
+// Apply a boundary condition via applyBoundaryCondition.
+applyBoundaryCondition(type: PDEBoundaryConditionType, regionType: PDERegionTypeInput, regionID: number | number[], options?: PDEBoundaryConditionOptions): PDEBoundaryCondition
+// Set initial conditions via setInitialConditions.
+setInitialConditions(u0: PDEInitialValue | StationaryResults | TimeDependentResults, ut0OrOptions?: PDEInitialValue | PDEInitialConditionOptions): PDEInitialCondition
+// Generate and attach a finite-element mesh via generateMesh.
+generateMesh(options?: PDEMeshOptions): FEMesh
+// Assemble FEM matrices `(K, A, M, D, F, Q, G, H, R)` via `assembleFEMatrices`.
+assembleMatrices(nullspace?: 'none' | 'nullspace' | 'stiff-spring'): PDEFEMatrices
+// Solve the stationary or time-dependent PDE (non-colliding method form of MATLAB `solve(model)` / `solvepde(model, tlist)`).
+solve(tlist?: number[]): StationaryResults | TimeDependentResults
+// Solve the FEM eigenvalue problem on `[range[0], range[1]]` via `solvepdeeig`.
+solveEig(range: [ number, number ]): EigenResults
+// Compute a modal reduced-order model via `reducePDEModel`.
+reduce(options?: PDEReduceOptions): ReducedStructuralModel | ReducedThermalModel
+// Create an independent deep copy of this PDEModel.
+clone(): PDEModel
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

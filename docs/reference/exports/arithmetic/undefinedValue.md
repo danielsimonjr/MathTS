@@ -10,6 +10,30 @@ Symbolic marker for a value outside a function’s domain.
 import { undefinedValue } from '@danielsimonjr/mathts-arithmetic';
 ```
 
+## Details
+
+```text
+undefinedValue: UndefinedValue
+```
+
+## Examples
+
+Distinguish the mathematical sentinel from JavaScript undefined.
+
+```ts
+console.log(undefinedValue === undefined);
+```
+
+```text
+false
+```
+
+## Other imports
+
+```ts
+import { undefinedValue } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

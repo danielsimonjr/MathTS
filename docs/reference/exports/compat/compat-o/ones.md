@@ -21,6 +21,14 @@ ones([m, n])
 ones([m, n, p, ...])
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(ones(3));
+```
+
 ## Registered argument types
 
 ```text

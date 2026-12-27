@@ -16,6 +16,81 @@ import { OptimizationExpression } from '@danielsimonjr/mathts-functions';
 new OptimizationExpression(shape: ArrayShape, terms: readonly ScalarTerm[])
 ```
 
+## Examples
+
+Evaluate the squared distance to a target value.
+
+```ts
+import { optimvar } from '@danielsimonjr/mathts-functions';
+
+const x = optimvar('x');
+const cost = x.minus(3).power(2);
+console.log(cost instanceof OptimizationExpression, cost.evaluate({ x: 5 }));
+```
+
+```text
+true 4
+```
+
+## Public members
+
+```text
+// Length of each dimension; empty for a scalar.
+readonly size: readonly number[]
+// Names of the indices of each dimension.
+readonly indexNames: readonly (readonly string[])[]
+// The scalar terms in row-major order.
+readonly terms: readonly ScalarTerm[]
+// Number of elements.
+get length(): number
+// The variables of the expression by name.
+get variables(): Record<string, OptimizationVariable>
+// Elementwise sum.
+plus(other: ExpressionOperand): OptimizationExpression
+// Elementwise difference.
+minus(other: ExpressionOperand): OptimizationExpression
+// Elementwise product.
+times(other: ExpressionOperand): OptimizationExpression
+// Elementwise quotient.
+divide(other: ExpressionOperand): OptimizationExpression
+// The expression with the opposite sign.
+negate(): OptimizationExpression
+// Elementwise power with a constant exponent.
+power(exponent: number): OptimizationExpression
+// Elementwise smooth function: `exp`, `log`, `sqrt`, a trigonometric or hyperbolic one.
+apply(name: SmoothFunctionName): OptimizationExpression
+// Matrix product `this · other`. A vector on the left is a row, on the right a column, and its dimension disappears from the result.
+mtimes(other: ExpressionOperand): OptimizationExpression
+// Matrix product `other · this`.
+premultiply(other: ExpressionOperand): OptimizationExpression
+// Scalar product of two arrays of equal size.
+dot(other: ExpressionOperand): OptimizationExpression
+// Sum of all elements, or along one dimension.
+sum(dim?: number): OptimizationExpression
+// Product of all elements, or along one dimension.
+prod(dim?: number): OptimizationExpression
+// Euclidean norm of all elements. `x.norm().le(...)` makes a second-order cone constraint.
+norm(): OptimizationExpression
+// Transpose of a matrix; a vector becomes a matrix with one row.
+transpose(): OptimizationExpression
+// Elements by position or index name, one index per dimension. A list or `':'` keeps the dimension.
+at(...indices: ArrayIndex[]): OptimizationExpression
+// The same elements in row-major order with another size.
+reshape(...size: number[]): OptimizationExpression
+// The constraint `this ≤ other`.
+le(other: ExpressionOperand): OptimizationInequality
+// The constraint `this ≥ other`.
+ge(other: ExpressionOperand): OptimizationInequality
+// The constraint `this = other`.
+eq(other: ExpressionOperand): OptimizationEquality
+// Value at a point, as MATLAB `evaluate(expr, pt)`.
+evaluate(point: OptimPoint): NestedNumbers
+// Gradient of a scalar expression at a point, exact except for `fcn2optimexpr` parts, which use central differences.
+gradient(point: OptimPoint): Record<string, NestedNumbers>
+// Text of every element.
+toString(): string
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

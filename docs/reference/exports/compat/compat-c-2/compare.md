@@ -16,6 +16,14 @@ import { compare } from '@danielsimonjr/mathts-compat';
 compare(x, y)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(compare(2, 3));
+```
+
 ## Registered argument types
 
 ```text

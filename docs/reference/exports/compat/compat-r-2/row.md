@@ -16,6 +16,28 @@ import { row } from '@danielsimonjr/mathts-compat';
 row(x, index)
 ```
 
+## Examples
+
+Extract the first row by its zero-based index.
+
+```ts
+console.log(
+  JSON.stringify(
+    row(
+      [
+        [1, 2],
+        [3, 4],
+      ],
+      0
+    )
+  )
+);
+```
+
+```text
+[[1,2]]
+```
+
 ## Registered argument types
 
 ```text

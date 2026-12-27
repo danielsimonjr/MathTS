@@ -16,6 +16,18 @@ import { _true } from '@danielsimonjr/mathts-compat';
 _true  // true
 ```
 
+## Examples
+
+Test the true literal in a conditional.
+
+```ts
+console.log(_true ? 'on' : 'off');
+```
+
+```text
+on
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -16,6 +16,14 @@ import { acoth } from '@danielsimonjr/mathts-compat';
 acoth(x)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(acoth(2));
+```
+
 ## Registered argument types
 
 ```text

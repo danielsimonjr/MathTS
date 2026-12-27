@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include bin in a custom math instance
 import { binDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use bin in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(binDependencies);
+console.log(math.bin(2));
+```
+
 ## Bundle contents
 
 `createBin`, [`formatDependencies`](../compat-f-2/formatDependencies.md), `typedDependencies`
 
-See the reference for [`bin`](bin.md).
+## See also
+
+[`bin`](bin.md)
 
 ## Reference
 

@@ -16,6 +16,19 @@ import { factory } from '@danielsimonjr/mathts-compat';
 factory(name, dependencies, create, meta?)
 ```
 
+## Examples
+
+Define a factory with no dependencies.
+
+```ts
+const answer = factory('answer', [], () => 42);
+console.log(answer({}));
+```
+
+```text
+42
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

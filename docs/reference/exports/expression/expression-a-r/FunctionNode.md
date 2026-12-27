@@ -16,6 +16,27 @@ import { FunctionNode } from '@danielsimonjr/mathts-expression';
 new FunctionNode(fn: MathNode | string, args: MathNode[], optional?: boolean)
 ```
 
+## Details
+
+```text
+FunctionNode: ReturnType<typeof createFunctionNode>
+```
+
+## Examples
+
+Construct a sine call with a symbolic argument.
+
+```ts
+import { SymbolNode } from '@danielsimonjr/mathts-expression';
+
+const node = new FunctionNode('sin', [new SymbolNode('x')]);
+console.log(node.toString());
+```
+
+```text
+sin(x)
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -17,6 +17,14 @@ help(object)
 help(string)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(help('complex'));
+```
+
 ## Registered argument types
 
 ```text

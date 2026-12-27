@@ -16,6 +16,39 @@ import { IntegralInterpolant } from '@danielsimonjr/mathts-functions';
 new IntegralInterpolant(f: (x: number) => number, lower: number, upper: number, opts: IntegralInterpolantOptions = {})
 ```
 
+## Examples
+
+Find the area under 2x between 0 and 1.
+
+```ts
+console.log(new IntegralInterpolant((x) => 2 * x, 0, 1).total.toFixed(3));
+```
+
+```text
+1.000
+```
+
+## Public members
+
+```text
+// Original lower integration bound.
+readonly lower: number
+// Original upper integration bound.
+readonly upper: number
+// Total definite integral `∫_{lower}^{upper} f(t) dt`.
+readonly total: number
+// Number of adaptive Chebyshev panels constructed.
+readonly panels: number
+// Evaluate the definite integral `F(x) = ∫_{lower}^{x} f(t) dt` at scalar `x` or array `xs`.
+evaluate(x: number): number
+evaluate(x: readonly number[]): number[]
+evaluate(x: number | readonly number[]): number | number[]
+// Evaluate the definite sub-integral `∫_{a}^{b} f(t) dt` over any `[a, b]` inside the domain.
+integrate(a: number, b: number): number
+// Evaluate the Chebyshev approximation of the integrand `f(x)` at `x`.
+derivative(x: number): number
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

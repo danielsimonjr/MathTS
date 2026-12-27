@@ -10,6 +10,24 @@ Built-in help entries indexed by name, with syntax, descriptions, examples and r
 import { docs } from '@danielsimonjr/mathts-compat';
 ```
 
+## Details
+
+```text
+docs: Record<string, unknown>
+```
+
+## Examples
+
+Look up the embedded complex number documentation.
+
+```ts
+console.log(Object.hasOwn(docs, 'complex'));
+```
+
+```text
+true
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

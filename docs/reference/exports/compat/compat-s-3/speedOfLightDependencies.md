@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include speedOfLight in a custom math
 import { speedOfLightDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(speedOfLightDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`UnitDependencies`](../compat-u-w/UnitDependencies.md), `createSpeedOfLight`
 
-See the reference for [`speedOfLight`](speedOfLight.md).
+## See also
+
+[`speedOfLight`](speedOfLight.md)
 
 ## Reference
 

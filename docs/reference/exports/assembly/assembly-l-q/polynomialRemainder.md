@@ -16,6 +16,19 @@ import { polynomialRemainder } from '@danielsimonjr/mathts-wasm';
 polynomialRemainder(a: Float64Array, b: Float64Array): Float64Array
 ```
 
+## Examples
+
+Find the remainder of x² + 1 divided by x − 1.
+
+```ts
+const result = polynomialRemainder(Float64Array.of(1, 0, 1), Float64Array.of(-1, 1));
+console.log(result.join(', '));
+```
+
+```text
+2
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

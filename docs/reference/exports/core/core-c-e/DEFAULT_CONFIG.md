@@ -10,6 +10,24 @@ Default settings for the function registry, including numeric precision, matrix 
 import { DEFAULT_CONFIG } from '@danielsimonjr/mathts-core';
 ```
 
+## Details
+
+```text
+DEFAULT_CONFIG: MathTSConfig
+```
+
+## Examples
+
+Find the default precision before applying overrides.
+
+```ts
+console.log(DEFAULT_CONFIG.precision);
+```
+
+```text
+64
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

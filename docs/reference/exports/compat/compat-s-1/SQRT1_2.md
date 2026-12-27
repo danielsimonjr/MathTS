@@ -16,6 +16,18 @@ import { SQRT1_2 } from '@danielsimonjr/mathts-compat';
 SQRT1_2  // 0.7071067811865476
 ```
 
+## Examples
+
+Project a length of ten onto an axis at 45 degrees.
+
+```ts
+console.log((10 * SQRT1_2).toFixed(3));
+```
+
+```text
+7.071
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

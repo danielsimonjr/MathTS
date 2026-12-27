@@ -16,6 +16,18 @@ import { intmin } from '@danielsimonjr/mathts-tensor';
 intmin(dtype?: TensorDtypeInput | Tensor): number | bigint
 ```
 
+## Examples
+
+Read the lower bound of a signed byte.
+
+```ts
+console.log(intmin('int8'));
+```
+
+```text
+-128
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

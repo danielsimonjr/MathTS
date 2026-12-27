@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include parser in a custom math insta
 import { parserDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(parserDependencies);
+```
+
 ## Bundle contents
 
 [`ParserDependencies`](ParserDependencies.md), `createParser`, `typedDependencies`
 
-See the reference for [`parser`](parser-2.md).
+## See also
+
+[`parser`](parser-2.md)
 
 ## Reference
 

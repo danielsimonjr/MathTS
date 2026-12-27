@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include planckCharge in a custom math
 import { planckChargeDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(planckChargeDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`UnitDependencies`](../compat-u-w/UnitDependencies.md), `createPlanckCharge`
 
-See the reference for [`planckCharge`](planckCharge.md).
+## See also
+
+[`planckCharge`](planckCharge.md)
 
 ## Reference
 

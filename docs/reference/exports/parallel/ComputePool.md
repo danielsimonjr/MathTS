@@ -8,6 +8,7 @@ Schedules MathTS operations through a worker pool and uses per-operation thresho
 
 ```ts
 import { ComputePool } from '@danielsimonjr/mathts-parallel';
+import { computePool } from '@danielsimonjr/mathts-parallel';
 ```
 
 ## Usage
@@ -15,6 +16,200 @@ import { ComputePool } from '@danielsimonjr/mathts-parallel';
 ```text
 new ComputePool(config?: Partial<ComputePoolConfig>)
 ```
+
+## Shared instance
+
+`computePool`
+
+Shared pool for dispatching MathTS computations to workers.
+
+## Details
+
+Create a pool to control worker limits and thresholds independently. The shared computePool uses its own configuration.
+
+Operations return a ParallelResult. Read result for the computed value and parallelized to see where it ran. Small workloads can finish on the calling thread.
+
+The first parallel request starts workers. After terminate(), call initialize() before using the pool again.
+
+## Examples
+
+Sum three values with the shared pool.
+
+```ts
+const data = new Float64Array([2, 3, 5]);
+const { result } = await computePool.sum(data);
+console.log(result);
+```
+
+```text
+10
+```
+
+Force worker execution on a private pool and release it even if the call fails.
+
+```ts
+const pool = new ComputePool({ maxWorkers: 2 });
+try {
+  const data = new Float64Array(65_536).fill(1);
+  const { result, parallelized } = await pool.sum(data, { forceParallel: true });
+  console.log(result, parallelized);
+} finally {
+  await pool.terminate();
+}
+```
+
+```text
+65536 true
+```
+
+## Public members
+
+```text
+// Initialize the worker pool. After terminate, compute methods throw until `initialize()` is called again (workers are respawned).
+initialize(): Promise<void>
+// Start workers and wait until each has run a task, so that the next parallel call pays no thread start-up.
+warmup(count?: number): Promise<void>
+// Check if pool is ready
+isReady(): boolean
+// Determine if operation should be parallelized.
+shouldParallelize(elementCount: number, op?: OpName, force?: DispatchOptions): boolean
+// Execute a method in the worker pool
+exec<T>(method: string, params: unknown[], options?: TaskOptions): Promise<T>
+// Get pool statistics
+stats(): PoolStats
+// Parallel sum of array elements
+sum(data: Float64Array, force?: DispatchOptions): Promise<ParallelResult<number>>
+// Parallel product of array elements
+prod(data: Float64Array, force?: DispatchOptions): Promise<ParallelResult<number>>
+// Parallel dot product
+dot(a: Float64Array, b: Float64Array, force?: DispatchOptions): Promise<ParallelResult<number>>
+// Parallel element-wise operation
+elementwise(a: Float64Array, b: Float64Array, op: 'add' | 'subtract' | 'multiply' | 'divide', force?: DispatchOptions): Promise<ParallelResult<Float64Array>>
+// Parallel scale operation
+scale(data: Float64Array, scalar: number, force?: DispatchOptions): Promise<ParallelResult<Float64Array>>
+// Parallel matrix multiplication
+matmul(a: Float64Array, aRows: number, aCols: number, b: Float64Array, bCols: number, force?: DispatchOptions): Promise<ParallelResult<Float64Array>>
+// Parallel matrix transpose
+transpose(data: Float64Array, rows: number, cols: number, force?: DispatchOptions): Promise<ParallelResult<Float64Array>>
+// Parallel map operation
+map<T, R>(data: T[], fn: (item: T) => R, force?: DispatchOptions): Promise<ParallelResult<R[]>>
+// Parallel reduce operation
+reduce<T, R>(data: T[], fn: (acc: R, item: T) => R, initial: R, force?: DispatchOptions): Promise<ParallelResult<R>>
+// Parallel filter operation
+filter<T>(data: T[], predicate: (item: T) => boolean, force?: DispatchOptions): Promise<ParallelResult<T[]>>
+// Find min and max values in parallel
+minMax(data: Float64Array, force?: DispatchOptions): Promise<ParallelResult<{ min: number; max: number; minIdx: number; maxIdx: number; }>>
+// Compute variance, mean, and standard deviation in parallel
+variance(data: Float64Array, force?: DispatchOptions): Promise<ParallelResult<{ mean: number; variance: number; std: number; }>>
+// Compute norm (Euclidean length) in parallel
+norm(data: Float64Array, force?: DispatchOptions): Promise<ParallelResult<number>>
+// Compute Euclidean distance in parallel
+distance(a: Float64Array, b: Float64Array, force?: DispatchOptions): Promise<ParallelResult<number>>
+// Compute histogram in parallel
+histogram(data: Float64Array, bins: number, min?: number, max?: number, force?: DispatchOptions): Promise<ParallelResult<number[]>>
+// Apply unary function in parallel
+unary(data: Float64Array, fn: 'abs' | 'sqrt' | 'exp' | 'log' | 'sin' | 'cos' | 'tan' | 'negate' | 'square', force?: DispatchOptions): Promise<ParallelResult<Float64Array>>
+// Apply a caller-supplied unary numeric function in parallel.
+applyKernel(data: Float64Array, fnSource: string, force?: DispatchOptions): Promise<ParallelResult<Float64Array>>
+// Apply a caller-supplied binary numeric function in parallel.
+applyKernel2(a: Float64Array, b: Float64Array, fnSource: string, force?: DispatchOptions): Promise<ParallelResult<Float64Array>>
+// Fan-out Gauss-Legendre quadrature over `workerCount` sub-intervals.
+integrateFanOut(fnSource: string, a: number, b: number, workerCount: number, nodes: number[], weights: number[], force?: DispatchOptions): Promise<number>
+// Fan-out multi-start Nelder-Mead minimization across up to `workerCount` workers (Wave 4.3).
+multiStartMinimizeFanOut(fnSource: string, starts: number[][], workerCount: number, opts: { tol: number; maxIter: number; step: number; }, force?: DispatchOptions): Promise<{ bestX: number[]; bestF: number; }>
+// Fan-out distribution batch sampling across `workerCount` workers.
+distributionSampleFanOut(distName: string, params: number[], n: number, baseSeed: number, workerCount: number, force?: DispatchOptions): Promise<Float64Array>
+// Compute a batch of independent radix-2 FFTs in parallel.
+fftBatch(real: Float64Array, imag: Float64Array, frameCount: number, frameLength: number, inverse?: boolean, force?: DispatchOptions): Promise<ParallelResult<{ real: Float64Array; imag: Float64Array; }>>
+// Compute an all-pairs Euclidean distance matrix in parallel.
+distanceMatrix(points: Float64Array, n: number, dim: number, force?: DispatchOptions): Promise<ParallelResult<Float64Array>>
+kendallTauPairs(x: Float64Array, y: Float64Array, force?: DispatchOptions): Promise<ParallelResult<{ P: number; Q: number; }>>
+theilSenSlopes(x: Float64Array, y: Float64Array, force?: DispatchOptions): Promise<ParallelResult<Float64Array>>
+// Parallel absolute value
+abs(data: Float64Array, force?: DispatchOptions): Promise<ParallelResult<Float64Array>>
+// Parallel square root
+sqrt(data: Float64Array, force?: DispatchOptions): Promise<ParallelResult<Float64Array>>
+// Parallel exponential
+exp(data: Float64Array, force?: DispatchOptions): Promise<ParallelResult<Float64Array>>
+// Parallel natural log
+log(data: Float64Array, force?: DispatchOptions): Promise<ParallelResult<Float64Array>>
+// Parallel sine.
+sin(data: Float64Array, force?: DispatchOptions): Promise<ParallelResult<Float64Array>>
+// Parallel cosine
+cos(data: Float64Array, force?: DispatchOptions): Promise<ParallelResult<Float64Array>>
+// Parallel tangent
+tan(data: Float64Array, force?: DispatchOptions): Promise<ParallelResult<Float64Array>>
+// Parallel negation
+negate(data: Float64Array, force?: DispatchOptions): Promise<ParallelResult<Float64Array>>
+// Parallel square
+square(data: Float64Array, force?: DispatchOptions): Promise<ParallelResult<Float64Array>>
+// Parallel matrix-vector multiplication
+matvec(matrix: Float64Array, rows: number, cols: number, vector: Float64Array, force?: DispatchOptions): Promise<ParallelResult<Float64Array>>
+// Parallel outer product
+outer(a: Float64Array, b: Float64Array, force?: DispatchOptions): Promise<ParallelResult<Float64Array>>
+// Parallel find operation
+find<T>(data: T[], predicate: (item: T) => boolean, force?: DispatchOptions): Promise<ParallelResult<{ found: boolean; value?: T; index?: number; }>>
+// Parallel sort operation
+sort<T>(data: T[], compare?: (a: T, b: T) => number, force?: DispatchOptions): Promise<ParallelResult<T[]>>
+// Parallel addition of two arrays
+add(a: Float64Array, b: Float64Array, force?: DispatchOptions): Promise<ParallelResult<Float64Array>>
+// Parallel subtraction of two arrays
+subtract(a: Float64Array, b: Float64Array, force?: DispatchOptions): Promise<ParallelResult<Float64Array>>
+// Parallel element-wise multiplication
+multiply(a: Float64Array, b: Float64Array, force?: DispatchOptions): Promise<ParallelResult<Float64Array>>
+// Parallel element-wise division
+divide(a: Float64Array, b: Float64Array, force?: DispatchOptions): Promise<ParallelResult<Float64Array>>
+// Parallel element-wise exponentiation.
+pow(a: Float64Array, b: Float64Array, force?: DispatchOptions): Promise<ParallelResult<Float64Array>>
+// Parallel element-wise sign function.
+sign(data: Float64Array, force?: DispatchOptions): Promise<ParallelResult<Float64Array>>
+// General tensor contraction (tensordot) over specified axis pairs.
+tensordot(a: Float64Array, aShape: readonly number[], b: Float64Array, bShape: readonly number[], axesA: readonly number[], axesB: readonly number[], force?: DispatchOptions): Promise<ParallelResult<{ data: Float64Array; shape: number[]; }>>
+// Compute mean in parallel (uses variance internally)
+mean(data: Float64Array, force?: DispatchOptions): Promise<ParallelResult<number>>
+// Compute standard deviation in parallel
+std(data: Float64Array, force?: DispatchOptions): Promise<ParallelResult<number>>
+// Find minimum value in parallel
+min(data: Float64Array, force?: DispatchOptions): Promise<ParallelResult<number>>
+// Find maximum value in parallel
+max(data: Float64Array, force?: DispatchOptions): Promise<ParallelResult<number>>
+// Element-wise bitwise AND on two `Int32Array`s.
+bitAnd(a: Int32Array, b: Int32Array, force?: DispatchOptions): Promise<ParallelResult<Int32Array>>
+// Element-wise bitwise OR on two `Int32Array`s.
+bitOr(a: Int32Array, b: Int32Array, force?: DispatchOptions): Promise<ParallelResult<Int32Array>>
+// Element-wise bitwise XOR on two `Int32Array`s.
+bitXor(a: Int32Array, b: Int32Array, force?: DispatchOptions): Promise<ParallelResult<Int32Array>>
+// Unary bitwise NOT on an `Int32Array`.
+bitNot(a: Int32Array, force?: DispatchOptions): Promise<ParallelResult<Int32Array>>
+// Element-wise left shift. `b` may be a per-element `Int32Array` of shift counts or a single scalar `number` applied uniformly.
+leftShift(a: Int32Array, b: Int32Array | number, force?: DispatchOptions): Promise<ParallelResult<Int32Array>>
+// Element-wise arithmetic (sign-preserving) right shift.
+rightArithShift(a: Int32Array, b: Int32Array | number, force?: DispatchOptions): Promise<ParallelResult<Int32Array>>
+// Element-wise logical (zero-filling) right shift. Results are stored as `Int32Array`, so values ≥ 2^31 wrap into the negative range — matching `(x >>> n) | 0` JavaScript semantics.
+rightLogShift(a: Int32Array, b: Int32Array | number, force?: DispatchOptions): Promise<ParallelResult<Int32Array>>
+// Terminate the worker pool
+terminate(force?: boolean): Promise<void>
+// Update configuration
+updateConfig(config: Partial<ComputePoolConfig>): void
+// Get current configuration
+getConfig(): ComputePoolConfig
+// Number of workers this pool can use for fan-out (chunk count of block and distribution sampling operations).
+get workerCount(): number
+// Number of workers that run now, equal to `stats().totalWorkers`.
+get liveWorkerCount(): number
+// Get the underlying MathWorkerPool for advanced operations
+getWorkerPool(): MathWorkerPool
+```
+
+## Other imports
+
+```ts
+import { computePool } from '@danielsimonjr/mathts-compat';
+```
+
+## See also
+
+[`DEFAULT_POOL_CONFIG`](DEFAULT_POOL_CONFIG.md), [`DEFAULT_THRESHOLD_BY_OP`](DEFAULT_THRESHOLD_BY_OP.md), [`MathWorkerPool`](MathWorkerPool.md), [`WorkerPool`](WorkerPool.md)
 
 ## Reference
 

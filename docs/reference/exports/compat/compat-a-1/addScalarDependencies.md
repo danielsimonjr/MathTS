@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include addScalar in a custom math in
 import { addScalarDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(addScalarDependencies);
+```
+
 ## Bundle contents
 
 `createAddScalar`, `typedDependencies`
 
-See the reference for [`addScalar`](addScalar.md).
+## See also
+
+[`addScalar`](addScalar.md)
 
 ## Reference
 

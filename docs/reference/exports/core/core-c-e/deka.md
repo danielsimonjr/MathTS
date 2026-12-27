@@ -16,6 +16,28 @@ import { deka } from '@danielsimonjr/mathts-core';
 deka  // 10
 ```
 
+## Examples
+
+Convert three dekametres to metres.
+
+```ts
+console.log((3 * deka).toExponential(1));
+```
+
+```text
+3.0e+1
+```
+
+## Other imports
+
+```ts
+import { deka } from '@danielsimonjr/mathts-functions';
+```
+
+```ts
+import { deka } from '@danielsimonjr/mathts-units';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -10,6 +10,20 @@ Rest mass of a proton in kilograms.
 import { protonMass } from '@danielsimonjr/mathts-functions';
 ```
 
+## Details
+
+```text
+protonMass: CoreUnit
+```
+
+## Examples
+
+Express the quantity in SI base units.
+
+```ts
+console.log(protonMass.toSI().toString());
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

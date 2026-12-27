@@ -16,6 +16,37 @@ import { DelaunayTriangulation } from '@danielsimonjr/mathts-geometry';
 new DelaunayTriangulation(pointsInput: NativeMatrixInput<number[][]>, constraintsInput?: readonly (readonly [number, number])[])
 ```
 
+## Examples
+
+Count the boundary edges of a planar triangular mesh.
+
+```ts
+const mesh = new DelaunayTriangulation([
+  [0, 0],
+  [2, 0],
+  [0, 1],
+]);
+console.log(mesh.freeBoundary().length);
+```
+
+```text
+3
+```
+
+## Public members
+
+```text
+// Constrained edge pairs `[u, v]` (empty when unconstrained).
+readonly constraints: [ number, number ][]
+isInterior(): boolean[]
+```
+
+## Other imports
+
+```ts
+import { DelaunayTriangulation } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

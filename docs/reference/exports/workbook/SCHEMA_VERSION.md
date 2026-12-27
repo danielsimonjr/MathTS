@@ -10,6 +10,25 @@ Version of the JSON response format shared by the workbook command line and publ
 import { SCHEMA_VERSION } from '@danielsimonjr/mathts-workbook';
 ```
 
+## Details
+
+```text
+SCHEMA_VERSION: { readonly major: 1; readonly minor: 0; }
+```
+
+## Examples
+
+Check that a client understands the major version of the JSON envelope.
+
+```ts
+const supportedMajor = 1;
+console.log(SCHEMA_VERSION.major === supportedMajor);
+```
+
+```text
+true
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

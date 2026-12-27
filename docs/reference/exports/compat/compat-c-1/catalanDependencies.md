@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include catalan in a custom math inst
 import { catalanDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use catalan in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(catalanDependencies);
+console.log(math.catalan(3));
+```
+
 ## Bundle contents
 
-[`bigintDependencies`](../compat-b-1/bigintDependencies.md), [`bignumberDependencies`](../compat-b-1/bignumberDependencies-2.md), `createCatalan`, [`divideScalarDependencies`](../compat-d-1/divideScalarDependencies.md), [`isIntegerDependencies`](../compat-i-3/isIntegerDependencies.md), [`isNegativeDependencies`](../compat-i-3/isNegativeDependencies.md), [`multiplyScalarDependencies`](../compat-m-3/multiplyScalarDependencies.md), [`numberDependencies`](../compat-n-1/numberDependencies.md), [`typeOfDependencies`](../compat-t/typeOfDependencies.md), `typedDependencies`
+[`bigintDependencies`](../compat-b-1/bigintDependencies.md), [`bignumberDependencies`](../compat-b-1/bignumberDependencies-2.md), `createCatalan`, [`divideScalarDependencies`](../compat-d-1/divideScalarDependencies.md), [`isIntegerDependencies`](../compat-i-2/isIntegerDependencies.md), [`isNegativeDependencies`](../compat-i-2/isNegativeDependencies.md), [`multiplyScalarDependencies`](../compat-m-3/multiplyScalarDependencies.md), [`numberDependencies`](../compat-n-1/numberDependencies.md), [`typeOfDependencies`](../compat-t/typeOfDependencies.md), `typedDependencies`
 
-See the reference for [`catalan`](catalan.md).
+## See also
+
+[`catalan`](catalan.md)
 
 ## Reference
 

@@ -16,6 +16,18 @@ import { SQRT2 } from '@danielsimonjr/mathts-wasm';
 SQRT2.value  // 1.4142135623730951
 ```
 
+## Examples
+
+Find the diagonal of a square with side length five.
+
+```ts
+console.log((5 * SQRT2.value).toFixed(3));
+```
+
+```text
+7.071
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -10,9 +10,19 @@ Pass this dependency bundle to create() to include mapSlicesTransform in a custo
 import { mapSlicesTransformDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(mapSlicesTransformDependencies);
+```
+
 ## Bundle contents
 
-`createMapSlicesTransform`, [`isIntegerDependencies`](../compat-i-3/isIntegerDependencies.md), `typedDependencies`
+`createMapSlicesTransform`, [`isIntegerDependencies`](../compat-i-2/isIntegerDependencies.md), `typedDependencies`
 
 ## Reference
 

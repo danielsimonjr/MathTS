@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include atan in a custom math instanc
 import { atanDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use atan in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(atanDependencies);
+console.log(math.atan(0.5));
+```
+
 ## Bundle contents
 
 `createAtan`, `typedDependencies`
 
-See the reference for [`atan`](atan.md).
+## See also
+
+[`atan`](atan.md)
 
 ## Reference
 

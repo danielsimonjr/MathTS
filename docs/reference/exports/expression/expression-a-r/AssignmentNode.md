@@ -16,6 +16,27 @@ import { AssignmentNode } from '@danielsimonjr/mathts-expression';
 new AssignmentNode(object: MathNode, index: MathNode | null, value?: MathNode)
 ```
 
+## Details
+
+```text
+AssignmentNode: ReturnType<typeof createAssignmentNode>
+```
+
+## Examples
+
+Represent an assignment as syntax without changing the evaluation scope.
+
+```ts
+import { SymbolNode, ConstantNode } from '@danielsimonjr/mathts-expression';
+
+const node = new AssignmentNode(new SymbolNode('x'), new ConstantNode(3));
+console.log(node.toString());
+```
+
+```text
+x = 3
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

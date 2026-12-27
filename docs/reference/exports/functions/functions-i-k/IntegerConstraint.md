@@ -16,6 +16,30 @@ import { IntegerConstraint } from '@danielsimonjr/mathts-functions';
 new IntegerConstraint(fields: IntegerConstraintFields = {})
 ```
 
+## Examples
+
+Assign distinct variable indices to integer and semi-integer domains.
+
+```ts
+const domains = new IntegerConstraint({ integer: [0, 2], semiInteger: [1] });
+console.log(domains.integer.join(', '));
+```
+
+```text
+0, 2
+```
+
+## Public members
+
+```text
+// Integer variables.
+readonly integer: readonly number[]
+// Semicontinuous variables.
+readonly semiContinuous: readonly number[]
+// Semi-integer variables.
+readonly semiInteger: readonly number[]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

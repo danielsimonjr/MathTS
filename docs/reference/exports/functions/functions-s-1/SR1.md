@@ -16,6 +16,30 @@ import { SR1 } from '@danielsimonjr/mathts-functions';
 new SR1(opts: Sr1StrategyOptions = {})
 ```
 
+## Examples
+
+Update an inverse Hessian approximation and apply it to a gradient.
+
+```ts
+const update = new SR1({ initScale: 1 });
+update.initialize(1, 'inv_hess');
+update.update([1], [2]);
+console.log(update.dot([6])[0]);
+```
+
+```text
+3
+```
+
+## Public members
+
+```text
+// Relative denominator threshold below which the rank-1 update is skipped.
+readonly minDenominator: number
+// Apply a Symmetric Rank-1 update using `(deltaX, deltaGrad)`.
+update(deltaX: readonly number[], deltaGrad: readonly number[]): void
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

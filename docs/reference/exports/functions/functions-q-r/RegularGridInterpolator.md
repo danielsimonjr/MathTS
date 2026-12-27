@@ -16,6 +16,38 @@ import { RegularGridInterpolator } from '@danielsimonjr/mathts-functions';
 new RegularGridInterpolator(points: readonly SplineVectorInput[], values: GridNDArray, options: RegularGridInterpolatorOptions = {})
 ```
 
+## Examples
+
+Interpolate halfway along a one-dimensional grid.
+
+```ts
+console.log(new RegularGridInterpolator([[0, 1]], [3, 7]).evaluate([0.5]));
+```
+
+```text
+5
+```
+
+## Public members
+
+```text
+// Normalized strictly-increasing coordinate vectors per axis.
+readonly grid: number[][]
+// Flattened grid values in row-major order.
+readonly valuesFlat: Float64Array
+// Grid shape along each axis.
+readonly shape: number[]
+// Interpolation method.
+readonly method: RegularGridMethod
+// Whether out-of-bounds queries throw a RangeError.
+readonly boundsError: boolean
+// Fill value for out-of-bounds queries (`null` enables extrapolation).
+readonly fillValue: number | null
+// Evaluate the interpolator at a single point `[x_0, ..., x_{d-1}]` or list of points `[[...], ...]`.
+evaluate(xi: SplineVectorInput, method?: RegularGridMethod): number
+evaluate(xi: readonly (readonly number[])[], method?: RegularGridMethod): number[]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

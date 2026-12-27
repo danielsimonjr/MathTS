@@ -10,6 +10,30 @@ Operator groups used to determine precedence and associativity when working with
 import { properties } from '@danielsimonjr/mathts-expression';
 ```
 
+## Details
+
+```text
+properties: OperatorGroup[]
+```
+
+## Examples
+
+Check whether operator precedence covers conditional expressions.
+
+```ts
+console.log(properties.some((row) => Object.hasOwn(row, 'ConditionalNode')));
+```
+
+```text
+true
+```
+
+## Other imports
+
+```ts
+import { properties } from '@danielsimonjr/mathts-parser';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -16,6 +16,18 @@ import { partitions } from '@danielsimonjr/mathts-wasm';
 partitions(n: number): number
 ```
 
+## Examples
+
+Count the ways to write five as a sum of positive integers, ignoring order.
+
+```ts
+console.log(partitions(5));
+```
+
+```text
+7
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

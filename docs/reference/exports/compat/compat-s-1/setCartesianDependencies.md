@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include setCartesian in a custom math
 import { setCartesianDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use setCartesian in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(setCartesianDependencies);
+console.log(math.setCartesian([1, 2], [3, 4]));
+```
+
 ## Bundle contents
 
 [`DenseMatrixDependencies`](../compat-d-1/DenseMatrixDependencies.md), [`IndexDependencies`](../compat-i-1/IndexDependencies.md), [`compareNaturalDependencies`](../compat-c-2/compareNaturalDependencies.md), `createSetCartesian`, [`sizeDependencies`](../compat-s-3/sizeDependencies.md), [`subsetDependencies`](../compat-s-4/subsetDependencies.md), `typedDependencies`
 
-See the reference for [`setCartesian`](setCartesian.md).
+## See also
+
+[`setCartesian`](setCartesian.md)
 
 ## Reference
 

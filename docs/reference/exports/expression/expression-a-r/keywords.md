@@ -10,6 +10,30 @@ Set of words the expression parser treats as keywords.
 import { keywords } from '@danielsimonjr/mathts-expression';
 ```
 
+## Details
+
+```text
+keywords: Set<string>
+```
+
+## Examples
+
+Check whether end has special meaning in an index.
+
+```ts
+console.log(keywords.has('end'));
+```
+
+```text
+true
+```
+
+## Other imports
+
+```ts
+import { keywords } from '@danielsimonjr/mathts-parser';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

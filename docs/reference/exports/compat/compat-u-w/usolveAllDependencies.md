@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include usolveAll in a custom math in
 import { usolveAllDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(usolveAllDependencies);
+```
+
 ## Bundle contents
 
-[`DenseMatrixDependencies`](../compat-d-1/DenseMatrixDependencies.md), `createUsolveAll`, [`divideScalarDependencies`](../compat-d-1/divideScalarDependencies.md), [`isZeroDependencies`](../compat-i-4/isZeroDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`multiplyScalarDependencies`](../compat-m-3/multiplyScalarDependencies.md), [`subtractScalarDependencies`](../compat-s-4/subtractScalarDependencies.md), `typedDependencies`
+[`DenseMatrixDependencies`](../compat-d-1/DenseMatrixDependencies.md), `createUsolveAll`, [`divideScalarDependencies`](../compat-d-1/divideScalarDependencies.md), [`isZeroDependencies`](../compat-i-3/isZeroDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`multiplyScalarDependencies`](../compat-m-3/multiplyScalarDependencies.md), [`subtractScalarDependencies`](../compat-s-4/subtractScalarDependencies.md), `typedDependencies`
 
-See the reference for [`usolveAll`](usolveAll.md).
+## See also
+
+[`usolveAll`](usolveAll.md)
 
 ## Reference
 

@@ -10,6 +10,18 @@ Product of the Planck and Avogadro constants in J·s/mol.
 import { molarPlanckConstant } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Express this quantity using SI base units.
+
+```ts
+console.log(molarPlanckConstant.toSI().toString());
+```
+
+```text
+3.990312712893431e-10 (kg m^2) / (s mol)
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

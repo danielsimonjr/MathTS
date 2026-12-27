@@ -10,6 +10,18 @@ Pairs each supported unary operation with the derivative rule used to propagate 
 import { DUAL_UNARY_RULES } from '@danielsimonjr/mathts-core';
 ```
 
+## Examples
+
+Check whether the exponential has a differentiation rule.
+
+```ts
+console.log(Object.hasOwn(DUAL_UNARY_RULES, 'exp'));
+```
+
+```text
+true
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

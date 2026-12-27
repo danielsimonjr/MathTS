@@ -10,6 +10,24 @@ Names of prime knots through eight crossings, one per reflection pair, ordered b
 import { primeKnotNames } from '@danielsimonjr/mathts-knots';
 ```
 
+## Details
+
+```text
+primeKnotNames: readonly string[]
+```
+
+## Examples
+
+Select the prime knots with five crossings by their table labels.
+
+```ts
+console.log(primeKnotNames.filter((name) => name.startsWith('5_')).join(', '));
+```
+
+```text
+5_1, 5_2
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

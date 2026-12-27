@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include rationalize in a custom math 
 import { rationalizeDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use rationalize in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(rationalizeDependencies);
+console.log(math.rationalize('2x/y - y/(x+1)'));
+```
+
 ## Bundle contents
 
-[`AccessorNodeDependencies`](../compat-a-1/AccessorNodeDependencies.md), [`ArrayNodeDependencies`](../compat-a-1/ArrayNodeDependencies.md), [`ConstantNodeDependencies`](../compat-c-1/ConstantNodeDependencies.md), [`FunctionNodeDependencies`](../compat-f-1/FunctionNodeDependencies.md), [`IndexNodeDependencies`](../compat-i-1/IndexNodeDependencies.md), [`ObjectNodeDependencies`](../compat-o/ObjectNodeDependencies.md), [`OperatorNodeDependencies`](../compat-o/OperatorNodeDependencies.md), [`ParenthesisNodeDependencies`](../compat-p-1/ParenthesisNodeDependencies.md), [`SymbolNodeDependencies`](../compat-s-1/SymbolNodeDependencies.md), [`addDependencies`](../compat-a-1/addDependencies.md), [`bignumberDependencies`](../compat-b-1/bignumberDependencies-2.md), `createRationalize`, [`divideDependencies`](../compat-d-1/divideDependencies.md), [`equalDependencies`](../compat-e-1/equalDependencies.md), [`fractionDependencies`](../compat-f-2/fractionDependencies-2.md), [`isZeroDependencies`](../compat-i-4/isZeroDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`multiplyDependencies`](../compat-m-2/multiplyDependencies.md), [`parseDependencies`](../compat-p-1/parseDependencies.md), [`powDependencies`](../compat-p-2/powDependencies.md), [`simplifyConstantDependencies`](../compat-s-2/simplifyConstantDependencies.md), [`simplifyCoreDependencies`](../compat-s-2/simplifyCoreDependencies.md), [`simplifyDependencies`](../compat-s-2/simplifyDependencies.md), [`subtractDependencies`](../compat-s-4/subtractDependencies.md), `typedDependencies`
+[`AccessorNodeDependencies`](../compat-a-1/AccessorNodeDependencies.md), [`ArrayNodeDependencies`](../compat-a-1/ArrayNodeDependencies.md), [`ConstantNodeDependencies`](../compat-c-1/ConstantNodeDependencies.md), [`FunctionNodeDependencies`](../compat-f-1/FunctionNodeDependencies.md), [`IndexNodeDependencies`](../compat-i-1/IndexNodeDependencies.md), [`ObjectNodeDependencies`](../compat-o/ObjectNodeDependencies.md), [`OperatorNodeDependencies`](../compat-o/OperatorNodeDependencies.md), [`ParenthesisNodeDependencies`](../compat-p-1/ParenthesisNodeDependencies.md), [`SymbolNodeDependencies`](../compat-s-1/SymbolNodeDependencies.md), [`addDependencies`](../compat-a-1/addDependencies.md), [`bignumberDependencies`](../compat-b-1/bignumberDependencies-2.md), `createRationalize`, [`divideDependencies`](../compat-d-1/divideDependencies.md), [`equalDependencies`](../compat-e-1/equalDependencies.md), [`fractionDependencies`](../compat-f-2/fractionDependencies-2.md), [`isZeroDependencies`](../compat-i-3/isZeroDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`multiplyDependencies`](../compat-m-2/multiplyDependencies.md), [`parseDependencies`](../compat-p-1/parseDependencies.md), [`powDependencies`](../compat-p-2/powDependencies.md), [`simplifyConstantDependencies`](../compat-s-2/simplifyConstantDependencies.md), [`simplifyCoreDependencies`](../compat-s-2/simplifyCoreDependencies.md), [`simplifyDependencies`](../compat-s-2/simplifyDependencies.md), [`subtractDependencies`](../compat-s-4/subtractDependencies.md), `typedDependencies`
 
-See the reference for [`rationalize`](rationalize.md).
+## See also
+
+[`rationalize`](rationalize.md)
 
 ## Reference
 

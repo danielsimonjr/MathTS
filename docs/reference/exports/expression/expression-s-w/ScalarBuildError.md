@@ -16,6 +16,18 @@ import { ScalarBuildError } from '@danielsimonjr/mathts-expression';
 new ScalarBuildError(message: string)
 ```
 
+## Examples
+
+Read an error message from a failed expression build.
+
+```ts
+console.log(new ScalarBuildError('Expected a scalar.').message);
+```
+
+```text
+Expected a scalar.
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

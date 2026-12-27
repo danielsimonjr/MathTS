@@ -16,6 +16,30 @@ import { StandardExpressionSpec } from '@danielsimonjr/mathts-functions';
 new StandardExpressionSpec()
 ```
 
+## Examples
+
+Render the single tree represented by a standard expression.
+
+```ts
+import { scalar } from '@danielsimonjr/mathts-functions';
+
+const tree = scalar.op('+', [scalar.symbol('x'), scalar.number(2)]);
+console.log(StandardExpressionSpec.view(tree).toString());
+```
+
+```text
+(x + 2)
+```
+
+## Public members
+
+```text
+readonly kind = "standard"
+createGenotype(_context: ExpressionSpecContext): ScalarGenotype
+// The view of a plain tree.
+static view(tree: ScalarNode): ScalarExpressionView
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

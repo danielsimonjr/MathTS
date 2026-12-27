@@ -16,6 +16,14 @@ import { setPowerset } from '@danielsimonjr/mathts-compat';
 setPowerset(set)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(setPowerset([1, 2, 3]));
+```
+
 ## Registered argument types
 
 ```text

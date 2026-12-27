@@ -16,6 +16,18 @@ import { tau } from '@danielsimonjr/mathts-compat';
 tau  // 6.283185307179586
 ```
 
+## Examples
+
+Express a quarter turn in radians.
+
+```ts
+console.log((tau / 4).toFixed(4));
+```
+
+```text
+1.5708
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

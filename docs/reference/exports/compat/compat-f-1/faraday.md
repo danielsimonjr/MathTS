@@ -10,6 +10,18 @@ Electric charge carried by one mole of elementary charges, in coulombs per mole.
 import { faraday } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Express this quantity using SI base units.
+
+```ts
+console.log(faraday.toSI().toString());
+```
+
+```text
+96485.33212331001 (s A) / mol
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -10,6 +10,34 @@ The circle constant π as a BigNumber calculated to 100 decimal digits.
 import { BIGNUMBER_PI } from '@danielsimonjr/mathts-core';
 ```
 
+## Details
+
+```text
+BIGNUMBER_PI: BigNumber
+```
+
+## Examples
+
+Round a full turn in radians to five decimal places.
+
+```ts
+console.log(BIGNUMBER_PI.mul(2).toFixed(5));
+```
+
+```text
+6.28319
+```
+
+## Other imports
+
+```ts
+import { BIGNUMBER_PI } from '@danielsimonjr/mathts-compat';
+```
+
+```ts
+import { BIGNUMBER_PI } from '@danielsimonjr/mathts-numbers';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

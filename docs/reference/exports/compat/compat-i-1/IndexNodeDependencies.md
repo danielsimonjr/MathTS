@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include IndexNode in a custom math in
 import { IndexNodeDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(IndexNodeDependencies);
+```
+
 ## Bundle contents
 
 [`NodeDependencies`](../compat-n-1/NodeDependencies.md), `createIndexNode`, [`sizeDependencies`](../compat-s-3/sizeDependencies.md)
 
-See the reference for [`IndexNode`](IndexNode.md).
+## See also
+
+[`IndexNode`](IndexNode.md)
 
 ## Reference
 

@@ -10,6 +10,30 @@ Table of shape types, dimensions and calculation rules supported by massProperti
 import { MASS_PROPERTY_SHAPES } from '@danielsimonjr/mathts-geometry';
 ```
 
+## Details
+
+```text
+MASS_PROPERTY_SHAPES: readonly MassPropertyShapeRecord[]
+```
+
+## Examples
+
+Check whether a sphere is a supported shape.
+
+```ts
+console.log(MASS_PROPERTY_SHAPES.some((shape) => shape.type === 'sphere'));
+```
+
+```text
+true
+```
+
+## Other imports
+
+```ts
+import { MASS_PROPERTY_SHAPES } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

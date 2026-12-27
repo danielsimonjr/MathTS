@@ -16,6 +16,19 @@ import { polynomialGCD } from '@danielsimonjr/mathts-wasm';
 polynomialGCD(a: Float64Array, b: Float64Array): Float64Array
 ```
 
+## Examples
+
+Find the common factor of x² − 1 and x − 1.
+
+```ts
+const result = polynomialGCD(Float64Array.of(-1, 0, 1), Float64Array.of(-1, 1));
+console.log(result.join(', '));
+```
+
+```text
+-1, 1
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

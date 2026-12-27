@@ -16,6 +16,18 @@ import { fineStructure } from '@danielsimonjr/mathts-compat';
 fineStructure  // 0.0072973525693
 ```
 
+## Examples
+
+Approximate the reciprocal fine-structure constant.
+
+```ts
+console.log((1 / fineStructure).toFixed(3));
+```
+
+```text
+137.036
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

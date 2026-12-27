@@ -16,6 +16,31 @@ import { SimplifyMutation } from '@danielsimonjr/mathts-functions';
 new SimplifyMutation(options: { readonly weight?: number; readonly mode?: SimplifyMutationMode } = {})
 ```
 
+## Examples
+
+Fold the constants in a sum before the next search step.
+
+```ts
+import { scalar, StandardExpressionSpec } from '@danielsimonjr/mathts-functions';
+
+const sum = scalar.op('+', [scalar.number(2), scalar.number(3)]);
+const simplified = new SimplifyMutation({ mode: 'constants' }).apply(sum);
+console.log(StandardExpressionSpec.view(simplified).toString());
+```
+
+```text
+5
+```
+
+## Public members
+
+```text
+readonly name = "simplifyConstants"
+readonly alwaysAccepted = true
+readonly mode: SimplifyMutationMode
+apply(node: ScalarNode): ScalarNode
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

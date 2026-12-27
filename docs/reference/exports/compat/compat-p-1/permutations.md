@@ -17,6 +17,14 @@ permutations(n)
 permutations(n, k)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(permutations(5));
+```
+
 ## Registered argument types
 
 ```text

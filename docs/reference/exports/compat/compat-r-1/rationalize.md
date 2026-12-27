@@ -18,6 +18,14 @@ rationalize(expr, scope)
 rationalize(expr, scope, detailed)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(rationalize('2x/y - y/(x+1)'));
+```
+
 ## Registered argument types
 
 ```text

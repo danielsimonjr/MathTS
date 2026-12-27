@@ -16,6 +16,14 @@ import { oct } from '@danielsimonjr/mathts-compat';
 oct(value)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(oct(56));
+```
+
 ## Registered argument types
 
 ```text

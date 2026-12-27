@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include version in a custom math inst
 import { versionDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(versionDependencies);
+```
+
 ## Bundle contents
 
 `createVersion`
 
-See the reference for [`version`](version.md).
+## See also
+
+[`version`](version.md)
 
 ## Reference
 

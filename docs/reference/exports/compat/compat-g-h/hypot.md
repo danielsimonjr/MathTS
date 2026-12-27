@@ -17,6 +17,14 @@ hypot(a, b, c, ...)
 hypot([a, b, c, ...])
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(hypot(3, 4));
+```
+
 ## Registered argument types
 
 ```text

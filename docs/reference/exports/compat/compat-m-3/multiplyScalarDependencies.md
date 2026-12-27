@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include multiplyScalar in a custom ma
 import { multiplyScalarDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(multiplyScalarDependencies);
+```
+
 ## Bundle contents
 
 `createMultiplyScalar`, `typedDependencies`
 
-See the reference for [`multiplyScalar`](multiplyScalar.md).
+## See also
+
+[`multiplyScalar`](multiplyScalar.md)
 
 ## Reference
 

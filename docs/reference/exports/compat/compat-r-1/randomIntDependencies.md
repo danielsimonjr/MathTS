@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include randomInt in a custom math in
 import { randomIntDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use randomInt in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(randomIntDependencies);
+console.log(math.randomInt(10, 20));
+```
+
 ## Bundle contents
 
 `createRandomInt`, [`log2Dependencies`](../compat-l-2/log2Dependencies.md), `typedDependencies`
 
-See the reference for [`randomInt`](randomInt.md).
+## See also
+
+[`randomInt`](randomInt.md)
 
 ## Reference
 

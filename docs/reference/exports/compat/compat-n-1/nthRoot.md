@@ -17,6 +17,14 @@ nthRoot(a)
 nthRoot(a, root)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(nthRoot(64, 3));
+```
+
 ## Registered argument types
 
 ```text

@@ -17,6 +17,18 @@ cast(x: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue, newTy
 cast(x: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue, mode: 'like', prototype: Tensor | TensorTypedArray | Uint8ClampedArray | TensorScalarInput, options?: CastOptions): Tensor
 ```
 
+## Examples
+
+Convert four integers to a single-precision tensor.
+
+```ts
+console.log(cast([1, 2, 3, 4], 'float32').nbytes);
+```
+
+```text
+16
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

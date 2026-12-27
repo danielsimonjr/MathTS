@@ -17,6 +17,20 @@ create(factories?: CompatFactoryInput, config?: Partial<CompatConfig> & { number
 create(factories?: CompatFactoryInput, config?: Partial<CompatConfig>): MathInstance
 ```
 
+## Examples
+
+Build a math instance containing addition.
+
+```ts
+import { addDependencies } from '@danielsimonjr/mathts-compat';
+const math = create(addDependencies);
+console.log(math.add(2, 3));
+```
+
+```text
+5
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

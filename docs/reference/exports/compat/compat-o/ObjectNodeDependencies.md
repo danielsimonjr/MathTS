@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include ObjectNode in a custom math i
 import { ObjectNodeDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(ObjectNodeDependencies);
+```
+
 ## Bundle contents
 
 [`NodeDependencies`](../compat-n-1/NodeDependencies.md), `createObjectNode`
 
-See the reference for [`ObjectNode`](ObjectNode.md).
+## See also
+
+[`ObjectNode`](ObjectNode.md)
 
 ## Reference
 

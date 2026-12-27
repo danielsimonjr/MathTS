@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include fix in a custom math instance
 import { fixDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use fix in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(fixDependencies);
+console.log(math.fix(3.2));
+```
+
 ## Bundle contents
 
-[`ComplexDependencies`](../compat-c-1/ComplexDependencies.md), [`DenseMatrixDependencies`](../compat-d-1/DenseMatrixDependencies.md), [`ceilDependencies`](../compat-c-1/ceilDependencies.md), `createFix`, [`floorDependencies`](floorDependencies.md), [`isZeroDependencies`](../compat-i-4/isZeroDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), `typedDependencies`, [`zerosDependencies`](../compat-x-z/zerosDependencies.md)
+[`ComplexDependencies`](../compat-c-1/ComplexDependencies.md), [`DenseMatrixDependencies`](../compat-d-1/DenseMatrixDependencies.md), [`ceilDependencies`](../compat-c-1/ceilDependencies.md), `createFix`, [`floorDependencies`](floorDependencies.md), [`isZeroDependencies`](../compat-i-3/isZeroDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), `typedDependencies`, [`zerosDependencies`](../compat-x-z/zerosDependencies.md)
 
-See the reference for [`fix`](fix.md).
+## See also
+
+[`fix`](fix.md)
 
 ## Reference
 

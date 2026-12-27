@@ -10,6 +10,16 @@ Pass this dependency bundle to create() to include indexTransform in a custom ma
 import { indexTransformDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(indexTransformDependencies);
+```
+
 ## Bundle contents
 
 [`IndexDependencies`](IndexDependencies.md), `createIndexTransform`, [`getMatrixDataTypeDependencies`](../compat-g-h/getMatrixDataTypeDependencies.md)

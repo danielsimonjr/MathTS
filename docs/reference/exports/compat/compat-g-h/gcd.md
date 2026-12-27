@@ -17,6 +17,14 @@ gcd(a, b)
 gcd(a, b, c, ...)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(gcd(8, 12));
+```
+
 ## Registered argument types
 
 ```text

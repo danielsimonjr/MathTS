@@ -16,6 +16,28 @@ import { maxPrecision } from '@danielsimonjr/mathts-core';
 maxPrecision  // 1000000000
 ```
 
+## Examples
+
+Check whether the upper precision bound admits 100 digits.
+
+```ts
+console.log(100 <= maxPrecision);
+```
+
+```text
+true
+```
+
+## Other imports
+
+```ts
+import { maxPrecision } from '@danielsimonjr/mathts-functions';
+```
+
+```ts
+import { maxPrecision } from '@danielsimonjr/mathts-numbers';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

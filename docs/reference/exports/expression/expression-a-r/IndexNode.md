@@ -16,6 +16,27 @@ import { IndexNode } from '@danielsimonjr/mathts-expression';
 new IndexNode(dimensions: MathNode[], dotNotation?: boolean)
 ```
 
+## Details
+
+```text
+IndexNode: ReturnType<typeof createIndexNode>
+```
+
+## Examples
+
+Write a row and column index.
+
+```ts
+import { ConstantNode } from '@danielsimonjr/mathts-expression';
+
+const node = new IndexNode([new ConstantNode(2), new ConstantNode(3)]);
+console.log(node.toString());
+```
+
+```text
+[2, 3]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

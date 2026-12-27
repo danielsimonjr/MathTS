@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include bitAnd in a custom math insta
 import { bitAndDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use bitAnd in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(bitAndDependencies);
+console.log(math.bitAnd(53, 131));
+```
+
 ## Bundle contents
 
 `createBitAnd`, [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), `typedDependencies`
 
-See the reference for [`bitAnd`](bitAnd.md).
+## See also
+
+[`bitAnd`](bitAnd.md)
 
 ## Reference
 

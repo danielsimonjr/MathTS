@@ -16,6 +16,43 @@ import { RotationSpline } from '@danielsimonjr/mathts-geometry';
 new RotationSpline(times: readonly number[], rotations: readonly Rotation[])
 ```
 
+## Examples
+
+Interpolate the rotation angle halfway through a quarter turn.
+
+```ts
+import { Rotation } from '@danielsimonjr/mathts-geometry';
+
+const end = Rotation.from_rotvec([0, 0, Math.PI / 2]);
+const path = new RotationSpline([0, 2], [Rotation.identity(), end]);
+console.log(Math.round((path.evaluate(1).magnitude() * 180) / Math.PI));
+```
+
+```text
+45
+```
+
+## Public members
+
+```text
+// Knot times.
+readonly times: number[]
+// Knot rotations.
+readonly rotations: Rotation[]
+// Rotation at a time (`order` 0), or at each of several times.
+evaluate(time: number, order?: 0): Rotation
+evaluate(times: readonly number[], order?: 0): Rotation[]
+// Angular rate (`order` 1) or angular acceleration (`order` 2) in the body frame.
+evaluate(time: number, order: 1 | 2): number[]
+evaluate(times: readonly number[], order: 1 | 2): number[][]
+```
+
+## Other imports
+
+```ts
+import { RotationSpline } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

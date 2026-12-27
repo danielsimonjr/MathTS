@@ -16,6 +16,68 @@ import { DigitalFilter } from '@danielsimonjr/mathts-signal';
 new DigitalFilter(spec: DigitalFilterSpec)
 ```
 
+## Examples
+
+Apply a two-sample moving average with zero initial state.
+
+```ts
+const average = new DigitalFilter({ b: [0.5, 0.5] });
+console.log(average.filter([2, 4, 6, 8]).join(', '));
+```
+
+```text
+1, 3, 5, 7
+```
+
+## Public members
+
+```text
+// Numerator polynomial coefficients (or FIR taps).
+readonly b: number[]
+// Denominator polynomial coefficients (`[1]` for FIR).
+readonly a: number[]
+// Second-order sections matrix if represented in SOS form (`undefined` for FIR).
+readonly sos?: number[][]
+// Sampling rate in Hz, or `undefined` when normalized to Nyquist (`fs = 2`).
+readonly sampleRate?: number
+// Filter response type label.
+readonly responseType: string
+// Design method label.
+readonly designMethod: string
+// Alias for numerator coefficients `b` (matches MATLAB `d.Coefficients`).
+get coefficients(): number[]
+// Effective filter order (matches MATLAB `filtord(d)`).
+get filterOrder(): number
+// Whether this filter is FIR.
+isfir(): boolean
+// Whether this filter is BIBO stable.
+isstable(): boolean
+// Whether this filter has linear phase.
+islinphase(tol?: number): boolean
+// Whether this filter is minimum phase.
+isminphase(tol?: number): boolean
+// Whether this filter is maximum phase.
+ismaxphase(tol?: number): boolean
+// Whether this filter is all-pass.
+isallpass(tol?: number): boolean
+// Apply causal filtering to `x`.
+filter(x: Vec): number[]
+// Apply zero-phase forward-backward filtering to `x`.
+filtfilt(x: Vec, opts?: PadlenOptions): number[]
+// Evaluate the complex frequency response `{ w, h }`.
+freqz(worN?: number | Vec, opts?: DigitalResponseOptions): SystemFreqResponse
+// Compute the impulse response `{ h, t }`.
+impz(n?: number): TimeResponseResult
+// Compute the step response `{ h, t }`.
+stepz(n?: number): TimeResponseResult
+```
+
+## Other imports
+
+```ts
+import { DigitalFilter } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

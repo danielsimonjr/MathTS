@@ -16,6 +16,24 @@ import { tensorDimensions } from '@danielsimonjr/mathts-tensor';
 tensorDimensions(input: unknown): number[]
 ```
 
+## Examples
+
+Read the dimensions of a matrix.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+const a = float64([
+  [1, 2],
+  [3, 4],
+]);
+console.log(JSON.stringify(tensorDimensions(a)));
+```
+
+```text
+[2,2]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

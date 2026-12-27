@@ -16,6 +16,28 @@ import { calorie_IT } from '@danielsimonjr/mathts-core';
 calorie_IT  // 4.1868
 ```
 
+## Examples
+
+Convert two International Table calories to joules.
+
+```ts
+console.log((2 * calorie_IT).toPrecision(6));
+```
+
+```text
+8.37360
+```
+
+## Other imports
+
+```ts
+import { calorie_IT } from '@danielsimonjr/mathts-functions';
+```
+
+```ts
+import { calorie_IT } from '@danielsimonjr/mathts-units';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

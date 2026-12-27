@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include elementaryCharge in a custom 
 import { elementaryChargeDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(elementaryChargeDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`UnitDependencies`](../compat-u-w/UnitDependencies.md), `createElementaryCharge`
 
-See the reference for [`elementaryCharge`](elementaryCharge.md).
+## See also
+
+[`elementaryCharge`](elementaryCharge.md)
 
 ## Reference
 

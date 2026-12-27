@@ -16,6 +16,21 @@ import { qr } from '@danielsimonjr/mathts-compat';
 qr(A)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(
+  qr([
+    [1, -1, 4],
+    [1, 4, -2],
+    [1, 4, 2],
+    [1, -1, 0],
+  ])
+);
+```
+
 ## Registered argument types
 
 ```text

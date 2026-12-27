@@ -10,6 +10,18 @@ Volume in cubic metres occupied by one mole of an ideal gas at 273.15 K and 1013
 import { molarVolume } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Express this quantity using SI base units.
+
+```ts
+console.log(molarVolume.toSI().toString());
+```
+
+```text
+0.022413969545014137 m^3 / mol
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

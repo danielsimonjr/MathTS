@@ -16,6 +16,31 @@ import { NearestNDInterpolator } from '@danielsimonjr/mathts-functions';
 new NearestNDInterpolator(x: readonly (readonly number[])[], y: NodeValues, options: NearestNDInterpolatorOptions = {})
 ```
 
+## Examples
+
+Recover a known value at a vertex of the triangle.
+
+```ts
+const points = [
+  [0, 0],
+  [1, 0],
+  [0, 1],
+];
+const f = new NearestNDInterpolator(points, [3, 5, 7]);
+console.log(Number(f.evaluate([1, 0])).toFixed(2));
+```
+
+```text
+5.00
+```
+
+## Public members
+
+```text
+// Values of the nearest data points.
+evaluate(xi: SplineVectorInput | readonly (readonly number[])[], options?: NearestQueryOptions): number | number[] | number[][]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include add in a custom math instance
 import { addDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(addDependencies);
+```
+
 ## Bundle contents
 
 [`DenseMatrixDependencies`](../compat-d-1/DenseMatrixDependencies.md), [`addScalarDependencies`](addScalarDependencies.md), `createAdd`, [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), `typedDependencies`
 
-See the reference for [`add`](add.md).
+## See also
+
+[`add`](add.md)
 
 ## Reference
 

@@ -17,6 +17,18 @@ chain()
 chain(any)
 ```
 
+## Examples
+
+Add three to two before multiplying the sum by four.
+
+```ts
+console.log(chain(2).add(3).multiply(4).done());
+```
+
+```text
+20
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

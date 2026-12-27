@@ -10,6 +10,18 @@ Product of a blackbody’s peak emission wavelength and absolute temperature, in
 import { wienDisplacement } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Express this quantity using SI base units.
+
+```ts
+console.log(wienDisplacement.toSI().toString());
+```
+
+```text
+0.002897771955 m K
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

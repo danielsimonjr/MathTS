@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include reducedPlanckConstant in a cu
 import { reducedPlanckConstantDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(reducedPlanckConstantDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`UnitDependencies`](../compat-u-w/UnitDependencies.md), `createReducedPlanckConstant`
 
-See the reference for [`reducedPlanckConstant`](reducedPlanckConstant.md).
+## See also
+
+[`reducedPlanckConstant`](reducedPlanckConstant.md)
 
 ## Reference
 

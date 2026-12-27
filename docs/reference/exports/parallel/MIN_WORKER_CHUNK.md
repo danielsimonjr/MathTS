@@ -16,6 +16,22 @@ import { MIN_WORKER_CHUNK } from '@danielsimonjr/mathts-parallel';
 MIN_WORKER_CHUNK  // 65536
 ```
 
+## Examples
+
+Compute the bytes occupied by one minimum chunk of 64-bit values.
+
+```ts
+console.log(MIN_WORKER_CHUNK * Float64Array.BYTES_PER_ELEMENT);
+```
+
+```text
+524288
+```
+
+## See also
+
+[`MathWorkerPool`](MathWorkerPool.md)
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

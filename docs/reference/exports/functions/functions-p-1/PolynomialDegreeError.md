@@ -16,6 +16,24 @@ import { PolynomialDegreeError } from '@danielsimonjr/mathts-functions';
 new PolynomialDegreeError(message = polynomialDegreeMessage())
 ```
 
+## Examples
+
+Identify this error in a catch clause.
+
+```ts
+console.log(new PolynomialDegreeError().name);
+```
+
+```text
+PolynomialDegreeError
+```
+
+## Other imports
+
+```ts
+import { PolynomialDegreeError } from '@danielsimonjr/mathts-cas';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

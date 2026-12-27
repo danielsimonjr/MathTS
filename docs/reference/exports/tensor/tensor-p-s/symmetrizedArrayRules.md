@@ -16,6 +16,25 @@ import { symmetrizedArrayRules } from '@danielsimonjr/mathts-tensor';
 symmetrizedArrayRules(tensor: Tensor, sym?: TensorSymmetrySpec, opts?: TensorSymmetryOptions): SymmetrizedArrayRule[]
 ```
 
+## Examples
+
+Count the nonzero independent entries of a diagonal matrix.
+
+```ts
+import { float64, symmetric } from '@danielsimonjr/mathts-tensor';
+
+const symmetry = symmetric([0, 1]);
+const a = float64([
+  [4, 0],
+  [0, 9],
+]);
+console.log(symmetrizedArrayRules(a, symmetry).length);
+```
+
+```text
+2
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

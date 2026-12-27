@@ -16,6 +16,37 @@ import { ZoomFFT } from '@danielsimonjr/mathts-signal';
 new ZoomFFT(n: number, band: number | readonly number[], options?: ZoomFFTOptions)
 ```
 
+## Examples
+
+Compute a narrow frequency band using eight sample points.
+
+```ts
+const zoom = new ZoomFFT(4, [0, 1], { m: 8, fs: 4 });
+const spectrum = zoom.transform([1, 0, -1, 0]);
+console.log(spectrum.length);
+```
+
+```text
+8
+```
+
+## Public members
+
+```text
+// First frequency.
+readonly f1: number
+// Last frequency.
+readonly f2: number
+// Sampling frequency.
+readonly fs: number
+```
+
+## Other imports
+
+```ts
+import { ZoomFFT } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

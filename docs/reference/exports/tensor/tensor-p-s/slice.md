@@ -16,6 +16,24 @@ import { slice } from '@danielsimonjr/mathts-tensor';
 slice(t: Tensor, ranges: (SliceRange | null)[]): Tensor
 ```
 
+## Examples
+
+Keep every row and start at column 1.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+const a = float64([
+  [1, 2],
+  [3, 4],
+]);
+console.log(JSON.stringify(slice(a, [null, { start: 1 }]).toArray()));
+```
+
+```text
+[[2],[4]]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

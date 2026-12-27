@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include deepEqual in a custom math in
 import { deepEqualDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use deepEqual in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(deepEqualDependencies);
+console.log(math.deepEqual([1, 3, 4], [1, 3, 4]));
+```
+
 ## Bundle contents
 
 `createDeepEqual`, [`equalDependencies`](../compat-e-1/equalDependencies.md), `typedDependencies`
 
-See the reference for [`deepEqual`](deepEqual.md).
+## See also
+
+[`deepEqual`](deepEqual.md)
 
 ## Reference
 

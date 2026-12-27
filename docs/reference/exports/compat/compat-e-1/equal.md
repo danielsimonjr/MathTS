@@ -16,6 +16,18 @@ import { equal } from '@danielsimonjr/mathts-compat';
 equal(x, y)
 ```
 
+## Examples
+
+Compare a computed sum with the expected decimal value.
+
+```ts
+console.log(equal(0.1 + 0.2, 0.3));
+```
+
+```text
+true
+```
+
 ## Registered argument types
 
 ```text

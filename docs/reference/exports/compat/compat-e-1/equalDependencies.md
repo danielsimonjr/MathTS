@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include equal in a custom math instan
 import { equalDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(equalDependencies);
+```
+
 ## Bundle contents
 
 [`DenseMatrixDependencies`](../compat-d-1/DenseMatrixDependencies.md), [`SparseMatrixDependencies`](../compat-s-1/SparseMatrixDependencies.md), `createEqual`, [`equalScalarDependencies`](equalScalarDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), `typedDependencies`
 
-See the reference for [`equal`](equal.md).
+## See also
+
+[`equal`](equal.md)
 
 ## Reference
 

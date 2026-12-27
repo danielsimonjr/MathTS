@@ -16,6 +16,22 @@ import { topologicalSort } from '@danielsimonjr/mathts-workbook';
 topologicalSort(nodes: Map<string, DependencyNode>): string[]
 ```
 
+## Examples
+
+Put the input cell before the calculation that depends on it.
+
+```ts
+const nodes = new Map([
+  ['total', { id: 'total', dependencies: ['price'], dependents: [] }],
+  ['price', { id: 'price', dependencies: [], dependents: ['total'] }],
+]);
+console.log(topologicalSort(nodes).join(' -> '));
+```
+
+```text
+price -> total
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

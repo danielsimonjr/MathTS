@@ -16,6 +16,18 @@ import { harmonicNumber } from '@danielsimonjr/mathts-wasm';
 harmonicNumber(n: number): number
 ```
 
+## Examples
+
+Sum the reciprocals of the first four positive integers.
+
+```ts
+console.log(harmonicNumber(4).toFixed(5));
+```
+
+```text
+2.08333
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

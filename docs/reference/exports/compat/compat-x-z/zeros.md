@@ -21,6 +21,14 @@ zeros([m, n])
 zeros([m, n, p, ...])
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(zeros(3));
+```
+
 ## Registered argument types
 
 ```text

@@ -16,6 +16,18 @@ import { jacobian } from '@danielsimonjr/mathts-autograd';
 jacobian(fn: ScalarFn, x: NumericInput): number[][]
 ```
 
+## Examples
+
+Differentiate the componentwise square of a two-element vector.
+
+```ts
+console.log(JSON.stringify(jacobian((x) => x.mul(x), [2, 3])));
+```
+
+```text
+[[4,0],[0,6]]
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

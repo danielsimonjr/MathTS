@@ -16,6 +16,30 @@ import { MathError } from '@danielsimonjr/mathts-core';
 new MathError(message: string, options?: MathErrorOptions)
 ```
 
+## Examples
+
+Read the error code so a caller can handle this condition independently of the message.
+
+```ts
+const error = new MathError('The sum did not converge.');
+console.log(error.code);
+```
+
+```text
+MATH_ERROR
+```
+
+## Public members
+
+```text
+// The machine-readable code.
+readonly code: ErrorCode
+// Structured data about the failure, when given.
+readonly details?: Readonly<Record<string, unknown>>
+// Brand of the framework.
+readonly isMathError: true
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

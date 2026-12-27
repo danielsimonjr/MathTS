@@ -17,6 +17,14 @@ norm(x)
 norm(x, p)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(norm(-3.5));
+```
+
 ## Registered argument types
 
 ```text

@@ -10,6 +10,16 @@ Pass this dependency bundle to create() to include filterTransform in a custom m
 import { filterTransformDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(filterTransformDependencies);
+```
+
 ## Bundle contents
 
 `createFilterTransform`, `typedDependencies`

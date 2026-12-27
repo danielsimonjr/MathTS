@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include re in a custom math instance.
 import { reDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use re in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(reDependencies);
+console.log(math.re(2.4));
+```
+
 ## Bundle contents
 
 `createRe`, `typedDependencies`
 
-See the reference for [`re`](re.md).
+## See also
+
+[`re`](re.md)
 
 ## Reference
 

@@ -16,6 +16,24 @@ import { tensorEigWasm } from '@danielsimonjr/mathts-tensor';
 tensorEigWasm(t: Tensor, rowAxes: ReadonlyArray<number>, opts?: TensorEigOpts): Promise<TensorEigResult>
 ```
 
+## Examples
+
+Await the real eigenvalues from the WebAssembly implementation.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+const a = float64([
+  [4, 0],
+  [0, 9],
+]);
+console.log(JSON.stringify((await tensorEigWasm(a, [0])).eigenvalues.toArray()));
+```
+
+```text
+[4,9]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

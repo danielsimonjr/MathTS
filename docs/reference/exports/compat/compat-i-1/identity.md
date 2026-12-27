@@ -18,6 +18,14 @@ identity(m, n)
 identity([m, n])
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(identity(3));
+```
+
 ## Registered argument types
 
 ```text

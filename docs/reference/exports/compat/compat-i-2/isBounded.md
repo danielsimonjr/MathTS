@@ -16,6 +16,18 @@ import { isBounded } from '@danielsimonjr/mathts-compat';
 isBounded(x)
 ```
 
+## Examples
+
+Test an unbounded value.
+
+```ts
+console.log(isBounded(Infinity));
+```
+
+```text
+false
+```
+
 ## Registered argument types
 
 ```text

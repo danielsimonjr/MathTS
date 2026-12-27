@@ -16,6 +16,25 @@ import { Matrix } from '@danielsimonjr/mathts-compat';
 new Matrix()
 ```
 
+## Details
+
+```text
+Matrix: typeof compatMatrixConstructors.Matrix
+```
+
+## Examples
+
+Check a concrete matrix against its base class.
+
+```ts
+import { DenseMatrix } from '@danielsimonjr/mathts-compat';
+console.log(new DenseMatrix([[1]]) instanceof Matrix);
+```
+
+```text
+true
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

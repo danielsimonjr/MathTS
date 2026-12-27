@@ -16,6 +16,28 @@ import { minPrecision } from '@danielsimonjr/mathts-core';
 minPrecision  // 1
 ```
 
+## Examples
+
+Check the lower precision bound for single-digit calculations.
+
+```ts
+console.log(1 >= minPrecision);
+```
+
+```text
+true
+```
+
+## Other imports
+
+```ts
+import { minPrecision } from '@danielsimonjr/mathts-functions';
+```
+
+```ts
+import { minPrecision } from '@danielsimonjr/mathts-numbers';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -16,6 +16,27 @@ import { bitNot } from '@danielsimonjr/mathts-parallel';
 bitNot(a: Int32Array, options?: ChunkOptions): Int32Array
 ```
 
+## Details
+
+The operation returns a fresh Int32Array and runs in the calling thread.
+
+## Examples
+
+Apply the JavaScript ~ operator element by element.
+
+```ts
+const result = bitNot(new Int32Array([6, 5]));
+console.log(result.join(', '));
+```
+
+```text
+-7, -6
+```
+
+## See also
+
+[`bitAnd`](bitAnd.md), [`bitOr`](bitOr.md), [`bitXor`](bitXor.md)
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

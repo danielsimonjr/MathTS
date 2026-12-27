@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include replacer in a custom math ins
 import { replacerDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(replacerDependencies);
+```
+
 ## Bundle contents
 
 `createReplacer`
 
-See the reference for [`replacer`](replacer.md).
+## See also
+
+[`replacer`](replacer.md)
 
 ## Reference
 

@@ -16,6 +16,18 @@ import { larger } from '@danielsimonjr/mathts-compat';
 larger(x, y)
 ```
 
+## Examples
+
+Compare the absolute sizes of two measurements.
+
+```ts
+console.log(larger(Math.abs(-4), Math.abs(3)));
+```
+
+```text
+true
+```
+
 ## Registered argument types
 
 ```text

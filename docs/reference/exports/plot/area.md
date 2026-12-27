@@ -16,6 +16,19 @@ import { area } from '@danielsimonjr/mathts-plot';
 area(x: Layer2D['x'], y: Layer2D['y'], opts?: PlotOptions): string
 ```
 
+## Examples
+
+Render a filled profile as an SVG graphic.
+
+```ts
+const svg = area([0, 1, 2], [0, 3, 0]);
+console.log(svg.includes('<svg'));
+```
+
+```text
+true
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

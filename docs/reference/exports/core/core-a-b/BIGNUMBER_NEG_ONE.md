@@ -10,6 +10,30 @@ The exact value −1 represented as a BigNumber for use in arithmetic.
 import { BIGNUMBER_NEG_ONE } from '@danielsimonjr/mathts-core';
 ```
 
+## Details
+
+```text
+BIGNUMBER_NEG_ONE: BigNumber
+```
+
+## Examples
+
+Write this constant as a string without coercing it to a JavaScript number.
+
+```ts
+console.log(BIGNUMBER_NEG_ONE.toString());
+```
+
+```text
+-1
+```
+
+## Other imports
+
+```ts
+import { BIGNUMBER_NEG_ONE } from '@danielsimonjr/mathts-numbers';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

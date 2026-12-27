@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include filter in a custom math insta
 import { filterDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(filterDependencies);
+```
+
 ## Bundle contents
 
 `createFilter`, `typedDependencies`
 
-See the reference for [`filter`](filter.md).
+## See also
+
+[`filter`](filter.md)
 
 ## Reference
 

@@ -16,6 +16,32 @@ import { SurfaceFitObject } from '@danielsimonjr/mathts-functions';
 new SurfaceFitObject(type: FitType, coefficients: SplineVectorInput, problem: SplineVectorInput = [], statistics: FitStatistics | null = null)
 ```
 
+## Examples
+
+Evaluate the plane z = 1 + 2x + 3y.
+
+```ts
+import { fittype } from '@danielsimonjr/mathts-functions';
+const plane = new SurfaceFitObject(fittype('poly11'), [1, 2, 3]);
+console.log(plane.evaluate(1, 2));
+```
+
+```text
+9
+```
+
+## Public members
+
+```text
+// Values of the surface at the points `(x[i], y[i])`.
+evaluate(x: number, y: number): number
+evaluate(x: SplineVectorInput, y: SplineVectorInput): number[]
+// Partial derivatives (MATLAB `differentiate`), exact for polynomial surfaces and five-point differences for other models.
+differentiate(x: SplineVectorInput, y: SplineVectorInput): Record<'fx' | 'fy' | 'fxx' | 'fxy' | 'fyy', number[]>
+// Integral of the surface over a rectangle (MATLAB `quad2d` of an `sfit`).
+integrate(xRange: readonly [ number, number ], yRange: readonly [ number, number ]): number
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

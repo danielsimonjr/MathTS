@@ -16,6 +16,20 @@ import { splitUnit } from '@danielsimonjr/mathts-compat';
 splitUnit(unit: Unit, parts: Unit[])
 ```
 
+## Examples
+
+Separate a duration into hours and minutes.
+
+```ts
+import { unit } from '@danielsimonjr/mathts-compat';
+
+console.log(String(splitUnit(unit(90, 'min'), ['h', 'min'])));
+```
+
+```text
+1 h,30 min
+```
+
 ## Registered argument types
 
 ```text

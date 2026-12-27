@@ -16,6 +16,40 @@ import { ParseError } from '@danielsimonjr/mathts-core';
 new ParseError(message: string, options?: ParseErrorOptions)
 ```
 
+## Examples
+
+Read the error code so a caller can handle this condition independently of the message.
+
+```ts
+const error = new ParseError('Expected a closing parenthesis.');
+console.log(error.code);
+```
+
+```text
+PARSE_ERROR
+```
+
+## Public members
+
+```text
+// The zero-based offset of the problem, when known.
+readonly offset: number | undefined
+// The 1-based character position (`offset + 1`), when known.
+readonly char: number | undefined
+// The 1-based line of the problem, when `offset` and `expression` are known.
+readonly line: number | undefined
+// The 1-based column of the problem, when `offset` and `expression` are known.
+readonly column: number | undefined
+// The source text, when given.
+readonly expression: string | undefined
+// The machine-readable code: `PARSE_ERROR`.
+get code(): ErrorCode
+// Brand of the MathTS error framework.
+get isMathError(): true
+// Wrap a `SyntaxError` of a parser in a ParseError. A message that ends in ` (char N)`, the form of the mathjs parser, gives the position. The original error becomes the `cause`.
+static from(error: SyntaxError, expression?: string): ParseError
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

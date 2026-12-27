@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include count in a custom math instan
 import { countDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use count in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(countDependencies);
+console.log(math.count('hello world'));
+```
+
 ## Bundle contents
 
 `createCount`, [`prodDependencies`](../compat-p-2/prodDependencies.md), [`sizeDependencies`](../compat-s-3/sizeDependencies.md), `typedDependencies`
 
-See the reference for [`count`](count.md).
+## See also
+
+[`count`](count.md)
 
 ## Reference
 

@@ -1092,10 +1092,6 @@
         "statistics/src/likelihood-estimation"
       ]
     },
-    "linalg": {
-      "reason": "The linalg export pages use the same name as the workspace.",
-      "paths": ["linalg", "docs/reference/exports/linalg"]
-    },
     "linear-algebra": {
       "reason": "Matrix owns the boxed factories, functions tests verify the public wrappers and compat implements the mathjs adapters.",
       "paths": [
@@ -1281,10 +1277,6 @@
         "expression/tests/node"
       ]
     },
-    "numbers": {
-      "reason": "The numbers export pages use the same name as the workspace.",
-      "paths": ["numbers", "docs/reference/exports/numbers"]
-    },
     "numbertheory": {
       "reason": "Number-theory reference pages share the category name with the functions source and tests (#3020 wave 4).",
       "paths": [
@@ -1443,10 +1435,6 @@
         "core/tests/parity",
         "functions/tests/parity"
       ]
-    },
-    "parser": {
-      "reason": "The parser export pages use the same name as the workspace.",
-      "paths": ["parser", "docs/reference/exports/parser"]
     },
     "pde": {
       "reason": "functions/src/pde holds the PDE model, finite-element and component implementations, functions/tests/pde their tests, and docs/reference/exports/functions/pde the per-function reference pages (#3020 wave 4).",
@@ -2071,13 +2059,12 @@
       ]
     },
     "units": {
-      "reason": "The public units facade exports core Unit and embedded help mirrors its domain, and compat's mathjs Unit adapters (parse, conversion, generated unit names and physical constants) group under the same domain name; compat/tests/units mirrors compat/src/units and holds its tests. The units export pages use the workspace name.",
+      "reason": "The public units facade exports core Unit and embedded help mirrors its domain, and compat's mathjs Unit adapters (parse, conversion, generated unit names and physical constants) group under the same domain name; compat/tests/units mirrors compat/src/units and holds its tests.",
       "paths": [
         "compat/src/units",
         "compat/tests/units",
         "expression/src/embeddedDocs/function/units",
-        "units",
-        "docs/reference/exports/units"
+        "units"
       ]
     },
     "v": {

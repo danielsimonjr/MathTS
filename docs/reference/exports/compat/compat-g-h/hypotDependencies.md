@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include hypot in a custom math instan
 import { hypotDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use hypot in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(hypotDependencies);
+console.log(math.hypot(3, 4));
+```
+
 ## Bundle contents
 
-[`absDependencies`](../compat-a-1/absDependencies.md), [`addScalarDependencies`](../compat-a-1/addScalarDependencies.md), `createHypot`, [`divideScalarDependencies`](../compat-d-1/divideScalarDependencies.md), [`isPositiveDependencies`](../compat-i-4/isPositiveDependencies.md), [`multiplyScalarDependencies`](../compat-m-3/multiplyScalarDependencies.md), [`smallerDependencies`](../compat-s-3/smallerDependencies.md), [`sqrtDependencies`](../compat-s-3/sqrtDependencies.md), `typedDependencies`
+[`absDependencies`](../compat-a-1/absDependencies.md), [`addScalarDependencies`](../compat-a-1/addScalarDependencies.md), `createHypot`, [`divideScalarDependencies`](../compat-d-1/divideScalarDependencies.md), [`isPositiveDependencies`](../compat-i-3/isPositiveDependencies.md), [`multiplyScalarDependencies`](../compat-m-3/multiplyScalarDependencies.md), [`smallerDependencies`](../compat-s-3/smallerDependencies.md), [`sqrtDependencies`](../compat-s-3/sqrtDependencies.md), `typedDependencies`
 
-See the reference for [`hypot`](hypot.md).
+## See also
+
+[`hypot`](hypot.md)
 
 ## Reference
 

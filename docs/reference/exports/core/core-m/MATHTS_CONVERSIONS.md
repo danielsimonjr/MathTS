@@ -10,6 +10,24 @@ The conversion rules that let typed functions accept arguments of compatible typ
 import { MATHTS_CONVERSIONS } from '@danielsimonjr/mathts-core';
 ```
 
+## Details
+
+```text
+MATHTS_CONVERSIONS: ConversionDef[]
+```
+
+## Examples
+
+Find the registered conversion from a string to a number.
+
+```ts
+console.log(MATHTS_CONVERSIONS.some((c) => c.from === 'string' && c.to === 'number'));
+```
+
+```text
+true
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

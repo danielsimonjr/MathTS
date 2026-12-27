@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include rotate in a custom math insta
 import { rotateDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(rotateDependencies);
+```
+
 ## Bundle contents
 
 `createRotate`, [`multiplyDependencies`](../compat-m-2/multiplyDependencies.md), [`rotationMatrixDependencies`](rotationMatrixDependencies.md), `typedDependencies`
 
-See the reference for [`rotate`](rotate.md).
+## See also
+
+[`rotate`](rotate.md)
 
 ## Reference
 

@@ -16,6 +16,18 @@ import { rightArithShift } from '@danielsimonjr/mathts-compat';
 rightArithShift(x, y)
 ```
 
+## Examples
+
+Shift a negative integer right while preserving its sign.
+
+```ts
+console.log(rightArithShift(-8, 1));
+```
+
+```text
+-4
+```
+
 ## Registered argument types
 
 ```text

@@ -10,6 +10,30 @@ Symbolic domain of integers strictly less than zero.
 import { NegativeIntegers } from '@danielsimonjr/mathts-functions';
 ```
 
+## Details
+
+```text
+NegativeIntegers: AssumptionDomain
+```
+
+## Examples
+
+Test whether the value belongs to this domain.
+
+```ts
+console.log(NegativeIntegers.contains(-2));
+```
+
+```text
+true
+```
+
+## Other imports
+
+```ts
+import { NegativeIntegers } from '@danielsimonjr/mathts-cas';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

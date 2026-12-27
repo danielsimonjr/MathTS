@@ -16,6 +16,34 @@ import { BootstrapMethod } from '@danielsimonjr/mathts-statistics';
 new BootstrapMethod(opts?: BootstrapMethodConfig)
 ```
 
+## Examples
+
+Configure a repeatable percentile bootstrap.
+
+```ts
+const method = new BootstrapMethod({ nResamples: 2000, seed: 42, method: 'percentile' });
+console.log(method.method, method.nResamples);
+```
+
+```text
+percentile 2000
+```
+
+## Public members
+
+```text
+readonly nResamples: number
+readonly batch: number | undefined
+readonly method: BootstrapIntervalType
+readonly seed: number | undefined
+```
+
+## Other imports
+
+```ts
+import { BootstrapMethod } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -16,6 +16,25 @@ import { ScalarEvalError } from '@danielsimonjr/mathts-functions';
 new ScalarEvalError(message: string)
 ```
 
+## Examples
+
+Evaluate a variable with no binding.
+
+```ts
+import { evaluateScalar, scalar } from '@danielsimonjr/mathts-functions';
+
+try {
+  evaluateScalar(scalar.symbol('x'));
+} catch (error) {
+  if (!(error instanceof ScalarEvalError)) throw error;
+  console.log('Missing variable binding');
+}
+```
+
+```text
+Missing variable binding
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

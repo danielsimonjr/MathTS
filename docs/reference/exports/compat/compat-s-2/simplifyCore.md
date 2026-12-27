@@ -16,6 +16,19 @@ import { simplifyCore } from '@danielsimonjr/mathts-compat';
 simplifyCore(node)
 ```
 
+## Examples
+
+Eliminate an additive identity.
+
+```ts
+import { parse } from '@danielsimonjr/mathts-compat';
+console.log(String(simplifyCore(parse('x + 0'))));
+```
+
+```text
+x
+```
+
 ## Registered argument types
 
 ```text

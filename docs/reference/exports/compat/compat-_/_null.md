@@ -16,6 +16,18 @@ import { _null } from '@danielsimonjr/mathts-compat';
 _null  // null
 ```
 
+## Examples
+
+Choose a fallback for the null literal.
+
+```ts
+console.log(_null ?? 'missing');
+```
+
+```text
+missing
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

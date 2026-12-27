@@ -16,6 +16,14 @@ import { combinationsWithRep } from '@danielsimonjr/mathts-compat';
 combinationsWithRep(n, k)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(combinationsWithRep(7, 5));
+```
+
 ## Registered argument types
 
 ```text

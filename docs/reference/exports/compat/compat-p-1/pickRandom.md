@@ -20,6 +20,14 @@ pickRandom(array, number, weights)
 pickRandom(array, weights, number)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(pickRandom([1, 3, 1, 6]));
+```
+
 ## Registered argument types
 
 ```text

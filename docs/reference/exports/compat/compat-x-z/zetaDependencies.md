@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include zeta in a custom math instanc
 import { zetaDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use zeta in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(zetaDependencies);
+console.log(math.zeta(0.2));
+```
+
 ## Bundle contents
 
-[`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`ComplexDependencies`](../compat-c-1/ComplexDependencies.md), [`addDependencies`](../compat-a-1/addDependencies.md), `createZeta`, [`divideDependencies`](../compat-d-1/divideDependencies.md), [`equalDependencies`](../compat-e-1/equalDependencies.md), [`factorialDependencies`](../compat-f-1/factorialDependencies.md), [`gammaDependencies`](../compat-g-h/gammaDependencies.md), [`isBoundedDependencies`](../compat-i-2/isBoundedDependencies.md), [`isNegativeDependencies`](../compat-i-3/isNegativeDependencies.md), [`multiplyDependencies`](../compat-m-2/multiplyDependencies.md), [`piDependencies`](../compat-p-1/piDependencies-2.md), [`powDependencies`](../compat-p-2/powDependencies.md), [`sinDependencies`](../compat-s-3/sinDependencies.md), [`smallerEqDependencies`](../compat-s-3/smallerEqDependencies.md), [`subtractDependencies`](../compat-s-4/subtractDependencies.md), `typedDependencies`
+[`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`ComplexDependencies`](../compat-c-1/ComplexDependencies.md), [`addDependencies`](../compat-a-1/addDependencies.md), `createZeta`, [`divideDependencies`](../compat-d-1/divideDependencies.md), [`equalDependencies`](../compat-e-1/equalDependencies.md), [`factorialDependencies`](../compat-f-1/factorialDependencies.md), [`gammaDependencies`](../compat-g-h/gammaDependencies.md), [`isBoundedDependencies`](../compat-i-2/isBoundedDependencies.md), [`isNegativeDependencies`](../compat-i-2/isNegativeDependencies.md), [`multiplyDependencies`](../compat-m-2/multiplyDependencies.md), [`piDependencies`](../compat-p-1/piDependencies-2.md), [`powDependencies`](../compat-p-2/powDependencies.md), [`sinDependencies`](../compat-s-3/sinDependencies.md), [`smallerEqDependencies`](../compat-s-3/smallerEqDependencies.md), [`subtractDependencies`](../compat-s-4/subtractDependencies.md), `typedDependencies`
 
-See the reference for [`zeta`](zeta.md).
+## See also
+
+[`zeta`](zeta.md)
 
 ## Reference
 

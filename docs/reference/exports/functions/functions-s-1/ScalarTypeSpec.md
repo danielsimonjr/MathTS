@@ -16,6 +16,35 @@ import { ScalarTypeSpec } from '@danielsimonjr/mathts-functions';
 new ScalarTypeSpec(definition: ScalarTypeDefinition<T>)
 ```
 
+## Examples
+
+Define addition modulo seven and apply the registered operator.
+
+```ts
+const mod7 = new ScalarTypeSpec({
+  name: 'mod7',
+  fromNumber: (x) => ((x % 7) + 7) % 7,
+  operators: { '+': (a, b) => (a + b) % 7 },
+  loss: (a, b) => (a === b ? 0 : 1),
+  sample: (rng) => rng.nextInt(7),
+  mutate: (x, rng) => (x + 1 + rng.nextInt(6)) % 7,
+});
+console.log(mod7.operator('+')(5, 4));
+```
+
+```text
+2
+```
+
+## Public members
+
+```text
+readonly definition: ScalarTypeDefinition<T>
+get name(): string
+// The implementation of `op`.
+operator(op: string): (...args: T[]) => T
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

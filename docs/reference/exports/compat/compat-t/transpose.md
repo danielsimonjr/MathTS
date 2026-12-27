@@ -16,6 +16,18 @@ import { transpose } from '@danielsimonjr/mathts-compat';
 transpose(x)
 ```
 
+## Examples
+
+Turn a row vector into a column.
+
+```ts
+console.log(JSON.stringify(transpose([[1, 2, 3]])));
+```
+
+```text
+[[1],[2],[3]]
+```
+
 ## Registered argument types
 
 ```text

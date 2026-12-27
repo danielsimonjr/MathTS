@@ -16,6 +16,18 @@ import { anynan } from '@danielsimonjr/mathts-tensor';
 anynan(x: Tensor | DenseMatrix | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): boolean
 ```
 
+## Examples
+
+Find a missing numerical observation.
+
+```ts
+console.log(anynan([1, NaN, 3]));
+```
+
+```text
+true
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -16,6 +16,50 @@ import { Voronoi } from '@danielsimonjr/mathts-geometry';
 new Voronoi(pointsInput: NativeMatrixInput<number[][]>)
 ```
 
+## Examples
+
+Find the unique point equidistant from the three sites of a triangle.
+
+```ts
+const diagram = new Voronoi([
+  [0, 0],
+  [2, 0],
+  [0, 2],
+]);
+console.log(diagram.vertices[0].join(', '));
+```
+
+```text
+1, 1
+```
+
+## Public members
+
+```text
+// Spatial dimension `d >= 2`.
+readonly ndim: number
+// Input generator points (`n x d`).
+readonly points: number[][]
+// Finite Voronoi vertices (circumcenters of Delaunay simplices).
+readonly vertices: number[][]
+// Pairs of input point indices between which each Voronoi ridge lies.
+readonly ridge_points: [ number, number ][]
+// Indices of Voronoi vertices forming each ridge (`-1` indicates infinity).
+readonly ridge_vertices: number[][]
+// List of Voronoi regions; each entry lists Voronoi vertex indices (`-1` = infinity).
+readonly regions: number[][]
+// Index into regions for each input point (`point_region[i]`).
+readonly point_region: number[]
+// Number of input points.
+get npoints(): number
+```
+
+## Other imports
+
+```ts
+import { Voronoi } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include lgamma in a custom math insta
 import { lgammaDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use lgamma in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(lgammaDependencies);
+console.log(math.lgamma(4));
+```
+
 ## Bundle contents
 
 [`ComplexDependencies`](../compat-c-1/ComplexDependencies.md), `createLgamma`, `typedDependencies`
 
-See the reference for [`lgamma`](lgamma.md).
+## See also
+
+[`lgamma`](lgamma.md)
 
 ## Reference
 

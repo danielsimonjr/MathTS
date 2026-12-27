@@ -16,6 +16,51 @@ import { ClassifierFunction } from '@danielsimonjr/mathts-statistics';
 new ClassifierFunction(model: InternalClassifierModel)
 ```
 
+## Examples
+
+Fit a nearest-neighbor classifier and predict the class of a new point.
+
+```ts
+import { trainClassifier } from '@danielsimonjr/mathts-statistics';
+
+const model = trainClassifier([[0], [1], [4], [5]], ['A', 'A', 'B', 'B'], {
+  method: 'knn',
+  k: 1,
+});
+console.log(model instanceof ClassifierFunction, model.predict([3.8]));
+```
+
+```text
+true B
+```
+
+## Public members
+
+```text
+// Classifier family name.
+readonly method: ClassifierMethod
+// Distinct class labels in deterministic order.
+readonly classes: readonly string[]
+// Number of input features expected per observation.
+readonly featureCount: number
+// Return log posterior probabilities `ln P(Y = c | x)` for every class `c`.
+logProbabilities(x: readonly f64[]): Record<string, f64>
+// Return posterior probabilities `P(Y = c | x)` summing to 1 for every class `c`.
+probabilities(x: readonly f64[]): Record<string, f64>
+// Predict the maximum-a-posteriori class label for feature vector `x`.
+predict(x: readonly f64[]): string
+// Return the top `k` `(label, probability)` pairs sorted descending by posterior probability.
+topProbabilities(x: readonly f64[], k?: number): Array<{ label: string; probability: f64; }>
+// Evaluate classification accuracy on a labeled test set.
+accuracy(features: readonly (readonly f64[])[], labels: readonly (string | number)[]): f64
+```
+
+## Other imports
+
+```ts
+import { ClassifierFunction } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

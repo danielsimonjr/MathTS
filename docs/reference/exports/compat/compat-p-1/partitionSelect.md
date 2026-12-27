@@ -17,6 +17,14 @@ partitionSelect(x, k)
 partitionSelect(x, k, compare)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(partitionSelect([5, 10, 1], 2));
+```
+
 ## Registered argument types
 
 ```text

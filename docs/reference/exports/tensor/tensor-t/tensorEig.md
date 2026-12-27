@@ -16,6 +16,24 @@ import { tensorEig } from '@danielsimonjr/mathts-tensor';
 tensorEig(t: Tensor, rowAxes: ReadonlyArray<number>, opts?: TensorEigOpts): TensorEigResult
 ```
 
+## Examples
+
+Find the real eigenvalues of a diagonal matrix.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+const a = float64([
+  [4, 0],
+  [0, 9],
+]);
+console.log(JSON.stringify(tensorEig(a, [0]).eigenvalues.toArray()));
+```
+
+```text
+[4,9]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

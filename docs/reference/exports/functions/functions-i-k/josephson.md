@@ -10,6 +10,20 @@ Josephson constant in hertz per volt, relating the oscillation frequency of a Jo
 import { josephson } from '@danielsimonjr/mathts-functions';
 ```
 
+## Details
+
+```text
+josephson: CoreUnit
+```
+
+## Examples
+
+Express the quantity in SI base units.
+
+```ts
+console.log(josephson.toSI().toString());
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

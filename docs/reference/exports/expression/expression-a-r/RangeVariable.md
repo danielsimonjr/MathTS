@@ -16,6 +16,33 @@ import { RangeVariable } from '@danielsimonjr/mathts-expression';
 new RangeVariable(start: unknown, end: unknown, next: unknown, math: Record<string, unknown>)
 ```
 
+## Examples
+
+List an inclusive range with a step of two.
+
+```ts
+console.log(new RangeVariable(1, 7, 3, {}).values().join(', '));
+```
+
+```text
+1, 3, 5, 7
+```
+
+## Public members
+
+```text
+// How many values the range has.
+readonly length: number
+// The value at position `i`, counted from 0.
+at(i: number): unknown
+// All values, in order.
+values(): unknown[]
+// The text of the range: its first value, its second value and its last value.
+toString(): string
+// Arithmetic on the variable itself is an error: only its values take part in arithmetic.
+valueOf(): never
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

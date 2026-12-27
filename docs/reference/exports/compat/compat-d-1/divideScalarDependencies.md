@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include divideScalar in a custom math
 import { divideScalarDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(divideScalarDependencies);
+```
+
 ## Bundle contents
 
 `createDivideScalar`, [`numericDependencies`](../compat-n-2/numericDependencies.md), `typedDependencies`
 
-See the reference for [`divideScalar`](divideScalar.md).
+## See also
+
+[`divideScalar`](divideScalar.md)
 
 ## Reference
 

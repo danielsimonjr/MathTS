@@ -16,6 +16,14 @@ import { leafCount } from '@danielsimonjr/mathts-compat';
 leafCount(expr)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(leafCount('e^(i*pi)-1'));
+```
+
 ## Registered argument types
 
 ```text

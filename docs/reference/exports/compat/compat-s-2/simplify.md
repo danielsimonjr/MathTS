@@ -17,6 +17,14 @@ simplify(expr)
 simplify(expr, rules)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(simplify('3 + 2 / 4'));
+```
+
 ## Registered argument types
 
 ```text

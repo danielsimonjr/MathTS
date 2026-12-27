@@ -16,6 +16,73 @@ import { RigidTransform } from '@danielsimonjr/mathts-geometry';
 new RigidTransform(rotation: Rotation, translation?: readonly number[])
 ```
 
+## Examples
+
+Translate a point and recover it with the inverse transform.
+
+```ts
+const shift = RigidTransform.from_translation([10, 0, -1]);
+const moved = shift.apply([1, 2, 3]);
+console.log(moved.join(', '));
+console.log(shift.inv().apply(moved).join(', '));
+```
+
+```text
+11, 2, 2
+1, 2, 3
+```
+
+## Public members
+
+```text
+// Rotational component.
+readonly rotation: Rotation
+// Translation vector `[tx, ty, tz]`.
+readonly translation: Vec3
+// Identity rigid transformation.
+static identity(): RigidTransform
+// Constructs a RigidTransform from a 4x4 row-major homogeneous matrix.
+static from_matrix(matrix: readonly (readonly number[])[]): RigidTransform
+// Pure translation (SciPy `RigidTransform.from_translation`).
+static from_translation(translation: readonly number[]): RigidTransform
+// Pure rotation (SciPy `RigidTransform.from_rotation`).
+static from_rotation(rotation: Rotation): RigidTransform
+// Rotation followed by a translation (SciPy `RigidTransform.from_components`).
+static from_components(translation: readonly number[], rotation: Rotation): RigidTransform
+static from_exp_coords(coords: readonly number[]): RigidTransform
+// Transform from a dual quaternion `[real, dual]` (SciPy `RigidTransform.from_dual_quat`). Both halves are scalar-last unless `scalar_first` is set; the input is normalized.
+static from_dual_quat(dualQuat: readonly number[], options?: RotationQuatOptions): RigidTransform
+// Flattens transforms and lists of transforms into one list (SciPy `RigidTransform.concatenate`).
+static concatenate(transforms: RigidTransform | readonly (RigidTransform | readonly RigidTransform[])[]): RigidTransform[]
+// Mean of transforms (SciPy `RigidTransform.mean`): the chordal mean of the rotations and the weighted mean of the translations.
+static mean(transforms: readonly RigidTransform[], weights?: readonly number[]): RigidTransform
+// Translation and rotation (SciPy `RigidTransform.as_components`).
+as_components(): [ Vec3, Rotation ]
+as_exp_coords(): number[]
+as_dual_quat(options?: RotationQuatOptions): number[]
+// Composition with itself `n` times, for real `n` along the screw motion (SciPy `tf ** n`): `exp(n log(tf))`.
+pow(n: number): RigidTransform
+// Alias for compose matching SciPy `tf1 * tf2`.
+mul(other: RigidTransform): RigidTransform
+// Returns the 4x4 row-major homogeneous transformation matrix.
+as_matrix(): number[][]
+// Applies `x -> R x + t` (or its inverse `R^T (x - t)`) to a vector or point array.
+apply(vectors: readonly number[], options?: RotationApplyOptions): Vec3
+apply(vectors: readonly (readonly number[])[], options?: RotationApplyOptions): Vec3[]
+// Inverse rigid transform `(R^T, -R^T t)`.
+inv(): RigidTransform
+// Composes `this` after `other`: `(this ∘ other)(x) = this(other(x))`.
+compose(other: RigidTransform): RigidTransform
+// Determinant of the linear part (always `1` for proper rigid transforms).
+determinant(): number
+```
+
+## Other imports
+
+```ts
+import { RigidTransform } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

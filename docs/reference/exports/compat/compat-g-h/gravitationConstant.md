@@ -10,6 +10,18 @@ Newton’s constant of gravitation in m³/(kg·s²), which sets the strength of 
 import { gravitationConstant } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Express this quantity using SI base units.
+
+```ts
+console.log(gravitationConstant.toSI().toString());
+```
+
+```text
+6.6743e-11 m^3 / (kg s^2)
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -10,11 +10,31 @@ Pass this dependency bundle to create() to include qr in a custom math instance.
 import { qrDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use qr in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(qrDependencies);
+console.log(
+  math.qr([
+    [1, -1, 4],
+    [1, 4, -2],
+    [1, 4, 2],
+    [1, -1, 0],
+  ])
+);
+```
+
 ## Bundle contents
 
-[`addScalarDependencies`](../compat-a-1/addScalarDependencies.md), [`complexDependencies`](../compat-c-2/complexDependencies-2.md), [`conjDependencies`](../compat-c-3/conjDependencies.md), `createQr`, [`divideScalarDependencies`](../compat-d-1/divideScalarDependencies.md), [`identityDependencies`](../compat-i-1/identityDependencies.md), [`isZeroDependencies`](../compat-i-4/isZeroDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`multiplyScalarDependencies`](../compat-m-3/multiplyScalarDependencies.md), [`signDependencies`](../compat-s-2/signDependencies.md), [`sqrtDependencies`](../compat-s-3/sqrtDependencies.md), [`subtractScalarDependencies`](../compat-s-4/subtractScalarDependencies.md), `typedDependencies`, [`unaryMinusDependencies`](../compat-u-w/unaryMinusDependencies.md), [`zerosDependencies`](../compat-x-z/zerosDependencies.md)
+[`addScalarDependencies`](../compat-a-1/addScalarDependencies.md), [`complexDependencies`](../compat-c-2/complexDependencies-2.md), [`conjDependencies`](../compat-c-2/conjDependencies.md), `createQr`, [`divideScalarDependencies`](../compat-d-1/divideScalarDependencies.md), [`identityDependencies`](../compat-i-1/identityDependencies.md), [`isZeroDependencies`](../compat-i-3/isZeroDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`multiplyScalarDependencies`](../compat-m-3/multiplyScalarDependencies.md), [`signDependencies`](../compat-s-2/signDependencies.md), [`sqrtDependencies`](../compat-s-3/sqrtDependencies.md), [`subtractScalarDependencies`](../compat-s-4/subtractScalarDependencies.md), `typedDependencies`, [`unaryMinusDependencies`](../compat-u-w/unaryMinusDependencies.md), [`zerosDependencies`](../compat-x-z/zerosDependencies.md)
 
-See the reference for [`qr`](qr.md).
+## See also
+
+[`qr`](qr.md)
 
 ## Reference
 

@@ -16,6 +16,19 @@ import { logfit } from '@danielsimonjr/mathts-wasm';
 logfit(xs: Float64Array, ys: Float64Array): Float64Array
 ```
 
+## Examples
+
+Fit a + b log(x) to samples of 2 + log(x).
+
+```ts
+const result = logfit(Float64Array.of(1, Math.E, Math.E ** 2), Float64Array.of(2, 3, 4));
+console.log(Array.from(result, (x) => x.toFixed(3)).join(', '));
+```
+
+```text
+1.000, 2.000
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

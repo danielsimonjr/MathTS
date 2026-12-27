@@ -16,6 +16,18 @@ import { LOG2E } from '@danielsimonjr/mathts-compat';
 LOG2E  // 1.4426950408889634
 ```
 
+## Examples
+
+Express the natural logarithm of seven in base two.
+
+```ts
+console.log((Math.log(7) * LOG2E).toFixed(4));
+```
+
+```text
+2.8074
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

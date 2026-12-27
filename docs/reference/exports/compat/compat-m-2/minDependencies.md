@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include min in a custom math instance
 import { minDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use min in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(minDependencies);
+console.log(math.min(2, 3, 4, 1));
+```
+
 ## Bundle contents
 
-`createMin`, [`isNaNDependencies`](../compat-i-3/isNaNDependencies.md), [`numericDependencies`](../compat-n-2/numericDependencies.md), [`smallerDependencies`](../compat-s-3/smallerDependencies.md), `typedDependencies`
+`createMin`, [`isNaNDependencies`](../compat-i-2/isNaNDependencies.md), [`numericDependencies`](../compat-n-2/numericDependencies.md), [`smallerDependencies`](../compat-s-3/smallerDependencies.md), `typedDependencies`
 
-See the reference for [`min`](min.md).
+## See also
+
+[`min`](min.md)
 
 ## Reference
 

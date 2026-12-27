@@ -16,6 +16,20 @@ import { compatFractionToCoreFraction } from '@danielsimonjr/mathts-compat';
 compatFractionToCoreFraction(v: CompatFractionValue): Fraction
 ```
 
+## Examples
+
+Convert a compatibility fraction to a core fraction.
+
+```ts
+import { Fraction } from '@danielsimonjr/mathts-compat';
+const value = compatFractionToCoreFraction(new Fraction(3, 4));
+console.log(value.toString());
+```
+
+```text
+0.75
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

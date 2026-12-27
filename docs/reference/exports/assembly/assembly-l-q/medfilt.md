@@ -16,6 +16,19 @@ import { medfilt } from '@danielsimonjr/mathts-wasm';
 medfilt(x: Float64Array, n: number): Float64Array
 ```
 
+## Examples
+
+Remove an isolated spike with a three-point median filter.
+
+```ts
+const result = medfilt(Float64Array.of(0, 0, 9, 0, 0), 3);
+console.log(result.join(', '));
+```
+
+```text
+0, 0, 0, 0, 0
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

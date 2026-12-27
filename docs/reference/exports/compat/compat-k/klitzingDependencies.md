@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include klitzing in a custom math ins
 import { klitzingDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(klitzingDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`UnitDependencies`](../compat-u-w/UnitDependencies.md), `createKlitzing`
 
-See the reference for [`klitzing`](klitzing.md).
+## See also
+
+[`klitzing`](klitzing.md)
 
 ## Reference
 

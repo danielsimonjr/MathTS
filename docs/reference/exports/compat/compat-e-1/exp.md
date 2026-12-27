@@ -16,6 +16,14 @@ import { exp } from '@danielsimonjr/mathts-compat';
 exp(x)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(exp(1.3));
+```
+
 ## Registered argument types
 
 ```text

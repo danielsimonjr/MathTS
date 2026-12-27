@@ -16,6 +16,14 @@ import { cot } from '@danielsimonjr/mathts-compat';
 cot(x)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(cot(2));
+```
+
 ## Registered argument types
 
 ```text

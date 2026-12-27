@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include squeeze in a custom math inst
 import { squeezeDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(squeezeDependencies);
+```
+
 ## Bundle contents
 
 `createSqueeze`, `typedDependencies`
 
-See the reference for [`squeeze`](squeeze.md).
+## See also
+
+[`squeeze`](squeeze.md)
 
 ## Reference
 

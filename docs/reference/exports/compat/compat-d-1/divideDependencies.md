@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include divide in a custom math insta
 import { divideDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(divideDependencies);
+```
+
 ## Bundle contents
 
 [`DenseMatrixDependencies`](DenseMatrixDependencies.md), `createDivide`, [`divideScalarDependencies`](divideScalarDependencies.md), [`invDependencies`](../compat-i-1/invDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`multiplyDependencies`](../compat-m-2/multiplyDependencies.md), `typedDependencies`
 
-See the reference for [`divide`](divide.md).
+## See also
+
+[`divide`](divide.md)
 
 ## Reference
 

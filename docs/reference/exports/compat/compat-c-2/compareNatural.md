@@ -16,6 +16,14 @@ import { compareNatural } from '@danielsimonjr/mathts-compat';
 compareNatural(x, y)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(compareNatural(2, 3));
+```
+
 ## Registered argument types
 
 ```text

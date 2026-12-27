@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include numeric in a custom math inst
 import { numericDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use numeric in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(numericDependencies);
+console.log(math.numeric('4'));
+```
+
 ## Bundle contents
 
 [`bignumberDependencies`](../compat-b-1/bignumberDependencies-2.md), `createNumeric`, [`fractionDependencies`](../compat-f-2/fractionDependencies-2.md), [`numberDependencies`](../compat-n-1/numberDependencies.md)
 
-See the reference for [`numeric`](../compat-n-1/numeric.md).
+## See also
+
+[`numeric`](../compat-n-1/numeric.md)
 
 ## Reference
 

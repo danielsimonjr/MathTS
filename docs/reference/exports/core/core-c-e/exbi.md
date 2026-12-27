@@ -16,6 +16,28 @@ import { exbi } from '@danielsimonjr/mathts-core';
 exbi  // 1152921504606847000
 ```
 
+## Examples
+
+Convert two exbibytes to an exact number of bytes.
+
+```ts
+console.log((2n * BigInt(exbi)).toString());
+```
+
+```text
+2305843009213693952
+```
+
+## Other imports
+
+```ts
+import { exbi } from '@danielsimonjr/mathts-functions';
+```
+
+```ts
+import { exbi } from '@danielsimonjr/mathts-units';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

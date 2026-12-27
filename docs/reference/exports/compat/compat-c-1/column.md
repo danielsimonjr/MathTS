@@ -16,6 +16,28 @@ import { column } from '@danielsimonjr/mathts-compat';
 column(x, index)
 ```
 
+## Examples
+
+Extract the second column by its zero-based index.
+
+```ts
+console.log(
+  JSON.stringify(
+    column(
+      [
+        [1, 2],
+        [3, 4],
+      ],
+      1
+    )
+  )
+);
+```
+
+```text
+[[2],[4]]
+```
+
 ## Registered argument types
 
 ```text

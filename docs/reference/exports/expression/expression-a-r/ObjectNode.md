@@ -16,6 +16,27 @@ import { ObjectNode } from '@danielsimonjr/mathts-expression';
 new ObjectNode(properties?: Record<string, MathNode>)
 ```
 
+## Details
+
+```text
+ObjectNode: ReturnType<typeof createObjectNode>
+```
+
+## Examples
+
+Represent a named coordinate as an object expression.
+
+```ts
+import { ConstantNode } from '@danielsimonjr/mathts-expression';
+
+const node = new ObjectNode({ x: new ConstantNode(3) });
+console.log(node.toString());
+```
+
+```text
+{"x": 3}
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

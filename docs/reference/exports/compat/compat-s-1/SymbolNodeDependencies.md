@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include SymbolNode in a custom math i
 import { SymbolNodeDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(SymbolNodeDependencies);
+```
+
 ## Bundle contents
 
 [`NodeDependencies`](../compat-n-1/NodeDependencies.md), [`UnitDependencies`](../compat-u-w/UnitDependencies.md), `createSymbolNode`
 
-See the reference for [`SymbolNode`](SymbolNode.md).
+## See also
+
+[`SymbolNode`](SymbolNode.md)
 
 ## Reference
 

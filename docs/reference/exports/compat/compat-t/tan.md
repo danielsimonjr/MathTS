@@ -16,6 +16,14 @@ import { tan } from '@danielsimonjr/mathts-compat';
 tan(x)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(tan(0.5));
+```
+
 ## Registered argument types
 
 ```text

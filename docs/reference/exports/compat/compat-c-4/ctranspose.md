@@ -16,6 +16,20 @@ import { ctranspose } from '@danielsimonjr/mathts-compat';
 ctranspose(x)
 ```
 
+## Examples
+
+Conjugate and transpose a one-element matrix.
+
+```ts
+import { complex } from '@danielsimonjr/mathts-compat';
+
+console.log(String(ctranspose([[complex(2, 3)]])));
+```
+
+```text
+2 - 3i
+```
+
 ## Registered argument types
 
 ```text

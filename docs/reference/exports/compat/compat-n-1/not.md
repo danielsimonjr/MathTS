@@ -16,6 +16,18 @@ import { not } from '@danielsimonjr/mathts-compat';
 not(x)
 ```
 
+## Examples
+
+Negate a failed comparison.
+
+```ts
+console.log(not(2 > 3));
+```
+
+```text
+true
+```
+
 ## Registered argument types
 
 ```text

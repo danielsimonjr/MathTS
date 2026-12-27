@@ -16,6 +16,28 @@ import { exa } from '@danielsimonjr/mathts-core';
 exa  // 1000000000000000000
 ```
 
+## Examples
+
+Convert three exametres to metres.
+
+```ts
+console.log((3 * exa).toExponential(1));
+```
+
+```text
+3.0e+18
+```
+
+## Other imports
+
+```ts
+import { exa } from '@danielsimonjr/mathts-functions';
+```
+
+```ts
+import { exa } from '@danielsimonjr/mathts-units';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include LN10 in a custom math instanc
 import { LN10Dependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(LN10Dependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), `createLN10`
 
-See the reference for [`LN10`](LN10.md).
+## See also
+
+[`LN10`](LN10.md)
 
 ## Reference
 

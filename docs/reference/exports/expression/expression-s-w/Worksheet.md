@@ -16,6 +16,37 @@ import { Worksheet } from '@danielsimonjr/mathts-expression';
 new Worksheet(options?: WorksheetOptions)
 ```
 
+## Examples
+
+Set a radius and evaluate a formula in the worksheet scope.
+
+```ts
+const sheet = new Worksheet();
+sheet.set('radius', 3);
+console.log(sheet.evaluate('radius^2'));
+```
+
+```text
+9
+```
+
+## Public members
+
+```text
+// The value of a name, or `undefined`. A range variable gives the list of its values.
+get(name: string): unknown
+// Define a name from the host.
+set(name: string, value: unknown): void
+// The names that have a value, without the system variables.
+names(): string[]
+// Go back to the state before the first region: the system variables and the option `variables`.
+clear(): void
+// Run every region of a worksheet, in order, after its global definitions. An error stays in its region: the regions that do not depend on it still run.
+run(text: string): WorksheetReport
+// Run a worksheet and return the value of its last region.
+evaluate(text: string): unknown
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

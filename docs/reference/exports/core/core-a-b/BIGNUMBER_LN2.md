@@ -10,6 +10,30 @@ The natural logarithm of 2 as a BigNumber calculated to 100 decimal digits.
 import { BIGNUMBER_LN2 } from '@danielsimonjr/mathts-core';
 ```
 
+## Details
+
+```text
+BIGNUMBER_LN2: BigNumber
+```
+
+## Examples
+
+Round the high-precision value to eight decimal places.
+
+```ts
+console.log(BIGNUMBER_LN2.toFixed(8));
+```
+
+```text
+0.69314718
+```
+
+## Other imports
+
+```ts
+import { BIGNUMBER_LN2 } from '@danielsimonjr/mathts-numbers';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

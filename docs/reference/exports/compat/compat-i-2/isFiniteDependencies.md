@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include isFinite in a custom math ins
 import { isFiniteDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(isFiniteDependencies);
+```
+
 ## Bundle contents
 
 `createIsFinite`, [`isBoundedDependencies`](isBoundedDependencies.md), [`mapDependencies`](../compat-m-1/mapDependencies.md), `typedDependencies`
 
-See the reference for [`isFinite`](isFinite.md).
+## See also
+
+[`isFinite`](isFinite.md)
 
 ## Reference
 

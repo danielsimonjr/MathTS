@@ -10,6 +10,30 @@ The dimension vector for a pure number, with every base exponent set to zero.
 import { DIMENSIONLESS } from '@danielsimonjr/mathts-core';
 ```
 
+## Details
+
+```text
+DIMENSIONLESS: Dimensions
+```
+
+## Examples
+
+Verify that all dimension exponents are zero.
+
+```ts
+console.log(Object.values(DIMENSIONLESS).every((n) => n === 0));
+```
+
+```text
+true
+```
+
+## Other imports
+
+```ts
+import { DIMENSIONLESS } from '@danielsimonjr/mathts-units';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

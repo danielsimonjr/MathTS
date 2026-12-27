@@ -16,6 +16,25 @@ import { symmetrizedReplacePart } from '@danielsimonjr/mathts-tensor';
 symmetrizedReplacePart(tensor: Tensor, rules: SymmetrizedReplaceRule | ReadonlyArray<SymmetrizedReplaceRule>, sym?: TensorSymmetrySpec): Tensor
 ```
 
+## Examples
+
+Set one entry and read its mirror across the diagonal.
+
+```ts
+import { float64, symmetric } from '@danielsimonjr/mathts-tensor';
+
+const symmetry = symmetric([0, 1]);
+const a = float64([
+  [4, 0],
+  [0, 9],
+]);
+console.log(symmetrizedReplacePart(a, { index: [0, 1], value: 3 }, symmetry).get(1, 0));
+```
+
+```text
+3
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

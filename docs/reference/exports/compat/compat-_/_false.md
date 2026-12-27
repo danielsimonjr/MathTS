@@ -16,6 +16,18 @@ import { _false } from '@danielsimonjr/mathts-compat';
 _false  // false
 ```
 
+## Examples
+
+Test the false literal in a conditional.
+
+```ts
+console.log(_false ? 'on' : 'off');
+```
+
+```text
+off
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include cot in a custom math instance
 import { cotDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use cot in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(cotDependencies);
+console.log(math.cot(2));
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), `createCot`, `typedDependencies`
 
-See the reference for [`cot`](cot.md).
+## See also
+
+[`cot`](cot.md)
 
 ## Reference
 

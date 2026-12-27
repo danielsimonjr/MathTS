@@ -16,6 +16,19 @@ import { eigs } from '@danielsimonjr/mathts-compat';
 eigs(x)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(
+  eigs([
+    [5, 2.3],
+    [2.3, 1],
+  ])
+);
+```
+
 ## Registered argument types
 
 ```text

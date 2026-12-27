@@ -17,6 +17,19 @@ subset(value, index)
 subset(value, index, replacement)
 ```
 
+## Examples
+
+Select the second entry of a vector.
+
+```ts
+import { index } from '@danielsimonjr/mathts-compat';
+console.log(subset([5, 8], index(1)));
+```
+
+```text
+8
+```
+
 ## Registered argument types
 
 ```text

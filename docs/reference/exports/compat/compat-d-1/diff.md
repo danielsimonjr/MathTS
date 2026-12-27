@@ -17,6 +17,18 @@ diff(arr)
 diff(arr, dim)
 ```
 
+## Examples
+
+Find the changes between successive readings.
+
+```ts
+console.log(JSON.stringify(diff([1, 4, 9, 16])));
+```
+
+```text
+[3,5,7]
+```
+
 ## Registered argument types
 
 ```text

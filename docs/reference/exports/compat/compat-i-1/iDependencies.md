@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include i in a custom math instance.
 import { iDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(iDependencies);
+```
+
 ## Bundle contents
 
 [`ComplexDependencies`](../compat-c-1/ComplexDependencies.md), `createI`
 
-See the reference for [`i`](i-2.md).
+## See also
+
+[`i`](i-2.md)
 
 ## Reference
 

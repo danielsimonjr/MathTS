@@ -16,6 +16,24 @@ import { ndim } from '@danielsimonjr/mathts-tensor';
 ndim(x: unknown): number
 ```
 
+## Examples
+
+Count the axes of a matrix.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+const a = float64([
+  [1, 2],
+  [3, 4],
+]);
+console.log(JSON.stringify(ndim(a)));
+```
+
+```text
+2
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

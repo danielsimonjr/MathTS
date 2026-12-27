@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include acos in a custom math instanc
 import { acosDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use acos in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(acosDependencies);
+console.log(math.acos(0.5));
+```
+
 ## Bundle contents
 
 [`ComplexDependencies`](../compat-c-1/ComplexDependencies.md), `createAcos`, `typedDependencies`
 
-See the reference for [`acos`](acos.md).
+## See also
+
+[`acos`](acos.md)
 
 ## Reference
 

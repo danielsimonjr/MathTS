@@ -16,6 +16,71 @@ import { AcceleratedLifeModel } from '@danielsimonjr/mathts-statistics';
 new AcceleratedLifeModel(init: AccelLifeModelInit)
 ```
 
+## Examples
+
+Estimate a failure-time acceleration factor between two stress levels.
+
+```ts
+import { fitacclife } from '@danielsimonjr/mathts-statistics';
+
+const model = fitacclife([10, 11, 9, 5, 6, 4], [1, 1, 1, 2, 2, 2]);
+console.log(model instanceof AcceleratedLifeModel, model.accelFactor(1, 2).toFixed(2));
+```
+
+```text
+true 1.89
+```
+
+## Public members
+
+```text
+// Life distribution family (`'weibull'`, `'lognormal'`, `'exponential'`, `'loglogistic'`).
+readonly distribution: AccelLifeDistribution
+// Life-stress relationship (`'arrhenius'`, `'inverse-power'`, `'exponential'`, `'eyring'`, `'linear'`).
+readonly stressModel: AccelStressModel
+// Regression parameters `beta` for the log-scale location `mu(S)`.
+readonly beta: readonly number[]
+// Log-time scale parameter `sigma` (`1` for `'exponential'`; Weibull shape is `1 / scale`).
+readonly scale: number
+// Full parameter vector (`[...beta, scale]` or `[...beta]` for `'exponential'`).
+readonly parameters: readonly number[]
+// Asymptotic standard errors of `parameters`.
+readonly se: readonly number[]
+// Asymptotic parameter covariance matrix (delta-method transformed to `(beta, scale)`).
+readonly cov: readonly (readonly number[])[]
+// Maximized right-censored log-likelihood.
+readonly logLikelihood: number
+// Akaike Information Criterion (`-2 * logL + 2 * k`).
+readonly aic: number
+// Bayesian Information Criterion (`-2 * logL + log(n) * k`).
+readonly bic: number
+// Total number of observations used in fitting.
+readonly numObservations: number
+// Number of uncensored failure events.
+readonly numEvents: number
+// Number of stress covariates.
+readonly numStressVars: number
+// Whether MLE Newton-Raphson converged.
+readonly converged: boolean
+// Number of iterations performed.
+readonly iterations: number
+// Compute location parameter `mu(stress) = log(characteristic life)` at `stress`.
+logLocation(stress: StressInput): number
+// Compute the acceleration factor `AF = L(useStress) / L(testStress)` between use stress and accelerated test stress (delegates to accelfactor).
+accelFactor(useStress: StressInput, testStress: StressInput): number
+// Compute the Mean Time To Failure (MTTF = `E[T | stress]`) at `stress` (delegates to meanfailtime).
+meanFailTime(stress: StressInput): number
+// Evaluate `'cdf'`, `'pdf'`, `'sf'` (`'survival'`), `'hazard'`, `'cumhazard'`, or `'icdf'` (`'quantile'`) at given value(s) and `stress` (delegates to distfcn).
+distFcn(fnType: DistFcnType, values: number, stress: StressInput): number
+distFcn(fnType: DistFcnType, values: readonly number[], stress: StressInput): number[]
+```
+
+## Other imports
+
+```ts
+import { AcceleratedLifeModel } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

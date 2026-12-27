@@ -16,6 +16,18 @@ import { mod } from '@danielsimonjr/mathts-compat';
 mod(x, y)
 ```
 
+## Examples
+
+Wrap a clock reading back into the 24-hour range.
+
+```ts
+console.log(mod(27, 24));
+```
+
+```text
+3
+```
+
 ## Registered argument types
 
 ```text

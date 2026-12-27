@@ -17,6 +17,14 @@ derivative(expr, variable)
 derivative(expr, variable, {simplify: boolean})
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(derivative('2x^3', 'x'));
+```
+
 ## Registered argument types
 
 ```text

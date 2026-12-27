@@ -16,6 +16,24 @@ import { MACHINE_EPSILON } from '@danielsimonjr/mathts-core';
 MACHINE_EPSILON  // 2.220446049250313e-16
 ```
 
+## Examples
+
+Step from one to the next larger double.
+
+```ts
+console.log(1 + MACHINE_EPSILON);
+```
+
+```text
+1.0000000000000002
+```
+
+## Other imports
+
+```ts
+import { MACHINE_EPSILON } from '@danielsimonjr/mathts-numbers';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

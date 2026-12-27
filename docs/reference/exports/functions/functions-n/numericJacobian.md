@@ -17,6 +17,19 @@ numericJacobian(function, any)
 numericJacobian(function, any, any)
 ```
 
+## Examples
+
+Estimate the derivative of a square at 3.
+
+```ts
+const jac = numericJacobian(([x]) => [x * x], [3]);
+console.log(Number(jac[0][0]).toFixed(2));
+```
+
+```text
+6.00
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

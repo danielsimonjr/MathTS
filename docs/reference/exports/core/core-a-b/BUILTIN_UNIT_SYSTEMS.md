@@ -10,6 +10,34 @@ Names of built-in unit systems that cannot be removed or overwritten.
 import { BUILTIN_UNIT_SYSTEMS } from '@danielsimonjr/mathts-core';
 ```
 
+## Details
+
+```text
+BUILTIN_UNIT_SYSTEMS: readonly string[]
+```
+
+## Examples
+
+Look for the centimetre–gram–second system.
+
+```ts
+console.log(BUILTIN_UNIT_SYSTEMS.includes('cgs'));
+```
+
+```text
+true
+```
+
+## Other imports
+
+```ts
+import { BUILTIN_UNIT_SYSTEMS } from '@danielsimonjr/mathts-functions';
+```
+
+```ts
+import { BUILTIN_UNIT_SYSTEMS } from '@danielsimonjr/mathts-units';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

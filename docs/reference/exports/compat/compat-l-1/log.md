@@ -17,6 +17,14 @@ log(x)
 log(x, base)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(log(3.5));
+```
+
 ## Registered argument types
 
 ```text

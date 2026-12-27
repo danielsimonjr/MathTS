@@ -16,6 +16,18 @@ import { nullspace } from '@danielsimonjr/mathts-wasm';
 nullspace(a: Float64Array, m: number, n: number): Float64Array
 ```
 
+## Examples
+
+Find a vector perpendicular to the row [1, 1].
+
+```ts
+console.log(nullspace(Float64Array.of(1, 1), 1, 2).join(', '));
+```
+
+```text
+-1, 1
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

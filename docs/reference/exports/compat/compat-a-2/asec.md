@@ -16,6 +16,14 @@ import { asec } from '@danielsimonjr/mathts-compat';
 asec(x)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(asec(0.5));
+```
+
 ## Registered argument types
 
 ```text

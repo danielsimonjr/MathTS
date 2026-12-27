@@ -16,6 +16,18 @@ import { PI } from '@danielsimonjr/mathts-wasm';
 PI.value  // 3.141592653589793
 ```
 
+## Examples
+
+Find the area of a disc with radius two.
+
+```ts
+console.log((PI.value * 2 ** 2).toFixed(4));
+```
+
+```text
+12.5664
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include ones in a custom math instanc
 import { onesDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use ones in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(onesDependencies);
+console.log(math.ones(3));
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), `createOnes`, [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), `typedDependencies`
 
-See the reference for [`ones`](ones.md).
+## See also
+
+[`ones`](ones.md)
 
 ## Reference
 

@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include corr in a custom math instanc
 import { corrDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use corr in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(corrDependencies);
+console.log(math.corr([2, 4, 6, 8], [1, 2, 3, 6]));
+```
+
 ## Bundle contents
 
 [`addDependencies`](../compat-a-1/addDependencies.md), `createCorr`, [`divideDependencies`](../compat-d-1/divideDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`meanDependencies`](../compat-m-2/meanDependencies.md), [`multiplyDependencies`](../compat-m-2/multiplyDependencies.md), [`powDependencies`](../compat-p-2/powDependencies.md), [`sqrtDependencies`](../compat-s-3/sqrtDependencies.md), [`subtractDependencies`](../compat-s-4/subtractDependencies.md), [`sumDependencies`](../compat-s-4/sumDependencies.md), `typedDependencies`
 
-See the reference for [`corr`](corr.md).
+## See also
+
+[`corr`](corr.md)
 
 ## Reference
 

@@ -16,6 +16,42 @@ import { Sobol } from '@danielsimonjr/mathts-statistics';
 new Sobol(d: number, options?: SobolOptions)
 ```
 
+## Examples
+
+Generate four points as a balanced base-two block.
+
+```ts
+const engine = new Sobol(2, { scramble: false });
+console.log(JSON.stringify(engine.randomBase2(2)));
+```
+
+```text
+[[0,0],[0.5,0.5],[0.75,0.25],[0.25,0.75]]
+```
+
+## Public members
+
+```text
+// Maximum supported dimensionality (`256`, backed by embedded Joe & Kuo direction numbers).
+static readonly MAX_DIM = 256
+// Whether LMS + digital shift scrambling is enabled.
+readonly scramble: boolean
+// Bit depth of the generator (default `30`, in `[1, 64]`).
+readonly bits: number
+// Draw `2^m` balanced Sobol' points.
+randomBase2(m: number): number[][]
+// Reset Sobol' state back to point 0 while preserving scrambled direction numbers & shift.
+reset(): this
+// Jump forward by `n` Sobol' points in O(d · bits) time using direct Gray-code indexing.
+fastForward(n: number): this
+```
+
+## Other imports
+
+```ts
+import { Sobol } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -16,6 +16,28 @@ import { BlockNode } from '@danielsimonjr/mathts-expression';
 new BlockNode(blocks: Array<{ node: MathNode; visible?: boolean; }>)
 ```
 
+## Details
+
+```text
+BlockNode: ReturnType<typeof createBlockNode>
+```
+
+## Examples
+
+Represent two consecutive expressions in a block.
+
+```ts
+import { ConstantNode } from '@danielsimonjr/mathts-expression';
+
+const node = new BlockNode([1, 2].map((n) => ({ node: new ConstantNode(n) })));
+console.log(node.toString());
+```
+
+```text
+1
+2
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -10,6 +10,28 @@ Workload thresholds grouped by operation category for the threshold dispatcher.
 import { DEFAULT_THRESHOLDS } from '@danielsimonjr/mathts-parallel';
 ```
 
+## Details
+
+```text
+DEFAULT_THRESHOLDS: ThresholdConfig
+```
+
+## Examples
+
+Read the default reduction cutoff in elements.
+
+```ts
+console.log(DEFAULT_THRESHOLDS.reduce);
+```
+
+```text
+100000
+```
+
+## See also
+
+[`ThresholdDispatcher`](ThresholdDispatcher.md), [`DEFAULT_THRESHOLD_BY_OP`](DEFAULT_THRESHOLD_BY_OP.md)
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

@@ -10,6 +10,16 @@ Pass this dependency bundle to create() to include diffTransform in a custom mat
 import { diffTransformDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(diffTransformDependencies);
+```
+
 ## Bundle contents
 
 [`bignumberDependencies`](../compat-b-1/bignumberDependencies-2.md), `createDiffTransform`, [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`numberDependencies`](../compat-n-1/numberDependencies.md), [`subtractDependencies`](../compat-s-4/subtractDependencies.md), `typedDependencies`

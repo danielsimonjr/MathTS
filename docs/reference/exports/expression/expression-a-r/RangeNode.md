@@ -16,6 +16,27 @@ import { RangeNode } from '@danielsimonjr/mathts-expression';
 new RangeNode(start: MathNode, end: MathNode, step?: MathNode | null)
 ```
 
+## Details
+
+```text
+RangeNode: ReturnType<typeof createRangeNode>
+```
+
+## Examples
+
+Represent the integers from one through five.
+
+```ts
+import { ConstantNode } from '@danielsimonjr/mathts-expression';
+
+const node = new RangeNode(new ConstantNode(1), new ConstantNode(5));
+console.log(node.toString());
+```
+
+```text
+1:5
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -16,6 +16,62 @@ import { BufferPool } from '@danielsimonjr/mathts-gpu';
 new BufferPool(context: GPUContext, options?: BufferPoolOptions)
 ```
 
+## Examples
+
+Reserve space for 256 single-precision entries and return the buffer to the pool on a WebGPU device.
+
+```ts
+import { GPUContext } from '@danielsimonjr/mathts-gpu';
+
+const context = new GPUContext();
+const pool = new BufferPool(context);
+try {
+  if (await context.initialize()) {
+    const buffer = pool.acquireStorageBuffer(256 * Float32Array.BYTES_PER_ELEMENT);
+    pool.release(buffer);
+    console.log(pool.getStats().totalBuffers);
+  }
+} finally {
+  pool.destroy();
+  context.destroy();
+}
+```
+
+## Public members
+
+```text
+// Acquire a buffer from the pool or create a new one
+acquire(size: number, usage: GPUBufferUsageFlags, label?: string): GPUBuffer
+// Release a buffer back to the pool
+release(buffer: GPUBuffer): void
+// Create a storage buffer from the pool
+acquireStorageBuffer(size: number, label?: string, readable?: boolean, writable?: boolean): GPUBuffer
+// Create a staging buffer from the pool
+acquireStagingBuffer(size: number, label?: string): GPUBuffer
+// Create a uniform buffer from the pool
+acquireUniformBuffer(size: number, label?: string): GPUBuffer
+// Evict old unused buffers
+evictOldBuffers(): void
+// Force eviction to reduce cache to target size
+evictToSize(targetSize: number): void
+// Start automatic eviction timer
+startAutoEviction(interval: number): void
+// Stop automatic eviction timer
+stopAutoEviction(): void
+// Get pool statistics
+getStats(): { totalBuffers: number; inUseBuffers: number; cachedBuffers: number; currentCacheSize: number; maxCacheSize: number; }
+// Clear all buffers and reset pool
+clear(): void
+// Destroy the pool
+destroy(): void
+```
+
+## Other imports
+
+```ts
+import { BufferPool } from '@danielsimonjr/mathts-matrix';
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

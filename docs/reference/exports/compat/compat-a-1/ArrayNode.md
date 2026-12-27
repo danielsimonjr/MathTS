@@ -17,6 +17,27 @@ new ArrayNode<TItems extends MathNode[]>(items: [...TItems])
 new ArrayNode(items?: mathFunctions.MathNode[])
 ```
 
+## Details
+
+```text
+ArrayNode: Symbols['ArrayNode']
+```
+
+## Examples
+
+Build a two-element array expression.
+
+```ts
+import { ConstantNode } from '@danielsimonjr/mathts-compat';
+
+const node = new ArrayNode([new ConstantNode(2), new ConstantNode(3)]);
+console.log(node.toString());
+```
+
+```text
+[2, 3]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

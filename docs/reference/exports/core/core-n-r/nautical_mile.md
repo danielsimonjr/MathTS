@@ -16,6 +16,28 @@ import { nautical_mile } from '@danielsimonjr/mathts-core';
 nautical_mile  // 1852
 ```
 
+## Examples
+
+Convert two nautical miles to metres.
+
+```ts
+console.log((2 * nautical_mile).toPrecision(6));
+```
+
+```text
+3704.00
+```
+
+## Other imports
+
+```ts
+import { nautical_mile } from '@danielsimonjr/mathts-functions';
+```
+
+```ts
+import { nautical_mile } from '@danielsimonjr/mathts-units';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

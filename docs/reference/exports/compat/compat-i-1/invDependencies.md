@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include inv in a custom math instance
 import { invDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use inv in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(invDependencies);
+console.log(math.inv(4));
+```
+
 ## Bundle contents
 
 [`absDependencies`](../compat-a-1/absDependencies.md), [`addScalarDependencies`](../compat-a-1/addScalarDependencies.md), `createInv`, [`detDependencies`](../compat-d-1/detDependencies.md), [`divideScalarDependencies`](../compat-d-1/divideScalarDependencies.md), [`identityDependencies`](identityDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`multiplyDependencies`](../compat-m-2/multiplyDependencies.md), `typedDependencies`, [`unaryMinusDependencies`](../compat-u-w/unaryMinusDependencies.md)
 
-See the reference for [`inv`](inv.md).
+## See also
+
+[`inv`](inv.md)
 
 ## Reference
 

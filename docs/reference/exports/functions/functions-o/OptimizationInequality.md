@@ -16,6 +16,25 @@ import { OptimizationInequality } from '@danielsimonjr/mathts-functions';
 new OptimizationInequality(shape: ArrayShape, elements?: readonly (ConstraintElement | null)[])
 ```
 
+## Examples
+
+Check feasibility on both sides of a lower bound.
+
+```ts
+import { optimvar } from '@danielsimonjr/mathts-functions';
+
+const limit = optimvar('x').ge(2);
+console.log(
+  limit instanceof OptimizationInequality,
+  limit.infeasibility({ x: 1 }),
+  limit.infeasibility({ x: 4 })
+);
+```
+
+```text
+true 1 0
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

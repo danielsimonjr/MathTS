@@ -10,6 +10,16 @@ Pass this dependency bundle to create() to include stdTransform in a custom math
 import { stdTransformDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(stdTransformDependencies);
+```
+
 ## Bundle contents
 
 `createStdTransform`, [`mapDependencies`](../compat-m-1/mapDependencies.md), [`sqrtDependencies`](../compat-s-3/sqrtDependencies.md), `typedDependencies`, [`varianceDependencies`](../compat-u-w/varianceDependencies.md)

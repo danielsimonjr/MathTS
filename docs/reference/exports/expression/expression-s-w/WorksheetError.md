@@ -16,6 +16,27 @@ import { WorksheetError } from '@danielsimonjr/mathts-expression';
 new WorksheetError(message: string, trace: readonly TraceStep[], cause: unknown)
 ```
 
+## Examples
+
+Retain the original evaluator error for inspection.
+
+```ts
+console.log(
+  new WorksheetError('Cell failed.', [], new Error('Unknown name')).cause instanceof Error
+);
+```
+
+```text
+true
+```
+
+## Public members
+
+```text
+// From the region that was evaluated to the region where the error started.
+readonly trace: readonly TraceStep[]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

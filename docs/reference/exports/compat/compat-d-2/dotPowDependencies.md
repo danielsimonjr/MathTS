@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include dotPow in a custom math insta
 import { dotPowDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(dotPowDependencies);
+```
+
 ## Bundle contents
 
 [`DenseMatrixDependencies`](../compat-d-1/DenseMatrixDependencies.md), [`SparseMatrixDependencies`](../compat-s-1/SparseMatrixDependencies.md), `createDotPow`, [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`powDependencies`](../compat-p-2/powDependencies.md), `typedDependencies`
 
-See the reference for [`dotPow`](dotPow.md).
+## See also
+
+[`dotPow`](dotPow.md)
 
 ## Reference
 

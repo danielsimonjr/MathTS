@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include slu in a custom math instance
 import { sluDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(sluDependencies);
+```
+
 ## Bundle contents
 
 [`SparseMatrixDependencies`](../compat-s-1/SparseMatrixDependencies.md), [`absDependencies`](../compat-a-1/absDependencies.md), [`addDependencies`](../compat-a-1/addDependencies.md), `createSlu`, [`divideScalarDependencies`](../compat-d-1/divideScalarDependencies.md), [`largerDependencies`](../compat-l-1/largerDependencies.md), [`largerEqDependencies`](../compat-l-1/largerEqDependencies.md), [`multiplyDependencies`](../compat-m-2/multiplyDependencies.md), [`subtractDependencies`](../compat-s-4/subtractDependencies.md), [`transposeDependencies`](../compat-t/transposeDependencies.md), `typedDependencies`
 
-See the reference for [`slu`](slu.md).
+## See also
+
+[`slu`](slu.md)
 
 ## Reference
 

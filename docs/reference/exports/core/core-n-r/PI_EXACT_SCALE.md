@@ -10,6 +10,30 @@ An exact conversion factor representing π symbolically, useful for converting a
 import { PI_EXACT_SCALE } from '@danielsimonjr/mathts-core';
 ```
 
+## Details
+
+```text
+PI_EXACT_SCALE: ExactScale
+```
+
+## Examples
+
+Read the symbolic exponent of π.
+
+```ts
+console.log(PI_EXACT_SCALE.irrationals.pi);
+```
+
+```text
+1
+```
+
+## Other imports
+
+```ts
+import { PI_EXACT_SCALE } from '@danielsimonjr/mathts-units';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -16,6 +16,18 @@ import { E } from '@danielsimonjr/mathts-wasm';
 E.value  // 2.718281828459045
 ```
 
+## Examples
+
+Compute the growth factor for two periods of continuous growth at unit rate.
+
+```ts
+console.log((E.value ** 2).toFixed(4));
+```
+
+```text
+7.3891
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

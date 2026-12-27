@@ -16,6 +16,28 @@ import { Btu_th } from '@danielsimonjr/mathts-core';
 Btu_th  // 1054.350264488889
 ```
 
+## Examples
+
+Convert two thermochemical British thermal units to joules.
+
+```ts
+console.log((2 * Btu_th).toPrecision(6));
+```
+
+```text
+2108.70
+```
+
+## Other imports
+
+```ts
+import { Btu_th } from '@danielsimonjr/mathts-functions';
+```
+
+```ts
+import { Btu_th } from '@danielsimonjr/mathts-units';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

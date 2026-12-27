@@ -17,6 +17,18 @@ compile(expr)
 compile([expr1, expr2, expr3, ...])
 ```
 
+## Examples
+
+Evaluate a compiled expression at x = 3.
+
+```ts
+console.log(compile('x^2 + 1').evaluate({ x: 3 }));
+```
+
+```text
+10
+```
+
 ## Registered argument types
 
 ```text

@@ -21,6 +21,37 @@ mldivide(A: NumericMatrix2D | DenseMatrix | SparseMatrix, B: NumericMatrix2D | D
 mldivide(A: unknown, B: unknown): unknown
 ```
 
+## Examples
+
+Solve a diagonal linear system with the unknown column on the right.
+
+```ts
+const x = mldivide(
+  [
+    [2, 0],
+    [0, 4],
+  ],
+  [6, 8]
+);
+console.log(JSON.stringify(x));
+```
+
+```text
+[3,2]
+```
+
+## Other imports
+
+```ts
+import { mldivide } from '@danielsimonjr/mathts-cas';
+```
+
+Solves A X = B by left matrix division, including for symbolic operands.
+
+```ts
+import { mldivide } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

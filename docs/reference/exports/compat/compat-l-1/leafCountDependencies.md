@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include leafCount in a custom math in
 import { leafCountDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use leafCount in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(leafCountDependencies);
+console.log(math.leafCount('e^(i*pi)-1'));
+```
+
 ## Bundle contents
 
 `createLeafCount`, [`parseDependencies`](../compat-p-1/parseDependencies.md), `typedDependencies`
 
-See the reference for [`leafCount`](leafCount.md).
+## See also
+
+[`leafCount`](leafCount.md)
 
 ## Reference
 

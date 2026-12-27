@@ -16,6 +16,28 @@ import { milli } from '@danielsimonjr/mathts-core';
 milli  // 0.001
 ```
 
+## Examples
+
+Convert three millimetres to metres.
+
+```ts
+console.log((3 * milli).toExponential(1));
+```
+
+```text
+3.0e-3
+```
+
+## Other imports
+
+```ts
+import { milli } from '@danielsimonjr/mathts-functions';
+```
+
+```ts
+import { milli } from '@danielsimonjr/mathts-units';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -10,11 +10,35 @@ Pass this dependency bundle to create() to include kron in a custom math instanc
 import { kronDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use kron in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(kronDependencies);
+console.log(
+  math.kron(
+    [
+      [1, 0],
+      [0, 1],
+    ],
+    [
+      [1, 2],
+      [3, 4],
+    ]
+  )
+);
+```
+
 ## Bundle contents
 
 `createKron`, [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`multiplyScalarDependencies`](../compat-m-3/multiplyScalarDependencies.md), `typedDependencies`
 
-See the reference for [`kron`](kron.md).
+## See also
+
+[`kron`](kron.md)
 
 ## Reference
 

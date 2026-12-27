@@ -16,6 +16,14 @@ import { version } from '@danielsimonjr/mathts-compat';
 version  // "15.3.0"
 ```
 
+## Examples
+
+Read the version of the supported math.js API.
+
+```ts
+console.log(version);
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -16,6 +16,24 @@ import { goldenAngle } from '@danielsimonjr/mathts-arithmetic';
 goldenAngle  // 2.399963229728653
 ```
 
+## Examples
+
+Express the golden angle in degrees.
+
+```ts
+console.log(((goldenAngle * 180) / Math.PI).toFixed(3));
+```
+
+```text
+137.508
+```
+
+## Other imports
+
+```ts
+import { goldenAngle } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

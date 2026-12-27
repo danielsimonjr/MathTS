@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include coth in a custom math instanc
 import { cothDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use coth in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(cothDependencies);
+console.log(math.coth(2));
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), `createCoth`, `typedDependencies`
 
-See the reference for [`coth`](coth.md).
+## See also
+
+[`coth`](coth.md)
 
 ## Reference
 

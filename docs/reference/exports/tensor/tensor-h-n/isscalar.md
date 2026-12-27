@@ -16,6 +16,24 @@ import { isscalar } from '@danielsimonjr/mathts-tensor';
 isscalar(x: unknown): boolean
 ```
 
+## Examples
+
+A two-by-two matrix has two axes.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+const a = float64([
+  [1, 2],
+  [3, 4],
+]);
+console.log(JSON.stringify(isscalar(a)));
+```
+
+```text
+false
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

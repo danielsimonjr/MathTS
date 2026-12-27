@@ -16,6 +16,14 @@ import { tanh } from '@danielsimonjr/mathts-compat';
 tanh(x)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(tanh(0.5));
+```
+
 ## Registered argument types
 
 ```text

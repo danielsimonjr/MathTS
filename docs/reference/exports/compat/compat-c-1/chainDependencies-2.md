@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include chain in a custom math instan
 import { chainDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(chainDependencies);
+```
+
 ## Bundle contents
 
 [`ChainDependencies`](ChainDependencies.md), `createChain`, `typedDependencies`
 
-See the reference for [`chain`](chain-2.md).
+## See also
+
+[`chain`](chain-2.md)
 
 ## Reference
 

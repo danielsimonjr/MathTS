@@ -16,6 +16,24 @@ import { PolynomialSizeError } from '@danielsimonjr/mathts-functions';
 new PolynomialSizeError(message = polynomialSizeMessage())
 ```
 
+## Examples
+
+Identify this error in a catch clause.
+
+```ts
+console.log(new PolynomialSizeError().name);
+```
+
+```text
+PolynomialSizeError
+```
+
+## Other imports
+
+```ts
+import { PolynomialSizeError } from '@danielsimonjr/mathts-cas';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

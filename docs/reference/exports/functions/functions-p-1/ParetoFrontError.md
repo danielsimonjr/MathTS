@@ -16,6 +16,25 @@ import { ParetoFrontError } from '@danielsimonjr/mathts-functions';
 new ParetoFrontError(message: string)
 ```
 
+## Examples
+
+Handle model selection when a search returned no candidates.
+
+```ts
+import { selectFrontModel } from '@danielsimonjr/mathts-functions';
+
+try {
+  selectFrontModel([]);
+} catch (error) {
+  if (!(error instanceof ParetoFrontError)) throw error;
+  console.log('No candidates');
+}
+```
+
+```text
+No candidates
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

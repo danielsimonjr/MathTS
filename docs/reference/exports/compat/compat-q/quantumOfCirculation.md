@@ -10,6 +10,18 @@ Quantum of circulation in m²/s, equal to Planck’s constant divided by twice t
 import { quantumOfCirculation } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Express this quantity using SI base units.
+
+```ts
+console.log(quantumOfCirculation.toSI().toString());
+```
+
+```text
+3.6369475516e-4 m^2 / s
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

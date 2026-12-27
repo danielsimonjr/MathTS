@@ -16,6 +16,14 @@ import { dot } from '@danielsimonjr/mathts-compat';
 dot(A, B)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(dot([2, 4, 1], [2, 2, 3]));
+```
+
 ## Registered argument types
 
 ```text

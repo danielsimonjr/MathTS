@@ -16,6 +16,24 @@ import { Parser } from '@danielsimonjr/mathts-functions';
 new Parser(options?: Readonly<Record<string, unknown>>)
 ```
 
+## Details
+
+```text
+Parser: ParserConstructor
+```
+
+## Examples
+
+Evaluate an expression in a fresh parser.
+
+```ts
+console.log(new Parser().evaluate('2 + 3 * 4'));
+```
+
+```text
+14
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

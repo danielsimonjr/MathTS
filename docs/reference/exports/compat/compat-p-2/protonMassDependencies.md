@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include protonMass in a custom math i
 import { protonMassDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(protonMassDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`UnitDependencies`](../compat-u-w/UnitDependencies.md), `createProtonMass`
 
-See the reference for [`protonMass`](protonMass.md).
+## See also
+
+[`protonMass`](protonMass.md)
 
 ## Reference
 

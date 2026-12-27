@@ -16,6 +16,23 @@ import { contractNetwork } from '@danielsimonjr/mathts-tensor';
 contractNetwork(tensors: ReadonlyArray<Tensor>, opts?: ContractNetworkOpts): ContractNetworkResult
 ```
 
+## Examples
+
+Contract two vectors that share an index. The result is their dot product.
+
+```ts
+import { idx, Tensor } from '@danielsimonjr/mathts-tensor';
+
+const i = idx(2, 'i');
+const a = new Tensor([2], new Float64Array([1, 2]), [i]);
+const b = new Tensor([2], new Float64Array([3, 4]), [i]);
+console.log(contractNetwork([a, b]).result.toArray());
+```
+
+```text
+11
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

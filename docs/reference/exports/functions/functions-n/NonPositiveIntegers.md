@@ -10,6 +10,30 @@ Symbolic domain containing zero and all negative integers.
 import { NonPositiveIntegers } from '@danielsimonjr/mathts-functions';
 ```
 
+## Details
+
+```text
+NonPositiveIntegers: AssumptionDomain
+```
+
+## Examples
+
+Test whether the value belongs to this domain.
+
+```ts
+console.log(NonPositiveIntegers.contains(0));
+```
+
+```text
+true
+```
+
+## Other imports
+
+```ts
+import { NonPositiveIntegers } from '@danielsimonjr/mathts-cas';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

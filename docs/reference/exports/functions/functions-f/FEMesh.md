@@ -16,6 +16,79 @@ import { FEMesh } from '@danielsimonjr/mathts-functions';
 new FEMesh(data: FEMeshData)
 ```
 
+## Examples
+
+Build one triangle with one-based node indices.
+
+```ts
+const mesh = new FEMesh({
+  dimension: 2,
+  nodes: [
+    [0, 1, 0],
+    [0, 0, 1],
+  ],
+  elements: [[1], [2], [3]],
+  geometricOrder: 'linear',
+  maxElementSize: Math.SQRT2,
+  minElementSize: 1,
+  elementRegions: [1],
+});
+console.log(mesh.NumNodes, mesh.NumElements);
+```
+
+```text
+3 1
+```
+
+## Public members
+
+```text
+// Runtime kind tag.
+readonly kind: 'FEMesh'
+// Spatial dimension (`2` or `3`).
+readonly Dimension: PDEDimension
+// Nodal coordinates (`Dimension × NumNodes`).
+readonly Nodes: number[][]
+// Element node indices (`NodesPerElement × NumElements`, 1-based).
+readonly Elements: number[][]
+// Polynomial element order (`'linear'` or `'quadratic'`).
+readonly GeometricOrder: PDEGeometricOrder
+// Maximum element size target.
+readonly MaxElementSize: number
+// Minimum element size target.
+readonly MinElementSize: number
+// 1-based subdomain ID per element.
+readonly ElementRegions: number[]
+// 2-D boundary edge records.
+readonly BoundaryEdges: FEMeshBoundaryEdge[]
+// 3-D boundary face records.
+readonly BoundaryFaces: FEMeshBoundaryFace[]
+// 1-based geometric vertex ID -> 1-based mesh node ID.
+readonly VertexNodes: Map<number, number>
+// 1-based geometric edge ID -> 1-based mesh node IDs (3-D meshes).
+readonly EdgeNodes3D: Map<number, number[]>
+// Total number of mesh nodes.
+get NumNodes(): number
+// Total number of mesh elements.
+get NumElements(): number
+// Number of nodes per element (`3`/`6` in 2-D, `4`/`10` in 3-D).
+get NodesPerElement(): number
+// Coordinate tuple for a 1-based node ID.
+nodeCoords(nodeId1: number): number[]
+// 1-based node IDs of element `elemId1` (1-based).
+elementNodeIds(elemId1: number): number[]
+// Compute axis-aligned mesh bounding box.
+bounds(): Array<[ number, number ]>
+// Compute total 2-D mesh area (or 3-D boundary surface area).
+area(): number
+// Compute total 3-D mesh volume (`0` for 2-D meshes).
+volume(): number
+// Compute element quality scores in `(0, 1]` for all elements.
+elementQuality(): number[]
+// Convert a 2-D mesh into MATLAB's classic `{ p, e, t }` matrices.
+toPET(): PDEInitMeshResult
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

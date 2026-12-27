@@ -17,6 +17,14 @@ log1p(x)
 log1p(x, base)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(log1p(2.5));
+```
+
 ## Registered argument types
 
 ```text

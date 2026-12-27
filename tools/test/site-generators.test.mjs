@@ -13,6 +13,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
+import { renderExample } from '../site-symbol-page.mjs';
 import { UNCATEGORIZED, parseReferenceIndex } from '../reference-index.mjs';
 import {
   escapeHtml,
@@ -21,6 +22,7 @@ import {
   renderInline,
   renderMarkdown,
   renderFunctionPages,
+  renderFunctionSymbol,
   rewriteLink,
 } from '../site-function-pages.mjs';
 import { packageIdentity, repositoryUrl } from '../site-config.mjs';
@@ -609,7 +611,7 @@ test('renderFunctionPages writes one page per source file and maps names to path
   }
 });
 
-test('a package page lists one card per API index entry and links its reference page', () => {
+test('a package lists one card per symbol and keeps all export names addressable', () => {
   const out = scratch();
   try {
     assert.equal(run(LANDING, [`--out=${out}`]).status, 0);
@@ -625,6 +627,23 @@ test('a package page lists one card per API index entry and links its reference 
     for (const name of ['ComputePool', 'MathWorkerPool', 'chunkTyped', 'initializePool']) {
       assert.equal(parallel.split(`class="func-card" id="${name}"`).length - 1, 1, name);
     }
+    for (const [name, instance] of [
+      ['ComputePool', 'computePool'],
+      ['MathWorkerPool', 'mathWorkerPool'],
+      ['ThresholdDispatcher', 'thresholdDispatcher'],
+    ]) {
+      assert.equal(
+        parallel.split(`href="../reference/exports/parallel/${name}.html"`).length - 1,
+        1
+      );
+      assert.ok(parallel.includes(`class="alternate" id="${instance}"`));
+      assert.ok(!parallel.includes(`id="${instance}" data-name=`));
+      const html = readFileSync(join(out, 'reference/exports/parallel', name + '.html'), 'utf8');
+      assert.ok(html.includes(`import { ${name} } from '@danielsimonjr/mathts-parallel'`));
+      assert.ok(html.includes(`import { ${instance} } from '@danielsimonjr/mathts-parallel'`));
+      assert.match(html, /Shared instance/);
+      assert.match(html, /<h2 id="examples">Examples/);
+    }
     const slugSet = new Set(slugs);
     assert.equal(slugSet.size, slugs.length, 'one page per surface, no slug collisions');
     for (const file of slugSet) {
@@ -638,7 +657,7 @@ test('a package page lists one card per API index entry and links its reference 
     const publicPages = publishedPagesFromApiIndex();
     const relLinks = [
       ...core.matchAll(
-        /<div class="func-name"><a href="\.\.\/(reference\/exports\/[^"]+)">([^<]+)<\/a><\/div>/g
+        /<div class="func-name"><a href="\.\.\/(reference\/exports\/[^"]+)">([^<]+)<\/a>/g
       ),
     ];
     assert.equal(
@@ -649,15 +668,16 @@ test('a package page lists one card per API index entry and links its reference 
     assert.match(core, /href="..\/reference\/exports\/core\/VERSION\.html">VERSION<\/a>/);
     assert.doesNotMatch(core, /VERSION\(…\)|See the API index and the package docs/);
     for (const [, href, name] of relLinks) {
-      if (/^reference\/exports\/core\/[^/]+\.html$/.test(href)) {
+      if (href.split('/').length === 4) {
         const page = readFileSync(join(out, href), 'utf8');
-        assert.ok(page.includes(`<h1>${name}</h1>`), href);
+        assert.match(page, /<h1>[^<]+<\/h1>/, href);
         assert.ok(page.includes(`import { ${name} } from '@danielsimonjr/mathts-core'`), href);
         continue;
       }
       const mdTarget = href.replace(/^reference\/exports\//, '').replace(/\.html$/, '.md');
       assert.ok(publicPages.has(mdTarget), `${name} links a page the API index links`);
-      assert.ok(href.endsWith(`/${name}.html`), `${name} links the page named after it`);
+      const target = readFileSync(join(out, href), 'utf8');
+      assert.ok(target.includes(`import { ${name} } from '@danielsimonjr/mathts-core'`), name);
     }
     const detail = (pkg, name) =>
       readFileSync(join(out, 'reference', 'exports', pkg, name + '.html'), 'utf8');
@@ -709,13 +729,29 @@ test('the site publishes only public function pages, category indexes and linked
       }
     };
     walk('');
+    // A listing alone is never a symbol reference. Every public destination
+    // must give the reader a call or value, an import, and a worked example.
+    for (const file of rendered) {
+      if (file.endsWith('/index.html')) continue;
+      const html = readFileSync(join(root, file), 'utf8');
+      assert.match(
+        html,
+        /<div class="usage">(?:<p>)?<code class="call">[^<]+<\/code>.+?<\/p>/s,
+        file
+      );
+      assert.match(html, /<h2 id="import">Import<\/h2>/, file);
+      assert.match(html, /<h2 id="examples">Examples<\/h2>/, file);
+      assert.match(html, /class="cell input"/, file);
+      const related = html.match(/<ul class="related">(.*?)<\/ul>/s)?.[1] ?? '';
+      const links = [...related.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+      assert.equal(new Set(links).size, links.length, file);
+    }
     const dedicated = new Set();
     for (const file of readdirSync(join(out, 'functions'))) {
       const page = readFileSync(join(out, 'functions', file), 'utf8');
       for (const match of page.matchAll(
         /class="func-name"><a href="\.\.\/reference\/exports\/([^"/]+\/[^"/]+\.html)"/g
       )) {
-        assert.ok(match[1].startsWith(file.slice(0, -5) + '/'), match[1]);
         dedicated.add(match[1]);
       }
     }
@@ -741,13 +777,22 @@ test('the site publishes only public function pages, category indexes and linked
       const md = readFileSync(join(REPO, path), 'utf8');
       assert.equal(md.split('\n')[0].trim(), '# ' + name, file);
       assert.ok(md.includes('import { ' + name + ' } from '), file);
-      const scoped = slug + '/' + name;
-      const key = Object.hasOwn(descriptions, scoped) ? scoped : name;
-      if (!Object.hasOwn(descriptions, key)) continue; // Embedded help and dependency bundles.
-      const text = descriptions[key];
-      assert.ok(typeof text === 'string' && text.trim(), key);
-      assert.ok(html.includes(`<p>${escapeHtml(text)}</p>`), file);
-      used.add(key);
+      // Shared pages retain the descriptions of secondary exports too.
+      const declarations = md
+        .split(/^## /m)
+        .filter((section) => /^(?:Import|Aliases|Other imports)\n/.test(section))
+        .join('\n');
+      for (const [, symbol, owner] of declarations.matchAll(
+        /^import \{ (\S+) \} from '@danielsimonjr\/mathts-([^']+)';/gm
+      )) {
+        const scoped = (owner === 'wasm' ? 'assembly' : owner) + '/' + symbol;
+        const key = Object.hasOwn(descriptions, scoped) ? scoped : symbol;
+        if (!Object.hasOwn(descriptions, key)) continue;
+        const text = descriptions[key];
+        assert.ok(typeof text === 'string' && text.trim(), key);
+        assert.ok(html.includes(`<p>${escapeHtml(text)}</p>`), file + ': ' + key);
+        used.add(key);
+      }
     }
     assert.deepEqual(
       Object.keys(descriptions).filter((key) => !used.has(key)),
@@ -796,6 +841,70 @@ test('a published category index drops its entries for unpublished pages', () =>
         `entry ${m[1]} resolves to a published page`
       );
     }
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+  }
+});
+
+test('abs keeps its overloads, imports and authored examples with one link per related page', () => {
+  const md = readFileSync(
+    new URL('../../docs/reference/exports/arithmetic/arith-dispatch/a-l/abs.md', import.meta.url),
+    'utf8'
+  );
+  const primary = { name: 'abs', specifier: '@danielsimonjr/mathts-arithmetic' };
+  const variant = {
+    name: 'abs',
+    specifier: '@danielsimonjr/mathts-core',
+    variant: true,
+    signatures: ['abs(x: NumericScalar): NumericScalar'],
+  };
+  const { html, card } = renderFunctionSymbol(md, 'abs', 'MathTS Reference', (href) => href, [
+    primary,
+    primary,
+    variant,
+  ]);
+  assert.equal(card.syntax, 'abs(x)');
+  assert.equal(html.match(/<h2 id="see-also">/g)?.length, 1);
+  assert.equal(html.match(/href="\.\.\/m-s\/sign.html"/g)?.length, 1);
+  assert.equal(html.match(/href="\.\.\/m-s\/norm.html"/g)?.length, 1);
+  assert.match(html, /<details><summary>TypeScript signatures \(\d+\)<\/summary>/);
+  assert.ok(html.indexOf('class="call"') < html.indexOf('abs(a: number)'));
+  assert.equal(html.split("import { abs } from '@danielsimonjr/mathts-arithmetic'").length, 2);
+  assert.ok(html.includes("import { Complex, Fraction } from '@danielsimonjr/mathts-core';"));
+  assert.ok(html.includes('Other packages'));
+  assert.ok(html.includes('abs(x: NumericScalar): NumericScalar'));
+  assert.equal(html.match(/class="cell output"/g)?.length, md.match(/\/\/ =>/g)?.length);
+  assert.match(html, /In\[1\]:=<\/span><pre><code>abs\(-3\.5\);<\/code>/);
+  assert.match(html, /Out\[1\]=<\/span><pre><code>3\.5<\/code>/);
+});
+
+test('example cells escape code and only display outputs when supplied', () => {
+  assert.doesNotMatch(renderExample('console.log(x);'), /Out\[/);
+  assert.match(renderExample('<script>', 'x < y', 3), /&lt;script&gt;.*Out\[3\]=.*x &lt; y/);
+});
+
+test('category aliases share one destination while retaining their own documented examples', () => {
+  const out = mkdtempSync(join(tmpdir(), 'symbol-page-'));
+  try {
+    const base = 'matrix/operations/q-r/';
+    const primary = pageHtmlPath(base + 'qrDelete.md');
+    const alias = pageHtmlPath(base + 'qrdelete-2.md');
+    renderFunctionPages(
+      out,
+      new Set([base + 'qrDelete.md', base + 'qrdelete-2.md']),
+      new Map(),
+      new Map([[alias, primary]])
+    );
+    const html = readFileSync(join(out, primary), 'utf8');
+    assert.equal(existsSync(join(out, alias)), false);
+    assert.ok(html.includes('qrdelete(Q, R, 0)'));
+    assert.ok(html.includes('qrDelete(Q, R, 0)'));
+    assert.doesNotMatch(html, /href="qr[Dd]elete(?:-2)?\.html"/);
+    const ids = [...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
+    assert.equal(new Set(ids).size, ids.length);
+    const index = readFileSync(join(out, pageHtmlPath('matrix/operations/index.md')), 'utf8');
+    assert.equal(index.split('href="q-r/qrDelete.html"').length, 2);
+    assert.ok(index.includes('<code>qrdelete</code>'));
   } finally {
     rmSync(out, { recursive: true, force: true });
   }

@@ -16,6 +16,18 @@ import { LOG10E } from '@danielsimonjr/mathts-compat';
 LOG10E  // 0.4342944819032518
 ```
 
+## Examples
+
+Convert the natural logarithm of one thousand to base ten.
+
+```ts
+console.log((Math.log(1000) * LOG10E).toFixed(2));
+```
+
+```text
+3.00
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

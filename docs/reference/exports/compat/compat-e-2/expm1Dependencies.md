@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include expm1 in a custom math instan
 import { expm1Dependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use expm1 in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(expm1Dependencies);
+console.log(math.expm1(2));
+```
+
 ## Bundle contents
 
 [`ComplexDependencies`](../compat-c-1/ComplexDependencies.md), `createExpm1`, `typedDependencies`
 
-See the reference for [`expm1`](expm1.md).
+## See also
+
+[`expm1`](expm1.md)
 
 ## Reference
 

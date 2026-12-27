@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include RangeNode in a custom math in
 import { RangeNodeDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(RangeNodeDependencies);
+```
+
 ## Bundle contents
 
 [`NodeDependencies`](../compat-n-1/NodeDependencies.md), `createRangeNode`
 
-See the reference for [`RangeNode`](RangeNode.md).
+## See also
+
+[`RangeNode`](RangeNode.md)
 
 ## Reference
 

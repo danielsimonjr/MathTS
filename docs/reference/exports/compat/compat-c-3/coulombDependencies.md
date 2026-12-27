@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include coulomb in a custom math inst
 import { coulombDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(coulombDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`UnitDependencies`](../compat-u-w/UnitDependencies.md), `createCoulomb`
 
-See the reference for [`coulomb`](coulomb.md).
+## See also
+
+[`coulomb`](coulomb.md)
 
 ## Reference
 

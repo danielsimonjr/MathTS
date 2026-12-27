@@ -16,6 +16,39 @@ import { SFC64 } from '@danielsimonjr/mathts-statistics';
 new SFC64(seed?: SeedInput)
 ```
 
+## Examples
+
+Reproduce the first three values from a fixed seed.
+
+```ts
+const bits = new SFC64(42);
+const draws = Array.from({ length: 3 }, () => bits.nextDouble().toFixed(6));
+console.log(draws.join(', '));
+```
+
+```text
+0.529936, 0.378249, 0.945412
+```
+
+## Public members
+
+```text
+readonly name = "SFC64"
+// Step SFC64 in pure 32-bit limb arithmetic (zero BigInt allocation).
+nextRaw64ToParts(): void
+// Spawn `nChildren` independent child SFC64 generators.
+spawn(nChildren: number): SFC64[]
+// Snapshot of the 4 × uint64 internal state and 32-bit cache.
+get state(): SFC64State
+set state(value: BitGeneratorState)
+```
+
+## Other imports
+
+```ts
+import { SFC64 } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

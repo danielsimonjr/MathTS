@@ -16,6 +16,24 @@ import { tensorQr } from '@danielsimonjr/mathts-tensor';
 tensorQr(t: Tensor, rowAxes: ReadonlyArray<number>, opts?: TensorQrOpts): TensorQrResult
 ```
 
+## Examples
+
+Read the dimensions of the triangular factor.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+const a = float64([
+  [4, 0],
+  [0, 9],
+]);
+console.log(JSON.stringify(tensorQr(a, [0]).R.shape));
+```
+
+```text
+[2,2]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

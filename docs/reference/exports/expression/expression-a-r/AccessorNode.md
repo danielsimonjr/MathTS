@@ -16,6 +16,27 @@ import { AccessorNode } from '@danielsimonjr/mathts-expression';
 new AccessorNode(object: MathNode, index: MathNode, optionalChaining?: boolean)
 ```
 
+## Details
+
+```text
+AccessorNode: ReturnType<typeof createAccessorNode>
+```
+
+## Examples
+
+Write an indexed expression for the first item of a vector.
+
+```ts
+import { SymbolNode, IndexNode, ConstantNode } from '@danielsimonjr/mathts-expression';
+
+const node = new AccessorNode(new SymbolNode('v'), new IndexNode([new ConstantNode(1)]));
+console.log(node.toString());
+```
+
+```text
+v[1]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -16,6 +16,24 @@ import { isinteger } from '@danielsimonjr/mathts-tensor';
 isinteger(x: unknown): boolean
 ```
 
+## Examples
+
+Whole values can still use floating-point storage.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+const a = float64([
+  [1, 2],
+  [3, 4],
+]);
+console.log(JSON.stringify(isinteger(a)));
+```
+
+```text
+false
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

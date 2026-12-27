@@ -10,6 +10,18 @@ Standard acceleration due to gravity, exactly 9.80665 m/s².
 import { gravity } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Express this quantity using SI base units.
+
+```ts
+console.log(gravity.toSI().toString());
+```
+
+```text
+9.80665 m / s^2
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

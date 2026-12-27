@@ -18,6 +18,20 @@ toBest(x, unitList)
 toBest(x, unitList, options)
 ```
 
+## Examples
+
+Format a long distance with a suitable unit prefix.
+
+```ts
+import { unit } from '@danielsimonjr/mathts-compat';
+
+console.log(toBest(unit(3000, 'm')).toString());
+```
+
+```text
+3 km
+```
+
 ## Registered argument types
 
 ```text

@@ -18,6 +18,18 @@ sparse(data)
 sparse(data, datatype)
 ```
 
+## Examples
+
+Read the storage format of a new sparse matrix.
+
+```ts
+console.log(sparse([[0, 1]]).storage());
+```
+
+```text
+sparse
+```
+
 ## Registered argument types
 
 ```text

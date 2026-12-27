@@ -17,6 +17,14 @@ multinomial(a1, a2, ..., an)
 multinomial(A)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(multinomial([1, 2, 1]));
+```
+
 ## Registered argument types
 
 ```text

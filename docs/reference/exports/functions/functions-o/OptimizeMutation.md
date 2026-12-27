@@ -16,6 +16,27 @@ import { OptimizeMutation } from '@danielsimonjr/mathts-functions';
 new OptimizeMutation(weight?: number)
 ```
 
+## Examples
+
+Check whether the search passes the entire candidate expression to the refitting step.
+
+```ts
+console.log(new OptimizeMutation().wholeGenotype);
+```
+
+```text
+true
+```
+
+## Public members
+
+```text
+readonly name = "optimize"
+readonly wholeGenotype = true
+readonly alwaysAccepted = true
+apply(node: ScalarNode, rng: SeededRng, context: ScalarMutationContext): MutationOutcome | null
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

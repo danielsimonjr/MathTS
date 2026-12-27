@@ -16,6 +16,14 @@ import { acos } from '@danielsimonjr/mathts-compat';
 acos(x)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(acos(0.5));
+```
+
 ## Registered argument types
 
 ```text

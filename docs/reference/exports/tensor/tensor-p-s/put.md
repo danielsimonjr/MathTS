@@ -16,6 +16,24 @@ import { put } from '@danielsimonjr/mathts-tensor';
 put(t: Tensor, indices: number | Tensor | NestedTensorValue, values: Tensor | NestedTensorValue, mode?: IndexMode): Tensor
 ```
 
+## Examples
+
+Replace the entry at flattened index 1.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+const a = float64([
+  [1, 2],
+  [3, 4],
+]);
+console.log(JSON.stringify(put(a, 1, 9).toArray()));
+```
+
+```text
+[[1,9],[3,4]]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

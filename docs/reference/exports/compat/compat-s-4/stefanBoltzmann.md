@@ -10,6 +10,18 @@ Stefan–Boltzmann constant in W/(m²·K⁴), relating a blackbody’s radiant p
 import { stefanBoltzmann } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Express this quantity using SI base units.
+
+```ts
+console.log(stefanBoltzmann.toSI().toString());
+```
+
+```text
+5.67037441918443e-8 kg / (s^3 K^4)
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

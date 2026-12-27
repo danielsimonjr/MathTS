@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include e in a custom math instance.
 import { eDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(eDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), `createE`
 
-See the reference for [`e`](e.md).
+## See also
+
+[`e`](e.md)
 
 ## Reference
 

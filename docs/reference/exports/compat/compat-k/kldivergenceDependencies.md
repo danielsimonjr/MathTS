@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include kldivergence in a custom math
 import { kldivergenceDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use kldivergence in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(kldivergenceDependencies);
+console.log(math.kldivergence([0.7, 0.5, 0.4], [0.2, 0.9, 0.5]));
+```
+
 ## Bundle contents
 
-`createKldivergence`, [`divideDependencies`](../compat-d-1/divideDependencies.md), [`dotDivideDependencies`](../compat-d-2/dotDivideDependencies.md), [`isNumericDependencies`](../compat-i-3/isNumericDependencies.md), [`logDependencies`](../compat-l-2/logDependencies.md), [`mapDependencies`](../compat-m-1/mapDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`multiplyDependencies`](../compat-m-2/multiplyDependencies.md), [`sumDependencies`](../compat-s-4/sumDependencies.md), `typedDependencies`
+`createKldivergence`, [`divideDependencies`](../compat-d-1/divideDependencies.md), [`dotDivideDependencies`](../compat-d-2/dotDivideDependencies.md), [`isNumericDependencies`](../compat-i-2/isNumericDependencies.md), [`logDependencies`](../compat-l-2/logDependencies.md), [`mapDependencies`](../compat-m-1/mapDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`multiplyDependencies`](../compat-m-2/multiplyDependencies.md), [`sumDependencies`](../compat-s-4/sumDependencies.md), `typedDependencies`
 
-See the reference for [`kldivergence`](kldivergence.md).
+## See also
+
+[`kldivergence`](kldivergence.md)
 
 ## Reference
 

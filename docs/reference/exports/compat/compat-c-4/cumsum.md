@@ -17,6 +17,14 @@ cumsum(a, b, c, ...)
 cumsum(A)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(cumsum(2, 3, 4, 1));
+```
+
 ## Registered argument types
 
 ```text

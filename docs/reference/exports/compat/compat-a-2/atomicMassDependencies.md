@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include atomicMass in a custom math i
 import { atomicMassDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(atomicMassDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`UnitDependencies`](../compat-u-w/UnitDependencies.md), `createAtomicMass`
 
-See the reference for [`atomicMass`](atomicMass.md).
+## See also
+
+[`atomicMass`](atomicMass.md)
 
 ## Reference
 

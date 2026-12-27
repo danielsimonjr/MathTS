@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include bigint in a custom math insta
 import { bigintDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use bigint in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(bigintDependencies);
+console.log(math.bigint('123123123123123123'));
+```
+
 ## Bundle contents
 
 `createBigint`, `typedDependencies`
 
-See the reference for [`bigint`](bigint.md).
+## See also
+
+[`bigint`](bigint.md)
 
 ## Reference
 

@@ -16,6 +16,19 @@ import { padeApproximant } from '@danielsimonjr/mathts-wasm';
 padeApproximant(coeffs: Float64Array, m: number, n: number): Float64Array
 ```
 
+## Examples
+
+Approximate exp(x) with a linear numerator and denominator. Each pair starts with the constant term.
+
+```ts
+const result = padeApproximant(Float64Array.of(1, 1, 0.5), 1, 1);
+console.log(result.join(', '));
+```
+
+```text
+1, 0.5, 1, -0.5
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

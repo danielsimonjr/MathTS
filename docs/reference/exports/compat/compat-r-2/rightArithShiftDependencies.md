@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include rightArithShift in a custom m
 import { rightArithShiftDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(rightArithShiftDependencies);
+```
+
 ## Bundle contents
 
-[`DenseMatrixDependencies`](../compat-d-1/DenseMatrixDependencies.md), `createRightArithShift`, [`isZeroDependencies`](../compat-i-4/isZeroDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), `typedDependencies`, [`zerosDependencies`](../compat-x-z/zerosDependencies.md)
+[`DenseMatrixDependencies`](../compat-d-1/DenseMatrixDependencies.md), `createRightArithShift`, [`isZeroDependencies`](../compat-i-3/isZeroDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), `typedDependencies`, [`zerosDependencies`](../compat-x-z/zerosDependencies.md)
 
-See the reference for [`rightArithShift`](rightArithShift.md).
+## See also
+
+[`rightArithShift`](rightArithShift.md)
 
 ## Reference
 

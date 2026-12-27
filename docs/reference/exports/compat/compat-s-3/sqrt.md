@@ -16,6 +16,14 @@ import { sqrt } from '@danielsimonjr/mathts-compat';
 sqrt(x)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(sqrt(25));
+```
+
 ## Registered argument types
 
 ```text

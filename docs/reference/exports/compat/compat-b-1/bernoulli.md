@@ -16,6 +16,14 @@ import { bernoulli } from '@danielsimonjr/mathts-compat';
 bernoulli(n)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(bernoulli(4));
+```
+
 ## Registered argument types
 
 ```text

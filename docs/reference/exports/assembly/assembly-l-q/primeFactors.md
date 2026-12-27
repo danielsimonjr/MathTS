@@ -16,6 +16,19 @@ import { primeFactors } from '@danielsimonjr/mathts-wasm';
 primeFactors(n: number): Float64Array
 ```
 
+## Examples
+
+List the prime factors of eighteen with multiplicity.
+
+```ts
+const result = primeFactors(18);
+console.log(result.join(', '));
+```
+
+```text
+2, 3, 3
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

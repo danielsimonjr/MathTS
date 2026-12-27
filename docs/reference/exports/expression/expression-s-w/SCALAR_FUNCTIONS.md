@@ -10,6 +10,24 @@ Ordered list of function names accepted by the scalar expression builder.
 import { SCALAR_FUNCTIONS } from '@danielsimonjr/mathts-expression';
 ```
 
+## Details
+
+```text
+SCALAR_FUNCTIONS: readonly ScalarFunctionName[]
+```
+
+## Examples
+
+Check whether exp can be compiled as a scalar function.
+
+```ts
+console.log(SCALAR_FUNCTIONS.includes('exp'));
+```
+
+```text
+true
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

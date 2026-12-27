@@ -17,6 +17,21 @@ tensorExpand(expr: Tensor): Tensor
 tensorExpand(expr: TensorExpr): TensorExpr
 ```
 
+## Examples
+
+Distribute the factor over a sum. The outer operation becomes addition.
+
+```ts
+import { tensorSymbol, tensorScale, tensorAdd } from '@danielsimonjr/mathts-tensor';
+
+const x = tensorSymbol('X', [2, 2]);
+console.log(tensorExpand(tensorScale(2, tensorAdd(x, x))).kind);
+```
+
+```text
+add
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

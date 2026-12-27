@@ -16,6 +16,29 @@ import { rightLogShift } from '@danielsimonjr/mathts-parallel';
 rightLogShift(a: Int32Array, b: Int32Array | number, options?: ChunkOptions): Int32Array
 ```
 
+## Details
+
+The operation returns a fresh Int32Array and runs in the calling thread.
+
+A scalar shift count applies to every element. Only the low five bits of each count are used.
+
+## Examples
+
+Apply the JavaScript >>> operator element by element.
+
+```ts
+const result = rightLogShift(new Int32Array([6, -8]), 1);
+console.log(result.join(', '));
+```
+
+```text
+3, 2147483644
+```
+
+## See also
+
+[`leftShift`](leftShift.md), [`rightArithShift`](rightArithShift.md)
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

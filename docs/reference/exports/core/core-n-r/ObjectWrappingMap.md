@@ -16,6 +16,41 @@ import { ObjectWrappingMap } from '@danielsimonjr/mathts-core';
 new ObjectWrappingMap(object: Record<string, V>)
 ```
 
+## Examples
+
+Write through the map and read the same value on the original object.
+
+```ts
+const point = { x: 3, y: 4 };
+const coordinates = new ObjectWrappingMap(point);
+coordinates.set('x', 8);
+console.log(point.x);
+```
+
+```text
+8
+```
+
+## Public members
+
+```text
+wrappedObject: Record<string, V>
+keys(): MapKeyIterator<K, V>
+get(key: K): V | undefined
+set(key: K, value: V): this
+has(key: K): boolean
+// Return the value for `key`; when the key is absent, set it to `defaultValue` first. Declared because the ESNext `Map` (TC39 upsert) has it, and `implements Map` requires it.
+getOrInsert(key: K, defaultValue: V): V
+// Return the value for `key`; when the key is absent, set it to `callback(key)` first. Declared because the ESNext `Map` (TC39 upsert) has it, and `implements Map` requires it.
+getOrInsertComputed(key: K, callback: (key: K) => V): V
+entries(): MapEntriesIterator<K, V>
+values(): MapValueIterator<K, V>
+forEach(callback: (value: V, key: K, map: Map<K, V>) => void): void
+delete(key: K): boolean
+clear(): void
+get size(): number
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

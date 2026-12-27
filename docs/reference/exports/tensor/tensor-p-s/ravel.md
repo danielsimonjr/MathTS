@@ -16,6 +16,24 @@ import { ravel } from '@danielsimonjr/mathts-tensor';
 ravel(t: Tensor): Tensor
 ```
 
+## Examples
+
+Read a matrix as a single vector in row-major order.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+const a = float64([
+  [1, 2],
+  [3, 4],
+]);
+console.log(JSON.stringify(ravel(a).toArray()));
+```
+
+```text
+[1,2,3,4]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

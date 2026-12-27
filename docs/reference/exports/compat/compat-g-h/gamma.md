@@ -16,6 +16,14 @@ import { gamma } from '@danielsimonjr/mathts-compat';
 gamma(n)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(gamma(4));
+```
+
 ## Registered argument types
 
 ```text

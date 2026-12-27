@@ -16,6 +16,37 @@ import { NonlinearConstraint } from '@danielsimonjr/mathts-functions';
 new NonlinearConstraint(fun: (x: number[]) => number | number[], lb: LimitInput, ub: LimitInput, options: NonlinearConstraintOptions = {})
 ```
 
+## Examples
+
+Evaluate the squared length before applying a unit upper bound.
+
+```ts
+console.log(new NonlinearConstraint((x) => x[0] ** 2, 0, 1).values([0.5])[0]);
+```
+
+```text
+0.25
+```
+
+## Public members
+
+```text
+// Constraint function, one value or a vector of values.
+readonly fun: (x: number[]) => number | number[]
+// Lower limits.
+readonly lb: number | number[]
+// Upper limits.
+readonly ub: number | number[]
+// Derivative settings.
+readonly options: Readonly<NonlinearConstraintOptions>
+// Constraint values as a vector.
+values(x: readonly number[]): number[]
+// Jacobian rows at `x`, by the user function or by finite differences.
+jacobian(x: readonly number[]): number[][]
+// Distances `fun(x) - lb` and `ub - fun(x)`; a negative entry is a violation.
+residual(x: readonly number[]): { lower: number[]; upper: number[]; }
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -17,6 +17,24 @@ tensorTranspose(input: Tensor, perm?: ReadonlyArray<number>, opts?: TensorTransp
 tensorTranspose(input: TensorExpr, perm?: ReadonlyArray<number>, opts?: TensorTransposeOptions): TensorTransposeExpr
 ```
 
+## Examples
+
+Transpose a matrix by swapping its two axes.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+const a = float64([
+  [1, 2],
+  [3, 4],
+]);
+console.log(JSON.stringify(tensorTranspose(a, [1, 0]).toArray()));
+```
+
+```text
+[[1,3],[2,4]]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

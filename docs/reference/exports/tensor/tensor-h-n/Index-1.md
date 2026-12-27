@@ -16,6 +16,41 @@ import { Index } from '@danielsimonjr/mathts-tensor';
 new Index(dim: number, opts?: IndexOpts)
 ```
 
+## Examples
+
+Name an axis with four components.
+
+```ts
+console.log(new Index(4, { name: 'row' }).name);
+```
+
+```text
+row
+```
+
+## Public members
+
+```text
+readonly id: symbol
+readonly dim: number
+readonly name?: string
+readonly tags: ReadonlyArray<string>
+readonly primeLevel: number
+// Return a new Index with `primeLevel` incremented by `by` (default 1).
+prime(by?: number): Index
+// Return a new Index with `primeLevel` reset to 0.
+noprime(): Index
+// Return a new Index with `tag` added to its tag list (no-op if already present).
+addTag(tag: string): Index
+// Return a new Index with `tag` removed from its tag list (no-op if absent).
+removeTag(tag: string): Index
+// True if `tag` is in this index's tag list.
+hasTag(tag: string): boolean
+// Two indices match iff they share the same `id` AND the same `primeLevel`. Dimension is NOT used for matching — it is validated at contraction time.
+matches(other: Index): boolean
+toString(): string
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

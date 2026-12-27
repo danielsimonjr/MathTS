@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include molarPlanckConstant in a cust
 import { molarPlanckConstantDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(molarPlanckConstantDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`UnitDependencies`](../compat-u-w/UnitDependencies.md), `createMolarPlanckConstant`
 
-See the reference for [`molarPlanckConstant`](molarPlanckConstant.md).
+## See also
+
+[`molarPlanckConstant`](molarPlanckConstant.md)
 
 ## Reference
 

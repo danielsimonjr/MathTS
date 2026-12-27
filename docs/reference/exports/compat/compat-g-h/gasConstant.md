@@ -10,6 +10,18 @@ Molar gas constant in J/(mol·K), relating pressure, volume, amount of gas and t
 import { gasConstant } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Express this quantity using SI base units.
+
+```ts
+console.log(gasConstant.toSI().toString());
+```
+
+```text
+8.31446261815324 (kg m^2) / (s^2 K mol)
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

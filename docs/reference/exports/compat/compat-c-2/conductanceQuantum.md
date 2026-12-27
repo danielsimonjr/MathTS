@@ -10,6 +10,18 @@ Conductance quantum in siemens for a spin-degenerate transport channel.
 import { conductanceQuantum } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Express this quantity using SI base units.
+
+```ts
+console.log(conductanceQuantum.toSI().toString());
+```
+
+```text
+7.748091729863649e-5 (s^3 A^2) / (kg m^2)
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

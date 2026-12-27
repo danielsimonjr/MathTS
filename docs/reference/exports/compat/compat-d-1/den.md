@@ -16,6 +16,20 @@ import { den } from '@danielsimonjr/mathts-compat';
 den(x)
 ```
 
+## Examples
+
+Read the denominator after reduction.
+
+```ts
+import { fraction } from '@danielsimonjr/mathts-compat';
+
+console.log(den(fraction(8, 12)).toString());
+```
+
+```text
+3
+```
+
 ## Registered argument types
 
 ```text

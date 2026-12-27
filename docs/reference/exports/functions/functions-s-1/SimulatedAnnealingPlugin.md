@@ -16,6 +16,29 @@ import { SimulatedAnnealingPlugin } from '@danielsimonjr/mathts-functions';
 new SimulatedAnnealingPlugin(options: { readonly alpha?: number } = {})
 ```
 
+## Examples
+
+Inspect the perturbation scale halfway through five annealing cycles.
+
+```ts
+const hooks = new SimulatedAnnealingPlugin().createHooks();
+hooks.onCycleStart?.(2, 5);
+console.log(hooks.constantScale?.());
+```
+
+```text
+0.5
+```
+
+## Public members
+
+```text
+readonly name = "simulated-annealing"
+// Cost difference that is accepted with probability 1/e at temperature 1.
+readonly alpha: number
+createHooks(): PluginHooks
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

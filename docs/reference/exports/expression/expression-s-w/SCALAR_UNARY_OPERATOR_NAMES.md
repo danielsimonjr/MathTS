@@ -10,6 +10,24 @@ Ordered names of built-in one-argument operations after scalar lowering.
 import { SCALAR_UNARY_OPERATOR_NAMES } from '@danielsimonjr/mathts-expression';
 ```
 
+## Details
+
+```text
+SCALAR_UNARY_OPERATOR_NAMES: readonly ScalarUnaryOperatorName[]
+```
+
+## Examples
+
+Look up the logarithm by its operator name.
+
+```ts
+console.log(SCALAR_UNARY_OPERATOR_NAMES.includes('log'));
+```
+
+```text
+true
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

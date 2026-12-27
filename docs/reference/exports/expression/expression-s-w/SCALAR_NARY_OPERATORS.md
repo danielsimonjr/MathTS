@@ -10,6 +10,24 @@ Definitions of the three-argument scalar operators, indexed by operator name.
 import { SCALAR_NARY_OPERATORS } from '@danielsimonjr/mathts-expression';
 ```
 
+## Details
+
+```text
+SCALAR_NARY_OPERATORS: Readonly<{ clamp: ScalarNaryOperatorSpec<"clamp">; fma: ScalarNaryOperatorSpec<"fma">; muladd: ScalarNaryOperatorSpec<"muladd">; }>
+```
+
+## Examples
+
+Check whether clamp has a scalar implementation.
+
+```ts
+console.log(Object.hasOwn(SCALAR_NARY_OPERATORS, 'clamp'));
+```
+
+```text
+true
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -16,6 +16,31 @@ import { mapSlices } from '@danielsimonjr/mathts-compat';
 mapSlices(A, dim, callback)
 ```
 
+## Examples
+
+Select the maximum value along each row.
+
+```ts
+import { max } from '@danielsimonjr/mathts-compat';
+
+console.log(
+  JSON.stringify(
+    mapSlices(
+      [
+        [1, 2],
+        [3, 4],
+      ],
+      1,
+      max
+    )
+  )
+);
+```
+
+```text
+[2,4]
+```
+
 ## Registered argument types
 
 ```text

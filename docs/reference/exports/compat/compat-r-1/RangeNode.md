@@ -17,6 +17,27 @@ new RangeNode<TStart extends MathNode, TEnd extends MathNode, TStep extends Math
 new RangeNode(start: mathFunctions.MathNode, end: mathFunctions.MathNode, step?: mathFunctions.MathNode | null)
 ```
 
+## Details
+
+```text
+RangeNode: Symbols['RangeNode']
+```
+
+## Examples
+
+Represent the integers from one through five.
+
+```ts
+import { ConstantNode } from '@danielsimonjr/mathts-compat';
+
+const node = new RangeNode(new ConstantNode(1), new ConstantNode(5));
+console.log(node.toString());
+```
+
+```text
+1:5
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

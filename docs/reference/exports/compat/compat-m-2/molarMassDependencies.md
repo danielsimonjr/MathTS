@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include molarMass in a custom math in
 import { molarMassDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(molarMassDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`UnitDependencies`](../compat-u-w/UnitDependencies.md), `createMolarMass`
 
-See the reference for [`molarMass`](molarMass.md).
+## See also
+
+[`molarMass`](molarMass.md)
 
 ## Reference
 

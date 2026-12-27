@@ -10,11 +10,35 @@ Pass this dependency bundle to create() to include lyap in a custom math instanc
 import { lyapDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use lyap in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(lyapDependencies);
+console.log(
+  math.lyap(
+    [
+      [-2, 0],
+      [1, -4],
+    ],
+    [
+      [3, 1],
+      [1, 3],
+    ]
+  )
+);
+```
+
 ## Bundle contents
 
 `createLyap`, [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`multiplyDependencies`](../compat-m-2/multiplyDependencies.md), [`sylvesterDependencies`](../compat-s-4/sylvesterDependencies.md), [`transposeDependencies`](../compat-t/transposeDependencies.md), `typedDependencies`
 
-See the reference for [`lyap`](lyap.md).
+## See also
+
+[`lyap`](lyap.md)
 
 ## Reference
 

@@ -10,6 +10,29 @@ Default settings used when constructing a ComputePool.
 import { DEFAULT_POOL_CONFIG } from '@danielsimonjr/mathts-parallel';
 ```
 
+## Details
+
+```text
+DEFAULT_POOL_CONFIG: ComputePoolConfig
+```
+
+## Examples
+
+Override the worker limit in a local copy of the defaults.
+
+```ts
+const config = { ...DEFAULT_POOL_CONFIG, maxWorkers: 2 };
+console.log(config.chunkSize);
+```
+
+```text
+10000
+```
+
+## See also
+
+[`ComputePool`](ComputePool.md), [`DEFAULT_THRESHOLD_BY_OP`](DEFAULT_THRESHOLD_BY_OP.md)
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

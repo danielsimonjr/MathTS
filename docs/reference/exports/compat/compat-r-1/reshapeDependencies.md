@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include reshape in a custom math inst
 import { reshapeDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use reshape in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(reshapeDependencies);
+console.log(math.reshape([1, 2, 3, 4, 5, 6], [2, 3]));
+```
+
 ## Bundle contents
 
-`createReshape`, [`isIntegerDependencies`](../compat-i-3/isIntegerDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), `typedDependencies`
+`createReshape`, [`isIntegerDependencies`](../compat-i-2/isIntegerDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), `typedDependencies`
 
-See the reference for [`reshape`](reshape.md).
+## See also
+
+[`reshape`](reshape.md)
 
 ## Reference
 

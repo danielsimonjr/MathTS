@@ -16,6 +16,14 @@ import { count } from '@danielsimonjr/mathts-compat';
 count(x)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(count('hello world'));
+```
+
 ## Registered argument types
 
 ```text

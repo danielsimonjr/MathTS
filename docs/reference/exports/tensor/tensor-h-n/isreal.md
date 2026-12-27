@@ -16,6 +16,24 @@ import { isreal } from '@danielsimonjr/mathts-tensor';
 isreal(x: unknown): boolean
 ```
 
+## Examples
+
+Test a tensor with real entries.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+const a = float64([
+  [1, 2],
+  [3, 4],
+]);
+console.log(JSON.stringify(isreal(a)));
+```
+
+```text
+true
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

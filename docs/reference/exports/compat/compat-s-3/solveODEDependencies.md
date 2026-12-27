@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include solveODE in a custom math ins
 import { solveODEDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(solveODEDependencies);
+```
+
 ## Bundle contents
 
-[`absDependencies`](../compat-a-1/absDependencies.md), [`addDependencies`](../compat-a-1/addDependencies.md), [`bignumberDependencies`](../compat-b-1/bignumberDependencies-2.md), `createSolveODE`, [`divideDependencies`](../compat-d-1/divideDependencies.md), [`isNegativeDependencies`](../compat-i-3/isNegativeDependencies.md), [`isPositiveDependencies`](../compat-i-4/isPositiveDependencies.md), [`largerDependencies`](../compat-l-1/largerDependencies.md), [`mapDependencies`](../compat-m-1/mapDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`maxDependencies`](../compat-m-1/maxDependencies.md), [`multiplyDependencies`](../compat-m-2/multiplyDependencies.md), [`smallerDependencies`](smallerDependencies.md), [`subtractDependencies`](../compat-s-4/subtractDependencies.md), `typedDependencies`, [`unaryMinusDependencies`](../compat-u-w/unaryMinusDependencies.md)
+[`absDependencies`](../compat-a-1/absDependencies.md), [`addDependencies`](../compat-a-1/addDependencies.md), [`bignumberDependencies`](../compat-b-1/bignumberDependencies-2.md), `createSolveODE`, [`divideDependencies`](../compat-d-1/divideDependencies.md), [`isNegativeDependencies`](../compat-i-2/isNegativeDependencies.md), [`isPositiveDependencies`](../compat-i-3/isPositiveDependencies.md), [`largerDependencies`](../compat-l-1/largerDependencies.md), [`mapDependencies`](../compat-m-1/mapDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`maxDependencies`](../compat-m-1/maxDependencies.md), [`multiplyDependencies`](../compat-m-2/multiplyDependencies.md), [`smallerDependencies`](smallerDependencies.md), [`subtractDependencies`](../compat-s-4/subtractDependencies.md), `typedDependencies`, [`unaryMinusDependencies`](../compat-u-w/unaryMinusDependencies.md)
 
-See the reference for [`solveODE`](solveODE.md).
+## See also
+
+[`solveODE`](solveODE.md)
 
 ## Reference
 

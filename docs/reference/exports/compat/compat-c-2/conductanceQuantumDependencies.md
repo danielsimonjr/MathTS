@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include conductanceQuantum in a custo
 import { conductanceQuantumDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(conductanceQuantumDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`UnitDependencies`](../compat-u-w/UnitDependencies.md), `createConductanceQuantum`
 
-See the reference for [`conductanceQuantum`](conductanceQuantum.md).
+## See also
+
+[`conductanceQuantum`](conductanceQuantum.md)
 
 ## Reference
 

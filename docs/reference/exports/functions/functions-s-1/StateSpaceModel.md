@@ -16,6 +16,121 @@ import { StateSpaceModel } from '@danielsimonjr/mathts-functions';
 new StateSpaceModel(A: AbcdMatrixInput, B: AbcdMatrixInput, C: AbcdMatrixInput, D: AbcdMatrixInput, dtOrOpts?: DtOrOptions)
 ```
 
+## Examples
+
+Check whether a first-order model uses continuous time.
+
+```ts
+console.log(new StateSpaceModel([[-1]], [[1]], [[2]], [[0]]).isContinuous);
+```
+
+```text
+true
+```
+
+## Public members
+
+```text
+// Model representation tag (`'ss'`).
+readonly type: LtiModelType
+// State matrix (`states x states`).
+readonly A: number[][]
+// Input matrix (`states x inputs`).
+readonly B: number[][]
+// Output matrix (`outputs x states`).
+readonly C: number[][]
+// Feedthrough matrix (`outputs x inputs`).
+readonly D: number[][]
+// Sample period (`0` for continuous-time, `> 0` for discrete-time).
+readonly dt: number
+// Number of states.
+readonly states: number
+// Number of input channels.
+readonly inputs: number
+// Number of output channels.
+readonly outputs: number
+// Optional model name.
+readonly name?: string
+// State names.
+readonly stateName: readonly string[]
+// Input channel names.
+readonly inputName: readonly string[]
+// Output channel names.
+readonly outputName: readonly string[]
+// Per-input transport delays.
+readonly inputDelay: readonly number[]
+// Per-output transport delays.
+readonly outputDelay: readonly number[]
+// Optional `outputs x inputs` I/O delay matrix.
+readonly ioDelay?: readonly (readonly number[])[]
+// MATLAB-style alias for dt.
+get Ts(): number
+// `true` when the system has one input and one output.
+get isSiso(): boolean
+// `true` when `dt > 0` (discrete-time).
+get isDiscrete(): boolean
+// `true` when `dt === 0` (continuous-time).
+get isContinuous(): boolean
+// State-space realizations are always proper.
+get isProper(): boolean
+// `true` when the feedthrough matrix `D` is identically zero.
+get isStrictlyProper(): boolean
+// Return a deep clone of this `StateSpaceModel`.
+toSs(): StateSpaceModel
+// Convert to a TransferFunctionModel (supports both SISO and MIMO).
+toTf(): TransferFunctionModel
+// Convert a SISO state-space model to a ZerosPolesGainModel.
+toZpk(): ZerosPolesGainModel
+// Discretize a continuous-time state-space model with sample period `dt`. The delays become whole samples; `'zoh'` on a SISO model also handles a fractional delay exactly.
+toDiscrete(dt: number, method?: DiscretizeMethod): StateSpaceModel
+// Compute system poles as eigenvalues of `A`.
+poles(): ComplexPoint[]
+// Compute system zeros (SISO via `ss2zpk`; square MIMO with invertible `D` via `eig(A - B D^-1 C)`).
+zeros(): ComplexPoint[]
+// Compute controllability matrix `[B, A B, ..., A^(n-1) B]`.
+ctrb(): number[][]
+// Compute observability matrix `[C; C A; ...; C A^(n-1)]`.
+obsv(): number[][]
+// Compute DC gain (`number` for SISO, `number[][]` for MIMO).
+dcgain(): number | number[][]
+// Compute natural frequencies, damping ratios, and time constants of poles.
+damp(): DampResult
+// Compute the H2 (`p = 2`) or H-infinity (`p = Infinity`) system norm.
+norm(p?: LtiNormType, tol?: number): number
+// Evaluate the transfer matrix `C (s I - A)^{-1} B + D` at complex `s` (or `z`), delays included.
+evalfr(s: ControlComplexInput): ComplexPoint | ComplexPoint[][]
+// Negate the output (`-sys`).
+negate(): StateSpaceModel
+// Scale the output by a finite scalar `k` (`k * sys`).
+scale(k: number): StateSpaceModel
+// Parallel addition `this + other`.
+add(other: LtiModel | number): StateSpaceModel
+// Parallel subtraction `this - other`.
+sub(other: LtiModel | number): StateSpaceModel
+// Series multiplication `other * this` (cascade) or scalar scaling when `other` is a number.
+mul(other: LtiModel | number): StateSpaceModel
+// Series interconnection (`other * this`).
+series(other: LtiModel | number): StateSpaceModel
+// Parallel interconnection (`this + other`).
+parallel(other: LtiModel | number): StateSpaceModel
+// Feedback interconnection with `other` (defaults to unity identity gain, negative sign `-1`).
+feedback(other?: LtiModel | number, sign?: 1 | -1): StateSpaceModel
+// Compute complex frequency response for SISO state-space models.
+freqresp(w?: ControlVectorInput, n?: number): FreqRespResult
+// Compute Bode response (magnitude in dB, unwrapped phase in degrees) for SISO models.
+bode(w?: ControlVectorInput, n?: number): BodeResult
+// Compute step response.
+step(opts?: TimeResponseOptions): ControlTimeResponseResult
+// Compute impulse response.
+impulse(opts?: TimeResponseOptions): ControlTimeResponseResult
+// Compute zero-input response from initial state `x0`.
+initial(x0: ControlVectorInput, opts?: Omit<TimeResponseOptions, 'x0' | 'input'>): ControlTimeResponseResult
+// Simulate linear time response for input trajectory `u` and optional time vector `t`.
+lsim(u: ControlVectorInput | readonly (readonly number[])[], t?: ControlVectorInput, x0?: ControlVectorInput, opts?: LsimOptions): ControlTimeResponseResult
+// Human-readable summary of the state-space model.
+toString(): string
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

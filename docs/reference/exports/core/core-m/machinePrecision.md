@@ -16,6 +16,28 @@ import { machinePrecision } from '@danielsimonjr/mathts-core';
 machinePrecision  // 15.954589770191003
 ```
 
+## Examples
+
+Count the whole decimal digits of machine precision.
+
+```ts
+console.log(Math.floor(machinePrecision));
+```
+
+```text
+15
+```
+
+## Other imports
+
+```ts
+import { machinePrecision } from '@danielsimonjr/mathts-functions';
+```
+
+```ts
+import { machinePrecision } from '@danielsimonjr/mathts-numbers';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

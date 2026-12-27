@@ -16,6 +16,14 @@ import { clone } from '@danielsimonjr/mathts-compat';
 clone(x)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(clone(3.5));
+```
+
 ## Registered argument types
 
 ```text

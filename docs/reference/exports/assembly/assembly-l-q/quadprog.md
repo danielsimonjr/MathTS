@@ -16,6 +16,26 @@ import { quadprog } from '@danielsimonjr/mathts-wasm';
 quadprog(h: Float64Array, n: number, f: Float64Array, a: Float64Array, m: number, b: Float64Array): Float64Array
 ```
 
+## Examples
+
+Minimize x² − 4x subject to x ≤ 1.
+
+```ts
+const result = quadprog(
+  Float64Array.of(2),
+  1,
+  Float64Array.of(-4),
+  Float64Array.of(1),
+  1,
+  Float64Array.of(1)
+);
+console.log(result.join(', '));
+```
+
+```text
+1
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

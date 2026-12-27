@@ -19,6 +19,14 @@ fraction(num,den)
 fraction({n: num, d: den})
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(fraction(0.125));
+```
+
 ## Registered argument types
 
 ```text

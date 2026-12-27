@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include abs in a custom math instance
 import { absDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use abs in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(absDependencies);
+console.log(math.abs(3.5));
+```
+
 ## Bundle contents
 
 `createAbs`, `typedDependencies`
 
-See the reference for [`abs`](abs.md).
+## See also
+
+[`abs`](abs.md)
 
 ## Reference
 

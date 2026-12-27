@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include polynomialRoot in a custom ma
 import { polynomialRootDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(polynomialRootDependencies);
+```
+
 ## Bundle contents
 
-[`addDependencies`](../compat-a-1/addDependencies.md), [`cbrtDependencies`](../compat-c-1/cbrtDependencies.md), `createPolynomialRoot`, [`divideDependencies`](../compat-d-1/divideDependencies.md), [`equalScalarDependencies`](../compat-e-1/equalScalarDependencies.md), [`imDependencies`](../compat-i-1/imDependencies.md), [`isZeroDependencies`](../compat-i-4/isZeroDependencies.md), [`multiplyDependencies`](../compat-m-2/multiplyDependencies.md), [`reDependencies`](../compat-r-1/reDependencies.md), [`sqrtDependencies`](../compat-s-3/sqrtDependencies.md), [`subtractDependencies`](../compat-s-4/subtractDependencies.md), [`typeOfDependencies`](../compat-t/typeOfDependencies.md), `typedDependencies`, [`unaryMinusDependencies`](../compat-u-w/unaryMinusDependencies.md)
+[`addDependencies`](../compat-a-1/addDependencies.md), [`cbrtDependencies`](../compat-c-1/cbrtDependencies.md), `createPolynomialRoot`, [`divideDependencies`](../compat-d-1/divideDependencies.md), [`equalScalarDependencies`](../compat-e-1/equalScalarDependencies.md), [`imDependencies`](../compat-i-1/imDependencies.md), [`isZeroDependencies`](../compat-i-3/isZeroDependencies.md), [`multiplyDependencies`](../compat-m-2/multiplyDependencies.md), [`reDependencies`](../compat-r-1/reDependencies.md), [`sqrtDependencies`](../compat-s-3/sqrtDependencies.md), [`subtractDependencies`](../compat-s-4/subtractDependencies.md), [`typeOfDependencies`](../compat-t/typeOfDependencies.md), `typedDependencies`, [`unaryMinusDependencies`](../compat-u-w/unaryMinusDependencies.md)
 
-See the reference for [`polynomialRoot`](polynomialRoot.md).
+## See also
+
+[`polynomialRoot`](polynomialRoot.md)
 
 ## Reference
 

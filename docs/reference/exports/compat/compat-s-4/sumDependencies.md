@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include sum in a custom math instance
 import { sumDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use sum in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(sumDependencies);
+console.log(math.sum(2, 3, 4, 1));
+```
+
 ## Bundle contents
 
 [`addDependencies`](../compat-a-1/addDependencies.md), `createSum`, [`numericDependencies`](../compat-n-2/numericDependencies.md), `typedDependencies`
 
-See the reference for [`sum`](sum.md).
+## See also
+
+[`sum`](sum.md)
 
 ## Reference
 

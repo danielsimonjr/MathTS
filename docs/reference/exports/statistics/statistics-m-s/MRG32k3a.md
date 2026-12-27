@@ -16,6 +16,41 @@ import { MRG32k3a } from '@danielsimonjr/mathts-statistics';
 new MRG32k3a(seed?: SeedInput)
 ```
 
+## Examples
+
+Reproduce the first three values from a fixed seed.
+
+```ts
+const bits = new MRG32k3a(42);
+const draws = Array.from({ length: 3 }, () => bits.nextDouble().toFixed(6));
+console.log(draws.join(', '));
+```
+
+```text
+0.004376, 0.096996, 0.075537
+```
+
+## Public members
+
+```text
+readonly name = "MRG32k3a"
+nextUint32(): number
+nextRaw64ToParts(): void
+// Return uniform float64 in `(0, 1)` per L'Ecuyer's exact `z / (m1 + 1)` normalization.
+nextDouble(): number
+// Jump ahead by `substreams * 2^76` steps (exact L'Ecuyer substream advancement).
+jumped(jumps?: number): MRG32k3a
+spawn(nChildren: number): MRG32k3a[]
+get state(): MRG32k3aState
+set state(value: BitGeneratorState)
+```
+
+## Other imports
+
+```ts
+import { MRG32k3a } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

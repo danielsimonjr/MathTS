@@ -16,6 +16,19 @@ import { powerfit } from '@danielsimonjr/mathts-wasm';
 powerfit(xs: Float64Array, ys: Float64Array): Float64Array
 ```
 
+## Examples
+
+Fit a power law to the first three positive squares.
+
+```ts
+const result = powerfit(Float64Array.of(1, 2, 3), Float64Array.of(1, 4, 9));
+console.log(Array.from(result, (x) => x.toFixed(3)).join(', '));
+```
+
+```text
+1.000, 2.000
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

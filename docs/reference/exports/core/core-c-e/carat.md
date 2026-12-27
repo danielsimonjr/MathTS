@@ -16,6 +16,28 @@ import { carat } from '@danielsimonjr/mathts-core';
 carat  // 0.0002
 ```
 
+## Examples
+
+Convert two metric carats to kilograms.
+
+```ts
+console.log((2 * carat).toPrecision(6));
+```
+
+```text
+0.000400000
+```
+
+## Other imports
+
+```ts
+import { carat } from '@danielsimonjr/mathts-functions';
+```
+
+```ts
+import { carat } from '@danielsimonjr/mathts-units';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

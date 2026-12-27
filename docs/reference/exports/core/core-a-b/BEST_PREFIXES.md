@@ -10,6 +10,30 @@ The preferred prefixes considered when Unit.toBest chooses a readable scale for 
 import { BEST_PREFIXES } from '@danielsimonjr/mathts-core';
 ```
 
+## Details
+
+```text
+BEST_PREFIXES: ReadonlyArray<string>
+```
+
+## Examples
+
+Check whether automatic formatting can use the kilo prefix.
+
+```ts
+console.log(BEST_PREFIXES.includes('k'));
+```
+
+```text
+true
+```
+
+## Other imports
+
+```ts
+import { BEST_PREFIXES } from '@danielsimonjr/mathts-units';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

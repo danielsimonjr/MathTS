@@ -16,6 +16,18 @@ import { e } from '@danielsimonjr/mathts-compat';
 e  // 2.718281828459045
 ```
 
+## Examples
+
+Compute the growth factor for two periods of continuous growth at unit rate.
+
+```ts
+console.log((e ** 2).toFixed(4));
+```
+
+```text
+7.3891
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

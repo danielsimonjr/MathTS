@@ -16,6 +16,37 @@ import { InfeasibleSubset } from '@danielsimonjr/mathts-functions';
 new InfeasibleSubset(infeasible: boolean, members: readonly InfeasibleMember[], irreducible = true)
 ```
 
+## Examples
+
+Find the lower bound involved in a conflict with an inequality.
+
+```ts
+const conflict = new InfeasibleSubset(true, [
+  { group: 'lower', index: 0, name: 'x >= 4' },
+  { group: 'ineqlin', index: 0, name: 'x <= 2' },
+]);
+console.log(conflict.indices('lower').join(', '));
+```
+
+```text
+0
+```
+
+## Public members
+
+```text
+// The contradicting constraints and bounds; empty for a feasible problem.
+readonly members: readonly InfeasibleMember[]
+// Whether the whole problem is infeasible.
+readonly infeasible: boolean
+// Whether every member is proven necessary. False only for integer programs in which the search for a point without some member reached its node limit; that member stays.
+readonly irreducible: boolean
+// Sorted indices of the members of one group.
+indices(group: InfeasibleGroup): number[]
+// One line per member.
+toString(): string
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

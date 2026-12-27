@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include mad in a custom math instance
 import { madDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use mad in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(madDependencies);
+console.log(math.mad(10, 20, 30));
+```
+
 ## Bundle contents
 
 [`absDependencies`](../compat-a-1/absDependencies.md), `createMad`, [`mapDependencies`](mapDependencies.md), [`medianDependencies`](../compat-m-2/medianDependencies.md), [`subtractDependencies`](../compat-s-4/subtractDependencies.md), `typedDependencies`
 
-See the reference for [`mad`](mad.md).
+## See also
+
+[`mad`](mad.md)
 
 ## Reference
 

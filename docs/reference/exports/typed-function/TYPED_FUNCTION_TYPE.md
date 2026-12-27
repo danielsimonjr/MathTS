@@ -10,6 +10,28 @@ Global symbol used to identify types consistently across module boundaries and m
 import { TYPED_FUNCTION_TYPE } from '@danielsimonjr/mathts-typed-function';
 ```
 
+## Details
+
+```text
+TYPED_FUNCTION_TYPE: unique symbol
+```
+
+## Examples
+
+Tag a custom vector so a type test can identify it without checking its constructor name.
+
+```ts
+import { createRobustTypeTest } from '@danielsimonjr/mathts-typed-function';
+
+const vector = { [TYPED_FUNCTION_TYPE]: 'Vector2', x: 3, y: 4 };
+const isVector = createRobustTypeTest('Vector2', 'isVector2');
+console.log(isVector(vector));
+```
+
+```text
+true
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include exp in a custom math instance
 import { expDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use exp in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(expDependencies);
+console.log(math.exp(1.3));
+```
+
 ## Bundle contents
 
 `createExp`, `typedDependencies`
 
-See the reference for [`exp`](../compat-e-1/exp.md).
+## See also
+
+[`exp`](../compat-e-1/exp.md)
 
 ## Reference
 

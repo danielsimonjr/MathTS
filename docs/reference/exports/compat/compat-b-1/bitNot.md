@@ -16,6 +16,14 @@ import { bitNot } from '@danielsimonjr/mathts-compat';
 bitNot(x)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(bitNot([2, -3, 4]));
+```
+
 ## Registered argument types
 
 ```text

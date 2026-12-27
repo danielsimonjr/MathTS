@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include pi in a custom math instance.
 import { piDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(piDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), `createPi`
 
-See the reference for [`pi`](pi.md).
+## See also
+
+[`pi`](pi.md)
 
 ## Reference
 

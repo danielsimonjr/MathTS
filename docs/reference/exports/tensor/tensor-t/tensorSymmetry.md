@@ -16,6 +16,29 @@ import { tensorSymmetry } from '@danielsimonjr/mathts-tensor';
 tensorSymmetry(input: Tensor | { readonly symmetry?: TensorSymmetrySpec; readonly kind?: string; }, opts?: TensorSymmetryOptions): TensorSymmetrySpec
 ```
 
+## Examples
+
+Detect symmetry in a real matrix.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+console.log(
+  JSON.stringify(
+    tensorSymmetry(
+      float64([
+        [1, 2],
+        [2, 3],
+      ])
+    )
+  )
+);
+```
+
+```text
+{"kind":"Symmetric","slots":[0,1]}
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

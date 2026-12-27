@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include diff in a custom math instanc
 import { diffDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(diffDependencies);
+```
+
 ## Bundle contents
 
 `createDiff`, [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`numberDependencies`](../compat-n-1/numberDependencies.md), [`subtractDependencies`](../compat-s-4/subtractDependencies.md), `typedDependencies`
 
-See the reference for [`diff`](diff.md).
+## See also
+
+[`diff`](diff.md)
 
 ## Reference
 

@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include Unit in a custom math instanc
 import { UnitDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(UnitDependencies);
+```
+
 ## Bundle contents
 
-[`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`ComplexDependencies`](../compat-c-1/ComplexDependencies.md), [`FractionDependencies`](../compat-f-1/FractionDependencies.md), [`absDependencies`](../compat-a-1/absDependencies.md), [`addScalarDependencies`](../compat-a-1/addScalarDependencies.md), `createUnitClass`, [`divideScalarDependencies`](../compat-d-1/divideScalarDependencies.md), [`equalDependencies`](../compat-e-1/equalDependencies.md), [`fixDependencies`](../compat-f-2/fixDependencies.md), [`formatDependencies`](../compat-f-2/formatDependencies.md), [`isNumericDependencies`](../compat-i-3/isNumericDependencies.md), [`multiplyScalarDependencies`](../compat-m-3/multiplyScalarDependencies.md), [`numberDependencies`](../compat-n-1/numberDependencies.md), [`powDependencies`](../compat-p-2/powDependencies.md), [`roundDependencies`](../compat-r-2/roundDependencies.md), [`subtractScalarDependencies`](../compat-s-4/subtractScalarDependencies.md)
+[`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`ComplexDependencies`](../compat-c-1/ComplexDependencies.md), [`FractionDependencies`](../compat-f-1/FractionDependencies.md), [`absDependencies`](../compat-a-1/absDependencies.md), [`addScalarDependencies`](../compat-a-1/addScalarDependencies.md), `createUnitClass`, [`divideScalarDependencies`](../compat-d-1/divideScalarDependencies.md), [`equalDependencies`](../compat-e-1/equalDependencies.md), [`fixDependencies`](../compat-f-2/fixDependencies.md), [`formatDependencies`](../compat-f-2/formatDependencies.md), [`isNumericDependencies`](../compat-i-2/isNumericDependencies.md), [`multiplyScalarDependencies`](../compat-m-3/multiplyScalarDependencies.md), [`numberDependencies`](../compat-n-1/numberDependencies.md), [`powDependencies`](../compat-p-2/powDependencies.md), [`roundDependencies`](../compat-r-2/roundDependencies.md), [`subtractScalarDependencies`](../compat-s-4/subtractScalarDependencies.md)
 
-See the reference for [`Unit`](Unit.md).
+## See also
+
+[`Unit`](Unit.md)
 
 ## Reference
 

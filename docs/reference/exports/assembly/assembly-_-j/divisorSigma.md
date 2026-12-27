@@ -16,6 +16,18 @@ import { divisorSigma } from '@danielsimonjr/mathts-wasm';
 divisorSigma(n: number, k: number): number
 ```
 
+## Examples
+
+Sum the positive divisors of twelve.
+
+```ts
+console.log(divisorSigma(12, 1));
+```
+
+```text
+28
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

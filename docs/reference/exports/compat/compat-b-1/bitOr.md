@@ -16,6 +16,14 @@ import { bitOr } from '@danielsimonjr/mathts-compat';
 bitOr(x, y)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(bitOr([1, 2, 3], 4));
+```
+
 ## Registered argument types
 
 ```text

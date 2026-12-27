@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include sec in a custom math instance
 import { secDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use sec in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(secDependencies);
+console.log(math.sec(2));
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), `createSec`, `typedDependencies`
 
-See the reference for [`sec`](sec.md).
+## See also
+
+[`sec`](sec.md)
 
 ## Reference
 

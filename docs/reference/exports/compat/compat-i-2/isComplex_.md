@@ -16,6 +16,28 @@ import { isComplex_ } from '@danielsimonjr/mathts-compat';
 isComplex_(x: unknown) => x is Complex
 ```
 
+## Examples
+
+Recognize a complex number with nonzero imaginary part.
+
+```ts
+import { complex } from '@danielsimonjr/mathts-compat';
+
+console.log(isComplex_(complex(2, 3)));
+```
+
+```text
+true
+```
+
+## Aliases
+
+```ts
+import { isComplex } from '@danielsimonjr/mathts-compat';
+```
+
+Tests whether a value carries the Complex type marker on its prototype.
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

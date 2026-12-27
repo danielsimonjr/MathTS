@@ -16,6 +16,18 @@ import { Index } from '@danielsimonjr/mathts-compat';
 new Index(...ranges: unknown[])
 ```
 
+## Examples
+
+Check that two scalar coordinates select just one entry.
+
+```ts
+console.log(new Index(1, 2).isScalar());
+```
+
+```text
+true
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

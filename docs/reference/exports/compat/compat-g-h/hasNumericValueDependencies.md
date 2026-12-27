@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include hasNumericValue in a custom m
 import { hasNumericValueDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use hasNumericValue in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(hasNumericValueDependencies);
+console.log(math.hasNumericValue(2));
+```
+
 ## Bundle contents
 
-`createHasNumericValue`, [`isNumericDependencies`](../compat-i-3/isNumericDependencies.md), `typedDependencies`
+`createHasNumericValue`, [`isNumericDependencies`](../compat-i-2/isNumericDependencies.md), `typedDependencies`
 
-See the reference for [`hasNumericValue`](hasNumericValue.md).
+## See also
+
+[`hasNumericValue`](hasNumericValue.md)
 
 ## Reference
 

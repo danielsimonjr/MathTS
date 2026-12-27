@@ -17,6 +17,21 @@ solveODE(func, tspan, y0)
 solveODE(func, tspan, y0, options)
 ```
 
+## Examples
+
+Integrate a constant rate over one time unit.
+
+```ts
+const solution = solveODE(() => [3], [0, 1], [2]);
+if (solution && typeof solution === 'object' && 'y' in solution && Array.isArray(solution.y)) {
+  console.log(solution.y.at(-1)[0]);
+}
+```
+
+```text
+5
+```
+
 ## Registered argument types
 
 ```text

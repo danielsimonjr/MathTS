@@ -16,6 +16,14 @@ import { bin } from '@danielsimonjr/mathts-compat';
 bin(value)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(bin(2));
+```
+
 ## Registered argument types
 
 ```text

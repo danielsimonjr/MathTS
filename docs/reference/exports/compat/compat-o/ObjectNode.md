@@ -17,6 +17,27 @@ new ObjectNode()
 new ObjectNode<T extends Record<string, MathNode>>(properties: T)
 ```
 
+## Details
+
+```text
+ObjectNode: Symbols['ObjectNode']
+```
+
+## Examples
+
+Represent a named coordinate as an object expression.
+
+```ts
+import { ConstantNode } from '@danielsimonjr/mathts-compat';
+
+const node = new ObjectNode({ x: new ConstantNode(3) });
+console.log(node.toString());
+```
+
+```text
+{"x": 3}
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

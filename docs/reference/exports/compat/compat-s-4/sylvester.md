@@ -16,6 +16,29 @@ import { sylvester } from '@danielsimonjr/mathts-compat';
 sylvester(A,B,C)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(
+  sylvester(
+    [
+      [-1, -2],
+      [1, 1],
+    ],
+    [
+      [-2, 1],
+      [-1, 2],
+    ],
+    [
+      [-3, 2],
+      [3, 0],
+    ]
+  )
+);
+```
+
 ## Registered argument types
 
 ```text

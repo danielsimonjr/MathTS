@@ -27,7 +27,7 @@ import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { parse } from 'yaml';
 import { packageIdentity, repositoryUrl, DEFAULT_REPO_FILE, DEFAULT_REF } from '../site-config.mjs';
-import { writeSiteRedirects } from '../site-redirects.mjs';
+import { formerSymbols, writeSiteRedirects } from '../site-redirects.mjs';
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const WORKFLOWS = join(REPO, '.github', 'workflows');
@@ -587,8 +587,8 @@ function checkSiteLinks(root) {
     const links = [...html.matchAll(/\s(?:href|src)="([^"]*)"/g)].map((match) => match[1]);
     pages.set(file, { ids: new Set(ids), links });
   }
-  // A crawl alone cannot detect an absent link. Every name must be clickable
-  // in both views, the destinations must agree and each card needs real prose.
+  // A crawl alone cannot detect an absent link. Each symbol needs a single link
+  // in each package. The destinations must agree and each card needs real prose.
   const index = readFileSync(join(root, 'API.html'), 'utf8');
   const apiLinks = [
     ...index.matchAll(
@@ -603,10 +603,15 @@ function checkSiteLinks(root) {
     const html = readFileSync(join(root, file), 'utf8');
     const cards = [
       ...html.matchAll(
-        /class="func-name"><a href="\.\.\/(reference\/exports\/[^"]+)">([^<]+)<\/a><\/div>\s*<div class="func-desc">(.+?)<\/div>/g
+        /class="func-name"><a href="\.\.\/(reference\/exports\/[^"]+)">([^<]+)<\/a>.*?<\/div>\s*<div class="func-desc">(.+?)<\/div>/g
       ),
     ];
     assert.equal(cards.length, (html.match(/class="func-card"/g) ?? []).length, file);
+    assert.equal(
+      new Set(cards.map(([, href]) => href)).size,
+      cards.length,
+      `duplicate destination in ${file}`
+    );
     for (const [, href, name, description] of cards) {
       assert.doesNotMatch(
         description,
@@ -676,8 +681,14 @@ bashTest('the deploy steps accept the output of the real generators', () => {
     const canonicalPages = referenceTree(root);
     assert.ok(canonicalPages.every((page) => page.startsWith('reference/exports/')));
     const redirects = writeSiteRedirects(root);
-    // One previous URL per canonical page plus the 261 older bucket and package aliases.
-    assert.equal(redirects.size, canonicalPages.length + 261);
+    // The former symbol URLs under both prefixes stay valid alongside older bucket links.
+    assert.equal(
+      redirects.size,
+      canonicalPages.length + 261 + 2 * Object.keys(formerSymbols).length
+    );
+    for (const [from, to] of Object.entries(formerSymbols)) {
+      assert.equal(redirects.get(`reference/exports/${from}.html`), `reference/exports/${to}.html`);
+    }
     assert.deepEqual(
       new Set([...redirects.values()].filter((path) => path.startsWith('reference/'))),
       new Set(canonicalPages)
@@ -700,7 +711,11 @@ bashTest('the deploy steps accept the output of the real generators', () => {
     assert.equal(redirects.get('functions/parallel-worker.html'), 'functions/parallel.html');
     assert.equal(
       redirects.get('reference/functions/parallel-worker/exports/mathWorkerPool-2.html'),
-      'reference/exports/parallel/mathWorkerPool-2.html'
+      'reference/exports/parallel/MathWorkerPool.html'
+    );
+    assert.equal(
+      redirects.get('reference/functions/parallel/exports/computePool-2.html'),
+      'reference/exports/parallel/ComputePool.html'
     );
     assert.equal(redirects.get('functions/statistics-kernels.html'), 'functions/statistics.html');
     for (const [from, to] of redirects) {

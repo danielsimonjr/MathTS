@@ -16,6 +16,18 @@ import { flintmax } from '@danielsimonjr/mathts-tensor';
 flintmax(dtype?: TensorDtypeInput | Tensor): number
 ```
 
+## Examples
+
+Find the largest consecutive integer representable at single precision.
+
+```ts
+console.log(flintmax('float32'));
+```
+
+```text
+16777216
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

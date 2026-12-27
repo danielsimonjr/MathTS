@@ -16,6 +16,78 @@ import { ReducedStructuralModel } from '@danielsimonjr/mathts-functions';
 new ReducedStructuralModel(params: { K: number[][]; M: number[][]; C: number[][]; F: number[]; Basis: number[][]; DirichletLift: number[]; NaturalFrequencies: number[]; Mesh: FEMesh; NumEquations: number; })
 ```
 
+## Examples
+
+Solve a one-mode static system and reconstruct the three nodal values.
+
+```ts
+import { FEMesh } from '@danielsimonjr/mathts-functions';
+
+const mesh = new FEMesh({
+  dimension: 2,
+  nodes: [
+    [0, 1, 0],
+    [0, 0, 1],
+  ],
+  elements: [[1], [2], [3]],
+  geometricOrder: 'linear',
+  maxElementSize: Math.SQRT2,
+  minElementSize: 1,
+  elementRegions: [1],
+});
+const model = new ReducedStructuralModel({
+  K: [[4]],
+  M: [[1]],
+  C: [[0]],
+  F: [8],
+  Basis: [[0, 1, 0]],
+  DirichletLift: [0, 0, 0],
+  NaturalFrequencies: [2],
+  Mesh: mesh,
+  NumEquations: 1,
+});
+console.log(model.solveStatic().u.join(', '));
+```
+
+```text
+0, 2, 0
+```
+
+## Public members
+
+```text
+// Runtime kind tag.
+readonly kind: 'ReducedStructuralModel'
+// Reduced stiffness matrix `K_r` (`r × r`).
+readonly K: number[][]
+// Reduced mass matrix `M_r` (`r × r`).
+readonly M: number[][]
+// Reduced damping matrix `C_r` (`r × r`).
+readonly C: number[][]
+// Reduced load vector `F_r` (length `r`).
+readonly F: number[]
+// Basis columns `Basis[coordinate][fullDof]`: interface coordinates first, then modes.
+readonly Basis: number[][]
+// Particular Dirichlet lifting vector `ud`.
+readonly DirichletLift: number[]
+// Natural angular frequencies `ω_k = √λ_k` of the reduced model.
+readonly NaturalFrequencies: number[]
+// Underlying finite-element mesh.
+readonly Mesh: FEMesh
+// Number of PDE unknowns per node.
+readonly NumEquations: number
+// Number of reduced coordinates `r`.
+get NumModes(): number
+// Solve reduced static equilibrium `K_r q = f_r` and reconstruct full nodal solution.
+solveStatic(fReduced?: number[]): { q: number[]; u: number[]; }
+// Solve reduced modal eigenproblem `K_r z = ω² M_r z`.
+solveModal(): { frequencies: number[]; eigenvalues: number[]; modeShapes: number[][]; }
+// Integrate reduced structural transient `M_r q'' + C_r q' + K_r q = F_r` via Newmark-β.
+solveTransient(tlist: number[], q0?: number[], v0?: number[], fFunc?: (t: number) => number[]): { t: number[]; q: number[][]; u: number[][]; }
+// Reconstruct full nodal field `u = V q + u_d` from reduced coordinates `q`.
+reconstruct(q: readonly number[]): number[]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

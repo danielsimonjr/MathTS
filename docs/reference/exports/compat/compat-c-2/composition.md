@@ -16,6 +16,14 @@ import { composition } from '@danielsimonjr/mathts-compat';
 composition(n, k)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(composition(5, 3));
+```
+
 ## Registered argument types
 
 ```text

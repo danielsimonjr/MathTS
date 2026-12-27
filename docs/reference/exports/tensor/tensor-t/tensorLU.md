@@ -16,6 +16,24 @@ import { tensorLU } from '@danielsimonjr/mathts-tensor';
 tensorLU(t: Tensor, rowAxes: ReadonlyArray<number>, opts?: TensorLUOpts): TensorLUResult
 ```
 
+## Examples
+
+Read the upper triangular factor. This input requires no pivot swaps.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+const a = float64([
+  [4, 0],
+  [0, 9],
+]);
+console.log(JSON.stringify(tensorLU(a, [0]).U.toArray()));
+```
+
+```text
+[[4,0],[0,9]]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

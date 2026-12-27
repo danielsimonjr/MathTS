@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include forEach in a custom math inst
 import { forEachDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(forEachDependencies);
+```
+
 ## Bundle contents
 
 `createForEach`, `typedDependencies`
 
-See the reference for [`forEach`](forEach.md).
+## See also
+
+[`forEach`](forEach.md)
 
 ## Reference
 

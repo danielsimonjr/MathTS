@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include ResultSet in a custom math in
 import { ResultSetDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(ResultSetDependencies);
+```
+
 ## Bundle contents
 
 `createResultSet`
 
-See the reference for [`ResultSet`](ResultSet.md).
+## See also
+
+[`ResultSet`](ResultSet.md)
 
 ## Reference
 

@@ -16,6 +16,34 @@ import { OperatorMutation } from '@danielsimonjr/mathts-functions';
 new OperatorMutation(name: string, operator: ScalarMutationOperator, weight = 1, options: { readonly wholeGenotype?: boolean; readonly alwaysAccepted?: boolean } = {})
 ```
 
+## Examples
+
+Wrap a custom tree rewrite and set its relative sampling weight.
+
+```ts
+import { scalar } from '@danielsimonjr/mathts-functions';
+
+const twice = new OperatorMutation(
+  'double',
+  (tree) => scalar.op('*', [scalar.number(2), tree]),
+  0.5
+);
+console.log(twice.name, twice.weight);
+```
+
+```text
+double 0.5
+```
+
+## Public members
+
+```text
+readonly name: string
+readonly wholeGenotype: boolean
+readonly alwaysAccepted: boolean
+apply(node: ScalarNode, rng: SeededRng, context: ScalarMutationContext): ScalarNode | null
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

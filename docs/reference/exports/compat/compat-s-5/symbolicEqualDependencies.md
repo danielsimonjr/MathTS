@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include symbolicEqual in a custom mat
 import { symbolicEqualDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use symbolicEqual in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(symbolicEqualDependencies);
+console.log(math.symbolicEqual('x*y', 'y*x'));
+```
+
 ## Bundle contents
 
 [`OperatorNodeDependencies`](../compat-o/OperatorNodeDependencies.md), `createSymbolicEqual`, [`parseDependencies`](../compat-p-1/parseDependencies.md), [`simplifyDependencies`](../compat-s-2/simplifyDependencies.md), `typedDependencies`
 
-See the reference for [`symbolicEqual`](symbolicEqual.md).
+## See also
+
+[`symbolicEqual`](symbolicEqual.md)
 
 ## Reference
 

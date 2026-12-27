@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include Node in a custom math instanc
 import { NodeDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(NodeDependencies);
+```
+
 ## Bundle contents
 
 `createNode`
 
-See the reference for [`Node`](Node.md).
+## See also
+
+[`Node`](Node.md)
 
 ## Reference
 

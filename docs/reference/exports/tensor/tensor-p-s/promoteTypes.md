@@ -16,6 +16,18 @@ import { promoteTypes } from '@danielsimonjr/mathts-tensor';
 promoteTypes(a: TensorDtypeInput, b: TensorDtypeInput): TensorDtype
 ```
 
+## Examples
+
+Promote a short integer and a single-precision float.
+
+```ts
+console.log(promoteTypes('int16', 'float32'));
+```
+
+```text
+float32
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

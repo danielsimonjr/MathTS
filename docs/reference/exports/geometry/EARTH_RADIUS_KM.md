@@ -16,6 +16,24 @@ import { EARTH_RADIUS_KM } from '@danielsimonjr/mathts-geometry';
 EARTH_RADIUS_KM  // 6371.0088
 ```
 
+## Examples
+
+Estimate the equator length using the mean radius in kilometers.
+
+```ts
+console.log(Math.round(2 * Math.PI * EARTH_RADIUS_KM));
+```
+
+```text
+40030
+```
+
+## Other imports
+
+```ts
+import { EARTH_RADIUS_KM } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

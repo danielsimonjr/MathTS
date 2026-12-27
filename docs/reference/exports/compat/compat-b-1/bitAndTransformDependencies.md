@@ -10,9 +10,19 @@ Pass this dependency bundle to create() to include bitAndTransform in a custom m
 import { bitAndTransformDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(bitAndTransformDependencies);
+```
+
 ## Bundle contents
 
-[`addDependencies`](../compat-a-1/addDependencies.md), [`concatDependencies`](../compat-c-2/concatDependencies.md), `createBitAndTransform`, [`equalScalarDependencies`](../compat-e-1/equalScalarDependencies.md), [`isZeroDependencies`](../compat-i-4/isZeroDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`notDependencies`](../compat-n-1/notDependencies.md), `typedDependencies`, [`zerosDependencies`](../compat-x-z/zerosDependencies.md)
+[`addDependencies`](../compat-a-1/addDependencies.md), [`concatDependencies`](../compat-c-2/concatDependencies.md), `createBitAndTransform`, [`equalScalarDependencies`](../compat-e-1/equalScalarDependencies.md), [`isZeroDependencies`](../compat-i-3/isZeroDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`notDependencies`](../compat-n-1/notDependencies.md), `typedDependencies`, [`zerosDependencies`](../compat-x-z/zerosDependencies.md)
 
 ## Reference
 

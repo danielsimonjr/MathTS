@@ -18,6 +18,18 @@ polynomialRoot(4, -4, 1)
 polynomialRoot(-8, 12, -6, 1)
 ```
 
+## Examples
+
+Solve 2x − 6 = 0, passing the constant coefficient first.
+
+```ts
+console.log(JSON.stringify(polynomialRoot(-6, 2)));
+```
+
+```text
+[3]
+```
+
 ## Registered argument types
 
 ```text

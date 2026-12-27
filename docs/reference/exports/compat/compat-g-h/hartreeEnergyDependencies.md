@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include hartreeEnergy in a custom mat
 import { hartreeEnergyDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(hartreeEnergyDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`UnitDependencies`](../compat-u-w/UnitDependencies.md), `createHartreeEnergy`
 
-See the reference for [`hartreeEnergy`](hartreeEnergy.md).
+## See also
+
+[`hartreeEnergy`](hartreeEnergy.md)
 
 ## Reference
 

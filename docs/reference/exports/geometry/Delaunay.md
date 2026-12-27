@@ -16,6 +16,60 @@ import { Delaunay } from '@danielsimonjr/mathts-geometry';
 new Delaunay(pointsInput: NativeMatrixInput<number[][]>)
 ```
 
+## Examples
+
+Check whether two query points fall inside a triangle.
+
+```ts
+const mesh = new Delaunay([
+  [0, 0],
+  [2, 0],
+  [0, 2],
+]);
+console.log(mesh.find_simplex([0.5, 0.5]) >= 0, mesh.find_simplex([2, 2]) >= 0);
+```
+
+```text
+true false
+```
+
+## Public members
+
+```text
+// Spatial dimension `d >= 2`.
+readonly ndim: number
+// Input point coordinates (`n x d`).
+readonly points: number[][]
+// Indices of points forming each `d`-simplex (`nsimplex x (d + 1)`).
+readonly simplices: number[][]
+// Adjacent simplex indices opposite each vertex of each simplex (`-1` on hull).
+readonly neighbors: number[][]
+// Hyperplane equations of the lifted lower-hull facets.
+readonly equations: number[][]
+// Affine barycentric transforms `[T^{-1}; v_d]` for each simplex.
+readonly transform: number[][][]
+// Boundary `(d-1)`-facets forming the convex hull of `points`.
+readonly convex_hull: number[][]
+// CSR vertex adjacency graph `{ indptr, indices }`.
+readonly vertex_neighbor_vertices: VertexNeighborVertices
+// Number of simplices in the tessellation.
+get nsimplex(): number
+// Number of input points.
+get npoints(): number
+// Lifts point(s) onto the paraboloid `[...x, ||x||^2]`, mirroring `scipy.spatial.Delaunay.lift_points`.
+lift_points(x: readonly number[]): number[]
+lift_points(x: readonly (readonly number[])[]): number[][]
+// Finds the simplex containing each query point, returning `-1` for points outside the convex hull (mirrors `scipy.spatial.Delaunay.find_simplex`).
+find_simplex(xi: readonly number[], tol?: number): number
+find_simplex(xi: readonly (readonly number[])[], tol?: number): number[]
+```
+
+## Other imports
+
+```ts
+import { Delaunay } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

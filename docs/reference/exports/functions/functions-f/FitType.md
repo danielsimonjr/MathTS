@@ -16,6 +16,42 @@ import { FitType } from '@danielsimonjr/mathts-functions';
 new FitType(parts: FitTypeParts)
 ```
 
+## Examples
+
+Build a library fit type for a straight line.
+
+```ts
+import { fittype } from '@danielsimonjr/mathts-functions';
+console.log(fittype('poly1') instanceof FitType);
+```
+
+```text
+true
+```
+
+## Public members
+
+```text
+// `'library'`, `'custom'`, or `'linear'` for a list of linear terms.
+readonly category: 'library' | 'custom' | 'linear'
+// Library name, or `'custom'`.
+readonly name: string
+// Formula, or `null` for a function.
+readonly formula: string | null
+// Names of the coefficients.
+readonly coefficients: readonly string[]
+// Names of the problem parameters.
+readonly problem: readonly string[]
+// Names of the independent variables.
+readonly independent: readonly string[]
+// Name of the dependent variable.
+readonly dependent: string
+// The model is linear in its coefficients.
+readonly linear: boolean
+// Value of the model.
+evaluate(coefficients: readonly number[], x: number, y?: number, problem?: readonly number[]): number
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

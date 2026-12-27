@@ -16,6 +16,58 @@ import { PidController } from '@danielsimonjr/mathts-functions';
 new PidController(form: 'parallel' | 'standard', dof: 1 | 2, params: { Kp: number; Ki: number; Kd: number; Tf: number; b: number; c: number }, options: PidOptions, name = 'pid')
 ```
 
+## Examples
+
+Build a proportional-integral controller and inspect its form.
+
+```ts
+import { pid } from '@danielsimonjr/mathts-functions';
+
+const controller = pid(2, 0.5);
+console.log(controller instanceof PidController, controller.form, controller.dof);
+```
+
+```text
+true parallel 1
+```
+
+## Public members
+
+```text
+// Form of the parameter set the controller was created with.
+readonly form: 'parallel' | 'standard'
+// Degrees of freedom: 1 (error input) or 2 (inputs `[r, y]`).
+readonly dof: 1 | 2
+// Sample period (`0` for continuous time).
+readonly dt: number
+// Discrete formula of the integral term.
+readonly iFormula: IntegratorFormula
+// Discrete formula of the derivative filter.
+readonly dFormula: IntegratorFormula
+// Proportional gain.
+get Kp(): number
+// Integral gain (parallel form).
+get Ki(): number
+// Derivative gain (parallel form).
+get Kd(): number
+// Time constant of the derivative filter.
+get Tf(): number
+// Setpoint weight of the proportional term.
+get b(): number
+// Setpoint weight of the derivative term.
+get c(): number
+// Integral time `Kp / Ki` (standard form).
+get Ti(): number
+// Derivative time `Kd / Kp` (standard form).
+get Td(): number
+// Derivative filter divisor `Td / Tf` (standard form).
+get N(): number
+// Controller type: a combination of `P`, `I`, `D` and `F` (derivative filter).
+get controllerType(): string
+// Transfer function of the controller: `u/e` with one degree of freedom, or the `1 x 2` matrix from `[r, y]` to `u` with two. Improper when `Kd != 0` and `Tf = 0` in continuous time.
+toTf(): TransferFunctionModel
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

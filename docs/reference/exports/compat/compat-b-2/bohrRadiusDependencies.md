@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include bohrRadius in a custom math i
 import { bohrRadiusDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(bohrRadiusDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`UnitDependencies`](../compat-u-w/UnitDependencies.md), `createBohrRadius`
 
-See the reference for [`bohrRadius`](bohrRadius.md).
+## See also
+
+[`bohrRadius`](bohrRadius.md)
 
 ## Reference
 

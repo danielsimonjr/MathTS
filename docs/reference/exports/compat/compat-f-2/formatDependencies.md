@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include format in a custom math insta
 import { formatDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use format in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(formatDependencies);
+console.log(math.format(2.3));
+```
+
 ## Bundle contents
 
 `createFormat`, `typedDependencies`
 
-See the reference for [`format`](format.md).
+## See also
+
+[`format`](format.md)
 
 ## Reference
 

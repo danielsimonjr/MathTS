@@ -16,6 +16,18 @@ import { cosIntegral } from '@danielsimonjr/mathts-wasm';
 cosIntegral(x: number): number
 ```
 
+## Examples
+
+Find the cosine integral at one radian.
+
+```ts
+console.log(cosIntegral(1).toFixed(5));
+```
+
+```text
+0.33740
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

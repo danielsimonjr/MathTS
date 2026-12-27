@@ -16,6 +16,27 @@ import { NumericEquivalenceError } from '@danielsimonjr/mathts-functions';
 new NumericEquivalenceError(message: string)
 ```
 
+## Examples
+
+Detect an omitted sampling interval for x.
+
+```ts
+import { numericallyEquivalent, scalar } from '@danielsimonjr/mathts-functions';
+import { createSeededRng } from '@danielsimonjr/mathts-core';
+
+try {
+  const x = scalar.symbol('x');
+  numericallyEquivalent(x, x, { domain: {}, rng: createSeededRng(7) });
+} catch (error) {
+  if (!(error instanceof NumericEquivalenceError)) throw error;
+  console.log('Missing sampling interval');
+}
+```
+
+```text
+Missing sampling interval
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

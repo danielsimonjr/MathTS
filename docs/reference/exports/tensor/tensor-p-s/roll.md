@@ -16,6 +16,24 @@ import { roll } from '@danielsimonjr/mathts-tensor';
 roll(t: Tensor, shifts: number | readonly number[], axes?: number | readonly number[]): Tensor
 ```
 
+## Examples
+
+Shift columns by one place, wrapping the last column around.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+const a = float64([
+  [1, 2],
+  [3, 4],
+]);
+console.log(JSON.stringify(roll(a, 1, 1).toArray()));
+```
+
+```text
+[[2,1],[4,3]]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

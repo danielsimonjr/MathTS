@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include asinh in a custom math instan
 import { asinhDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use asinh in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(asinhDependencies);
+console.log(math.asinh(0.5));
+```
+
 ## Bundle contents
 
 `createAsinh`, `typedDependencies`
 
-See the reference for [`asinh`](asinh.md).
+## See also
+
+[`asinh`](asinh.md)
 
 ## Reference
 

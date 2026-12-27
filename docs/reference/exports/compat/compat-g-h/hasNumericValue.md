@@ -16,6 +16,14 @@ import { hasNumericValue } from '@danielsimonjr/mathts-compat';
 hasNumericValue(x)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(hasNumericValue(2));
+```
+
 ## Registered argument types
 
 ```text

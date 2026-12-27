@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include acot in a custom math instanc
 import { acotDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use acot in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(acotDependencies);
+console.log(math.acot(0.5));
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), `createAcot`, `typedDependencies`
 
-See the reference for [`acot`](acot.md).
+## See also
+
+[`acot`](acot.md)
 
 ## Reference
 

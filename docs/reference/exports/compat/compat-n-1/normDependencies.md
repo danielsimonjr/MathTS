@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include norm in a custom math instanc
 import { normDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use norm in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(normDependencies);
+console.log(math.norm(-3.5));
+```
+
 ## Bundle contents
 
-[`absDependencies`](../compat-a-1/absDependencies.md), [`addDependencies`](../compat-a-1/addDependencies.md), [`conjDependencies`](../compat-c-3/conjDependencies.md), `createNorm`, [`ctransposeDependencies`](../compat-c-4/ctransposeDependencies.md), [`eigsDependencies`](../compat-e-1/eigsDependencies.md), [`isZeroDependencies`](../compat-i-4/isZeroDependencies.md), [`largerDependencies`](../compat-l-1/largerDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`multiplyDependencies`](../compat-m-2/multiplyDependencies.md), [`powDependencies`](../compat-p-2/powDependencies.md), [`smallerDependencies`](../compat-s-3/smallerDependencies.md), [`sqrtDependencies`](../compat-s-3/sqrtDependencies.md), `typedDependencies`
+[`absDependencies`](../compat-a-1/absDependencies.md), [`addDependencies`](../compat-a-1/addDependencies.md), [`conjDependencies`](../compat-c-2/conjDependencies.md), `createNorm`, [`ctransposeDependencies`](../compat-c-4/ctransposeDependencies.md), [`eigsDependencies`](../compat-e-1/eigsDependencies.md), [`isZeroDependencies`](../compat-i-3/isZeroDependencies.md), [`largerDependencies`](../compat-l-1/largerDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`multiplyDependencies`](../compat-m-2/multiplyDependencies.md), [`powDependencies`](../compat-p-2/powDependencies.md), [`smallerDependencies`](../compat-s-3/smallerDependencies.md), [`sqrtDependencies`](../compat-s-3/sqrtDependencies.md), `typedDependencies`
 
-See the reference for [`norm`](norm.md).
+## See also
+
+[`norm`](norm.md)
 
 ## Reference
 

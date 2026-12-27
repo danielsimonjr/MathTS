@@ -16,6 +16,18 @@ import { dotDivide } from '@danielsimonjr/mathts-compat';
 dotDivide(x, y)
 ```
 
+## Examples
+
+Find ratios at corresponding array positions.
+
+```ts
+console.log(JSON.stringify(dotDivide([6, 12], [2, 3])));
+```
+
+```text
+[3,4]
+```
+
 ## Registered argument types
 
 ```text

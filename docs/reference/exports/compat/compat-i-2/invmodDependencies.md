@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include invmod in a custom math insta
 import { invmodDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use invmod in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(invmodDependencies);
+console.log(math.invmod(8, 12));
+```
+
 ## Bundle contents
 
-[`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), `createInvmod`, [`equalScalarDependencies`](../compat-e-1/equalScalarDependencies.md), [`isIntegerDependencies`](../compat-i-3/isIntegerDependencies.md), [`isZeroDependencies`](../compat-i-4/isZeroDependencies.md), [`modDependencies`](../compat-m-2/modDependencies.md), `typedDependencies`, [`xgcdDependencies`](../compat-x-z/xgcdDependencies.md)
+[`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), `createInvmod`, [`equalScalarDependencies`](../compat-e-1/equalScalarDependencies.md), [`isIntegerDependencies`](isIntegerDependencies.md), [`isZeroDependencies`](../compat-i-3/isZeroDependencies.md), [`modDependencies`](../compat-m-2/modDependencies.md), `typedDependencies`, [`xgcdDependencies`](../compat-x-z/xgcdDependencies.md)
 
-See the reference for [`invmod`](invmod.md).
+## See also
+
+[`invmod`](invmod.md)
 
 ## Reference
 

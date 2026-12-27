@@ -16,6 +16,36 @@ import { OptimizationValues } from '@danielsimonjr/mathts-functions';
 new OptimizationValues(entries: readonly OptimizationValue[])
 ```
 
+## Examples
+
+Compare objective values at two trial points.
+
+```ts
+import { optimproblem, optimvalues, optimvar } from '@danielsimonjr/mathts-functions';
+
+const x = optimvar('x');
+const problem = optimproblem({ objective: x.power(2) });
+const trials = optimvalues(problem, [{ x: 1 }, { x: 3 }]);
+console.log(trials instanceof OptimizationValues, trials.at(0).objective, trials.at(1).objective);
+```
+
+```text
+true 1 9
+```
+
+## Public members
+
+```text
+// Number of points.
+get length(): number
+// The points.
+get points(): OptimPoint[]
+// Values of one variable over all points.
+valuesOf(name: string): NestedNumbers[]
+// The entry at a zero-based position.
+at(index: number): OptimizationValue
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include pickRandom in a custom math i
 import { pickRandomDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use pickRandom in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(pickRandomDependencies);
+console.log(math.pickRandom([1, 3, 1, 6]));
+```
+
 ## Bundle contents
 
 `createPickRandom`, `typedDependencies`
 
-See the reference for [`pickRandom`](pickRandom.md).
+## See also
+
+[`pickRandom`](pickRandom.md)
 
 ## Reference
 

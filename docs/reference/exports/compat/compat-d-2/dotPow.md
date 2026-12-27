@@ -16,6 +16,18 @@ import { dotPow } from '@danielsimonjr/mathts-compat';
 dotPow(x, y)
 ```
 
+## Examples
+
+Square each vector entry.
+
+```ts
+console.log(JSON.stringify(dotPow([2, 3], 2)));
+```
+
+```text
+[4,9]
+```
+
 ## Registered argument types
 
 ```text

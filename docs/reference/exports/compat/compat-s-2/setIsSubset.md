@@ -16,6 +16,14 @@ import { setIsSubset } from '@danielsimonjr/mathts-compat';
 setIsSubset(set1, set2)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(setIsSubset([1, 2], [3, 4, 5, 6]));
+```
+
 ## Registered argument types
 
 ```text

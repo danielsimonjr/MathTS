@@ -10,6 +10,16 @@ Pass this dependency bundle to create() to include E in a custom math instance.
 import { EDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(EDependencies);
+```
+
 ## Bundle contents
 
 `createUppercaseE`, [`eDependencies`](eDependencies-2.md)

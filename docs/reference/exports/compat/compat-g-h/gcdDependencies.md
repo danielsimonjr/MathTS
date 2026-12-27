@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include gcd in a custom math instance
 import { gcdDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use gcd in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(gcdDependencies);
+console.log(math.gcd(8, 12));
+```
+
 ## Bundle contents
 
-[`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`DenseMatrixDependencies`](../compat-d-1/DenseMatrixDependencies.md), [`concatDependencies`](../compat-c-2/concatDependencies.md), `createGcd`, [`isZeroDependencies`](../compat-i-4/isZeroDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`roundDependencies`](../compat-r-2/roundDependencies.md), `typedDependencies`, [`zerosDependencies`](../compat-x-z/zerosDependencies.md)
+[`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`DenseMatrixDependencies`](../compat-d-1/DenseMatrixDependencies.md), [`concatDependencies`](../compat-c-2/concatDependencies.md), `createGcd`, [`isZeroDependencies`](../compat-i-3/isZeroDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`roundDependencies`](../compat-r-2/roundDependencies.md), `typedDependencies`, [`zerosDependencies`](../compat-x-z/zerosDependencies.md)
 
-See the reference for [`gcd`](gcd.md).
+## See also
+
+[`gcd`](gcd.md)
 
 ## Reference
 

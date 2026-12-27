@@ -16,6 +16,46 @@ import { Session } from '@danielsimonjr/mathts-workbook';
 new Session()
 ```
 
+## Examples
+
+Track a newly added cell that has not yet run.
+
+```ts
+import { parseWorkbook } from '@danielsimonjr/mathts-workbook';
+
+const session = new Session();
+const { workbook } = parseWorkbook('cells: []');
+if (!workbook) throw new Error('Invalid workbook');
+session.workbook = workbook;
+session.addCell({ id: 'square', type: 'code', content: '4 * 4' });
+console.log(session.dirty, session.staleIds().join(', '));
+```
+
+```text
+true square
+```
+
+## Public members
+
+```text
+workbook: Workbook | null
+path: string | null
+dirty: boolean
+// Load a workbook file into the session. Refuses to discard unsaved edits.
+open(path: string, options?: { force?: boolean; }): void
+addCell(spec: { id: string; type: CellType; content?: string; dependsOn?: string[]; }, position?: edit.CellPosition): void
+editCell(id: string, changes: { content?: string; type?: CellType; dependsOn?: string[]; }): void
+removeCell(id: string, options?: { force?: boolean; }): string[]
+moveCell(id: string, position: edit.CellPosition): void
+renameCell(oldId: string, newId: string): void
+setMetadata(changes: { title?: string; author?: string; description?: string; tags?: string[]; }): void
+run(only?: string): Promise<{ result: RunResult; events: WorkbookEventLite[]; }>
+// The set of cells awaiting (re-)execution.
+staleIds(): string[]
+// Serialize the current workbook and write it atomically.
+save(path?: string): string
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

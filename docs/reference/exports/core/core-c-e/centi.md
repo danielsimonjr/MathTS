@@ -16,6 +16,28 @@ import { centi } from '@danielsimonjr/mathts-core';
 centi  // 0.01
 ```
 
+## Examples
+
+Convert three centimetres to metres.
+
+```ts
+console.log((3 * centi).toExponential(1));
+```
+
+```text
+3.0e-2
+```
+
+## Other imports
+
+```ts
+import { centi } from '@danielsimonjr/mathts-functions';
+```
+
+```ts
+import { centi } from '@danielsimonjr/mathts-units';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

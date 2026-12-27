@@ -10,6 +10,30 @@ Named exact conversion factors shared by unit definitions, such as the length of
 import { NAMED_SCALES } from '@danielsimonjr/mathts-core';
 ```
 
+## Details
+
+```text
+NAMED_SCALES: Readonly<Record<string, string>>
+```
+
+## Examples
+
+Find the exact decimal scale of an inch in metres.
+
+```ts
+console.log(NAMED_SCALES.inch);
+```
+
+```text
+0.0254
+```
+
+## Other imports
+
+```ts
+import { NAMED_SCALES } from '@danielsimonjr/mathts-units';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -16,6 +16,24 @@ import { clip } from '@danielsimonjr/mathts-tensor';
 clip(t: Tensor, min?: Tensor | TensorScalarInput | null, max?: Tensor | TensorScalarInput | null): Tensor
 ```
 
+## Examples
+
+Restrict every entry to the closed interval from 2 to 3.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+const a = float64([
+  [1, 2],
+  [3, 4],
+]);
+console.log(JSON.stringify(clip(a, 2, 3).toArray()));
+```
+
+```text
+[[2,2],[3,3]]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

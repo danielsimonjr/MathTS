@@ -16,6 +16,18 @@ import { dotMultiply } from '@danielsimonjr/mathts-compat';
 dotMultiply(x, y)
 ```
 
+## Examples
+
+Multiply corresponding array entries.
+
+```ts
+console.log(JSON.stringify(dotMultiply([2, 3], [4, 5])));
+```
+
+```text
+[8,15]
+```
+
 ## Registered argument types
 
 ```text

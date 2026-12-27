@@ -16,6 +16,29 @@ import { nonzero } from '@danielsimonjr/mathts-tensor';
 nonzero(t: Tensor): Tensor[]
 ```
 
+## Examples
+
+Return row and column indices for the nonzero entries.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+console.log(
+  JSON.stringify(
+    nonzero(
+      float64([
+        [0, 2],
+        [3, 0],
+      ])
+    ).map((v) => v.toArray())
+  )
+);
+```
+
+```text
+[[0,1],[1,0]]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -16,6 +16,43 @@ import { FloaterHormannInterpolator } from '@danielsimonjr/mathts-functions';
 new FloaterHormannInterpolator(points: SplineVectorInput, values: NodeValues, options: FloaterHormannOptions = {})
 ```
 
+## Examples
+
+Interpolate a line halfway between two sample points.
+
+```ts
+console.log(
+  Number(
+    new FloaterHormannInterpolator([0, 1, 2, 3, 4, 5, 6, 7], [1, 3, 5, 7, 9, 11, 13, 15]).evaluate(
+      1.5
+    )
+  ).toFixed(2)
+);
+```
+
+```text
+4.00
+```
+
+## Public members
+
+```text
+// Nodes in use, sorted.
+readonly supportPoints: readonly number[]
+// Barycentric weights.
+readonly weights: readonly number[]
+// Degree of the local polynomials.
+readonly d: number
+// Values at one or more points; an infinite point gives the limit.
+evaluate(x: number | SplineVectorInput): number | number[] | number[][]
+// Poles of the interpolant; none of them is real.
+poles(): ComplexRoot[]
+// Residues at poles, in the same order. Scalar data only.
+residues(): ComplexRoot[]
+// Zeros of the interpolant. Scalar data only.
+roots(): ComplexRoot[]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

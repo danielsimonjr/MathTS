@@ -16,6 +16,225 @@ import { Tensor } from '@danielsimonjr/mathts-tensor';
 new Tensor(shape: ReadonlyArray<number>, data: TensorTypedArray, axisLabels?: ReadonlyArray<Index>, storage?: TensorStorage)
 ```
 
+## Examples
+
+Interpret four values as a two-by-two tensor and access one entry.
+
+```ts
+const t = new Tensor([2, 2], new Float64Array([1, 2, 3, 4]));
+console.log(t.get(1, 0));
+```
+
+```text
+3
+```
+
+## Public members
+
+```text
+readonly shape: ReadonlyArray<number>
+// Element offset from the start of `rawBuffer` for the logical index [0,…,0].
+readonly offset: number
+// Per-axis strides in logical elements (defaults to row-major when omitted).
+readonly strides: number[]
+// Optional per-axis Index labels. When set, enables `contract`, `replaceIndex`, `axisOf`.
+readonly axisLabels?: ReadonlyArray<Index>
+// Canonical storage dtype of this tensor (defaults to `'float64'`).
+get dtype(): TensorDtype
+// Number of tensor dimensions / axes (`this.shape.length`, NumPy `ndarray.ndim`).
+get ndim(): number
+// Total number of logical elements (`Tensor.sizeOf(this.shape)`, NumPy `ndarray.size`).
+get size(): number
+// Size of one logical element in bytes (NumPy `ndarray.itemsize`).
+get itemsize(): number
+// Total bytes consumed by logical elements (`this.size * this.itemsize`, NumPy `ndarray.nbytes`).
+get nbytes(): number
+// View of this tensor with all axes reversed (NumPy `ndarray.T`). Equivalent to `this.transpose()`.
+get T(): Tensor
+// Matrix transpose view swapping the last two axes (NumPy 2.x `ndarray.mT`). Throws `RangeError` if `this.ndim < 2`.
+get mT(): Tensor
+get rawBuffer(): TensorTypedArray
+// Contiguous native TypedArray of logical elements. Returns `rawBuffer` directly when C-contiguous, or materializes a contiguous copy for views.
+get rawData(): TensorTypedArray
+get buffer(): Float64Array
+static sizeOf(shape: ReadonlyArray<number>): number
+// Row-major stride vector; forwards to `rowMajorStrides` in `@danielsimonjr/mathts-core`.
+static rowMajorStrides(shape: ReadonlyArray<number>): number[]
+// Construct a Tensor from a nested JS array, TypedArray, scalar, or existing `Tensor`, with optional target `dtype`, `shape`, and `axisLabels`.
+static fromArray(input: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue, options?: TensorDtypeInput | TensorFromArrayOptions): Tensor
+static fromNested(data: NestedArray): Tensor
+static fromNested(data: NestedArray, shape: ReadonlyArray<number>): Tensor
+static fromNested(data: NestedArray, shape: ReadonlyArray<number> | undefined, dtype: TensorDtypeInput): Tensor
+// Construct an `n × n` identity tensor (defaults to `'float64'`).
+static identity(n: number, dtype?: TensorDtypeInput): Tensor
+// Construct an `n × m` 2-D tensor with ones on the `k`-th diagonal and zeros elsewhere (NumPy `eye`). Defaults to `m = n`, `k = 0`, `dtype = 'float64'`.
+static eye(n: number, m?: number, k?: number, dtype?: TensorDtypeInput): Tensor
+// Construct a zero-filled tensor (defaults to `'float64'`).
+static zeros(shape: ReadonlyArray<number>, dtype?: TensorDtypeInput): Tensor
+static zeros(...shape: number[]): Tensor
+static zeros(...args: [ ...number[], { readonly dtype?: TensorDtypeInput; } ]): Tensor
+// Construct a ones-filled tensor (defaults to `'float64'`).
+static ones(shape: ReadonlyArray<number>, dtype?: TensorDtypeInput): Tensor
+static ones(...shape: number[]): Tensor
+static ones(...args: [ ...number[], { readonly dtype?: TensorDtypeInput; } ]): Tensor
+// Construct a tensor filled with `value` (defaults to `'float64'`).
+static full(shape: ReadonlyArray<number>, value: TensorScalarInput, dtype?: TensorDtypeInput): Tensor
+// Uninitialized buffer (zero-filled in JS; supports all dtypes, defaults to `'float64'`).
+static empty(shape: ReadonlyArray<number>, dtype?: TensorDtypeInput): Tensor
+static empty(...shape: number[]): Tensor
+static empty(...args: [ ...number[], { readonly dtype?: TensorDtypeInput; } ]): Tensor
+static arange(stop: number, options?: { readonly dtype?: TensorDtypeInput; }): Tensor
+static arange(start: number, stop: number, step?: number, dtype?: TensorDtypeInput): Tensor
+// Return `num` evenly spaced values over the closed interval `[start, stop]` (NumPy `linspace`). Defaults to `num = 50`, `dtype = 'float64'`.
+static linspace(start: number, stop: number, num?: number, dtype?: TensorDtypeInput): Tensor
+get data(): Float64Array
+// True when storage is a dense C-contiguous slab (no parent-buffer view aliasing).
+isContiguous(): boolean
+// Return a row-major C-contiguous copy when this tensor is a non-contiguous view.
+contiguous(): Tensor
+// Return a new copy of this tensor cast to `dtype` (NumPy `ndarray.astype`).
+astype(dtype: TensorDtypeInput): Tensor
+// Return a fresh C-contiguous native TypedArray copy holding this tensor's logical elements in its native `dtype` representation.
+toTypedArray(): TensorTypedArray
+toArray(): NestedTensorValue
+get(...indices: number[]): TensorScalarValue
+// Mutate the logical element at `indices` (supports negative indexing), coercing `value` into this tensor's `dtype`.
+set(indices: ReadonlyArray<number>, value: TensorScalarInput): void
+// Extract the single scalar value from a size-1 tensor (NumPy `ndarray.item`). Throws an `Error` if `this.size !== 1`.
+item(): TensorScalarValue
+// Return the real part of this tensor. For `'complex64'` returns `'float32'`, for `'complex128'` returns `'float64'`, and for real dtypes returns a clone.
+real(): Tensor
+imag(): Tensor
+toNested(): NestedArray
+// Build a rank-2 Tensor from a native DenseMatrix. Bridges the tensor and matrix packages so matrix data can flow into rank-N / autodiff code.
+static fromDenseMatrix(m: DenseMatrix): Tensor
+// Convert a rank-2 Tensor to a native DenseMatrix. Throws for any other rank.
+toDenseMatrix(): DenseMatrix
+add(operand: Tensor | number): Tensor
+sub(operand: Tensor | number): Tensor
+mul(operand: Tensor | number): Tensor
+// Element-wise division; broadcasts like `mul`. Division by zero follows IEEE-754.
+div(operand: Tensor | number): Tensor
+// Element-wise negation.
+neg(): Tensor
+// Element-wise absolute value. Routes contiguous `'float64'` tensors through the loaded WASM `array_abs_ptr` kernel inside its policy band (`n >= 1024`).
+abs(): Tensor
+// Element-wise sine. Routes contiguous `'float64'` tensors through the loaded WASM `array_sin_ptr` kernel inside its policy band (`16384 <= n < 65536`).
+sin(): Tensor
+// Element-wise cosine. Routes contiguous `'float64'` tensors through the loaded WASM `array_cos_ptr` kernel inside its policy band (`n >= 16384`).
+cos(): Tensor
+// Element-wise natural logarithm. Routes contiguous `'float64'` tensors through the loaded WASM `array_log_ptr` kernel inside its policy band (`n >= 16384`).
+log(): Tensor
+// Element-wise base-10 logarithm. Routes contiguous `'float64'` tensors through the loaded WASM `array_log10_ptr` kernel inside its policy band (`n >= 1024`).
+log10(): Tensor
+// Element-wise `log(1 + x)`. Routes contiguous `'float64'` tensors through the loaded WASM `array_log1p_ptr` kernel inside its policy band (`1024 <= n < 16384`).
+log1p(): Tensor
+// Element-wise inverse hyperbolic tangent. Routes contiguous `'float64'` tensors through the loaded WASM `array_atanh_ptr` kernel inside its policy band (`n >= 16384`).
+atanh(): Tensor
+// Element-wise secant (`1 / cos(x)`). Routes contiguous `'float64'` tensors through the loaded WASM `array_sec_ptr` kernel inside its policy band (`16384 <= n < 1048576`).
+sec(): Tensor
+// Apply `f` to every element, returning a new tensor of the same shape (labels preserved).
+map(f: (x: number, index: number) => number): Tensor
+// Deep copy: independent data buffer; shape, dtype, and axisLabels are carried over.
+clone(): Tensor
+fill_(value: TensorScalarInput): this
+add_(other: Tensor | number, alpha?: number): this
+mul_(other: Tensor | number): this
+// Inner product of two rank-1 tensors (PyTorch `dot`).
+dot(operand: Tensor): number
+// 3-vector cross product (PyTorch `cross` for length-3 vectors).
+cross(operand: Tensor): Tensor
+// Extract a sub-tensor by per-axis slice ranges (NumPy-style); see sliceTensor.
+slice(ranges: (SliceRange | null)[]): Tensor
+scale(k: number): Tensor
+normInf(): number
+static broadcastShape(a: ReadonlyArray<number>, b: ReadonlyArray<number>): number[]
+// Sum elements along the given axis/axes (or all axes if omitted). `keepDims: true` preserves reduced axes as length-1.
+sum(axis?: number | ReadonlyArray<number>, opts?: { keepDims?: boolean; }): Tensor
+// Arithmetic mean along the given axis/axes (or all axes if omitted).
+mean(axis?: number | ReadonlyArray<number>, opts?: { keepDims?: boolean; }): Tensor
+// Element-wise maximum along the given axis/axes (or all axes if omitted). NaN propagates (matches NumPy default behaviour).
+max(axis?: number | ReadonlyArray<number>, opts?: { keepDims?: boolean; }): Tensor
+// Element-wise minimum along the given axis/axes (or all axes if omitted). NaN propagates (matches NumPy default behaviour).
+min(axis?: number | ReadonlyArray<number>, opts?: { keepDims?: boolean; }): Tensor
+// Product of elements along the given axis/axes (or all axes if omitted).
+prod(axis?: number | ReadonlyArray<number>, opts?: { keepDims?: boolean; }): Tensor
+// p-norm of the tensor.
+norm(opts?: { p?: number | 'inf' | '-inf' | 'fro'; axis?: number; keepDims?: boolean; }): Tensor
+// Generalised dot product (NumPy `tensordot`) over explicitly specified axis pairs.
+tensordot(operand: Tensor, axes: ReadonlyArray<readonly [ number, number ]>): Tensor
+reshape(shape: ReadonlyArray<number>): Tensor
+transpose(perm?: ReadonlyArray<number>): Tensor
+matmul(operand: Tensor): Tensor
+matMul(other: Tensor): Tensor
+// Element-wise complex conjugate (NumPy `ndarray.conj`). Returns a clone for real dtypes.
+conj(): Tensor
+// Alias of conj (NumPy `ndarray.conjugate`).
+conjugate(): Tensor
+// Test whether all elements along `axis` (or all axes) evaluate to truthy (NumPy `ndarray.all`). Returns a `'bool'` Tensor.
+all(axis?: number | ReadonlyArray<number>, opts?: AxisReductionOptions): Tensor
+// Test whether any element along `axis` (or all axes) evaluates to truthy (NumPy `ndarray.any`). Returns a `'bool'` Tensor.
+any(axis?: number | ReadonlyArray<number>, opts?: AxisReductionOptions): Tensor
+// Indices of the maximum values along `axis` (or flattened when omitted), returning an `'int32'` Tensor (NumPy `ndarray.argmax`; first `NaN` wins).
+argmax(axis?: number, opts?: AxisReductionOptions): Tensor
+// Indices of the minimum values along `axis` (or flattened when omitted), returning an `'int32'` Tensor (NumPy `ndarray.argmin`; first `NaN` wins).
+argmin(axis?: number, opts?: AxisReductionOptions): Tensor
+// Variance along `axis` (or all axes) with `ddof` (default `0`) and `keepDims` (NumPy `ndarray.var`). Complex inputs return real variance.
+var(axis?: number | ReadonlyArray<number>, opts?: VarianceOptions): Tensor
+// Standard deviation along `axis` (or all axes) with `ddof` (default `0`) and `keepDims` (NumPy `ndarray.std`).
+std(axis?: number | ReadonlyArray<number>, opts?: VarianceOptions): Tensor
+// Cumulative sum along `axis` (or flattened 1-D when omitted, NumPy `ndarray.cumsum`).
+cumsum(axis?: number, opts?: CumulativeOptions): Tensor
+// Cumulative product along `axis` (or flattened 1-D when omitted, NumPy `ndarray.cumprod`).
+cumprod(axis?: number, opts?: CumulativeOptions): Tensor
+// Indices that would sort this tensor along `axis` (default `-1`; `null` flattens), using stable merge sort with `NaN` last (NumPy `ndarray.argsort`).
+argsort(axis?: number | null, opts?: SortOptions): Tensor
+// Return a sorted copy of this tensor along `axis` (default `-1`; `null` flattens), placing `NaN` last (NumPy `sort`).
+sort(axis?: number | null, opts?: SortOptions): Tensor
+// Indirect partition along `axis` (default `-1`; `null` flattens) by quickselect, returning `'int32'` indices (NumPy `ndarray.argpartition`).
+argpartition(kth: number | ReadonlyArray<number>, axis?: number | null): Tensor
+// Return a partitioned copy along `axis` (default `-1`; `null` flattens) so elements at `kth` occupy their final sorted positions (NumPy `partition`).
+partition(kth: number | ReadonlyArray<number>, axis?: number | null): Tensor
+// Find insertion indices into this sorted 1-D tensor (NumPy `ndarray.searchsorted`). Returns an `'int32'` Tensor matching the shape of `v`.
+searchsorted(v: Tensor | NestedTensorValue, side?: SearchSortedSide, sorter?: ReadonlyArray<number> | Tensor): Tensor
+// Return one 1-D `'int32'` Tensor per axis holding the row-major coordinates of all non-zero elements (NumPy `ndarray.nonzero`). Throws on 0-D tensors.
+nonzero(): Tensor[]
+// Clamp element values into `[min, max]` with NumPy broadcasting and `NaN` propagation (NumPy `ndarray.clip`).
+clip(min?: Tensor | TensorScalarInput | null, max?: Tensor | TensorScalarInput | null): Tensor
+// Round elements to `decimals` decimal places using IEEE-754 half-to-even rounding (NumPy `ndarray.round`). Supports negative `decimals`.
+round(decimals?: number): Tensor
+// Construct a tensor by selecting from `choices` using this tensor as an index array with NumPy broadcasting (NumPy `ndarray.choose`).
+choose(choices: Tensor | ReadonlyArray<Tensor | NestedTensorValue>, opts?: IndexModeOptions): Tensor
+// Return selected slices where `condition` is truthy along `axis` (or flattened when omitted, NumPy `ndarray.compress`).
+compress(condition: ReadonlyArray<boolean | number> | Tensor, axis?: number): Tensor
+// Mutate elements in place at flat C-order `indices` with cycling `values` (NumPy `ndarray.put`). Returns `this` for chaining.
+put(indices: number | Tensor | NestedTensorValue, values: Tensor | NestedTensorValue, mode?: IndexMode): this
+// Return a contiguous 1-D tensor (zero-copy view when contiguous or 1-D/0-D, contiguous copy otherwise; NumPy `ndarray.ravel`).
+ravel(): Tensor
+// Repeat elements along `axis` (or flattened 1-D when omitted; NumPy `ndarray.repeat`).
+repeat(repeats: number | ReadonlyArray<number> | Tensor, axis?: number): Tensor
+// Return a new tensor with `newShape`, repeating elements cyclically if larger (or zero-filling if empty; NumPy `np.resize` semantics).
+resize(newShape: ReadonlyArray<number>): Tensor
+// Remove length-1 axes as a zero-copy strided view (NumPy `ndarray.squeeze`).
+squeeze(axis?: number | ReadonlyArray<number>): Tensor
+// Interchange two axes as a zero-copy strided view (NumPy `ndarray.swapaxes`).
+swapaxes(axis1: number, axis2: number): Tensor
+// Take elements at `indices` along `axis` (or flattened when omitted), supporting arbitrary-rank indices and `mode` (NumPy `ndarray.take`).
+take(indices: number | Tensor | NestedTensorValue, axis?: number, opts?: IndexModeOptions): Tensor
+// Evaluate an Einstein summation given either a structured EinsumSpec or a NumPy 2.5.5 subscript string (e.g. `'ij,jk->ik'`, `'...ij,...jk->...ik'`, `'ii->i'`, `'ii'`).
+static einsum(spec: EinsumSpec, ...operands: Tensor[]): Tensor
+static einsum(subscripts: string, ...operands: Tensor[]): Tensor
+static einsum(subscripts: string, operands: ReadonlyArray<Tensor>, opts?: EinsumOptions): Tensor
+// Plan an optimal or greedy pairwise contraction schedule for an einsum subscript string (NumPy 2.5.5 `einsum_path`).
+static einsumPath(subscripts: string, operands: ReadonlyArray<Tensor | ReadonlyArray<number>>, opts?: EinsumPathOptions): EinsumPathResult
+// Return the axis position (0-based) of a labelled index. Throws if the index is not found in `axisLabels`.
+axisOf(index: Index): number
+// Return a new Tensor with the same data and shape but with `oldIndex` swapped for `newIndex` in `axisLabels`. Throws if `oldIndex` is not found.
+replaceIndex(oldIndex: Index, newIndex: Index): Tensor
+// Contract this tensor with `other` over every shared index (matched by `Index.matches`). Both operands must carry `axisLabels`.
+contract(operand: Tensor): Tensor
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include matrixFromRows in a custom ma
 import { matrixFromRowsDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use matrixFromRows in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(matrixFromRowsDependencies);
+console.log(math.matrixFromRows([1, 2, 3], [[4], [5], [6]]));
+```
+
 ## Bundle contents
 
 `createMatrixFromRows`, [`flattenDependencies`](../compat-f-2/flattenDependencies.md), [`matrixDependencies`](matrixDependencies-2.md), [`sizeDependencies`](../compat-s-3/sizeDependencies.md), `typedDependencies`
 
-See the reference for [`matrixFromRows`](matrixFromRows.md).
+## See also
+
+[`matrixFromRows`](matrixFromRows.md)
 
 ## Reference
 

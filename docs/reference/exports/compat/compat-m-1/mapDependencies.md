@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include map in a custom math instance
 import { mapDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(mapDependencies);
+```
+
 ## Bundle contents
 
 `createMap`, `typedDependencies`
 
-See the reference for [`map`](map.md).
+## See also
+
+[`map`](map.md)
 
 ## Reference
 

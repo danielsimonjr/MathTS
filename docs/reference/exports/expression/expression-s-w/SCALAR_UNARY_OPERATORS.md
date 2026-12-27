@@ -10,6 +10,18 @@ Definitions of one-argument scalar operations, indexed by the lowered MathTS cal
 import { SCALAR_UNARY_OPERATORS } from '@danielsimonjr/mathts-expression';
 ```
 
+## Examples
+
+Evaluate the exponential at zero through its registered definition.
+
+```ts
+console.log(SCALAR_UNARY_OPERATORS.exp.evaluate(0));
+```
+
+```text
+1
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

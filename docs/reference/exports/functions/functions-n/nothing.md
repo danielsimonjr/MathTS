@@ -10,6 +10,24 @@ Sentinel that removes an entry from a constructed list or the result of a sequen
 import { nothing } from '@danielsimonjr/mathts-functions';
 ```
 
+## Details
+
+```text
+nothing: NothingToken
+```
+
+## Examples
+
+Inspect the tag on the missing-element sentinel.
+
+```ts
+console.log(nothing.kind);
+```
+
+```text
+Nothing
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

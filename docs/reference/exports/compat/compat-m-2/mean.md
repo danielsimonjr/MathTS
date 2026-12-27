@@ -18,6 +18,14 @@ mean(A)
 mean(A, dimension)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(mean(2, 3, 4, 1));
+```
+
 ## Registered argument types
 
 ```text

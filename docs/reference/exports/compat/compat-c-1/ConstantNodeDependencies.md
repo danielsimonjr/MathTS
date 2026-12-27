@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include ConstantNode in a custom math
 import { ConstantNodeDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(ConstantNodeDependencies);
+```
+
 ## Bundle contents
 
 [`NodeDependencies`](../compat-n-1/NodeDependencies.md), `createConstantNode`, [`isBoundedDependencies`](../compat-i-2/isBoundedDependencies.md)
 
-See the reference for [`ConstantNode`](ConstantNode.md).
+## See also
+
+[`ConstantNode`](ConstantNode.md)
 
 ## Reference
 

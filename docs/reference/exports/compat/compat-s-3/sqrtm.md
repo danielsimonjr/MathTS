@@ -16,6 +16,19 @@ import { sqrtm } from '@danielsimonjr/mathts-compat';
 sqrtm(x)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(
+  sqrtm([
+    [33, 24],
+    [48, 57],
+  ])
+);
+```
+
 ## Registered argument types
 
 ```text

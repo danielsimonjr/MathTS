@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include max in a custom math instance
 import { maxDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use max in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(maxDependencies);
+console.log(math.max(2, 3, 4, 1));
+```
+
 ## Bundle contents
 
-`createMax`, [`isNaNDependencies`](../compat-i-3/isNaNDependencies.md), [`largerDependencies`](../compat-l-1/largerDependencies.md), [`numericDependencies`](../compat-n-2/numericDependencies.md), `typedDependencies`
+`createMax`, [`isNaNDependencies`](../compat-i-2/isNaNDependencies.md), [`largerDependencies`](../compat-l-1/largerDependencies.md), [`numericDependencies`](../compat-n-2/numericDependencies.md), `typedDependencies`
 
-See the reference for [`max`](max.md).
+## See also
+
+[`max`](max.md)
 
 ## Reference
 

@@ -10,6 +10,18 @@ Second radiation constant in metre kelvins, which sets the exponential term in P
 import { secondRadiation } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Express this quantity using SI base units.
+
+```ts
+console.log(secondRadiation.toSI().toString());
+```
+
+```text
+0.014387768775039337 m K
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

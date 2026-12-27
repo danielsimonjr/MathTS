@@ -16,6 +16,29 @@ import { bitXor } from '@danielsimonjr/mathts-parallel';
 bitXor(a: Int32Array, b: Int32Array, options?: ChunkOptions): Int32Array
 ```
 
+## Details
+
+The operation returns a fresh Int32Array and runs in the calling thread.
+
+The two input arrays must have equal lengths.
+
+## Examples
+
+Apply the JavaScript ^ operator element by element.
+
+```ts
+const result = bitXor(new Int32Array([6, 5]), new Int32Array([3, 12]));
+console.log(result.join(', '));
+```
+
+```text
+5, 9
+```
+
+## See also
+
+[`bitAnd`](bitAnd.md), [`bitOr`](bitOr.md), [`bitNot`](bitNot.md)
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

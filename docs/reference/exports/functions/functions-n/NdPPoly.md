@@ -16,6 +16,39 @@ import { NdPPoly } from '@danielsimonjr/mathts-functions';
 new NdPPoly(c: GridNDArray, x: readonly SplineVectorInput[], extrapolate = true)
 ```
 
+## Examples
+
+Evaluate 2x + 1 on a single interval.
+
+```ts
+console.log(new NdPPoly([[2], [1]], [[0, 1]]).evaluate([0.5]));
+```
+
+```text
+2
+```
+
+## Public members
+
+```text
+// Breakpoints, one strictly increasing array per dimension.
+readonly x: readonly number[][]
+// Default for the evaluation outside the grid.
+readonly extrapolate: boolean
+// Coefficients as nested arrays.
+get c(): GridNDArray
+// Values or partial derivatives.
+evaluate(xi: SplineVectorInput | readonly (readonly number[])[], options?: NdEvaluateOptions): GridNDArray
+// Partial derivative as a new piecewise polynomial; it can be discontinuous.
+derivative(nu: readonly number[]): NdPPoly
+// Antiderivative as a new, continuous piecewise polynomial.
+antiderivative(nu: readonly number[]): NdPPoly
+// Definite integral over one dimension.
+integrate_1d(a: number, b: number, axis: number, extrapolate?: boolean): NdPPoly | GridNDArray
+// Definite integral over a box.
+integrate(ranges: readonly (readonly [ number, number ])[], extrapolate?: boolean): GridNDArray
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

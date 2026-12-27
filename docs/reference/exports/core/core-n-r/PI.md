@@ -16,6 +16,24 @@ import { PI } from '@danielsimonjr/mathts-core';
 PI  // 3.141592653589793
 ```
 
+## Examples
+
+Find the area of a disk of radius three.
+
+```ts
+console.log(PI * 3 ** 2);
+```
+
+```text
+28.274333882308138
+```
+
+## Aliases
+
+```ts
+import { pi } from '@danielsimonjr/mathts-core';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

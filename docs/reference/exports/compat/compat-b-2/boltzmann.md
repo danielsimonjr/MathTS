@@ -10,6 +10,18 @@ Boltzmann constant, exactly 1.380649 × 10⁻²³ joules per kelvin. It converts
 import { boltzmann } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Express this quantity using SI base units.
+
+```ts
+console.log(boltzmann.toSI().toString());
+```
+
+```text
+1.380649e-23 (kg m^2) / (s^2 K)
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -10,6 +10,18 @@ Natural unit of mass in kilograms derived from the reduced Planck constant, grav
 import { planckMass } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Express this quantity using SI base units.
+
+```ts
+console.log(planckMass.toSI().toString());
+```
+
+```text
+2.176435e-8 kg
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

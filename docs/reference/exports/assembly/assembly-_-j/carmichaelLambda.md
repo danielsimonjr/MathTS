@@ -16,6 +16,18 @@ import { carmichaelLambda } from '@danielsimonjr/mathts-wasm';
 carmichaelLambda(n: number): number
 ```
 
+## Examples
+
+Find the exponent of the multiplicative group modulo eight.
+
+```ts
+console.log(carmichaelLambda(8));
+```
+
+```text
+2
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

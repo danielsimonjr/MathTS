@@ -16,6 +16,24 @@ import { tensorCholesky } from '@danielsimonjr/mathts-tensor';
 tensorCholesky(t: Tensor, rowAxes: ReadonlyArray<number>, opts?: TensorCholeskyOpts): TensorCholeskyResult
 ```
 
+## Examples
+
+The diagonal of the lower factor contains the positive square roots.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+const a = float64([
+  [4, 0],
+  [0, 9],
+]);
+console.log(JSON.stringify(tensorCholesky(a, [0]).L.toArray()));
+```
+
+```text
+[[2,0],[0,3]]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

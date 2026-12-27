@@ -10,6 +10,30 @@ Symbolic domain of rational numbers less than or equal to zero.
 import { NonPositiveRationals } from '@danielsimonjr/mathts-functions';
 ```
 
+## Details
+
+```text
+NonPositiveRationals: AssumptionDomain
+```
+
+## Examples
+
+Test whether the value belongs to this domain.
+
+```ts
+console.log(NonPositiveRationals.contains(0));
+```
+
+```text
+true
+```
+
+## Other imports
+
+```ts
+import { NonPositiveRationals } from '@danielsimonjr/mathts-cas';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

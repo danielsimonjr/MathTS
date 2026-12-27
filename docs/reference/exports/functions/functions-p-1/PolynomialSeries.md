@@ -10,6 +10,88 @@ Base class for polynomial expansions defined by basis coefficients, a domain and
 import { PolynomialSeries } from '@danielsimonjr/mathts-functions';
 ```
 
+## Examples
+
+Check the common base class of a polynomial in the power basis.
+
+```ts
+import { Polynomial } from '@danielsimonjr/mathts-functions';
+console.log(new Polynomial([1, 2]) instanceof PolynomialSeries);
+```
+
+```text
+true
+```
+
+## Public members
+
+```text
+// Name of the class; two series combine only when their kinds are equal.
+abstract readonly kind: string
+// Coefficients in ascending degree.
+readonly coef: readonly number[]
+// Interval that maps to the window.
+readonly domain: readonly [ number, number ]
+// Interval of the natural variable of the basis polynomials.
+readonly window: readonly [ number, number ]
+// Name of the variable in the text form.
+readonly symbol: string
+// Sum of this series and another operand.
+add(other: PolynomialSeriesOperand): this
+// Difference of this series and another operand.
+sub(other: PolynomialSeriesOperand): this
+// Product of this series and another operand.
+mul(other: PolynomialSeriesOperand): this
+// Quotient and remainder: `this = quotient * other + remainder`.
+div(other: PolynomialSeriesOperand): SeriesDivisionResult<this>
+// Power with a non-negative integer exponent of at most 100.
+pow(exponent: number): this
+// The negated series.
+neg(): this
+// Whether another series has the same kind, coefficients, domain, window and symbol.
+equals(other: unknown): boolean
+// Value of the series at real or complex points, which the domain maps to the window first.
+eval(x: number): number
+eval(x: readonly number[] | Float64Array): number[]
+eval(x: SeriesOperand): SeriesValue | OutputMatrix
+// New series that equals this one.
+copy(): this
+// Number of coefficients minus 1. As in NumPy, a trailing zero coefficient counts; call trim first for the degree of the polynomial.
+degree(): number
+// Drop the coefficients of the degrees above `deg`.
+cutdeg(deg: number): this
+// Keep the first `size` coefficients; `size` is 1 or more.
+truncate(size: number): this
+// Remove the trailing coefficients of magnitude at most `tol`.
+trim(tol?: number): this
+// Offset and scale `[off, scl]` of the map `off + scl * x` from the domain to the window.
+mapparms(): [ number, number ]
+// Integral of order `m` with respect to the variable of the domain.
+integ(m?: number, k?: number | readonly number[], lbnd?: number): this
+// Derivative of order `m` with respect to the variable of the domain.
+deriv(m?: number): this
+// All roots, mapped from the window to the domain.
+roots(): Complex[]
+// Sample the series at `n` equally spaced points, both ends included.
+linspace(n?: number, domain?: SeriesDomain): { x: number[]; y: number[]; }
+// The same polynomial as a series of another class, domain or window.
+convert(kind?: undefined, domain?: SeriesDomain, window?: SeriesDomain): this
+convert<T extends PolynomialSeries>(kind: PolynomialSeriesClass<T>, domain?: SeriesDomain, window?: SeriesDomain): T
+// Text form, for example `1 + 2·T₁(x)`; `'ascii'` gives `1 + 2 T_1(x)`. The text shows the map from the domain to the window when it is not the identity.
+toString(format?: 'unicode' | 'ascii'): string
+// Least-squares fit of a series to data.
+static fit<T extends PolynomialSeries>(this: PolynomialSeriesClass<T>, x: RealVectorInput, y: RealVectorInput, deg: number | readonly number[], options: PolynomialSeriesFitOptions & { full: true; }): PolynomialSeriesFitResult<T>
+static fit<T extends PolynomialSeries>(this: PolynomialSeriesClass<T>, x: RealVectorInput, y: RealVectorInput, deg: number | readonly number[], options?: PolynomialSeriesFitOptions & { full?: false; }): T
+// Series with leading power coefficient 1 and the given roots.
+static fromroots<T extends PolynomialSeries>(this: PolynomialSeriesClass<T>, roots: SeriesOperand, domain?: SeriesDomain | null, window?: SeriesDomain, symbol?: string): T
+// The series of the polynomial `x`: its value at every point is the point.
+static identity<T extends PolynomialSeries>(this: PolynomialSeriesClass<T>, domain?: SeriesDomain, window?: SeriesDomain, symbol?: string): T
+// The basis polynomial of degree `deg`.
+static basis<T extends PolynomialSeries>(this: PolynomialSeriesClass<T>, deg: number, domain?: SeriesDomain, window?: SeriesDomain, symbol?: string): T
+// Convert a series of any class to this class; the same as `series.convert(this, ...)`.
+static cast<T extends PolynomialSeries>(this: PolynomialSeriesClass<T>, series: PolynomialSeries, domain?: SeriesDomain, window?: SeriesDomain): T
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -29,6 +29,18 @@ multiplyScalar(Unit, Complex)
 multiplyScalar(Unit, Unit)
 ```
 
+## Examples
+
+Compute a rectangle area from two scalar lengths.
+
+```ts
+console.log(multiplyScalar(3, 4));
+```
+
+```text
+12
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

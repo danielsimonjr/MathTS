@@ -17,6 +17,18 @@ evaluateWithOptions(expression: string, scope: Record<string, unknown> | Scope, 
 evaluateWithOptions(expression: mathFunctions.BridgeMatrix, scope: Record<string, unknown> | Scope, options: CompatEvaluateOptions): mathFunctions.BridgeMatrix
 ```
 
+## Examples
+
+Evaluate a formula with a supplied scope in safe mode.
+
+```ts
+console.log(evaluateWithOptions('2 * x', { x: 5 }, { safe: true }));
+```
+
+```text
+10
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

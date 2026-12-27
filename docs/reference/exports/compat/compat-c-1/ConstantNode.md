@@ -17,6 +17,24 @@ new ConstantNode<T extends ConstantValue>(value: T)
 new ConstantNode(value: unknown)
 ```
 
+## Details
+
+```text
+ConstantNode: Symbols['ConstantNode']
+```
+
+## Examples
+
+Evaluate a numeric literal.
+
+```ts
+console.log(new ConstantNode(42).evaluate());
+```
+
+```text
+42
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

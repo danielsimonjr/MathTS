@@ -18,6 +18,40 @@ new MultivariateNormalQMC(mean: readonly number[], cov: readonly (readonly numbe
 new MultivariateNormalQMC(config: MultivariateNormalQMCConfig)
 ```
 
+## Examples
+
+Draw four two-dimensional Gaussian samples and inspect their shape.
+
+```ts
+const samples = new MultivariateNormalQMC([1, 2], { seed: 7 }).random(4);
+console.log(samples.length, samples[0].length);
+```
+
+```text
+4 2
+```
+
+## Public members
+
+```text
+// Mean vector of length `d`.
+readonly mean: readonly number[]
+// Underlying QMC engine generating uniform points in `[0, 1)`.
+readonly engine: QMCEngine
+// Whether inverse-CDF transform (`true`) or Box-Muller (`false`) is used.
+readonly invTransform: boolean
+// Reset the underlying QMC engine and sample counter.
+reset(): this
+// Advance the underlying QMC engine by `n` samples.
+fastForward(n: number): this
+```
+
+## Other imports
+
+```ts
+import { MultivariateNormalQMC } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

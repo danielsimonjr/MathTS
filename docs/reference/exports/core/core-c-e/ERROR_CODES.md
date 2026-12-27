@@ -10,6 +10,24 @@ The list of machine-readable codes recognized by the MathTS error system.
 import { ERROR_CODES } from '@danielsimonjr/mathts-core';
 ```
 
+## Details
+
+```text
+ERROR_CODES: readonly ErrorCode[]
+```
+
+## Examples
+
+Check for the documented index error code.
+
+```ts
+console.log(ERROR_CODES.includes('INDEX_OUT_OF_RANGE'));
+```
+
+```text
+true
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

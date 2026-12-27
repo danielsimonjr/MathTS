@@ -16,6 +16,35 @@ import { LatinHypercube } from '@danielsimonjr/mathts-statistics';
 new LatinHypercube(d: number, options?: LatinHypercubeOptions)
 ```
 
+## Examples
+
+Verify that four samples occupy four different first-coordinate strata.
+
+```ts
+const points = new LatinHypercube(2, { seed: 17 }).random(4);
+const strata = points.map((point) => Math.floor(4 * point[0]));
+console.log(strata.sort().join(', '));
+```
+
+```text
+0, 1, 2, 3
+```
+
+## Public members
+
+```text
+// Whether each sample is jittered uniformly inside its stratum (`true`) or centered (`false`).
+readonly scramble: boolean
+// Design strength (`1` = standard LHS, `2` = orthogonal-array LHS).
+readonly strength: 1 | 2
+```
+
+## Other imports
+
+```ts
+import { LatinHypercube } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

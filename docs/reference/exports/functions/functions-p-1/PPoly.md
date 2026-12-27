@@ -16,6 +16,50 @@ import { PPoly } from '@danielsimonjr/mathts-functions';
 new PPoly(c: readonly (readonly number[])[], x: SplineVectorInput, extrapolate?: ExtrapolateMode)
 ```
 
+## Examples
+
+Evaluate the line from 1 to 3 at the midpoint.
+
+```ts
+console.log(new PPoly([[2], [1]], [0, 1]).evaluate(0.5));
+```
+
+```text
+2
+```
+
+## Public members
+
+```text
+// Coefficients of shape `[order, pieces]` in descending power order.
+c: number[][]
+// Strictly monotonic breakpoints of length `pieces + 1`.
+x: number[]
+// Extrapolation behavior outside `[x[0], x[pieces]]`.
+extrapolate: ExtrapolateMode
+// Polynomial order (`degree + 1`).
+get order(): number
+// Number of polynomial intervals (`x.length - 1`).
+get pieces(): number
+// Evaluate the piecewise polynomial (or its `nu`-th derivative) at scalar or array `xq`.
+evaluate(xq: number, nu?: number, extrapolate?: ExtrapolateMode): number
+evaluate(xq: SplineVectorInput, nu?: number, extrapolate?: ExtrapolateMode): number[]
+// Construct a new `PPoly` representing the `nu`-th derivative of this piecewise polynomial.
+derivative(nu?: number): PPoly
+// Construct a new `PPoly` representing the `nu`-th antiderivative of this piecewise polynomial, normalized to vanish at `x[0]` and continuous at every breakpoint.
+antiderivative(nu?: number): PPoly
+// Compute the definite integral of this piecewise polynomial over `[a, b]`.
+integrate(a: number, b: number, extrapolate?: ExtrapolateMode): number
+// Find all real roots of this piecewise polynomial.
+roots(discontinuity?: boolean, extrapolate?: boolean): number[]
+// Extend the piecewise polynomial in place by adding intervals to the left or right.
+extend(c: readonly (readonly number[])[], x: SplineVectorInput): void
+// Convert this `PPoly` to a MATLAB-compatible PPForm struct.
+toPPForm(): PPForm
+// Create a `PPoly` from a scalar MATLAB PPForm.
+static fromPPForm(pp: PPForm): PPoly
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -16,6 +16,44 @@ import { ChirpZTransform } from '@danielsimonjr/mathts-signal';
 new ChirpZTransform(n: number, options?: ChirpZOptions)
 ```
 
+## Examples
+
+Read the zero-frequency coefficient of a constant signal.
+
+```ts
+const transform = new ChirpZTransform(4);
+const spectrum = transform.transform([2, 2, 2, 2]);
+console.log(spectrum[0].re.toFixed(1));
+```
+
+```text
+8.0
+```
+
+## Public members
+
+```text
+// Input length.
+readonly n: number
+// Number of output points.
+readonly m: number
+// Ratio between the points.
+readonly w: Complex
+// First point.
+readonly a: Complex
+// The points `a w^-k` at which the transform is computed.
+points(): Complex[]
+// Transform a vector, or an N-D array along one axis.
+transform(x: readonly ComplexRootInput[] | Float64Array, axis?: number): Complex[]
+transform(x: unknown, axis?: number): unknown[]
+```
+
+## Other imports
+
+```ts
+import { ChirpZTransform } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

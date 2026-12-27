@@ -20,6 +20,14 @@ std(A, normalization)
 std(A, dimension, normalization)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(std(2, 4, 6));
+```
+
 ## Registered argument types
 
 ```text

@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include gravitationConstant in a cust
 import { gravitationConstantDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(gravitationConstantDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`UnitDependencies`](../compat-u-w/UnitDependencies.md), `createGravitationConstant`
 
-See the reference for [`gravitationConstant`](gravitationConstant.md).
+## See also
+
+[`gravitationConstant`](gravitationConstant.md)
 
 ## Reference
 

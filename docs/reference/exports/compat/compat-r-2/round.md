@@ -19,6 +19,14 @@ round(unit, valuelessUnit)
 round(unit, n, valuelessUnit)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(round(3.2));
+```
+
 ## Registered argument types
 
 ```text

@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include setDifference in a custom mat
 import { setDifferenceDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use setDifference in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(setDifferenceDependencies);
+console.log(math.setDifference([1, 2, 3, 4], [3, 4, 5, 6]));
+```
+
 ## Bundle contents
 
 [`DenseMatrixDependencies`](../compat-d-1/DenseMatrixDependencies.md), [`IndexDependencies`](../compat-i-1/IndexDependencies.md), [`compareNaturalDependencies`](../compat-c-2/compareNaturalDependencies.md), `createSetDifference`, [`sizeDependencies`](../compat-s-3/sizeDependencies.md), [`subsetDependencies`](../compat-s-4/subsetDependencies.md), `typedDependencies`
 
-See the reference for [`setDifference`](setDifference.md).
+## See also
+
+[`setDifference`](setDifference.md)
 
 ## Reference
 

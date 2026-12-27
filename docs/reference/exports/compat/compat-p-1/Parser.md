@@ -16,6 +16,26 @@ import { Parser } from '@danielsimonjr/mathts-compat';
 new Parser()
 ```
 
+## Details
+
+```text
+Parser: { new (): CompatParser; }
+```
+
+## Examples
+
+Set a variable before evaluating an expression.
+
+```ts
+const parser = new Parser();
+parser.set('x', 6);
+console.log(parser.evaluate('x * 7'));
+```
+
+```text
+42
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

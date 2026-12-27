@@ -17,6 +17,24 @@ inner(a: Tensor, b: Tensor): Tensor
 inner(a: Tensor, b: Tensor, f: (x: TensorScalarValue, y: TensorScalarValue) => TensorScalarInput, g: (values: ReadonlyArray<TensorScalarValue>) => TensorScalarInput): Tensor
 ```
 
+## Examples
+
+Contract the last axis of the first argument with the first axis of the second.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+const a = float64([
+  [1, 2],
+  [3, 4],
+]);
+console.log(JSON.stringify(inner(a, a).toArray()));
+```
+
+```text
+[[7,10],[15,22]]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

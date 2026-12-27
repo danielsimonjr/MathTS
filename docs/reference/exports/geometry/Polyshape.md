@@ -16,6 +16,89 @@ import { Polyshape } from '@danielsimonjr/mathts-geometry';
 new Polyshape(boundaries: PolyshapeBoundary[], simplified?: boolean)
 ```
 
+## Examples
+
+Calculate the area and perimeter of a rectangle.
+
+```ts
+const shape = Polyshape.fromRings([
+  [
+    [0, 0],
+    [3, 0],
+    [3, 2],
+    [0, 2],
+  ],
+]);
+console.log(shape.area(), shape.perimeter());
+```
+
+```text
+6 10
+```
+
+## Public members
+
+```text
+// Structured boundary rings (CCW outer boundaries, CW holes).
+readonly boundaries: readonly PolyshapeBoundary[]
+// Flat `NaN`-separated vertex list matching MATLAB's `pgon.Vertices`.
+readonly vertices: readonly [ number, number ][]
+// Creates a Polyshape directly from cleaned rings (outer CCW, holes CW).
+static fromRings(rings: readonly Ring2D[], simplify?: boolean): Polyshape
+// Number of solid outer boundaries (regions).
+get numRegions(): number
+// Number of hole boundaries.
+get numHoles(): number
+// Total number of boundaries (outer + holes).
+numboundaries(): number
+// Total number of edges across all boundaries, or edges of boundary `id`.
+numsides(id?: number): number
+// Total enclosed area (sum of outer areas minus hole areas).
+area(): number
+// Total perimeter across all boundaries (outer + holes).
+perimeter(): number
+// Area-weighted centroid `[cx, cy]` of the polyshape.
+centroid(): [ number, number ]
+// Axis-aligned bounding box `{ xlim: [minX, maxX], ylim: [minY, maxY] }`.
+boundingbox(): { xlim: [ number, number ]; ylim: [ number, number ]; }
+// Returns `true` when this polyshape is simplified (no self-intersections or redundancies).
+issimplified(): boolean
+// Boolean union `this ∪ other`.
+union(other: Polyshape): Polyshape
+// Boolean intersection `this ∩ other`.
+intersect(other: Polyshape): Polyshape
+// Boolean difference `this \ other`.
+subtract(other: Polyshape): Polyshape
+// Boolean symmetric difference `this ⊕ other`.
+xor(other: Polyshape): Polyshape
+// Translates this polyshape by `[dx, dy]`.
+translate(dxOrVec: number | readonly [ number, number ], dy?: number): Polyshape
+// Scales this polyshape by factor `s` or `[sx, sy]` about `refPoint` (default `[0, 0]`).
+scale(factor: number | readonly [ number, number ], refPoint?: readonly [ number, number ]): Polyshape
+// Rotates this polyshape by `theta` radians (or degrees with `{ degrees: true }`) about `refPoint`.
+rotate(theta: number, refPoint?: readonly [ number, number ], options?: PolyRotateOptions): Polyshape
+// Adds a boundary ring to this polyshape.
+addboundary(xOrVerts: readonly number[] | readonly (readonly number[])[], y?: readonly number[], options?: PolyshapeOptions): Polyshape
+// Removes boundary `id` (or array of boundary IDs).
+rmboundary(ids: number | readonly number[]): Polyshape
+// Removes all holes from this polyshape.
+rmholes(): Polyshape
+// Tests whether query point(s) lie inside or on the boundary of this polyshape.
+isinterior(xOrPoints: readonly number[] | readonly (readonly number[])[], y?: readonly number[]): boolean[]
+// Splits this polyshape into individual single-region polyshapes.
+regions(): Polyshape[]
+// Extracts all holes as solid polyshapes.
+holes(): Polyshape[]
+// Tests whether this polyshape overlaps `other` (positive intersection area).
+overlaps(other: Polyshape): boolean
+```
+
+## Other imports
+
+```ts
+import { Polyshape } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

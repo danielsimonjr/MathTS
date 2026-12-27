@@ -10,6 +10,30 @@ Definitions of named derived units and common non-SI units, including their dime
 import { DERIVED_UNITS } from '@danielsimonjr/mathts-core';
 ```
 
+## Details
+
+```text
+DERIVED_UNITS: Record<string, UnitDef>
+```
+
+## Examples
+
+Check for the newton, the SI unit of force.
+
+```ts
+console.log(Object.hasOwn(DERIVED_UNITS, 'N'));
+```
+
+```text
+true
+```
+
+## Other imports
+
+```ts
+import { DERIVED_UNITS } from '@danielsimonjr/mathts-units';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

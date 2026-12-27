@@ -16,6 +16,22 @@ import { pow } from '@danielsimonjr/mathts-compat';
 pow(x, y)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(
+  pow(
+    [
+      [1, 2],
+      [4, 3],
+    ],
+    2
+  )
+);
+```
+
 ## Registered argument types
 
 ```text

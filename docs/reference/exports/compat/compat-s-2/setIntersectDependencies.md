@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include setIntersect in a custom math
 import { setIntersectDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use setIntersect in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(setIntersectDependencies);
+console.log(math.setIntersect([1, 2, 3, 4], [3, 4, 5, 6]));
+```
+
 ## Bundle contents
 
 [`DenseMatrixDependencies`](../compat-d-1/DenseMatrixDependencies.md), [`IndexDependencies`](../compat-i-1/IndexDependencies.md), [`compareNaturalDependencies`](../compat-c-2/compareNaturalDependencies.md), `createSetIntersect`, [`sizeDependencies`](../compat-s-3/sizeDependencies.md), [`subsetDependencies`](../compat-s-4/subsetDependencies.md), `typedDependencies`
 
-See the reference for [`setIntersect`](setIntersect.md).
+## See also
+
+[`setIntersect`](setIntersect.md)
 
 ## Reference
 

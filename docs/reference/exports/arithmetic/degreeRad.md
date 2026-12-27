@@ -16,6 +16,24 @@ import { degreeRad } from '@danielsimonjr/mathts-arithmetic';
 degreeRad  // 0.017453292519943295
 ```
 
+## Examples
+
+Convert a right angle to radians.
+
+```ts
+console.log(90 * degreeRad);
+```
+
+```text
+1.5707963267948966
+```
+
+## Other imports
+
+```ts
+import { degreeRad } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include sort in a custom math instanc
 import { sortDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use sort in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(sortDependencies);
+console.log(math.sort([5, 10, 1]));
+```
+
 ## Bundle contents
 
 [`compareDependencies`](../compat-c-2/compareDependencies.md), [`compareNaturalDependencies`](../compat-c-2/compareNaturalDependencies.md), `createSort`, [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), `typedDependencies`
 
-See the reference for [`sort`](sort.md).
+## See also
+
+[`sort`](sort.md)
 
 ## Reference
 

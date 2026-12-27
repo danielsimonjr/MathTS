@@ -16,6 +16,19 @@ import { fft } from '@danielsimonjr/mathts-compat';
 fft(x)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(
+  fft([
+    [1, 0],
+    [1, 0],
+  ])
+);
+```
+
 ## Registered argument types
 
 ```text

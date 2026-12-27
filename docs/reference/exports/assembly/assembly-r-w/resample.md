@@ -16,6 +16,18 @@ import { resample } from '@danielsimonjr/mathts-wasm';
 resample(x: Float64Array, newRate: number, oldRate: number): Float64Array
 ```
 
+## Examples
+
+Double the sample rate of a constant signal.
+
+```ts
+console.log(resample(Float64Array.of(2, 2, 2, 2), 2, 1).length);
+```
+
+```text
+8
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

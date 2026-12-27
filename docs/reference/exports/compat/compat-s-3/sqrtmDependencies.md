@@ -10,11 +10,29 @@ Pass this dependency bundle to create() to include sqrtm in a custom math instan
 import { sqrtmDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use sqrtm in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(sqrtmDependencies);
+console.log(
+  math.sqrtm([
+    [33, 24],
+    [48, 57],
+  ])
+);
+```
+
 ## Bundle contents
 
 [`absDependencies`](../compat-a-1/absDependencies.md), [`addDependencies`](../compat-a-1/addDependencies.md), `createSqrtm`, [`identityDependencies`](../compat-i-1/identityDependencies.md), [`invDependencies`](../compat-i-1/invDependencies.md), [`mapDependencies`](../compat-m-1/mapDependencies.md), [`maxDependencies`](../compat-m-1/maxDependencies.md), [`multiplyDependencies`](../compat-m-2/multiplyDependencies.md), [`sizeDependencies`](sizeDependencies.md), [`sqrtDependencies`](sqrtDependencies.md), [`subtractDependencies`](../compat-s-4/subtractDependencies.md), `typedDependencies`
 
-See the reference for [`sqrtm`](sqrtm.md).
+## See also
+
+[`sqrtm`](sqrtm.md)
 
 ## Reference
 

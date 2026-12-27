@@ -16,6 +16,73 @@ import { Rotation } from '@danielsimonjr/mathts-geometry';
 Rotation.identity()
 ```
 
+## Examples
+
+Turn the positive x-axis a quarter turn about the z-axis.
+
+```ts
+const turn = Rotation.from_rotvec([0, 0, Math.PI / 2]);
+console.log(turn.apply([1, 0, 0]).map(Math.round).join(', '));
+```
+
+```text
+0, 1, 0
+```
+
+## Public members
+
+```text
+// Identity rotation.
+static identity(): Rotation
+// Constructs a Rotation from a quaternion. Default order is scalar-last `[x, y, z, w]` (SciPy); set `{ scalar_first: true }` for `[w, x, y, z]`.
+static from_quat(quat: readonly number[], options?: RotationQuatOptions): Rotation
+// Constructs a Rotation from a 3x3 orthogonal rotation matrix. Uses Shepperd's method after nearest-SO(3) SVD projection when needed.
+static from_matrix(matrix: readonly (readonly number[])[]): Rotation
+// Constructs a Rotation from a 3-D rotation vector `angle * unit_axis`.
+static from_rotvec(rotvec: readonly number[], options?: RotationAngleOptions): Rotation
+// Constructs a Rotation from Modified Rodrigues Parameters (MRP) `p = tan(theta / 4) * axis`.
+static from_mrp(mrp: readonly number[]): Rotation
+static from_euler(seq: string, angles: number | readonly number[], options?: RotationAngleOptions): Rotation
+// Generates uniformly distributed random rotation(s) on SO(3) using Shoemake's algorithm backed by `createSeededRng`.
+static random(options?: { seed?: number | string | SeededRng; }): Rotation
+static random(options: { num: number; seed?: number | string | SeededRng; }): Rotation[]
+// Computes the weighted Markley (2007) chordal L2 mean of a list of rotations.
+static mean(rotations: readonly Rotation[], weights?: readonly number[]): Rotation
+// Estimates the optimal rotation `R` aligning vectors `b` onto `a` (`R.apply(b) ≈ a`) via the Kabsch SVD algorithm, mirroring `scipy.spatial.transform.Rotation.align_vectors`.
+static align_vectors(a: readonly (readonly number[])[], b: readonly (readonly number[])[], weights?: readonly number[]): AlignVectorsResult
+// Returns the unit quaternion representation. Default is scalar-last `[x, y, z, w]` (SciPy); set `{ scalar_first: true }` for `[w, x, y, z]`.
+as_quat(options?: RotationQuatOptions): [ number, number, number, number ]
+// Returns the 3x3 orthogonal rotation matrix acting on column vectors.
+as_matrix(): [ [ number, number, number ], [ number, number, number ], [ number, number, number ] ]
+// Returns the rotation vector `angle * unit_axis` with `angle in [0, pi]`.
+as_rotvec(options?: RotationAngleOptions): Vec3
+// Returns canonical Modified Rodrigues Parameters `p = tan(theta / 4) * axis` with `||p|| <= 1`.
+as_mrp(): Vec3
+// Converts this rotation to Euler angles for any of the 12 extrinsic or 12 intrinsic 3-axis sequences (Bernardes & Viollet 2022 algorithm, matching SciPy 1.18.1).
+as_euler(seq: string, options?: RotationAngleOptions): Vec3
+// Applies this rotation (or its inverse) to a 3-D vector or an `N x 3` array of vectors.
+apply(vectors: readonly number[], options?: RotationApplyOptions): Vec3
+apply(vectors: readonly (readonly number[])[], options?: RotationApplyOptions): Vec3[]
+// Returns the inverse rotation `R^{-1} = R^T`.
+inv(): Rotation
+// Composes two rotations: `(this.compose(other)).apply(v) === this.apply(other.apply(v))` (matches SciPy `r1 * r2`).
+compose(other: Rotation): Rotation
+// Alias for compose matching SciPy `r1 * r2`.
+mul(other: Rotation): Rotation
+// Returns the rotation angle in radians in `[0, pi]`.
+magnitude(): number
+// Spherical linear interpolation between `this` (`t = 0`) and `other` (`t = 1`).
+slerp(other: Rotation, t: number): Rotation
+// Returns `true` when the angular distance to `other` is `<= tol` radians.
+approxEquals(other: Rotation, tol?: number): boolean
+```
+
+## Other imports
+
+```ts
+import { Rotation } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

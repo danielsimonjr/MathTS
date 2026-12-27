@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include classicalElectronRadius in a 
 import { classicalElectronRadiusDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(classicalElectronRadiusDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`UnitDependencies`](../compat-u-w/UnitDependencies.md), `createClassicalElectronRadius`
 
-See the reference for [`classicalElectronRadius`](classicalElectronRadius.md).
+## See also
+
+[`classicalElectronRadius`](classicalElectronRadius.md)
 
 ## Reference
 

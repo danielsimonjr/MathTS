@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include unaryMinus in a custom math i
 import { unaryMinusDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(unaryMinusDependencies);
+```
+
 ## Bundle contents
 
 `createUnaryMinus`, `typedDependencies`
 
-See the reference for [`unaryMinus`](unaryMinus.md).
+## See also
+
+[`unaryMinus`](unaryMinus.md)
 
 ## Reference
 

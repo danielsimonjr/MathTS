@@ -17,6 +17,14 @@ median(a, b, c, ...)
 median(A)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(median(5, 2, 7));
+```
+
 ## Registered argument types
 
 ```text

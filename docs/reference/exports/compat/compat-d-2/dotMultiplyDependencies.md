@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include dotMultiply in a custom math 
 import { dotMultiplyDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(dotMultiplyDependencies);
+```
+
 ## Bundle contents
 
 `createDotMultiply`, [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`multiplyScalarDependencies`](../compat-m-3/multiplyScalarDependencies.md), `typedDependencies`
 
-See the reference for [`dotMultiply`](dotMultiply.md).
+## See also
+
+[`dotMultiply`](dotMultiply.md)
 
 ## Reference
 

@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include dot in a custom math instance
 import { dotDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use dot in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(dotDependencies);
+console.log(math.dot([2, 4, 1], [2, 2, 3]));
+```
+
 ## Bundle contents
 
-[`addScalarDependencies`](../compat-a-1/addScalarDependencies.md), [`conjDependencies`](../compat-c-3/conjDependencies.md), `createDot`, [`multiplyScalarDependencies`](../compat-m-3/multiplyScalarDependencies.md), [`sizeDependencies`](../compat-s-3/sizeDependencies.md), `typedDependencies`
+[`addScalarDependencies`](../compat-a-1/addScalarDependencies.md), [`conjDependencies`](../compat-c-2/conjDependencies.md), `createDot`, [`multiplyScalarDependencies`](../compat-m-3/multiplyScalarDependencies.md), [`sizeDependencies`](../compat-s-3/sizeDependencies.md), `typedDependencies`
 
-See the reference for [`dot`](dot.md).
+## See also
+
+[`dot`](dot.md)
 
 ## Reference
 

@@ -16,6 +16,26 @@ import { Infinity_ } from '@danielsimonjr/mathts-compat';
 Infinity_  // Infinity
 ```
 
+## Examples
+
+Test whether the exported infinity is finite.
+
+```ts
+console.log(Number.isFinite(Infinity_));
+```
+
+```text
+false
+```
+
+## Aliases
+
+```ts
+import { _Infinity } from '@danielsimonjr/mathts-compat';
+```
+
+Positive infinity, exposed under a name that can be used in an import binding.
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -16,6 +16,14 @@ import { setMultiplicity } from '@danielsimonjr/mathts-compat';
 setMultiplicity(element, set)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(setMultiplicity(1, [1, 2, 2, 4]));
+```
+
 ## Registered argument types
 
 ```text

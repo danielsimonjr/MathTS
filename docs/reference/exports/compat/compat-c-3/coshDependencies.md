@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include cosh in a custom math instanc
 import { coshDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use cosh in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(coshDependencies);
+console.log(math.cosh(0.5));
+```
+
 ## Bundle contents
 
 `createCosh`, `typedDependencies`
 
-See the reference for [`cosh`](cosh.md).
+## See also
+
+[`cosh`](cosh.md)
 
 ## Reference
 

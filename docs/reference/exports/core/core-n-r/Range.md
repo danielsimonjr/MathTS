@@ -16,6 +16,18 @@ import { Range } from '@danielsimonjr/mathts-core';
 new Range(start?: number | bigint | BigNumber | null, end?: number | bigint | BigNumber | null, step?: number | bigint | BigNumber | null)
 ```
 
+## Examples
+
+List the odd integers below eight.
+
+```ts
+console.log(new Range(1, 8, 2).toArray().join(', '));
+```
+
+```text
+1, 3, 5, 7
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

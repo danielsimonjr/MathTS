@@ -16,6 +16,14 @@ import { kldivergence } from '@danielsimonjr/mathts-compat';
 kldivergence(x, y)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(kldivergence([0.7, 0.5, 0.4], [0.2, 0.9, 0.5]));
+```
+
 ## Registered argument types
 
 ```text

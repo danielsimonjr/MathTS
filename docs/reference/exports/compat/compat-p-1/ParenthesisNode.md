@@ -17,6 +17,27 @@ new ParenthesisNode<TContent extends MathNode>(content: TContent)
 new ParenthesisNode(content: mathFunctions.MathNode)
 ```
 
+## Details
+
+```text
+ParenthesisNode: Symbols['ParenthesisNode']
+```
+
+## Examples
+
+Preserve explicit grouping around a variable.
+
+```ts
+import { SymbolNode } from '@danielsimonjr/mathts-compat';
+
+const node = new ParenthesisNode(new SymbolNode('x'));
+console.log(node.toString());
+```
+
+```text
+(x)
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

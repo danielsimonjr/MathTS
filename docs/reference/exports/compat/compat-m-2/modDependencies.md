@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include mod in a custom math instance
 import { modDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(modDependencies);
+```
+
 ## Bundle contents
 
-[`DenseMatrixDependencies`](../compat-d-1/DenseMatrixDependencies.md), `createMod`, [`isZeroDependencies`](../compat-i-4/isZeroDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`roundDependencies`](../compat-r-2/roundDependencies.md), `typedDependencies`, [`zerosDependencies`](../compat-x-z/zerosDependencies.md)
+[`DenseMatrixDependencies`](../compat-d-1/DenseMatrixDependencies.md), `createMod`, [`isZeroDependencies`](../compat-i-3/isZeroDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`roundDependencies`](../compat-r-2/roundDependencies.md), `typedDependencies`, [`zerosDependencies`](../compat-x-z/zerosDependencies.md)
 
-See the reference for [`mod`](mod.md).
+## See also
+
+[`mod`](mod.md)
 
 ## Reference
 

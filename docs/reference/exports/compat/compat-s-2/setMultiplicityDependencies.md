@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include setMultiplicity in a custom m
 import { setMultiplicityDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use setMultiplicity in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(setMultiplicityDependencies);
+console.log(math.setMultiplicity(1, [1, 2, 2, 4]));
+```
+
 ## Bundle contents
 
 [`IndexDependencies`](../compat-i-1/IndexDependencies.md), [`compareNaturalDependencies`](../compat-c-2/compareNaturalDependencies.md), `createSetMultiplicity`, [`sizeDependencies`](../compat-s-3/sizeDependencies.md), [`subsetDependencies`](../compat-s-4/subsetDependencies.md), `typedDependencies`
 
-See the reference for [`setMultiplicity`](setMultiplicity.md).
+## See also
+
+[`setMultiplicity`](setMultiplicity.md)
 
 ## Reference
 

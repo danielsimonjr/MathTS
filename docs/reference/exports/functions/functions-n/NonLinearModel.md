@@ -16,6 +16,72 @@ import { NonLinearModel } from '@danielsimonjr/mathts-functions';
 new NonLinearModel(x: PredictorInput, y: SplineVectorInput, model: AnyRegressionModel | string, beta0: SplineVectorInput, options: FitnlmOptions = {})
 ```
 
+## Examples
+
+Estimate the scale of a quadratic model.
+
+```ts
+const fit = new NonLinearModel([1, 2, 3, 4], [2, 8, 18, 32], 'b1*x1^2', [1]);
+console.log(fit.beta[0].toFixed(2));
+```
+
+```text
+2.00
+```
+
+## Public members
+
+```text
+// Estimates with standard errors, t statistics and p-values.
+readonly coefficients: readonly NonLinearCoefficient[]
+// Covariance matrix of the coefficients.
+readonly coefficientCovariance: readonly number[][]
+// Number of observations in use.
+readonly numObservations: number
+// Degrees of freedom of the error.
+readonly dfe: number
+// Weighted sum of squared errors.
+readonly sse: number
+// Total sum of squares, about the weighted mean when `hasConstant`.
+readonly sst: number
+// `sst - sse`.
+readonly ssr: number
+// Mean squared error.
+readonly mse: number
+// Root mean squared error.
+readonly rmse: number
+// Coefficient of determination, ordinary and adjusted.
+readonly rSquared: { ordinary: number; adjusted: number; }
+// Maximized log-likelihood for normal errors.
+readonly logLikelihood: number
+// Information criteria.
+readonly modelCriterion: { AIC: number; AICc: number; BIC: number; CAIC: number; }
+// Fitted values of all observations.
+readonly fitted: readonly number[]
+// Residuals: raw, Pearson, standardized and studentized; `NaN` for omitted observations.
+readonly residuals: { raw: readonly number[]; pearson: readonly number[]; standardized: readonly number[]; studentized: readonly number[]; }
+// Leverage and Cook's distance per observation; `NaN` for omitted observations.
+readonly diagnostics: { leverage: readonly number[]; cooksDistance: readonly number[]; }
+// The constant function is in the span of the Jacobian.
+readonly hasConstant: boolean
+// Overall F test.
+readonly fTest: { fStat: number; pValue: number; dfModel: number; }
+// The iteration converged.
+readonly converged: boolean
+// Estimates as a vector.
+get beta(): number[]
+// Analysis of variance: total, model and residual rows.
+anova(): NonLinearAnovaRow[]
+// Confidence intervals of the coefficients.
+coefCI(alpha?: number): [ number, number ][]
+// Linear hypothesis test `H beta = c`.
+coefTest(H?: readonly (readonly number[])[], c?: readonly number[]): CoefTestResult
+// Predictions with confidence intervals.
+predict(x: PredictorInput, options?: NonLinearPredictOptions): { ypred: number[]; yci: [ number, number ][]; }
+// Values of the model.
+feval(x: PredictorInput): number[]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

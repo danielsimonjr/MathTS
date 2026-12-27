@@ -16,6 +16,28 @@ import { blob } from '@danielsimonjr/mathts-core';
 blob  // 175.12683524647636
 ```
 
+## Examples
+
+Convert two blobs to kilograms.
+
+```ts
+console.log((2 * blob).toPrecision(6));
+```
+
+```text
+350.254
+```
+
+## Other imports
+
+```ts
+import { blob } from '@danielsimonjr/mathts-functions';
+```
+
+```ts
+import { blob } from '@danielsimonjr/mathts-units';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

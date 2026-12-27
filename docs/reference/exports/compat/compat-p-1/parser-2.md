@@ -16,6 +16,18 @@ import { parser } from '@danielsimonjr/mathts-compat';
 parser()
 ```
 
+## Examples
+
+Evaluate a power with a fresh parser.
+
+```ts
+console.log(parser().evaluate('2 ^ 5'));
+```
+
+```text
+32
+```
+
 ## Registered argument types
 
 ```text

@@ -17,6 +17,14 @@ cbrt(x)
 cbrt(x, allRoots)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(cbrt(64));
+```
+
 ## Registered argument types
 
 ```text

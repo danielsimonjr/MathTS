@@ -16,6 +16,28 @@ import { lsolve } from '@danielsimonjr/mathts-compat';
 lsolve(L, b)
 ```
 
+## Examples
+
+Solve a lower triangular system by forward substitution.
+
+```ts
+console.log(
+  JSON.stringify(
+    lsolve(
+      [
+        [2, 0],
+        [1, 3],
+      ],
+      [4, 5]
+    )
+  )
+);
+```
+
+```text
+[[2],[1]]
+```
+
 ## Registered argument types
 
 ```text

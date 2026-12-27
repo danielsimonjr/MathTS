@@ -17,6 +17,14 @@ intersect(expr1, expr2, expr3, expr4)
 intersect(expr1, expr2, expr3)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(intersect([0, 0], [10, 10], [10, 0], [0, 10]));
+```
+
 ## Registered argument types
 
 ```text

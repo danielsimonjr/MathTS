@@ -20,6 +20,14 @@ randomInt(size, max)
 randomInt(size, min, max)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(randomInt(10, 20));
+```
+
 ## Registered argument types
 
 ```text

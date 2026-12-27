@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include csch in a custom math instanc
 import { cschDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use csch in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(cschDependencies);
+console.log(math.csch(2));
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), `createCsch`, `typedDependencies`
 
-See the reference for [`csch`](csch.md).
+## See also
+
+[`csch`](../compat-c-3/csch.md)
 
 ## Reference
 

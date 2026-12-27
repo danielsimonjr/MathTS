@@ -16,6 +16,18 @@ import { smallerEq } from '@danielsimonjr/mathts-compat';
 smallerEq(x, y)
 ```
 
+## Examples
+
+Include the endpoint in an upper bound.
+
+```ts
+console.log(smallerEq(5, 5));
+```
+
+```text
+true
+```
+
 ## Registered argument types
 
 ```text

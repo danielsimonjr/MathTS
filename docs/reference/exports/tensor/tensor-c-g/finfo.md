@@ -16,6 +16,18 @@ import { finfo } from '@danielsimonjr/mathts-tensor';
 finfo(dtype: TensorDtypeInput | Tensor): FloatInfo
 ```
 
+## Examples
+
+Read the storage width of a single-precision float in bits.
+
+```ts
+console.log(finfo('float32').bits);
+```
+
+```text
+32
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

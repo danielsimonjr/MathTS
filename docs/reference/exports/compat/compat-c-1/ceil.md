@@ -19,6 +19,14 @@ ceil(unit, valuelessUnit)
 ceil(unit, n, valuelessUnit)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(ceil(3.2));
+```
+
 ## Registered argument types
 
 ```text

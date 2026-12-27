@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include setDistinct in a custom math 
 import { setDistinctDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use setDistinct in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(setDistinctDependencies);
+console.log(math.setDistinct([1, 1, 1, 2, 2, 3]));
+```
+
 ## Bundle contents
 
 [`DenseMatrixDependencies`](../compat-d-1/DenseMatrixDependencies.md), [`IndexDependencies`](../compat-i-1/IndexDependencies.md), [`compareNaturalDependencies`](../compat-c-2/compareNaturalDependencies.md), `createSetDistinct`, [`sizeDependencies`](../compat-s-3/sizeDependencies.md), [`subsetDependencies`](../compat-s-4/subsetDependencies.md), `typedDependencies`
 
-See the reference for [`setDistinct`](../compat-s-1/setDistinct.md).
+## See also
+
+[`setDistinct`](../compat-s-1/setDistinct.md)
 
 ## Reference
 

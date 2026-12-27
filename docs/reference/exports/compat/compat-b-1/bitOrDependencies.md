@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include bitOr in a custom math instan
 import { bitOrDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use bitOr in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(bitOrDependencies);
+console.log(math.bitOr([1, 2, 3], 4));
+```
+
 ## Bundle contents
 
 [`DenseMatrixDependencies`](../compat-d-1/DenseMatrixDependencies.md), `createBitOr`, [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), `typedDependencies`
 
-See the reference for [`bitOr`](bitOr.md).
+## See also
+
+[`bitOr`](bitOr.md)
 
 ## Reference
 

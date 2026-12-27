@@ -10,9 +10,19 @@ Pass this dependency bundle to create() to include quantileSeqTransform in a cus
 import { quantileSeqTransformDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(quantileSeqTransformDependencies);
+```
+
 ## Bundle contents
 
-[`addDependencies`](../compat-a-1/addDependencies.md), [`bignumberDependencies`](../compat-b-1/bignumberDependencies-2.md), [`compareDependencies`](../compat-c-2/compareDependencies.md), `createQuantileSeqTransform`, [`divideDependencies`](../compat-d-1/divideDependencies.md), [`isIntegerDependencies`](../compat-i-3/isIntegerDependencies.md), [`largerDependencies`](../compat-l-1/largerDependencies.md), [`mapSlicesDependencies`](../compat-m-1/mapSlicesDependencies.md), [`multiplyDependencies`](../compat-m-2/multiplyDependencies.md), [`partitionSelectDependencies`](../compat-p-1/partitionSelectDependencies.md), [`smallerDependencies`](../compat-s-3/smallerDependencies.md), [`smallerEqDependencies`](../compat-s-3/smallerEqDependencies.md), [`subtractDependencies`](../compat-s-4/subtractDependencies.md), `typedDependencies`
+[`addDependencies`](../compat-a-1/addDependencies.md), [`bignumberDependencies`](../compat-b-1/bignumberDependencies-2.md), [`compareDependencies`](../compat-c-2/compareDependencies.md), `createQuantileSeqTransform`, [`divideDependencies`](../compat-d-1/divideDependencies.md), [`isIntegerDependencies`](../compat-i-2/isIntegerDependencies.md), [`largerDependencies`](../compat-l-1/largerDependencies.md), [`mapSlicesDependencies`](../compat-m-1/mapSlicesDependencies.md), [`multiplyDependencies`](../compat-m-2/multiplyDependencies.md), [`partitionSelectDependencies`](../compat-p-1/partitionSelectDependencies.md), [`smallerDependencies`](../compat-s-3/smallerDependencies.md), [`smallerEqDependencies`](../compat-s-3/smallerEqDependencies.md), [`subtractDependencies`](../compat-s-4/subtractDependencies.md), `typedDependencies`
 
 ## Reference
 

@@ -16,6 +16,42 @@ import { Philox } from '@danielsimonjr/mathts-statistics';
 new Philox(seed?: SeedInput, options?: PhiloxOptions)
 ```
 
+## Examples
+
+Reproduce the first three values from a fixed seed.
+
+```ts
+const bits = new Philox(42);
+const draws = Array.from({ length: 3 }, () => bits.nextDouble().toFixed(6));
+console.log(draws.join(', '));
+```
+
+```text
+0.086078, 0.141557, 0.270093
+```
+
+## Public members
+
+```text
+readonly name = "Philox"
+nextRaw64ToParts(): void
+// Advance the 256-bit counter by `delta` blocks (4 × 64-bit draws per block), matching `numpy.random.Philox.advance(delta)`.
+advance(delta: number | bigint): this
+// Return a new Philox instance jumped ahead by `jumps * 2^128` counter steps, matching `numpy.random.Philox.jumped(jumps)`.
+jumped(jumps?: number): Philox
+// Spawn `nChildren` independent child Philox generators.
+spawn(nChildren: number): Philox[]
+// Snapshot of counter, key, buffer, bufferPos, and 32-bit cache.
+get state(): PhiloxState
+set state(value: BitGeneratorState)
+```
+
+## Other imports
+
+```ts
+import { Philox } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

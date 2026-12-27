@@ -16,6 +16,19 @@ import { divisors } from '@danielsimonjr/mathts-wasm';
 divisors(n: number): Float64Array
 ```
 
+## Examples
+
+List every positive divisor of twelve.
+
+```ts
+const result = divisors(12);
+console.log(result.join(', '));
+```
+
+```text
+1, 2, 3, 4, 6, 12
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)
