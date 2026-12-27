@@ -1,7 +1,7 @@
 /**
  * Doc-test for the per-function reference pages.
  *
- * Runs every `ts` fenced example under `docs/reference/functions/` against the built
+ * Runs `ts` examples from function pages in `docs/reference/exports/` against the built
  * packages and checks each `// =>` expected value. Float comparisons use a tolerance of
  * {@link TOL} (1e-12) so `sin(Math.PI) === 1.22e-16` still counts as `0`.
  *
@@ -14,7 +14,7 @@
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { dirname, join, relative, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -75,20 +75,20 @@ import { BigNumber, Complex, Fraction, mathTyped as typed } from '@danielsimonjr
 import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
 import * as wasm from '@danielsimonjr/mathts-wasm';
 
-import { loadInventory, selectedFunctions } from './generate-function-pages.mjs';
+import {
+  PAGES_ROOT,
+  listPages,
+  loadInventory,
+  selectedFunctions,
+} from './generate-function-pages.mjs';
 
 /** The directory that holds this test file. */
 const HERE = dirname(fileURLToPath(import.meta.url));
 /** Repository root (two levels above this test file). */
 const REPO = resolve(HERE, '..', '..');
-/** Root under which every per-function page lives. */
-const PAGES_ROOT = join(REPO, 'docs', 'reference', 'functions');
 
 /** Absolute tolerance for float comparisons. */
 const TOL = 1e-12;
-
-/** The category index file name, skipped by page discovery. */
-const INDEX_NAME = 'index.md';
 
 /** The generated-block markers; usage signatures between them are not runnable examples. */
 const BEGIN = '<!-- BEGIN GENERATED (tools/function-pages/generate-function-pages.mjs) -->';
@@ -251,7 +251,7 @@ const packageSurfaces = {
   core,
   expression: expr,
   trigonometry: trig,
-  packages: typedFunction,
+  'typed-function': typedFunction,
   algebra,
   plot,
   knots: { ...algebra, ...knots },
@@ -272,24 +272,6 @@ function scopeFor(rel) {
   const base = pageScopeFor(rel);
   const extra = packageSurfaces[rel.split('/')[0]];
   return extra ? { ...base, ...extra } : base;
-}
-
-/**
- * Recursively lists every page `.md` file under a directory, skipping index files.
- *
- * @param {string} dir - Directory to walk.
- * @returns {string[]} Absolute paths of page files.
- */
-function discoverPages(dir) {
-  const out = [];
-  for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    const abs = join(dir, entry.name);
-    if (entry.isDirectory()) out.push(...discoverPages(abs));
-    else if (entry.isFile() && entry.name.endsWith('.md') && entry.name !== INDEX_NAME) {
-      out.push(abs);
-    }
-  }
-  return out;
 }
 
 /**
@@ -505,16 +487,15 @@ async function runPageBlock(block, rel, failures) {
 }
 
 test('every function-page example matches its // => value', async () => {
-  const pages = discoverPages(PAGES_ROOT);
-  assert.ok(pages.length > 0, 'no function pages found under docs/reference/functions');
+  const pages = listPages();
+  assert.ok(pages.length > 0, 'no function pages found under docs/reference/exports');
 
   const failures = [];
   // These examples deliberately shut down the shared pool. Run them last so
   // subsequent dispatch examples still see a fresh, lazily initialized pool.
   const lifecycle = [];
-  for (const page of pages) {
-    const md = readFileSync(page, 'utf8');
-    const rel = relative(PAGES_ROOT, page).replace(/\\/g, '/');
+  for (const rel of pages) {
+    const md = readFileSync(join(PAGES_ROOT, rel), 'utf8');
     const blocks = extractTsBlocks(md);
     assert.ok(blocks.length > 0, `${rel}: expected a runnable example`);
     if (/\):\s*Promise</.test(md.split(END, 1)[0])) {
@@ -548,6 +529,11 @@ test('every documented function name resolves in the doc-test scope', () => {
       `${name} is documented but missing from the doc-test scope`
     );
   }
+});
+
+test('typed-function examples use the package dispatcher under its own slug', () => {
+  const local = scopeFor('typed-function/(root)/b-p/buildSignature.md');
+  assert.strictEqual(local.typed, typedFunction.typed);
 });
 
 test('core examples distinguish the base dispatcher from the MathTS instance', () => {
@@ -612,9 +598,9 @@ function targetExistsExactCase(pageDir, linkText) {
 test('relative and repository Markdown links resolve with exact case', () => {
   const failures = [];
   const blob = `${repositoryUrl(join(REPO, DEFAULT_REPO_FILE))}/blob/${DEFAULT_REF}/`;
-  for (const page of discoverPages(PAGES_ROOT)) {
+  for (const rel of listPages()) {
+    const page = join(PAGES_ROOT, rel);
     const md = readFileSync(page, 'utf8');
-    const rel = relative(PAGES_ROOT, page).replace(/\\/g, '/');
     for (const match of md.matchAll(/\]\((?:<([^>\n#]+\.md)>|([^\n)#]+\.md))\)/g)) {
       const target = match[1] ?? match[2];
       // GitHub folds owner and repository case, but paths in the tree are case-sensitive.

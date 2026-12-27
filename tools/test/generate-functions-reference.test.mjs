@@ -265,17 +265,17 @@ test('guides link only the declaring functions export and include package-only i
     '| `constant` | other |',
   ].join('\n');
   const pages = new Map([
-    ['functions/functions/a/add.md', '# add\n\n**Surfaces:** functions export, package root'],
-    ['functions/core/(root)/add.md', '# add\n\n**Surfaces:** package root'],
-    ['functions/core/(root)/index.md', '# core'],
+    ['exports/functions/a/add.md', '# add\n\n**Surfaces:** functions export, package root'],
+    ['exports/core/(root)/add.md', '# add\n\n**Surfaces:** package root'],
+    ['exports/core/(root)/index.md', '# core'],
   ]);
   const { guides, markdown } = referenceNavigation(reference, pages);
   assert.ok(markdown.includes('[Arithmetic](guides/a-m/arithmetic.md)'));
-  assert.ok(markdown.includes('[core · package root](functions/core/%28root%29/index.md)'));
+  assert.ok(markdown.includes('[core · package root](exports/core/%28root%29/index.md)'));
   const guide = guides.get('guides/a-m/arithmetic.md');
-  assert.ok(guide.includes('[`add`](../../functions/functions/a/add.md)'));
+  assert.ok(guide.includes('[`add`](../../exports/functions/a/add.md)'));
   assert.ok(guide.includes('- `constant`\n'));
-  pages.set('functions/other/add.md', '# add\n\n**Surfaces:** functions export');
+  pages.set('exports/other/add.md', '# add\n\n**Surfaces:** functions export');
   assert.throws(() => referenceNavigation(reference, pages), /duplicate/);
 });
 test('domain guides cover the callable index once and give short entries to unpaged names', () => {
@@ -289,7 +289,7 @@ test('domain guides cover the callable index once and give short entries to unpa
   for (const [, domain, path] of links) {
     const guide = readFileSync(new URL(path, root), 'utf8');
     const [intro, entries] = guide.split('## Functions\n');
-    assert.match(intro, /\[`\w+`\]\(\.\.\/\.\.\/functions\//, domain);
+    assert.match(intro, /\[`\w+`\]\(\.\.\/\.\.\/exports\//, domain);
     const listed = [...entries.matchAll(/^- (?:\[)?`([^`]+)`/gm)].map((m) => m[1]);
     assert.deepEqual(listed, domains.get(domain), domain);
     assert.doesNotMatch(entries, /^- `[^`]+`$/m, domain);
@@ -304,7 +304,7 @@ test('domain guides cover the callable index once and give short entries to unpa
 
 test('offline page data round trips without closing the script', () => {
   const start = '<script id="pages" type="application/json">';
-  const data = [['functions/foo.md', 'before </script> after']];
+  const data = [['exports/foo.md', 'before </script> after']];
   const html = embedReferencePages(start + '[]</script>', data);
   assert.equal(html.split('</script>').length, 2);
   assert.deepEqual(JSON.parse(html.slice(start.length, -9)), data);

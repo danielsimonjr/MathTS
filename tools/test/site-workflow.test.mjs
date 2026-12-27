@@ -191,6 +191,8 @@ function runStep(sb, text, env = {}) {
   return spawnSync(BASH, ['--noprofile', '--norc', '-e', script], {
     cwd: sb.dir,
     encoding: 'utf8',
+    // The first deploy reports both the new pages and the legacy URLs.
+    maxBuffer: 8 * 1024 * 1024,
     env: {
       ...process.env,
       [PATH_KEY]: `${sb.bin}${delimiter}${process.env[PATH_KEY]}`,
@@ -236,11 +238,17 @@ bashTest('allowlist: accepts the three kinds of file', () => {
   }
 });
 
-bashTest('allowlist: accepts the legacy typed-function reference bucket', () => {
+bashTest('allowlist: accepts canonical references and their legacy paths', () => {
   const sb = sandbox();
   try {
     writeSite(sb.dir, {
-      'reference/functions/packages/typed-function/(root)/b-p/buildSignature.html': '<html></html>',
+      extra: {
+        'reference/functions/packages/typed-function/(root)/b-p/buildSignature.html':
+          '<html></html>',
+        'reference/exports/typed-function/(root)/b-p/buildSignature.html': '<html></html>',
+        'reference/exports/parallel/MathWorkerPool.html': '<html></html>',
+        'reference/functions/parallel/exports/MathWorkerPool.html': '<html></html>',
+      },
     });
     const r = runStep(sb, runOf('deploy', ALLOW));
     assert.equal(r.status, 0, r.stdout + r.stderr);
@@ -260,6 +268,18 @@ for (const [label, rel, pattern] of [
     'reference/functions/packages/other/(root)/b-p/page.html',
     /unexpected directory: \.\/reference\/functions\/packages\/other\/\(root\)\/b-p/,
   ],
+  [
+    'the obsolete typed-function prefix under exports',
+    'reference/exports/packages/typed-function/(root)/b-p/page.html',
+    /unexpected directory: \.\/reference\/exports\/packages\/typed-function\/\(root\)/,
+  ],
+  [
+    'an extra reference directory',
+    'reference/exports/core/types/a/b/extra.html',
+    /unexpected directory/,
+  ],
+  ['a page outside a package', 'reference/exports/extra.html', /unexpected file/],
+  ['a script in a reference directory', 'reference/exports/core/run.js', /unexpected file/],
   ['a script at the top', 'evil.js', /unexpected file: \.\/evil\.js/],
   ['a workflow file', '.github/workflows/x.yml', /unexpected directory: \.\/\.github/],
   ['a CNAME', 'CNAME', /unexpected file: \.\/CNAME/],
@@ -428,7 +448,7 @@ bashTest('npm check: refuses a version or a package name that is not well formed
 /** A bare origin with a gh-pages branch, and a checkout of it in <dir>/pages. */
 function pagesRepo(sb) {
   const git = (cwd, ...args) => {
-    const r = spawnSync('git', args, { cwd, encoding: 'utf8' });
+    const r = spawnSync('git', args, { cwd, encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 });
     assert.equal(r.status, 0, `git ${args.join(' ')}: ${r.stderr}`);
     return r.stdout;
   };
@@ -572,7 +592,7 @@ function checkSiteLinks(root) {
   const index = readFileSync(join(root, 'API.html'), 'utf8');
   const apiLinks = [
     ...index.matchAll(
-      /<a href="(reference\/functions\/[^"]+)" class="entry-name"><code>([^<]+)<\/code><\/a>/g
+      /<a href="(reference\/exports\/[^"]+)" class="entry-name"><code>([^<]+)<\/code><\/a>/g
     ),
   ].map(([, href, name]) => name + '|' + href);
   assert.equal(apiLinks.length, (index.match(/class="entry-row"/g) ?? []).length);
@@ -583,7 +603,7 @@ function checkSiteLinks(root) {
     const html = readFileSync(join(root, file), 'utf8');
     const cards = [
       ...html.matchAll(
-        /class="func-name"><a href="\.\.\/(reference\/functions\/[^"]+)">([^<]+)<\/a><\/div>\s*<div class="func-desc">(.+?)<\/div>/g
+        /class="func-name"><a href="\.\.\/(reference\/exports\/[^"]+)">([^<]+)<\/a><\/div>\s*<div class="func-desc">(.+?)<\/div>/g
       ),
     ];
     assert.equal(cards.length, (html.match(/class="func-card"/g) ?? []).length, file);
@@ -653,12 +673,34 @@ bashTest('the deploy steps accept the output of the real generators', () => {
 
     // Former addresses are entry points for bookmarks. Only canonical pages
     // belong in the navigation graph checked above.
+    const canonicalPages = referenceTree(root);
+    assert.ok(canonicalPages.every((page) => page.startsWith('reference/exports/')));
     const redirects = writeSiteRedirects(root);
-    assert.equal(redirects.size, 261);
+    // One previous URL per canonical page plus the 261 older bucket and package aliases.
+    assert.equal(redirects.size, canonicalPages.length + 261);
+    assert.deepEqual(
+      new Set([...redirects.values()].filter((path) => path.startsWith('reference/'))),
+      new Set(canonicalPages)
+    );
+    for (const [from, to] of [
+      ['core/exports/VERSION', 'core/VERSION'],
+      [
+        'packages/typed-function/(root)/b-p/buildSignature',
+        'typed-function/(root)/b-p/buildSignature',
+      ],
+      ['statistics/distribution-api/b-i/ccdf', 'statistics/distribution/b-i/ccdf'],
+      ['trigonometry/trig-dispatch/a/acos', 'trigonometry/trig-dispatch/a/acos'],
+      ['trigonometry/trig-dispatch/index', 'trigonometry/trig-dispatch/index'],
+    ]) {
+      assert.equal(
+        redirects.get(`reference/functions/${from}.html`),
+        `reference/exports/${to}.html`
+      );
+    }
     assert.equal(redirects.get('functions/parallel-worker.html'), 'functions/parallel.html');
     assert.equal(
       redirects.get('reference/functions/parallel-worker/exports/mathWorkerPool-2.html'),
-      'reference/functions/parallel/exports/mathWorkerPool-2.html'
+      'reference/exports/parallel/mathWorkerPool-2.html'
     );
     assert.equal(redirects.get('functions/statistics-kernels.html'), 'functions/statistics.html');
     for (const [from, to] of redirects) {

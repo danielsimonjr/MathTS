@@ -105,7 +105,7 @@ jobs:
         run: bun run docs:site
 
       - name: Check the site has both parts
-        run: test -f site/index.html && test -f site/api/index.html && test -f site/API.html && test -d site/functions
+        run: test -f site/index.html && test -f site/api/index.html && test -f site/API.html && test -d site/functions && test -d site/reference/exports
 
       - name: Upload the site
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -136,15 +136,21 @@ jobs:
           path: site-out
 
       # The build job runs dependency code, so its artifact is not trusted. Only the named
-      # paths pass: index.html, api/index.html, functions/<slug>.html and the per-function
-      # reference under reference/functions/<package>/<category>/[<bucket>/]<name>.html. Any other file,
-      # any other directory and any link fails the run.
+      # paths pass, including the shared reference/exports tree and the previous
+      # reference/functions URLs. Reject every other file, directory and link.
       - name: Accept only the allowed files
         run: |
           set -euo pipefail
-          allowed_file='^\./(index\.html|API\.html|api/index\.html|functions/[a-z0-9-]+\.html|reference/functions/[A-Za-z0-9_()/-]+\.html)$'
-          # Keep only the published typed-function bucket under its legacy URL.
-          allowed_dir='^\./(api|functions|reference|reference/functions(/[A-Za-z0-9_()-]+){0,3}|reference/functions/packages/typed-function/\(root\)/b-p)$'
+          # Package-level details, category pages and a single optional alphabetic bucket.
+          slug='[a-z0-9-]+'
+          category='([a-z0-9-]+|\(root\))'
+          package_path="reference/(exports|functions)/$slug"
+          category_path="$package_path/$category(/[a-z0-9_-]+)?"
+          # Only this legacy workspace had an extra directory level.
+          typed_path='reference/functions/packages/typed-function/\(root\)(/b-p)?'
+          page_dir="(reference/exports/$slug|$category_path|$typed_path)"
+          allowed_file="^\./(index\.html|API\.html|api/index\.html|functions/$slug\.html|$page_dir/[A-Za-z0-9_-]+\.html)$"
+          allowed_dir="^\./(api|functions|reference(/exports|/functions)?|$package_path|$category_path|$typed_path)$"
           cd site-out
           bad=0
           while IFS= read -r -d '' path; do

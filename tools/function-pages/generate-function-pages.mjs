@@ -8,7 +8,7 @@
  * For each record in `docs/Architecture/function-inventory.json` whose classification is
  * `function`, whose `surfaces.functionsExport` is true, and whose `package/category` pair is
  * listed in {@link CATEGORIES}, the generator writes
- * `docs/reference/functions/<package>/<category>/<name>.md`. Only the block between the
+ * `docs/reference/exports/<package>/<category>/<bucket>/<name>.md`. Only the block between the
  * BEGIN/END GENERATED markers is generated; hand-written prose outside the markers survives
  * regeneration.
  *
@@ -24,6 +24,7 @@ import { fileURLToPath } from 'node:url';
 import * as functionExports from '@danielsimonjr/mathts-functions';
 import { registeredArguments } from './typed-usage.mjs';
 import { packageLink } from '../site-config.mjs';
+import { inventoryPairPath, isFunctionPagePath, referencePairPath } from '../reference-paths.mjs';
 import { dispatchReader } from './dispatch.mjs';
 import { usageReader, declarationPath } from './usage.mjs';
 
@@ -36,7 +37,7 @@ const pageSignatures = usageReader(REPO, () => selectedFunctions(loadInventory()
 /** Committed inventory emitted by `bun run docs:deps`. */
 const INVENTORY = join(REPO, 'docs', 'Architecture', 'function-inventory.json');
 /** Root under which every per-function page lives. */
-const PAGES_ROOT = join(REPO, 'docs', 'reference', 'functions');
+export const PAGES_ROOT = join(REPO, 'docs', 'reference', 'exports');
 /** Base URL for links to source files on the default branch. */
 const SOURCE_BASE = 'https://github.com/danielsimonjr/MathTS/blob/main';
 
@@ -630,13 +631,6 @@ export function listedForPackage(baseNpm, name, publicApiNames) {
   return false;
 }
 
-// Keep the published reference URL when reading and writing pages. All selection
-// and package lookups use the current workspace directory.
-const TYPED_ROOT = 'typed-function/(root)';
-const TYPED_REFERENCE = 'packages/typed-function/(root)';
-const referenceDirectory = (pair) => (pair === TYPED_ROOT ? TYPED_REFERENCE : pair);
-const inventoryPair = (dir) => (dir === TYPED_REFERENCE ? TYPED_ROOT : dir);
-
 /**
  * The names that already have a page under {@link PAGES_ROOT}, mapped to the
  * `package/category` pairs that hold a page of that name. A stem with the
@@ -655,20 +649,13 @@ const inventoryPair = (dir) => (dir === TYPED_REFERENCE ? TYPED_ROOT : dir);
  */
 export function pagePairIndex(pagesRoot = PAGES_ROOT) {
   const pairs = new Map();
-  const walk = (dir, rel) => {
-    for (const entry of readdirSync(dir, { withFileTypes: true })) {
-      const abs = join(dir, entry.name);
-      if (entry.isDirectory()) walk(abs, rel ? `${rel}/${entry.name}` : entry.name);
-      else if (entry.isFile() && entry.name.endsWith('.md') && entry.name !== INDEX_NAME) {
-        const parts = rel.split('/');
-        const pair = inventoryPair(parts.slice(0, -1).join('/'));
-        const name = entry.name.slice(0, -3).replace(/-\d$/, '');
-        if (!pairs.has(name)) pairs.set(name, new Set());
-        pairs.get(name).add(pair);
-      }
-    }
-  };
-  if (existsSync(pagesRoot)) walk(pagesRoot, '');
+  for (const rel of listPages(pagesRoot)) {
+    const parts = rel.split('/');
+    const pair = inventoryPairPath(parts.slice(0, -2).join('/'));
+    const name = parts.at(-1).slice(0, -3).replace(/-\d$/, '');
+    if (!pairs.has(name)) pairs.set(name, new Set());
+    pairs.get(name).add(pair);
+  }
   return pairs;
 }
 
@@ -1114,7 +1101,7 @@ export function fileStems(names) {
  */
 export function pagePath(record, ctx) {
   return join(
-    referenceDirectory(`${record.package}/${record.category}`),
+    referencePairPath(`${record.package}/${record.category}`),
     ctx.nameToDir.get(record.name),
     `${ctx.stemBy.get(record.name)}.md`
   );
@@ -1196,11 +1183,9 @@ export function renderFactsBlock(record, ctx) {
  */
 export function renderIndex(ctx) {
   const overview = join(PAGES_ROOT, '..', 'functions.md');
-  const overviewRel = relative(
-    join(PAGES_ROOT, referenceDirectory(ctx.category)),
-    overview
-  ).replace(/\\/g, '/');
-  const lines = [`# ${ctx.category.split('/').pop()}`, ''];
+  const category = referencePairPath(ctx.category);
+  const overviewRel = relative(join(PAGES_ROOT, category), overview).replace(/\\/g, '/');
+  const lines = [`# ${category.split('/').pop()}`, ''];
   lines.push('Generated index of every function in this category. See');
   lines.push(`[Function Reference](${overviewRel}) for the overview.`);
   lines.push('');
@@ -1314,28 +1299,20 @@ async function formatMarkdown(content, path) {
  */
 export function collectProse(root = PAGES_ROOT) {
   const prose = new Map();
-  const walk = (dir) => {
-    for (const entry of readdirSync(dir, { withFileTypes: true })) {
-      const abs = join(dir, entry.name);
-      if (entry.isDirectory()) walk(abs);
-      else if (entry.isFile() && entry.name.endsWith('.md') && entry.name !== INDEX_NAME) {
-        const text = readFileSync(abs, 'utf8');
-        const start = text.indexOf(BEGIN);
-        const end = text.indexOf(END);
-        if (start === -1 || end === -1) continue;
-        const heading = text.slice(0, start).match(/^# (.+)$/m);
-        if (!heading) continue;
-        const rel = relative(root, abs).replace(/\\/g, '/');
-        const pair = inventoryPair(rel.split('/').slice(0, -2).join('/'));
-        prose.set(`${pair}/${heading[1]}`, {
-          relPath: rel,
-          head: text.slice(0, start),
-          tail: text.slice(end + END.length),
-        });
-      }
-    }
-  };
-  if (existsSync(root)) walk(root);
+  for (const rel of listPages(root)) {
+    const text = readFileSync(join(root, rel), 'utf8');
+    const start = text.indexOf(BEGIN);
+    const end = text.indexOf(END);
+    if (start === -1 || end === -1) continue;
+    const heading = text.slice(0, start).match(/^# (.+)$/m);
+    if (!heading) continue;
+    const pair = inventoryPairPath(rel.split('/').slice(0, -2).join('/'));
+    prose.set(`${pair}/${heading[1]}`, {
+      relPath: rel,
+      head: text.slice(0, start),
+      tail: text.slice(end + END.length),
+    });
+  }
   return prose;
 }
 
@@ -1368,17 +1345,11 @@ export function parsePageProse(text) {
  */
 export function buildProseCarryIndex(root) {
   const index = new Map();
-  const walk = (dir) => {
-    for (const entry of readdirSync(dir, { withFileTypes: true })) {
-      const abs = join(dir, entry.name);
-      if (entry.isDirectory()) walk(abs);
-      else if (entry.isFile() && entry.name.endsWith('.md') && entry.name !== INDEX_NAME) {
-        const { key, prose } = parsePageProse(readFileSync(abs, 'utf8'));
-        if (key) index.set(key, { path: abs, prose });
-      }
-    }
-  };
-  if (existsSync(root)) walk(root);
+  for (const rel of listPages(root)) {
+    const path = join(root, rel);
+    const { key, prose } = parsePageProse(readFileSync(path, 'utf8'));
+    if (key) index.set(key, { path, prose });
+  }
   return index;
 }
 
@@ -1500,22 +1471,24 @@ export function readGeneratedBlock(path) {
 }
 
 /**
- * Lists every page file under the pages root, mapped to its path relative to that root.
+ * Select only per-function pages from the shared exports tree. Standalone API
+ * descriptions and category indexes never participate in prose moves or orphan checks.
  *
- * @returns {string[]} Relative page paths, excluding `index.md` files.
+ * @param {string} [root=PAGES_ROOT] - Absolute path to the exports directory.
+ * @returns {string[]} Paths relative to the exports directory, with forward slashes.
  */
-export function listPages() {
+export function listPages(root = PAGES_ROOT) {
   const out = [];
-  const walk = (dir) => {
+  const walk = (dir, prefix) => {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
-      const abs = join(dir, entry.name);
-      if (entry.isDirectory()) walk(abs);
-      else if (entry.isFile() && entry.name.endsWith('.md') && entry.name !== INDEX_NAME) {
-        out.push(relative(PAGES_ROOT, abs).replace(/\\/g, '/'));
+      const rel = prefix + entry.name;
+      if (entry.isDirectory()) walk(join(dir, entry.name), `${rel}/`);
+      else if (entry.isFile() && entry.name !== INDEX_NAME && isFunctionPagePath(rel)) {
+        out.push(rel);
       }
     }
   };
-  if (existsSync(PAGES_ROOT)) walk(PAGES_ROOT);
+  if (existsSync(root)) walk(root, '');
   return out;
 }
 
@@ -1529,7 +1502,7 @@ async function generate() {
   for (const category of ctx.categories) {
     const catCtx = ctx.contexts.get(category);
     for (const record of catCtx.functions) await writePage(record, catCtx);
-    const dir = join(PAGES_ROOT, referenceDirectory(category));
+    const dir = join(PAGES_ROOT, referencePairPath(category));
     mkdirSync(dir, { recursive: true });
     const indexPath = join(dir, INDEX_NAME);
     writeFileSync(indexPath, await formatMarkdown(renderIndex(catCtx), indexPath));

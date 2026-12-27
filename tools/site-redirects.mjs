@@ -1,6 +1,6 @@
 /**
- * Keep links from the published v0.92.2 reference working when a category
- * changes alphabetical buckets. Only redirect names that were actually live.
+ * Keep the previous function, export and package URLs working after the move
+ * to reference/exports. Older bucket links also go straight to the final page.
  */
 import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, posix, resolve } from 'node:path';
@@ -45,7 +45,16 @@ const formerBuckets = {
   'statistics/probability-laws/b-l': 'beta digamma lgamma',
 };
 
-const reference = 'reference/functions';
+const reference = 'reference/exports';
+const legacyReference = 'reference/functions';
+
+/** The previous reference had a separate detail directory and two longer category paths. */
+function legacyPage(path) {
+  const parts = path.split('/');
+  if (parts.length === 2) return `${parts[0]}/exports/${parts[1]}`;
+  if (parts[0] === 'typed-function') return `packages/${path}`;
+  return path.replace(/^statistics\/distribution\//, 'statistics/distribution-api/');
+}
 
 /** Write relative redirects after the canonical site is built. Never replace a real page. */
 export function writeSiteRedirects(root) {
@@ -54,7 +63,8 @@ export function writeSiteRedirects(root) {
     if (existsSync(join(root, from))) return;
     if (!to || !existsSync(join(root, to))) throw new Error(`No published target for ${from}`);
     const href = posix.relative(posix.dirname(from), to);
-    if (!/^(?:\.\.\/){0,2}(?:[A-Za-z0-9_()-]+\/){0,2}[A-Za-z0-9_()-]+\.html$/.test(href)) {
+    // The deepest legacy URL is packages/typed-function/(root)/b-p/ under functions/.
+    if (!/^(?:\.\.\/){0,5}(?:[A-Za-z0-9_()-]+\/){0,4}[A-Za-z0-9_-]+\.html$/.test(href)) {
       throw new Error(`Invalid redirect from ${from} to ${href}`);
     }
     mkdirSync(join(root, posix.dirname(from)), { recursive: true });
@@ -80,14 +90,16 @@ export function writeSiteRedirects(root) {
   for (const file of readdirSync(join(root, reference), { recursive: true })) {
     const path = file.replaceAll('\\', '/');
     if (!path.endsWith('.html')) continue;
+    const target = posix.join(reference, path);
+    redirect(posix.join(legacyReference, legacyPage(path)), target);
     const key = posix.join(posix.dirname(posix.dirname(path)), posix.basename(path));
-    destinations.set(key, destinations.has(key) ? null : posix.join(reference, path));
+    destinations.set(key, destinations.has(key) ? null : target);
   }
   for (const [bucket, names] of Object.entries(formerBuckets)) {
     for (const name of names.split(' ')) {
       const file = `${name}.html`;
       const key = posix.join(posix.dirname(bucket), file);
-      redirect(posix.join(reference, bucket, file), destinations.get(key));
+      redirect(posix.join(legacyReference, bucket, file), destinations.get(key));
     }
   }
   redirect('functions/statistics-kernels.html', 'functions/statistics.html');
@@ -103,8 +115,8 @@ export function writeSiteRedirects(root) {
     'terminatePool',
   ]) {
     redirect(
-      `${reference}/parallel-worker/exports/${stem}.html`,
-      `${reference}/parallel/exports/${stem}.html`
+      `${legacyReference}/parallel-worker/exports/${stem}.html`,
+      `${reference}/parallel/${stem}.html`
     );
   }
   return redirects;

@@ -6763,7 +6763,7 @@ async function runMain() {
       if (rel === t.refDoc) {
         const root = dirname(file);
         for (const path of listFunctionPages()) {
-          const key = 'functions/' + path;
+          const key = 'exports/' + path;
           pages.set(key, norm(readFileSync(join(root, key), 'utf8')));
         }
         const navigation = referenceNavigation(next, pages, functionInventory);

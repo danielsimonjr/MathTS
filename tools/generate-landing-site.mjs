@@ -31,12 +31,12 @@
  * Outputs (default folder `site/`, which git ignores):
  *   <out>/index.html                 hero stats, search box, one card per indexed surface
  *   <out>/functions/<slug>.html      one page per indexed surface, its entries by category
- *   <out>/reference/functions/…      public per-function pages only (see site-function-pages)
+ *   <out>/reference/exports/…      public function pages and export details
  *
  * The pages are single self-contained HTML files (inline CSS, no CDN) so the folder can
  * be copied verbatim to a static host. Re-run after `bun run build` and
  * `bun run docs:functions`. The run replaces <out>/index.html, <out>/functions and
- * <out>/reference/functions, and leaves every other file of <out> alone.
+ * <out>/reference/exports. It clears the old reference/functions redirects for regeneration.
  */
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -171,19 +171,19 @@ async function runMain() {
   };
 
   // ---------------------------------------------------------------------------
-  // 4. The public pages of docs/reference/functions/ — only what the index links.
+  // 4. The public pages of docs/reference/exports/ — only what the index links.
   // ---------------------------------------------------------------------------
-  const FUNCTION_PAGE_PREFIX = '../reference/functions/';
+  const FUNCTION_PAGE_PREFIX = '../reference/exports/';
   const allPages = new Set(listFunctionPages());
   const publicPages = new Set();
   for (const pkg of data.packages) {
     for (const cat of pkg.categories) {
       for (const n of cat.names) {
-        if (!n.href.startsWith(FUNCTION_PAGE_PREFIX)) continue;
+        if (n.detail || !n.href.startsWith(FUNCTION_PAGE_PREFIX)) continue;
         const rel = n.href.slice(FUNCTION_PAGE_PREFIX.length);
         if (!allPages.has(rel)) {
           throw new Error(
-            `landing: the API index links "docs/reference/functions/${rel}", which the pages root does not carry`
+            `landing: the API index links "docs/reference/exports/${rel}", which the pages root does not carry`
           );
         }
         publicPages.add(rel);
@@ -195,6 +195,8 @@ async function runMain() {
   // stays, and a wrong --out cannot delete a whole folder.
   rmSync(resolve(OUT, 'index.html'), { force: true });
   rmSync(resolve(OUT, 'functions'), { recursive: true, force: true });
+  // A previous build may have left full pages or obsolete redirects at the old URLs.
+  rmSync(resolve(OUT, 'reference', 'functions'), { recursive: true, force: true });
   mkdirSync(resolve(OUT, 'functions'), { recursive: true });
 
   // The public reference pages, rendered first: the package pages below link names to

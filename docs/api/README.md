@@ -8,13 +8,17 @@ cover installation and package-specific usage.
 
 ## Updating the reference
 
-After building the packages, run `bun run docs:api-index` to refresh the index and
-the [package-specific export pages](../reference/exports/). These pages cover constants,
-classes, compatibility wrappers and other exports without a matching
-[function page](../reference/functions/). Descriptions come from package help and the
+The [export reference](../reference/exports/) groups pages by package.
+Function pages live in category folders. Constants, classes, compatibility wrappers
+and other exports without a category page live directly in the package folder
+or a package-prefixed alphabetical range.
+
+After building the packages, run `bun run docs:functions` to refresh category pages
+and guides, then `bun run docs:api-index` to refresh the public index and remaining
+export pages. Descriptions come from package help and the
 [export descriptions](../../tools/function-pages/export-descriptions.json).
-Run `bun run docs:api-index:check` to check for missing or stale sources and
-`bun run docs:site` to build the website.
+Run `bun run docs:functions:check` and `bun run docs:api-index:check` to check
+for missing or stale pages. Build the website with `bun run docs:site`.
 
 ## Packages
 

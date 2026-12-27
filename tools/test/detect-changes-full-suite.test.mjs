@@ -102,7 +102,7 @@ test(
     // Replace git diff with stdin and run the real step with the GitHub Bash flags.
     const result = spawnSync('bash', ['-eo', 'pipefail', '-c', 'git() { cat; }\n' + tier.run], {
       encoding: 'utf8',
-      input: 'bun.lock\n' + 'docs/reference/functions/example.md\n'.repeat(32768),
+      input: 'bun.lock\n' + 'docs/reference/exports/example.md\n'.repeat(32768),
       env: {
         ...process.env,
         EVENT_NAME: 'pull_request',
@@ -123,7 +123,7 @@ test('documentation paths never force the full suite through the regex', () => {
     'README.md',
     'TODO.md',
     'docs/api/functions.md',
-    'docs/reference/functions/trigonometry/sin.md',
+    'docs/reference/exports/trigonometry/sin.md',
     'docs/Architecture/Workbook/example.mtsw',
     'changelog-fragments/2026-12-24-ci-docs-only-fast-path.md',
     '.claude/settings.json',

@@ -159,7 +159,7 @@ export function referenceNavigation(reference, pages, inventory = null) {
   directory.push('', '### Package indexes', '');
   for (const path of categories.sort()) {
     const label = path
-      .slice('functions/'.length, -'/index.md'.length)
+      .slice('exports/'.length, -'/index.md'.length)
       .replaceAll('/', ' · ')
       .replace('(root)', 'package root');
     directory.push('- [' + label + '](' + linkPath(path) + ')');
