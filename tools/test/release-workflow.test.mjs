@@ -37,6 +37,20 @@ test('release.yml runs on main and on dispatch, and each job stays on the defaul
   assert.equal(release.jobs.publish.if.startsWith(`${DEFAULT_BRANCH} && `), true);
 });
 
+test('Changesets accepts the workbook peer graph and leaves private workspaces untagged', () => {
+  // HEAD works in a shallow CI checkout and validates the real workspace graph
+  // even on the release branch, where all pending changesets have been consumed.
+  const result = spawnSync(
+    process.execPath,
+    [fileURLToPath(import.meta.resolve('@changesets/cli/bin.js')), 'status', '--since', 'HEAD'],
+    { cwd: REPO, encoding: 'utf8' }
+  );
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+  const config = JSON.parse(readFileSync(join(REPO, '.changeset', 'config.json'), 'utf8'));
+  assert.equal(config.privatePackages.tag, false);
+  assert.ok(!config.ignore.includes('@danielsimonjr/mathts-workbook'));
+});
+
 test('the version job installs before it holds a git credential, and Bun comes from the release download', () => {
   const checkout = release.jobs.release.steps.find((step) =>
     (step.uses ?? '').startsWith('actions/checkout@')
