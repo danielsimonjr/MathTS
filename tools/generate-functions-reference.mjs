@@ -210,8 +210,9 @@ export function missingInventoryExports(inventory, surfaceNames) {
   );
   return surfaceNames.filter((name) => !known.has(name)).sort((a, b) => a.localeCompare(b));
 }
-// These external stars contribute names to the functions barrel without local declarations.
+// These workspaces contribute names to the functions barrel without local declarations.
 const workspaceDomains = new Map([
+  ['../../cas/src/domain/index.js', { layer: 'cas', entry: 'src/domain/index.ts' }],
   ['@danielsimonjr/mathts-image', { layer: 'image', entry: 'src/index.ts' }],
   ['@danielsimonjr/mathts-signal/internal/domain', { layer: 'signal', entry: 'src/domain.ts' }],
 ]);
@@ -3628,6 +3629,8 @@ const DOMAIN_SUPPLEMENT = {
     'Volume',
     'ZTransform',
     'argnames',
+    'hamiltonianVectorField',
+    'poissonBracket',
     'casDerivative',
     'casExpand',
     'casFactor',

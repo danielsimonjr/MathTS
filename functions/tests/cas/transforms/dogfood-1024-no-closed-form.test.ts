@@ -8,7 +8,7 @@ import {
   laplace,
   inverseLaplace,
   NoClosedFormError,
-} from '../../../src/cas/symbolic-core/symbolic.js';
+} from '../../../../cas/src/domain/symbolic-core/symbolic.js';
 import * as functions from '../../../src/index.js';
 
 describe('#1024 laplace and inverseLaplace: a typed error, not a marker', () => {

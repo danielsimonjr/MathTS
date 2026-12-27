@@ -3,7 +3,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { NUMERIC_LITERAL } from '../../src/scalar/scalar-eval.js';
-import { RootApproximant } from '../../src/cas/number-fields/number-field-forms.js';
+import { RootApproximant } from '../../../cas/src/domain/number-fields/number-field-forms.js';
 import { readList } from '../../src/typed/wolfram-lists/sorting-text.js';
 
 const BUDGET_MS = 750;

@@ -17,7 +17,7 @@ import {
   reduceDAEToODE,
   reduceDifferentialOrder,
   reduceRedundancies,
-} from '../../../src/cas/index.js';
+} from '../../../../cas/src/domain/index.js';
 import { decic, ode15i } from '../../../src/numeric/ode-1634/implicit-dae.js';
 import { solveODE } from '../../../src/index.js';
 import { pairOf, wrongType } from '../exact-text.js';

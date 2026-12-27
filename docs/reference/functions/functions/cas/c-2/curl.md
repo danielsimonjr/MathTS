@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/cas/symbolic-core/advanced.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-core/advanced.ts)
+**Source:** [`cas/src/domain/symbolic-core/advanced.ts`](https://github.com/danielsimonjr/MathTS/blob/main/cas/src/domain/symbolic-core/advanced.ts)
 
 **Surfaces:** functions export
 

@@ -6,8 +6,8 @@
  */
 import { describe, it, expect } from 'vitest';
 import reference from './elementary-calls-ref.json';
-import { sampledLimit } from '../../../src/cas/limits/sampled-limit.js';
-import { limit } from '../../../src/cas/symbolic-core/symbolic.js';
+import { sampledLimit } from '../../../../cas/src/domain/limits/sampled-limit.js';
+import { limit } from '../../../../cas/src/domain/symbolic-core/symbolic.js';
 
 type Row = [string, number | string, 'left' | 'right' | 'both', string];
 

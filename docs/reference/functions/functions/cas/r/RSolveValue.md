@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/cas/recurrences/difference-root-reduce.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/recurrences/difference-root-reduce.ts)
+**Source:** [`cas/src/domain/recurrences/difference-root-reduce.ts`](https://github.com/danielsimonjr/MathTS/blob/main/cas/src/domain/recurrences/difference-root-reduce.ts)
 
 **Surfaces:** functions export
 

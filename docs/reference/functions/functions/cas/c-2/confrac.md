@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/cas/expression-forms/function-continued-fraction.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/expression-forms/function-continued-fraction.ts)
+**Source:** [`cas/src/domain/expression-forms/function-continued-fraction.ts`](https://github.com/danielsimonjr/MathTS/blob/main/cas/src/domain/expression-forms/function-continued-fraction.ts)
 
 **Surfaces:** functions export
 

@@ -14,7 +14,7 @@ import {
   numer,
   rectangular,
   symbolicPrincipalValue,
-} from '../../../src/cas/index.js';
+} from '../../../../cas/src/domain/index.js';
 import { type RewriteTarget, rewrite } from '../../../src/typed/algebra/rewrite.js';
 import { expectPair, pairFrom, pairOf } from '../exact-text.js';
 import ref from './expression-forms-1625-ref.json' with { type: 'json' };

@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/cas/polynomial-algebra/sum-of-squares.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/polynomial-algebra/sum-of-squares.ts)
+**Source:** [`cas/src/domain/polynomial-algebra/sum-of-squares.ts`](https://github.com/danielsimonjr/MathTS/blob/main/cas/src/domain/polynomial-algebra/sum-of-squares.ts)
 
 **Surfaces:** functions export
 

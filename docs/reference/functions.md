@@ -20,7 +20,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-The [export index](#complete-export-index) below lists **7004** exports,
+The [export index](#complete-export-index) below lists **7006** exports,
 including the [physical constants](#physical-constants). The index gives
 the first signature for each callable export. Follow the domain links for
 overloads, examples and related operations. For functions built by typed
@@ -3350,8 +3350,8 @@ await terminatePool();
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (7004 exports).
-> Inventory: 9129 records: 7652 function, 461 alias, 1016 helper.
+> `@danielsimonjr/mathts-functions` (7006 exports).
+> Inventory: 9131 records: 7654 function, 461 alias, 1016 helper.
 
 ### Domain guides
 
@@ -6669,7 +6669,7 @@ await terminatePool();
 | `trigToExp`                  | typed        | function       | functions, expression | (expr: string): string                                                                                                                                                                                                                                  |
 | `variables`                  | typed        | function       | functions, expression | (expr: string): string[]                                                                                                                                                                                                                                |
 
-**Computer Algebra System (CAS)** (404):
+**Computer Algebra System (CAS)** (406):
 
 | Name                               | Layer   | Classification                 | Surfaces              | First signature                                                                                                                                                                                                               |
 | ---------------------------------- | ------- | ------------------------------ | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -6841,6 +6841,7 @@ await terminatePool();
 | `GreenFunction`                    | cas     | function                       | functions             | (operator: string \| readonly string[], unknown: string, region: ParameterRange \| readonly ParameterRange[], source: string \| number \| readonly (string \| number)[]): string                                              |
 | `groebnerBasis`                    | cas     | function                       | functions             | (polys: string[], vars: string[], options?: BuchbergerOptions): string[]                                                                                                                                                      |
 | `GroebnerBasis`                    | cas     | function                       | functions             | (polys: string[], vars: string[], options?: BuchbergerOptions): string[]                                                                                                                                                      |
+| `hamiltonianVectorField`           | cas     | function                       | functions             | (hamiltonian: SymInput, coordinates: readonly string[], momenta: readonly string[]): string[]                                                                                                                                 |
 | `HankelTransform`                  | cas     | function                       | functions             | (expr: string, r: string, s: string, options?: HankelTransformOptions): string                                                                                                                                                |
 | `has`                              | cas     | function                       | functions             | (expr: SymInput, subexpr: SymInput \| readonly SymInput[]): boolean                                                                                                                                                           |
 | `hasAssumption`                    | cas     | function                       | functions             | (varName: string, property: string): boolean                                                                                                                                                                                  |
@@ -6933,6 +6934,7 @@ await terminatePool();
 | `pdeCoefficientsToDouble`          | cas     | function                       | functions             | (coefficients: PdeCoefficients, parameters: Readonly&lt;Record&lt;string, number&gt;&gt; = {}): PdeCoefficients&lt;NumericPdeCoefficient&gt;                                                                                  |
 | `piecewise`                        | cas     | function                       | functions             | (conditions: string[], values: string[]): (scope: Record&lt;string, f64&gt;) =&gt; f64                                                                                                                                        |
 | `piecewiseExpand`                  | typed   | function                       | functions, expression | (expr: PiecewiseExpr, options?: PiecewiseExpandOptions): PiecewiseExpandResult                                                                                                                                                |
+| `poissonBracket`                   | cas     | function                       | functions             | (f: SymInput, g: SymInput, coordinates: readonly string[], momenta: readonly string[]): string                                                                                                                                |
 | `poles`                            | cas     | function                       | functions             | (expr: string, variable: string, interval?: readonly [number, number]): PoleResult                                                                                                                                            |
 | `poly2sym`                         | cas     | function                       | functions             | (coefficients: ArrayLike&lt;number \| string&gt;, variable = 'x'): string                                                                                                                                                     |
 | `polynomialDegree`                 | cas     | function                       | functions             | (poly: string \| number, vars?: string \| readonly string[]): number                                                                                                                                                          |

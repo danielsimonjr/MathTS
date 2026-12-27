@@ -651,7 +651,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (7004 exports).
+> `@danielsimonjr/mathts-functions` (7006 exports).
 
 ### Functions by category
 
@@ -3782,7 +3782,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `trigToExp` (typed)
 `variables` (typed)
 
-**Computer Algebra System (CAS)** (404):
+**Computer Algebra System (CAS)** (406):
 `addSides` (cas)
 `ApartSquareFree` (cas)
 `applySides` (cas)
@@ -3951,6 +3951,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `GreenFunction` (cas)
 `groebnerBasis` (cas)
 `GroebnerBasis` (cas)
+`hamiltonianVectorField` (cas)
 `HankelTransform` (cas)
 `has` (cas)
 `hasAssumption` (cas)
@@ -4043,6 +4044,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `pdeCoefficientsToDouble` (cas)
 `piecewise` (cas)
 `piecewiseExpand` (typed)
+`poissonBracket` (cas)
 `poles` (cas)
 `poly2sym` (cas)
 `polynomialDegree` (cas)

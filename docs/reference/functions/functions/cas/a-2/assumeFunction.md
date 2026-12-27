@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/cas/symbolic-core/assumptions.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-core/assumptions.ts)
+**Source:** [`cas/src/domain/symbolic-core/assumptions.ts`](https://github.com/danielsimonjr/MathTS/blob/main/cas/src/domain/symbolic-core/assumptions.ts)
 
 **Surfaces:** functions export
 

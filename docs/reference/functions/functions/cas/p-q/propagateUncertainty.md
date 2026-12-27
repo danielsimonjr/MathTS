@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/cas/symbolic-core/propagate-uncertainty.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-core/propagate-uncertainty.ts)
+**Source:** [`cas/src/domain/symbolic-core/propagate-uncertainty.ts`](https://github.com/danielsimonjr/MathTS/blob/main/cas/src/domain/symbolic-core/propagate-uncertainty.ts)
 
 **Surfaces:** functions export
 

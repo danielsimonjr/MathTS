@@ -5,7 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { Complex } from '@danielsimonjr/mathts-core';
 import { describe, it, expect } from 'vitest';
-import { ResidueSum } from '../../../src/cas/index.js';
+import { ResidueSum } from '../../../../cas/src/domain/index.js';
 import { NContourIntegrate, principalValue } from '../../../src/numeric/index.js';
 import { invokeRuntime } from '../../helpers/runtime-call.js';
 

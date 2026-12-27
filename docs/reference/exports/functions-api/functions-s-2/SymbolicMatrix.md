@@ -20,4 +20,4 @@ new SymbolicMatrix(entries: readonly (readonly SymEntryInput[])[])
 
 - [Public API index](../../../../api/API.md)
 - [`@danielsimonjr/mathts-functions` package guide](../../../../api/functions.md)
-- Source [`functions/src/cas/symbolic-matrix/symbolic-matrix.ts`](../../../../../functions/src/cas/symbolic-matrix/symbolic-matrix.ts)
+- Source [`cas/src/domain/symbolic-matrix/symbolic-matrix.ts`](../../../../../cas/src/domain/symbolic-matrix/symbolic-matrix.ts)

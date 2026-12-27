@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/cas/polynomial-algebra/asymptotic-solve.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/polynomial-algebra/asymptotic-solve.ts)
+**Source:** [`cas/src/domain/polynomial-algebra/asymptotic-solve.ts`](https://github.com/danielsimonjr/MathTS/blob/main/cas/src/domain/polynomial-algebra/asymptotic-solve.ts)
 
 **Surfaces:** functions export
 

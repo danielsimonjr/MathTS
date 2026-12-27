@@ -203,13 +203,13 @@ function compareText(a: string, b: string): number {
   return a < b ? -1 : a > b ? 1 : 0;
 }
 
-/** Fit a signature into the inventory while preserving short async return types. */
+/** Fit a signature into the inventory while retaining complete return types. */
 export function normalizeWhitespaceAndBound(text: string): string {
   const compact = text.replace(/\s+/g, ' ').trim();
   if (compact.length <= MAX_SIGNATURE_LENGTH) return compact;
-  // Reference pages need the Promise return type to render a declaration.
-  // Drop module qualifiers before truncating an otherwise complete async signature.
-  if (/\):\s*Promise</.test(compact)) {
+  // Avoid losing a public overload to the longer, shared declaration path.
+  // An async declaration likewise needs its complete Promise return type.
+  if (/\):\s*Promise</.test(compact) || compact.includes('/dist/declarations/')) {
     const unqualified = compact.replace(/import\([^)]+\)\./g, '');
     if (unqualified.length <= MAX_SIGNATURE_LENGTH) return unqualified;
   }
@@ -373,6 +373,10 @@ function categoryOf(packageDir: string, sourceFile: string | null): string {
 export function mapDeclarationPathToSource(rootDir: string, absFileName: string): string | null {
   const rel = relative(rootDir, absFileName).replaceAll('\\', '/');
   if (rel.startsWith('..') || rel.startsWith('node_modules/')) return null;
+  // The functions host emits one declaration graph rooted at the monorepo
+  // so its CAS subpath and legacy entry point share class identities.
+  const hosted = /^functions\/dist\/declarations\/((?:cas|functions)\/src\/.+)\.d\.ts$/.exec(rel);
+  if (hosted && existsSync(join(rootDir, hosted[1] + '.ts'))) return hosted[1] + '.ts';
   const distMatch = /^((?:packages\/)?[^/]+)\/dist\/(.+)\.d\.(ts|mts|cts)$/.exec(rel);
   if (distMatch) {
     const [, pkgDir, stem] = distMatch;

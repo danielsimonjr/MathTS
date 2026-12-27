@@ -1,6 +1,6 @@
 import { invokeRuntime } from '../../helpers/runtime-call.js';
 import { describe, it, expect } from 'vitest';
-import { NoClosedFormError } from '../../../src/cas/symbolic-core/no-closed-form.js';
+import { NoClosedFormError } from '../../../../cas/src/domain/symbolic-core/no-closed-form.js';
 import {
   summation,
   symbolicProduct,

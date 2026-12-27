@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/cas/asymptotic-analysis/asymptotic-integrals.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/asymptotic-analysis/asymptotic-integrals.ts)
+**Source:** [`cas/src/domain/asymptotic-analysis/asymptotic-integrals.ts`](https://github.com/danielsimonjr/MathTS/blob/main/cas/src/domain/asymptotic-analysis/asymptotic-integrals.ts)
 
 **Surfaces:** functions export
 

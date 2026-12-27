@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/cas/function-properties/reduce-conditions.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/function-properties/reduce-conditions.ts)
+**Source:** [`cas/src/domain/function-properties/reduce-conditions.ts`](https://github.com/danielsimonjr/MathTS/blob/main/cas/src/domain/function-properties/reduce-conditions.ts)
 
 **Surfaces:** functions export
 

@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/cas/polynomial-algebra/symmetric-polynomials.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/polynomial-algebra/symmetric-polynomials.ts)
+**Source:** [`cas/src/domain/polynomial-algebra/symmetric-polynomials.ts`](https://github.com/danielsimonjr/MathTS/blob/main/cas/src/domain/polynomial-algebra/symmetric-polynomials.ts)
 
 **Surfaces:** functions export
 

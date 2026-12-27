@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/cas/dae-systems/order-reduction.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/dae-systems/order-reduction.ts)
+**Source:** [`cas/src/domain/dae-systems/order-reduction.ts`](https://github.com/danielsimonjr/MathTS/blob/main/cas/src/domain/dae-systems/order-reduction.ts)
 
 **Surfaces:** functions export
 

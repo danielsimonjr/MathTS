@@ -14,4 +14,4 @@ import { symfalse } from '@danielsimonjr/mathts-functions';
 
 - [Public API index](../../../../api/API.md)
 - [`@danielsimonjr/mathts-functions` package guide](../../../../api/functions.md)
-- Source [`functions/src/cas/symbolic-toolbox/sym-function-types.ts`](../../../../../functions/src/cas/symbolic-toolbox/sym-function-types.ts)
+- Source [`cas/src/domain/symbolic-toolbox/sym-function-types.ts`](../../../../../cas/src/domain/symbolic-toolbox/sym-function-types.ts)

@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/cas/dae-systems/ode-function.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/dae-systems/ode-function.ts)
+**Source:** [`cas/src/domain/dae-systems/ode-function.ts`](https://github.com/danielsimonjr/MathTS/blob/main/cas/src/domain/dae-systems/ode-function.ts)
 
 **Surfaces:** functions export
 

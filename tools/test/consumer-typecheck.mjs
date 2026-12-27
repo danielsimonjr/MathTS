@@ -169,6 +169,7 @@ function callableAssertions(specifiers, functionsBySpecifier) {
  * when the typed call returns a different type.
  */
 const RETURNS_FIXTURE = [
+  "import { Coefficient, hessian } from '@danielsimonjr/mathts-cas';",
   "import { median, mode, mad } from '@danielsimonjr/mathts-statistics';",
   "import { centerOfMass } from '@danielsimonjr/mathts-image';",
   "import { parallelFFT } from '@danielsimonjr/mathts-signal';",
@@ -179,6 +180,10 @@ const RETURNS_FIXTURE = [
   '  ? true',
   '  : false;',
   '',
+  "const coefficient = Coefficient('3*x^2 + 5*x + 1', 'x', 2);",
+  'export const okCoefficient: Equals<typeof coefficient, string> = true;',
+  "const symbolicHessian = hessian('x^2 + x*y + y^2', ['x', 'y']);",
+  'export const okSymbolicHessian: Equals<typeof symbolicHessian, string[][]> = true;',
   'const xs: number[] = [1, 2, 3, 4, 5];',
   'const grid: number[][] = [',
   '  [1, 2],',

@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/cas/discrete-calculus/find-patterns.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/discrete-calculus/find-patterns.ts)
+**Source:** [`cas/src/domain/discrete-calculus/find-patterns.ts`](https://github.com/danielsimonjr/MathTS/blob/main/cas/src/domain/discrete-calculus/find-patterns.ts)
 
 **Surfaces:** functions export
 

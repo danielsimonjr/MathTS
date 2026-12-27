@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/cas/discrete-calculus/dirichlet-series.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/discrete-calculus/dirichlet-series.ts)
+**Source:** [`cas/src/domain/discrete-calculus/dirichlet-series.ts`](https://github.com/danielsimonjr/MathTS/blob/main/cas/src/domain/discrete-calculus/dirichlet-series.ts)
 
 **Surfaces:** functions export
 

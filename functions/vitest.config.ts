@@ -22,6 +22,9 @@ export default defineConfig({
     environment: 'node',
     coverage: {
       provider: 'v8',
+      // The functions suite also exercises the CAS implementation outside this root.
+      allowExternal: true,
+      include: ['src/**/*.ts', '../cas/src/domain/**/*.ts'],
       reporter: ['text', 'lcov'],
       reportsDirectory: 'coverage',
     },

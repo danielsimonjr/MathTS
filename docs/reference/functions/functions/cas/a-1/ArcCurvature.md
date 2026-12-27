@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/cas/vector-fields/symbolic-operators.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/vector-fields/symbolic-operators.ts)
+**Source:** [`cas/src/domain/vector-fields/symbolic-operators.ts`](https://github.com/danielsimonjr/MathTS/blob/main/cas/src/domain/vector-fields/symbolic-operators.ts)
 
 **Surfaces:** functions export
 

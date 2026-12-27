@@ -4,7 +4,11 @@
  * `recurrences-1621-ref.json`).
  */
 import { describe, expect, it } from 'vitest';
-import { AsymptoticRSolveValue, RecurrenceTable, solveRecurrence } from '../../../src/cas/index.js';
+import {
+  AsymptoticRSolveValue,
+  RecurrenceTable,
+  solveRecurrence,
+} from '../../../../cas/src/domain/index.js';
 import { expectPair, pairOf } from '../exact-text.js';
 import ref from './recurrences-1621-ref.json' with { type: 'json' };
 

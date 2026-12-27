@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/cas/symbolic-toolbox/contour-integrate.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-toolbox/contour-integrate.ts)
+**Source:** [`cas/src/domain/symbolic-toolbox/contour-integrate.ts`](https://github.com/danielsimonjr/MathTS/blob/main/cas/src/domain/symbolic-toolbox/contour-integrate.ts)
 
 **Surfaces:** functions export
 

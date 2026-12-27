@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/cas/integration/symbolic-integral.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/integration/symbolic-integral.ts)
+**Source:** [`cas/src/domain/integration/symbolic-integral.ts`](https://github.com/danielsimonjr/MathTS/blob/main/cas/src/domain/integration/symbolic-integral.ts)
 
 **Surfaces:** functions export
 

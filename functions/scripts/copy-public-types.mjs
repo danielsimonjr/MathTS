@@ -1,38 +1,35 @@
 #!/usr/bin/env node
-/** Copy `functions/types/*.d.ts` into `dist/types/` and fix consumer-relative imports in emitted d.ts. */
-import {
-  copyFileSync,
-  existsSync,
-  mkdirSync,
-  readdirSync,
-  readFileSync,
-  writeFileSync,
-} from 'node:fs';
-import { dirname, join } from 'node:path';
+/** Preserve the declaration graph of the functions host and its CAS domain. */
+import { accessSync, copyFileSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
-const srcDir = join(ROOT, 'types');
-const outDir = join(ROOT, 'dist', 'types');
-const bridge = join(ROOT, 'dist', 'typed', 'public-type-exports.d.ts');
+const root = dirname(dirname(fileURLToPath(import.meta.url)));
+const dist = join(root, 'dist');
 
-mkdirSync(outDir, { recursive: true });
-for (const name of readdirSync(srcDir)) {
-  if (!name.endsWith('.d.ts')) continue;
-  copyFileSync(join(srcDir, name), join(outDir, name));
+// tsc mirrors both workspaces under declarations/ but does not copy input
+// .d.ts files. Keep their source-relative imports and declaration maps intact.
+const types = join(root, 'types');
+const target = join(dist, 'declarations', 'functions', 'types');
+mkdirSync(target, { recursive: true });
+for (const name of readdirSync(types)) {
+  if (name.endsWith('.d.ts')) copyFileSync(join(types, name), join(target, name));
 }
 
-if (existsSync(bridge)) {
-  const text = readFileSync(bridge, 'utf8').replaceAll('../../types/', '../types/');
-  writeFileSync(bridge, text);
-}
-
-// Keep the dot and kron-arrays subpath declarations at their published paths.
-const matrixDir = join(ROOT, 'dist', 'matrix');
-mkdirSync(matrixDir, { recursive: true });
-for (const name of ['dot-traversal.d.ts', 'kron-arrays.d.ts']) {
-  const source = join(ROOT, 'dist', 'matrix-functions', name);
-  const target = join(matrixDir, name);
-  copyFileSync(source, target);
-  copyFileSync(source + '.map', target + '.map');
+// Public entry points keep their published paths. Both the root and the CAS
+// entry resolve to the very same declarations, including class identities.
+const entries = {
+  index: './declarations/functions/src/index.js',
+  'subpath-evaluate': './declarations/functions/src/subpath-evaluate.js',
+  'cas/index': '../declarations/cas/src/domain/index.js',
+  'factories/internal': '../declarations/functions/src/factories/internal.js',
+  'matrix/dot-traversal': '../declarations/functions/src/matrix-functions/dot-traversal.js',
+  'matrix/kron-arrays': '../declarations/functions/src/matrix-functions/kron-arrays.js',
+  'statistics/ordered-reductions': '../declarations/functions/src/statistics/ordered-reductions.js',
+};
+for (const [entry, specifier] of Object.entries(entries)) {
+  const file = join(dist, entry + '.d.ts');
+  accessSync(resolve(dirname(file), specifier.replace(/\.js$/, '.d.ts')));
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, `export * from '${specifier}';\n`);
 }

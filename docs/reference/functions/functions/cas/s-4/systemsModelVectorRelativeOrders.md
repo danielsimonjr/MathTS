@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/cas/control-symbolic/nonlinear-models.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/control-symbolic/nonlinear-models.ts)
+**Source:** [`cas/src/domain/control-symbolic/nonlinear-models.ts`](https://github.com/danielsimonjr/MathTS/blob/main/cas/src/domain/control-symbolic/nonlinear-models.ts)
 
 **Surfaces:** functions export
 

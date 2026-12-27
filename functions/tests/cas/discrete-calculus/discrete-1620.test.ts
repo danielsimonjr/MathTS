@@ -26,7 +26,7 @@ import {
   RStabilityConditions,
   UnilateralDiscreteConvolve,
   UnitStep,
-} from '../../../src/cas/index.js';
+} from '../../../../cas/src/domain/index.js';
 import { type Pair, expectPair, pairFrom, pairOf, wrongType } from '../exact-text.js';
 import ref from './discrete-1620-ref.json' with { type: 'json' };
 

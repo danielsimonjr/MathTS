@@ -12,7 +12,8 @@
     },
     "@danielsimonjr/mathts-functions#build": {
       "dependsOn": ["^build", "@danielsimonjr/mathts-wasm#build"],
-      "outputs": ["dist/**", "build/**"]
+      "outputs": ["dist/**", "build/**"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/cas/src/domain/**"]
     },
     "build:prod": {
       "dependsOn": ["^build:prod"],
@@ -24,7 +25,8 @@
     },
     "@danielsimonjr/mathts-functions#build:prod": {
       "dependsOn": ["^build:prod", "@danielsimonjr/mathts-wasm#build"],
-      "outputs": ["dist/**"]
+      "outputs": ["dist/**"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/cas/src/domain/**"]
     },
     "dev": {
       "cache": false,
@@ -44,7 +46,8 @@
         "build",
         "@danielsimonjr/mathts-compat#build",
         "@danielsimonjr/mathts-statistics#build",
-        "@danielsimonjr/mathts-units#build"
+        "@danielsimonjr/mathts-units#build",
+        "@danielsimonjr/mathts-cas#build"
       ],
       "outputs": []
     },
@@ -54,7 +57,8 @@
         "build",
         "@danielsimonjr/mathts-compat#build",
         "@danielsimonjr/mathts-statistics#build",
-        "@danielsimonjr/mathts-units#build"
+        "@danielsimonjr/mathts-units#build",
+        "@danielsimonjr/mathts-cas#build"
       ],
       "outputs": ["coverage/**"]
     },
@@ -85,7 +89,8 @@
         "build",
         "@danielsimonjr/mathts-compat#build",
         "@danielsimonjr/mathts-statistics#build",
-        "@danielsimonjr/mathts-units#build"
+        "@danielsimonjr/mathts-units#build",
+        "@danielsimonjr/mathts-cas#build"
       ],
       "outputs": []
     },

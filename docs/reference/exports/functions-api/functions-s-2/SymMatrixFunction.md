@@ -20,4 +20,4 @@ new SymMatrixFunction(name: string, inputs: readonly SymMatrixExpr[], formula: S
 
 - [Public API index](../../../../api/API.md)
 - [`@danielsimonjr/mathts-functions` package guide](../../../../api/functions.md)
-- Source [`functions/src/cas/symbolic-toolbox/sym-matrix-variables.ts`](../../../../../functions/src/cas/symbolic-toolbox/sym-matrix-variables.ts)
+- Source [`cas/src/domain/symbolic-toolbox/sym-matrix-variables.ts`](../../../../../cas/src/domain/symbolic-toolbox/sym-matrix-variables.ts)

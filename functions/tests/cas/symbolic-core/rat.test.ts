@@ -7,7 +7,7 @@ import {
   ratDiv,
   ratFromBigint,
   RAT_ZERO,
-} from '../../../src/cas/symbolic-core/rat.js';
+} from '../../../../cas/src/domain/symbolic-core/rat.js';
 
 describe('Rat exact arithmetic', () => {
   it('normalizes sign onto the numerator', () => {

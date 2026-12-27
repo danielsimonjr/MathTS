@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/cas/recurrence-equations/asymptotic-recurrence.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/recurrence-equations/asymptotic-recurrence.ts)
+**Source:** [`cas/src/domain/recurrence-equations/asymptotic-recurrence.ts`](https://github.com/danielsimonjr/MathTS/blob/main/cas/src/domain/recurrence-equations/asymptotic-recurrence.ts)
 
 **Surfaces:** functions export
 

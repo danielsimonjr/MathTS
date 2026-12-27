@@ -20,4 +20,4 @@ new SymMatrixExpr(node: MatrixNode, size: readonly [number, number])
 
 - [Public API index](../../../../api/API.md)
 - [`@danielsimonjr/mathts-functions` package guide](../../../../api/functions.md)
-- Source [`functions/src/cas/symbolic-toolbox/sym-matrix-variables.ts`](../../../../../functions/src/cas/symbolic-toolbox/sym-matrix-variables.ts)
+- Source [`cas/src/domain/symbolic-toolbox/sym-matrix-variables.ts`](../../../../../cas/src/domain/symbolic-toolbox/sym-matrix-variables.ts)

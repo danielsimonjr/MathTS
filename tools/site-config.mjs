@@ -25,7 +25,7 @@ export const NPM_PACKAGE_PAGE = 'https://www.npmjs.com/package/';
 
 // Add unpublished workspace keys here until their first npm release.
 // Keep reference generation reproducible without registry access.
-const sourceOnly = new Set();
+const sourceOnly = new Set(['cas']);
 
 /**
  * Choose the package landing page for the API index and the reference pages.

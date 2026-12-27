@@ -7,7 +7,10 @@ import { isComplex } from '@danielsimonjr/mathts-core';
 import { expect } from 'vitest';
 import { evaluate } from '../../src/support/evaluate.js';
 import { polygamma } from '../../src/special/index.js';
-import { DiscreteDelta, UnitStep } from '../../src/cas/discrete-calculus/discrete-transforms.js';
+import {
+  DiscreteDelta,
+  UnitStep,
+} from '../../../cas/src/domain/discrete-calculus/discrete-transforms.js';
 
 /** `[real part, imaginary part]`. */
 export type Pair = readonly [number, number];

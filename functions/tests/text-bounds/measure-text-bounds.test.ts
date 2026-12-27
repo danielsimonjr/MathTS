@@ -10,8 +10,8 @@ import {
   symbolicPartialDerivative,
 } from '../../src/typed/algebra/utilities.js';
 import { parseAssumptionStatement } from '../../src/typed/algebra/assumptions-store.js';
-import { primesToDiff } from '../../src/cas/calculus-kernel/ex-text.js';
-import { RSolveValue } from '../../src/cas/recurrences/difference-root-reduce.js';
+import { primesToDiff } from '../../../cas/src/domain/calculus-kernel/ex-text.js';
+import { RSolveValue } from '../../../cas/src/domain/recurrences/difference-root-reduce.js';
 import { factor } from '../../src/typed/algebra/polynomial-cas.js';
 
 const BUDGET_MS = 750;

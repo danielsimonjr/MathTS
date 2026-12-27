@@ -14,7 +14,7 @@ import {
   odeGeneral,
   pdeCoefficients,
   pdeCoefficientsToDouble,
-} from '../../../src/cas/index.js';
+} from '../../../../cas/src/domain/index.js';
 import { expectPair, pairOf, wrongType } from '../exact-text.js';
 import ref from './ode-1621-ref.json' with { type: 'json' };
 

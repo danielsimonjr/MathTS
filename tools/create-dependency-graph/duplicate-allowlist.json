@@ -903,23 +903,23 @@
     {
       "names": ["all", "any"],
       "filesGlob": [
-        "functions/src/cas/symbolic-toolbox/sym-operators.ts",
+        "cas/src/domain/symbolic-toolbox/sym-operators.ts",
         "tensor/src/operations/ndarray/public.ts"
       ],
-      "reason": "#1624 / #1608: Distinct package surfaces and operand contracts \u2014 tensor/src/operations/ndarray/public.ts implements rank-N Tensor boolean reductions, whereas functions/src/cas/symbolic-toolbox/sym-operators.ts exports unified NumPy/MATLAB scalar/array/symbolic all/any on @danielsimonjr/mathts-functions without altering compat's `all` factory bundle."
+      "reason": "#1624 / #1608: Distinct package surfaces and operand contracts \u2014 tensor/src/operations/ndarray/public.ts implements rank-N Tensor boolean reductions, whereas cas/src/domain/symbolic-toolbox/sym-operators.ts exports unified NumPy/MATLAB scalar/array/symbolic all/any on @danielsimonjr/mathts-functions without altering compat's `all` factory bundle."
     },
     {
       "names": ["isinf"],
-      "filesGlob": ["functions/src/cas/symbolic-toolbox/sym-operators.ts", "tensor/src/dtype.ts"],
-      "reason": "#1624 / #1608: Distinct package surfaces \u2014 tensor/src/dtype.ts implements Tensor elementwise isinf, whereas functions/src/cas/symbolic-toolbox/sym-operators.ts implements unified NumPy/MATLAB scalar/array/Complex/symbolic isinf on @danielsimonjr/mathts-functions."
+      "filesGlob": ["cas/src/domain/symbolic-toolbox/sym-operators.ts", "tensor/src/dtype.ts"],
+      "reason": "#1624 / #1608: Distinct package surfaces \u2014 tensor/src/dtype.ts implements Tensor elementwise isinf, whereas cas/src/domain/symbolic-toolbox/sym-operators.ts implements unified NumPy/MATLAB scalar/array/Complex/symbolic isinf on @danielsimonjr/mathts-functions."
     },
     {
       "names": ["lu"],
       "filesGlob": [
-        "functions/src/cas/symbolic-matrix/symbolic-matrix.ts",
+        "cas/src/domain/symbolic-matrix/symbolic-matrix.ts",
         "matrix/src/operations/triangular/lu.ts"
       ],
-      "reason": "#1624: functions/src/cas/symbolic-matrix/symbolic-matrix.ts exposes unified MATLAB symbolic+numeric lu on @danielsimonjr/mathts-functions, delegating all numeric matrices directly to @danielsimonjr/mathts-matrix's canonical lu while adding exact symbolic matrix dispatch for SymbolicMatrix and expression-string matrices."
+      "reason": "#1624: cas/src/domain/symbolic-matrix/symbolic-matrix.ts exposes unified MATLAB symbolic+numeric lu on @danielsimonjr/mathts-functions, delegating all numeric matrices directly to @danielsimonjr/mathts-matrix's canonical lu while adding exact symbolic matrix dispatch for SymbolicMatrix and expression-string matrices."
     },
     {
       "names": ["step"],
@@ -1009,7 +1009,7 @@
     {
       "names": ["hessian"],
       "filesGlob": [
-        "functions/src/cas/vector-fields/symbolic-operators.ts",
+        "cas/src/domain/vector-fields/symbolic-operators.ts",
         "functions/src/numeric/elementwise-and-fitting/gradient-and-hessian.ts"
       ],
       "reason": "#1619: the CAS hessian is the public front door. It builds a symbolic matrix from an expression with variable names, and hands a function with a point to the numeric hessian, which cannot import cas/. functions/tests/cas/vector-fields/vector-calculus-1619.test.ts pins that the numeric call gives the same bits."

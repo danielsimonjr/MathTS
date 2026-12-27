@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { factorDenominator } from '../../../src/cas/integration/rational-integrate.js';
+import { factorDenominator } from '../../../../cas/src/domain/integration/rational-integrate.js';
 
 describe('rational-integrate: denominator factorization', () => {
   it('x^3 + x = x(x^2+1): one linear, one negative-disc quadratic', () => {

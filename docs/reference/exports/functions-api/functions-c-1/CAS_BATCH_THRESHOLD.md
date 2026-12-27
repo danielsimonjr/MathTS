@@ -20,4 +20,4 @@ CAS_BATCH_THRESHOLD  // 16
 
 - [Public API index](../../../../api/API.md)
 - [`@danielsimonjr/mathts-functions` package guide](../../../../api/functions.md)
-- Source [`functions/src/cas/symbolic-core/batch.ts`](../../../../../functions/src/cas/symbolic-core/batch.ts)
+- Source [`cas/src/domain/symbolic-core/batch.ts`](../../../../../cas/src/domain/symbolic-core/batch.ts)

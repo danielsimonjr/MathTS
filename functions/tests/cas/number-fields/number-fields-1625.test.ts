@@ -13,7 +13,7 @@ import {
   RootApproximant,
   ToNumberField,
   minimalPolynomial,
-} from '../../../src/cas/index.js';
+} from '../../../../cas/src/domain/index.js';
 import { algebraicNumber } from '../../../src/numbertheory/parity-1662/algebraic-number.js';
 import { asPair, expectPair, pairFrom, wrongType } from '../exact-text.js';
 import ref from './number-fields-1625-ref.json' with { type: 'json' };

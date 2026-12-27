@@ -6,7 +6,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { propagateUncertainty } from '../../../src/cas/symbolic-core/propagate-uncertainty.js';
+import { propagateUncertainty } from '../../../../cas/src/domain/symbolic-core/propagate-uncertainty.js';
 import { propagateUncertainty as exported } from '../../../src/index.js';
 
 describe('propagateUncertainty', () => {

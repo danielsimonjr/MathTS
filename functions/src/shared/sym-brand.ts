@@ -1,7 +1,7 @@
 /**
  * Lightweight structural brand interfaces for symbolic expressions and symbolic
  * matrices. Lives in `src/shared/` so `typed/` modules can detect symbolic
- * operands without importing `src/cas/` (preserving the `layerImportsCas` rule).
+ * operands without importing the CAS workspace (preserving the `layerImportsCas` rule).
  *
  * @packageDocumentation
  */
@@ -61,7 +61,7 @@ export function isSymMatrixValue(value: unknown): value is SymMatrixValue {
  * Create a lightweight `SymValue` wrapping an expression string.
  *
  * Used by `typed/` functions (such as `and`) when combining symbolic operands
- * without importing `src/cas/`.
+ * without importing the CAS workspace.
  *
  * @param expr - Symbolic expression string
  * @returns Lightweight symbolic value object

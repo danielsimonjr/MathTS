@@ -25,6 +25,7 @@ const SIDE_EFFECT_FREE = new Set([
   'units',
   'numbers',
   'linalg',
+  'cas',
   'arithmetic',
   'trigonometry',
   'geometry',

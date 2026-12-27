@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/cas/vector-fields/transformed-field.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/vector-fields/transformed-field.ts)
+**Source:** [`cas/src/domain/vector-fields/transformed-field.ts`](https://github.com/danielsimonjr/MathTS/blob/main/cas/src/domain/vector-fields/transformed-field.ts)
 
 **Surfaces:** functions export
 

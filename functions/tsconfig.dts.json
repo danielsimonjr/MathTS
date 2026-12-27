@@ -1,8 +1,8 @@
 {
   "extends": ["./tsconfig.json", "../tsconfig.dts.base.json"],
   "compilerOptions": {
-    "outDir": "./dist",
-    "rootDir": "./src"
+    "outDir": "./dist/declarations",
+    "rootDir": ".."
   },
   "include": [
     "src/index.ts",

@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/cas/vpa-calculus/vpa-integral-sum.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/vpa-calculus/vpa-integral-sum.ts)
+**Source:** [`cas/src/domain/vpa-calculus/vpa-integral-sum.ts`](https://github.com/danielsimonjr/MathTS/blob/main/cas/src/domain/vpa-calculus/vpa-integral-sum.ts)
 
 **Surfaces:** functions export
 

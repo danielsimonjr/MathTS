@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/cas/worksheet-host/worksheet.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/worksheet-host/worksheet.ts)
+**Source:** [`cas/src/domain/worksheet-host/worksheet.ts`](https://github.com/danielsimonjr/MathTS/blob/main/cas/src/domain/worksheet-host/worksheet.ts)
 
 **Surfaces:** functions export
 
