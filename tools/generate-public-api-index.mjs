@@ -35,7 +35,9 @@ import { basename, dirname, join, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { fileURLToPath } from 'node:url';
 import { DEFAULT_REF, DEFAULT_REPO_FILE, packageLink, repositoryUrl } from './site-config.mjs';
+import { inventoryPairPath, isExportDetailPath, isFunctionPagePath } from './reference-paths.mjs';
 import {
+  EXPORT_PAGE_MARKER,
   exportPagePath,
   exportSourcePath,
   exportSources,
@@ -54,7 +56,8 @@ const REPO = resolve(HERE, '..');
 
 /** Default repository-relative paths, each overridable by the CLI flag of the same stem. */
 const DEFAULT_API_DIR = 'docs/api';
-const DEFAULT_PAGES_ROOT = 'docs/reference/functions';
+const DEFAULT_PAGES_ROOT = 'docs/reference/exports';
+const REFERENCE_PREFIX = '../reference/exports/';
 const DEFAULT_INVENTORY = 'docs/Architecture/function-inventory.json';
 
 /** The npm package name of a row or manifest, without any subpath. */
@@ -325,15 +328,15 @@ export function pageHref(
   const record = ctx?.record ?? ('package' in (ctx ?? {}) ? ctx : null);
   if (pkgKey === 'cas') {
     const shared = pageIndex.get(`functions|cas|${name}`);
-    if (shared) return `../reference/functions/${shared}`;
+    if (shared) return REFERENCE_PREFIX + shared;
   }
   const full = pageIndex.get(`${pkgKey}|${category}|${name}`);
-  if (full) return `../reference/functions/${full}`;
+  if (full) return REFERENCE_PREFIX + full;
   // The key of the row's record's package: a row that re-exports another package's
   // function names its record's pages.
   if (recordPackage) {
     const relByRecord = pageIndex.get(`${recordPackage}|${category}|${name}`);
-    if (relByRecord) return `../reference/functions/${relByRecord}`;
+    if (relByRecord) return REFERENCE_PREFIX + relByRecord;
   }
   const plain = pageIndex.get(name);
   const pages = typeof pageIndex.pages === 'function' ? pageIndex.pages(name) : [];
@@ -347,20 +350,17 @@ export function pageHref(
   ) {
     return docPage ?? '';
   }
-  if (plain) return `../reference/functions/${plain}`;
+  if (plain) return REFERENCE_PREFIX + plain;
   // The name carries several pages (two packages page functions of the same name), so the
   // plain-name link does not exist. The canonical-record fallback picks the page of the
   // package that carries the name's canonical functions export — where an alias or
   // re-export of another package binds — before it falls back to the package docs page.
-  const belongsTo = (path, pkg) =>
-    path.startsWith(`${pkg}/`) ||
-    path === pkg ||
-    (pkg === 'typed-function' && path.startsWith('packages/typed-function/'));
+  const belongsTo = (path, pkg) => path.startsWith(`${basename(pkg)}/`);
   if (ctx?.pagesByName && ctx.canonicalPackage) {
     const candidates = [...(ctx.pagesByName.get(name) ?? [])].sort();
     for (const candidate of candidates) {
       if (belongsTo(candidate, ctx.canonicalPackage)) {
-        return `../reference/functions/${candidate}`;
+        return REFERENCE_PREFIX + candidate;
       }
     }
   }
@@ -374,7 +374,7 @@ export function pageHref(
       candidates = pages.filter((p) => !isPlotPackageRootPage(p));
       if (candidates.length !== 1) candidates = [];
     }
-    if (candidates.length === 1) return `../reference/functions/${candidates[0]}`;
+    if (candidates.length === 1) return REFERENCE_PREFIX + candidates[0];
   }
   return docPage ?? '';
 }
@@ -404,9 +404,8 @@ export class PageIndexMap extends Map {
 
 /**
  * Build the name→page map from the function-pages category indexes, keyed by
- * `<pkg>|<cat>|<name>`, by the workspace-basename spelling of `<pkg>` and, at the plain-name
- * key, by a page whose name is unique across the whole pages root (an export name with a
- * single page anywhere links it). The map also holds every page of each name so a row whose
+ * `<pkg>|<cat>|<name>` and by plain name when a function has only one page.
+ * The map also holds every page of each name so a row whose
  * plain-name link vanished when a second page landed can still find its page.
  *
  * When `nameRecords` holds the inventory's per-name records and a name carries several
@@ -415,28 +414,24 @@ export class PageIndexMap extends Map {
  * or more candidates all carry that surface (or none does), the name keeps no plain key and
  * such a row links the package docs page, as before.
  *
- * A page path is `<package>/<category>/index.md`. The typed-function pages retain
- * the published two-segment URL prefix `packages/typed-function`, so the
- * category is read as the second-to-last segment and the package as everything before it.
+ * Read only `<package>/<category>/index.md`. The API generator's own
+ * standalone pages and source buckets must never enter the function lookup.
  *
- * @param {string} pagesRoot absolute path of docs/reference/functions
+ * @param {string} pagesRoot absolute path of docs/reference/exports
  * @param {Map<string, object[]> | null} [nameRecords] inventory records by export name
  * @returns {PageIndexMap} keys to page paths relative to `pagesRoot`
  */
 export function buildPageIndexMap(pagesRoot, nameRecords = null) {
   const map = new PageIndexMap();
-  const counts = new Map(); // plain name → number of pages that carry it
   const candidates = new Map(); // plain name → `{pkg, cat, rel}` of every page
   const walk = (dir, rel) => {
     for (const ent of readdirSync(dir, { withFileTypes: true })) {
       const abs = join(dir, ent.name);
       const relChild = rel ? `${rel}/${ent.name}` : ent.name;
       if (ent.isDirectory()) walk(abs, relChild);
-      else if (ent.isFile() && ent.name === 'index.md') {
-        const parts = relChild.split('/');
-        if (parts.length < 3 || parts[parts.length - 1] !== 'index.md') continue;
-        const pkg = parts.slice(0, -2).join('/');
-        const cat = parts[parts.length - 2];
+      else if (ent.isFile() && ent.name === 'index.md' && isFunctionPagePath(relChild)) {
+        if (rel.split('/').length !== 2) continue;
+        const [pkg, cat] = inventoryPairPath(rel).split('/');
         for (const line of readFileSync(abs, 'utf8').split('\n')) {
           const m = line.match(/^- \[`([^`]+)`\]\(([^)]+\.md)\)$/);
           if (!m) continue;
@@ -445,44 +440,33 @@ export function buildPageIndexMap(pagesRoot, nameRecords = null) {
           const relFull = `${rel}/${target}`;
           if (!candidates.has(name)) candidates.set(name, []);
           candidates.get(name).push({ pkg, cat, rel: relFull });
-          for (const key of new Set([pkg, basename(pkg)])) {
-            map.set(`${key}|${cat}|${name}`, relFull);
-          }
-          map.note(name, `${rel}/${target}`);
-          counts.set(name, (counts.get(name) ?? 0) + 1);
+          map.set(`${pkg}|${cat}|${name}`, relFull);
+          map.note(name, relFull);
         }
       }
     }
   };
   walk(pagesRoot, '');
-  for (const [name, count] of counts) {
-    if (count === 1) {
-      for (const [key, rel] of map) {
-        if (key.endsWith(`|${name}`)) map.set(name, rel);
-      }
+  for (const [name, pages] of candidates) {
+    if (pages.length === 1) {
+      map.set(name, pages[0].rel);
     } else if (nameRecords) {
       // Several packages page this name. Index the page of the one package whose record
       // for the name has the functions-export surface — the canonical page a re-export
       // row of any other package names. A tie keeps no plain key, as before wave 7.
       const records = nameRecords.get(name) ?? [];
-      const keyed = candidates.get(name) ?? [];
-      const primaries = keyed.filter((cand) => {
-        const pkgBasename = basename(cand.pkg);
-        return records.some(
-          (rec) =>
-            (rec.package === cand.pkg || basename(rec.package) === pkgBasename) &&
-            rec.surfaces?.functionsExport === true
-        );
-      });
-      const uniquePkgs = new Set(primaries.map((cand) => basename(cand.pkg)));
+      const primaries = pages.filter(({ pkg }) =>
+        records.some(
+          (rec) => basename(rec.package) === pkg && rec.surfaces?.functionsExport === true
+        )
+      );
+      const uniquePkgs = new Set(primaries.map(({ pkg }) => pkg));
       if (uniquePkgs.size === 1) {
         const primary = primaries[0];
         map.set(name, primary.rel);
         // Also key the primary page for its own package so a row of that package hits by
         // its key before the plain-name key does.
-        for (const key of new Set([primary.pkg, basename(primary.pkg)])) {
-          map.set(`${key}|${primary.cat}|${name}`, primary.rel);
-        }
+        map.set(`${primary.pkg}|${primary.cat}|${name}`, primary.rel);
       }
     }
   }
@@ -698,12 +682,10 @@ const distinctExports = new Set([
   'typed-function/typed',
 ]);
 
-const functionPrefix = '../reference/functions/';
-
 /** Does this export need its own reference instead of an existing function page? */
 function useExportPage(pkgKey, name, href, record) {
-  if (!href.startsWith(functionPrefix)) return true;
-  const path = href.slice(functionPrefix.length).replace(/^packages\//, '');
+  if (!href.startsWith(REFERENCE_PREFIX)) return true;
+  const path = href.slice(REFERENCE_PREFIX.length);
   if (path.startsWith(`${pkgKey}/`)) return false;
   return (
     (separateApis.has(pkgKey) && record?.package === pkgKey) ||
@@ -809,7 +791,7 @@ async function buildData({ rows, npmNameToKey, pageIndex, inventory, mods, ref, 
         : undefined;
       // Compatibility wrappers can have different arity, types and indexing
       // rules from the native functions. Read help from the same built entry.
-      if (detail && pkgKey === 'compat' && href.startsWith(functionPrefix)) {
+      if (detail && pkgKey === 'compat' && href.startsWith(REFERENCE_PREFIX)) {
         const doc = entry.docs?.[name];
         if (doc?.description) {
           const text = Array.isArray(doc.description) ? doc.description.join(' ') : doc.description;
@@ -861,9 +843,8 @@ async function buildData({ rows, npmNameToKey, pageIndex, inventory, mods, ref, 
 }
 
 /**
- * Preserve the original function lookup for the landing generator. Dedicated
- * export sources live in a separate tree and share their published filenames,
- * including suffixes for case collisions and reserved names.
+ * Category links already point to their source. Standalone pages can have
+ * a source-only bucket between the package and the published filename.
  */
 export function markdownHref(entry) {
   return entry.detail ? `../${exportSourcePath(entry)}` : entry.href;
@@ -897,7 +878,7 @@ export function renderMarkdown(data) {
   lines.push('> the factory-injected (mathjs-style) path, exports that only an internal surface');
   lines.push('> exposes, the ESM `default` re-exports, and `typed<Capital>` namespace aggregates');
   lines.push('> whose members are listed individually. Each export links to its reference');
-  lines.push('> page under `docs/reference/functions` or `docs/reference/exports`.');
+  lines.push('> page under `docs/reference/exports`.');
   lines.push('');
   lines.push(
     `Totals: **${totals.entries.toLocaleString('en-US')}** entries across ${totals.packages} indexed surfaces. Excluded: ${totals.createDiFactories.toLocaleString('en-US')} \`create*\` DI factories, ${totals.namespaces} namespace aggregates, ${totals.defaults} \`default\` re-exports.`
@@ -1172,23 +1153,27 @@ export async function syncExportSources(data, docsRoot, check) {
   const root = join(docsRoot, 'reference', 'exports');
   const expected = new Map();
   const problems = [];
+  const writes = [];
   for (const { path, content } of exportSources(data)) {
     const file = join(docsRoot, path);
     const folded = file.toLowerCase();
     if (expected.has(folded)) throw new Error('Duplicate export page: ' + path);
     expected.set(folded, file);
     const wanted = norm(await formatMarkdown(content, file));
-    if (existsSync(file) && norm(readFileSync(file, 'utf8')) === wanted) continue;
+    const current = existsSync(file) ? norm(readFileSync(file, 'utf8')) : null;
+    if (current === wanted) continue;
     if (check) problems.push(`missing or stale: ${path}`);
-    else {
-      mkdirSync(dirname(file), { recursive: true });
-      writeFileSync(file, wanted);
-    }
+    else if (current !== null && !current.includes(EXPORT_PAGE_MARKER)) {
+      problems.push(`refusing to overwrite a page without the API generator marker: ${path}`);
+    } else writes.push({ file, wanted });
   }
   if (existsSync(root)) {
     for (const file of readdirSync(root, { recursive: true })) {
       const absolute = join(root, file);
-      if (file.endsWith('.md') && expected.get(absolute.toLowerCase()) !== absolute) {
+      if (
+        isExportDetailPath(file.split(sep).join('/')) &&
+        expected.get(absolute.toLowerCase()) !== absolute
+      ) {
         problems.push(`orphan: ${file}`);
       }
     }
@@ -1197,6 +1182,11 @@ export async function syncExportSources(data, docsRoot, check) {
     throw new Error(
       `Export sources need attention. Run bun run docs:api-index and review obsolete files.\n${problems.join('\n')}`
     );
+  }
+  // Validate the entire shared tree before changing any page.
+  for (const { file, wanted } of writes) {
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, wanted);
   }
   return expected.size;
 }

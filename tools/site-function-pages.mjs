@@ -1,6 +1,6 @@
 /**
  * Render the Mathematica-style per-function reference pages (the Markdown files under
- * `docs/reference/functions/`) into the static site, and give `generate-landing-site.mjs`
+ * `docs/reference/exports/`) into the static site, and give `generate-landing-site.mjs`
  * the function-name → page-path map it needs to link category entries to those pages.
  *
  * Only PUBLIC pages land on the site: the caller passes the set of pages the API index
@@ -17,17 +17,18 @@
  * are rewritten to `.html`.
  *
  * Output (under `--out`):
- *   <out>/reference/functions/<relative path>.html   one page per Markdown file
+ *   <out>/reference/exports/<relative path>.html   one page per Markdown file
  */
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isFunctionPagePath } from './reference-paths.mjs';
 import { THEME_CSS } from './site-theme.mjs';
 
 /** Repository root (one level above this script). */
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 /** Root under which every per-function page lives. */
-const PAGES_ROOT = join(REPO, 'docs', 'reference', 'functions');
+const PAGES_ROOT = join(REPO, 'docs', 'reference', 'exports');
 /** File name of a category index. */
 const INDEX_NAME = 'index.md';
 
@@ -212,7 +213,7 @@ export function renderMarkdown(mdText, linkFilter = null) {
 }
 
 /**
- * List every Markdown page under the pages root, each as a path relative to that root
+ * List function pages under the shared reference root, each as a path relative to that root
  * (e.g. `trigonometry/trig-dispatch/a/acos.md`), including `index.md` files.
  *
  * @returns {string[]} Relative page paths, sorted.
@@ -223,8 +224,9 @@ export function listFunctionPages() {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
       const abs = join(dir, entry.name);
       if (entry.isDirectory()) walk(abs);
-      else if (entry.isFile() && entry.name.endsWith('.md')) {
-        out.push(relative(PAGES_ROOT, abs).split(sep).join('/'));
+      else if (entry.isFile()) {
+        const rel = relative(PAGES_ROOT, abs).split(sep).join('/');
+        if (isFunctionPagePath(rel)) out.push(rel);
       }
     }
   };
@@ -232,9 +234,9 @@ export function listFunctionPages() {
   return out.sort();
 }
 
-/** Map a page path (relative to the pages root) to its `.html` path under `reference/functions/`. */
+/** Map a page path (relative to the pages root) to its `.html` path under `reference/exports/`. */
 export function pageHtmlPath(relMdPath) {
-  return join('reference', 'functions', relMdPath).replace(/\.md$/, '.html').split(sep).join('/');
+  return join('reference', 'exports', relMdPath).replace(/\.md$/, '.html').split(sep).join('/');
 }
 
 /** Relative URL from one directory (site-root-relative) to a site-root-relative target file. */
@@ -325,8 +327,8 @@ function bodyLinkFilter(htmlDir, published) {
     // The page-relative target, normalized to a site-root-relative path (which may
     // escape the pages tree: a link three levels up lands beside `reference/`).
     const siteRel = resolveRel(htmlDir, target);
-    if (siteRel.startsWith('reference/functions/')) {
-      const mdRel = `${siteRel.slice('reference/functions/'.length).replace(/\.html$/, '')}.md`;
+    if (siteRel.startsWith('reference/exports/')) {
+      const mdRel = `${siteRel.slice('reference/exports/'.length).replace(/\.html$/, '')}.md`;
       return published.has(mdRel) ? href : null;
     }
     // A link out of the pages tree: only the maintainer inventory gets a site target.
@@ -353,7 +355,7 @@ th, td { border: 1px solid var(--border); padding: 0.4rem 0.6rem; text-align: le
 th { background: var(--surface); }`;
 
 /**
- * Render the function pages to HTML under `<out>/reference/functions/`, replacing that
+ * Render the function pages to HTML under `<out>/reference/exports/`, replacing that
  * folder. Each page links back to the site home and (for a function page) to its category
  * index. Returns a map from function name to its page path relative to `<out>`.
  *
@@ -372,7 +374,7 @@ export function renderFunctionPages(outDir, published = null) {
   const files = listFunctionPages();
   const fileSet = new Set(files);
   const rendered = published ? withAncestorIndexes(new Set(published), fileSet) : new Set(files);
-  const destRoot = join(outDir, 'reference', 'functions');
+  const destRoot = join(outDir, 'reference', 'exports');
   rmSync(destRoot, { recursive: true, force: true });
   mkdirSync(destRoot, { recursive: true });
 
@@ -459,5 +461,5 @@ if (process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import
   );
   const OUT = resolve(REPO, String(args.out ?? 'site'));
   const { pages } = renderFunctionPages(OUT);
-  console.log(`function pages: ${pages} pages → ${join(OUT, 'reference', 'functions')}`);
+  console.log(`function pages: ${pages} pages → ${join(OUT, 'reference', 'exports')}`);
 }

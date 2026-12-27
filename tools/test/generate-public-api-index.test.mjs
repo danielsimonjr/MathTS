@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -24,6 +24,7 @@ import {
   resolveRowSpecifier,
   syncExportSources,
 } from '../generate-public-api-index.mjs';
+import { isExportDetailPath } from '../reference-paths.mjs';
 import { exportSources } from '../site-export-pages.mjs';
 
 test('CAS groups entries by subject and reuses the published functions pages', () => {
@@ -38,7 +39,7 @@ test('CAS groups entries by subject and reuses the published functions pages', (
   const index = new Map([['functions|cas|poissonBracket', 'functions/cas/p-q/poissonBracket.md']]);
   assert.equal(
     pageHref('cas', 'vector-fields', name, index, './cas.md'),
-    '../reference/functions/functions/cas/p-q/poissonBracket.md'
+    '../reference/exports/functions/cas/p-q/poissonBracket.md'
   );
 });
 
@@ -227,11 +228,11 @@ test('a name links to its page when that page exists, else to the docs page', ()
   ]);
   assert.equal(
     pageHref('beta', 'trig', 'sin', pageIndex, 'beta.md'),
-    '../reference/functions/beta/trig/s/sin.md'
+    '../reference/exports/beta/trig/s/sin.md'
   );
   assert.equal(
     pageHref('core', 'types', 'Complex', pageIndex, 'core.md'),
-    '../reference/functions/core/types/types-folder/Complex.md'
+    '../reference/exports/core/types/types-folder/Complex.md'
   );
   assert.equal(
     pageHref('beta', 'misc', 'cos', pageIndex, 'beta.md'),
@@ -252,13 +253,13 @@ test('a name whose pages multiply keeps each row on the page of its function', (
   // wins outright (the functions-section row of geometry's area).
   assert.equal(
     pageHref('functions', 'shapes', 'area', pageIndex, 'functions.md', { package: 'geometry' }),
-    '../reference/functions/geometry/shapes/a-n/area.md'
+    '../reference/exports/geometry/shapes/a-n/area.md'
   );
   // A re-export row of another package: its own package has no page, so the page outside
   // the package-root-paged surfaces decides.
   assert.equal(
     pageHref('functions', 'shapes', 'area', pageIndex, 'functions.md', { package: 'functions' }),
-    '../reference/functions/geometry/shapes/a-n/area.md'
+    '../reference/exports/geometry/shapes/a-n/area.md'
   );
 });
 
@@ -270,7 +271,7 @@ test('a name whose page count broke the unique plain-name link keeps its non-plo
     pageHref('functions', 'typed', 'histogram', pageIndex, 'functions.md', {
       package: 'functions',
     }),
-    '../reference/functions/statistics/descriptive-measures/d-h/histogram.md',
+    '../reference/exports/statistics/descriptive-measures/d-h/histogram.md',
     'no own-package page → the single non-package-root page decides'
   );
 });
@@ -294,7 +295,7 @@ test('a core package-root page keeps the detail link main already serves', () =>
   // package-root pairs only, never a core page that `main` links.
   assert.equal(
     pageHref('units', 'types', 'find', pageIndex, 'units.md', { package: 'units' }),
-    '../reference/functions/core/types/a-f/find.md'
+    '../reference/exports/core/types/a-f/find.md'
   );
   // Same for the multi-page branch: a core page is a candidate, not a filtered one.
   const pageIndex2 = new PageIndexMap();
@@ -304,7 +305,7 @@ test('a core package-root page keeps the detail link main already serves', () =>
     pageHref('typed-function', 'factories', 'create', pageIndex2, 'typed-function.md', {
       package: 'typed-function',
     }),
-    '../reference/functions/core/typed-function/c-t/create.md'
+    '../reference/exports/core/typed-function/c-t/create.md'
   );
 });
 
@@ -315,7 +316,7 @@ test('a plain-name map (older caller) still answers without the pages lookup', (
   ]);
   assert.equal(
     pageHref('tensor', 'operations', 'scatter', pageIndex, 'tensor.md', { package: 'tensor' }),
-    '../reference/functions/tensor/operations/s/scatter.md'
+    '../reference/exports/tensor/operations/s/scatter.md'
   );
 });
 
@@ -341,7 +342,7 @@ test('an ambiguous name resolves to the canonical functions-export page, not a d
       pagesByName,
       canonicalPackage: 'functions',
     }),
-    '../reference/functions/functions/factories/d-h/derivative.md'
+    '../reference/exports/functions/factories/d-h/derivative.md'
   );
   // The autograd section keeps its own page: package-keyed resolution wins first.
   assert.equal(
@@ -349,7 +350,7 @@ test('an ambiguous name resolves to the canonical functions-export page, not a d
       pagesByName,
       canonicalPackage: 'functions',
     }),
-    '../reference/functions/autograd/(root)/d-v/derivative.md'
+    '../reference/exports/autograd/(root)/d-v/derivative.md'
   );
   // No canonical record for the name, or no page under it: the docs page stays.
   assert.equal(
@@ -370,18 +371,23 @@ test('an ambiguous name resolves to the canonical functions-export page, not a d
 test('buildPageIndexMap links the flat typed-function workspace to its published URL', () => {
   const root = mkdtempSync(join(tmpdir(), 'api-pages-'));
   try {
-    mkdirSync(join(root, 'packages/typed-function/(root)'), { recursive: true });
+    mkdirSync(join(root, 'typed-function/(root)'), { recursive: true });
     writeFileSync(
-      join(root, 'packages/typed-function/(root)/index.md'),
+      join(root, 'typed-function/(root)/index.md'),
       '# (root)\n\n- [`buildSignature`](b-p/buildSignature.md)\n'
     );
+    mkdirSync(join(root, 'typed-function/typed-function-a'), { recursive: true });
+    writeFileSync(
+      join(root, 'typed-function/typed-function-a/index.md'),
+      '# Standalone bucket\n\n- [`other`](other.md)\n'
+    );
     const pageIndex = buildPageIndexMap(root);
-    const page = 'packages/typed-function/(root)/b-p/buildSignature.md';
-    assert.equal(pageIndex.get(`packages/typed-function|(root)|buildSignature`), page);
+    assert.equal(pageIndex.has('other'), false);
+    const page = 'typed-function/(root)/b-p/buildSignature.md';
     assert.equal(pageIndex.get(`typed-function|(root)|buildSignature`), page);
     assert.equal(
       pageHref('typed-function', '(root)', 'buildSignature', pageIndex, 'typed-function.md'),
-      `../reference/functions/${page}`
+      `../reference/exports/${page}`
     );
     const pagesByName = new Map([
       ['buildSignature', new Set([page, 'other/helpers/b/buildSignature.md'])],
@@ -391,7 +397,24 @@ test('buildPageIndexMap links the flat typed-function workspace to its published
         pagesByName,
         canonicalPackage: 'typed-function',
       }),
-      `../reference/functions/${page}`
+      `../reference/exports/${page}`
+    );
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('the public category directory resolves the original statistics inventory key', () => {
+  const root = mkdtempSync(join(tmpdir(), 'api-pages-'));
+  try {
+    mkdirSync(join(root, 'statistics/distribution'), { recursive: true });
+    writeFileSync(
+      join(root, 'statistics/distribution/index.md'),
+      '# Distribution\n\n- [`cdf`](cdf.md)\n'
+    );
+    assert.equal(
+      buildPageIndexMap(root).get('statistics|distribution-api|cdf'),
+      'statistics/distribution/cdf.md'
     );
   } finally {
     rmSync(root, { recursive: true, force: true });
@@ -406,12 +429,12 @@ test('pageHref falls back to the record-package key after the row-package key', 
   // The row's own package wins first.
   assert.equal(
     pageHref('beta', 'trig', 'sin', pageIndex, 'beta.md', 'alpha'),
-    '../reference/functions/beta/trig/s/sin.md'
+    '../reference/exports/beta/trig/s/sin.md'
   );
   // A row whose package has no page names its record's package's page.
   assert.equal(
     pageHref('gamma', 'trig', 'sin', pageIndex, 'gamma.md', 'alpha'),
-    '../reference/functions/alpha/trig/s/sin.md'
+    '../reference/exports/alpha/trig/s/sin.md'
   );
   assert.equal(pageHref('gamma', 'trig', 'sin', pageIndex, 'gamma.md', null), 'gamma.md');
 });
@@ -439,7 +462,7 @@ test('buildPageIndexMap indexes the functions-export page of an ambiguous name',
     // The cross-package re-export row of any package names the canonical page.
     assert.equal(
       pageHref('gamma', 'misc', 'sin', pageIndex, 'gamma.md', null),
-      '../reference/functions/beta/trig/s/sin.md'
+      '../reference/exports/beta/trig/s/sin.md'
     );
   } finally {
     rmSync(root, { recursive: true, force: true });
@@ -487,15 +510,15 @@ function onePackageData() {
               {
                 name: 'PI',
                 href: 'beta.md',
-                htmlHref: 'reference/functions/beta/exports/PI.html',
+                htmlHref: 'reference/exports/beta/PI.html',
                 detail: { value: '3.141592653589793' },
                 kind: 'constant',
                 summary: '',
               },
               {
                 name: 'sin',
-                href: '../reference/functions/beta/trig/s/sin.md',
-                htmlHref: 'reference/functions/beta/trig/s/sin.html',
+                href: '../reference/exports/beta/trig/s/sin.md',
+                htmlHref: 'reference/exports/beta/trig/s/sin.html',
                 kind: 'function',
                 summary: '(a: number): number',
               },
@@ -507,7 +530,7 @@ function onePackageData() {
               {
                 name: 'cosh',
                 href: 'beta.md',
-                htmlHref: 'reference/functions/beta/exports/cosh.html',
+                htmlHref: 'reference/exports/beta/cosh.html',
                 detail: {},
                 kind: 'function',
                 summary: '',
@@ -528,8 +551,8 @@ test('renderMarkdown output is deterministic and carries the header counts', () 
   assert.match(a, /do not edit by hand/);
   assert.match(a, /\*\*2\*\* entries across 1 indexed surfaces/);
   assert.match(a, /create\*`? DI factor/, 'the totals line states the create* DI exclusion');
-  assert.ok(a.includes('[`PI`](../reference/exports/beta-api/PI.md)'));
-  assert.ok(a.includes('[`sin`](../reference/functions/beta/trig/s/sin.md)'));
+  assert.ok(a.includes('[`PI`](../reference/exports/beta/PI.md)'));
+  assert.ok(a.includes('[`sin`](../reference/exports/beta/trig/s/sin.md)'));
   assert.doesNotMatch(a, /\]\(beta\.md\)/);
   assert.ok(!a.includes('3.141592653589793'), 'literal values stay on their own pages');
 });
@@ -561,8 +584,8 @@ test('renderHtml output is deterministic and links per-function pages', () => {
   const a = renderHtml(data, { themeCss: '#theme' });
   const b = renderHtml(data, { themeCss: '#theme' });
   assert.equal(a, b, 'two renders of the same data are byte-equal');
-  assert.match(a, /reference\/functions\/beta\/trig\/s\/sin\.html/);
-  assert.match(a, /reference\/functions\/beta\/exports\/PI\.html/);
+  assert.match(a, /reference\/exports\/beta\/trig\/s\/sin\.html/);
+  assert.match(a, /reference\/exports\/beta\/PI\.html/);
   assert.match(a, /<title>MathTS API<\/title>/);
   assert.match(a, /href="https:\/\/example\.test\/org\/repo\/blob\/main\/docs\/api\/beta\.md"/);
 });
@@ -576,20 +599,20 @@ test('the HTML and Markdown indexes link every export to its matching reference'
   const sources = [...markdown.matchAll(/^- \[`[^`]+`\]\((.+?\.md)\) ·/gm)].map((m) => m[1]);
   assert.equal(sources.length, links.length);
   const directories = new Map();
-  for (const source of sources) {
-    if (!source.startsWith('../reference/exports/')) continue;
-    const folder = source.slice(0, source.lastIndexOf('/'));
-    directories.set(folder, (directories.get(folder) ?? 0) + 1);
-    assert.ok(directories.get(folder) <= 25, folder);
-  }
   for (const [i, href] of links.entries()) {
-    assert.match(href, /^reference\/functions\/.+\.html$/);
-    const path = href.replace(
-      /^reference\/functions\/([^/]+)\/exports\//,
-      'reference/exports/$1-api/'
-    );
-    const flat = sources[i].replace(/^(\.\.\/reference\/exports\/[^/]+\/)[^/]+\//, '$1');
-    assert.equal(flat, '../' + path.replace(/\.html$/, '.md'));
+    const source = sources[i];
+    assert.match(source, /^\.\.\/reference\/exports\//);
+    assert.doesNotMatch(source, /-api\/|\/packages\/typed-function\//);
+    const relative = source.slice('../reference/exports/'.length);
+    if (isExportDetailPath(relative)) {
+      const folder = source.slice(0, source.lastIndexOf('/'));
+      directories.set(folder, (directories.get(folder) ?? 0) + 1);
+      assert.ok(directories.get(folder) <= 25, folder);
+      const parts = relative.split('/');
+      assert.equal(href, `reference/exports/${parts[0]}/${parts.at(-1).replace(/\.md$/, '.html')}`);
+    } else {
+      assert.equal(href, source.slice(3).replace(/\.md$/, '.html'));
+    }
   }
   const entries = (key) =>
     data.packages.find((p) => p.key === key).categories.flatMap((c) => c.names);
@@ -605,28 +628,25 @@ test('the HTML and Markdown indexes link every export to its matching reference'
   );
   assert.equal(
     get('parallel', 'MathWorkerPool').htmlHref,
-    'reference/functions/parallel/exports/MathWorkerPool.html'
+    'reference/exports/parallel/MathWorkerPool.html'
   );
   assert.match(
     get('parallel', 'chunkTyped').htmlHref,
-    /^reference\/functions\/parallel\/workerpool\//
+    /^reference\/exports\/parallel\/workerpool\//
   );
   const scatter = get('tensor', 'scatter');
   assert.equal(scatter.href, 'tensor.md', 'the original function lookup stays unchanged');
-  assert.match(markdownHref(scatter), /\/exports\/tensor-api\/tensor-[^/]+\/scatter\.md$/);
-  assert.equal(scatter.htmlHref, 'reference/functions/tensor/exports/scatter.html');
+  assert.match(markdownHref(scatter), /\/exports\/tensor\/tensor-[^/]+\/scatter\.md$/);
+  assert.equal(scatter.htmlHref, 'reference/exports/tensor/scatter.html');
   assert.equal(scatter.record.sourceFile, 'tensor/src/operations/scatter.ts');
-  assert.match(get('plot', 'scatter').htmlHref, /^reference\/functions\/plot\/charts\//);
-  assert.equal(
-    get('plot', 'histogram').htmlHref,
-    'reference/functions/plot/exports/histogram.html'
-  );
-  assert.match(get('statistics', 'histogram').htmlHref, /^reference\/functions\/statistics\//);
+  assert.match(get('plot', 'scatter').htmlHref, /^reference\/exports\/plot\/charts\//);
+  assert.equal(get('plot', 'histogram').htmlHref, 'reference/exports/plot/histogram.html');
+  assert.match(get('statistics', 'histogram').htmlHref, /^reference\/exports\/statistics\//);
   assert.equal(get('functions', 'addCell').record.aliasOf, 'addGeometryCell');
-  assert.match(get('functions', 'addCell').htmlHref, /\/functions\/exports\/addCell\.html$/);
+  assert.match(get('functions', 'addCell').htmlHref, /\/exports\/functions\/addCell\.html$/);
   assert.match(
     markdownHref(get('functions', 'addCell')),
-    /\/exports\/functions-api\/functions-[^/]+\/addCell\.md$/
+    /\/exports\/functions\/functions-[^/]+\/addCell\.md$/
   );
   assert.match(get('workbook', 'addCell').htmlHref, /\/workbook\/document\//);
   assert.equal(get('linalg', 'DenseMatrix').record.sourceFile, 'matrix/src/types/DenseMatrix.ts');
@@ -685,17 +705,50 @@ test('the API generator checks missing, stale, orphaned and case-colliding expor
     const entry = pkg.categories[0].names[0];
     entry.detail.description = 'Ratio of circumference to diameter.';
     pkg.categories = [{ names: [entry] }];
-    const file = join(dir, 'reference', 'exports', 'beta-api', 'PI.md');
+    const file = join(dir, 'reference', 'exports', 'beta', 'PI.md');
     await assert.rejects(syncExportSources(data, dir, true), /missing or stale: .*PI.md/);
     assert.equal(await syncExportSources(data, dir, false), 1);
     assert.equal(await syncExportSources(data, dir, true), 1);
-    writeFileSync(file, '# Wrong name\n');
+    const generated = readFileSync(file, 'utf8');
+    writeFileSync(file, generated + 'Stale line\n');
     await assert.rejects(syncExportSources(data, dir, true), /missing or stale: .*PI.md/);
     await syncExportSources(data, dir, false);
-    writeFileSync(join(dir, 'reference', 'exports', 'beta-api', 'removed.md'), '# Removed\n');
+    assert.equal(readFileSync(file, 'utf8'), generated);
+    writeFileSync(join(dir, 'reference', 'exports', 'beta', 'removed.md'), '# Removed\n');
     await assert.rejects(syncExportSources(data, dir, true), /orphan: .*removed.md/);
-    pkg.categories[0].names.push({ ...entry, htmlHref: entry.htmlHref.replace('PI.', 'pi.') });
+    pkg.categories[0].names.push({
+      ...entry,
+      htmlHref: entry.htmlHref.replace('PI.', 'pi.'),
+      sourceBucket: 'p',
+    });
     await assert.rejects(syncExportSources(data, dir, true), /Duplicate export page/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('standalone regeneration preserves category pages and refuses to overwrite prose', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'api-source-'));
+  try {
+    const data = onePackageData();
+    const pkg = data.packages[0];
+    const entry = pkg.categories[0].names[0];
+    entry.detail.description = 'Ratio of circumference to diameter.';
+    pkg.categories = [{ names: [entry] }];
+    const root = join(dir, 'reference', 'exports', 'beta');
+    const category = join(root, 'trig', 's');
+    mkdirSync(category, { recursive: true });
+    const sin = join(category, 'sin.md');
+    const prose = '# Handwritten example\n';
+    writeFileSync(sin, prose);
+    assert.equal(await syncExportSources(data, dir, false), 1);
+    assert.equal(await syncExportSources(data, dir, true), 1);
+    assert.equal(readFileSync(sin, 'utf8'), prose);
+
+    const file = join(root, 'PI.md');
+    writeFileSync(file, prose);
+    await assert.rejects(syncExportSources(data, dir, false), /refusing to overwrite.*PI.md/);
+    assert.equal(readFileSync(file, 'utf8'), prose);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

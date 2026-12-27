@@ -68,14 +68,15 @@ function publishedPagesFromApiIndex() {
   // target holds parentheses (a page under a `(root)` category). The captured paths are
   // pages-root relative from here on.
   const published = new Set([
-    ...[...text.matchAll(/\]\((?:\.\.\/reference\/functions\/)([^()#>\s]+\.md)\)/g)].map(
-      (m) => m[1]
-    ),
-    ...[...text.matchAll(/\]\(<(?:\.\.\/reference\/functions\/)([^#>\s]+\.md)>\)/g)].map(
-      (m) => m[1]
-    ),
+    ...[...text.matchAll(/\]\((?:\.\.\/reference\/exports\/)([^()#>\s]+\.md)\)/g)].map((m) => m[1]),
+    ...[...text.matchAll(/\]\(<(?:\.\.\/reference\/exports\/)([^#>\s]+\.md)>\)/g)].map((m) => m[1]),
   ]);
   for (const rel of [...published]) {
+    // API.md also links standalone export sources under the same root.
+    if (!allPages.has(rel)) {
+      published.delete(rel);
+      continue;
+    }
     const parts = rel.split('/');
     parts.pop();
     while (parts.length) {
@@ -205,6 +206,8 @@ test('landing replaces index.html and functions/ and leaves other files alone', 
   try {
     mkdirSync(join(out, 'functions'));
     mkdirSync(join(out, 'api'));
+    mkdirSync(join(out, 'reference', 'functions'), { recursive: true });
+    writeFileSync(join(out, 'reference', 'functions', 'old.html'), 'stale');
     writeFileSync(join(out, 'functions', 'stale-page.html'), 'stale');
     writeFileSync(join(out, 'api', 'index.html'), 'api index');
     writeFileSync(join(out, 'notes.txt'), 'keep');
@@ -215,6 +218,7 @@ test('landing replaces index.html and functions/ and leaves other files alone', 
       [],
       'a stale page is removed'
     );
+    assert.equal(existsSync(join(out, 'reference', 'functions')), false);
     assert.equal(readFileSync(join(out, 'api', 'index.html'), 'utf8'), 'api index');
     assert.equal(readFileSync(join(out, 'notes.txt'), 'utf8'), 'keep');
   } finally {
@@ -544,14 +548,14 @@ test('renderMarkdown renders headings, lists, code fences and paragraphs', () =>
   assert.doesNotMatch(html, /<!--/, 'HTML comments are dropped');
 });
 
-test('pageHtmlPath maps a page file to its .html path under reference/functions/', () => {
+test('pageHtmlPath maps a page file to its .html path under reference/exports/', () => {
   assert.equal(
     pageHtmlPath('trigonometry/trig-dispatch/a/acos.md'),
-    'reference/functions/trigonometry/trig-dispatch/a/acos.html'
+    'reference/exports/trigonometry/trig-dispatch/a/acos.html'
   );
   assert.equal(
     pageHtmlPath('trigonometry/trig-dispatch/index.md'),
-    'reference/functions/trigonometry/trig-dispatch/index.html'
+    'reference/exports/trigonometry/trig-dispatch/index.html'
   );
 });
 
@@ -578,19 +582,24 @@ test('renderFunctionPages writes one page per source file and maps names to path
     const { nameToHtml, pages } = renderFunctionPages(out);
     const sources = listFunctionPages();
     assert.equal(pages, sources.length);
+    assert.ok(sources.includes('typed-function/(root)/b-p/buildSignature.md'));
+    assert.ok(!sources.includes('parallel/MathWorkerPool.md'));
+    assert.ok(!sources.includes('assembly/assembly-l-q/PI.md'));
+    assert.ok(!sources.some((rel) => rel.startsWith('packages/')));
+    assert.ok(!existsSync(join(out, 'reference', 'exports', 'assembly', 'PI.html')));
     for (const rel of sources) {
       assert.ok(
-        readFileSync(join(out, 'reference', 'functions', rel.replace(/\.md$/, '.html')), 'utf8')
+        readFileSync(join(out, 'reference', 'exports', rel.replace(/\.md$/, '.html')), 'utf8')
       );
     }
     assert.equal(
       nameToHtml.get('acos'),
-      'reference/functions/trigonometry/trig-dispatch/a/acos.html'
+      'reference/exports/trigonometry/trig-dispatch/a/acos.html'
     );
     assert.equal(nameToHtml.has('index'), false, 'the category index is not a function');
     // A rendered page links home and its category index.
     const acos = readFileSync(
-      join(out, 'reference', 'functions', 'trigonometry', 'trig-dispatch', 'a', 'acos.html'),
+      join(out, 'reference', 'exports', 'trigonometry', 'trig-dispatch', 'a', 'acos.html'),
       'utf8'
     );
     assert.match(acos, /href="\.\.\/\.\.\/\.\.\/\.\.\/\.\.\/index\.html"/, 'links the site home');
@@ -629,7 +638,7 @@ test('a package page lists one card per API index entry and links its reference 
     const publicPages = publishedPagesFromApiIndex();
     const relLinks = [
       ...core.matchAll(
-        /<div class="func-name"><a href="\.\.\/(reference\/functions\/[^"]+)">([^<]+)<\/a><\/div>/g
+        /<div class="func-name"><a href="\.\.\/(reference\/exports\/[^"]+)">([^<]+)<\/a><\/div>/g
       ),
     ];
     assert.equal(
@@ -637,21 +646,21 @@ test('a package page lists one card per API index entry and links its reference 
       core.match(/class="func-card"/g).length,
       'every core card has a detail page'
     );
-    assert.match(core, /href="..\/reference\/functions\/core\/exports\/VERSION.html">VERSION<\/a>/);
+    assert.match(core, /href="..\/reference\/exports\/core\/VERSION\.html">VERSION<\/a>/);
     assert.doesNotMatch(core, /VERSION\(…\)|See the API index and the package docs/);
     for (const [, href, name] of relLinks) {
-      if (href.startsWith('reference/functions/core/exports/')) {
+      if (/^reference\/exports\/core\/[^/]+\.html$/.test(href)) {
         const page = readFileSync(join(out, href), 'utf8');
         assert.ok(page.includes(`<h1>${name}</h1>`), href);
         assert.ok(page.includes(`import { ${name} } from '@danielsimonjr/mathts-core'`), href);
         continue;
       }
-      const mdTarget = href.replace(/^reference\/functions\//, '').replace(/\.html$/, '.md');
+      const mdTarget = href.replace(/^reference\/exports\//, '').replace(/\.html$/, '.md');
       assert.ok(publicPages.has(mdTarget), `${name} links a page the API index links`);
       assert.ok(href.endsWith(`/${name}.html`), `${name} links the page named after it`);
     }
     const detail = (pkg, name) =>
-      readFileSync(join(out, 'reference', 'functions', pkg, 'exports', name + '.html'), 'utf8');
+      readFileSync(join(out, 'reference', 'exports', pkg, name + '.html'), 'utf8');
     assert.match(
       detail('assembly', 'fft'),
       /fft\(data: Float64Array, n: number, inverse: number\): void/
@@ -690,7 +699,7 @@ test('the site publishes only public function pages, category indexes and linked
   const out = scratch();
   try {
     assert.equal(run(LANDING, [`--out=${out}`]).status, 0);
-    const root = join(out, 'reference', 'functions');
+    const root = join(out, 'reference', 'exports');
     const rendered = [];
     const walk = (rel) => {
       for (const ent of readdirSync(join(root, rel.length ? rel : ''), { withFileTypes: true })) {
@@ -704,14 +713,14 @@ test('the site publishes only public function pages, category indexes and linked
     for (const file of readdirSync(join(out, 'functions'))) {
       const page = readFileSync(join(out, 'functions', file), 'utf8');
       for (const match of page.matchAll(
-        /class="func-name"><a href="\.\.\/reference\/functions\/([^"]+\/exports\/[^"]+\.html)"/g
+        /class="func-name"><a href="\.\.\/reference\/exports\/([^"/]+\/[^"/]+\.html)"/g
       )) {
-        assert.ok(match[1].startsWith(file.slice(0, -5) + '/exports/'), match[1]);
+        assert.ok(match[1].startsWith(file.slice(0, -5) + '/'), match[1]);
         dedicated.add(match[1]);
       }
     }
     assert.ok(dedicated.size > 0);
-    assert.deepEqual(new Set(rendered.filter((f) => f.includes('/exports/'))), dedicated);
+    assert.deepEqual(new Set(rendered.filter((f) => f.split('/').length === 2)), dedicated);
     assert.equal(new Set([...dedicated].map((f) => f.toLowerCase())).size, dedicated.size);
     // Check the descriptions against the actual page identity. Catch a misspelled
     // key, an unused entry or a shared name hiding a package-specific definition.
@@ -723,11 +732,11 @@ test('the site publishes only public function pages, category indexes and linked
       const html = readFileSync(join(root, file), 'utf8');
       const name = html.match(/<h1>([^<]+)<\/h1>/)?.[1];
       assert.ok(name, file);
-      const [slug, , page] = file.split('/');
+      const [slug, page] = file.split('/');
       const path = html.match(
         /\/blob\/main\/(docs\/reference\/exports\/[^"]+)">Page source \(Markdown\)<\/a>/
       )?.[1];
-      assert.ok(path?.startsWith('docs/reference/exports/' + slug + '-api/'), file);
+      assert.ok(path?.startsWith('docs/reference/exports/' + slug + '/'), file);
       assert.ok(path.endsWith('/' + page.replace(/\.html$/, '.md')), file);
       const md = readFileSync(join(REPO, path), 'utf8');
       assert.equal(md.split('\n')[0].trim(), '# ' + name, file);
@@ -752,7 +761,7 @@ test('the site publishes only public function pages, category indexes and linked
     assert.equal(renderedSet.size, expected.size);
     for (const rel of expected) assert.ok(renderedSet.has(rel), `${rel} was not rendered`);
     // The audit's internal-page examples stay out (create* DI factories, internal-only
-    // helpers), whatever pages are still committed under docs/reference/functions/.
+    // helpers), whatever pages are still committed under docs/reference/exports/.
     for (const rel of [
       'arithmetic/arith-factories/c-1/createAbs.html',
       'trigonometry/trig-factories/c/createSin.html',
@@ -771,7 +780,7 @@ test('a published category index drops its entries for unpublished pages', () =>
   try {
     assert.equal(run(LANDING, [`--out=${out}`]).status, 0);
     const indexHtml = readFileSync(
-      join(out, 'reference', 'functions', 'arithmetic', 'arith-factories', 'index.html'),
+      join(out, 'reference', 'exports', 'arithmetic', 'arith-factories', 'index.html'),
       'utf8'
     );
     // The category's 28 create* DI factory pages are internal (not API-index-linked);

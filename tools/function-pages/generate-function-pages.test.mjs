@@ -30,6 +30,7 @@ import {
   pagePath,
   renderIndex,
   linkSeeAlso,
+  listPages,
   loadInventory,
   loadPackageRootPagedNames,
   loadPublicApiNames,
@@ -903,7 +904,7 @@ test('a package-root pair pages only the names another package does not already 
   equal(names.length, 19);
 });
 
-test('typed-function keeps the published reference paths after moving the workspace', () => {
+test('typed-function uses its workspace slug under the shared exports root', () => {
   const rootRecord = (name, sourceFile = 'typed-function/src/index.ts') => ({
     ...packageRootRecord({ name, pkg: 'typed-function', cat: '(root)' }),
     sourceFile,
@@ -937,9 +938,21 @@ test('typed-function keeps the published reference paths after moving the worksp
   };
   equal(
     pagePath(records[0], ctx).replaceAll('\\', '/'),
-    'packages/typed-function/(root)/b-p/buildSignature.md'
+    'typed-function/(root)/b-p/buildSignature.md'
   );
-  ok(renderIndex(ctx).includes('[Function Reference](../../../../functions.md)'));
+  ok(renderIndex(ctx).includes('[Function Reference](../../../functions.md)'));
+});
+
+test('distribution pages use the public path while keeping their inventory and source category', () => {
+  const pair = 'statistics/distribution-api';
+  const ctx = buildContext(loadInventory()).contexts.get(pair);
+  const record = ctx.byName.get('cdf');
+  const rel = pagePath(record, ctx).replaceAll('\\', '/');
+  ok(rel.startsWith('statistics/distribution/'));
+  ok(record.sourceFile.startsWith('statistics/src/distribution-api/'));
+  ok(renderIndex(ctx).startsWith('# distribution\n'));
+  ok(pagePairIndex().get('cdf').has(pair));
+  equal(collectProse().get(`${pair}/cdf`).relPath, rel);
 });
 
 test('a package-root pair skips a name a functions-export surface of another pair pages', () => {
@@ -1144,7 +1157,7 @@ test('loadPublicApiNames reads every section of a package, subpath rows included
       '',
       '### math (1)',
       '',
-      '- [`tensorContract`](../reference/functions/matrix/math/t/tensorContract.md) · function',
+      '- [`tensorContract`](../reference/exports/matrix/math/t/tensorContract.md) · function',
       '',
       '## @danielsimonjr/mathts-plot/render (1)',
       '',
@@ -1520,6 +1533,35 @@ function moveCtx(records) {
     ...catCtx,
   };
 }
+
+test('standalone export details stay out of function selection, prose moves and orphan checks', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'funcpages-shared-'));
+  try {
+    const category = 'statistics/descriptive-measures';
+    const text = writeMarkerPage(root, 'a-c', 'bounds');
+    writeFileSync(join(root, category, 'index.md'), '# Category');
+    // Even if an export description contains identical function markers, it must
+    // never supply prose or get removed when a function of that name gains a page.
+    const direct = join(root, 'statistics/freshFn.md');
+    const bucketed = join(root, 'statistics/statistics-a-c/alt.md');
+    mkdirSync(dirname(bucketed), { recursive: true });
+    writeFileSync(direct, text.replaceAll('bounds', 'freshFn'));
+    writeFileSync(bucketed, text.replaceAll('bounds', 'alt'));
+
+    deepEqual(listPages(root), [`${category}/a-c/bounds.md`]);
+    deepEqual(pagePairIndex(root), new Map([['bounds', new Set([category])]]));
+    deepEqual([...collectProse(root).keys()], [`${category}/bounds`]);
+    const index = buildProseCarryIndex(root);
+    deepEqual([...index.keys()], ['@danielsimonjr/mathts-statistics#bounds']);
+    const record = moveRecord('freshFn');
+    const { carriedFrom } = await writePage(record, moveCtx([record]), { root, index });
+    equal(carriedFrom, null);
+    equal(readFileSync(direct, 'utf8'), text.replaceAll('bounds', 'freshFn'));
+    equal(readFileSync(bucketed, 'utf8'), text.replaceAll('bounds', 'alt'));
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
 
 test('collectProse reads the prose around the markers and skips pages without both', () => {
   const root = mkdtempSync(join(tmpdir(), 'funcpages-prose-'));
