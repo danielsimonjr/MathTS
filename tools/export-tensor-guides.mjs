@@ -365,6 +365,7 @@ const rules = {
   ],
 };
 
+/** Build a worked example for a tensor export using its public spelling. */
 export function tensorExample(name) {
   if (name === 'contractNetwork') {
     return {

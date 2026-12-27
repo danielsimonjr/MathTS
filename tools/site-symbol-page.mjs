@@ -1,6 +1,7 @@
 /** Shared, self-contained HTML for a public MathTS symbol. */
 import { THEME_CSS } from './site-theme.mjs';
 
+/** Escape plain text for HTML content and double-quoted attribute values. */
 export function escapeHtml(value) {
   return String(value)
     .replaceAll('&', '&amp;')
