@@ -1,9 +1,8 @@
 # @danielsimonjr/mathts-parallel
 
-Parallel compute for [MathTS](https://github.com/danielsimonjr/mathts).
-
-WebWorker / worker-thread parallelization for MathTS. The low-level worker pool (`MathWorkerPool`,
-formerly the separate `@danielsimonjr/mathts-workerpool` package) is part of this package.
+Run [MathTS](https://github.com/danielsimonjr/mathts) computations on Node.js worker
+threads or browser Web Workers. Import `ComputePool`, `MathWorkerPool` and the transfer
+helpers from `@danielsimonjr/mathts-parallel`.
 
 ## Install
 
@@ -29,7 +28,7 @@ await computePool.terminate();
   threshold is met — most element-wise defaults are `'never'` / sequential).
 - Workers start on the first parallel dispatch (including `{ forceParallel: true }`);
   `await pool.initialize()` is optional but still supported.
-- After `await pool.terminate()`, further pool calls throw `ComputePool has been terminated`.
+- After `await pool.terminate()`, call `await pool.initialize()` before reusing the pool.
 - `DEFAULT_THRESHOLD_BY_OP`, `resolveOpThreshold`, standalone `parallel*` helpers, and
   bitwise ops.
 - `WorkerPool`, the low-level pool that `execute(data, transferables?, timeoutMs?)` runs on:
@@ -45,49 +44,50 @@ await computePool.terminate();
 
 ## Vite / browser workers
 
-The default worker URL is `new URL('./worker.js', import.meta.url)` (in the browser build of
-the package, `worker.browser.js`). Vite's production build rewrites that into an emitted worker
-asset. In dev, the optimizer prebundles the package and that relative URL 404s as
-`/node_modules/.vite/deps/worker.js`; the resolver then loads
-`/node_modules/@danielsimonjr/mathts-parallel/dist/worker.browser.js`, which the dev server
-already serves. A bundler that targets the browser picks the `browser` export condition of
-`@danielsimonjr/mathts-parallel`; that entry imports no Node builtin. A bundler build that targets browsers older than ES2022 needs
-`build.target: 'es2022'` (or newer) for the top-level `await` of the page code itself.
+Both `ComputePool` and `MathWorkerPool` locate the bundled worker automatically.
+Vite selects the browser build and emits the worker as an asset in production.
+During development, the resolver accounts for Vite's dependency prebundling.
+Use an ES2022 or newer build target for the top-level `await` in this example.
 
-On Node, let the package find its worker script:
+```ts browser
+import { ComputePool } from '@danielsimonjr/mathts-parallel';
+
+const pool = new ComputePool({ maxWorkers: 4 });
+try {
+  const { result } = await pool.sin(new Float64Array(65_536), { forceParallel: true });
+  console.log(result.length); // 65536
+} finally {
+  await pool.terminate();
+}
+```
+
+### Migrating from the worker subpath
+
+**Breaking change.** The `./worker` export has been removed. In Vite, delete the
+`/worker?url` import and omit the corresponding `workerScript` option as shown above.
+If you need the script location explicitly, `await resolveDefaultWorkerScript()`
+returns a file path on Node.js, a URL in the browser or `undefined` if resolution fails.
 
 ```ts node
 import { ComputePool, resolveDefaultWorkerScript } from '@danielsimonjr/mathts-parallel';
 
 const large = new Float64Array(65_536).fill(0.5);
-const pool = new ComputePool({ workerScript: await resolveDefaultWorkerScript(), maxWorkers: 2 });
-const { result, parallelized } = await pool.sin(large, { forceParallel: true });
-console.log(result.length, parallelized); // 65536 true
-await pool.terminate();
+const workerScript = await resolveDefaultWorkerScript();
+if (!workerScript) throw new Error('Cannot locate the MathTS worker');
+const pool = new ComputePool({ workerScript, maxWorkers: 2 });
+try {
+  const { result, parallelized } = await pool.sin(large, { forceParallel: true });
+  console.log(result.length, parallelized); // 65536 true
+} finally {
+  await pool.terminate();
+}
 ```
-
-In a Vite project you can pass an explicit URL. Vite resolves the `?url` suffix; add
-`"types": ["vite/client"]` to `tsconfig.json` so that TypeScript accepts the import.
-
-```ts browser
-import { ComputePool } from '@danielsimonjr/mathts-parallel';
-import workerUrl from '@danielsimonjr/mathts-parallel/worker?url';
-
-const large = new Float64Array(65_536);
-const pool = new ComputePool({ workerScript: workerUrl, maxWorkers: 4 });
-await pool.sin(large, { forceParallel: true });
-```
-
-`resolveDefaultWorkerScript()` (re-exported from this package) applies that fallback when
-no `workerScript` is set. After `terminate()`, call `initialize()` to spawn workers again.
 
 ## Worker pool
 
-### Relationship to the workerpool fork
-
-Task queueing and worker threads are provided by a vendored copy of `@danielsimonjr/workerpool@10.2.2` (Apache-2.0; see `vendored-workerpool/LICENSE` and `vendored-workerpool/NOTICE`), with no external `workerpool` npm dependency. This package adds `MathWorkerPool`, transfer helpers, capability detection, and the `./worker` entry (`dist/worker.js`).
-
-`MathWorkerPool.exec` forwards to `pool.exec(...).timeout(ms)`, which rejects on timeout but does **not** terminate workers. Hung-worker termination and replacement live in this package (`WorkerPool.execute(data, transferables?, timeoutMs?)` — third positional argument).
+Use `MathWorkerPool` to dispatch individual tasks. The lifecycle helpers below manage
+the shared `mathWorkerPool` instance. For a pool with its own configuration and
+lifetime, use `new MathWorkerPool(...)` and call `terminate()` on that instance.
 
 ```ts node
 import {
@@ -103,7 +103,13 @@ console.log(pool instanceof MathWorkerPool, stats.totalWorkers >= 0);
 await terminatePool();
 ```
 
-For application parallel math, prefer `ComputePool`, which wires the worker script for you.
+### Relationship to the workerpool fork
+
+The former `@danielsimonjr/mathts-workerpool` package is part of
+`@danielsimonjr/mathts-parallel`. Task queueing uses the bundled
+`@danielsimonjr/workerpool@10.2.2` (Apache-2.0, see `vendored-workerpool/LICENSE`
+and `vendored-workerpool/NOTICE`). To set a deadline for an individual task,
+pass `{ taskTimeout: ms }` as the third argument to `MathWorkerPool.exec`.
 
 ### Worker pool exports
 
@@ -119,10 +125,7 @@ For application parallel math, prefer `ComputePool`, which wires the worker scri
 | `chunkTyped`, `chunkPairTyped`, `forEachMultiIndex`                                        | Typed-array chunking helpers (also used by `ComputePool`)               |
 | `tensordotRange`, `matmulSequential`                                                       | Worker-side numeric kernels                                             |
 
-Subpath `@danielsimonjr/mathts-parallel/worker` exposes the worker script bundle.
-
-These low-level helpers are on the root export surface for integrators.
-Treat them as stable public API; semver applies.
+These helpers are part of the stable public API. The worker scripts are internal assets.
 
 ## License
 

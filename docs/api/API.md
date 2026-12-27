@@ -2,15 +2,14 @@
 
 > **Generated** — do not edit by hand. `bun run docs:api-index` regenerates this
 > file and `node tools/generate-public-api-index.mjs --check` fails CI on drift.
-> Every export reachable from the `.` entry point of each public package that
-> [docs/api/README.md](./README.md) lists is here, with the documented worker-pool
-> subpath. Excluded, each with a counted reason: `create*` DI factories of
+> This index covers the runtime exports of the public entry points listed in
+> [docs/api/README.md](./README.md). It excludes `create*` DI factories of
 > the factory-injected (mathjs-style) path, exports that only an internal surface
 > exposes, the ESM `default` re-exports, and `typed<Capital>` namespace aggregates
 > whose members are listed individually. Each export links to its reference
 > page under `docs/reference/functions` or `docs/reference/exports`.
 
-Totals: **13,411** entries across 32 indexed surfaces. Excluded: 546 `create*` DI factories, 24 namespace aggregates, 1 `default` re-exports.
+Totals: **13,380** entries across 31 indexed surfaces. Excluded: 546 `create*` DI factories, 24 namespace aggregates, 1 `default` re-exports.
 
 ## @danielsimonjr/mathts-core
 
@@ -8866,7 +8865,7 @@ Root exports: 10. Excluded here: 0 `create*` DI factories, 0 namespace aggregate
 
 ## @danielsimonjr/mathts-parallel
 
-Parallel execution via ComputePool
+ComputePool, MathWorkerPool and worker helpers
 
 Root exports: 98. Excluded here: 0 `create*` DI factories, 0 namespace aggregates, 0 `default` re-exports.
 
@@ -10088,46 +10087,6 @@ Root exports: 35. Excluded here: 0 `create*` DI factories, 0 namespace aggregate
 - [`TypeConversionError`](../reference/exports/typed-function-api/TypeConversionError.md) · class · `new TypeConversionError(fromType: string, toType: string, originalError?: Error | undefined)`
 - [`typed`](../reference/exports/typed-function-api/typed.md) · function · `typed(name, signatures)`
 - [`TYPED_FUNCTION_TYPE`](../reference/exports/typed-function-api/TYPED_FUNCTION_TYPE.md) · constant
-
-## @danielsimonjr/mathts-parallel/worker
-
-MathWorkerPool and worker helpers
-
-Documented worker surface: the names the row's docs page lists, read against the package namespace. Excluded here: 0 `create*` DI factories, 0 namespace aggregates, 0 `default` re-exports.
-
-### workerpool (31)
-
-- [`assertArrayData`](../reference/functions/parallel/workerpool/a-v/assertArrayData.md) · function · `(op: string, x: unknown): void`
-- [`canUseSharedMemory`](../reference/functions/parallel/workerpool/a-v/canUseSharedMemory.md) · function · `(): boolean`
-- [`canUseWasm`](../reference/functions/parallel/workerpool/a-v/canUseWasm.md) · function · `(): boolean`
-- [`chunkPairTyped`](../reference/functions/parallel/workerpool/a-v/chunkPairTyped.md) · function · `<T extends Float64Array | Int32Array>(a: T, b: T, chunkSize: number): [T, T][]`
-- [`chunkTyped`](../reference/functions/parallel/workerpool/a-v/chunkTyped.md) · function · `<T extends Float64Array | Int32Array>(data: T, chunkSize: number): T[]`
-- [`createSharedBuffer`](../reference/functions/parallel/workerpool/a-v/createSharedBuffer.md) · function · `(byteLength: number): SharedArrayBuffer`
-- [`createSharedFloat64Array`](../reference/functions/parallel/workerpool/a-v/createSharedFloat64Array.md) · function · `(length: number): Float64Array`
-- [`DEFAULT_WORKER_CONFIG`](../reference/exports/parallel-worker-api/DEFAULT_WORKER_CONFIG.md) · constant
-- [`forEachMultiIndex`](../reference/functions/parallel/workerpool/a-v/forEachMultiIndex.md) · function · `(sizes: readonly number[], cb: (idx: number[]) => void): void`
-- [`getCapabilities`](../reference/functions/parallel/workerpool/a-v/getCapabilities.md) · function · `(): WorkerpoolCapabilities`
-- [`getPoolStats`](../reference/functions/parallel/workerpool/a-v/getPoolStats.md) · function · `(): PoolStats`
-- [`getWasmFeatures`](../reference/functions/parallel/workerpool/a-v/getWasmFeatures.md) · function · `(): WasmFeatureStatus | null`
-- [`initializePool`](../reference/exports/parallel-worker-api/initializePool.md) · function · `initializePool(config?: Partial<WorkerPoolConfig>): Promise<MathWorkerPool>`
-- [`initWorkerWasm`](../reference/functions/parallel/workerpool/a-v/initWorkerWasm.md) · function · `(): Promise<WasmFeatureStatus | null>`
-- [`isSharedBuffer`](../reference/functions/parallel/workerpool/a-v/isSharedBuffer.md) · type-guard · `(value: unknown): value is SharedArrayBuffer | ArrayBufferView`
-- [`isWorkerWasmAvailable`](../reference/functions/parallel/workerpool/a-v/isWorkerWasmAvailable.md) · function · `(): boolean`
-- [`mathWorkerPool`](../reference/exports/parallel-worker-api/mathWorkerPool-2.md) · constant
-- [`MathWorkerPool`](../reference/exports/parallel-worker-api/MathWorkerPool.md) · class · `new MathWorkerPool(config?: Partial<WorkerPoolConfig>)`
-- [`matmulSequential`](../reference/functions/parallel/workerpool/a-v/matmulSequential.md) · function · `(a: Float64Array, aRows: number, aCols: number, b: Float64Array, bCols: number): Float64Array`
-- [`MIN_WORKER_CHUNK`](../reference/exports/parallel-worker-api/MIN_WORKER_CHUNK.md) · constant
-- [`resolveDefaultWorkerScript`](../reference/functions/parallel/workerpool/a-v/resolveDefaultWorkerScript.md) · function · `(): Promise<string | undefined>`
-- [`tensordotRange`](../reference/functions/parallel/workerpool/a-v/tensordotRange.md) · function · `(a: Float64Array, aShape: readonly number[], b: Float64Array, bShape: readonly number[], axesA: readonly number[], axesB: readonly number[], resultShape: readonly number[], outStart: number, outEnd: number): Float64Array`
-- [`terminatePool`](../reference/exports/parallel-worker-api/terminatePool.md) · function · `terminatePool(force?: boolean): Promise<void>`
-- [`toArrayData`](../reference/functions/parallel/workerpool/a-v/toArrayData.md) · function · `<T = unknown>(op: string, x: unknown): T[]`
-- [`toFloat64Data`](../reference/functions/parallel/workerpool/a-v/toFloat64Data.md) · function · `(op: string, x: unknown): Float64Array`
-- [`toInt32Data`](../reference/functions/parallel/workerpool/a-v/toInt32Data.md) · function · `(op: string, x: unknown): Int32Array`
-- [`Transfer`](../reference/exports/parallel-worker-api/Transfer.md) · class · `new Transfer<T = unknown>(message: T, transfer: TransferableLike[])`
-- [`transferArrayBuffer`](../reference/functions/parallel/workerpool/a-v/transferArrayBuffer.md) · function · `(buffer: ArrayBuffer): Transfer`
-- [`transferFloat64`](../reference/functions/parallel/workerpool/a-v/transferFloat64.md) · function · `(array: Float64Array): Transfer`
-- [`transferTypedArray`](../reference/functions/parallel/workerpool/a-v/transferTypedArray.md) · function · `(typedArray: ArrayBufferView & { buffer: ArrayBuffer; }): Transfer`
-- [`viteDepsWorkerFallback`](../reference/functions/parallel/workerpool/a-v/viteDepsWorkerFallback.md) · function · `(sibling: { readonly href: string; }): string`
 
 ## @danielsimonjr/mathts-wasm
 

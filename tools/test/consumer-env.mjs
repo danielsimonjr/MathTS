@@ -23,7 +23,7 @@ export const ENTRIES_PATH =
 
 /**
  * Read the entry-point policy. Fails loudly when the file is missing or unreadable.
- * @returns {{ nodeOnly: Record<string,string>, workerScripts: Record<string,string>, requireExempt: Record<string,string>, notBrowserFacing: Record<string,string> }}
+ * @returns {{ nodeOnly: Record<string,string>, requireExempt: Record<string,string>, notBrowserFacing: Record<string,string> }}
  */
 export function readEntryPolicy() {
   return JSON.parse(readFileSync(ENTRIES_PATH, 'utf8'));

@@ -90,7 +90,7 @@ function exportsHasPackageJson(pkg) {
  * Conditional `exports` entries that have a JavaScript `import` condition but no `default`.
  * A `.wasm` asset entry is not a module and takes no `default`.
  * @param {Record<string, unknown>} pkg
- * @returns {string[]} the subpaths (for example `.` or `./worker`)
+ * @returns {string[]} the subpaths (for example `.` or `./render`)
  */
 function entriesMissingDefault(pkg) {
   const exp = pkg.exports;

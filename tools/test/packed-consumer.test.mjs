@@ -165,11 +165,10 @@ function viteBuild(name, { topLevelAwait, target }) {
     }
   );
   const dist = join(proj, 'dist', 'assets');
-  const js = readdirSync(dist)
+  const scripts = readdirSync(dist)
     .filter((f) => f.endsWith('.js'))
-    .map((f) => readFileSync(join(dist, f), 'utf8'))
-    .join('\n');
-  return { out, js };
+    .map((file) => ({ file, source: readFileSync(join(dist, file), 'utf8') }));
+  return { out, scripts, js: scripts.map(({ source }) => source).join('\n') };
 }
 
 /** Copy only declared runtime dependencies, without the umbrella package. */
@@ -333,6 +332,35 @@ describe('packed consumer', () => {
     );
   });
 
+  it('the packed parallel root dispatches kernels without a public worker entry', () => {
+    const isolated = isolatedConsumer('parallel');
+    // Worker threads inherit --input-type=module, which Node rejects for a file worker.
+    writeFileSync(
+      join(isolated, 'run.mjs'),
+      `
+      import assert from 'node:assert/strict';
+      import { MathWorkerPool, resolveDefaultWorkerScript } from '@danielsimonjr/mathts-parallel';
+
+      assert.throws(() => import.meta.resolve('@danielsimonjr/mathts-parallel/worker'), {
+        code: 'ERR_PACKAGE_PATH_NOT_EXPORTED',
+      });
+      const workerScript = await resolveDefaultWorkerScript();
+      assert.ok(workerScript);
+      const pool = new MathWorkerPool({ maxWorkers: 2, chunkSize: 2, workerScript });
+      try {
+        await pool.initialize();
+        const data = new Float64Array([1, 2, 3, 4]);
+        const { result, parallelized } = await pool.sum(data, { forceParallel: true });
+        assert.equal(parallelized, true);
+        assert.equal(result, 10);
+      } finally {
+        await pool.terminate();
+      }
+    `
+    );
+    execFileSync(process.execPath, ['run.mjs'], { cwd: isolated, timeout: 30_000 });
+  });
+
   it('#3103 the packed functions entry resolves its own WASM binary on opt-in', () => {
     execFileSync(
       process.execPath,
@@ -372,6 +400,15 @@ describe('packed consumer', () => {
 
   it('#912 Vite builds ComputePool; the consumer own top-level await needs build.target es2022', () => {
     const ok = viteBuild('vite-tla-es2022', { topLevelAwait: true, target: 'es2022' });
+    const packedWorker = readFileSync(
+      join(consumer, 'node_modules/@danielsimonjr/mathts-parallel/dist/worker.browser.js'),
+      'utf8'
+    );
+    const asset = ok.scripts.find(({ source }) => source === packedWorker);
+    assert.ok(
+      asset && ok.js.includes(asset.file),
+      'Vite must emit and reference the packed worker'
+    );
     assert.doesNotMatch(ok.js, /from\s*["'](node:|worker_threads|os["']|child_process)/);
     const bare = /from\s*["']workerpool["']/.exec(ok.js);
     assert.equal(bare && ok.js.slice(Math.max(0, bare.index - 100), bare.index + 40), null);

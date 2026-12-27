@@ -10,7 +10,7 @@ import { defineConfig } from 'tsdown';
  * runtime specifier to the vendored browser bundle (`vendored-workerpool/browser-bundle.js`)
  * and inlines it with `platform: 'browser'`, leaving no Node builtin imports. `worker.browser.js`
  * is a classic (IIFE) script with no imports, because the pool starts it with `new Worker(url)`.
- * `package.json` `exports` names these files under the `browser` condition.
+ * The root browser export loads `browser.js`, which resolves its private worker by URL.
  *
  * The three options below are mandatory in every package of this repository (see the
  * Package Build Details section of CLAUDE.md).
@@ -83,12 +83,12 @@ export default defineConfig([
   // The worker: ONE self-contained classic script (no `import`, no shared chunk). The pool
   // starts it with `new Worker(url)`, which is a classic worker, so an ES module file with
   // `import` statements fails there with "Cannot use import statement outside a module". A
-  // bundler that copies the file as an asset (Vite `?url`) also copies nothing else with it.
+  // bundler that copies the file as a URL asset also copies nothing else with it.
   {
     ...common,
     entry: { 'worker.browser': 'src/workerpool/worker.ts' },
     format: 'iife',
-    // tsdown names an IIFE entry `<name>.iife.js`; `exports` names `worker.browser.js`.
+    // tsdown names an IIFE entry `<name>.iife.js`; the pool resolves `worker.browser.js`.
     outputOptions: { ...common.outputOptions, entryFileNames: '[name].js' },
   },
 ]);

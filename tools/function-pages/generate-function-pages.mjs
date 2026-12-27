@@ -453,7 +453,7 @@ const UNRESOLVED_PACKAGE = '(unresolved)';
  * real category, so its name sits under that category heading rather than under `(root)`.
  *
  * A documented subpath surface (`## <npm package>/<subpath>`, for example
- * `@danielsimonjr/mathts-parallel/worker`) keeps its own key, so a name listed only there is
+ * `@danielsimonjr/mathts-plot/render`) keeps its own key, so a name listed only there is
  * never read as a root export of the base package. A package the index does not index has no
  * key, and its records page nothing through {@link PUBLIC_API_ONLY_CATEGORIES}.
  *
@@ -610,7 +610,7 @@ export function resolveUnresolvedRecord(r, publicApiNames) {
  * Is `doc/api/API.md` listing the name a public listing of the package? A name is public
  * for the package when the section of the package itself lists it (`## <npm name>`) or when
  * a documented subpath section of the same package lists it (`## <npm name>/<subpath>`, for
- * example `## @danielsimonjr/mathts-parallel/worker`). {@link loadPublicApiNames} keys
+ * example `## @danielsimonjr/mathts-plot/render`). {@link loadPublicApiNames} keys
  * each `##` heading separately, so a re-export a subpath surface adds is public exactly
  * there — the base section holds only the names the base `.` entry exports, and the missing
  * name there does not make the subpath listing private.

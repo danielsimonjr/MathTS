@@ -10,7 +10,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -18,11 +18,13 @@ const distDir = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'dist'
 const bundles = readdirSync(distDir).filter((name) => name.endsWith('.js'));
 
 describe('@danielsimonjr/mathts-parallel worker pool bundles are browser-safe', () => {
-  it('has the package entry and the worker entry', () => {
+  it('ships the root and its private worker scripts for Node and browsers', () => {
     expect(bundles).toContain('index.js');
     expect(bundles).toContain('worker.js');
     expect(bundles).toContain('browser.js');
     expect(bundles).toContain('worker.browser.js');
+    expect(existsSync(join(distDir, 'worker.d.ts'))).toBe(false);
+    expect(existsSync(join(distDir, 'workerpool/worker.d.ts'))).toBe(false);
   });
 
   it('worker.browser.js is a classic script: the pool starts it with `new Worker(url)`', () => {

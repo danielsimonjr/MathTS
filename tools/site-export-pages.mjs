@@ -4,7 +4,7 @@ import { dirname, join, posix } from 'node:path';
 import { escapeHtml as esc, FUNCTION_PAGE_CSS } from './site-function-pages.mjs';
 import { simplifyType } from './function-pages/generate-function-pages.mjs';
 
-/** The package URL segment also distinguishes worker entry points. */
+/** The package URL segment includes the subpath when present. */
 export function surfaceSlug(pkg) {
   const slug = pkg.key.toLowerCase() + (pkg.subpath ? '-' + pkg.subpath.replace(/^\.\//, '') : '');
   if (!/^[a-z0-9-]+$/.test(slug)) throw new Error(`Invalid package path: ${slug}`);
@@ -128,7 +128,6 @@ function* exportPages(data) {
   );
   for (const pkg of data.packages) {
     const slug = surfaceSlug(pkg);
-    // The worker documentation lists pool helpers imported from the package root.
     const specifier = pkg.surface.specifier;
     const entries = pkg.categories.flatMap((cat) => cat.names);
     const links = new Map(entries.map((n) => [n.name, n]));

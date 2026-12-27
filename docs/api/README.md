@@ -18,40 +18,39 @@ Run `bun run docs:api-index:check` to check for missing or stale sources and
 
 ## Packages
 
-| Package                                        | Description                                         | Documentation                             |
-| ---------------------------------------------- | --------------------------------------------------- | ----------------------------------------- |
-| `@danielsimonjr/mathts-core`                   | Core types: Complex, Fraction, BigNumber            | [API Reference](./core.md)                |
-| `@danielsimonjr/mathts-cas`                    | Computer algebra, calculus and equation solving     | [API Reference](./cas.md)                 |
-| `@danielsimonjr/mathts-functions`              | Mathematical functions with typed dispatch          | [API Reference](./functions.md)           |
-| `@danielsimonjr/mathts-matrix`                 | Dense and sparse matrices                           | [API Reference](./matrix.md)              |
-| `@danielsimonjr/mathts-gpu`                    | Shared WebGPU foundation (no domain kernels)        | [API Reference](./gpu.md)                 |
-| `@danielsimonjr/mathts-tensor`                 | Rank-N dense tensors with einsum/contraction        | [API Reference](./tensor.md)              |
-| `@danielsimonjr/mathts-autograd`               | Forward- and reverse-mode automatic differentiation | [API Reference](./autograd.md)            |
-| `@danielsimonjr/mathts-parallel`               | Parallel execution via ComputePool                  | [API Reference](./parallel.md)            |
-| `@danielsimonjr/mathts-expression`             | Expression parser, AST, compile/evaluate            | [API Reference](./expression.md)          |
-| `@danielsimonjr/mathts-workbook`               | `.mtsw` reactive notebook runtime + `mtsw` CLI      | [API Reference](./workbook.md)            |
-| `@danielsimonjr/mathts-plot`                   | Headless SVG/TikZ 2D/3D plotting                    | [API Reference](./plot.md)                |
-| `@danielsimonjr/mathts-compat`                 | mathjs compatibility layer                          | [API Reference](./compat.md)              |
-| `@danielsimonjr/mathts-typed-function`         | typed-function helpers for runtime dispatch         | [API Reference](./typed-function.md)      |
-| `@danielsimonjr/mathts-parallel` (worker pool) | MathWorkerPool and worker helpers                   | [API Reference](./parallel-workerpool.md) |
-| `@danielsimonjr/mathts-wasm`                   | AssemblyScript WASM backend                         | [API Reference](./wasm.md)                |
-| `@danielsimonjr/mathts-topology`               | Finite complexes, homology and persistence          | [API Reference](./topology.md)            |
-| `@danielsimonjr/mathts-lie`                    | Root systems and exact Lie characters               | [API Reference](./lie.md)                 |
-| `@danielsimonjr/mathts-knots`                  | Oriented diagrams and link polynomials              | [API Reference](./knots.md)               |
-| `@danielsimonjr/mathts-fusion`                 | Fusion rings, modular data and invariants           | [API Reference](./fusion.md)              |
-| `@danielsimonjr/mathts-algebra`                | Exact algebra, tableaux, groups and posets          | [API Reference](./algebra.md)             |
-| `@danielsimonjr/mathts-arithmetic`             | Typed arithmetic functions                          | [API Reference](./arithmetic.md)          |
-| `@danielsimonjr/mathts-trigonometry`           | Typed trigonometric functions                       | [API Reference](./trigonometry.md)        |
-| `@danielsimonjr/mathts-geometry`               | Geometry, spatial queries and transforms            | [API Reference](./geometry.md)            |
-| `@danielsimonjr/mathts-statistics`             | Statistics: reductions, distributions, inference    | [API Reference](./statistics.md)          |
-| `@danielsimonjr/mathts-numbers`                | Numeric types and BigNumber kernels                 | [API Reference](./numbers.md)             |
-| `@danielsimonjr/mathts-parser`                 | Focused re-export of the expression parser          | [API Reference](./parser.md)              |
-| `@danielsimonjr/mathts-ast`                    | Focused re-export of the AST node constructors      | [API Reference](./ast.md)                 |
-| `@danielsimonjr/mathts-evaluator`              | Focused re-export of compile and evaluate           | [API Reference](./evaluator.md)           |
-| `@danielsimonjr/mathts-linalg`                 | Focused re-export of linear-algebra decompositions  | [API Reference](./linalg.md)              |
-| `@danielsimonjr/mathts-signal`                 | Signal processing, filters, transforms and wavelets | [API Reference](./signal.md)              |
-| `@danielsimonjr/mathts-image`                  | Image processing, morphology and transforms         | [API Reference](./image.md)               |
-| `@danielsimonjr/mathts-units`                  | Focused re-export of units and dimensional analysis | [API Reference](./units.md)               |
+| Package                                | Description                                         | Documentation                        |
+| -------------------------------------- | --------------------------------------------------- | ------------------------------------ |
+| `@danielsimonjr/mathts-core`           | Core types: Complex, Fraction, BigNumber            | [API Reference](./core.md)           |
+| `@danielsimonjr/mathts-cas`            | Computer algebra, calculus and equation solving     | [API Reference](./cas.md)            |
+| `@danielsimonjr/mathts-functions`      | Mathematical functions with typed dispatch          | [API Reference](./functions.md)      |
+| `@danielsimonjr/mathts-matrix`         | Dense and sparse matrices                           | [API Reference](./matrix.md)         |
+| `@danielsimonjr/mathts-gpu`            | Shared WebGPU foundation (no domain kernels)        | [API Reference](./gpu.md)            |
+| `@danielsimonjr/mathts-tensor`         | Rank-N dense tensors with einsum/contraction        | [API Reference](./tensor.md)         |
+| `@danielsimonjr/mathts-autograd`       | Forward- and reverse-mode automatic differentiation | [API Reference](./autograd.md)       |
+| `@danielsimonjr/mathts-parallel`       | ComputePool, MathWorkerPool and worker helpers      | [API Reference](./parallel.md)       |
+| `@danielsimonjr/mathts-expression`     | Expression parser, AST, compile/evaluate            | [API Reference](./expression.md)     |
+| `@danielsimonjr/mathts-workbook`       | `.mtsw` reactive notebook runtime + `mtsw` CLI      | [API Reference](./workbook.md)       |
+| `@danielsimonjr/mathts-plot`           | Headless SVG/TikZ 2D/3D plotting                    | [API Reference](./plot.md)           |
+| `@danielsimonjr/mathts-compat`         | mathjs compatibility layer                          | [API Reference](./compat.md)         |
+| `@danielsimonjr/mathts-typed-function` | typed-function helpers for runtime dispatch         | [API Reference](./typed-function.md) |
+| `@danielsimonjr/mathts-wasm`           | AssemblyScript WASM backend                         | [API Reference](./wasm.md)           |
+| `@danielsimonjr/mathts-topology`       | Finite complexes, homology and persistence          | [API Reference](./topology.md)       |
+| `@danielsimonjr/mathts-lie`            | Root systems and exact Lie characters               | [API Reference](./lie.md)            |
+| `@danielsimonjr/mathts-knots`          | Oriented diagrams and link polynomials              | [API Reference](./knots.md)          |
+| `@danielsimonjr/mathts-fusion`         | Fusion rings, modular data and invariants           | [API Reference](./fusion.md)         |
+| `@danielsimonjr/mathts-algebra`        | Exact algebra, tableaux, groups and posets          | [API Reference](./algebra.md)        |
+| `@danielsimonjr/mathts-arithmetic`     | Typed arithmetic functions                          | [API Reference](./arithmetic.md)     |
+| `@danielsimonjr/mathts-trigonometry`   | Typed trigonometric functions                       | [API Reference](./trigonometry.md)   |
+| `@danielsimonjr/mathts-geometry`       | Geometry, spatial queries and transforms            | [API Reference](./geometry.md)       |
+| `@danielsimonjr/mathts-statistics`     | Statistics: reductions, distributions, inference    | [API Reference](./statistics.md)     |
+| `@danielsimonjr/mathts-numbers`        | Numeric types and BigNumber kernels                 | [API Reference](./numbers.md)        |
+| `@danielsimonjr/mathts-parser`         | Focused re-export of the expression parser          | [API Reference](./parser.md)         |
+| `@danielsimonjr/mathts-ast`            | Focused re-export of the AST node constructors      | [API Reference](./ast.md)            |
+| `@danielsimonjr/mathts-evaluator`      | Focused re-export of compile and evaluate           | [API Reference](./evaluator.md)      |
+| `@danielsimonjr/mathts-linalg`         | Focused re-export of linear-algebra decompositions  | [API Reference](./linalg.md)         |
+| `@danielsimonjr/mathts-signal`         | Signal processing, filters, transforms and wavelets | [API Reference](./signal.md)         |
+| `@danielsimonjr/mathts-image`          | Image processing, morphology and transforms         | [API Reference](./image.md)          |
+| `@danielsimonjr/mathts-units`          | Focused re-export of units and dimensional analysis | [API Reference](./units.md)          |
 
 ## Quick Reference
 

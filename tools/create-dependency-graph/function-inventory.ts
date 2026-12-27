@@ -903,8 +903,7 @@ interface ResolvedPublicEntryPoint {
   base: string;
   subpath: string | null;
   packageDir: string;
-  entryFile: string | null;
-  method: string;
+  entryFile: string;
   names: string[];
   values: Record<string, unknown>;
 }
@@ -919,19 +918,13 @@ function relativeTo(rootDir: string, file: string): string {
  * (`dist/index.js` → `src/index.ts`, `dist/native.js` → `src/native.ts`), or the package's
  * `src/index.ts`. Returns `null` when neither exists.
  */
-function sourceEntryFile(
-  rootDir: string,
-  packageDir: string,
-  builtEntry: string | null
-): string | null {
+function sourceEntryFile(rootDir: string, packageDir: string, builtEntry: string): string | null {
   const dir = packageDir.replaceAll('\\', '/');
   const candidates: string[] = [];
   const stem = builtEntry
-    ? builtEntry
-        .replace(/^.*\/(?:dist|build)\//, '')
-        .replace(/\.[cm]?js$/, '')
-        .replace(/\.d\.[cm]?ts$/, '')
-    : '';
+    .replace(/^.*\/(?:dist|build)\//, '')
+    .replace(/\.[cm]?js$/, '')
+    .replace(/\.d\.[cm]?ts$/, '');
   if (stem) candidates.push(`${dir}/src/${stem}.ts`);
   candidates.push(`${dir}/src/index.ts`);
   for (const candidate of candidates) {
@@ -961,22 +954,14 @@ function rootDeclarationFile(rootDir: string, packageDir: string): string {
  * file. Any other build layout (the wasm package emits one bundled `build/mathts.d.ts`) maps
  * nothing back, so such an entry is read from its source entry instead — otherwise every
  * record of that package would name a build artifact as its source file.
- *
- * An entry whose built module the host cannot run (the worker-pool script, a row indexed
- * from its docs page against the base package namespace) is read from the base package's
- * source entry, which is the namespace its names came from.
  */
 function declarationFileFor(rootDir: string, point: ResolvedPublicEntryPoint): string | null {
-  const importable = point.method === 'import' && point.entryFile ? point.entryFile : null;
-  const builtDts = importable ? relativeTo(rootDir, importable).replace(/\.js$/, '.d.ts') : '';
+  const builtEntry = relativeTo(rootDir, point.entryFile);
+  const builtDts = builtEntry.replace(/\.js$/, '.d.ts');
   const builtDtsUsable = /\/dist\//.test(builtDts) && existsSync(join(rootDir, builtDts));
   if (builtDtsUsable) return builtDts;
 
-  const source = sourceEntryFile(
-    rootDir,
-    point.packageDir,
-    importable ? relativeTo(rootDir, importable) : null
-  );
+  const source = sourceEntryFile(rootDir, point.packageDir, builtEntry);
   if (source) return source;
 
   const rootDts = rootDeclarationFile(rootDir, point.packageDir);
