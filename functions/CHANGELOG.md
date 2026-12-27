@@ -1,5 +1,17 @@
 # @danielsimonjr/mathts-functions
 
+## 0.94.1
+
+### Patch Changes
+
+- Updated dependencies [cf88ea3]
+  - @danielsimonjr/mathts-parallel@0.15.0
+  - @danielsimonjr/mathts-arithmetic@0.4.1
+  - @danielsimonjr/mathts-geometry@0.3.1
+  - @danielsimonjr/mathts-matrix@0.16.3
+  - @danielsimonjr/mathts-signal@0.3.2
+  - @danielsimonjr/mathts-statistics@0.9.1
+
 ## 0.94.0
 
 ### Minor Changes

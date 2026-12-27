@@ -1,6 +1,6 @@
 {
   "name": "@danielsimonjr/mathts-matrix",
-  "version": "0.16.2",
+  "version": "0.16.3",
   "description": "Matrix operations for MathTS with WASM/WebGPU backend support",
   "author": "Daniel Simon Jr.",
   "license": "MIT",
@@ -47,7 +47,7 @@
   "dependencies": {
     "@danielsimonjr/mathts-core": "^0.33.2",
     "@danielsimonjr/mathts-gpu": "^0.5.2",
-    "@danielsimonjr/mathts-parallel": "^0.14.2"
+    "@danielsimonjr/mathts-parallel": "^0.15.0"
   },
   "devDependencies": {
     "ml-matrix": "^6.15.1",

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking change for `mathts-parallel/worker` users.** The parallel package now exposes all pools and helpers at `@danielsimonjr/mathts-parallel`. Node and browser workers ship as internal scripts. Remove `/worker?url` imports and let the pool load its worker automatically, or use the root export `resolveDefaultWorkerScript()`.
+
 ### Documented
 
 - Link the algebra, fusion, image, knots, Lie and topology references to their npm packages after the first publication in #3065. Show how to read the installed package version in the core, compat, plot and workbook Markdown examples.

@@ -1,5 +1,12 @@
 # @danielsimonjr/mathts-matrix
 
+## 0.16.3
+
+### Patch Changes
+
+- Updated dependencies [cf88ea3]
+  - @danielsimonjr/mathts-parallel@0.15.0
+
 ## 0.16.2
 
 ### Patch Changes

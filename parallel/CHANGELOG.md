@@ -1,5 +1,11 @@
 # @danielsimonjr/mathts-parallel
 
+## 0.15.0
+
+### Minor Changes
+
+- cf88ea3: **Breaking change.** Import pools and helpers from `@danielsimonjr/mathts-parallel`. The pool loads its bundled worker automatically. Remove imports of `@danielsimonjr/mathts-parallel/worker` (including Vite's `/worker?url`) and omit `workerScript` or call `await resolveDefaultWorkerScript()` from the root package.
+
 ## 0.14.2
 
 ### Patch Changes
