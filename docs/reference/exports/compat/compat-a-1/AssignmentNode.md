@@ -17,6 +17,27 @@ new AssignmentNode<T extends MathNode>(object: CompatSymbolNode, value: T)
 new AssignmentNode<T extends MathNode>(object: CompatSymbolNode | CompatAccessorNode, index: CompatIndexNode, value: T)
 ```
 
+## Details
+
+```text
+AssignmentNode: Symbols['AssignmentNode']
+```
+
+## Examples
+
+Represent an assignment as syntax without changing the evaluation scope.
+
+```ts
+import { SymbolNode, ConstantNode } from '@danielsimonjr/mathts-compat';
+
+const node = new AssignmentNode(new SymbolNode('x'), new ConstantNode(3));
+console.log(node.toString());
+```
+
+```text
+x = 3
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

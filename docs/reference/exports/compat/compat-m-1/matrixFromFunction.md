@@ -20,6 +20,18 @@ matrixFromFunction(size, format, fn)
 matrixFromFunction(size, format, datatype, fn)
 ```
 
+## Examples
+
+Build a two-by-two identity matrix from its indices.
+
+```ts
+console.log(JSON.stringify(matrixFromFunction([2, 2], ([r, c]) => Number(r === c))));
+```
+
+```text
+[[1,0],[0,1]]
+```
+
 ## Registered argument types
 
 ```text

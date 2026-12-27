@@ -16,6 +16,18 @@ import { BigNumber } from '@danielsimonjr/mathts-compat';
 BigNumber(value?: number | string | bigint | boolean | null): CompatBigNumber
 ```
 
+## Examples
+
+Preserve an integer above the exact range of a JavaScript number.
+
+```ts
+console.log(new BigNumber('9007199254740993').toString());
+```
+
+```text
+9007199254740993
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

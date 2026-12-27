@@ -10,6 +10,18 @@ Rydberg constant in inverse metres, setting the wavenumber scale for hydrogen-li
 import { rydberg } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Express this quantity using SI base units.
+
+```ts
+console.log(rydberg.toSI().toString());
+```
+
+```text
+1.097373156816e+7 m^-1
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

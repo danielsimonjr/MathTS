@@ -16,6 +16,14 @@ import { lcm } from '@danielsimonjr/mathts-compat';
 lcm(x, y)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(lcm(4, 6));
+```
+
 ## Registered argument types
 
 ```text

@@ -10,6 +10,16 @@ Pass this dependency bundle to create() to include meanTransform in a custom mat
 import { meanTransformDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(meanTransformDependencies);
+```
+
 ## Bundle contents
 
 [`addDependencies`](../compat-a-1/addDependencies.md), `createMeanTransform`, [`divideDependencies`](../compat-d-1/divideDependencies.md), `typedDependencies`

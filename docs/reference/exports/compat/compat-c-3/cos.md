@@ -16,6 +16,14 @@ import { cos } from '@danielsimonjr/mathts-compat';
 cos(x)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(cos(2));
+```
+
 ## Registered argument types
 
 ```text

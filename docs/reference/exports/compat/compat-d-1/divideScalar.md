@@ -29,6 +29,18 @@ divideScalar(Complex, Unit)
 divideScalar(BigNumber, Unit)
 ```
 
+## Examples
+
+Divide six by three as scalars.
+
+```ts
+console.log(divideScalar(6, 3));
+```
+
+```text
+2
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

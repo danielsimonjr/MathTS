@@ -16,6 +16,27 @@ import { AccessorNode } from '@danielsimonjr/mathts-compat';
 new AccessorNode<T extends MathNode>(object: T, index: CompatIndexNode, optionalChaining?: boolean)
 ```
 
+## Details
+
+```text
+AccessorNode: Symbols['AccessorNode']
+```
+
+## Examples
+
+Write an indexed expression for the first item of a vector.
+
+```ts
+import { SymbolNode, IndexNode, ConstantNode } from '@danielsimonjr/mathts-compat';
+
+const node = new AccessorNode(new SymbolNode('v'), new IndexNode([new ConstantNode(1)]));
+console.log(node.toString());
+```
+
+```text
+v[1]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include planckConstant in a custom ma
 import { planckConstantDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(planckConstantDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`UnitDependencies`](../compat-u-w/UnitDependencies.md), `createPlanckConstant`
 
-See the reference for [`planckConstant`](../compat-p-1/planckConstant.md).
+## See also
+
+[`planckConstant`](../compat-p-1/planckConstant.md)
 
 ## Reference
 

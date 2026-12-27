@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include tanh in a custom math instanc
 import { tanhDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use tanh in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(tanhDependencies);
+console.log(math.tanh(0.5));
+```
+
 ## Bundle contents
 
 `createTanh`, `typedDependencies`
 
-See the reference for [`tanh`](tanh.md).
+## See also
+
+[`tanh`](tanh.md)
 
 ## Reference
 

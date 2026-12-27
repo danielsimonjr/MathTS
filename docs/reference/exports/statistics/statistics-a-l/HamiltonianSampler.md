@@ -16,6 +16,52 @@ import { HamiltonianSampler } from '@danielsimonjr/mathts-statistics';
 new HamiltonianSampler(logpdf: LogDensityWithGradient, startPoint: ArrayLike<number>, options?: Omit<HmcSamplerOptions, 'useNumericalGradient'>)
 ```
 
+## Examples
+
+Locate the mode of a standard normal density using its gradient.
+
+```ts
+const sampler = new HamiltonianSampler(([x]) => [-0.5 * x * x, [-x]], [2]);
+console.log(sampler.estimateMAP().xhat[0].toFixed(3));
+```
+
+```text
+0.000
+```
+
+## Public members
+
+```text
+// Start point of the chains.
+readonly startPoint: readonly number[]
+// Step size of the leapfrog integrator.
+readonly stepSize: number
+// Number of leapfrog steps of a proposal.
+readonly numSteps: number
+// Mass of each variable.
+readonly massVector: readonly number[]
+// What a trajectory draws at random.
+readonly jitterMethod: HmcJitter
+// Number of variables.
+readonly numVariables: number
+// Log density and gradient at a point.
+logpdf(x: ArrayLike<number>): { logpdf: number; gradient: number[]; }
+// Find a maximum of the log density with the BFGS method.
+estimateMAP(options?: EstimateMapOptions): MapEstimate
+// Choose the masses and the step size. The length of a trajectory (`stepSize * numSteps`) stays the same.
+tuneSampler(options?: TuneSamplerOptions): HamiltonianSampler
+// Draw a Markov chain whose stationary distribution has the log density.
+drawSamples(options?: DrawSamplesOptions): HmcDraws
+// Summaries and convergence diagnostics of chains from `drawSamples`.
+diagnostics(chains: readonly (readonly number[])[] | readonly (readonly (readonly number[])[])[], options?: { maxLag?: number; }): ChainDiagnostics[]
+```
+
+## Other imports
+
+```ts
+import { HamiltonianSampler } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

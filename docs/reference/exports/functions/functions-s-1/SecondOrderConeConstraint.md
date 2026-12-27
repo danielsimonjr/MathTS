@@ -16,6 +16,42 @@ import { SecondOrderConeConstraint } from '@danielsimonjr/mathts-functions';
 new SecondOrderConeConstraint(A: ProgramMatrix, b: ProgramVector, d: ProgramVector, gamma: number)
 ```
 
+## Examples
+
+Measure how far a point lies outside a disk of radius two.
+
+```ts
+const disk = new SecondOrderConeConstraint(
+  [
+    [1, 0],
+    [0, 1],
+  ],
+  [0, 0],
+  [0, 0],
+  -2
+);
+console.log(disk.violation([3, 4]));
+```
+
+```text
+3
+```
+
+## Public members
+
+```text
+// Matrix inside the norm.
+readonly A: number[][]
+// Vector inside the norm.
+readonly b: number[]
+// Linear bound on the norm.
+readonly d: number[]
+// Constant of the bound; the constraint is `‖A x - b‖ ≤ dᵀx - gamma`.
+readonly gamma: number
+// Value `‖A x - b‖ - (dᵀx - gamma)`; positive when `x` violates the constraint.
+violation(x: readonly number[]): number
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

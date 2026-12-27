@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include BlockNode in a custom math in
 import { BlockNodeDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(BlockNodeDependencies);
+```
+
 ## Bundle contents
 
 [`NodeDependencies`](../compat-n-1/NodeDependencies.md), [`ResultSetDependencies`](../compat-r-1/ResultSetDependencies.md), `createBlockNode`
 
-See the reference for [`BlockNode`](BlockNode.md).
+## See also
+
+[`BlockNode`](BlockNode.md)
 
 ## Reference
 

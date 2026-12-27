@@ -17,6 +17,14 @@ prod(a, b, c, ...)
 prod(A)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(prod(2, 3, 4));
+```
+
 ## Registered argument types
 
 ```text

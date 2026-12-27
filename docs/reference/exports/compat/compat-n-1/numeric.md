@@ -16,6 +16,14 @@ import { numeric } from '@danielsimonjr/mathts-compat';
 numeric(x)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(numeric('4'));
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

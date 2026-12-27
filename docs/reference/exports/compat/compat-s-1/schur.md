@@ -16,6 +16,19 @@ import { schur } from '@danielsimonjr/mathts-compat';
 schur(A)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(
+  schur([
+    [1, 0],
+    [-4, 3],
+  ])
+);
+```
+
 ## Registered argument types
 
 ```text

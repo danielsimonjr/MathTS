@@ -16,6 +16,55 @@ import { HnswSearcher } from '@danielsimonjr/mathts-statistics';
 new HnswSearcher(X: readonly (readonly number[])[], opts?: HnswSearcherOptions)
 ```
 
+## Examples
+
+Locate the sample nearest to the query point.
+
+```ts
+const searcher = new HnswSearcher([
+  [0, 0],
+  [2, 0],
+  [5, 0],
+]);
+const nearest = searcher.knnsearch([[2.1, 0]], { k: 1 });
+console.log(nearest.idx[0][0], nearest.dist[0][0].toFixed(1));
+```
+
+```text
+1 0.1
+```
+
+## Public members
+
+```text
+// Stored reference observation matrix (`n × d`).
+readonly X: number[][]
+// Distance metric used to build and query the HNSW graph.
+readonly distance: DistanceMetric
+// Number of indexed observations (`n`).
+readonly numObservations: number
+// Feature dimensionality (`d`).
+readonly numDimensions: number
+// Maximum links per node on layers `>= 1` (`M`).
+readonly maxNumLinksPerNode: number
+// Construction beam width (`efConstruction`).
+readonly efConstruction: number
+// Default query beam width (`efSearch`).
+readonly efSearch: number
+// Highest layer index in the constructed hierarchy.
+readonly maxLevel: number
+// Finds the approximate `k` nearest neighbors in `X` for each query row in `Y`.
+knnsearch(Y: readonly (readonly number[])[], opts?: HnswKnnSearchOptions): NeighborSearchResult
+// Finds approximate reference points within distance `r` (`<= r`) of each query row in `Y`.
+rangesearch(Y: readonly (readonly number[])[], r: number, opts?: HnswRangeSearchOptions): NeighborSearchResult
+```
+
+## Other imports
+
+```ts
+import { HnswSearcher } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

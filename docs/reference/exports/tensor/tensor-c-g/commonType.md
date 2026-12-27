@@ -16,6 +16,18 @@ import { commonType } from '@danielsimonjr/mathts-tensor';
 commonType(...inputs: ReadonlyArray<Tensor | TensorDtypeInput | TensorTypedArray>): TensorDtype
 ```
 
+## Examples
+
+Find the working precision of two floating-point inputs.
+
+```ts
+console.log(commonType('float32', 'float64'));
+```
+
+```text
+float64
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include zpk2tf in a custom math insta
 import { zpk2tfDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use zpk2tf in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(zpk2tfDependencies);
+console.log(math.zpk2tf([1, 2], [-1, -2], 1));
+```
+
 ## Bundle contents
 
 [`ComplexDependencies`](../compat-c-1/ComplexDependencies.md), [`addDependencies`](../compat-a-1/addDependencies.md), `createZpk2tf`, [`multiplyDependencies`](../compat-m-2/multiplyDependencies.md), [`numberDependencies`](../compat-n-1/numberDependencies.md), `typedDependencies`
 
-See the reference for [`zpk2tf`](zpk2tf.md).
+## See also
+
+[`zpk2tf`](zpk2tf.md)
 
 ## Reference
 

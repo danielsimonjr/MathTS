@@ -16,6 +16,27 @@ import { ConditionalNode } from '@danielsimonjr/mathts-expression';
 new ConditionalNode(condition: MathNode, trueExpr: MathNode, falseExpr: MathNode)
 ```
 
+## Details
+
+```text
+ConditionalNode: ReturnType<typeof createConditionalNode>
+```
+
+## Examples
+
+Build a conditional expression for a numeric flag.
+
+```ts
+import { SymbolNode, ConstantNode } from '@danielsimonjr/mathts-expression';
+
+const node = new ConditionalNode(new SymbolNode('ready'), new ConstantNode(1), new ConstantNode(0));
+console.log(node.toString());
+```
+
+```text
+ready ? 1 : 0
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

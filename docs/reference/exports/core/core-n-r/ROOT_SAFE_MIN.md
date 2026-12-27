@@ -16,6 +16,18 @@ import { ROOT_SAFE_MIN } from '@danielsimonjr/mathts-core';
 ROOT_SAFE_MIN  // 3.8725919148493183e-121
 ```
 
+## Examples
+
+Check whether squaring this threshold produces a nonzero result.
+
+```ts
+console.log(ROOT_SAFE_MIN ** 2 > 0);
+```
+
+```text
+true
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

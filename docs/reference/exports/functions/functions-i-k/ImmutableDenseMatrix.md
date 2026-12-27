@@ -16,6 +16,18 @@ import { ImmutableDenseMatrix } from '@danielsimonjr/mathts-functions';
 new ImmutableDenseMatrix(data?, datatype?)
 ```
 
+## Examples
+
+Check whether a matrix uses immutable storage.
+
+```ts
+console.log(new ImmutableDenseMatrix([[2, 3]]).isImmutableDenseMatrix);
+```
+
+```text
+true
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

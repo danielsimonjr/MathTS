@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include isBounded in a custom math in
 import { isBoundedDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(isBoundedDependencies);
+```
+
 ## Bundle contents
 
 `createIsBounded`, `typedDependencies`
 
-See the reference for [`isBounded`](isBounded.md).
+## See also
+
+[`isBounded`](isBounded.md)
 
 ## Reference
 

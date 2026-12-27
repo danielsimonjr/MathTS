@@ -10,6 +10,24 @@ Ordered names of the built-in scalar operations that accept three arguments.
 import { SCALAR_NARY_OPERATOR_NAMES } from '@danielsimonjr/mathts-expression';
 ```
 
+## Details
+
+```text
+SCALAR_NARY_OPERATOR_NAMES: readonly ScalarNaryOperatorName[]
+```
+
+## Examples
+
+Check for a three-argument clamp operation.
+
+```ts
+console.log(SCALAR_NARY_OPERATOR_NAMES.includes('clamp'));
+```
+
+```text
+true
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

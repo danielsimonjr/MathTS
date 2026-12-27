@@ -16,6 +16,19 @@ import { resolve } from '@danielsimonjr/mathts-compat';
 resolve(node, scope)
 ```
 
+## Examples
+
+Replace the known symbol while keeping the other variable.
+
+```ts
+import { parse } from '@danielsimonjr/mathts-compat';
+console.log(String(resolve(parse('a + b'), new Map([['a', 4]]))));
+```
+
+```text
+4 + b
+```
+
 ## Registered argument types
 
 ```text

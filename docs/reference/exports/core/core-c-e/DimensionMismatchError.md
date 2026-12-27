@@ -16,6 +16,35 @@ import { DimensionMismatchError } from '@danielsimonjr/mathts-core';
 new DimensionMismatchError(message: string)
 ```
 
+## Examples
+
+Read the error code so a caller can handle this condition independently of the message.
+
+```ts
+const error = new DimensionMismatchError('Cannot add lengths to times.');
+console.log(error.code);
+```
+
+```text
+UNIT_DIMENSION_MISMATCH
+```
+
+## Public members
+
+```text
+readonly name = "DimensionMismatchError"
+// The machine-readable code: `UNIT_DIMENSION_MISMATCH`.
+get code(): ErrorCode
+// Brand of the MathTS error framework.
+get isMathError(): true
+```
+
+## Other imports
+
+```ts
+import { DimensionMismatchError } from '@danielsimonjr/mathts-units';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

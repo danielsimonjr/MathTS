@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include not in a custom math instance
 import { notDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(notDependencies);
+```
+
 ## Bundle contents
 
 `createNot`, `typedDependencies`
 
-See the reference for [`not`](not.md).
+## See also
+
+[`not`](not.md)
 
 ## Reference
 

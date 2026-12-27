@@ -16,6 +16,18 @@ import { tensorSymbol } from '@danielsimonjr/mathts-tensor';
 tensorSymbol(name: string, dims: ReadonlyArray<number>, symmetry?: TensorSymmetrySpec): TensorSymbolExpr
 ```
 
+## Examples
+
+Record the shape of a symbolic linear map.
+
+```ts
+console.log(tensorSymbol('A', [2, 3]).dims.join(' × '));
+```
+
+```text
+2 × 3
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

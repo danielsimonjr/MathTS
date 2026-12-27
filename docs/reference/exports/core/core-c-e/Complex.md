@@ -16,6 +16,164 @@ import { Complex } from '@danielsimonjr/mathts-core';
 new Complex(re: number, im?: number)
 ```
 
+## Examples
+
+Find the magnitude of 3 + 4i.
+
+```ts
+console.log(new Complex(3, 4).abs());
+```
+
+```text
+5
+```
+
+## Public members
+
+```text
+// Additive identity.
+static readonly ZERO: Complex
+// Multiplicative identity.
+static readonly ONE: Complex
+// Imaginary unit.
+static readonly I: Complex
+// Circle constant on the real axis.
+static readonly PI: Complex
+// Natural exponential base on the real axis.
+static readonly E: Complex
+// Positive infinity in both components.
+static readonly INFINITY: Complex
+// An indeterminate value in both components.
+static readonly NAN: Complex
+// Conventional decimal tolerance for complex values.
+static readonly EPSILON = 1e-15
+readonly type = "Complex"
+readonly re: number
+readonly im: number
+// Create a Complex from polar form (r, θ)
+static fromPolar(r: number, theta: number): Complex
+// Create a Complex from a real number
+static fromNumber(n: number): Complex
+// Create a Complex from a JSON object
+static fromJSON(json: { re: number; im: number; }): Complex
+// Parse a complex number from a string, with the grammar of the mathjs string parser.
+static parse(str: string): Complex
+// Compare two complex numbers lexicographically (re first, then im)
+static compare(a: Complex, b: Complex): number
+valueOf(): number
+toString(): string
+toJSON(): JsonTagged<'Complex', { re: number; im: number; }>
+// Components in rectangular coordinates.
+toVector(): [ number, number ]
+// Return polar coordinates.
+toPolar(): { r: number; phi: number; }
+// Format with options (precision, notation, etc.)
+format(options?: FormatOptions | number | ((value: number) => string)): string
+// Complex conjugate (a + bi → a - bi)
+conjugate(): Complex
+// Magnitude (absolute value) |z| = √(re² + im²)
+abs(): number
+// Phase angle (argument) in radians, range (-π, π]
+arg(): number
+// Squared magnitude |z|² = re² + im² More efficient than abs() when you don't need the square root
+abs2(): number
+// Addition: (a + bi) + (c + di) = (a + c) + (b + d)i
+add(other: Scalar): Complex
+// Subtraction: (a + bi) - (c + di) = (a - c) + (b - d)i
+subtract(other: Scalar): Complex
+// Multiplication: (a + bi)(c + di) = (ac - bd) + (ad + bc)i
+multiply(other: Scalar): Complex
+divide(other: Scalar): Complex
+sub(other: Scalar): Complex
+mul(other: Scalar): Complex
+div(other: Scalar): Complex
+neg(): Complex
+// Negation: -(a + bi) = -a - bi
+negate(): Complex
+inverse(): Complex
+sqrt(): Complex
+// n-th root (returns principal root)
+nthRoot(n: number): Complex
+// All n-th roots
+nthRoots(n: number): Complex[]
+// Exponential: e^(a+bi) = e^a · (cos(b) + i·sin(b))
+exp(): Complex
+// Exponential minus one, retaining precision near zero.
+expm1(): Complex
+log(): Complex
+// Logarithm base 10: `ln(z)/ln 10`, by parts.
+log10(): Complex
+// Logarithm base 2: `ln(z)/ln 2`, by parts.
+log2(): Complex
+// Power `z^w`, the algorithm of complex.js 2.4.3 (the library of mathjs), so the result equals mathjs bit for bit. `w` is a number or a Complex; both take the same body.
+pow(n: number | Complex): Complex
+// The principal cube root, `cbrt(|z|) · e^(i·arg(z)/3)`, as mathjs `cbrt` of a Complex.
+cbrt(): Complex
+// The three cube roots, principal first, then the principal root turned by +2π/3 and by −2π/3, as mathjs `cbrt(z, true)`.
+cbrtRoots(): [ Complex, Complex, Complex ]
+// Sine: sin(z) = −i·sinh(iz) = sin a·cosh b + i·cos a·sinh b, without spurious overflow for |b| > 709 or `∞·0` for an exact zero part (see `complexSinhParts`).
+sin(): Complex
+// Cosine: cos(z) = cosh(iz) = cos a·cosh b − i·sin a·sinh b (see `complexCoshParts`).
+cos(): Complex
+// Secant: sec(z) = 1/cos(z) = sech(iz). For |Im z| > 20 it is `2e^(−|b|)·e^(±ia)`, which stays finite where `cos` overflows (see `complexSechParts`).
+sec(): Complex
+// Cosecant: csc(z) = 1/sin(z) = i·csch(iz) (see `complexCschParts`).
+csc(): Complex
+// Hyperbolic sine: sinh(a + bi) = sinh a·cos b + i·cosh a·sin b (see `complexSinhParts`).
+sinh(): Complex
+// Hyperbolic cosine: cosh(a + bi) = cosh a·cos b + i·sinh a·sin b (see `complexCoshParts`).
+cosh(): Complex
+// Hyperbolic secant: sech(z) = 1/cosh(z) (see `complexSechParts`).
+sech(): Complex
+// Hyperbolic cosecant: csch(z) = 1/sinh(z) (see `complexCschParts`).
+csch(): Complex
+asin(): Complex
+acos(): Complex
+atan(): Complex
+acot(): Complex
+// Arc secant: asec(z) = acos(1/z). At 0, complex.js 2.4.2 — the library of the mathjs 15.3.0 oracle — special-cases asec(0) to +i∞, which the compat instance method parity test pins.
+asec(): Complex
+// Arc cosecant: acsc(z) = asin(1/z), finite also where 1/z overflows (see `ofReciprocal`).
+acsc(): Complex
+asinh(): Complex
+// Inverse hyperbolic cosecant: acsch(z) = asinh(1/z), finite also where 1/z overflows (see `ofReciprocal`; `acsch(1e-320) = 737.52…`). `acsch(0)` is `asinh(∞ + ∞i) = ∞ + iπ/4`.
+acsch(): Complex
+// Inverse hyperbolic secant: asech(z) = acosh(1/z), finite also where 1/z overflows (see `ofReciprocal`). `asech(0)` is `acosh(∞ + ∞i) = ∞ + iπ/4`.
+asech(): Complex
+acoth(): Complex
+acosh(): Complex
+atanh(): Complex
+// Check equality within tolerance
+equals(other: Complex, epsilon?: number): boolean
+// Check if this is a real number (im ≈ 0)
+isReal(epsilon?: number): boolean
+// Check if this is purely imaginary (re ≈ 0, im ≠ 0)
+isImaginary(epsilon?: number): boolean
+// Check if this is zero
+isZero(epsilon?: number): boolean
+// Check if this is NaN
+isNaN(): boolean
+isFinite(): boolean
+// Check if this is infinite
+isInfinite(): boolean
+// Clone this complex number
+clone(): Complex
+// Round real and imaginary parts to specified decimals
+round(decimals?: number): Complex
+// Floor real and imaginary parts, or — with `decimals` — floor to `decimals` decimal places (mathjs `floor(Complex, n)` scales by `10^n`, fractional digits included).
+floor(decimals?: number): Complex
+// Ceil real and imaginary parts, or — with `decimals` — ceil to `decimals` decimal places (mathjs `ceil(Complex, n)` scales by `10^n`, fractional digits included).
+ceil(decimals?: number): Complex
+// Sign function: z / |z| (unit complex number in same direction)
+sign(): Complex
+```
+
+## Other imports
+
+```ts
+import { Complex } from '@danielsimonjr/mathts-numbers';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

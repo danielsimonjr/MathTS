@@ -16,6 +16,37 @@ import { NdBSpline } from '@danielsimonjr/mathts-functions';
 new NdBSpline(t: readonly SplineVectorInput[], c: GridNDArray, k: number | readonly number[], extrapolate = true)
 ```
 
+## Examples
+
+Evaluate a degree-one basis on a single interval.
+
+```ts
+console.log(new NdBSpline([[0, 0, 1, 1]], [2, 6], 1).evaluate([0.5]));
+```
+
+```text
+4
+```
+
+## Public members
+
+```text
+// Knot vectors, one per dimension.
+readonly t: readonly number[][]
+// Degrees, one per dimension.
+readonly k: readonly number[]
+// Default for the evaluation outside the base box.
+readonly extrapolate: boolean
+// Coefficients as nested arrays.
+get c(): GridNDArray
+// Values or partial derivatives.
+evaluate(xi: SplineVectorInput | readonly (readonly number[])[], options?: NdEvaluateOptions): GridNDArray
+// Partial derivative as a new spline.
+derivative(nu: readonly number[]): NdBSpline
+// Matrix of the basis functions at given points (SciPy `NdBSpline.design_matrix`, which returns the same matrix in sparse form).
+static designMatrix(xvals: readonly (readonly number[])[], t: readonly SplineVectorInput[], k: number | readonly number[], extrapolate?: boolean): number[][]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

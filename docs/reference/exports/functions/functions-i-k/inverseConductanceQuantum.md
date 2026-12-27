@@ -10,6 +10,20 @@ Reciprocal of the conductance quantum in ohms, equal to half the von Klitzing co
 import { inverseConductanceQuantum } from '@danielsimonjr/mathts-functions';
 ```
 
+## Details
+
+```text
+inverseConductanceQuantum: CoreUnit
+```
+
+## Examples
+
+Express the quantity in SI base units.
+
+```ts
+console.log(inverseConductanceQuantum.toSI().toString());
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

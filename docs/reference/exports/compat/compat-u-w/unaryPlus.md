@@ -16,6 +16,18 @@ import { unaryPlus } from '@danielsimonjr/mathts-compat';
 unaryPlus(x)
 ```
 
+## Examples
+
+Preserve the sign of a negative number.
+
+```ts
+console.log(unaryPlus(-3));
+```
+
+```text
+-3
+```
+
 ## Registered argument types
 
 ```text

@@ -16,6 +16,18 @@ import { Help } from '@danielsimonjr/mathts-compat';
 new Help(doc: unknown)
 ```
 
+## Examples
+
+Create a short help entry and read its name.
+
+```ts
+console.log(new Help({ name: 'twice', description: 'Double a number.' }).toJSON().name);
+```
+
+```text
+twice
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

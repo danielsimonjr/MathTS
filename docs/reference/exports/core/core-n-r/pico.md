@@ -16,6 +16,28 @@ import { pico } from '@danielsimonjr/mathts-core';
 pico  // 1e-12
 ```
 
+## Examples
+
+Convert three picometres to metres.
+
+```ts
+console.log((3 * pico).toExponential(1));
+```
+
+```text
+3.0e-12
+```
+
+## Other imports
+
+```ts
+import { pico } from '@danielsimonjr/mathts-functions';
+```
+
+```ts
+import { pico } from '@danielsimonjr/mathts-units';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

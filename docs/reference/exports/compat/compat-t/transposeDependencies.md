@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include transpose in a custom math in
 import { transposeDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(transposeDependencies);
+```
+
 ## Bundle contents
 
 `createTranspose`, [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), `typedDependencies`
 
-See the reference for [`transpose`](transpose.md).
+## See also
+
+[`transpose`](transpose.md)
 
 ## Reference
 

@@ -17,6 +17,24 @@ cumtrapz(any)
 cumtrapz(any, any)
 ```
 
+## Examples
+
+Integrate a line sampled at unit intervals.
+
+```ts
+console.log(cumtrapz([0, 2, 4, 6]).join(', '));
+```
+
+```text
+0, 1, 4, 9
+```
+
+## Other imports
+
+```ts
+import { cumtrapz } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

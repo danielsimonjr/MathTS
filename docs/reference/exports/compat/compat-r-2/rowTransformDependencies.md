@@ -10,6 +10,16 @@ Pass this dependency bundle to create() to include rowTransform in a custom math
 import { rowTransformDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(rowTransformDependencies);
+```
+
 ## Bundle contents
 
 [`IndexDependencies`](../compat-i-1/IndexDependencies.md), `createRowTransform`, [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`rangeDependencies`](../compat-r-1/rangeDependencies-2.md), `typedDependencies`

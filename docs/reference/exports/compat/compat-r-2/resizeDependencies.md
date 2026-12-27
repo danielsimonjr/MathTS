@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include resize in a custom math insta
 import { resizeDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use resize in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(resizeDependencies);
+console.log(math.resize([1, 2, 3, 4, 5], [3]));
+```
+
 ## Bundle contents
 
 `createResize`, [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md)
 
-See the reference for [`resize`](resize.md).
+## See also
+
+[`resize`](resize.md)
 
 ## Reference
 

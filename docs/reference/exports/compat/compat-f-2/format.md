@@ -17,6 +17,14 @@ format(value)
 format(value, precision)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(format(2.3));
+```
+
 ## Registered argument types
 
 ```text

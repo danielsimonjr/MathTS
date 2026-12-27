@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include Spa in a custom math instance
 import { SpaDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(SpaDependencies);
+```
+
 ## Bundle contents
 
-[`FibonacciHeapDependencies`](../compat-f-1/FibonacciHeapDependencies.md), [`addScalarDependencies`](../compat-a-1/addScalarDependencies.md), `createSpaClass`, [`isZeroDependencies`](../compat-i-4/isZeroDependencies.md)
+[`FibonacciHeapDependencies`](../compat-f-1/FibonacciHeapDependencies.md), [`addScalarDependencies`](../compat-a-1/addScalarDependencies.md), `createSpaClass`, [`isZeroDependencies`](../compat-i-3/isZeroDependencies.md)
 
-See the reference for [`Spa`](Spa.md).
+## See also
+
+[`Spa`](Spa.md)
 
 ## Reference
 

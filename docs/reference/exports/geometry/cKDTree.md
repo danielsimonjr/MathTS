@@ -16,6 +16,29 @@ import { cKDTree } from '@danielsimonjr/mathts-geometry';
 new cKDTree(dataInput: NativeMatrixInput<number[][]>, leafsize?: number)
 ```
 
+## Examples
+
+Count the points within one unit of the origin.
+
+```ts
+const tree = new cKDTree([
+  [0, 0],
+  [0.5, 0],
+  [3, 1],
+]);
+console.log(tree.query_ball_point([0, 0], 1).length);
+```
+
+```text
+2
+```
+
+## Other imports
+
+```ts
+import { cKDTree } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

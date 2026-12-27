@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include diag in a custom math instanc
 import { diagDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(diagDependencies);
+```
+
 ## Bundle contents
 
 [`DenseMatrixDependencies`](DenseMatrixDependencies.md), [`SparseMatrixDependencies`](../compat-s-1/SparseMatrixDependencies.md), `createDiag`, [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), `typedDependencies`
 
-See the reference for [`diag`](diag.md).
+## See also
+
+[`diag`](diag.md)
 
 ## Reference
 

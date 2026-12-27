@@ -16,6 +16,14 @@ import { cross } from '@danielsimonjr/mathts-compat';
 cross(A, B)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(cross([1, 1, 0], [0, 1, 1]));
+```
+
 ## Registered argument types
 
 ```text

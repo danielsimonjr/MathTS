@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include evaluate in a custom math ins
 import { evaluateDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use evaluate in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(evaluateDependencies);
+console.log(math.evaluate('2 + 3'));
+```
+
 ## Bundle contents
 
 `createEvaluate`, [`parseDependencies`](../compat-p-1/parseDependencies.md), `typedDependencies`
 
-See the reference for [`evaluate`](evaluate.md).
+## See also
+
+[`evaluate`](evaluate.md)
 
 ## Reference
 

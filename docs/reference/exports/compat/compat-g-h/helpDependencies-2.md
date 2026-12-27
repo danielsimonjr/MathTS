@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include help in a custom math instanc
 import { helpDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use help in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(helpDependencies);
+console.log(math.help('complex'));
+```
+
 ## Bundle contents
 
 [`HelpDependencies`](HelpDependencies.md), `createHelp`, `typedDependencies`
 
-See the reference for [`help`](help-2.md).
+## See also
+
+[`help`](help-2.md)
 
 ## Reference
 

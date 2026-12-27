@@ -16,6 +16,18 @@ import { parserWithOptions } from '@danielsimonjr/mathts-compat';
 parserWithOptions(options: CompatEvaluateOptions): CompatParser
 ```
 
+## Examples
+
+Evaluate a product with a parser in safe mode.
+
+```ts
+console.log(parserWithOptions({ safe: true }).evaluate('3 * 7'));
+```
+
+```text
+21
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

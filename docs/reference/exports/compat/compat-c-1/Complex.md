@@ -16,6 +16,18 @@ import { Complex } from '@danielsimonjr/mathts-compat';
 Complex(value?: unknown, imaginary?: number): CompatComplexValue
 ```
 
+## Examples
+
+Find the magnitude of 3 + 4i.
+
+```ts
+console.log(new Complex(3, 4).abs());
+```
+
+```text
+5
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -10,6 +10,24 @@ High-precision decimal strings for π and the natural logarithm of 2, used to ev
 import { NAMED_IRRATIONALS } from '@danielsimonjr/mathts-core';
 ```
 
+## Examples
+
+Read the first ten decimal digits of π without rounding.
+
+```ts
+console.log(NAMED_IRRATIONALS.pi.slice(0, 12));
+```
+
+```text
+3.1415926535
+```
+
+## Other imports
+
+```ts
+import { NAMED_IRRATIONALS } from '@danielsimonjr/mathts-units';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

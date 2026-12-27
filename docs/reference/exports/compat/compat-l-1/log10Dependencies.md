@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include log10 in a custom math instan
 import { log10Dependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use log10 in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(log10Dependencies);
+console.log(math.log10(0.00001));
+```
+
 ## Bundle contents
 
 [`ComplexDependencies`](../compat-c-1/ComplexDependencies.md), `createLog10`, `typedDependencies`
 
-See the reference for [`log10`](log10.md).
+## See also
+
+[`log10`](log10.md)
 
 ## Reference
 

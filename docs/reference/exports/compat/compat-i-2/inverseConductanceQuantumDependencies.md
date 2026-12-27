@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include inverseConductanceQuantum in 
 import { inverseConductanceQuantumDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(inverseConductanceQuantumDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`UnitDependencies`](../compat-u-w/UnitDependencies.md), `createInverseConductanceQuantum`
 
-See the reference for [`inverseConductanceQuantum`](inverseConductanceQuantum.md).
+## See also
+
+[`inverseConductanceQuantum`](../compat-i-1/inverseConductanceQuantum.md)
 
 ## Reference
 

@@ -16,6 +16,36 @@ import { KroghInterpolator } from '@danielsimonjr/mathts-functions';
 new KroghInterpolator(xi: SplineVectorInput, yi: NodeValues)
 ```
 
+## Examples
+
+Interpolate a line halfway between two sample points.
+
+```ts
+console.log(
+  Number(
+    new KroghInterpolator([0, 1, 2, 3, 4, 5, 6, 7], [1, 3, 5, 7, 9, 11, 13, 15]).evaluate(1.5)
+  ).toFixed(2)
+);
+```
+
+```text
+4.00
+```
+
+## Public members
+
+```text
+// Nodes.
+readonly xi: readonly number[]
+// Values at one or more points.
+evaluate(x: number): number | number[]
+evaluate(x: SplineVectorInput): number[] | number[][]
+// One derivative at one or more points.
+derivative(x: number | SplineVectorInput, der?: number): number | number[] | number[][]
+// All derivatives of the orders `0 .. der - 1` at one or more points.
+derivatives(x: number | SplineVectorInput, der?: number): (number | number[] | number[][])[]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

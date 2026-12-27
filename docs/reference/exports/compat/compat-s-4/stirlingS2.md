@@ -16,6 +16,14 @@ import { stirlingS2 } from '@danielsimonjr/mathts-compat';
 stirlingS2(n, k)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(stirlingS2(5, 3));
+```
+
 ## Registered argument types
 
 ```text

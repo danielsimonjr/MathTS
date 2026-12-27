@@ -16,6 +16,28 @@ import { BlockNode } from '@danielsimonjr/mathts-compat';
 new BlockNode<T extends MathNode>(blocks: { node: T; visible?: boolean; }[])
 ```
 
+## Details
+
+```text
+BlockNode: Symbols['BlockNode']
+```
+
+## Examples
+
+Represent two consecutive expressions in a block.
+
+```ts
+import { ConstantNode } from '@danielsimonjr/mathts-compat';
+
+const node = new BlockNode([1, 2].map((n) => ({ node: new ConstantNode(n) })));
+console.log(node.toString());
+```
+
+```text
+1
+2
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

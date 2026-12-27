@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include cross in a custom math instan
 import { crossDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use cross in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(crossDependencies);
+console.log(math.cross([1, 1, 0], [0, 1, 1]));
+```
+
 ## Bundle contents
 
 `createCross`, [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`multiplyDependencies`](../compat-m-2/multiplyDependencies.md), [`subtractDependencies`](../compat-s-4/subtractDependencies.md), `typedDependencies`
 
-See the reference for [`cross`](cross.md).
+## See also
+
+[`cross`](cross.md)
 
 ## Reference
 

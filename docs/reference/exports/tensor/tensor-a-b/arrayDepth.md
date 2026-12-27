@@ -16,6 +16,23 @@ import { arrayDepth } from '@danielsimonjr/mathts-tensor';
 arrayDepth(input: unknown): number
 ```
 
+## Examples
+
+Count the levels of a rectangular array.
+
+```ts
+console.log(
+  arrayDepth([
+    [1, 2],
+    [3, 4],
+  ])
+);
+```
+
+```text
+2
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include mean in a custom math instanc
 import { meanDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use mean in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(meanDependencies);
+console.log(math.mean(2, 3, 4, 1));
+```
+
 ## Bundle contents
 
 [`addDependencies`](../compat-a-1/addDependencies.md), `createMean`, [`divideDependencies`](../compat-d-1/divideDependencies.md), `typedDependencies`
 
-See the reference for [`mean`](mean.md).
+## See also
+
+[`mean`](mean.md)
 
 ## Reference
 

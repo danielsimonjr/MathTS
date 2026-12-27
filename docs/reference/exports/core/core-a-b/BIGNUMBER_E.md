@@ -10,6 +10,34 @@ Euler’s number as a BigNumber calculated to 100 decimal digits.
 import { BIGNUMBER_E } from '@danielsimonjr/mathts-core';
 ```
 
+## Details
+
+```text
+BIGNUMBER_E: BigNumber
+```
+
+## Examples
+
+Round the high-precision value to eight decimal places.
+
+```ts
+console.log(BIGNUMBER_E.toFixed(8));
+```
+
+```text
+2.71828183
+```
+
+## Other imports
+
+```ts
+import { BIGNUMBER_E } from '@danielsimonjr/mathts-compat';
+```
+
+```ts
+import { BIGNUMBER_E } from '@danielsimonjr/mathts-numbers';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

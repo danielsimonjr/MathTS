@@ -19,6 +19,14 @@ floor(unit, valuelessUnit)
 floor(unit, n, valuelessUnit)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(floor(3.2));
+```
+
 ## Registered argument types
 
 ```text

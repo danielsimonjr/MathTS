@@ -16,6 +16,27 @@ import { FunctionAssignmentNode } from '@danielsimonjr/mathts-compat';
 new FunctionAssignmentNode<T extends MathNode>(name: string, params: (string | { name: string; type: string; })[], expr: T)
 ```
 
+## Details
+
+```text
+FunctionAssignmentNode: Symbols['FunctionAssignmentNode']
+```
+
+## Examples
+
+Construct the identity function as an expression.
+
+```ts
+import { SymbolNode } from '@danielsimonjr/mathts-compat';
+
+const node = new FunctionAssignmentNode('identity', ['x'], new SymbolNode('x'));
+console.log(node.toString());
+```
+
+```text
+identity(x) = x
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

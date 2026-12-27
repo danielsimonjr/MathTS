@@ -16,6 +16,20 @@ import { searchsorted } from '@danielsimonjr/mathts-tensor';
 searchsorted(t: Tensor, v: Tensor | NestedTensorValue, side?: SearchSortedSide, sorter?: ReadonlyArray<number> | Tensor): Tensor
 ```
 
+## Examples
+
+Find where 3 belongs in an ascending sequence.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+console.log(JSON.stringify(searchsorted(float64([1, 2, 4]), [3]).toArray()));
+```
+
+```text
+[2]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

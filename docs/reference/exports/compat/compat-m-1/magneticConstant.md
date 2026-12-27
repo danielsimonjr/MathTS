@@ -10,6 +10,18 @@ Magnetic permeability of vacuum in N/A².
 import { magneticConstant } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Express this quantity using SI base units.
+
+```ts
+console.log(magneticConstant.toSI().toString());
+```
+
+```text
+1.25663706212e-6 (kg m) / (s^2 A^2)
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

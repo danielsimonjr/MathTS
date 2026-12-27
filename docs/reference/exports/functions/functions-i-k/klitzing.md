@@ -10,6 +10,20 @@ Von Klitzing constant in ohms, the resistance scale of the integer quantum Hall 
 import { klitzing } from '@danielsimonjr/mathts-functions';
 ```
 
+## Details
+
+```text
+klitzing: CoreUnit
+```
+
+## Examples
+
+Express the quantity in SI base units.
+
+```ts
+console.log(klitzing.toSI().toString());
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include nthRoots in a custom math ins
 import { nthRootsDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use nthRoots in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(nthRootsDependencies);
+console.log(math.nthRoots(1));
+```
+
 ## Bundle contents
 
 [`ComplexDependencies`](../compat-c-1/ComplexDependencies.md), `createNthRoots`, [`divideScalarDependencies`](../compat-d-1/divideScalarDependencies.md), `typedDependencies`
 
-See the reference for [`nthRoots`](nthRoots.md).
+## See also
+
+[`nthRoots`](nthRoots.md)
 
 ## Reference
 

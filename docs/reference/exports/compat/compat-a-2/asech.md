@@ -16,6 +16,14 @@ import { asech } from '@danielsimonjr/mathts-compat';
 asech(x)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(asech(0.5));
+```
+
 ## Registered argument types
 
 ```text

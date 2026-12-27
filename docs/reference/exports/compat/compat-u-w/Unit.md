@@ -16,6 +16,18 @@ import { Unit } from '@danielsimonjr/mathts-compat';
 new Unit(value?: Numeric | null, valuelessUnit?: string | UnitInstance)
 ```
 
+## Examples
+
+Convert metres to centimetres.
+
+```ts
+console.log(new Unit(2, 'm').toNumeric('cm'));
+```
+
+```text
+200
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

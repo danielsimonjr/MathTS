@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include flatten in a custom math inst
 import { flattenDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(flattenDependencies);
+```
+
 ## Bundle contents
 
 `createFlatten`, `typedDependencies`
 
-See the reference for [`flatten`](flatten.md).
+## See also
+
+[`flatten`](flatten.md)
 
 ## Reference
 

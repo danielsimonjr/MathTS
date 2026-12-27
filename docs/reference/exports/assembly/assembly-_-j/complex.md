@@ -16,6 +16,21 @@ import { complex } from '@danielsimonjr/mathts-wasm';
 complex(re: number, im: number): WebAssembly reference
 ```
 
+## Examples
+
+Measure the magnitude of a complex value using the same WebAssembly instance.
+
+```ts
+import { complex_abs } from '@danielsimonjr/mathts-wasm';
+
+const z = complex(3, 4);
+console.log(complex_abs(z));
+```
+
+```text
+5
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

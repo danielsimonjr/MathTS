@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include typeOf in a custom math insta
 import { typeOfDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use typeOf in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(typeOfDependencies);
+console.log(math.typeOf(3.5));
+```
+
 ## Bundle contents
 
 `createTypeOf`, `typedDependencies`
 
-See the reference for [`typeOf`](typeOf.md).
+## See also
+
+[`typeOf`](typeOf.md)
 
 ## Reference
 

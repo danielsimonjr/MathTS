@@ -10,6 +10,20 @@ Provides shortcuts for looking up registered functions and reading or changing t
 import { math } from '@danielsimonjr/mathts-core';
 ```
 
+## Details
+
+```text
+math: { get: (name: string) => TypedFunction; register: (factory: FactoryFunction) => void; config: () => MathTSConfig; configure: (config: Partial<MathTSConfig>) => void; }
+```
+
+## Examples
+
+Read the active precision without changing it.
+
+```ts
+console.log(math.config().precision);
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include rydberg in a custom math inst
 import { rydbergDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(rydbergDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`UnitDependencies`](../compat-u-w/UnitDependencies.md), `createRydberg`
 
-See the reference for [`rydberg`](rydberg.md).
+## See also
+
+[`rydberg`](rydberg.md)
 
 ## Reference
 

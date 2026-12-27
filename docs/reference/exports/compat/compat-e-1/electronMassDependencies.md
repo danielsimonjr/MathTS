@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include electronMass in a custom math
 import { electronMassDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(electronMassDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`UnitDependencies`](../compat-u-w/UnitDependencies.md), `createElectronMass`
 
-See the reference for [`electronMass`](electronMass.md).
+## See also
+
+[`electronMass`](electronMass.md)
 
 ## Reference
 

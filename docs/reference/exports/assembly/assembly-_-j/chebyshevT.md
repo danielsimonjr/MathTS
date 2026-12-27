@@ -16,6 +16,18 @@ import { chebyshevT } from '@danielsimonjr/mathts-wasm';
 chebyshevT(n: number, x: number): number
 ```
 
+## Examples
+
+Evaluate the cubic Chebyshev polynomial at one half.
+
+```ts
+console.log(chebyshevT(3, 0.5));
+```
+
+```text
+-1
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

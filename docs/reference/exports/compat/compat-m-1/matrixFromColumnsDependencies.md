@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include matrixFromColumns in a custom
 import { matrixFromColumnsDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use matrixFromColumns in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(matrixFromColumnsDependencies);
+console.log(math.matrixFromColumns([1, 2, 3], [[4], [5], [6]]));
+```
+
 ## Bundle contents
 
 `createMatrixFromColumns`, [`flattenDependencies`](../compat-f-2/flattenDependencies.md), [`matrixDependencies`](matrixDependencies-2.md), [`sizeDependencies`](../compat-s-3/sizeDependencies.md), `typedDependencies`
 
-See the reference for [`matrixFromColumns`](matrixFromColumns.md).
+## See also
+
+[`matrixFromColumns`](matrixFromColumns.md)
 
 ## Reference
 

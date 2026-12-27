@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include ImmutableDenseMatrix in a cus
 import { ImmutableDenseMatrixDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(ImmutableDenseMatrixDependencies);
+```
+
 ## Bundle contents
 
 [`DenseMatrixDependencies`](../compat-d-1/DenseMatrixDependencies.md), `createImmutableDenseMatrixClass`, [`smallerDependencies`](../compat-s-3/smallerDependencies.md)
 
-See the reference for [`ImmutableDenseMatrix`](ImmutableDenseMatrix.md).
+## See also
+
+[`ImmutableDenseMatrix`](ImmutableDenseMatrix.md)
 
 ## Reference
 

@@ -10,6 +10,18 @@ Natural unit of electric charge in coulombs, equal to the elementary charge divi
 import { planckCharge } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Express this quantity using SI base units.
+
+```ts
+console.log(planckCharge.toSI().toString());
+```
+
+```text
+1.87554603778e-18 s A
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

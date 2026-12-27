@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include efimovFactor in a custom math
 import { efimovFactorDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(efimovFactorDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), `createEfimovFactor`
 
-See the reference for [`efimovFactor`](efimovFactor.md).
+## See also
+
+[`efimovFactor`](efimovFactor.md)
 
 ## Reference
 

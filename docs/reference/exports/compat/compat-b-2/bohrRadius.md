@@ -10,6 +10,18 @@ Atomic unit of length in metres, equal to the ground-state orbit radius in the B
 import { bohrRadius } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Express this quantity using SI base units.
+
+```ts
+console.log(bohrRadius.toSI().toString());
+```
+
+```text
+5.29177210903e-11 m
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

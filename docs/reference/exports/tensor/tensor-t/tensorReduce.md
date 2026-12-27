@@ -17,6 +17,21 @@ tensorReduce(expr: Tensor): Tensor
 tensorReduce(expr: TensorExpr): TensorExpr
 ```
 
+## Examples
+
+Multiplication by one reduces to the original symbol.
+
+```ts
+import { tensorSymbol, tensorScale } from '@danielsimonjr/mathts-tensor';
+
+const x = tensorSymbol('X', [2, 2]);
+console.log(tensorReduce(tensorScale(1, x)).kind);
+```
+
+```text
+symbol
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

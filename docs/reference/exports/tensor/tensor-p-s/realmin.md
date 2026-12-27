@@ -16,6 +16,18 @@ import { realmin } from '@danielsimonjr/mathts-tensor';
 realmin(dtype?: TensorDtypeInput | Tensor): number
 ```
 
+## Examples
+
+Compare the smallest positive normal values of two formats.
+
+```ts
+console.log(realmin('float32') > realmin('float64'));
+```
+
+```text
+true
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -16,6 +16,18 @@ import { leviCivitaTensor } from '@danielsimonjr/mathts-tensor';
 leviCivitaTensor(d: number, opts?: LeviCivitaOptions): Tensor
 ```
 
+## Examples
+
+Read the sign of the identity permutation in three dimensions.
+
+```ts
+console.log(leviCivitaTensor(3).get(0, 1, 2));
+```
+
+```text
+1
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include erf in a custom math instance
 import { erfDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use erf in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(erfDependencies);
+console.log(math.erf(0.2));
+```
+
 ## Bundle contents
 
 `createErf`, `typedDependencies`
 
-See the reference for [`erf`](erf.md).
+## See also
+
+[`erf`](erf.md)
 
 ## Reference
 

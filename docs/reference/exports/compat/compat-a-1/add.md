@@ -16,6 +16,18 @@ import { add } from '@danielsimonjr/mathts-compat';
 add(x, y)
 ```
 
+## Examples
+
+Add two vectors element by element.
+
+```ts
+console.log(JSON.stringify(add([1, 2], [3, 4])));
+```
+
+```text
+[4,6]
+```
+
 ## Registered argument types
 
 ```text

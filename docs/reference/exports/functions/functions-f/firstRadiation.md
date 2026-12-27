@@ -10,6 +10,20 @@ First radiation constant in W·m² for the wavelength form of Planck’s law for
 import { firstRadiation } from '@danielsimonjr/mathts-functions';
 ```
 
+## Details
+
+```text
+firstRadiation: CoreUnit
+```
+
+## Examples
+
+Express the quantity in SI base units.
+
+```ts
+console.log(firstRadiation.toSI().toString());
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

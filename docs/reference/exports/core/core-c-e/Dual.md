@@ -16,6 +16,54 @@ import { Dual } from '@danielsimonjr/mathts-core';
 new Dual(value: number, deriv?: number)
 ```
 
+## Examples
+
+Evaluate x² and its derivative at x = 3.
+
+```ts
+const x = new Dual(3, 1);
+const y = x.square();
+console.log(y.value, y.deriv);
+```
+
+```text
+9 6
+```
+
+## Public members
+
+```text
+// Function value (the real part).
+readonly value: number
+// First derivative (the ε coefficient).
+readonly deriv: number
+// A constant (derivative 0).
+static constant(v: number): Dual
+// A seed variable (derivative 1) — the point of differentiation.
+static variable(v: number): Dual
+add(o: Dual): Dual
+sub(o: Dual): Dual
+mul(o: Dual): Dual
+div(o: Dual): Dual
+neg(): Dual
+// Power with a constant real exponent: d(xᵏ) = k·xᵏ⁻¹·dx.
+powConst(k: number): Dual
+// General power a^b: d = a^b·(b'·ln a + b·a'/a).
+pow(o: Dual): Dual
+sin(): Dual
+cos(): Dual
+tan(): Dual
+exp(): Dual
+log(): Dual
+sqrt(): Dual
+square(): Dual
+abs(): Dual
+sinh(): Dual
+cosh(): Dual
+tanh(): Dual
+toString(): string
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

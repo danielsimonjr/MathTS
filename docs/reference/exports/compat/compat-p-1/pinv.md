@@ -16,6 +16,20 @@ import { pinv } from '@danielsimonjr/mathts-compat';
 pinv(x)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(
+  pinv([
+    [1, 0],
+    [0, 1],
+    [0, 1],
+  ])
+);
+```
+
 ## Registered argument types
 
 ```text

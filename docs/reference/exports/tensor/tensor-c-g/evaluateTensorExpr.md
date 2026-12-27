@@ -16,6 +16,28 @@ import { evaluateTensorExpr } from '@danielsimonjr/mathts-tensor';
 evaluateTensorExpr(expr: TensorExpr, bindings: Readonly<Record<string, Tensor>>): Tensor
 ```
 
+## Examples
+
+Bind X to a numerical matrix and read its bottom-right entry.
+
+```ts
+import { tensorSymbol, float64 } from '@danielsimonjr/mathts-tensor';
+
+const x = tensorSymbol('X', [2, 2]);
+console.log(
+  evaluateTensorExpr(x, {
+    X: float64([
+      [1, 2],
+      [3, 4],
+    ]),
+  }).get(1, 1)
+);
+```
+
+```text
+4
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

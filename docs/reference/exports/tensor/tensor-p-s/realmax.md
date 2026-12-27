@@ -16,6 +16,18 @@ import { realmax } from '@danielsimonjr/mathts-tensor';
 realmax(dtype?: TensorDtypeInput | Tensor): number
 ```
 
+## Examples
+
+Compare the upper limits of two floating-point formats.
+
+```ts
+console.log(realmax('float32') < realmax('float64'));
+```
+
+```text
+true
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

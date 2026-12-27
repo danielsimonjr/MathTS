@@ -16,6 +16,19 @@ import { lup } from '@danielsimonjr/mathts-compat';
 lup(m)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(
+  lup([
+    [2, 1],
+    [1, 4],
+  ])
+);
+```
+
 ## Registered argument types
 
 ```text

@@ -16,6 +16,26 @@ import { NaN_ } from '@danielsimonjr/mathts-compat';
 NaN_  // NaN
 ```
 
+## Examples
+
+Recognize a value representing an undefined numeric result.
+
+```ts
+console.log(Number.isNaN(NaN_));
+```
+
+```text
+true
+```
+
+## Aliases
+
+```ts
+import { _NaN } from '@danielsimonjr/mathts-compat';
+```
+
+The numeric not-a-number value. Use Number.isNaN to test for it.
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

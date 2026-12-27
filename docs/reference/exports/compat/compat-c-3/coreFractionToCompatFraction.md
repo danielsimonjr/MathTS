@@ -16,6 +16,20 @@ import { coreFractionToCompatFraction } from '@danielsimonjr/mathts-compat';
 coreFractionToCompatFraction(v: Fraction): CompatFractionValue
 ```
 
+## Examples
+
+Convert an exact fraction and inspect its denominator.
+
+```ts
+import { Fraction } from '@danielsimonjr/mathts-core';
+const value = coreFractionToCompatFraction(new Fraction(2, 3));
+console.log(String(value.d));
+```
+
+```text
+3
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

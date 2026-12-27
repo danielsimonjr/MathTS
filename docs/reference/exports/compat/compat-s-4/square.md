@@ -16,6 +16,14 @@ import { square } from '@danielsimonjr/mathts-compat';
 square(x)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(square(3));
+```
+
 ## Registered argument types
 
 ```text

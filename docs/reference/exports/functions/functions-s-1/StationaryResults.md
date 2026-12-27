@@ -16,6 +16,66 @@ import { StationaryResults } from '@danielsimonjr/mathts-functions';
 new StationaryResults(mesh: FEMesh, uFull: readonly number[], numEquations = 1, coeffC?: PDECoeffValue)
 ```
 
+## Examples
+
+Read back a scalar solution at the three mesh nodes.
+
+```ts
+import { FEMesh } from '@danielsimonjr/mathts-functions';
+
+const mesh = new FEMesh({
+  dimension: 2,
+  nodes: [
+    [0, 1, 0],
+    [0, 0, 1],
+  ],
+  elements: [[1], [2], [3]],
+  geometricOrder: 'linear',
+  maxElementSize: Math.SQRT2,
+  minElementSize: 1,
+  elementRegions: [1],
+});
+const solution = new StationaryResults(mesh, [10, 15, 20]);
+console.log(solution.getNodalVector().join(', '));
+```
+
+```text
+10, 15, 20
+```
+
+## Public members
+
+```text
+// Runtime kind tag.
+readonly kind: 'StationaryResults'
+// Underlying finite-element mesh.
+readonly Mesh: FEMesh
+// Number of PDE equations `N`.
+readonly NumEquations: number
+// Nodal solution values: - Scalar (`N = 1`): `number[]` of length `NumNodes`. - System (`N > 1`): `number[][]` of shape `NumNodes × N`.
+readonly NodalSolution: number[] | number[][]
+// Raw DOF-stacked solution vector of length `NumNodes * N`.
+readonly RawSolution: number[]
+// Nodal x-gradient (`∂u/∂x` for primary equation).
+readonly XGradients: number[]
+// Nodal y-gradient (`∂u/∂y` for primary equation).
+readonly YGradients: number[]
+// Nodal z-gradient (`∂u/∂z`, present in 3-D).
+readonly ZGradients?: number[]
+// Diffusion coefficient `c` retained for evaluateCGradient.
+readonly CoefficientC?: PDECoeffValue
+// Extract 1-based equation component nodal vector.
+getNodalVector(eqIdx1?: number): number[]
+// Interpolate solution at `(xq, yq, zq?)`.
+interpolateSolution(xq: number | number[], yq: number | number[], zqOrEq?: number | number[], eqIdx?: number): number | number[]
+// Alias matching MATLAB `.evaluate(...)`.
+evaluate(xq: number | number[], yq: number | number[], zqOrEq?: number | number[], eqIdx?: number): number | number[]
+// Evaluate gradient `∇u` at mesh nodes or query points.
+evaluateGradient(xq?: number | number[], yq?: number | number[], zqOrEq?: number | number[], eqIdx?: number): PDEGradientResult
+// Evaluate c-weighted flux `c ∇u` at mesh nodes or query points.
+evaluateCGradient(xq?: number | number[], yq?: number | number[], zqOrEq?: number | number[], eqIdx?: number): PDEGradientResult
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

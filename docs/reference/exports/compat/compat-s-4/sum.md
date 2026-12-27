@@ -18,6 +18,14 @@ sum(A)
 sum(A, dimension)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(sum(2, 3, 4, 1));
+```
+
 ## Registered argument types
 
 ```text

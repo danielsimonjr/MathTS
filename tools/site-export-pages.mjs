@@ -1,7 +1,9 @@
 /** Detail pages for public exports without a matching handwritten function page. */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, posix } from 'node:path';
-import { escapeHtml as esc, FUNCTION_PAGE_CSS } from './site-function-pages.mjs';
+import { escapeHtml as esc, renderExample, renderSymbolPage } from './site-symbol-page.mjs';
+import { declarationReader } from './export-symbol-details.mjs';
+import { symbolGuide } from './export-symbol-guides.mjs';
 import { simplifyType } from './function-pages/generate-function-pages.mjs';
 
 /** Only pages with this marker may be replaced by the public API generator. */
@@ -129,20 +131,34 @@ function* exportPages(data) {
     readFileSync(new URL('./function-pages/export-descriptions.json', import.meta.url), 'utf8')
   );
   const published = new Set();
+  const readDeclaration = declarationReader();
   for (const pkg of data.packages) {
     const slug = surfaceSlug(pkg);
     const specifier = pkg.surface.specifier;
     const entries = pkg.categories.flatMap((cat) => cat.names);
     const links = new Map(entries.map((n) => [n.name, n]));
     for (const entry of entries) {
-      if (!entry.detail) continue;
+      if (!entry.detail || entry.canonical) continue;
       const { name, record, detail, htmlHref } = entry;
       // Distinct source buckets must never mask a collision in the flat public URLs.
       const url = htmlHref.toLowerCase();
       if (published.has(url)) throw new Error('Duplicate export page: ' + htmlHref);
       published.add(url);
       const product = detail.keys && name.slice(0, -'Dependencies'.length);
+      const declaration = readDeclaration(entry);
+      const guide = symbolGuide(pkg, entry, links, declaration);
+      const related = (entry.relatedExports ?? []).map(
+        ({ pkg: other, entry: alias, relation }) => ({
+          name: alias.name,
+          relation,
+          statement: `import { ${alias.name} } from '${other.surface.specifier}';`,
+          description: describe(other, alias, descriptions),
+        })
+      );
       yield {
+        guide,
+        declaration,
+        related,
         pkg,
         slug,
         name,
@@ -165,128 +181,227 @@ function* exportPages(data) {
   }
 }
 
+const code = (text) => `<pre><code>${esc(text)}</code></pre>`;
+const fence = (text, language = 'text') => '```' + language + '\n' + text + '\n```';
+const isVersion = (name) => name === 'VERSION' || name === 'compatVersion';
+
+/** Both output formats use the same section order, symbols, examples and type information. */
+function sections(page, data) {
+  const {
+    name,
+    description,
+    lines,
+    guide,
+    declaration,
+    links,
+    detail,
+    product,
+    dispatch,
+    related,
+  } = page;
+  const result = [];
+  const add = (id, title, markdown, html, collapsible = false) =>
+    result.push({ id, title, markdown, html, collapsible });
+  const relative = (target) => posix.relative(posix.dirname(page.path), target);
+  const href = (target) => esc(posix.relative(posix.dirname(page.htmlHref), target));
+  const sourceBase = data.repoUrl + '/blob/' + data.ref + '/';
+  const member = (key, html) => {
+    const entry = links.get(key);
+    const label = html ? '<code>' + esc(key) + '</code>' : '`' + key + '`';
+    if (!entry || entry.htmlHref === page.htmlHref) return label;
+    if (html) return `<a href="${href(entry.htmlHref)}">${label}</a>`;
+    const target =
+      (entry.canonical?.detail ?? !!entry.detail)
+        ? exportSourcePath(entry)
+        : entry.htmlHref.replace(/\.html$/, '.md');
+    return `[${label}](<${relative(target)}>)`;
+  };
+
+  const instance = related.find((item) => item.relation === 'instance');
+  const imports = [page.statement, ...(instance ? [instance.statement] : [])].join('\n');
+  add('import', 'Import', fence(imports, 'ts'), code(imports));
+
+  // Keep the committed page stable when the package version changes.
+  if (isVersion(name)) {
+    const statement = 'console.log(' + name + ');';
+    add('usage', 'Usage', fence(statement, 'ts'), code(statement));
+  } else if (lines.length) {
+    const text = lines.join('\n');
+    const title = detail.value !== undefined ? 'Value' : 'Usage';
+    add('usage', title, fence(text), code(text), lines.length > 6);
+  }
+  if (instance) {
+    add(
+      instance.name,
+      'Shared instance',
+      '`' + instance.name + '`\n\n' + instance.description,
+      '<p><code>' + esc(instance.name) + '</code></p><p>' + esc(instance.description) + '</p>'
+    );
+  }
+  const notes = guide.details ?? [];
+  if (notes.length || declaration.type) {
+    const type = declaration.type ? name + ': ' + declaration.type : '';
+    add(
+      'details',
+      'Details',
+      [...notes, ...(type ? [fence(type)] : [])].join('\n\n'),
+      notes.map((note) => '<p>' + esc(note) + '</p>').join('\n') + (type ? code(type) : '')
+    );
+  }
+  if (guide.examples?.length) {
+    const markdown = guide.examples
+      .map(({ caption, input, output, language = 'ts' }) =>
+        [caption, fence(input, language), ...(output == null ? [] : [fence(output)])].join('\n\n')
+      )
+      .join('\n\n');
+    const html = guide.examples
+      .map(
+        ({ caption, input, output }, i) =>
+          '<p>' + esc(caption) + '</p>' + renderExample(input, output, i + 1)
+      )
+      .join('\n');
+    add('examples', 'Examples', markdown, html);
+  }
+  if (declaration.members?.length) {
+    const methods = declaration.members.map(({ signature, summary }) =>
+      summary ? '// ' + summary + '\n' + signature : signature
+    );
+    const items = declaration.members.map(
+      ({ signature, summary }) =>
+        '<li><code>' +
+        esc(signature) +
+        '</code>' +
+        (summary ? '<p>' + esc(summary).replace(/`([^`]+)`/g, '<code>$1</code>') + '</p>' : '') +
+        '</li>'
+    );
+    add(
+      'members',
+      'Public members',
+      fence(methods.join('\n')),
+      '<ul>' + items.join('\n') + '</ul>',
+      methods.length > 8
+    );
+  }
+  if (dispatch?.length) {
+    const types = dispatch.join('\n');
+    add('types', 'Registered argument types', fence(types), code(types), dispatch.length > 6);
+  }
+  if (detail.keys?.length) {
+    const members = (html) => detail.keys.map((key) => member(key, html)).join(', ');
+    add(
+      'dependencies',
+      'Bundle contents',
+      members(false),
+      '<p>' + members(true) + '</p>',
+      detail.keys.length > 10
+    );
+  }
+
+  // Re-exports can share a name with each other or the primary import. Show
+  // each separately so the reader never gets conflicting local declarations.
+  for (const relation of ['alias', 'reexport']) {
+    const alternatives = related.filter((item) => item.relation === relation);
+    if (!alternatives.length) continue;
+    const notes = new Set([description, instance?.description]);
+    const markdown = [];
+    const html = [];
+    for (const item of alternatives) {
+      markdown.push(fence(item.statement, 'ts'));
+      html.push(code(item.statement));
+      if (!notes.has(item.description)) {
+        notes.add(item.description);
+        markdown.push(item.description);
+        html.push('<p>' + esc(item.description) + '</p>');
+      }
+    }
+    add(
+      relation,
+      relation === 'alias' ? 'Aliases' : 'Other imports',
+      markdown.join('\n\n'),
+      html.join('\n')
+    );
+  }
+
+  // Aliases and shared instances may now resolve to the same canonical page.
+  const seen = new Set([page.htmlHref]);
+  const see = [product, ...(guide.see ?? [])].filter((key) => {
+    const target = links.get(key)?.htmlHref;
+    if (!target || seen.has(target)) return false;
+    seen.add(target);
+    return true;
+  });
+  if (see.length)
+    add(
+      'see-also',
+      'See also',
+      see.map((key) => member(key, false)).join(', '),
+      '<ul class="related">' +
+        see.map((key) => '<li>' + member(key, true) + '</li>').join('') +
+        '</ul>'
+    );
+
+  const guidePath = 'api/' + page.pkg.docPage;
+  const references = [
+    '- [Public API index](' + relative('api/API.md') + ')',
+    '- [`' + page.specifier + '` package guide](' + relative(guidePath) + ')',
+  ];
+  const refLinks = [
+    `<li><a href="${href('API.html')}">Public API index</a></li>`,
+    `<li><a href="${esc(sourceBase + 'docs/' + guidePath)}">${esc(page.specifier)} package guide</a></li>`,
+  ];
+  if (page.source) {
+    references.push('- Source [`' + page.source + '`](' + relative('../' + page.source) + ')');
+    refLinks.push(
+      `<li>Source <a href="${esc(sourceBase + page.source)}"><code>${esc(page.source)}</code></a></li>`
+    );
+  } else if (page.slug === 'assembly') {
+    references.push(
+      '- [WebAssembly runtime configuration](' + relative('../assembly/asconfig.json') + ')'
+    );
+    refLinks.push(
+      `<li><a href="${esc(sourceBase + 'assembly/asconfig.json')}">WebAssembly runtime configuration</a></li>`
+    );
+  }
+  refLinks.push(
+    `<li><a href="${esc(sourceBase + 'docs/' + page.path)}">Page source (Markdown)</a></li>`
+  );
+  add('reference', 'Reference', references.join('\n'), '<ul>' + refLinks.join('\n') + '</ul>');
+  return result;
+}
+
 /** Markdown sources for public exports outside the category-page generator. */
 export function* exportSources(data) {
   for (const page of exportPages(data)) {
-    const { path, name, description, statement, lines, detail, links, dispatch, product, source } =
-      page;
-    const relative = (target) => posix.relative(posix.dirname(path), target);
-    const member = (key) => {
-      const label = '`' + key + '`';
-      const entry = links.get(key);
-      if (!entry) return label;
-      const target = entry.detail
-        ? exportSourcePath(entry)
-        : entry.htmlHref.replace(/\.html$/, '.md');
-      return `[${label}](<${relative(target)}>)`;
-    };
-    const parts = [
-      '# ' + name,
-      EXPORT_PAGE_MARKER,
-      description,
-      '## Import',
-      '```ts\n' + statement + '\n```',
-    ];
-    // The committed examples should report the reader's installed package version.
-    if (name === 'VERSION' || name === 'compatVersion') {
-      parts.push('## Usage', '```ts\nconsole.log(' + name + ');\n```');
-    } else if (lines.length) {
-      parts.push(
-        detail.value !== undefined ? '## Value' : '## Usage',
-        '```text\n' + lines.join('\n') + '\n```'
-      );
-    }
-    if (dispatch?.length) {
-      parts.push('## Registered argument types', '```text\n' + dispatch.join('\n') + '\n```');
-    }
-    if (detail.keys?.length) parts.push('## Bundle contents', detail.keys.map(member).join(', '));
-    if (product) parts.push('See the reference for ' + member(product) + '.');
-    const references = [
-      '- [Public API index](' + relative('api/API.md') + ')',
-      '- [`' + page.specifier + '` package guide](' + relative('api/' + page.pkg.docPage) + ')',
-    ];
-    if (source) references.push('- Source [`' + source + '`](' + relative('../' + source) + ')');
-    else if (page.slug === 'assembly')
-      references.push(
-        '- [WebAssembly runtime configuration](' + relative('../assembly/asconfig.json') + ')'
-      );
-    parts.push('## Reference', references.join('\n'));
-    yield { path, content: parts.join('\n\n') + '\n' };
+    const parts = ['# ' + page.name, EXPORT_PAGE_MARKER, page.description];
+    for (const { title, markdown } of sections(page, data)) parts.push('## ' + title, markdown);
+    yield { path: page.path, content: parts.join('\n\n') + '\n' };
   }
 }
 
-const code = (text) => `<pre><code>${esc(text)}</code></pre>`;
-
 /** Render public helpers, aliases, constants and distinct package implementations. */
 export function renderExportPages(outDir, data, cards) {
-  const sourceBase = data.repoUrl + '/blob/' + data.ref + '/';
   let pages = 0;
   for (const page of exportPages(data)) {
-    const {
-      pkg,
-      slug,
-      name,
-      specifier,
-      htmlHref,
-      detail,
-      lines,
-      statement,
-      kind,
-      source,
-      links,
-      dispatch,
-      product,
-    } = page;
-    const dir = posix.dirname(htmlHref);
-    const relative = (target) => esc(posix.relative(dir, target));
+    const { name, specifier, htmlHref, slug, kind, lines, statement, detail, guide } = page;
+    const relative = (target) => esc(posix.relative(posix.dirname(htmlHref), target));
     const description = esc(page.description);
-    const renderMember = (key) =>
-      links.has(key)
-        ? `<a href="${relative(links.get(key).htmlHref)}"><code>${esc(key)}</code></a>`
-        : `<code>${esc(key)}</code>`;
-    const members = detail.keys?.map(renderMember).join(', ');
-    const html = `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${esc(name)} — ${esc(specifier)} — MathTS Reference</title>
-<meta name="description" content="${description}">
-<style>
-${FUNCTION_PAGE_CSS}
-.container { overflow-wrap: anywhere; }
-</style>
-</head>
-<body>
-<main class="container">
-<nav class="breadcrumb"><a href="${relative('index.html')}">MathTS Reference</a> &rsaquo; <a href="${relative('functions/' + slug + '.html')}#${esc(name)}">${esc(specifier)}</a> &rsaquo; ${esc(kind)}</nav>
-<h1>${esc(name)}</h1>
-<p>${description}</p>
-<h2 id="import">Import</h2>
-${code(statement)}
-${lines.length ? '<h2 id="usage">' + (detail.value !== undefined ? 'Value' : 'Usage') + '</h2>\n' + code(lines.join('\n')) : ''}
-${dispatch ? '<h2 id="types">Registered argument types</h2>\n' + code(dispatch.join('\n')) : ''}
-${members ? '<h2 id="dependencies">Bundle contents</h2>\n<p>' + members + '</p>' : ''}
-${product && links.has(product) ? '<p>See the reference for ' + renderMember(product) + '.</p>' : ''}
-<h2 id="reference">Reference</h2>
-<ul>
-<li><a href="${relative('API.html')}">Public API index</a></li>
-<li><a href="${esc(sourceBase + 'docs/api/' + pkg.docPage)}">${esc(specifier)} package guide</a></li>
-${source ? '<li>Source <a href="' + esc(sourceBase + source) + '"><code>' + esc(source) + '</code></a></li>' : ''}
-${!source && slug === 'assembly' ? '<li><a href="' + esc(sourceBase + 'assembly/asconfig.json') + '">WebAssembly runtime configuration</a></li>' : ''}
-<li><a href="${esc(sourceBase + 'docs/' + page.path)}">Page source (Markdown)</a></li>
-</ul>
-</main>
-</body>
-</html>
-`;
+    const usage = guide.usage ?? (isVersion(name) ? name : lines[0]) ?? name;
+    const html = renderSymbolPage({
+      name,
+      title: `${name} — ${specifier} — MathTS Reference`,
+      breadcrumb: `<a href="${relative('index.html')}">MathTS Reference</a> &rsaquo; <a href="${relative('functions/' + slug + '.html')}#${esc(name)}">${esc(specifier)}</a> &rsaquo; ${esc(kind)}`,
+      description,
+      usage,
+      sections: sections(page, data),
+    });
     const file = join(outDir, htmlHref);
     mkdirSync(dirname(file), { recursive: true });
     writeFileSync(file, html, { flag: 'wx' });
     cards.set(htmlHref, {
       description,
-      syntax: lines[0] ?? statement,
-      label: detail.value !== undefined ? 'Value' : lines.length ? 'Syntax' : 'Import',
+      syntax: guide.usage ?? lines[0] ?? statement,
+      label:
+        detail.value !== undefined ? 'Value' : lines.length || guide.usage ? 'Syntax' : 'Import',
     });
     pages++;
   }

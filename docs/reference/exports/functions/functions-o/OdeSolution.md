@@ -16,6 +16,43 @@ import { OdeSolution } from '@danielsimonjr/mathts-functions';
 new OdeSolution(ts: readonly number[], interpolants: readonly DenseOutput[], altSegment: boolean = false)
 ```
 
+## Examples
+
+Interpolate within one completed step.
+
+```ts
+import { HermiteDenseOutput } from '@danielsimonjr/mathts-functions';
+const step = new HermiteDenseOutput(0, 1, [0], [2], [2], [2]);
+console.log(new OdeSolution([0, 1], [step]).evaluate(0.25)[0]);
+```
+
+```text
+0.5
+```
+
+## Public members
+
+```text
+// Breakpoint time grid of length `nSegments + 1`.
+readonly ts: readonly number[]
+// Local DenseOutput interpolants (length `nSegments`).
+readonly interpolants: readonly DenseOutput[]
+// Number of segments.
+readonly nSegments: number
+// Minimum time covered by `ts`.
+readonly tMin: number
+// Maximum time covered by `ts`.
+readonly tMax: number
+// Whether integration runs forward (`+1`) or backward (`-1`).
+readonly ascending: boolean
+// Build an OdeSolution from discrete ODE trajectory `(ts, ys, fs)` using cubic-Hermite HermiteDenseOutput interpolants on every step.
+static fromTrajectory(ts: readonly number[], ys: readonly (readonly number[])[], fs: readonly (readonly number[])[] | ((t: number, y: number[]) => number[])): OdeSolution
+// Evaluate the continuous ODE solution at scalar time `t` or a 1-D array of times `ts`.
+evaluate(t: number): number[]
+evaluate(t: readonly number[] | Float64Array): number[][]
+evaluate(t: number | readonly number[] | Float64Array): number[] | number[][]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

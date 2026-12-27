@@ -16,6 +16,18 @@ import { or } from '@danielsimonjr/mathts-compat';
 or(x, y)
 ```
 
+## Examples
+
+Check whether at least one input is positive.
+
+```ts
+console.log(or(-2 > 0, 3 > 0));
+```
+
+```text
+true
+```
+
 ## Registered argument types
 
 ```text

@@ -10,6 +10,18 @@ Atomic unit of energy in joules, equal to twice the Rydberg energy.
 import { hartreeEnergy } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Express this quantity using SI base units.
+
+```ts
+console.log(hartreeEnergy.toSI().toString());
+```
+
+```text
+4.3597447222071e-18 (kg m^2) / s^2
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

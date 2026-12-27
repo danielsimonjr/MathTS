@@ -16,6 +16,28 @@ import { bbl } from '@danielsimonjr/mathts-core';
 bbl  // 0.15898729492799998
 ```
 
+## Examples
+
+Convert two oil barrels to cubic metres.
+
+```ts
+console.log((2 * bbl).toPrecision(6));
+```
+
+```text
+0.317975
+```
+
+## Other imports
+
+```ts
+import { bbl } from '@danielsimonjr/mathts-functions';
+```
+
+```ts
+import { bbl } from '@danielsimonjr/mathts-units';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

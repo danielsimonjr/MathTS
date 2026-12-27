@@ -19,6 +19,31 @@ apply(Matrix, number, function)
 apply(Matrix, BigNumber, function)
 ```
 
+## Examples
+
+Sum each row independently.
+
+```ts
+import { sum } from '@danielsimonjr/mathts-compat';
+
+console.log(
+  JSON.stringify(
+    apply(
+      [
+        [1, 2],
+        [3, 4],
+      ],
+      1,
+      sum
+    )
+  )
+);
+```
+
+```text
+[3,7]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -16,6 +16,18 @@ import { ResultSet } from '@danielsimonjr/mathts-compat';
 new ResultSet(entries?: unknown[])
 ```
 
+## Examples
+
+Read the visible results of a block in order.
+
+```ts
+console.log(new ResultSet([2, 4]).entries.join(', '));
+```
+
+```text
+2, 4
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

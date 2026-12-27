@@ -16,6 +16,25 @@ import { WorkbookTimeoutError } from '@danielsimonjr/mathts-workbook';
 new WorkbookTimeoutError(timeoutMs: number)
 ```
 
+## Examples
+
+Report the execution budget from a timeout error.
+
+```ts
+const error = new WorkbookTimeoutError(250);
+console.log(error.timeoutMs, 'ms');
+```
+
+```text
+250 ms
+```
+
+## Public members
+
+```text
+readonly timeoutMs: number
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

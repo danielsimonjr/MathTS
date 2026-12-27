@@ -16,6 +16,43 @@ import { PCG64DXSM } from '@danielsimonjr/mathts-statistics';
 new PCG64DXSM(seed?: SeedInput)
 ```
 
+## Examples
+
+Reproduce the first three values from a fixed seed.
+
+```ts
+const bits = new PCG64DXSM(42);
+const draws = Array.from({ length: 3 }, () => bits.nextDouble().toFixed(6));
+console.log(draws.join(', '));
+```
+
+```text
+0.668401, 0.006805, 0.657998
+```
+
+## Public members
+
+```text
+readonly name = "PCG64DXSM"
+// Evaluate DXSM on pre-step state, then step LCG with cheap multiplier.
+nextRaw64ToParts(): void
+// Advance (or rewind) the 128-bit LCG by `delta` steps in O(log |delta|) time, matching `numpy.random.PCG64DXSM.advance(delta)`.
+advance(delta: number | bigint): this
+// Return a new PCG64DXSM instance jumped ahead by `jumps` golden-ratio steps, matching `numpy.random.PCG64DXSM.jumped`.
+jumped(jumps?: number): PCG64DXSM
+// Spawn `nChildren` independent child PCG64DXSM generators.
+spawn(nChildren: number): PCG64DXSM[]
+// Snapshot of the internal 128-bit LCG state, increment, and 32-bit buffer.
+get state(): PCG64DXSMState
+set state(value: BitGeneratorState)
+```
+
+## Other imports
+
+```ts
+import { PCG64DXSM } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

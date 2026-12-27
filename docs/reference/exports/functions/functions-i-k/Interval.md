@@ -16,6 +16,50 @@ import { Interval } from '@danielsimonjr/mathts-functions';
 new Interval(lo: number, hi: number)
 ```
 
+## Examples
+
+Measure the distance between the endpoints.
+
+```ts
+console.log(new Interval(-2, 3).width());
+```
+
+```text
+5
+```
+
+## Public members
+
+```text
+// Inclusive lower endpoint.
+readonly lo: number
+// Inclusive upper endpoint.
+readonly hi: number
+// `[this.lo + b.lo, this.hi + b.hi]`, outward-rounded.
+add(b: Interval): Interval
+// `[this.lo - b.hi, this.hi - b.lo]`, outward-rounded.
+sub(b: Interval): Interval
+// Interval product: the min/max of all four endpoint products (`lo*lo, lo*hi, hi*lo, hi*hi`), outward-rounded. Correct for any combination of signs.
+mul(b: Interval): Interval
+// Interval quotient. Throws if `b` contains 0 (division would be unbounded). Otherwise the min/max of the four endpoint quotients, outward-rounded.
+div(b: Interval): Interval
+// `[-this.hi, -this.lo]`, outward-rounded.
+neg(): Interval
+// `hi - lo`.
+width(): number
+// `(lo + hi) / 2`, also when `lo + hi` overflows.
+mid(): number
+// Whether the closed interval `[lo, hi]` contains the real number `x`.
+contains(x: number): boolean
+// Square root, monotonic-increasing over `[0, +Infinity)`. Throws if the interval contains negative values (real square root is undefined there).
+sqrt(): Interval
+// Exponential, monotonic-increasing over all reals.
+exp(): Interval
+// Natural log, monotonic-increasing over `(0, +Infinity)`. Throws if the interval is not strictly positive.
+log(): Interval
+pow(n: number): Interval
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

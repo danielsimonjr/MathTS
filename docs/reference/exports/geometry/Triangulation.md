@@ -16,6 +16,80 @@ import { Triangulation } from '@danielsimonjr/mathts-geometry';
 new Triangulation(connectivityInput: NativeMatrixInput<number[][]>, pointsInput: NativeMatrixInput<number[][]>)
 ```
 
+## Examples
+
+Measure the combined area of two triangles that form a rectangle.
+
+```ts
+const points = [
+  [0, 0],
+  [2, 0],
+  [2, 1],
+  [0, 1],
+];
+const mesh = new Triangulation(
+  [
+    [0, 1, 2],
+    [0, 2, 3],
+  ],
+  points
+);
+console.log(mesh.totalMeasure());
+```
+
+```text
+2
+```
+
+## Public members
+
+```text
+// Simplex connectivity list (`m x (k + 1)` 0-based vertex indices).
+readonly connectivityList: number[][]
+// Vertex coordinates (`n x d`).
+readonly points: number[][]
+// Embedding spatial dimension `d`.
+readonly dimension: number
+// Topological simplex dimension `k` (`connectivityList[0].length - 1`).
+readonly simplexDimension: number
+// Number of simplices in the triangulation.
+get size(): number
+// Unique undirected edges `[u, v]` (`u < v`) sorted lexicographically.
+edges(): [ number, number ][]
+// Boundary facets belonging to exactly one simplex (boundary edges for 2-D triangles or open 3-D surfaces; boundary triangles for 3-D tetrahedra).
+freeBoundary(): number[][]
+// Unit normal vector per 3-D triangular face (`ids` defaults to all faces).
+faceNormal(ids?: readonly number[]): number[][]
+// Corner-angle-weighted unit normal per vertex of a 3-D triangular surface mesh.
+vertexNormal(ids?: readonly number[]): number[][]
+featureEdges(filterAngle?: number): [ number, number ][]
+// Incenter and inradius of triangles (2-D/3-D) or tetrahedra (3-D).
+incenter(ids?: readonly number[]): CentersAndRadii
+// Circumcenter and circumradius of simplices (2-D/3-D triangles or N-D simplices).
+circumcenter(ids?: readonly number[]): CentersAndRadii
+// Lists simplex indices incident to each requested vertex (default all vertices).
+vertexAttachments(vertexIds?: readonly number[]): number[][]
+// Lists simplex indices sharing each queried edge `[v1, v2]`.
+edgeAttachments(edgesInput: readonly number[] | readonly (readonly number[])[]): number[][]
+// Returns `true` if vertices `v1` and `v2` share an edge in this triangulation.
+isConnected(v1: number, v2: number): boolean
+isConnected(pairs: readonly (readonly [ number, number ])[]): boolean[]
+// Nearest triangulation vertex and Euclidean distance for each query point.
+nearestvertex(queryPoints: readonly number[] | readonly (readonly number[])[]): NearestVertexResult
+// Locates the enclosing simplex and barycentric coordinates for each query point (returns `NaN` when a query point lies outside all simplices).
+pointLocation(queryPoints: readonly number[] | readonly (readonly number[])[], tol?: number): PointLocationResult
+// Converts barycentric coordinates relative to simplex ID(s) into Cartesian coordinates.
+barycentricToCartesian(simplexIds: number | readonly number[], baryCoords: readonly number[] | readonly (readonly number[])[]): number[][]
+// Total `k`-dimensional content (area of 2-D triangles, volume of 3-D tetrahedra).
+totalMeasure(): number
+```
+
+## Other imports
+
+```ts
+import { Triangulation } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

@@ -16,6 +16,28 @@ import { ronna } from '@danielsimonjr/mathts-core';
 ronna  // 1e+27
 ```
 
+## Examples
+
+Convert three ronnametres to metres.
+
+```ts
+console.log((3 * ronna).toExponential(1));
+```
+
+```text
+3.0e+27
+```
+
+## Other imports
+
+```ts
+import { ronna } from '@danielsimonjr/mathts-functions';
+```
+
+```ts
+import { ronna } from '@danielsimonjr/mathts-units';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

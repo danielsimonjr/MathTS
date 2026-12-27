@@ -16,6 +16,18 @@ import { PolynomialDenseOutput } from '@danielsimonjr/mathts-functions';
 new PolynomialDenseOutput(tOld: number, t: number, yOld: readonly number[], qMatrix: readonly (readonly number[])[])
 ```
 
+## Examples
+
+Interpolate from 0 with a constant derivative of 2.
+
+```ts
+console.log(new PolynomialDenseOutput(0, 1, [0], [[2]]).evaluate(0.5)[0]);
+```
+
+```text
+1
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

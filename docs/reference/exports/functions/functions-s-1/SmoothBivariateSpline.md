@@ -16,6 +16,30 @@ import { SmoothBivariateSpline } from '@danielsimonjr/mathts-functions';
 new SmoothBivariateSpline(x: SplineVectorInput, y: SplineVectorInput, z: SplineVectorInput, options: SmoothBivariateSplineOptions = {})
 ```
 
+## Examples
+
+Fit the plane z = x + y to a set of samples.
+
+```ts
+const x = Array.from({ length: 25 }, (_, i) => i % 5);
+const y = x.map((_, i) => Math.floor(i / 5));
+const z = x.map((v, i) => v + y[i]);
+const fit = new SmoothBivariateSpline(x, y, z);
+console.log(fit.ev(0.5, 1.5).toFixed(2));
+```
+
+```text
+2.00
+```
+
+## Public members
+
+```text
+readonly ier: SurfaceStatus
+// Numerical rank of the system; below the number of coefficients the minimum-norm solution is used.
+readonly rank: number
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

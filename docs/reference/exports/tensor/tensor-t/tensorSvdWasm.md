@@ -16,6 +16,24 @@ import { tensorSvdWasm } from '@danielsimonjr/mathts-tensor';
 tensorSvdWasm(t: Tensor, rowAxes: ReadonlyArray<number>, opts?: TensorSvdOpts): Promise<TensorSvdResult>
 ```
 
+## Examples
+
+Await the singular values in descending order.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+const a = float64([
+  [4, 0],
+  [0, 9],
+]);
+console.log(JSON.stringify((await tensorSvdWasm(a, [0])).S.toArray()));
+```
+
+```text
+[9,4]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

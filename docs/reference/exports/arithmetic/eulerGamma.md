@@ -16,6 +16,24 @@ import { eulerGamma } from '@danielsimonjr/mathts-arithmetic';
 eulerGamma  // 0.5772156649015329
 ```
 
+## Examples
+
+Estimate the thousandth harmonic number using its first two asymptotic terms.
+
+```ts
+console.log((Math.log(1000) + eulerGamma).toFixed(5));
+```
+
+```text
+7.48497
+```
+
+## Other imports
+
+```ts
+import { eulerGamma } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

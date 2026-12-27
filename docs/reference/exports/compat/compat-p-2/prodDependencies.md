@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include prod in a custom math instanc
 import { prodDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use prod in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(prodDependencies);
+console.log(math.prod(2, 3, 4));
+```
+
 ## Bundle contents
 
 `createProd`, [`multiplyScalarDependencies`](../compat-m-3/multiplyScalarDependencies.md), [`numericDependencies`](../compat-n-2/numericDependencies.md), `typedDependencies`
 
-See the reference for [`prod`](prod.md).
+## See also
+
+[`prod`](prod.md)
 
 ## Reference
 

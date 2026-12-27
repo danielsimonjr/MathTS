@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include lcm in a custom math instance
 import { lcmDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use lcm in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(lcmDependencies);
+console.log(math.lcm(4, 6));
+```
+
 ## Bundle contents
 
 `createLcm`, [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), `typedDependencies`
 
-See the reference for [`lcm`](lcm.md).
+## See also
+
+[`lcm`](lcm.md)
 
 ## Reference
 

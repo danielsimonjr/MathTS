@@ -16,6 +16,18 @@ import { Range } from '@danielsimonjr/mathts-compat';
 new Range(start?: number | bigint | BigNumber | null, end?: number | bigint | BigNumber | null, step?: number | bigint | BigNumber | null)
 ```
 
+## Examples
+
+Generate the odd integers below 7.
+
+```ts
+console.log(JSON.stringify(new Range(1, 7, 2).toArray()));
+```
+
+```text
+[1,3,5]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -16,6 +16,28 @@ import { deci } from '@danielsimonjr/mathts-core';
 deci  // 0.1
 ```
 
+## Examples
+
+Convert three decimetres to metres.
+
+```ts
+console.log((3 * deci).toExponential(1));
+```
+
+```text
+3.0e-1
+```
+
+## Other imports
+
+```ts
+import { deci } from '@danielsimonjr/mathts-functions';
+```
+
+```ts
+import { deci } from '@danielsimonjr/mathts-units';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

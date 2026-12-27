@@ -10,6 +10,28 @@ Default settings used to initialize a MathTS worker pool.
 import { DEFAULT_WORKER_CONFIG } from '@danielsimonjr/mathts-parallel';
 ```
 
+## Details
+
+```text
+DEFAULT_WORKER_CONFIG: WorkerPoolConfig
+```
+
+## Examples
+
+Convert the default task deadline from milliseconds to seconds.
+
+```ts
+console.log(DEFAULT_WORKER_CONFIG.taskTimeout / 1000);
+```
+
+```text
+300
+```
+
+## See also
+
+[`MathWorkerPool`](MathWorkerPool.md), [`initializePool`](initializePool.md)
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

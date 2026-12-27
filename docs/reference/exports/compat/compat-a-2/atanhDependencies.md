@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include atanh in a custom math instan
 import { atanhDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use atanh in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(atanhDependencies);
+console.log(math.atanh(0.5));
+```
+
 ## Bundle contents
 
 [`ComplexDependencies`](../compat-c-1/ComplexDependencies.md), `createAtanh`, `typedDependencies`
 
-See the reference for [`atanh`](atanh.md).
+## See also
+
+[`atanh`](atanh.md)
 
 ## Reference
 

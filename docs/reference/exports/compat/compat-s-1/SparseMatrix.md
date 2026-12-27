@@ -17,6 +17,23 @@ new SparseMatrix([[1, 0], [0, 1]])
 new SparseMatrix(rows: number, cols: number, values: Float64Array | number[], colIndices: Int32Array | number[], rowPointers: Int32Array | number[])
 ```
 
+## Examples
+
+Read the second entry of the first row.
+
+```ts
+console.log(
+  new SparseMatrix([
+    [0, 2],
+    [3, 0],
+  ]).get([0, 1])
+);
+```
+
+```text
+2
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

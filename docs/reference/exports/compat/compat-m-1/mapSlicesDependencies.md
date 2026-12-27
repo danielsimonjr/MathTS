@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include mapSlices in a custom math in
 import { mapSlicesDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(mapSlicesDependencies);
+```
+
 ## Bundle contents
 
-`createMapSlices`, [`isIntegerDependencies`](../compat-i-3/isIntegerDependencies.md), `typedDependencies`
+`createMapSlices`, [`isIntegerDependencies`](../compat-i-2/isIntegerDependencies.md), `typedDependencies`
 
-See the reference for [`mapSlices`](mapSlices.md).
+## See also
+
+[`mapSlices`](mapSlices.md)
 
 ## Reference
 

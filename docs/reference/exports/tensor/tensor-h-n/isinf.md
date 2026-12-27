@@ -19,6 +19,20 @@ isinf(x: TensorTypedArray | Uint8ClampedArray): boolean[]
 isinf(x: NestedTensorValue): NestedBooleanArray
 ```
 
+## Examples
+
+Locate infinite entries element by element.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+console.log(JSON.stringify(isinf(float64([1, Infinity])).toArray()));
+```
+
+```text
+[false,true]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

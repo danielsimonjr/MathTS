@@ -16,6 +16,18 @@ import { fineStructure } from '@danielsimonjr/mathts-functions';
 fineStructure  // 0.0072973525643
 ```
 
+## Examples
+
+Display the constant to six decimal places.
+
+```ts
+console.log(fineStructure.toFixed(6));
+```
+
+```text
+0.007297
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

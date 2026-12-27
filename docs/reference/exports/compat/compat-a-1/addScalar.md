@@ -21,6 +21,18 @@ addScalar(Fraction, Fraction)
 addScalar(Unit, Unit)
 ```
 
+## Examples
+
+Add two scalar values.
+
+```ts
+console.log(addScalar(2, 5));
+```
+
+```text
+7
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

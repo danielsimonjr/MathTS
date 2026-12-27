@@ -10,6 +10,18 @@ Molar mass constant in kilograms per mole. Multiplying it by a relative atomic m
 import { molarMass } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Express this quantity using SI base units.
+
+```ts
+console.log(molarMass.toSI().toString());
+```
+
+```text
+9.9999999965e-4 kg / mol
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

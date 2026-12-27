@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include electricConstant in a custom 
 import { electricConstantDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(electricConstantDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`UnitDependencies`](../compat-u-w/UnitDependencies.md), `createElectricConstant`
 
-See the reference for [`electricConstant`](electricConstant.md).
+## See also
+
+[`electricConstant`](electricConstant.md)
 
 ## Reference
 

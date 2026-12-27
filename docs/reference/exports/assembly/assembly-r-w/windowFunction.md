@@ -16,6 +16,19 @@ import { windowFunction } from '@danielsimonjr/mathts-wasm';
 windowFunction(n: number, windowType: number): Float64Array
 ```
 
+## Examples
+
+Generate a three-sample Hann window using window type 2.
+
+```ts
+const result = windowFunction(3, 2);
+console.log(result.join(', '));
+```
+
+```text
+0, 1, 0
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

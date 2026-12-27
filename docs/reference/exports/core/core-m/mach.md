@@ -16,6 +16,28 @@ import { mach } from '@danielsimonjr/mathts-core';
 mach  // 340.5
 ```
 
+## Examples
+
+Convert two times the standard speed of sound to metres per second.
+
+```ts
+console.log((2 * mach).toPrecision(6));
+```
+
+```text
+681.000
+```
+
+## Other imports
+
+```ts
+import { mach } from '@danielsimonjr/mathts-functions';
+```
+
+```ts
+import { mach } from '@danielsimonjr/mathts-units';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

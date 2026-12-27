@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include combinationsWithRep in a cust
 import { combinationsWithRepDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use combinationsWithRep in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(combinationsWithRepDependencies);
+console.log(math.combinationsWithRep(7, 5));
+```
+
 ## Bundle contents
 
 `createCombinationsWithRep`, `typedDependencies`
 
-See the reference for [`combinationsWithRep`](combinationsWithRep.md).
+## See also
+
+[`combinationsWithRep`](combinationsWithRep.md)
 
 ## Reference
 

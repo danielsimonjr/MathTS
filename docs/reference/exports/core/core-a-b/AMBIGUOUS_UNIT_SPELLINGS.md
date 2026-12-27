@@ -10,6 +10,24 @@ Lists possible readings and suggested alternatives for ambiguous unit names such
 import { AMBIGUOUS_UNIT_SPELLINGS } from '@danielsimonjr/mathts-core';
 ```
 
+## Details
+
+```text
+AMBIGUOUS_UNIT_SPELLINGS: Readonly<Record<string, { readonly readings: readonly string[]; readonly hint: string; }>>
+```
+
+## Examples
+
+List the possible interpretations of a ton.
+
+```ts
+console.log(AMBIGUOUS_UNIT_SPELLINGS.ton.readings.join(', '));
+```
+
+```text
+shortton, longton, t
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

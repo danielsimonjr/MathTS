@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include factorial in a custom math in
 import { factorialDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(factorialDependencies);
+```
+
 ## Bundle contents
 
 `createFactorial`, [`gammaDependencies`](../compat-g-h/gammaDependencies.md), `typedDependencies`
 
-See the reference for [`factorial`](factorial.md).
+## See also
+
+[`factorial`](factorial.md)
 
 ## Reference
 

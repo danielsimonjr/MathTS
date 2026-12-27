@@ -16,6 +16,14 @@ import { sinh } from '@danielsimonjr/mathts-compat';
 sinh(x)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(sinh(0.5));
+```
+
 ## Registered argument types
 
 ```text

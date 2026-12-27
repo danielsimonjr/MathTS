@@ -18,6 +18,14 @@ complex(re, im)
 complex(string)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(complex(2, 3));
+```
+
 ## Registered argument types
 
 ```text

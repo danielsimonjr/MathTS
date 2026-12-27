@@ -16,6 +16,30 @@ import { RelationalNode } from '@danielsimonjr/mathts-expression';
 new RelationalNode(conditionals: string[], params: MathNode[])
 ```
 
+## Details
+
+```text
+RelationalNode: ReturnType<typeof createRelationalNode>
+```
+
+## Examples
+
+Build a chained comparison with a shared middle operand.
+
+```ts
+import { SymbolNode, ConstantNode } from '@danielsimonjr/mathts-expression';
+
+const node = new RelationalNode(
+  ['smaller', 'smaller'],
+  [new ConstantNode(0), new SymbolNode('x'), new ConstantNode(1)]
+);
+console.log(node.toString());
+```
+
+```text
+0 < x < 1
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

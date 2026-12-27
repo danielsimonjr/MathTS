@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include boltzmann in a custom math in
 import { boltzmannDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(boltzmannDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`UnitDependencies`](../compat-u-w/UnitDependencies.md), `createBoltzmann`
 
-See the reference for [`boltzmann`](boltzmann.md).
+## See also
+
+[`boltzmann`](boltzmann.md)
 
 ## Reference
 

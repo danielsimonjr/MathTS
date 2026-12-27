@@ -16,6 +16,14 @@ import { invmod } from '@danielsimonjr/mathts-compat';
 invmod(a, b)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(invmod(8, 12));
+```
+
 ## Registered argument types
 
 ```text

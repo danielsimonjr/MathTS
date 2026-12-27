@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include largerEq in a custom math ins
 import { largerEqDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(largerEqDependencies);
+```
+
 ## Bundle contents
 
 [`DenseMatrixDependencies`](../compat-d-1/DenseMatrixDependencies.md), [`SparseMatrixDependencies`](../compat-s-1/SparseMatrixDependencies.md), `createLargerEq`, [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), `typedDependencies`
 
-See the reference for [`largerEq`](largerEq.md).
+## See also
+
+[`largerEq`](largerEq.md)
 
 ## Reference
 

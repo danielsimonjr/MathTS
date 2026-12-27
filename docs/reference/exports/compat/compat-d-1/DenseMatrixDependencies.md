@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include DenseMatrix in a custom math 
 import { DenseMatrixDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(DenseMatrixDependencies);
+```
+
 ## Bundle contents
 
 [`MatrixDependencies`](../compat-m-1/MatrixDependencies.md), `createDenseMatrixClass`
 
-See the reference for [`DenseMatrix`](DenseMatrix.md).
+## See also
+
+[`DenseMatrix`](DenseMatrix.md)
 
 ## Reference
 

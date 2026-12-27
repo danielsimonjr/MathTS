@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include clone in a custom math instan
 import { cloneDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use clone in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(cloneDependencies);
+console.log(math.clone(3.5));
+```
+
 ## Bundle contents
 
 `createClone`, `typedDependencies`
 
-See the reference for [`clone`](clone.md).
+## See also
+
+[`clone`](clone.md)
 
 ## Reference
 

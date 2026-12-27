@@ -16,6 +16,14 @@ import { atanh } from '@danielsimonjr/mathts-compat';
 atanh(x)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(atanh(0.5));
+```
+
 ## Registered argument types
 
 ```text

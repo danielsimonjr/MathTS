@@ -10,9 +10,19 @@ Pass this dependency bundle to create() to include maxTransform in a custom math
 import { maxTransformDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(maxTransformDependencies);
+```
+
 ## Bundle contents
 
-`createMaxTransform`, [`isNaNDependencies`](../compat-i-3/isNaNDependencies.md), [`largerDependencies`](../compat-l-1/largerDependencies.md), [`numericDependencies`](../compat-n-2/numericDependencies.md), `typedDependencies`
+`createMaxTransform`, [`isNaNDependencies`](../compat-i-2/isNaNDependencies.md), [`largerDependencies`](../compat-l-1/largerDependencies.md), [`numericDependencies`](../compat-n-2/numericDependencies.md), `typedDependencies`
 
 ## Reference
 

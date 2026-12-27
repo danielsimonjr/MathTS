@@ -16,6 +16,33 @@ import { KrylovJacobian } from '@danielsimonjr/mathts-functions';
 new KrylovJacobian(opts: KrylovJacobianOptions = {})
 ```
 
+## Examples
+
+Estimate the derivative of a square using a Jacobian-vector product.
+
+```ts
+const jac = new KrylovJacobian();
+jac.setup([3], [9], (x) => [x[0] ** 2]);
+console.log(jac.matvec([1])[0].toFixed(3));
+```
+
+```text
+6.000
+```
+
+## Public members
+
+```text
+// Bind current point `(x, F)` and residual callback `func`.
+setup(x: readonly number[], F: readonly number[], func: (x: number[]) => number[]): void
+// Update linearization point `(x, F)`.
+update(x: readonly number[], F: readonly number[]): void
+// Evaluate matrix-free Jacobian-vector product `J(x) * v`.
+matvec(v: readonly number[]): number[]
+// Solve `J(x) * s = rhs` via Arnoldi GMRES.
+solve(rhs: readonly number[]): number[]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

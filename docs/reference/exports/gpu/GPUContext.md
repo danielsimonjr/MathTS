@@ -16,6 +16,72 @@ import { GPUContext } from '@danielsimonjr/mathts-gpu';
 new GPUContext(options?: GPUContextOptions)
 ```
 
+## Examples
+
+Select a fallback when the current environment cannot initialize WebGPU.
+
+```ts
+const context = new GPUContext();
+try {
+  console.log((await context.initialize()) ? 'WebGPU ready' : 'Use CPU');
+} finally {
+  context.destroy();
+}
+```
+
+## Public members
+
+```text
+// Get the current status
+get status(): GPUContextStatus
+// Check if context is ready
+get isReady(): boolean
+// Get the GPU device (throws if not initialized)
+getDevice(): GPUDevice
+// Get the GPU queue
+getQueue(): GPUQueue
+// Get capabilities
+get capabilities(): GPUCapabilities | null
+// Get last error
+get lastError(): Error | null
+// Initialize the GPU context.
+initialize(options?: GPUContextOptions): Promise<boolean>
+// Register callback for device lost event
+onDeviceLost(callback: (event: DeviceLostEvent) => void): void
+// Create a command encoder
+createCommandEncoder(label?: string): GPUCommandEncoder
+// Create a buffer
+createBuffer(size: number, usage: GPUBufferUsageFlags, label?: string, mappedAtCreation?: boolean): GPUBuffer
+// Create a storage buffer for compute operations
+createStorageBuffer(size: number, label?: string, readable?: boolean, writable?: boolean): GPUBuffer
+// Create a staging buffer for reading back data
+createStagingBuffer(size: number, label?: string): GPUBuffer
+// Create a compute pipeline
+createComputePipeline(shaderModule: GPUShaderModule, entryPoint: string, layout?: GPUPipelineLayout | 'auto', label?: string): GPUComputePipeline
+// Create a shader module from WGSL source
+createShaderModule(code: string, label?: string): GPUShaderModule
+// Create a bind group
+createBindGroup(layout: GPUBindGroupLayout, entries: GPUBindGroupEntry[], label?: string): GPUBindGroup
+// Submit commands to the GPU queue
+submitCommands(commandBuffers: GPUCommandBuffer[]): void
+// Write data to a buffer
+writeBuffer(buffer: GPUBuffer, data: ArrayBufferView | ArrayBuffer | SharedArrayBuffer, bufferOffset?: number, dataOffset?: number, size?: number): void
+// Read data from a buffer (async)
+readBuffer(buffer: GPUBuffer, offset?: number, size?: number): Promise<ArrayBuffer>
+// Dispatch a compute shader
+dispatchCompute(pipeline: GPUComputePipeline, bindGroups: GPUBindGroup[], workgroupCounts: [ number, number, number ]): void
+// Wait for all GPU operations to complete
+waitForCompletion(): Promise<void>
+// Destroy the context and release resources
+destroy(): void
+```
+
+## Other imports
+
+```ts
+import { GPUContext } from '@danielsimonjr/mathts-matrix';
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

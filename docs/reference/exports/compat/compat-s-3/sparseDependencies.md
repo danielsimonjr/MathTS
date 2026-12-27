@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include sparse in a custom math insta
 import { sparseDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(sparseDependencies);
+```
+
 ## Bundle contents
 
 [`SparseMatrixDependencies`](../compat-s-1/SparseMatrixDependencies.md), `createSparse`, `typedDependencies`
 
-See the reference for [`sparse`](sparse.md).
+## See also
+
+[`sparse`](sparse.md)
 
 ## Reference
 

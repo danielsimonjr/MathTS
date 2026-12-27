@@ -10,6 +10,18 @@ Rest mass of a neutron in kilograms.
 import { neutronMass } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Express this quantity using SI base units.
+
+```ts
+console.log(neutronMass.toSI().toString());
+```
+
+```text
+1.6749271613e-27 kg
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

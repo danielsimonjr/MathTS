@@ -10,6 +10,26 @@ Bundled expression help entries, keyed by the names users can look up.
 import { embeddedDocs } from '@danielsimonjr/mathts-expression';
 ```
 
+## Examples
+
+Check whether embedded help covers complex numbers.
+
+```ts
+console.log(Object.hasOwn(embeddedDocs, 'complex'));
+```
+
+```text
+true
+```
+
+## Aliases
+
+```ts
+import { docs } from '@danielsimonjr/mathts-expression';
+```
+
+Built-in help entries indexed by name, with syntax, descriptions, examples and related functions.
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

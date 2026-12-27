@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include BigNumber in a custom math in
 import { BigNumberDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(BigNumberDependencies);
+```
+
 ## Bundle contents
 
 `createBigNumberClass`
 
-See the reference for [`BigNumber`](BigNumber.md).
+## See also
+
+[`BigNumber`](BigNumber.md)
 
 ## Reference
 

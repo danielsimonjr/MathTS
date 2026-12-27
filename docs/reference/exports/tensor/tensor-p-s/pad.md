@@ -16,6 +16,31 @@ import { pad } from '@danielsimonjr/mathts-tensor';
 pad(t: Tensor, padWidths: readonly (readonly [number, number])[], opts?: PadOptions): Tensor
 ```
 
+## Examples
+
+Insert one zero column to the left.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+const a = float64([
+  [1, 2],
+  [3, 4],
+]);
+console.log(
+  JSON.stringify(
+    pad(a, [
+      [0, 0],
+      [1, 0],
+    ]).toArray()
+  )
+);
+```
+
+```text
+[[0,1,2],[0,3,4]]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

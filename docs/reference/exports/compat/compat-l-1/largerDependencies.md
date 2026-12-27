@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include larger in a custom math insta
 import { largerDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(largerDependencies);
+```
+
 ## Bundle contents
 
 [`DenseMatrixDependencies`](../compat-d-1/DenseMatrixDependencies.md), [`SparseMatrixDependencies`](../compat-s-1/SparseMatrixDependencies.md), [`bignumberDependencies`](../compat-b-1/bignumberDependencies-2.md), `createLarger`, [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), `typedDependencies`
 
-See the reference for [`larger`](larger.md).
+## See also
+
+[`larger`](larger.md)
 
 ## Reference
 

@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include SQRT2 in a custom math instan
 import { SQRT2Dependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(SQRT2Dependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), `createSQRT2`
 
-See the reference for [`SQRT2`](SQRT2.md).
+## See also
+
+[`SQRT2`](SQRT2.md)
 
 ## Reference
 

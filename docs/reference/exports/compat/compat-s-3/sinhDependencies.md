@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include sinh in a custom math instanc
 import { sinhDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use sinh in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(sinhDependencies);
+console.log(math.sinh(0.5));
+```
+
 ## Bundle contents
 
 `createSinh`, `typedDependencies`
 
-See the reference for [`sinh`](sinh.md).
+## See also
+
+[`sinh`](sinh.md)
 
 ## Reference
 

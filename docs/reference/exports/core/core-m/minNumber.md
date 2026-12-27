@@ -10,6 +10,30 @@ The smallest positive finite BigNumber under the default lower exponent limit.
 import { minNumber } from '@danielsimonjr/mathts-core';
 ```
 
+## Details
+
+```text
+minNumber: BigNumber
+```
+
+## Examples
+
+Inspect the lower positive bound without rounding it to zero.
+
+```ts
+console.log(minNumber.toString());
+```
+
+## Other imports
+
+```ts
+import { minNumber } from '@danielsimonjr/mathts-functions';
+```
+
+```ts
+import { minNumber } from '@danielsimonjr/mathts-numbers';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

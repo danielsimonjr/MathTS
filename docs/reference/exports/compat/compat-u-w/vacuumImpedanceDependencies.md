@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include vacuumImpedance in a custom m
 import { vacuumImpedanceDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(vacuumImpedanceDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`UnitDependencies`](UnitDependencies.md), `createVacuumImpedance`
 
-See the reference for [`vacuumImpedance`](vacuumImpedance.md).
+## See also
+
+[`vacuumImpedance`](vacuumImpedance.md)
 
 ## Reference
 

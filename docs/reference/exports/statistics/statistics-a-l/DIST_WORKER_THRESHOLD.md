@@ -16,6 +16,25 @@ import { DIST_WORKER_THRESHOLD } from '@danielsimonjr/mathts-statistics';
 DIST_WORKER_THRESHOLD  // 100000
 ```
 
+## Examples
+
+Check whether a distribution batch reaches the worker threshold.
+
+```ts
+const size = 512;
+console.log(size >= DIST_WORKER_THRESHOLD);
+```
+
+```text
+false
+```
+
+## Other imports
+
+```ts
+import { DIST_WORKER_THRESHOLD } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

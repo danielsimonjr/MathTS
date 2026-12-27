@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include arg in a custom math instance
 import { argDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(argDependencies);
+```
+
 ## Bundle contents
 
 `createArg`, `typedDependencies`
 
-See the reference for [`arg`](arg.md).
+## See also
+
+[`arg`](arg.md)
 
 ## Reference
 

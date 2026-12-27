@@ -16,6 +16,27 @@ import { ParenthesisNode } from '@danielsimonjr/mathts-expression';
 new ParenthesisNode(content: MathNode)
 ```
 
+## Details
+
+```text
+ParenthesisNode: ReturnType<typeof createParenthesisNode>
+```
+
+## Examples
+
+Preserve explicit grouping around a variable.
+
+```ts
+import { SymbolNode } from '@danielsimonjr/mathts-expression';
+
+const node = new ParenthesisNode(new SymbolNode('x'));
+console.log(node.toString());
+```
+
+```text
+(x)
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

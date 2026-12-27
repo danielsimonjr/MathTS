@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include stirlingS2 in a custom math i
 import { stirlingS2Dependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use stirlingS2 in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(stirlingS2Dependencies);
+console.log(math.stirlingS2(5, 3));
+```
+
 ## Bundle contents
 
-[`addScalarDependencies`](../compat-a-1/addScalarDependencies.md), [`bigintDependencies`](../compat-b-1/bigintDependencies.md), [`bignumberDependencies`](../compat-b-1/bignumberDependencies-2.md), [`combinationsDependencies`](../compat-c-2/combinationsDependencies.md), `createStirlingS2`, [`divideScalarDependencies`](../compat-d-1/divideScalarDependencies.md), [`factorialDependencies`](../compat-f-1/factorialDependencies.md), [`isIntegerDependencies`](../compat-i-3/isIntegerDependencies.md), [`isNegativeDependencies`](../compat-i-3/isNegativeDependencies.md), [`largerDependencies`](../compat-l-1/largerDependencies.md), [`multiplyScalarDependencies`](../compat-m-3/multiplyScalarDependencies.md), [`numberDependencies`](../compat-n-1/numberDependencies.md), [`powDependencies`](../compat-p-2/powDependencies.md), [`subtractScalarDependencies`](subtractScalarDependencies.md), [`typeOfDependencies`](../compat-t/typeOfDependencies.md), `typedDependencies`
+[`addScalarDependencies`](../compat-a-1/addScalarDependencies.md), [`bigintDependencies`](../compat-b-1/bigintDependencies.md), [`bignumberDependencies`](../compat-b-1/bignumberDependencies-2.md), [`combinationsDependencies`](../compat-c-1/combinationsDependencies.md), `createStirlingS2`, [`divideScalarDependencies`](../compat-d-1/divideScalarDependencies.md), [`factorialDependencies`](../compat-f-1/factorialDependencies.md), [`isIntegerDependencies`](../compat-i-2/isIntegerDependencies.md), [`isNegativeDependencies`](../compat-i-2/isNegativeDependencies.md), [`largerDependencies`](../compat-l-1/largerDependencies.md), [`multiplyScalarDependencies`](../compat-m-3/multiplyScalarDependencies.md), [`numberDependencies`](../compat-n-1/numberDependencies.md), [`powDependencies`](../compat-p-2/powDependencies.md), [`subtractScalarDependencies`](subtractScalarDependencies.md), [`typeOfDependencies`](../compat-t/typeOfDependencies.md), `typedDependencies`
 
-See the reference for [`stirlingS2`](stirlingS2.md).
+## See also
+
+[`stirlingS2`](stirlingS2.md)
 
 ## Reference
 

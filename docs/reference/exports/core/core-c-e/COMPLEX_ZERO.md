@@ -10,6 +10,34 @@ The exact value 0 represented as a Complex for use in arithmetic.
 import { COMPLEX_ZERO } from '@danielsimonjr/mathts-core';
 ```
 
+## Details
+
+```text
+COMPLEX_ZERO: Complex
+```
+
+## Examples
+
+Write this constant as a string without coercing it to a JavaScript number.
+
+```ts
+console.log(COMPLEX_ZERO.toString());
+```
+
+```text
+0
+```
+
+## Other imports
+
+```ts
+import { COMPLEX_ZERO } from '@danielsimonjr/mathts-compat';
+```
+
+```ts
+import { COMPLEX_ZERO } from '@danielsimonjr/mathts-numbers';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include weakMixingAngle in a custom m
 import { weakMixingAngleDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(weakMixingAngleDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), `createWeakMixingAngle`
 
-See the reference for [`weakMixingAngle`](weakMixingAngle.md).
+## See also
+
+[`weakMixingAngle`](weakMixingAngle.md)
 
 ## Reference
 

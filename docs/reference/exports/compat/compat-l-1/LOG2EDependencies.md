@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include LOG2E in a custom math instan
 import { LOG2EDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(LOG2EDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), `createLOG2E`
 
-See the reference for [`LOG2E`](LOG2E.md).
+## See also
+
+[`LOG2E`](LOG2E.md)
 
 ## Reference
 

@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include mode in a custom math instanc
 import { modeDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use mode in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(modeDependencies);
+console.log(math.mode(2, 1, 4, 3, 1));
+```
+
 ## Bundle contents
 
-`createMode`, [`isNaNDependencies`](../compat-i-3/isNaNDependencies.md), [`isNumericDependencies`](../compat-i-3/isNumericDependencies.md), `typedDependencies`
+`createMode`, [`isNaNDependencies`](../compat-i-2/isNaNDependencies.md), [`isNumericDependencies`](../compat-i-2/isNumericDependencies.md), `typedDependencies`
 
-See the reference for [`mode`](mode.md).
+## See also
+
+[`mode`](mode.md)
 
 ## Reference
 

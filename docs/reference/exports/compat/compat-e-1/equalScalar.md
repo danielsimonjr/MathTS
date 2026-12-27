@@ -22,6 +22,18 @@ equalScalar(Complex, Complex)
 equalScalar(Unit, Unit)
 ```
 
+## Examples
+
+Compare scalar numbers.
+
+```ts
+console.log(equalScalar(4, 2 ** 2));
+```
+
+```text
+true
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

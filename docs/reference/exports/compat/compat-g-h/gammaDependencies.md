@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include gamma in a custom math instan
 import { gammaDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use gamma in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(gammaDependencies);
+console.log(math.gamma(4));
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`ComplexDependencies`](../compat-c-1/ComplexDependencies.md), `createGamma`, [`multiplyScalarDependencies`](../compat-m-3/multiplyScalarDependencies.md), [`powDependencies`](../compat-p-2/powDependencies.md), `typedDependencies`
 
-See the reference for [`gamma`](gamma.md).
+## See also
+
+[`gamma`](gamma.md)
 
 ## Reference
 

@@ -10,6 +10,30 @@ Symbolic domain of real numbers greater than or equal to zero.
 import { NonNegativeReals } from '@danielsimonjr/mathts-functions';
 ```
 
+## Details
+
+```text
+NonNegativeReals: AssumptionDomain
+```
+
+## Examples
+
+Test whether the value belongs to this domain.
+
+```ts
+console.log(NonNegativeReals.contains(0));
+```
+
+```text
+true
+```
+
+## Other imports
+
+```ts
+import { NonNegativeReals } from '@danielsimonjr/mathts-cas';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

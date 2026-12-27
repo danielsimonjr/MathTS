@@ -16,6 +16,21 @@ import { symmetrizedDependentComponents } from '@danielsimonjr/mathts-tensor';
 symmetrizedDependentComponents(pos: ReadonlyArray<number>, sym: TensorSymmetrySpec, dims?: ReadonlyArray<number>): SymmetrizedDependentComponent[]
 ```
 
+## Examples
+
+Both off-diagonal positions share one value.
+
+```ts
+import { symmetric } from '@danielsimonjr/mathts-tensor';
+
+const symmetry = symmetric([0, 1]);
+console.log(symmetrizedDependentComponents([0, 1], symmetry).length);
+```
+
+```text
+2
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

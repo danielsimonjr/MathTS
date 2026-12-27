@@ -10,6 +10,30 @@ Ordered names of the 51 output columns returned by shapeFeatures.
 import { SHAPE_FEATURE_COLUMNS } from '@danielsimonjr/mathts-image';
 ```
 
+## Details
+
+```text
+SHAPE_FEATURE_COLUMNS: readonly string[]
+```
+
+## Examples
+
+Locate both centroid coordinates in a region feature vector.
+
+```ts
+console.log(SHAPE_FEATURE_COLUMNS.indexOf('centroidX'), SHAPE_FEATURE_COLUMNS.indexOf('centroidY'));
+```
+
+```text
+0 1
+```
+
+## Other imports
+
+```ts
+import { SHAPE_FEATURE_COLUMNS } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

@@ -16,6 +16,18 @@ import { randomTensor } from '@danielsimonjr/mathts-tensor';
 randomTensor(shape: ReadonlyArray<number>, opts?: RandomTensorOpts): Tensor
 ```
 
+## Examples
+
+Allocate a two-by-three sample. The values vary, but the shape fixes the size.
+
+```ts
+console.log(randomTensor([2, 3]).size);
+```
+
+```text
+6
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

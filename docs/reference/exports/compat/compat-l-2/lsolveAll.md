@@ -16,6 +16,28 @@ import { lsolveAll } from '@danielsimonjr/mathts-compat';
 lsolveAll(L, b)
 ```
 
+## Examples
+
+List solutions of a lower triangular system.
+
+```ts
+console.log(
+  JSON.stringify(
+    lsolveAll(
+      [
+        [2, 0],
+        [1, 3],
+      ],
+      [4, 5]
+    )
+  )
+);
+```
+
+```text
+[[[2],[1]]]
+```
+
 ## Registered argument types
 
 ```text

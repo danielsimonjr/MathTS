@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include den in a custom math instance
 import { denDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(denDependencies);
+```
+
 ## Bundle contents
 
 `createDen`, [`fractionDependencies`](../compat-f-2/fractionDependencies-2.md), `typedDependencies`
 
-See the reference for [`den`](den.md).
+## See also
+
+[`den`](den.md)
 
 ## Reference
 

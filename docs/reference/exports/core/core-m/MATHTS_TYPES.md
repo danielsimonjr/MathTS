@@ -10,6 +10,24 @@ The named runtime type tests used to select a matching MathTS function signature
 import { MATHTS_TYPES } from '@danielsimonjr/mathts-core';
 ```
 
+## Details
+
+```text
+MATHTS_TYPES: MathTSTypeDef[]
+```
+
+## Examples
+
+Use the registered bigint predicate on a literal.
+
+```ts
+console.log(MATHTS_TYPES.find((t) => t.name === 'bigint')?.test(3n));
+```
+
+```text
+true
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

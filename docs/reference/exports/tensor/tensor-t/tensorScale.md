@@ -16,6 +16,21 @@ import { tensorScale } from '@danielsimonjr/mathts-tensor';
 tensorScale(factor: number, expr: TensorExpr): TensorScaleExpr
 ```
 
+## Examples
+
+Track the scalar coefficient separately from the symbolic matrix.
+
+```ts
+import { tensorSymbol } from '@danielsimonjr/mathts-tensor';
+
+const x = tensorSymbol('X', [2, 2]);
+console.log(tensorScale(3, x).factor);
+```
+
+```text
+3
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

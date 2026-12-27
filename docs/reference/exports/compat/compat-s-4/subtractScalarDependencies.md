@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include subtractScalar in a custom ma
 import { subtractScalarDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(subtractScalarDependencies);
+```
+
 ## Bundle contents
 
 `createSubtractScalar`, `typedDependencies`
 
-See the reference for [`subtractScalar`](subtractScalar.md).
+## See also
+
+[`subtractScalar`](subtractScalar.md)
 
 ## Reference
 

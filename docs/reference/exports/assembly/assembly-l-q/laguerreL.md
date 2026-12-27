@@ -16,6 +16,18 @@ import { laguerreL } from '@danielsimonjr/mathts-wasm';
 laguerreL(n: number, x: number): number
 ```
 
+## Examples
+
+Evaluate the linear Laguerre polynomial at two.
+
+```ts
+console.log(laguerreL(1, 2));
+```
+
+```text
+-1
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

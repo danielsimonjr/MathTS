@@ -17,6 +17,19 @@ rotate(w, theta)
 rotate(w, theta, v)
 ```
 
+## Examples
+
+Rotate a unit vector through a quarter turn and round off floating-point noise.
+
+```ts
+const point = rotate([1, 0], Math.PI / 2);
+if (Array.isArray(point)) console.log(point.map(Math.round).join(', '));
+```
+
+```text
+0, 1
+```
+
 ## Registered argument types
 
 ```text

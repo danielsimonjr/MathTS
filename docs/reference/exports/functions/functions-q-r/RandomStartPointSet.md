@@ -16,6 +16,41 @@ import { RandomStartPointSet } from '@danielsimonjr/mathts-functions';
 new RandomStartPointSet(options: RandomStartPointSetOptions = {})
 ```
 
+## Examples
+
+Generate repeatable trial points and verify that each is within bounds.
+
+```ts
+import { createOptimProblem } from '@danielsimonjr/mathts-functions';
+
+const problem = createOptimProblem('fmincon', {
+  objective: (x) => (x[0] - 1) ** 2,
+  x0: [0],
+  lb: [-2],
+  ub: [2],
+});
+const points = new RandomStartPointSet({ numStartPoints: 8, seed: 17 }).list(problem);
+console.log(
+  points.length,
+  points.every(([x]) => x >= -2 && x <= 2)
+);
+```
+
+```text
+8 true
+```
+
+## Public members
+
+```text
+// Number of points.
+readonly numStartPoints: number
+// Half width of the interval for a variable without bounds.
+readonly artificialBound: number
+// The points for a problem, one row per point. The same set gives the same points.
+list(problem: OptimProblemStructure): number[][]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

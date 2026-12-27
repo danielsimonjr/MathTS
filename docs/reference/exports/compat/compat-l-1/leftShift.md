@@ -16,6 +16,18 @@ import { leftShift } from '@danielsimonjr/mathts-compat';
 leftShift(x, y)
 ```
 
+## Examples
+
+Move the bits of three left by two places.
+
+```ts
+console.log(leftShift(3, 2));
+```
+
+```text
+12
+```
+
 ## Registered argument types
 
 ```text

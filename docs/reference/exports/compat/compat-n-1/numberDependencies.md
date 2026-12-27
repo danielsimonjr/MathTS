@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include number in a custom math insta
 import { numberDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use number in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(numberDependencies);
+console.log(math.number(2));
+```
+
 ## Bundle contents
 
 `createNumber`, `typedDependencies`
 
-See the reference for [`number`](number.md).
+## See also
+
+[`number`](number.md)
 
 ## Reference
 

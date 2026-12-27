@@ -16,6 +16,30 @@ import { Transfer } from '@danielsimonjr/mathts-parallel';
 new Transfer<T = unknown>(message: T, transfer: TransferableLike[])
 ```
 
+## Details
+
+```text
+Transfer: new <T = unknown>(message: T, transfer: TransferableLike[]) => TransferDescriptor<T>
+```
+
+## Examples
+
+Mark the typed array’s backing buffer for transfer with its message.
+
+```ts
+const data = new Float64Array([3, 5]);
+const task = new Transfer(data, [data.buffer]);
+console.log(task.transfer[0] === data.buffer);
+```
+
+```text
+true
+```
+
+## See also
+
+[`transferFloat64`](workerpool/a-v/transferFloat64.md), [`transferTypedArray`](workerpool/a-v/transferTypedArray.md), [`transferArrayBuffer`](workerpool/a-v/transferArrayBuffer.md)
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

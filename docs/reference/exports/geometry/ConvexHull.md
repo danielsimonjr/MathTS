@@ -16,6 +16,58 @@ import { ConvexHull } from '@danielsimonjr/mathts-geometry';
 new ConvexHull(pointsInput: NativeMatrixInput<number[][]>, options?: ConvexHullOptions)
 ```
 
+## Examples
+
+Discard the interior point when tracing a square boundary.
+
+```ts
+const hull = new ConvexHull([
+  [0, 0],
+  [2, 0],
+  [2, 2],
+  [0, 2],
+  [1, 1],
+]);
+console.log(hull.vertices.length);
+```
+
+```text
+4
+```
+
+## Public members
+
+```text
+// Spatial dimension `d >= 2`.
+readonly ndim: number
+// Stored input points (`n x d`).
+points: number[][]
+// Indices of input points forming the vertices of the convex hull.
+vertices: number[]
+// Indices of points forming the simplicial facets of the convex hull.
+simplices: number[][]
+// Indices of neighboring facets for each facet ridge (`-1` if none).
+neighbors: number[][]
+// Hyperplane equations `[n_0, ..., n_{d-1}, offset]` for each facet.
+equations: number[][]
+// Surface `(d-1)`-measure of the hull (perimeter in 2-D, surface area in 3-D).
+area: number
+// Enclosed `d`-measure of the hull (area in 2-D, volume in 3-D).
+volume: number
+// Whether incremental updates were requested at construction.
+readonly incremental: boolean
+// Number of input points currently stored in the hull.
+get npoints(): number
+// Appends new points and updates the convex hull.
+add_points(newPointsInput: NativeMatrixInput<number[][]>): void
+```
+
+## Other imports
+
+```ts
+import { ConvexHull } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

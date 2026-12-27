@@ -10,6 +10,18 @@ Scattering cross section in square metres for low-energy photons interacting wit
 import { thomsonCrossSection } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Express this quantity using SI base units.
+
+```ts
+console.log(thomsonCrossSection.toSI().toString());
+```
+
+```text
+6.6524587321e-29 m^2
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

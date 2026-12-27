@@ -16,6 +16,60 @@ import { KDTree } from '@danielsimonjr/mathts-geometry';
 new KDTree(dataInput: NativeMatrixInput<number[][]>, leafsize?: number)
 ```
 
+## Examples
+
+Find the closest sample to a point on the horizontal axis.
+
+```ts
+const tree = new KDTree([
+  [0, 0],
+  [4, 0],
+  [8, 1],
+]);
+const nearest = tree.query([3, 0]);
+if ('index' in nearest) console.log(nearest.index, nearest.distance);
+```
+
+```text
+1 1
+```
+
+## Public members
+
+```text
+// Stored `n x m` point coordinates.
+readonly data: number[][]
+// Number of points in the tree.
+readonly n: number
+// Dimensionality of each point.
+readonly m: number
+// Maximum points per leaf node.
+readonly leafsize: number
+// Per-dimension minimum coordinate across `data`.
+readonly mins: number[]
+// Per-dimension maximum coordinate across `data`.
+readonly maxes: number[]
+// Queries the `k` nearest neighbors to one point or a batch of points.
+query(x: readonly number[] | readonly (readonly number[])[], kOrOptions?: number | KDTreeQueryOptions, p?: number, distanceUpperBound?: number): KDTreeSingleResult | KDTreeVectorResult | KDTreeBatchResult
+// Finds all points within Minkowski `p`-distance `r` of point(s) `x`.
+query_ball_point(x: readonly number[], r: number, p?: number): number[]
+query_ball_point(x: readonly (readonly number[])[], r: number, p?: number): number[][]
+// Finds all pairs of points `(i, j)` between `this` and `other` within Minkowski `p`-distance `r`.
+query_ball_tree(other: KDTree, r: number, p?: number): number[][]
+// Finds all unordered pairs `(i, j)` with `i < j` whose Minkowski `p`-distance is at most `r`, sorted lexicographically.
+query_pairs(r: number, p?: number): [ number, number ][]
+count_neighbors(other: KDTree, r: number, p?: number, cumulative?: boolean): number
+count_neighbors(other: KDTree, r: readonly number[], p?: number, cumulative?: boolean): number[]
+// Computes a sparse distance matrix between `this` and `other`, keeping all pairs `(i, j)` with Minkowski `p`-distance `<= maxDistance`.
+sparse_distance_matrix(other: KDTree, maxDistance: number, p?: number): SparseDistanceMatrix
+```
+
+## Other imports
+
+```ts
+import { KDTree } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

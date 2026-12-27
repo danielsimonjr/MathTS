@@ -16,6 +16,14 @@ import { __rtti_base } from '@danielsimonjr/mathts-wasm';
 __rtti_base.value  // 2944
 ```
 
+## Examples
+
+Read the byte offset of the runtime type table for this build.
+
+```ts
+console.log(Number(__rtti_base));
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

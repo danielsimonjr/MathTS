@@ -16,6 +16,18 @@ import { xor } from '@danielsimonjr/mathts-compat';
 xor(x, y)
 ```
 
+## Examples
+
+Check whether exactly one condition holds.
+
+```ts
+console.log(xor(2 > 1, 4 < 3));
+```
+
+```text
+true
+```
+
 ## Registered argument types
 
 ```text

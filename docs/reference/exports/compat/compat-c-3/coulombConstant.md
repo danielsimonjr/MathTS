@@ -10,6 +10,18 @@ Proportionality constant in Coulomb’s law for electric charges in vacuum, in N
 import { coulombConstant } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Express this quantity using SI base units.
+
+```ts
+console.log(coulombConstant.toSI().toString());
+```
+
+```text
+8.987551792261171e+9 (kg m^3) / (s^4 A^2)
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include coulombConstant in a custom m
 import { coulombConstantDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(coulombConstantDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`UnitDependencies`](../compat-u-w/UnitDependencies.md), `createCoulombConstant`
 
-See the reference for [`coulombConstant`](coulombConstant.md).
+## See also
+
+[`coulombConstant`](coulombConstant.md)
 
 ## Reference
 

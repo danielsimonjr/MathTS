@@ -10,6 +10,16 @@ Pass this dependency bundle to create() to include true in a custom math instanc
 import { trueDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(trueDependencies);
+```
+
 ## Bundle contents
 
 `createTrue`

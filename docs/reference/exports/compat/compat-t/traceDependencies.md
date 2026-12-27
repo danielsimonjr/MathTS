@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include trace in a custom math instan
 import { traceDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(traceDependencies);
+```
+
 ## Bundle contents
 
 [`addDependencies`](../compat-a-1/addDependencies.md), `createTrace`, [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), `typedDependencies`
 
-See the reference for [`trace`](trace.md).
+## See also
+
+[`trace`](trace.md)
 
 ## Reference
 

@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include acsc in a custom math instanc
 import { acscDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use acsc in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(acscDependencies);
+console.log(math.acsc(2));
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`ComplexDependencies`](../compat-c-1/ComplexDependencies.md), `createAcsc`, `typedDependencies`
 
-See the reference for [`acsc`](acsc.md).
+## See also
+
+[`acsc`](acsc.md)
 
 ## Reference
 

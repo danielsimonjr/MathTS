@@ -16,6 +16,27 @@ import { OperatorNode } from '@danielsimonjr/mathts-expression';
 new OperatorNode(op: string, fn: string, args: MathNode[], implicit?: boolean, isPercentage?: boolean)
 ```
 
+## Details
+
+```text
+OperatorNode: ReturnType<typeof createOperatorNode>
+```
+
+## Examples
+
+Build and evaluate a sum directly as a syntax tree.
+
+```ts
+import { ConstantNode } from '@danielsimonjr/mathts-expression';
+
+const sum = new OperatorNode('+', 'add', [new ConstantNode(2), new ConstantNode(3)]);
+console.log(sum.evaluate());
+```
+
+```text
+5
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

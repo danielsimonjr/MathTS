@@ -18,6 +18,24 @@ einsum(subscripts: string, ...operands: Tensor[]): Tensor
 einsum(subscripts: string, operands: ReadonlyArray<Tensor>, opts?: EinsumOptions): Tensor
 ```
 
+## Examples
+
+Sum the diagonal with a repeated index.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+const a = float64([
+  [1, 2],
+  [3, 4],
+]);
+console.log(JSON.stringify(einsum('ii->', a).toArray()));
+```
+
+```text
+5
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

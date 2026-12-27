@@ -16,6 +16,14 @@ import { asinh } from '@danielsimonjr/mathts-compat';
 asinh(x)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(asinh(0.5));
+```
+
 ## Registered argument types
 
 ```text

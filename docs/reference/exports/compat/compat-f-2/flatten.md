@@ -16,6 +16,25 @@ import { flatten } from '@danielsimonjr/mathts-compat';
 flatten(x)
 ```
 
+## Examples
+
+Read a rectangular array in row order.
+
+```ts
+console.log(
+  JSON.stringify(
+    flatten([
+      [1, 2],
+      [3, 4],
+    ])
+  )
+);
+```
+
+```text
+[1,2,3,4]
+```
+
 ## Registered argument types
 
 ```text

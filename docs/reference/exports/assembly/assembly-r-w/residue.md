@@ -16,6 +16,19 @@ import { residue } from '@danielsimonjr/mathts-wasm';
 residue(p: Float64Array, q: Float64Array): Float64Array
 ```
 
+## Examples
+
+Read the residue followed by the pole of 2 divided by x − 3.
+
+```ts
+const result = residue(Float64Array.of(2), Float64Array.of(-3, 1));
+console.log(result.join(', '));
+```
+
+```text
+2, 3
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

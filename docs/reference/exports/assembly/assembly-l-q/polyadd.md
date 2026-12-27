@@ -16,6 +16,19 @@ import { polyadd } from '@danielsimonjr/mathts-wasm';
 polyadd(a: Float64Array, b: Float64Array): Float64Array
 ```
 
+## Examples
+
+Add 1 + 2x to 3 + x², with the constant coefficient first.
+
+```ts
+const result = polyadd(Float64Array.of(1, 2), Float64Array.of(3, 0, 1));
+console.log(result.join(', '));
+```
+
+```text
+4, 2, 1
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

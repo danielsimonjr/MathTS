@@ -16,6 +16,20 @@ import { to } from '@danielsimonjr/mathts-compat';
 to(x, unit)
 ```
 
+## Examples
+
+Express two kilometres in metres.
+
+```ts
+import { unit } from '@danielsimonjr/mathts-compat';
+
+console.log(String(to(unit(2, 'km'), 'm')));
+```
+
+```text
+2000 m
+```
+
 ## Registered argument types
 
 ```text

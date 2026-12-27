@@ -16,6 +16,20 @@ import { hodgeDual } from '@danielsimonjr/mathts-tensor';
 hodgeDual(tensor: Tensor, d?: number): Tensor
 ```
 
+## Examples
+
+Map a three-dimensional basis vector to its antisymmetric dual.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+console.log(JSON.stringify(hodgeDual(float64([1, 0, 0]), 3).toArray()));
+```
+
+```text
+[[0,0,0],[0,0,1],[0,-1,0]]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -10,6 +10,34 @@ A lookup table of supported currencies by ISO 4217 code, including their display
 import { CURRENCY_META } from '@danielsimonjr/mathts-core';
 ```
 
+## Details
+
+```text
+CURRENCY_META: Readonly<Record<string, CurrencyMeta>>
+```
+
+## Examples
+
+Check whether the euro has a currency entry.
+
+```ts
+console.log(Object.hasOwn(CURRENCY_META, 'EUR'));
+```
+
+```text
+true
+```
+
+## Other imports
+
+```ts
+import { CURRENCY_META } from '@danielsimonjr/mathts-functions';
+```
+
+```ts
+import { CURRENCY_META } from '@danielsimonjr/mathts-units';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

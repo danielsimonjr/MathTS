@@ -16,6 +16,28 @@ import { mmHg } from '@danielsimonjr/mathts-core';
 mmHg  // 133.32236842105263
 ```
 
+## Examples
+
+Convert two millimetres of mercury to pascals.
+
+```ts
+console.log((2 * mmHg).toPrecision(6));
+```
+
+```text
+266.645
+```
+
+## Other imports
+
+```ts
+import { mmHg } from '@danielsimonjr/mathts-functions';
+```
+
+```ts
+import { mmHg } from '@danielsimonjr/mathts-units';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

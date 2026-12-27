@@ -16,6 +16,18 @@ import { sackurTetrode } from '@danielsimonjr/mathts-compat';
 sackurTetrode  // -1.16487052358
 ```
 
+## Examples
+
+Round the dimensionless Sackur–Tetrode constant.
+
+```ts
+console.log(sackurTetrode.toFixed(6));
+```
+
+```text
+-1.164871
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

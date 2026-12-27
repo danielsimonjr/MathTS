@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include splitUnit in a custom math in
 import { splitUnitDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(splitUnitDependencies);
+```
+
 ## Bundle contents
 
 `createSplitUnit`, `typedDependencies`
 
-See the reference for [`splitUnit`](splitUnit.md).
+## See also
+
+[`splitUnit`](splitUnit.md)
 
 ## Reference
 

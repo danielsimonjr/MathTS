@@ -16,6 +16,18 @@ import { IndexError } from '@danielsimonjr/mathts-compat';
 new IndexError(index: number, min?: number, max?: number)
 ```
 
+## Examples
+
+Identify this error in a catch clause.
+
+```ts
+console.log(new IndexError(5, 0, 4).name);
+```
+
+```text
+IndexError
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

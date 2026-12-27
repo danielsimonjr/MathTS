@@ -16,6 +16,53 @@ import { StructuredLoggerSpec } from '@danielsimonjr/mathts-functions';
 new StructuredLoggerSpec(options?: StructuredLoggerOptions)
 ```
 
+## Examples
+
+Record a generation and read its best loss from the event log.
+
+```ts
+const logger = new StructuredLoggerSpec();
+logger.logScalar({
+  step: 0,
+  generation: 0,
+  evaluations: 20,
+  loss: 0.25,
+  bestComplexity: 3,
+  paretoFrontSize: 2,
+  temperature: 1,
+  timestampMs: 1000,
+});
+console.log(logger.getEvents()[0].loss);
+```
+
+```text
+0.25
+```
+
+## Public members
+
+```text
+readonly kind = "structured"
+readonly logDir: string | undefined
+readonly logInterval: number
+// Record run start metadata.
+onStart(meta: LoggerStartMetadata): void
+// Record a generation scalar event and notify `onEvent` if configured.
+logScalar(event: LoggerScalarEvent): void
+// Record run completion summary.
+onEnd(summary: LoggerEndSummary): void
+// Return a shallow copy of all retained scalar events.
+getEvents(): readonly LoggerScalarEvent[]
+// Return all recorded run-start metadata entries.
+getStarts(): readonly LoggerStartMetadata[]
+// Return all recorded run-end summaries.
+getEnds(): readonly LoggerEndSummary[]
+// Serialize retained events to newline-delimited JSON (JSONL).
+toJsonl(): string
+// Clear all retained events and lifecycle records.
+clear(): void
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

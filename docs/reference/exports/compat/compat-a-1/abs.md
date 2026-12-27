@@ -16,6 +16,14 @@ import { abs } from '@danielsimonjr/mathts-compat';
 abs(x)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(abs(3.5));
+```
+
 ## Registered argument types
 
 ```text

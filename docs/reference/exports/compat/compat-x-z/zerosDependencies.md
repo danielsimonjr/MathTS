@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include zeros in a custom math instan
 import { zerosDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use zeros in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(zerosDependencies);
+console.log(math.zeros(3));
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), `createZeros`, [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), `typedDependencies`
 
-See the reference for [`zeros`](zeros.md).
+## See also
+
+[`zeros`](zeros.md)
 
 ## Reference
 

@@ -19,6 +19,14 @@ evaluate([expr1, expr2, expr3, ...])
 evaluate([expr1, expr2, expr3, ...], scope)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(evaluate('2 + 3'));
+```
+
 ## Registered argument types
 
 ```text

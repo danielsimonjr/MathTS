@@ -16,6 +16,18 @@ import { ArgumentsError } from '@danielsimonjr/mathts-compat';
 new ArgumentsError(fn: string, count: number, min: number, max?: number)
 ```
 
+## Examples
+
+Identify this error in a catch clause.
+
+```ts
+console.log(new ArgumentsError('sum', 0, 1).name);
+```
+
+```text
+ArgumentsError
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

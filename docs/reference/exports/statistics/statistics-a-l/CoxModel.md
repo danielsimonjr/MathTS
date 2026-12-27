@@ -16,6 +16,81 @@ import { CoxModel } from '@danielsimonjr/mathts-statistics';
 new CoxModel(init: CoxModelInit)
 ```
 
+## Examples
+
+Compare estimated hazards for two groups of observations.
+
+```ts
+import { fitcox } from '@danielsimonjr/mathts-statistics';
+
+const model = fitcox([0, 1, 0, 1, 0, 1], [1, 3, 5, 2, 6, 4]);
+console.log(model instanceof CoxModel, model.hazardRatio([1], [0]).ratio.toFixed(2));
+```
+
+```text
+true 3.35
+```
+
+## Public members
+
+```text
+// Estimated log hazard-ratio coefficients `beta`.
+readonly coefficients: readonly number[]
+readonly estimates: readonly number[]
+// Asymptotic standard errors `sqrt(diag(covb))`.
+readonly se: readonly number[]
+// Wald z-statistics `beta / se`.
+readonly zStat: readonly number[]
+// Two-sided Wald p-values `2 * (1 - Phi(|z|))`.
+readonly pValues: readonly number[]
+// Per-unit covariate hazard ratios `exp(beta)`.
+readonly hazardRatios: readonly number[]
+// Estimated parameter covariance matrix (inverse observed Fisher information).
+readonly covb: readonly (readonly number[])[]
+// Maximized partial log-likelihood at `beta`.
+readonly logLikelihood: number
+// Partial log-likelihood at the null model `beta = 0`.
+readonly nullLogLikelihood: number
+// Likelihood ratio test statistic `2 * (logLikelihood - nullLogLikelihood)`.
+readonly likelihoodRatioStat: number
+// Upper-tail chi-squared p-value of the likelihood ratio test.
+readonly likelihoodRatioPValue: number
+// Global Wald test statistic `beta^T I beta`.
+readonly waldStat: number
+// Upper-tail chi-squared p-value of the global Wald test.
+readonly waldPValue: number
+// Harrell's concordance index (`C-index`) in `[0, 1]`.
+readonly concordance: number
+// Breslow baseline cumulative hazard and survival curves at `x = 0`.
+readonly baselineHazard: CoxBaselineHazard
+// Total number of observations used in fitting.
+readonly numObservations: number
+// Number of uncensored events.
+readonly numEvents: number
+// Covariate names.
+readonly predictorNames: readonly string[]
+// Tie-handling method (`'breslow'` or `'efron'`).
+readonly ties: CoxTieMethod
+// Whether Newton-Raphson reached convergence within tolerance.
+readonly converged: boolean
+// Number of Newton-Raphson iterations executed.
+readonly iterations: number
+// Predict relative hazard `exp(x^T beta)` for one covariate vector or a matrix of rows.
+predictHazard(xNew: readonly number[] | readonly (readonly number[])[]): number[]
+// Predict survival probabilities `S(t | x) = S_0(t)^{exp(x^T beta)}` at specified times (or at all unique baseline event times when `times` is omitted).
+predictSurvival(xNew: readonly number[], times?: readonly number[]): { time: number[]; survival: number[]; }
+// Compute `(1 - alpha)` Wald confidence intervals for the log-hazard coefficients `beta`.
+coefCI(alpha?: number): Array<[ number, number ]>
+// Compute the hazard ratio `exp((x1 - x2)^T beta)` and confidence interval via hazardratio.
+hazardRatio(x1: readonly number[], x2?: readonly number[], opts?: HazardRatioOptions): HazardRatioResult
+```
+
+## Other imports
+
+```ts
+import { CoxModel } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

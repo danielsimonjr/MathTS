@@ -16,6 +16,14 @@ import { sin } from '@danielsimonjr/mathts-compat';
 sin(x)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(sin(2));
+```
+
 ## Registered argument types
 
 ```text

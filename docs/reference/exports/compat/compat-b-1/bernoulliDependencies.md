@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include bernoulli in a custom math in
 import { bernoulliDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use bernoulli in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(bernoulliDependencies);
+console.log(math.bernoulli(4));
+```
+
 ## Bundle contents
 
-[`BigNumberDependencies`](BigNumberDependencies.md), [`FractionDependencies`](../compat-f-1/FractionDependencies.md), `createBernoulli`, [`isIntegerDependencies`](../compat-i-3/isIntegerDependencies.md), [`numberDependencies`](../compat-n-1/numberDependencies.md), `typedDependencies`
+[`BigNumberDependencies`](BigNumberDependencies.md), [`FractionDependencies`](../compat-f-1/FractionDependencies.md), `createBernoulli`, [`isIntegerDependencies`](../compat-i-2/isIntegerDependencies.md), [`numberDependencies`](../compat-n-1/numberDependencies.md), `typedDependencies`
 
-See the reference for [`bernoulli`](bernoulli.md).
+## See also
+
+[`bernoulli`](bernoulli.md)
 
 ## Reference
 

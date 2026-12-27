@@ -16,6 +16,24 @@ import { shape } from '@danielsimonjr/mathts-tensor';
 shape(x: unknown): number[]
 ```
 
+## Examples
+
+Read the length of each axis.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+const a = float64([
+  [1, 2],
+  [3, 4],
+]);
+console.log(JSON.stringify(shape(a)));
+```
+
+```text
+[2,2]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

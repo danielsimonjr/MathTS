@@ -16,6 +16,20 @@ import { arg } from '@danielsimonjr/mathts-compat';
 arg(x)
 ```
 
+## Examples
+
+Read the phase of a positive imaginary number in radians.
+
+```ts
+import { complex } from '@danielsimonjr/mathts-compat';
+
+console.log(arg(complex(0, 1)));
+```
+
+```text
+1.5707963267948966
+```
+
 ## Registered argument types
 
 ```text

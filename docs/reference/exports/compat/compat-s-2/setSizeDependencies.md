@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include setSize in a custom math inst
 import { setSizeDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use setSize in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(setSizeDependencies);
+console.log(math.setSize([1, 2, 2, 4]));
+```
+
 ## Bundle contents
 
 [`compareNaturalDependencies`](../compat-c-2/compareNaturalDependencies.md), `createSetSize`, `typedDependencies`
 
-See the reference for [`setSize`](setSize.md).
+## See also
+
+[`setSize`](setSize.md)
 
 ## Reference
 

@@ -16,6 +16,19 @@ import { uint64 } from '@danielsimonjr/mathts-tensor';
 uint64(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor
 ```
 
+## Examples
+
+Measure the storage in bytes for two entries after conversion.
+
+```ts
+const values = uint64([0, 1]);
+console.log(values.dtype, values.nbytes);
+```
+
+```text
+uint64 16
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

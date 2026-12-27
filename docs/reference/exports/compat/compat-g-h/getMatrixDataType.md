@@ -16,6 +16,14 @@ import { getMatrixDataType } from '@danielsimonjr/mathts-compat';
 getMatrixDataType(x)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(getMatrixDataType([1, 2, 3]));
+```
+
 ## Registered argument types
 
 ```text

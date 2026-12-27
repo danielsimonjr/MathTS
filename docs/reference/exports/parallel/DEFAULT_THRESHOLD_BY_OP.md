@@ -10,6 +10,30 @@ Minimum workload sizes used by ComputePool to decide when each operation benefit
 import { DEFAULT_THRESHOLD_BY_OP } from '@danielsimonjr/mathts-parallel';
 ```
 
+## Details
+
+A numeric entry is a cutoff. The value "never" keeps the operation sequential unless a call forces parallel execution.
+
+```text
+DEFAULT_THRESHOLD_BY_OP: ThresholdByOp
+```
+
+## Examples
+
+Check the default dispatch policy for sine.
+
+```ts
+console.log(DEFAULT_THRESHOLD_BY_OP.sin);
+```
+
+```text
+never
+```
+
+## See also
+
+[`ComputePool`](ComputePool.md), [`DEFAULT_THRESHOLDS`](DEFAULT_THRESHOLDS.md)
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

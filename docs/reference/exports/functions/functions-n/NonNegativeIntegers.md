@@ -10,6 +10,30 @@ Symbolic domain of whole numbers from zero upward.
 import { NonNegativeIntegers } from '@danielsimonjr/mathts-functions';
 ```
 
+## Details
+
+```text
+NonNegativeIntegers: AssumptionDomain
+```
+
+## Examples
+
+Test whether the value belongs to this domain.
+
+```ts
+console.log(NonNegativeIntegers.contains(0));
+```
+
+```text
+true
+```
+
+## Other imports
+
+```ts
+import { NonNegativeIntegers } from '@danielsimonjr/mathts-cas';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

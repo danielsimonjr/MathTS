@@ -16,6 +16,18 @@ import { iinfo } from '@danielsimonjr/mathts-tensor';
 iinfo(dtype: TensorDtypeInput | Tensor): IntInfo
 ```
 
+## Examples
+
+Find the smallest 16-bit signed integer.
+
+```ts
+console.log(iinfo('int16').min);
+```
+
+```text
+-32768
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

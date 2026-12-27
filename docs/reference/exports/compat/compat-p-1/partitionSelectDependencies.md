@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include partitionSelect in a custom m
 import { partitionSelectDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use partitionSelect in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(partitionSelectDependencies);
+console.log(math.partitionSelect([5, 10, 1], 2));
+```
+
 ## Bundle contents
 
-[`compareDependencies`](../compat-c-2/compareDependencies.md), `createPartitionSelect`, [`isNaNDependencies`](../compat-i-3/isNaNDependencies.md), [`isNumericDependencies`](../compat-i-3/isNumericDependencies.md), `typedDependencies`
+[`compareDependencies`](../compat-c-2/compareDependencies.md), `createPartitionSelect`, [`isNaNDependencies`](../compat-i-2/isNaNDependencies.md), [`isNumericDependencies`](../compat-i-2/isNumericDependencies.md), `typedDependencies`
 
-See the reference for [`partitionSelect`](partitionSelect.md).
+## See also
+
+[`partitionSelect`](partitionSelect.md)
 
 ## Reference
 

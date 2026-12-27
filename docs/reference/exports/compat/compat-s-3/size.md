@@ -16,6 +16,14 @@ import { size } from '@danielsimonjr/mathts-compat';
 size(x)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(size(2.3));
+```
+
 ## Registered argument types
 
 ```text

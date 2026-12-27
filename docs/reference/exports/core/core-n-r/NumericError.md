@@ -16,6 +16,30 @@ import { NumericError } from '@danielsimonjr/mathts-core';
 new NumericError(messageOrParams: string | NumericErrorParams, options?: { cause?: unknown; })
 ```
 
+## Examples
+
+Read the error code so a caller can handle this condition independently of the message.
+
+```ts
+const error = new NumericError('The computation overflowed.');
+console.log(error.code);
+```
+
+```text
+NUMERIC_ERROR
+```
+
+## Public members
+
+```text
+// The kind of failure, when the error was built from a structured description.
+readonly reason: NumericErrorReason | undefined
+// The function that failed, when known.
+readonly fn: string | undefined
+// The number of iterations that ran, when known.
+readonly iterations: number | undefined
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -10,6 +10,18 @@ Maps accepted scalar function names to the operations stored in scalar expressio
 import { SCALAR_FUNCTION_LOWERING } from '@danielsimonjr/mathts-expression';
 ```
 
+## Examples
+
+Find the scalar operation used for a natural logarithm.
+
+```ts
+console.log(SCALAR_FUNCTION_LOWERING.ln);
+```
+
+```text
+log
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

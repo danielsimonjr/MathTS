@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include Range in a custom math instan
 import { RangeDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(RangeDependencies);
+```
+
 ## Bundle contents
 
 `createRangeClass`
 
-See the reference for [`Range`](Range.md).
+## See also
+
+[`Range`](Range.md)
 
 ## Reference
 

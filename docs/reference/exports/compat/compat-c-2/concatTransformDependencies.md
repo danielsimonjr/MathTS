@@ -10,9 +10,19 @@ Pass this dependency bundle to create() to include concatTransform in a custom m
 import { concatTransformDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(concatTransformDependencies);
+```
+
 ## Bundle contents
 
-`createConcatTransform`, [`isIntegerDependencies`](../compat-i-3/isIntegerDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), `typedDependencies`
+`createConcatTransform`, [`isIntegerDependencies`](../compat-i-2/isIntegerDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), `typedDependencies`
 
 ## Reference
 

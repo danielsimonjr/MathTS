@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include wienDisplacement in a custom 
 import { wienDisplacementDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(wienDisplacementDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`UnitDependencies`](UnitDependencies.md), `createWienDisplacement`
 
-See the reference for [`wienDisplacement`](wienDisplacement.md).
+## See also
+
+[`wienDisplacement`](wienDisplacement.md)
 
 ## Reference
 

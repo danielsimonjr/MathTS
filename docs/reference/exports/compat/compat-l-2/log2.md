@@ -16,6 +16,14 @@ import { log2 } from '@danielsimonjr/mathts-compat';
 log2(x)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(log2(0.03125));
+```
+
 ## Registered argument types
 
 ```text

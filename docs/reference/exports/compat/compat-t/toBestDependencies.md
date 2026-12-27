@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include toBest in a custom math insta
 import { toBestDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(toBestDependencies);
+```
+
 ## Bundle contents
 
 `createToBest`, `typedDependencies`
 
-See the reference for [`toBest`](toBest.md).
+## See also
+
+[`toBest`](toBest.md)
 
 ## Reference
 

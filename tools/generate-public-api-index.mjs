@@ -35,6 +35,7 @@ import { basename, dirname, join, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { fileURLToPath } from 'node:url';
 import { DEFAULT_REF, DEFAULT_REPO_FILE, packageLink, repositoryUrl } from './site-config.mjs';
+import { groupReferencePages, packageReferenceRows } from './reference-families.mjs';
 import { inventoryPairPath, isExportDetailPath, isFunctionPagePath } from './reference-paths.mjs';
 import {
   EXPORT_PAGE_MARKER,
@@ -791,9 +792,12 @@ async function buildData({ rows, npmNameToKey, pageIndex, inventory, mods, ref, 
         : undefined;
       // Compatibility wrappers can have different arity, types and indexing
       // rules from the native functions. Read help from the same built entry.
-      if (detail && pkgKey === 'compat' && href.startsWith(REFERENCE_PREFIX)) {
+      if (detail && pkgKey === 'compat') {
         const doc = entry.docs?.[name];
-        if (doc?.description) {
+        if (typeof value === 'function' && Array.isArray(doc?.examples)) {
+          detail.examples = doc.examples.filter((example) => typeof example === 'string');
+        }
+        if (href.startsWith(REFERENCE_PREFIX) && doc?.description) {
           const text = Array.isArray(doc.description) ? doc.description.join(' ') : doc.description;
           detail.description = text.replaceAll('`', '').replace(/\s+/g, ' ').trim();
           detail.calls = (doc.syntax ?? [])
@@ -847,7 +851,7 @@ async function buildData({ rows, npmNameToKey, pageIndex, inventory, mods, ref, 
  * a source-only bucket between the package and the published filename.
  */
 export function markdownHref(entry) {
-  return entry.detail ? `../${exportSourcePath(entry)}` : entry.href;
+  return (entry.canonical?.detail ?? entry.detail) ? `../${exportSourcePath(entry)}` : entry.href;
 }
 
 /** The AST entry point exposes node factories exclusively. */
@@ -925,11 +929,18 @@ export function renderMarkdown(data) {
 /** Use the same public declaration and dispatch types as the linked export page. */
 function renderHtmlEntry(n) {
   const { kind, summary } = entrySummary(n);
-  return `        <div class="entry-row" data-name="${esc(n.name.toLowerCase())}"><a href="${esc(
+  const names = [n.name, ...(n.also ?? []).map((item) => item.name)].join(' ');
+  const also = (n.also ?? [])
+    .map(
+      (item) =>
+        ` · <code>${esc(item.name)}</code><span class="kind">${esc(item.canonical.relation)}</span>`
+    )
+    .join('');
+  return `        <div class="entry-row" data-name="${esc(names.toLowerCase())}"><a href="${esc(
     n.htmlHref
   )}" class="entry-name"><code>${esc(n.name)}</code></a><span class="kind kind-${esc(
     kind
-  )}">${esc(kind)}</span>${summary ? `<span class="sig">${esc(summary)}</span>` : ''}</div>`;
+  )}">${esc(kind)}</span>${also}${summary ? `<span class="sig">${esc(summary)}</span>` : ''}</div>`;
 }
 
 /** Render the assembled data as API.html with the shared site theme. */
@@ -943,7 +954,7 @@ export function renderHtml(data, { themeCss }) {
       const home = packageLink(pkg.key, pkg.npmName, `${repoUrl}/blob/${ref}`);
       const factoryNote = astFactoryNote(pkg);
       const guide = `${repoUrl}/blob/${ref}/docs/api/${pkg.docPage ?? ''}${factoryNote ? '#exports' : ''}`;
-      const catBlocks = pkg.categories
+      const catBlocks = packageReferenceRows(pkg)
         .map(
           (
             cat
@@ -1133,12 +1144,24 @@ export async function assembleData(flags) {
           : n.href.replace(/^\.\.\//, '').replace(/\.md$/, '.html');
       }
     }
-    // Keep the same 25-file limit as category pages, without changing public URLs.
-    const extras = pkg.categories.flatMap((cat) => cat.names).filter((entry) => entry.detail);
+  }
+  groupReferencePages(
+    data.packages,
+    entries.map((entry) => entry.values)
+  );
+  for (const pkg of data.packages) {
+    // Only actual source files count against the directory limit.
+    const extras = pkg.categories
+      .flatMap((cat) => cat.names)
+      .filter((entry) => entry.detail && !entry.canonical);
     if (extras.length > MAX_DIRECT_FILES) {
       const byFile = new Map(extras.map((entry) => [basename(entry.htmlHref), entry]));
       for (const bucket of bucketFunctions([...byFile.keys()], MAX_DIRECT_FILES)) {
-        for (const file of bucket.names) byFile.get(file).sourceBucket = bucket.dir;
+        for (const file of bucket.names) {
+          const primary = byFile.get(file);
+          primary.sourceBucket = bucket.dir;
+          for (const { entry } of primary.relatedExports ?? []) entry.sourceBucket = bucket.dir;
+        }
       }
     }
   }

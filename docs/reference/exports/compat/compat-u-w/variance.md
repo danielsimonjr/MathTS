@@ -20,6 +20,14 @@ variance(A, normalization)
 variance(A, dimension, normalization)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(variance(2, 4, 6));
+```
+
 ## Registered argument types
 
 ```text

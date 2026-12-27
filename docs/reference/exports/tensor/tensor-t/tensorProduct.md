@@ -16,6 +16,21 @@ import { tensorProduct } from '@danielsimonjr/mathts-tensor';
 tensorProduct(...factors: ReadonlyArray<TensorExpr>): TensorProductExpr
 ```
 
+## Examples
+
+Combine two symbols without allocating their numerical product.
+
+```ts
+import { tensorSymbol } from '@danielsimonjr/mathts-tensor';
+
+const x = tensorSymbol('X', [2, 2]);
+console.log(tensorProduct(x, x).factors.length);
+```
+
+```text
+2
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

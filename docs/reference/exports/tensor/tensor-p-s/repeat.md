@@ -16,6 +16,24 @@ import { repeat } from '@danielsimonjr/mathts-tensor';
 repeat(t: Tensor, repeats: number | ReadonlyArray<number> | Tensor, axis?: number): Tensor
 ```
 
+## Examples
+
+Duplicate each row along axis 0.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+const a = float64([
+  [1, 2],
+  [3, 4],
+]);
+console.log(JSON.stringify(repeat(a, 2, 0).toArray()));
+```
+
+```text
+[[1,2],[1,2],[3,4],[3,4]]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

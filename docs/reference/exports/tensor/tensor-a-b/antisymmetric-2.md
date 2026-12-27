@@ -16,6 +16,21 @@ import { antisymmetric } from '@danielsimonjr/mathts-tensor';
 antisymmetric(slots: ReadonlyArray<number>): Antisymmetric
 ```
 
+## Examples
+
+Count independent component positions in a three-by-three matrix with this symmetry.
+
+```ts
+import { symmetrizedIndependentComponents } from '@danielsimonjr/mathts-tensor';
+
+const symmetry = antisymmetric([0, 1]);
+console.log(symmetrizedIndependentComponents([3, 3], symmetry).length);
+```
+
+```text
+3
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

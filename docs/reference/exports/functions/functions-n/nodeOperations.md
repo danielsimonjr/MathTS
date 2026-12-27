@@ -10,6 +10,18 @@ Utilities for wrapping values in expression nodes and constructing operations on
 import { nodeOperations } from '@danielsimonjr/mathts-functions';
 ```
 
+## Examples
+
+Wrap a number in an expression node.
+
+```ts
+console.log(String(nodeOperations.wrapInNode(4)));
+```
+
+```text
+4
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

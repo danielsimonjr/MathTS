@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include square in a custom math insta
 import { squareDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use square in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(squareDependencies);
+console.log(math.square(3));
+```
+
 ## Bundle contents
 
 `createSquare`, `typedDependencies`
 
-See the reference for [`square`](square.md).
+## See also
+
+[`square`](square.md)
 
 ## Reference
 

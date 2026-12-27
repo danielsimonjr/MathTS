@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include cumsum in a custom math insta
 import { cumsumDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use cumsum in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(cumsumDependencies);
+console.log(math.cumsum(2, 3, 4, 1));
+```
+
 ## Bundle contents
 
 [`addDependencies`](../compat-a-1/addDependencies.md), `createCumSum`, `typedDependencies`, [`unaryPlusDependencies`](../compat-u-w/unaryPlusDependencies.md)
 
-See the reference for [`cumsum`](cumsum.md).
+## See also
+
+[`cumsum`](cumsum.md)
 
 ## Reference
 

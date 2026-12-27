@@ -18,6 +18,14 @@ mode(A)
 mode(A, a, b, B, c, ...)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(mode(2, 1, 4, 3, 1));
+```
+
 ## Registered argument types
 
 ```text

@@ -16,6 +16,14 @@ import { zpk2tf } from '@danielsimonjr/mathts-compat';
 zpk2tf(z, p, k)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(zpk2tf([1, 2], [-1, -2], 1));
+```
+
 ## Registered argument types
 
 ```text

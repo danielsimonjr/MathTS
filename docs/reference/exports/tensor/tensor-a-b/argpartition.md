@@ -16,6 +16,20 @@ import { argpartition } from '@danielsimonjr/mathts-tensor';
 argpartition(t: Tensor, kth: number | ReadonlyArray<number>, axis?: number | null): Tensor
 ```
 
+## Examples
+
+Locate the original index of the median without a full sort.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+console.log(JSON.stringify(argpartition(float64([9, 2, 5]), 1).get(1)));
+```
+
+```text
+2
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include hex in a custom math instance
 import { hexDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use hex in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(hexDependencies);
+console.log(math.hex(240));
+```
+
 ## Bundle contents
 
 `createHex`, [`formatDependencies`](../compat-f-2/formatDependencies.md), `typedDependencies`
 
-See the reference for [`hex`](hex.md).
+## See also
+
+[`hex`](hex.md)
 
 ## Reference
 

@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include bohrMagneton in a custom math
 import { bohrMagnetonDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(bohrMagnetonDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`UnitDependencies`](../compat-u-w/UnitDependencies.md), `createBohrMagneton`
 
-See the reference for [`bohrMagneton`](bohrMagneton.md).
+## See also
+
+[`bohrMagneton`](../compat-b-1/bohrMagneton.md)
 
 ## Reference
 

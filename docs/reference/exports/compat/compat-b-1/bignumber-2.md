@@ -16,6 +16,14 @@ import { bignumber } from '@danielsimonjr/mathts-compat';
 bignumber(x)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(bignumber('7.2'));
+```
+
 ## Registered argument types
 
 ```text

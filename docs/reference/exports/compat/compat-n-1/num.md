@@ -16,6 +16,20 @@ import { num } from '@danielsimonjr/mathts-compat';
 num(x)
 ```
 
+## Examples
+
+Read the numerator after reduction.
+
+```ts
+import { fraction } from '@danielsimonjr/mathts-compat';
+
+console.log(num(fraction(8, 12)).toString());
+```
+
+```text
+2
+```
+
 ## Registered argument types
 
 ```text

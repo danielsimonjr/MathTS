@@ -16,6 +16,18 @@ import { allfinite } from '@danielsimonjr/mathts-tensor';
 allfinite(x: Tensor | DenseMatrix | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): boolean
 ```
 
+## Examples
+
+Detect a nonfinite entry.
+
+```ts
+console.log(allfinite([1, Infinity, 3]));
+```
+
+```text
+false
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

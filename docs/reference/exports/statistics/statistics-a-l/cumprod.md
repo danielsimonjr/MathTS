@@ -19,6 +19,24 @@ cumprod(any, Object)
 cumprod(any, number, Object)
 ```
 
+## Examples
+
+Accumulate the number of choices across three stages.
+
+```ts
+console.log(cumprod([2, 3, 4]).join(', '));
+```
+
+```text
+2, 6, 24
+```
+
+## Other imports
+
+```ts
+import { cumprod } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

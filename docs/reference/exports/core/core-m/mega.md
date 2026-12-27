@@ -16,6 +16,28 @@ import { mega } from '@danielsimonjr/mathts-core';
 mega  // 1000000
 ```
 
+## Examples
+
+Convert three megametres to metres.
+
+```ts
+console.log((3 * mega).toExponential(1));
+```
+
+```text
+3.0e+6
+```
+
+## Other imports
+
+```ts
+import { mega } from '@danielsimonjr/mathts-functions';
+```
+
+```ts
+import { mega } from '@danielsimonjr/mathts-units';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include std in a custom math instance
 import { stdDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use std in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(stdDependencies);
+console.log(math.std(2, 4, 6));
+```
+
 ## Bundle contents
 
 `createStd`, [`mapDependencies`](../compat-m-1/mapDependencies.md), [`sqrtDependencies`](../compat-s-3/sqrtDependencies.md), `typedDependencies`, [`varianceDependencies`](../compat-u-w/varianceDependencies.md)
 
-See the reference for [`std`](std.md).
+## See also
+
+[`std`](std.md)
 
 ## Reference
 

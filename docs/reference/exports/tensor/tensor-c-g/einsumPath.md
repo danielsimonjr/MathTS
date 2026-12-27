@@ -16,6 +16,23 @@ import { einsumPath } from '@danielsimonjr/mathts-tensor';
 einsumPath(subscripts: string, operands: ReadonlyArray<Tensor | ReadonlyArray<number>>, opts?: EinsumPathOptions): EinsumPathResult
 ```
 
+## Examples
+
+Plan a matrix product from the operand shapes alone.
+
+```ts
+console.log(
+  einsumPath('ij,jk->ik', [
+    [2, 3],
+    [3, 4],
+  ]).steps[0].outputShape.join(' × ')
+);
+```
+
+```text
+2 × 4
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

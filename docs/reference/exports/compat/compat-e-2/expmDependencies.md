@@ -10,11 +10,29 @@ Pass this dependency bundle to create() to include expm in a custom math instanc
 import { expmDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use expm in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(expmDependencies);
+console.log(
+  math.expm([
+    [0, 2],
+    [0, 0],
+  ])
+);
+```
+
 ## Bundle contents
 
 [`absDependencies`](../compat-a-1/absDependencies.md), [`addDependencies`](../compat-a-1/addDependencies.md), `createExpm`, [`identityDependencies`](../compat-i-1/identityDependencies.md), [`invDependencies`](../compat-i-1/invDependencies.md), [`multiplyDependencies`](../compat-m-2/multiplyDependencies.md), `typedDependencies`
 
-See the reference for [`expm`](expm.md).
+## See also
+
+[`expm`](expm.md)
 
 ## Reference
 

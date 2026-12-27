@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include getMatrixDataType in a custom
 import { getMatrixDataTypeDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use getMatrixDataType in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(getMatrixDataTypeDependencies);
+console.log(math.getMatrixDataType([1, 2, 3]));
+```
+
 ## Bundle contents
 
 `createGetMatrixDataType`, `typedDependencies`
 
-See the reference for [`getMatrixDataType`](getMatrixDataType.md).
+## See also
+
+[`getMatrixDataType`](getMatrixDataType.md)
 
 ## Reference
 

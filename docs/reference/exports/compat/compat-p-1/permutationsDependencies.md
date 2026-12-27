@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include permutations in a custom math
 import { permutationsDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use permutations in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(permutationsDependencies);
+console.log(math.permutations(5));
+```
+
 ## Bundle contents
 
 `createPermutations`, [`factorialDependencies`](../compat-f-1/factorialDependencies.md), `typedDependencies`
 
-See the reference for [`permutations`](permutations.md).
+## See also
+
+[`permutations`](permutations.md)
 
 ## Reference
 

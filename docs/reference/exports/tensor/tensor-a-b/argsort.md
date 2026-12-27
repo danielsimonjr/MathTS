@@ -16,6 +16,20 @@ import { argsort } from '@danielsimonjr/mathts-tensor';
 argsort(t: Tensor, axis?: number | null, opts?: SortOptions): Tensor
 ```
 
+## Examples
+
+Obtain indices that sort a vector into ascending order.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+console.log(JSON.stringify(argsort(float64([9, 2, 5])).toArray()));
+```
+
+```text
+[1,2,0]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -16,6 +16,59 @@ import { ODEResults } from '@danielsimonjr/mathts-functions';
 new ODEResults(result: SolveIvpResult)
 ```
 
+## Examples
+
+Evaluate an integrated trajectory halfway through the interval.
+
+```ts
+import { solveIvp } from '@danielsimonjr/mathts-functions';
+const result = solveIvp(() => [2], [0, 1], [1], { denseOutput: true });
+const solution = new ODEResults(result);
+console.log(solution.evaluate(0.5)[0].toFixed(2));
+```
+
+```text
+2.00
+```
+
+## Public members
+
+```text
+// Output times (MATLAB `Time`).
+readonly Time: number[]
+// Output states (MATLAB `Solution`, shape `[Time.length][n]`).
+readonly Solution: number[][]
+// Flattened event times across all events (MATLAB `EventTime`).
+readonly EventTime: number[]
+// Flattened event states aligned with `EventTime` (MATLAB `EventSolution`).
+readonly EventSolution: number[][]
+// Event index (0-based) for each entry in `EventTime` (MATLAB `EventIndex`).
+readonly EventIndex: number[]
+// Solver method used.
+readonly Solver: string
+// Termination status (`0` reached end, `1` terminal event, `-1` failed).
+readonly Status: 0 | 1 | -1
+// Termination message.
+readonly Message: string
+// Execution statistics.
+readonly Stats: OdeStats
+// Continuous dense-output solution (compatible with `deval`).
+readonly sol?: IvpSolutionLike
+// Alias for `Time`.
+get t(): number[]
+// Alias for `Solution`.
+get y(): number[][]
+// Evaluate the continuous solution at scalar or array time(s).
+evaluate(tQuery: number): number[]
+evaluate(tQuery: readonly number[]): number[][]
+// Alias for `evaluate` (single scalar query).
+eval(tQuery: number): number[]
+// Evaluate the first derivative `y'(t)` via the continuous interpolant.
+evalDerivative(tQuery: number): number[]
+// Extend this solution to a new final time `tfinal` using `odextend`.
+extend(odefun: OdeRhs, tfinal: number, initval?: number | readonly number[], options?: SolveIvpOptions): ODEResults
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

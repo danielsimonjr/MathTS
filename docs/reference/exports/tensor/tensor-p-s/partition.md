@@ -16,6 +16,20 @@ import { partition } from '@danielsimonjr/mathts-tensor';
 partition(t: Tensor, kth: number | ReadonlyArray<number>, axis?: number | null): Tensor
 ```
 
+## Examples
+
+Read the middle value after partitioning around index 1.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+console.log(JSON.stringify(partition(float64([9, 2, 5]), 1).get(1)));
+```
+
+```text
+5
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

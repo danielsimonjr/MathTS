@@ -16,6 +16,58 @@ import { Poly1d } from '@danielsimonjr/mathts-functions';
 new Poly1d(cOrR: Poly1d | RealVectorInput, r = false, variable = 'x')
 ```
 
+## Examples
+
+Evaluate the polynomial x² − 1 at 3.
+
+```ts
+console.log(new Poly1d([1, 0, -1]).eval(3));
+```
+
+```text
+8
+```
+
+## Public members
+
+```text
+// Descending coefficients `[a_n, a_{n-1}, ..., a_0]` with leading zeros stripped.
+readonly coeffs: readonly number[]
+// Independent variable symbol used by toString (default `'x'`).
+readonly variable: string
+// Alias for coeffs (`numpy.poly1d.c`).
+get c(): readonly number[]
+// Polynomial degree (`coeffs.length - 1`, or `0` for the zero polynomial).
+get order(): number
+// All real and complex roots of the polynomial (`numpy.poly1d.roots`).
+get roots(): Complex[]
+// Alias for roots (`numpy.poly1d.r`).
+get r(): Complex[]
+// Evaluate this polynomial at a scalar (`number` or `Complex`), array, nested array, or Matrix.
+eval(x: number): number
+eval(x: Complex): Complex
+eval(x: readonly number[] | Float64Array): number[]
+eval(x: unknown): number | Complex | unknown
+// Negate this polynomial (`-p(x)`).
+neg(): Poly1d
+// Add another polynomial, scalar, or descending coefficient array.
+add(other: Poly1dOperand): Poly1d
+// Subtract another polynomial, scalar, or descending coefficient array.
+sub(other: Poly1dOperand): Poly1d
+// Multiply by another polynomial, scalar, or descending coefficient array.
+mul(other: Poly1dOperand): Poly1d
+// Divide by another polynomial, returning `{ quotient, remainder }`.
+div(other: Poly1dOperand): Poly1dDivResult
+// Raise this polynomial to a non-negative integer power `n`.
+pow(n: number): Poly1d
+// Return the `m`-th derivative polynomial (default `m = 1`).
+deriv(m?: number): Poly1d
+// Return the `m`-th antiderivative polynomial with integration constant(s) `k` (default `m = 1, k = 0`).
+integ(m?: number, k?: number | readonly number[]): Poly1d
+// Format as a readable algebraic expression in `this.variable`.
+toString(): string
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

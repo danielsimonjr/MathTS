@@ -16,6 +16,26 @@ import { shouldChunkParallelize } from '@danielsimonjr/mathts-parallel';
 shouldChunkParallelize(elementCount: number, threshold?: number): boolean
 ```
 
+## Details
+
+This predicate compares the element count with a cutoff. It does not inspect the worker pool.
+
+## Examples
+
+The cutoff is inclusive.
+
+```ts
+console.log(shouldChunkParallelize(127, 128), shouldChunkParallelize(128, 128));
+```
+
+```text
+false true
+```
+
+## See also
+
+[`shouldParallelize`](shouldParallelize.md), [`calculateOptimalChunks`](strategies/c-p/calculateOptimalChunks.md)
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

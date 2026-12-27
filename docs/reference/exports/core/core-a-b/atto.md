@@ -16,6 +16,28 @@ import { atto } from '@danielsimonjr/mathts-core';
 atto  // 1e-18
 ```
 
+## Examples
+
+Convert three attometres to metres.
+
+```ts
+console.log((3 * atto).toExponential(1));
+```
+
+```text
+3.0e-18
+```
+
+## Other imports
+
+```ts
+import { atto } from '@danielsimonjr/mathts-functions';
+```
+
+```ts
+import { atto } from '@danielsimonjr/mathts-units';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

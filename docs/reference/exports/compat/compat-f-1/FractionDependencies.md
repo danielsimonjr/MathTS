@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include Fraction in a custom math ins
 import { FractionDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(FractionDependencies);
+```
+
 ## Bundle contents
 
 `createFractionClass`
 
-See the reference for [`Fraction`](Fraction.md).
+## See also
+
+[`Fraction`](Fraction.md)
 
 ## Reference
 

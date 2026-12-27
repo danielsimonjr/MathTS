@@ -16,6 +16,25 @@ import { lyap } from '@danielsimonjr/mathts-compat';
 lyap(A,Q)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(
+  lyap(
+    [
+      [-2, 0],
+      [1, -4],
+    ],
+    [
+      [3, 1],
+      [1, 3],
+    ]
+  )
+);
+```
+
 ## Registered argument types
 
 ```text

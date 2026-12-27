@@ -16,6 +16,24 @@ import { tensorPinv } from '@danielsimonjr/mathts-tensor';
 tensorPinv(t: Tensor, rowAxes: ReadonlyArray<number | Index>, opts?: TensorPinvOpts): Tensor
 ```
 
+## Examples
+
+The first diagonal entry of the pseudoinverse is the reciprocal of 4.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+const a = float64([
+  [4, 0],
+  [0, 9],
+]);
+console.log(JSON.stringify(tensorPinv(a, [0]).get(0, 0)));
+```
+
+```text
+0.25
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -16,6 +16,18 @@ import { divide } from '@danielsimonjr/mathts-compat';
 divide(x, y)
 ```
 
+## Examples
+
+Divide three into eight equal parts.
+
+```ts
+console.log(divide(3, 8));
+```
+
+```text
+0.375
+```
+
 ## Registered argument types
 
 ```text

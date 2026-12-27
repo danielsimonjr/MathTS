@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include string in a custom math insta
 import { stringDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use string in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(stringDependencies);
+console.log(math.string(4.2));
+```
+
 ## Bundle contents
 
 `createString`, `typedDependencies`
 
-See the reference for [`string`](string.md).
+## See also
+
+[`string`](string.md)
 
 ## Reference
 

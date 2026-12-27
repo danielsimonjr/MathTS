@@ -10,11 +10,29 @@ Pass this dependency bundle to create() to include schur in a custom math instan
 import { schurDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use schur in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(schurDependencies);
+console.log(
+  math.schur([
+    [1, 0],
+    [-4, 3],
+  ])
+);
+```
+
 ## Bundle contents
 
 `createSchur`, [`identityDependencies`](../compat-i-1/identityDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`multiplyDependencies`](../compat-m-2/multiplyDependencies.md), [`normDependencies`](../compat-n-1/normDependencies.md), [`qrDependencies`](../compat-q/qrDependencies.md), [`subtractDependencies`](../compat-s-4/subtractDependencies.md), `typedDependencies`
 
-See the reference for [`schur`](schur.md).
+## See also
+
+[`schur`](schur.md)
 
 ## Reference
 

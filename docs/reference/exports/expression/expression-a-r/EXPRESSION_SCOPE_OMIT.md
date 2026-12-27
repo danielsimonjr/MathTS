@@ -10,6 +10,24 @@ Names excluded from the expression scope, including expression evaluators, the t
 import { EXPRESSION_SCOPE_OMIT } from '@danielsimonjr/mathts-expression';
 ```
 
+## Details
+
+```text
+EXPRESSION_SCOPE_OMIT: ReadonlySet<string>
+```
+
+## Examples
+
+Check whether evaluate is excluded from the default expression scope.
+
+```ts
+console.log(EXPRESSION_SCOPE_OMIT.has('evaluate'));
+```
+
+```text
+true
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

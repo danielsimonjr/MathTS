@@ -16,6 +16,18 @@ import { weakMixingAngle } from '@danielsimonjr/mathts-compat';
 weakMixingAngle  // 0.2229
 ```
 
+## Examples
+
+Round the weak mixing parameter to three decimal places.
+
+```ts
+console.log(weakMixingAngle.toFixed(3));
+```
+
+```text
+0.223
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

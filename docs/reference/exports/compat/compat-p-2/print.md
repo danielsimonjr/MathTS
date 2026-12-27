@@ -17,6 +17,14 @@ print(template, values)
 print(template, values, precision)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(print('Values: $1, $2, $3', [6, 9, 4]));
+```
+
 ## Registered argument types
 
 ```text

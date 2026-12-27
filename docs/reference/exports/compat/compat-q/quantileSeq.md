@@ -18,6 +18,14 @@ quantileSeq(A, [prob1, prob2, ...][, sorted])
 quantileSeq(A, N[, sorted])
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(quantileSeq([3, -1, 5, 7], 0.5));
+```
+
 ## Registered argument types
 
 ```text

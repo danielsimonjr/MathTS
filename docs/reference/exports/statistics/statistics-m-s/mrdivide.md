@@ -21,6 +21,37 @@ mrdivide(A: NumericMatrix2D | DenseMatrix | SparseMatrix, B: NumericMatrix2D | D
 mrdivide(A: unknown, B: unknown): unknown
 ```
 
+## Examples
+
+Solve for the row vector that gives [6, 8] after right multiplication.
+
+```ts
+const x = mrdivide(
+  [[6, 8]],
+  [
+    [2, 0],
+    [0, 4],
+  ]
+);
+console.log(JSON.stringify(x));
+```
+
+```text
+[[3,2]]
+```
+
+## Other imports
+
+```ts
+import { mrdivide } from '@danielsimonjr/mathts-cas';
+```
+
+Solves X B = A by right matrix division, including for symbolic operands.
+
+```ts
+import { mrdivide } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

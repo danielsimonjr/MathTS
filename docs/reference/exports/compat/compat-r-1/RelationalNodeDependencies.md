@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include RelationalNode in a custom ma
 import { RelationalNodeDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(RelationalNodeDependencies);
+```
+
 ## Bundle contents
 
 [`NodeDependencies`](../compat-n-1/NodeDependencies.md), `createRelationalNode`
 
-See the reference for [`RelationalNode`](RelationalNode.md).
+## See also
+
+[`RelationalNode`](RelationalNode.md)
 
 ## Reference
 

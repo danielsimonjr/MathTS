@@ -16,6 +16,19 @@ import { expm } from '@danielsimonjr/mathts-compat';
 expm(Matrix)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(
+  expm([
+    [0, 2],
+    [0, 0],
+  ])
+);
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -16,6 +16,21 @@ import { OptimizationEquality } from '@danielsimonjr/mathts-functions';
 new OptimizationEquality(shape: ArrayShape, elements?: readonly (ConstraintElement | null)[])
 ```
 
+## Examples
+
+Check the residual when a variable must equal ten.
+
+```ts
+import { optimvar } from '@danielsimonjr/mathts-functions';
+
+const target = optimvar('x').eq(10);
+console.log(target instanceof OptimizationEquality, target.infeasibility({ x: 7 }));
+```
+
+```text
+true 3
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

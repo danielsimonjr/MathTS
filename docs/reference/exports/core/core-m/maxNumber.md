@@ -10,6 +10,30 @@ The largest positive finite BigNumber at the default 64-digit precision and expo
 import { maxNumber } from '@danielsimonjr/mathts-core';
 ```
 
+## Details
+
+```text
+maxNumber: BigNumber
+```
+
+## Examples
+
+Inspect the upper bound in decimal notation without converting to a double.
+
+```ts
+console.log(maxNumber.toString());
+```
+
+## Other imports
+
+```ts
+import { maxNumber } from '@danielsimonjr/mathts-functions';
+```
+
+```ts
+import { maxNumber } from '@danielsimonjr/mathts-numbers';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

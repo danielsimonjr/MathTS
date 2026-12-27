@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include floor in a custom math instan
 import { floorDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use floor in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(floorDependencies);
+console.log(math.floor(3.2));
+```
+
 ## Bundle contents
 
-[`DenseMatrixDependencies`](../compat-d-1/DenseMatrixDependencies.md), `createFloor`, [`isZeroDependencies`](../compat-i-4/isZeroDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`roundDependencies`](../compat-r-2/roundDependencies.md), `typedDependencies`, [`zerosDependencies`](../compat-x-z/zerosDependencies.md)
+[`DenseMatrixDependencies`](../compat-d-1/DenseMatrixDependencies.md), `createFloor`, [`isZeroDependencies`](../compat-i-3/isZeroDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`roundDependencies`](../compat-r-2/roundDependencies.md), `typedDependencies`, [`zerosDependencies`](../compat-x-z/zerosDependencies.md)
 
-See the reference for [`floor`](floor.md).
+## See also
+
+[`floor`](floor.md)
 
 ## Reference
 

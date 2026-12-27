@@ -16,6 +16,99 @@ import { DualTensor } from '@danielsimonjr/mathts-autograd';
 new DualTensor(shape: ReadonlyArray<number>, primal: Float64Array, tangent: Float64Array)
 ```
 
+## Examples
+
+Trace a unit perturbation through the square function.
+
+```ts
+const x = new DualTensor([1], new Float64Array([3]), new Float64Array([1]));
+const y = x.square();
+console.log(y.primal[0], y.tangent[0]);
+```
+
+```text
+9 6
+```
+
+## Public members
+
+```text
+readonly shape: ReadonlyArray<number>
+readonly primal: Float64Array
+readonly tangent: Float64Array
+get data(): Float64Array
+// Lift a Tensor to a DualTensor with zero tangent.
+static fromTensor(t: Tensor): DualTensor
+// Lift a Tensor to a DualTensor with a unit tangent at flat-index `i`.
+static unitAt(t: Tensor, i: number): DualTensor
+// Extract the primal as a plain Tensor.
+toPrimalTensor(): Tensor
+// Extract the tangent as a plain Tensor.
+toTangentTensor(): Tensor
+// Elementwise addition following dual-number rule: (a+b, a'+b'); broadcasts like Tensor.
+add(other: DualTensor): DualTensor
+// Elementwise subtraction following dual-number rule: (a-b, a'-b').
+sub(other: DualTensor): DualTensor
+// Elementwise multiplication following dual-number rule: (a·b, a·b' + a'·b).
+mul(other: DualTensor): DualTensor
+// Scalar multiplication following dual-number rule: (k·a, k·a').
+scale(k: number): DualTensor
+// Elementwise division following the dual-number quotient rule: (a, a') / (b, b') = (a/b, (a'·b − a·b') / b²). The aliased case a.divide(a) is (1, 0).
+divide(other: DualTensor): DualTensor
+// Exponential. f'(x) = eˣ = y.
+exp(): DualTensor
+// Natural logarithm. f'(x) = 1/x.
+log(): DualTensor
+// Sine. f'(x) = cos(x).
+sin(): DualTensor
+// Cosine. f'(x) = −sin(x).
+cos(): DualTensor
+// Tangent. f'(x) = 1/cos²(x).
+tan(): DualTensor
+// Square root. f'(x) = 1/(2·y) where y = √x.
+sqrt(): DualTensor
+// Square (x²). f'(x) = 2x.
+square(): DualTensor
+// Reciprocal (1/x). f'(x) = −1/x².
+reciprocal(): DualTensor
+// Absolute value. f'(x) = sign(x) (subgradient 0 at exact zero).
+abs(): DualTensor
+// Fixed-exponent power x^k. f'(x) = k·x^(k−1).
+pow(k: number): DualTensor
+// Hyperbolic sine. f'(x) = cosh(x).
+sinh(): DualTensor
+// Hyperbolic cosine. f'(x) = sinh(x).
+cosh(): DualTensor
+// Hyperbolic tangent. f'(x) = 1 − tanh²(x) = 1 − y².
+tanh(): DualTensor
+// Arcsine. f'(x) = 1/√(1 − x²).
+asin(): DualTensor
+// Arccosine. f'(x) = −1/√(1 − x²).
+acos(): DualTensor
+// Arctangent. f'(x) = 1/(1 + x²).
+atan(): DualTensor
+// Inverse hyperbolic sine. f'(x) = 1/√(x² + 1).
+asinh(): DualTensor
+// Inverse hyperbolic cosine (x ≥ 1). f'(x) = 1/√(x² − 1).
+acosh(): DualTensor
+// Inverse hyperbolic tangent (|x| < 1). f'(x) = 1/(1 − x²).
+atanh(): DualTensor
+// Base-2 logarithm. f'(x) = 1/(x·ln2).
+log2(): DualTensor
+// Base-10 logarithm. f'(x) = 1/(x·ln10).
+log10(): DualTensor
+// log(1 + x). f'(x) = 1/(1 + x).
+log1p(): DualTensor
+// exp(x) − 1. f'(x) = eˣ = y + 1.
+expm1(): DualTensor
+// Cube root. f'(x) = 1/(3·y²) where y = x^(1/3) (→∞ at x = 0).
+cbrt(): DualTensor
+// Sign (−1/0/+1). f'(x) = 0 almost everywhere.
+sign(): DualTensor
+// Two-argument arctangent: atan2(this, other), this = y, other = x. Tangent: (b·a' − a·b') / (a² + b²), with a = this, b = other.
+atan2(other: DualTensor): DualTensor
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

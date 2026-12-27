@@ -16,6 +16,14 @@ import { catalan } from '@danielsimonjr/mathts-compat';
 catalan(n)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(catalan(3));
+```
+
 ## Registered argument types
 
 ```text

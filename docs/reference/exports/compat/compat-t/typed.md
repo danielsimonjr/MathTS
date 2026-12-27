@@ -17,6 +17,19 @@ typed(signatures)
 typed(name, signatures)
 ```
 
+## Examples
+
+Define a numeric overload and call it with a matching argument.
+
+```ts
+const twice = typed('twice', { number: (x) => x * 2 });
+console.log(twice(3));
+```
+
+```text
+6
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

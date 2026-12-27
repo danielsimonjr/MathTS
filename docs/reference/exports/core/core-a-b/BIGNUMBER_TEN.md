@@ -10,6 +10,30 @@ The exact value 10 represented as a BigNumber for use in arithmetic.
 import { BIGNUMBER_TEN } from '@danielsimonjr/mathts-core';
 ```
 
+## Details
+
+```text
+BIGNUMBER_TEN: BigNumber
+```
+
+## Examples
+
+Raise ten to the third power with decimal arithmetic.
+
+```ts
+console.log(BIGNUMBER_TEN.pow(3).toString());
+```
+
+```text
+1000
+```
+
+## Other imports
+
+```ts
+import { BIGNUMBER_TEN } from '@danielsimonjr/mathts-numbers';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

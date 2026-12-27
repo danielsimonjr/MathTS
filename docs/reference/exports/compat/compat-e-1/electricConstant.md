@@ -10,6 +10,18 @@ Electric permittivity of vacuum in farads per metre.
 import { electricConstant } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Express this quantity using SI base units.
+
+```ts
+console.log(electricConstant.toSI().toString());
+```
+
+```text
+8.8541878128e-12 (s^4 A^2) / (kg m^3)
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

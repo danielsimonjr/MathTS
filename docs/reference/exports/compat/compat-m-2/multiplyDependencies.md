@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include multiply in a custom math ins
 import { multiplyDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(multiplyDependencies);
+```
+
 ## Bundle contents
 
-[`addScalarDependencies`](../compat-a-1/addScalarDependencies.md), `createMultiply`, [`dotDependencies`](../compat-d-2/dotDependencies.md), [`isZeroDependencies`](../compat-i-4/isZeroDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`multiplyScalarDependencies`](../compat-m-3/multiplyScalarDependencies.md), `typedDependencies`
+[`addScalarDependencies`](../compat-a-1/addScalarDependencies.md), `createMultiply`, [`dotDependencies`](../compat-d-2/dotDependencies.md), [`isZeroDependencies`](../compat-i-3/isZeroDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`multiplyScalarDependencies`](../compat-m-3/multiplyScalarDependencies.md), `typedDependencies`
 
-See the reference for [`multiply`](multiply.md).
+## See also
+
+[`multiply`](multiply.md)
 
 ## Reference
 

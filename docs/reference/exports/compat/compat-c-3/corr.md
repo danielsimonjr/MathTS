@@ -16,6 +16,14 @@ import { corr } from '@danielsimonjr/mathts-compat';
 corr(A,B)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(corr([2, 4, 6, 8], [1, 2, 3, 6]));
+```
+
 ## Registered argument types
 
 ```text

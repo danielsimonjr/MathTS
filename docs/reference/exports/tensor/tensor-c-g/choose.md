@@ -16,6 +16,27 @@ import { choose } from '@danielsimonjr/mathts-tensor';
 choose(t: Tensor, choices: Tensor | ReadonlyArray<Tensor | NestedTensorValue>, opts?: IndexModeOptions): Tensor
 ```
 
+## Examples
+
+Pick the first value from the second array and the second value from the first.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+console.log(
+  JSON.stringify(
+    choose(float64([1, 0]), [
+      [3, 4],
+      [5, 6],
+    ]).toArray()
+  )
+);
+```
+
+```text
+[5,4]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

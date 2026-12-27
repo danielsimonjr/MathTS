@@ -16,6 +16,24 @@ import { GPU_MIN_ELEMENTS } from '@danielsimonjr/mathts-gpu';
 GPU_MIN_ELEMENTS  // 65536
 ```
 
+## Examples
+
+Compare the default workload cutoff to the number of entries in a square image.
+
+```ts
+console.log(256 * 256 >= GPU_MIN_ELEMENTS);
+```
+
+```text
+true
+```
+
+## Other imports
+
+```ts
+import { GPU_MIN_ELEMENTS } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

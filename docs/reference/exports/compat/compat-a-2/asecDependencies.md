@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include asec in a custom math instanc
 import { asecDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use asec in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(asecDependencies);
+console.log(math.asec(0.5));
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`ComplexDependencies`](../compat-c-1/ComplexDependencies.md), `createAsec`, `typedDependencies`
 
-See the reference for [`asec`](asec.md).
+## See also
+
+[`asec`](asec.md)
 
 ## Reference
 

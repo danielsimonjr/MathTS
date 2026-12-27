@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include compile in a custom math inst
 import { compileDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(compileDependencies);
+```
+
 ## Bundle contents
 
 `createCompile`, [`parseDependencies`](../compat-p-1/parseDependencies.md), `typedDependencies`
 
-See the reference for [`compile`](compile.md).
+## See also
+
+[`compile`](compile.md)
 
 ## Reference
 

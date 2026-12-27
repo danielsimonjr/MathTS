@@ -16,6 +16,14 @@ import { xgcd } from '@danielsimonjr/mathts-compat';
 xgcd(a, b)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(xgcd(8, 12));
+```
+
 ## Registered argument types
 
 ```text

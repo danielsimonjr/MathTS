@@ -16,6 +16,27 @@ import { ConditionalNode } from '@danielsimonjr/mathts-compat';
 new ConditionalNode<C extends MathNode, Y extends MathNode, N extends MathNode>(condition: C, trueExpr: Y, falseExpr: N)
 ```
 
+## Details
+
+```text
+ConditionalNode: Symbols['ConditionalNode']
+```
+
+## Examples
+
+Build a conditional expression for a numeric flag.
+
+```ts
+import { SymbolNode, ConstantNode } from '@danielsimonjr/mathts-compat';
+
+const node = new ConditionalNode(new SymbolNode('ready'), new ConstantNode(1), new ConstantNode(0));
+console.log(node.toString());
+```
+
+```text
+ready ? 1 : 0
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include AssignmentNode in a custom ma
 import { AssignmentNodeDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(AssignmentNodeDependencies);
+```
+
 ## Bundle contents
 
 [`NodeDependencies`](../compat-n-1/NodeDependencies.md), `createAssignmentNode`, [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`subsetDependencies`](../compat-s-4/subsetDependencies.md)
 
-See the reference for [`AssignmentNode`](AssignmentNode.md).
+## See also
+
+[`AssignmentNode`](AssignmentNode.md)
 
 ## Reference
 

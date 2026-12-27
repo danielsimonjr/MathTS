@@ -10,6 +10,16 @@ Pass this dependency bundle to create() to include mapTransform in a custom math
 import { mapTransformDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(mapTransformDependencies);
+```
+
 ## Bundle contents
 
 `createMapTransform`, `typedDependencies`

@@ -10,6 +10,24 @@ Combined registry of scalar operations, including their evaluation, derivative a
 import { SCALAR_OPERATORS } from '@danielsimonjr/mathts-expression';
 ```
 
+## Details
+
+```text
+SCALAR_OPERATORS: Readonly<Record<string, ScalarOperatorSpec>>
+```
+
+## Examples
+
+Check whether the scalar operator table defines addition.
+
+```ts
+console.log(Object.hasOwn(SCALAR_OPERATORS, '+'));
+```
+
+```text
+true
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

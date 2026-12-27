@@ -16,6 +16,14 @@ import { acsc } from '@danielsimonjr/mathts-compat';
 acsc(x)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(acsc(2));
+```
+
 ## Registered argument types
 
 ```text

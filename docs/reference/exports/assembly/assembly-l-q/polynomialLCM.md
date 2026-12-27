@@ -16,6 +16,19 @@ import { polynomialLCM } from '@danielsimonjr/mathts-wasm';
 polynomialLCM(a: Float64Array, b: Float64Array): Float64Array
 ```
 
+## Examples
+
+Find the least common multiple of x − 1 and x + 1.
+
+```ts
+const result = polynomialLCM(Float64Array.of(-1, 1), Float64Array.of(1, 1));
+console.log(result.join(', '));
+```
+
+```text
+-1, 0, 1
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -16,6 +16,21 @@ import { RectBivariateSpline } from '@danielsimonjr/mathts-functions';
 new RectBivariateSpline(x: SplineVectorInput, y: SplineVectorInput, z: readonly (readonly number[])[], options: RectBivariateSplineOptions = {})
 ```
 
+## Examples
+
+Interpolate a plane sampled on a rectangular grid.
+
+```ts
+const grid = [0, 1, 2, 3];
+const z = grid.map((x) => grid.map((y) => x + y));
+const fit = new RectBivariateSpline(grid, grid, z);
+console.log(fit.ev(0.5, 1.5).toFixed(2));
+```
+
+```text
+2.00
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

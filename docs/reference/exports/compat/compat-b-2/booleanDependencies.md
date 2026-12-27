@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include boolean in a custom math inst
 import { booleanDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use boolean in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(booleanDependencies);
+console.log(math.boolean(0));
+```
+
 ## Bundle contents
 
 `createBoolean`, `typedDependencies`
 
-See the reference for [`boolean`](boolean.md).
+## See also
+
+[`boolean`](boolean.md)
 
 ## Reference
 

@@ -16,6 +16,18 @@ import { isCollection } from '@danielsimonjr/mathts-compat';
 isCollection(value: unknown): boolean
 ```
 
+## Examples
+
+Check whether an array counts as a collection.
+
+```ts
+console.log(isCollection([3, 4]));
+```
+
+```text
+true
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

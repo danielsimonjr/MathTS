@@ -19,6 +19,18 @@ new Fraction(json: { n: string | number | bigint; d: string | number | bigint; }
 new Fraction(numerator: number | bigint, denominator: number | bigint)
 ```
 
+## Examples
+
+Reduce six eighths to lowest terms.
+
+```ts
+console.log(new Fraction(6, 8).toFraction());
+```
+
+```text
+3/4
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

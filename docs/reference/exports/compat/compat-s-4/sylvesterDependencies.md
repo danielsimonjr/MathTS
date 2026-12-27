@@ -10,11 +10,39 @@ Pass this dependency bundle to create() to include sylvester in a custom math in
 import { sylvesterDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use sylvester in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(sylvesterDependencies);
+console.log(
+  math.sylvester(
+    [
+      [-1, -2],
+      [1, 1],
+    ],
+    [
+      [-2, 1],
+      [-1, 2],
+    ],
+    [
+      [-3, 2],
+      [3, 0],
+    ]
+  )
+);
+```
+
 ## Bundle contents
 
 [`absDependencies`](../compat-a-1/absDependencies.md), [`addDependencies`](../compat-a-1/addDependencies.md), [`concatDependencies`](../compat-c-2/concatDependencies.md), `createSylvester`, [`identityDependencies`](../compat-i-1/identityDependencies.md), [`indexDependencies`](../compat-i-1/indexDependencies-2.md), [`lusolveDependencies`](../compat-l-2/lusolveDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`matrixFromColumnsDependencies`](../compat-m-1/matrixFromColumnsDependencies.md), [`multiplyDependencies`](../compat-m-2/multiplyDependencies.md), [`rangeDependencies`](../compat-r-1/rangeDependencies-2.md), [`schurDependencies`](../compat-s-1/schurDependencies.md), [`subsetDependencies`](subsetDependencies.md), [`subtractDependencies`](subtractDependencies.md), [`transposeDependencies`](../compat-t/transposeDependencies.md), `typedDependencies`
 
-See the reference for [`sylvester`](sylvester.md).
+## See also
+
+[`sylvester`](sylvester.md)
 
 ## Reference
 

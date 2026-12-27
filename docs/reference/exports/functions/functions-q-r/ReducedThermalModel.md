@@ -16,6 +16,70 @@ import { ReducedThermalModel } from '@danielsimonjr/mathts-functions';
 new ReducedThermalModel(params: { K: number[][]; M: number[][]; F: number[]; Basis: number[][]; DirichletLift: number[]; Eigenvalues: number[]; Mesh: FEMesh; })
 ```
 
+## Examples
+
+Reconstruct the steady temperatures relative to a fixed boundary value.
+
+```ts
+import { FEMesh } from '@danielsimonjr/mathts-functions';
+
+const mesh = new FEMesh({
+  dimension: 2,
+  nodes: [
+    [0, 1, 0],
+    [0, 0, 1],
+  ],
+  elements: [[1], [2], [3]],
+  geometricOrder: 'linear',
+  maxElementSize: Math.SQRT2,
+  minElementSize: 1,
+  elementRegions: [1],
+});
+const model = new ReducedThermalModel({
+  K: [[2]],
+  M: [[1]],
+  F: [10],
+  Basis: [[0, 1, 0]],
+  DirichletLift: [20, 20, 20],
+  Eigenvalues: [2],
+  Mesh: mesh,
+});
+console.log(model.solveSteady().T.join(', '));
+```
+
+```text
+20, 25, 20
+```
+
+## Public members
+
+```text
+// Runtime kind tag.
+readonly kind: 'ReducedThermalModel'
+// Reduced thermal conductivity/stiffness matrix `K_r` (`r × r`).
+readonly K: number[][]
+// Reduced heat-capacity/mass matrix `M_r` (`r × r`).
+readonly M: number[][]
+// Reduced thermal load vector `F_r` (length `r`).
+readonly F: number[]
+// Basis columns `Basis[coordinate][fullDof]`: interface coordinates first, then modes.
+readonly Basis: number[][]
+// Particular Dirichlet lifting vector `ud`.
+readonly DirichletLift: number[]
+// Thermal decay eigenvalues `λ_k` of the reduced model.
+readonly Eigenvalues: number[]
+// Underlying finite-element mesh.
+readonly Mesh: FEMesh
+// Number of reduced modes `r`.
+get NumModes(): number
+// Solve reduced steady-state heat conduction `K_r q = F_r`.
+solveSteady(fReduced?: number[]): { q: number[]; T: number[]; }
+// Integrate reduced thermal transient `M_r q' + K_r q = F_r` via Crank-Nicolson.
+solveTransient(tlist: number[], q0?: number[], fFunc?: (t: number) => number[]): { t: number[]; q: number[][]; T: number[][]; }
+// Reconstruct full nodal temperature field `T = V q + T_d` from reduced coordinates `q`.
+reconstruct(q: readonly number[]): number[]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

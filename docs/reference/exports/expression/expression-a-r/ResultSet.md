@@ -16,6 +16,32 @@ import { ResultSet } from '@danielsimonjr/mathts-expression';
 new ResultSet(entries?: unknown[])
 ```
 
+## Examples
+
+Read the visible results of a block in order.
+
+```ts
+console.log(new ResultSet([2, 4]).entries.join(', '));
+```
+
+```text
+2, 4
+```
+
+## Public members
+
+```text
+entries: unknown[]
+// The type guard `isResultSet` reads this from the constructor prototype.
+get isResultSet(): true
+get type(): 'ResultSet'
+// The array with the results held by this ResultSet.
+valueOf(): unknown[]
+toString(): string
+toJSON(): ResultSetJSON
+static fromJSON(json: ResultSetJSON): ResultSet
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

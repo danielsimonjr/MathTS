@@ -16,6 +16,39 @@ import { ArgumentsError } from '@danielsimonjr/mathts-core';
 new ArgumentsError(fn: string, count: number, min: number, max?: number)
 ```
 
+## Examples
+
+Read the error code so a caller can handle this condition independently of the message.
+
+```ts
+const error = new ArgumentsError('distance', 1, 2);
+console.log(error.code);
+```
+
+```text
+ARGUMENTS_COUNT
+```
+
+## Public members
+
+```text
+fn: string
+count: number
+min: number
+max: number | undefined
+isArgumentsError: true
+// The machine-readable code: `ARGUMENTS_COUNT`.
+get code(): ErrorCode
+// Brand of the MathTS error framework.
+get isMathError(): true
+```
+
+## Other imports
+
+```ts
+import { ArgumentsError } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

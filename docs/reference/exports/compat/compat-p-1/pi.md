@@ -16,6 +16,18 @@ import { pi } from '@danielsimonjr/mathts-compat';
 pi  // 3.141592653589793
 ```
 
+## Examples
+
+Find the area of a circle with radius five.
+
+```ts
+console.log((pi * 5 ** 2).toFixed(3));
+```
+
+```text
+78.540
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

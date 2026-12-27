@@ -16,6 +16,18 @@ import { LN2 } from '@danielsimonjr/mathts-wasm';
 LN2.value  // 0.6931471805599453
 ```
 
+## Examples
+
+Find the natural logarithm of eight.
+
+```ts
+console.log((3 * LN2.value).toFixed(5));
+```
+
+```text
+2.07944
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

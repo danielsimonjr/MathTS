@@ -16,6 +16,14 @@ import { setCartesian } from '@danielsimonjr/mathts-compat';
 setCartesian(set1, set2)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(setCartesian([1, 2], [3, 4]));
+```
+
 ## Registered argument types
 
 ```text

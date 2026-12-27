@@ -10,6 +10,20 @@ Fermi coupling constant for the weak interaction, expressed in GeV⁻².
 import { fermiCoupling } from '@danielsimonjr/mathts-functions';
 ```
 
+## Details
+
+```text
+fermiCoupling: CoreUnit
+```
+
+## Examples
+
+Express the quantity in SI base units.
+
+```ts
+console.log(fermiCoupling.toSI().toString());
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include xgcd in a custom math instanc
 import { xgcdDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use xgcd in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(xgcdDependencies);
+console.log(math.xgcd(8, 12));
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), `createXgcd`, [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), `typedDependencies`
 
-See the reference for [`xgcd`](xgcd.md).
+## See also
+
+[`xgcd`](xgcd.md)
 
 ## Reference
 

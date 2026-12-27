@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include composition in a custom math 
 import { compositionDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use composition in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(compositionDependencies);
+console.log(math.composition(5, 3));
+```
+
 ## Bundle contents
 
-[`addScalarDependencies`](../compat-a-1/addScalarDependencies.md), [`combinationsDependencies`](combinationsDependencies.md), `createComposition`, [`isIntegerDependencies`](../compat-i-3/isIntegerDependencies.md), [`isNegativeDependencies`](../compat-i-3/isNegativeDependencies.md), [`isPositiveDependencies`](../compat-i-4/isPositiveDependencies.md), [`largerDependencies`](../compat-l-1/largerDependencies.md), `typedDependencies`
+[`addScalarDependencies`](../compat-a-1/addScalarDependencies.md), [`combinationsDependencies`](../compat-c-1/combinationsDependencies.md), `createComposition`, [`isIntegerDependencies`](../compat-i-2/isIntegerDependencies.md), [`isNegativeDependencies`](../compat-i-2/isNegativeDependencies.md), [`isPositiveDependencies`](../compat-i-3/isPositiveDependencies.md), [`largerDependencies`](../compat-l-1/largerDependencies.md), `typedDependencies`
 
-See the reference for [`composition`](composition.md).
+## See also
+
+[`composition`](composition.md)
 
 ## Reference
 

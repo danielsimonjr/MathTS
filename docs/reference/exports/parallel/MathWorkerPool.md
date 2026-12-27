@@ -8,6 +8,7 @@ Schedules computations across workers and chooses how to divide large inputs int
 
 ```ts
 import { MathWorkerPool } from '@danielsimonjr/mathts-parallel';
+import { mathWorkerPool } from '@danielsimonjr/mathts-parallel';
 ```
 
 ## Usage
@@ -15,6 +16,137 @@ import { MathWorkerPool } from '@danielsimonjr/mathts-parallel';
 ```text
 new MathWorkerPool(config?: Partial<WorkerPoolConfig>)
 ```
+
+## Shared instance
+
+`mathWorkerPool`
+
+Shared worker pool for splitting large workloads into chunks and combining the results.
+
+## Details
+
+The package locates the worker script and registers its numeric kernels automatically. The shared mathWorkerPool is independent of the pool inside computePool.
+
+Use exec to invoke a registered method by name. Set taskTimeout in the third argument to bound the wait in milliseconds.
+
+## Examples
+
+Sum two elements starting at index 1. The final argument of sumChunk is a length.
+
+```ts
+const pool = new MathWorkerPool({ maxWorkers: 1 });
+try {
+  const data = new Float64Array([2, 3, 5, 7]);
+  const total = await pool.exec('sumChunk', [data.buffer, 1, 2]);
+  console.log(total);
+} finally {
+  await pool.terminate();
+}
+```
+
+```text
+8
+```
+
+Read the current worker count without starting a new pool.
+
+```ts
+console.log(mathWorkerPool.stats().totalWorkers);
+```
+
+## Public members
+
+```text
+// Promise that resolves when the pool is fully ready (workers spawned). Particularly useful with `eagerInit: true`.
+ready: Promise<void>
+// Initialize the worker pool
+initialize(): Promise<void>
+// Check if pool is ready
+isReady(): boolean
+// Pre-spawn and warm up workers to eliminate cold-start latency.
+warmup(count?: number): Promise<void>
+// Get current configuration
+getConfig(): Readonly<WorkerPoolConfig>
+// Update configuration
+updateConfig(config: Partial<WorkerPoolConfig>): void
+// Determine if operation should be parallelized
+shouldParallelize(elementCount: number, options?: TaskOptions): boolean
+// Get pool statistics
+stats(): PoolStats
+// Get enhanced pool statistics including performance metrics.
+enhancedStats(): EnhancedPoolStats
+// Reset collected performance metrics
+resetMetrics(): void
+// Execute a method in the worker pool
+exec<T>(method: string, params: unknown[], options?: TaskOptions): Promise<T>
+// Execute a function directly (for simple parallelization)
+execFunction<T, R>(fn: (arg: T) => R, arg: T, options?: TaskOptions): Promise<R>
+// Parallel sum of array elements
+sum(data: Float64Array, options?: TaskOptions): Promise<ParallelResult<number>>
+// Parallel product of array elements
+prod(data: Float64Array, options?: TaskOptions): Promise<ParallelResult<number>>
+// Parallel dot product
+dot(a: Float64Array, b: Float64Array, options?: TaskOptions): Promise<ParallelResult<number>>
+// Parallel element-wise operation
+elementwise(a: Float64Array, b: Float64Array, op: 'add' | 'subtract' | 'multiply' | 'divide', options?: TaskOptions): Promise<ParallelResult<Float64Array>>
+// Parallel scale operation
+scale(data: Float64Array, scalar: number, options?: TaskOptions): Promise<ParallelResult<Float64Array>>
+// Element-wise bitwise binary op over two `Int32Array`s.
+bitwiseBinary(a: Int32Array, b: Int32Array, op: 'bitAnd' | 'bitOr' | 'bitXor' | 'leftShift' | 'rightArithShift' | 'rightLogShift', options?: TaskOptions): Promise<ParallelResult<Int32Array>>
+// Element-wise bitwise op on an `Int32Array` with a scalar second operand.
+bitwiseScalar(a: Int32Array, scalar: number, op: 'bitAnd' | 'bitOr' | 'bitXor' | 'leftShift' | 'rightArithShift' | 'rightLogShift', options?: TaskOptions): Promise<ParallelResult<Int32Array>>
+// Unary bitwise NOT (`~a[i]`) over an `Int32Array`.
+bitwiseNot(a: Int32Array, options?: TaskOptions): Promise<ParallelResult<Int32Array>>
+// Parallel matrix multiplication
+matmul(a: Float64Array, aRows: number, aCols: number, b: Float64Array, bCols: number, options?: TaskOptions): Promise<ParallelResult<Float64Array>>
+// Parallel matrix transpose
+transpose(data: Float64Array, rows: number, cols: number, options?: TaskOptions): Promise<ParallelResult<Float64Array>>
+// Find min and max values in parallel
+minMax(data: Float64Array, options?: TaskOptions): Promise<ParallelResult<{ min: number; max: number; minIdx: number; maxIdx: number; }>>
+// Compute variance in parallel using Welford's algorithm
+variance(data: Float64Array, options?: TaskOptions): Promise<ParallelResult<{ mean: number; variance: number; std: number; }>>
+// Compute norm (Euclidean length) in parallel
+norm(data: Float64Array, options?: TaskOptions): Promise<ParallelResult<number>>
+// Compute Euclidean distance in parallel
+distance(a: Float64Array, b: Float64Array, options?: TaskOptions): Promise<ParallelResult<number>>
+// Apply unary function in parallel
+unary(data: Float64Array, fn: UnaryFn, options?: TaskOptions): Promise<ParallelResult<Float64Array>>
+// Apply a caller-supplied unary numeric function in parallel.
+applyKernel(data: Float64Array, fnSource: string, options?: TaskOptions): Promise<ParallelResult<Float64Array>>
+// Apply a caller-supplied binary numeric function in parallel.
+applyKernel2(a: Float64Array, b: Float64Array, fnSource: string, options?: TaskOptions): Promise<ParallelResult<Float64Array>>
+// Compute a batch of independent radix-2 FFTs in parallel.
+fftBatch(real: Float64Array, imag: Float64Array, frameCount: number, frameLength: number, inverse?: boolean, options?: TaskOptions): Promise<ParallelResult<{ real: Float64Array; imag: Float64Array; }>>
+// Compute an all-pairs Euclidean distance matrix in parallel.
+distanceMatrix(points: Float64Array, n: number, dim: number, options?: TaskOptions): Promise<ParallelResult<Float64Array>>
+// Count concordant (`P`) and discordant (`Q`) pairs for Kendall's rank correlation across balanced upper-triangular row bands.
+kendallTauPairs(x: Float64Array, y: Float64Array, options?: TaskOptions): Promise<ParallelResult<{ P: number; Q: number; }>>
+theilSenSlopes(x: Float64Array, y: Float64Array, options?: TaskOptions): Promise<ParallelResult<Float64Array>>
+// Compute histogram in parallel
+histogram(data: Float64Array, bins: number, min?: number, max?: number, options?: TaskOptions): Promise<ParallelResult<number[]>>
+// Matrix-vector multiplication in parallel
+matvec(matrix: Float64Array, rows: number, cols: number, vector: Float64Array, options?: TaskOptions): Promise<ParallelResult<Float64Array>>
+// Outer product in parallel
+outer(a: Float64Array, b: Float64Array, options?: TaskOptions): Promise<ParallelResult<Float64Array>>
+// Find first element matching predicate
+find<T>(data: T[], predicate: (item: T) => boolean, options?: TaskOptions): Promise<ParallelResult<{ found: boolean; value?: T; index?: number; }>>
+// Sort array in parallel (merge sort approach)
+sort<T>(data: T[], compare?: (a: T, b: T) => number, options?: TaskOptions): Promise<ParallelResult<T[]>>
+// Parallel map operation
+map<T, R>(data: T[], fn: (item: T) => R, options?: TaskOptions): Promise<ParallelResult<R[]>>
+// Parallel reduce operation
+reduce<T, R>(data: T[], fn: (acc: R, item: T) => R, initial: R, options?: TaskOptions): Promise<ParallelResult<R>>
+// Parallel filter operation
+filter<T>(data: T[], predicate: (item: T) => boolean, options?: TaskOptions): Promise<ParallelResult<T[]>>
+// Terminate the worker pool
+terminate(force?: boolean): Promise<void>
+// Clear pending tasks
+clear(): void
+```
+
+## See also
+
+[`initializePool`](initializePool.md), [`terminatePool`](terminatePool.md), [`getPoolStats`](workerpool/a-v/getPoolStats.md), [`DEFAULT_WORKER_CONFIG`](DEFAULT_WORKER_CONFIG.md), [`ComputePool`](ComputePool.md)
 
 ## Reference
 

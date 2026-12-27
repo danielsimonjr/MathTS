@@ -16,6 +16,24 @@ import { scatter } from '@danielsimonjr/mathts-tensor';
 scatter(t: Tensor, axis: number, indices: readonly number[], updates: Tensor, opts?: ScatterOpts): Tensor
 ```
 
+## Examples
+
+Write one column of updates into column zero.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+const a = float64([
+  [1, 2],
+  [3, 4],
+]);
+console.log(JSON.stringify(scatter(a, 1, [0], float64([[7], [8]])).toArray()));
+```
+
+```text
+[[7,2],[8,4]]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

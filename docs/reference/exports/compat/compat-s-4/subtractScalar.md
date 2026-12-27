@@ -21,6 +21,18 @@ subtractScalar(Fraction, Fraction)
 subtractScalar(Unit, Unit)
 ```
 
+## Examples
+
+Find the signed change in a scalar reading.
+
+```ts
+console.log(subtractScalar(3, 5));
+```
+
+```text
+-2
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

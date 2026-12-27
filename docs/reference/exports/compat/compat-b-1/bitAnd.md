@@ -16,6 +16,14 @@ import { bitAnd } from '@danielsimonjr/mathts-compat';
 bitAnd(x, y)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(bitAnd(53, 131));
+```
+
 ## Registered argument types
 
 ```text

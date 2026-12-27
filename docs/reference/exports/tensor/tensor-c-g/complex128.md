@@ -17,6 +17,19 @@ complex128(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorVa
 complex128(re: number, im: number): Tensor
 ```
 
+## Examples
+
+Measure the storage in bytes for two entries after conversion.
+
+```ts
+const values = complex128([0, 1]);
+console.log(values.dtype, values.nbytes);
+```
+
+```text
+complex128 32
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

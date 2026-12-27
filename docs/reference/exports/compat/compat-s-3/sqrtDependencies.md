@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include sqrt in a custom math instanc
 import { sqrtDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use sqrt in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(sqrtDependencies);
+console.log(math.sqrt(25));
+```
+
 ## Bundle contents
 
 [`ComplexDependencies`](../compat-c-1/ComplexDependencies.md), `createSqrt`, `typedDependencies`
 
-See the reference for [`sqrt`](sqrt.md).
+## See also
+
+[`sqrt`](sqrt.md)
 
 ## Reference
 

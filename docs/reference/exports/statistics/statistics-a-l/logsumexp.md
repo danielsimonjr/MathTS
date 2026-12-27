@@ -17,6 +17,24 @@ logsumexp(any)
 logsumexp(any, any)
 ```
 
+## Examples
+
+Combine two large log weights without overflowing.
+
+```ts
+console.log(logsumexp([1000, 1000]).toFixed(4));
+```
+
+```text
+1000.6931
+```
+
+## Other imports
+
+```ts
+import { logsumexp } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

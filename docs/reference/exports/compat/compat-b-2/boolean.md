@@ -16,6 +16,14 @@ import { boolean } from '@danielsimonjr/mathts-compat';
 boolean(x)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(boolean(0));
+```
+
 ## Registered argument types
 
 ```text

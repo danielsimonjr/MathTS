@@ -16,6 +16,28 @@ import { micro } from '@danielsimonjr/mathts-core';
 micro  // 0.000001
 ```
 
+## Examples
+
+Convert three micrometres to metres.
+
+```ts
+console.log((3 * micro).toExponential(1));
+```
+
+```text
+3.0e-6
+```
+
+## Other imports
+
+```ts
+import { micro } from '@danielsimonjr/mathts-functions';
+```
+
+```ts
+import { micro } from '@danielsimonjr/mathts-units';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include ceil in a custom math instanc
 import { ceilDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use ceil in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(ceilDependencies);
+console.log(math.ceil(3.2));
+```
+
 ## Bundle contents
 
-[`DenseMatrixDependencies`](../compat-d-1/DenseMatrixDependencies.md), `createCeil`, [`isZeroDependencies`](../compat-i-4/isZeroDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`roundDependencies`](../compat-r-2/roundDependencies.md), `typedDependencies`, [`zerosDependencies`](../compat-x-z/zerosDependencies.md)
+[`DenseMatrixDependencies`](../compat-d-1/DenseMatrixDependencies.md), `createCeil`, [`isZeroDependencies`](../compat-i-3/isZeroDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`roundDependencies`](../compat-r-2/roundDependencies.md), `typedDependencies`, [`zerosDependencies`](../compat-x-z/zerosDependencies.md)
 
-See the reference for [`ceil`](ceil.md).
+## See also
+
+[`ceil`](ceil.md)
 
 ## Reference
 

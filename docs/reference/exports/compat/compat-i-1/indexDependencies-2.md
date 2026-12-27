@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include index in a custom math instan
 import { indexDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(indexDependencies);
+```
+
 ## Bundle contents
 
 [`IndexDependencies`](IndexDependencies.md), `createIndex`, `typedDependencies`
 
-See the reference for [`index`](index-2.md).
+## See also
+
+[`index`](index-2.md)
 
 ## Reference
 

@@ -16,6 +16,27 @@ import { FunctionAssignmentNode } from '@danielsimonjr/mathts-expression';
 new FunctionAssignmentNode(name: string, params: string[] | ParamWithType[], expr: MathNode)
 ```
 
+## Details
+
+```text
+FunctionAssignmentNode: ReturnType<typeof createFunctionAssignmentNode>
+```
+
+## Examples
+
+Construct the identity function as an expression.
+
+```ts
+import { SymbolNode } from '@danielsimonjr/mathts-expression';
+
+const node = new FunctionAssignmentNode('identity', ['x'], new SymbolNode('x'));
+console.log(node.toString());
+```
+
+```text
+identity(x) = x
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

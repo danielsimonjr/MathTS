@@ -16,6 +16,14 @@ import { reshape } from '@danielsimonjr/mathts-compat';
 reshape(x, sizes)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(reshape([1, 2, 3, 4, 5, 6], [2, 3]));
+```
+
 ## Registered argument types
 
 ```text

@@ -16,6 +16,24 @@ import { isfloat } from '@danielsimonjr/mathts-tensor';
 isfloat(x: unknown): boolean
 ```
 
+## Examples
+
+Check the storage type of a tensor whose values are whole numbers.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+const a = float64([
+  [1, 2],
+  [3, 4],
+]);
+console.log(JSON.stringify(isfloat(a)));
+```
+
+```text
+true
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

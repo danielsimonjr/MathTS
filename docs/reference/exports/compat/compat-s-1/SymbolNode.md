@@ -16,6 +16,24 @@ import { SymbolNode } from '@danielsimonjr/mathts-compat';
 new SymbolNode(name: string)
 ```
 
+## Details
+
+```text
+SymbolNode: Symbols['SymbolNode']
+```
+
+## Examples
+
+Resolve a symbol in a supplied scope.
+
+```ts
+console.log(new SymbolNode('height').evaluate({ height: 12 }));
+```
+
+```text
+12
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

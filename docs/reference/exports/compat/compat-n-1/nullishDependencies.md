@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include nullish in a custom math inst
 import { nullishDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(nullishDependencies);
+```
+
 ## Bundle contents
 
 `createNullish`, [`deepEqualDependencies`](../compat-d-1/deepEqualDependencies.md), [`flattenDependencies`](../compat-f-2/flattenDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`sizeDependencies`](../compat-s-3/sizeDependencies.md), `typedDependencies`
 
-See the reference for [`nullish`](nullish.md).
+## See also
+
+[`nullish`](nullish.md)
 
 ## Reference
 

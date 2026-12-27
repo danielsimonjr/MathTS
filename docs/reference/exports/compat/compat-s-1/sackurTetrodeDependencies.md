@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include sackurTetrode in a custom mat
 import { sackurTetrodeDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(sackurTetrodeDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), `createSackurTetrode`
 
-See the reference for [`sackurTetrode`](sackurTetrode.md).
+## See also
+
+[`sackurTetrode`](sackurTetrode.md)
 
 ## Reference
 

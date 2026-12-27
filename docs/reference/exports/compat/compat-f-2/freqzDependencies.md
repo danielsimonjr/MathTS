@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include freqz in a custom math instan
 import { freqzDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use freqz in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(freqzDependencies);
+console.log(math.freqz([1, 2], [1, 2, 3]));
+```
+
 ## Bundle contents
 
 [`ComplexDependencies`](../compat-c-1/ComplexDependencies.md), [`addDependencies`](../compat-a-1/addDependencies.md), `createFreqz`, [`divideDependencies`](../compat-d-1/divideDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`multiplyDependencies`](../compat-m-2/multiplyDependencies.md), `typedDependencies`
 
-See the reference for [`freqz`](freqz.md).
+## See also
+
+[`freqz`](freqz.md)
 
 ## Reference
 

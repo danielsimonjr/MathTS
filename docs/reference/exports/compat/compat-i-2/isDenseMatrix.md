@@ -16,6 +16,20 @@ import { isDenseMatrix } from '@danielsimonjr/mathts-compat';
 isDenseMatrix(value: unknown): boolean
 ```
 
+## Examples
+
+Check the storage type of a dense matrix.
+
+```ts
+import { matrix } from '@danielsimonjr/mathts-compat';
+
+console.log(isDenseMatrix(matrix([[1, 2]], 'dense')));
+```
+
+```text
+true
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

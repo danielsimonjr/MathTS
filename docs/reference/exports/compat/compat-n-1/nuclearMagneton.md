@@ -10,6 +10,18 @@ Unit of nuclear magnetic moment in joules per tesla, defined using the proton ma
 import { nuclearMagneton } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Express this quantity using SI base units.
+
+```ts
+console.log(nuclearMagneton.toSI().toString());
+```
+
+```text
+5.0507837461e-27 m^2 A
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

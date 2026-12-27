@@ -16,6 +16,44 @@ import { PartitionedMap } from '@danielsimonjr/mathts-core';
 new PartitionedMap(a: Map<K, V>, b: Map<K, V>, bKeys: Set<K>)
 ```
 
+## Examples
+
+Keep a local variable separate from a shared coefficient.
+
+```ts
+const shared = new Map([['scale', 3]]);
+const local = new Map([['x', 2]]);
+const scope = new PartitionedMap(shared, local, new Set(['x']));
+scope.set('x', 5);
+console.log(scope.get('scale'), local.get('x'));
+```
+
+```text
+3 5
+```
+
+## Public members
+
+```text
+a: Map<K, V>
+b: Map<K, V>
+bKeys: Set<K>
+get(key: K): V | undefined
+set(key: K, value: V): this
+has(key: K): boolean
+// Return the value for `key`; when the key is absent, set it to `defaultValue` first. Declared because the ESNext `Map` (TC39 upsert) has it, and `implements Map` requires it.
+getOrInsert(key: K, defaultValue: V): V
+// Return the value for `key`; when the key is absent, set it to `callback(key)` first. Declared because the ESNext `Map` (TC39 upsert) has it, and `implements Map` requires it.
+getOrInsertComputed(key: K, callback: (key: K) => V): V
+keys(): MapKeyIterator<K, V>
+values(): MapValueIterator<K, V>
+entries(): MapEntriesIterator<K, V>
+forEach(callback: (value: V, key: K, map: Map<K, V>) => void): void
+delete(key: K): boolean
+clear(): void
+get size(): number
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

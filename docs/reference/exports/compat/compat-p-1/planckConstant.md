@@ -10,6 +10,18 @@ Constant relating a photon’s energy to its frequency, exactly 6.62607015 × 10
 import { planckConstant } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Express this quantity using SI base units.
+
+```ts
+console.log(planckConstant.toSI().toString());
+```
+
+```text
+6.62607015e-34 (kg m^2) / s
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

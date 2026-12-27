@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include acosh in a custom math instan
 import { acoshDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use acosh in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(acoshDependencies);
+console.log(math.acosh(1.5));
+```
+
 ## Bundle contents
 
 [`ComplexDependencies`](../compat-c-1/ComplexDependencies.md), `createAcosh`, `typedDependencies`
 
-See the reference for [`acosh`](acosh.md).
+## See also
+
+[`acosh`](acosh.md)
 
 ## Reference
 

@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include asin in a custom math instanc
 import { asinDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use asin in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(asinDependencies);
+console.log(math.asin(0.5));
+```
+
 ## Bundle contents
 
 [`ComplexDependencies`](../compat-c-1/ComplexDependencies.md), `createAsin`, `typedDependencies`
 
-See the reference for [`asin`](asin.md).
+## See also
+
+[`asin`](asin.md)
 
 ## Reference
 

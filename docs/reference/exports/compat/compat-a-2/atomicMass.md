@@ -10,6 +10,18 @@ Atomic mass constant in kilograms, equal to one twelfth of the mass of a carbon-
 import { atomicMass } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Express this quantity using SI base units.
+
+```ts
+console.log(atomicMass.toSI().toString());
+```
+
+```text
+1.6605390666e-27 kg
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

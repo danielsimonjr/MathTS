@@ -16,6 +16,14 @@ import { deepEqual } from '@danielsimonjr/mathts-compat';
 deepEqual(x, y)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(deepEqual([1, 3, 4], [1, 3, 4]));
+```
+
 ## Registered argument types
 
 ```text

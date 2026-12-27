@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include resolve in a custom math inst
 import { resolveDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(resolveDependencies);
+```
+
 ## Bundle contents
 
 [`ConstantNodeDependencies`](../compat-c-1/ConstantNodeDependencies.md), [`FunctionNodeDependencies`](../compat-f-1/FunctionNodeDependencies.md), [`OperatorNodeDependencies`](../compat-o/OperatorNodeDependencies.md), [`ParenthesisNodeDependencies`](../compat-p-1/ParenthesisNodeDependencies.md), `createResolve`, [`parseDependencies`](../compat-p-1/parseDependencies.md), `typedDependencies`
 
-See the reference for [`resolve`](resolve.md).
+## See also
+
+[`resolve`](resolve.md)
 
 ## Reference
 

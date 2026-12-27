@@ -17,6 +17,14 @@ freqz(b, a)
 freqz(b, a, w)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(freqz([1, 2], [1, 2, 3]));
+```
+
 ## Registered argument types
 
 ```text

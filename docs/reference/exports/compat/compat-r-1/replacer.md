@@ -16,6 +16,20 @@ import { replacer } from '@danielsimonjr/mathts-compat';
 replacer(this: unknown, key: string, value: unknown): unknown
 ```
 
+## Examples
+
+Serialize the real and imaginary parts for a later round trip.
+
+```ts
+import { complex } from '@danielsimonjr/mathts-compat';
+
+console.log(JSON.stringify(complex(2, 3), replacer));
+```
+
+```text
+{"mathjs":"Complex","re":2,"im":3}
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

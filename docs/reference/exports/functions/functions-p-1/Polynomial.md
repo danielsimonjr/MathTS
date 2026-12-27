@@ -16,6 +16,26 @@ import { Polynomial } from '@danielsimonjr/mathts-functions';
 new Polynomial(coef: RealSeriesOperand | RealVectorInput, domain?: SeriesDomain, window?: SeriesDomain, symbol?: string)
 ```
 
+## Examples
+
+Evaluate the first-degree basis polynomial at 2.
+
+```ts
+console.log(new Polynomial([0, 1]).eval(2));
+```
+
+```text
+2
+```
+
+## Public members
+
+```text
+// Recurrence and default domain of the powers of `x`.
+static readonly family: SeriesFamily
+readonly kind: 'Polynomial'
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -10,6 +10,34 @@ A table of physical constants keyed by name. Each entry contains the measured or
 import { physical_constants } from '@danielsimonjr/mathts-core';
 ```
 
+## Details
+
+```text
+physical_constants: Readonly<Record<string, PhysicalConstantEntry>>
+```
+
+## Examples
+
+Inspect the value, unit and uncertainty of the speed of light.
+
+```ts
+console.log(physical_constants['speed of light in vacuum'].join(', '));
+```
+
+```text
+299792458, m s^-1, 0
+```
+
+## Other imports
+
+```ts
+import { physical_constants } from '@danielsimonjr/mathts-functions';
+```
+
+```ts
+import { physical_constants } from '@danielsimonjr/mathts-units';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

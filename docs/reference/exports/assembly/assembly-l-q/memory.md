@@ -10,6 +10,14 @@ WebAssembly linear memory shared by the module and its host. Read memory.buffer 
 import { memory } from '@danielsimonjr/mathts-wasm';
 ```
 
+## Examples
+
+Count the currently allocated 64 KiB memory pages.
+
+```ts
+console.log(memory.buffer.byteLength / 65536);
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

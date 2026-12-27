@@ -16,6 +16,18 @@ import { Chain } from '@danielsimonjr/mathts-compat';
 new Chain(value?: unknown)
 ```
 
+## Examples
+
+Read the initial value of a chain.
+
+```ts
+console.log(new Chain(15).done());
+```
+
+```text
+15
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

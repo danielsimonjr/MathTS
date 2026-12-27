@@ -16,6 +16,28 @@ import { maxMachineNumber } from '@danielsimonjr/mathts-core';
 maxMachineNumber  // 1.7976931348623157e+308
 ```
 
+## Examples
+
+Check whether doubling the largest finite double overflows.
+
+```ts
+console.log(Number.isFinite(2 * maxMachineNumber));
+```
+
+```text
+false
+```
+
+## Other imports
+
+```ts
+import { maxMachineNumber } from '@danielsimonjr/mathts-functions';
+```
+
+```ts
+import { maxMachineNumber } from '@danielsimonjr/mathts-numbers';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

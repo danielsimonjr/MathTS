@@ -10,9 +10,19 @@ Pass this dependency bundle to create() to include minTransform in a custom math
 import { minTransformDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(minTransformDependencies);
+```
+
 ## Bundle contents
 
-`createMinTransform`, [`isNaNDependencies`](../compat-i-3/isNaNDependencies.md), [`numericDependencies`](../compat-n-2/numericDependencies.md), [`smallerDependencies`](../compat-s-3/smallerDependencies.md), `typedDependencies`
+`createMinTransform`, [`isNaNDependencies`](../compat-i-2/isNaNDependencies.md), [`numericDependencies`](../compat-n-2/numericDependencies.md), [`smallerDependencies`](../compat-s-3/smallerDependencies.md), `typedDependencies`
 
 ## Reference
 

@@ -16,6 +16,24 @@ import { argmax } from '@danielsimonjr/mathts-tensor';
 argmax(t: Tensor, axis?: number, opts?: AxisReductionOptions): Tensor
 ```
 
+## Examples
+
+Find the maximum in flattened row-major order.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+const a = float64([
+  [1, 2],
+  [3, 4],
+]);
+console.log(JSON.stringify(argmax(a).toArray()));
+```
+
+```text
+3
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

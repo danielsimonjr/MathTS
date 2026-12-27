@@ -17,6 +17,18 @@ map(x, callback)
 map(x, y, ..., callback)
 ```
 
+## Examples
+
+Square each entry of a vector.
+
+```ts
+console.log(JSON.stringify(map([1, 2, 3], (n) => n * n)));
+```
+
+```text
+[1,4,9]
+```
+
 ## Registered argument types
 
 ```text

@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include OperatorNode in a custom math
 import { OperatorNodeDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(OperatorNodeDependencies);
+```
+
 ## Bundle contents
 
 [`NodeDependencies`](../compat-n-1/NodeDependencies.md), `createOperatorNode`
 
-See the reference for [`OperatorNode`](OperatorNode.md).
+## See also
+
+[`OperatorNode`](OperatorNode.md)
 
 ## Reference
 

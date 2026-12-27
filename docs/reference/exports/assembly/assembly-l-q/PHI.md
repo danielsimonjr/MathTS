@@ -16,6 +16,18 @@ import { PHI } from '@danielsimonjr/mathts-wasm';
 PHI.value  // 1.618033988749895
 ```
 
+## Examples
+
+Check the defining identity for the golden ratio.
+
+```ts
+console.log(Math.abs(PHI.value ** 2 - PHI.value - 1) < 1e-12);
+```
+
+```text
+true
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

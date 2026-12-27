@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include equalText in a custom math in
 import { equalTextDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use equalText in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(equalTextDependencies);
+console.log(math.equalText('Hello', 'Hello'));
+```
+
 ## Bundle contents
 
-[`compareTextDependencies`](../compat-c-2/compareTextDependencies.md), `createEqualText`, [`isZeroDependencies`](../compat-i-4/isZeroDependencies.md), `typedDependencies`
+[`compareTextDependencies`](../compat-c-2/compareTextDependencies.md), `createEqualText`, [`isZeroDependencies`](../compat-i-3/isZeroDependencies.md), `typedDependencies`
 
-See the reference for [`equalText`](equalText.md).
+## See also
+
+[`equalText`](equalText.md)
 
 ## Reference
 

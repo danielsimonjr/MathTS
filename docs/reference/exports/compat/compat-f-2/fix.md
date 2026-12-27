@@ -19,6 +19,14 @@ fix(unit, valuelessUnit)
 fix(unit, n, valuelessUnit)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(fix(3.2));
+```
+
 ## Registered argument types
 
 ```text

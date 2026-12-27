@@ -16,6 +16,28 @@ import { mebi } from '@danielsimonjr/mathts-core';
 mebi  // 1048576
 ```
 
+## Examples
+
+Convert two mebibytes to an exact number of bytes.
+
+```ts
+console.log((2n * BigInt(mebi)).toString());
+```
+
+```text
+2097152
+```
+
+## Other imports
+
+```ts
+import { mebi } from '@danielsimonjr/mathts-functions';
+```
+
+```ts
+import { mebi } from '@danielsimonjr/mathts-units';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

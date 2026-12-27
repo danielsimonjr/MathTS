@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include rotationMatrix in a custom ma
 import { rotationMatrixDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(rotationMatrixDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`DenseMatrixDependencies`](../compat-d-1/DenseMatrixDependencies.md), [`SparseMatrixDependencies`](../compat-s-1/SparseMatrixDependencies.md), [`addScalarDependencies`](../compat-a-1/addScalarDependencies.md), [`cosDependencies`](../compat-c-3/cosDependencies.md), `createRotationMatrix`, [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`multiplyScalarDependencies`](../compat-m-3/multiplyScalarDependencies.md), [`normDependencies`](../compat-n-1/normDependencies.md), [`sinDependencies`](../compat-s-3/sinDependencies.md), `typedDependencies`, [`unaryMinusDependencies`](../compat-u-w/unaryMinusDependencies.md)
 
-See the reference for [`rotationMatrix`](rotationMatrix.md).
+## See also
+
+[`rotationMatrix`](rotationMatrix.md)
 
 ## Reference
 

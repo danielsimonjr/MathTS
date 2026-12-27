@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include asech in a custom math instan
 import { asechDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use asech in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(asechDependencies);
+console.log(math.asech(0.5));
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`ComplexDependencies`](../compat-c-1/ComplexDependencies.md), `createAsech`, `typedDependencies`
 
-See the reference for [`asech`](asech.md).
+## See also
+
+[`asech`](asech.md)
 
 ## Reference
 

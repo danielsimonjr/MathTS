@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include Index in a custom math instan
 import { IndexDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(IndexDependencies);
+```
+
 ## Bundle contents
 
 [`ImmutableDenseMatrixDependencies`](ImmutableDenseMatrixDependencies.md), `createIndexClass`, [`getMatrixDataTypeDependencies`](../compat-g-h/getMatrixDataTypeDependencies.md)
 
-See the reference for [`Index`](Index-1.md).
+## See also
+
+[`Index`](Index-1.md)
 
 ## Reference
 

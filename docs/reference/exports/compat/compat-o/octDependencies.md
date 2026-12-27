@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include oct in a custom math instance
 import { octDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use oct in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(octDependencies);
+console.log(math.oct(56));
+```
+
 ## Bundle contents
 
 `createOct`, [`formatDependencies`](../compat-f-2/formatDependencies.md), `typedDependencies`
 
-See the reference for [`oct`](oct.md).
+## See also
+
+[`oct`](oct.md)
 
 ## Reference
 

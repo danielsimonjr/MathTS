@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include acsch in a custom math instan
 import { acschDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use acsch in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(acschDependencies);
+console.log(math.acsch(0.5));
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), `createAcsch`, `typedDependencies`
 
-See the reference for [`acsch`](acsch.md).
+## See also
+
+[`acsch`](acsch.md)
 
 ## Reference
 

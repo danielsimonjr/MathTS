@@ -17,6 +17,14 @@ setSize(set)
 setSize(set, unique)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(setSize([1, 2, 2, 4]));
+```
+
 ## Registered argument types
 
 ```text

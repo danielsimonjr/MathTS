@@ -16,6 +16,14 @@ import { inv } from '@danielsimonjr/mathts-compat';
 inv(x)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(inv(4));
+```
+
 ## Registered argument types
 
 ```text

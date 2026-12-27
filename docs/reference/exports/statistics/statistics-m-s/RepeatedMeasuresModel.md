@@ -16,6 +16,66 @@ import { RepeatedMeasuresModel } from '@danielsimonjr/mathts-statistics';
 new RepeatedMeasuresModel(responses: number[][], betweenDesign: number[][], betweenNames: string[], betweenTermRanges: [number, number][], withinName: string)
 ```
 
+## Examples
+
+Compute the mean at each of two measurement times.
+
+```ts
+import { fitrm } from '@danielsimonjr/mathts-statistics';
+
+const model = fitrm([
+  [1, 4],
+  [2, 5],
+  [3, 6],
+]);
+console.log(model instanceof RepeatedMeasuresModel, model.measureMeans().join(', '));
+```
+
+```text
+true 2, 5
+```
+
+## Public members
+
+```text
+// Subject × time response matrix (`n × m`).
+readonly responses: number[][]
+// Between-subjects design matrix (`n × p`, intercept first).
+readonly betweenDesign: number[][]
+// Between-subjects factor names.
+readonly betweenNames: string[]
+// Column index slices `[start, end)` in `betweenDesign` for each between-subjects factor.
+readonly betweenTermRanges: [ number, number ][]
+// Within-subjects factor name.
+readonly withinName: string
+// Fitted coefficient matrix `B = pinv(X) Y` (`p × m`).
+readonly coefficients: number[][]
+// Residual matrix `E = Y - X B` (`n × m`).
+readonly residuals: number[][]
+// Residual covariance matrix `S = E^T E / dfError` (`m × m`).
+readonly covariance: number[][]
+// Number of subjects `n`.
+readonly numSubjects: number
+// Number of repeated measures `m`.
+readonly numMeasures: number
+// Error degrees of freedom `n - rank(X)`.
+readonly dfError: number
+// Run Mauchly's sphericity test on this fitted model (`MATLAB: mauchly(rm)`).
+mauchly(contrast?: readonly (readonly number[])[]): MauchlyResult
+// Compute Greenhouse–Geisser, Huynh–Feldt, and Lower-Bound ε (`MATLAB: epsilon(rm)`).
+epsilon(contrast?: readonly (readonly number[])[]): SphericityEpsilonResult
+// Compute the repeated-measures ANOVA table (`MATLAB: ranova(rm)`).
+ranova(contrast?: readonly (readonly number[])[]): RanovaResult
+// Return per-measure overall marginal means across subjects.
+measureMeans(): number[]
+```
+
+## Other imports
+
+```ts
+import { RepeatedMeasuresModel } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

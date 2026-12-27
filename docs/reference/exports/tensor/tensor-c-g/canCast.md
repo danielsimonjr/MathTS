@@ -16,6 +16,18 @@ import { canCast } from '@danielsimonjr/mathts-tensor';
 canCast(fromDtype: TensorDtypeInput | Tensor, toDtype: TensorDtypeInput, casting?: CastingRule): boolean
 ```
 
+## Examples
+
+Check whether a signed byte can be widened to 16 bits.
+
+```ts
+console.log(canCast('int8', 'int16'));
+```
+
+```text
+true
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

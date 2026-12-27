@@ -10,6 +10,16 @@ Pass this dependency bundle to create() to include null in a custom math instanc
 import { nullDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(nullDependencies);
+```
+
 ## Bundle contents
 
 `createNull`

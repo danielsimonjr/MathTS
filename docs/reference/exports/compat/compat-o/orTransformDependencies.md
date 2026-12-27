@@ -10,6 +10,16 @@ Pass this dependency bundle to create() to include orTransform in a custom math 
 import { orTransformDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(orTransformDependencies);
+```
+
 ## Bundle contents
 
 [`DenseMatrixDependencies`](../compat-d-1/DenseMatrixDependencies.md), [`concatDependencies`](../compat-c-2/concatDependencies.md), `createOrTransform`, [`equalScalarDependencies`](../compat-e-1/equalScalarDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), `typedDependencies`

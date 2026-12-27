@@ -16,6 +16,30 @@ import { OptimWarmStart } from '@danielsimonjr/mathts-functions';
 new OptimWarmStart(x: readonly number[], options: OptimWarmStartOptions = {})
 ```
 
+## Examples
+
+Save a starting point independently of subsequent edits to its coordinates.
+
+```ts
+const x = [2, 3];
+const start = new OptimWarmStart(x);
+x[0] = 9;
+console.log(start.x.join(', '));
+```
+
+```text
+2, 3
+```
+
+## Public members
+
+```text
+// Start point, normally the solution of the previous related problem.
+readonly x: number[]
+// Solver settings used with this start.
+readonly options: Readonly<OptimWarmStartOptions>
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

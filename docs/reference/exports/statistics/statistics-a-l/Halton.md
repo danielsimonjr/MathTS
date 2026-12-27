@@ -16,6 +16,36 @@ import { Halton } from '@danielsimonjr/mathts-statistics';
 new Halton(d: number, options?: HaltonOptions)
 ```
 
+## Examples
+
+Inspect the first two points of an unscrambled Halton sequence.
+
+```ts
+const engine = new Halton(2, { scramble: false });
+console.log(JSON.stringify(engine.random(2)));
+```
+
+```text
+[[0,0],[0.5,0.3333333333333333]]
+```
+
+## Public members
+
+```text
+// Whether Owen (2017) digit scrambling is enabled.
+readonly scramble: boolean
+// Prime base per dimension (`firstNPrimes(d)`).
+readonly bases: readonly number[]
+// Advance the Halton index by `n` in O(1) time.
+fastForward(n: number): this
+```
+
+## Other imports
+
+```ts
+import { Halton } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

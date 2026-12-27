@@ -16,6 +16,18 @@ import { eulerPhi } from '@danielsimonjr/mathts-wasm';
 eulerPhi(n: number): number
 ```
 
+## Examples
+
+Count the positive integers up to twelve that are coprime to it.
+
+```ts
+console.log(eulerPhi(12));
+```
+
+```text
+4
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

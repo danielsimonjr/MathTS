@@ -16,6 +16,81 @@ import { FEModel } from '@danielsimonjr/mathts-functions';
 new FEModel(options?: FEModelOptions)
 ```
 
+## Examples
+
+Configure a steady thermal model on a rectangular plate.
+
+```ts
+const model = new FEModel({
+  AnalysisType: 'thermalSteady',
+  Geometry: { shape: 'rectangle', x: [0, 2], y: [0, 1] },
+});
+console.log(model.AnalysisType, model.NumEquations);
+```
+
+```text
+thermalSteady 1
+```
+
+## Public members
+
+```text
+// Runtime kind tag.
+readonly kind: 'FEModel'
+// Physics analysis mode.
+readonly AnalysisType: PDEAnalysisType
+// Number of PDE unknowns per mesh node.
+readonly NumEquations: number
+// Attached 2-D or 3-D geometry.
+Geometry?: PDEGeometry
+// Generated or attached finite-element mesh.
+Mesh?: FEMesh
+// Material properties (global or per-subdomain).
+MaterialProperties?: PDEMaterialProperties | PDEMaterialProperties[]
+// Edge boundary conditions keyed by 1-based edge ID.
+EdgeBC: Record<number, PDEBCDescriptor>
+// Face boundary conditions keyed by 1-based face ID.
+FaceBC: Record<number, PDEBCDescriptor>
+// Vertex boundary conditions keyed by 1-based vertex ID.
+VertexBC: Record<number, PDEBCDescriptor>
+// Edge initial conditions keyed by 1-based edge ID (or `0` for global).
+EdgeIC: Record<number, PDEICDescriptor>
+// Face initial conditions keyed by 1-based face ID (or `0` for global).
+FaceIC: Record<number, PDEICDescriptor>
+// Cell initial conditions keyed by 1-based cell ID (or `0` for global).
+CellIC: Record<number, PDEICDescriptor>
+// Vertex initial conditions keyed by 1-based vertex ID.
+VertexIC: Record<number, PDEICDescriptor>
+// Edge loads keyed by 1-based edge ID.
+EdgeLoad: Record<number, PDELoadDescriptor>
+// Face loads keyed by 1-based face ID.
+FaceLoad: Record<number, PDELoadDescriptor>
+// Cell volumetric loads keyed by 1-based cell ID.
+CellLoad: Record<number, PDELoadDescriptor>
+// Vertex concentrated loads keyed by 1-based vertex ID.
+VertexLoad: Record<number, PDELoadDescriptor>
+// Optional general PDE coefficients (for `'general'` analysis).
+GeneralCoefficients?: PDECoefficientsOptions
+// Stefan-Boltzmann constant for thermal radiation.
+StefanBoltzmannConstant: number
+// Optional enclosure radiation configuration (from `setupRadiation`).
+RadiationSettings?: PDERadiationSettings
+// Attach geometry to this model.
+_attachGeometry(geom: PDEGeometry): void
+// Attach mesh to this model.
+_attachMesh(mesh: FEMesh): void
+// Generate and attach a finite-element mesh via generateMesh.
+generateMesh(options?: PDEMeshOptions): FEMesh
+// Translate this physics FEModel into an equivalent low-level PDEModel with exact material tensors, BCs, ICs, and loads.
+toPDEModel(): PDEModel
+// Assemble FEM matrices `(K, A, M, D, F, Q, G, H, R)` for this model.
+assembleMatrices(nullspace?: 'none' | 'nullspace' | 'stiff-spring'): PDEFEMatrices
+// Solve this physics FEModel (mirrors MATLAB `solve(model, ...)`).
+solve(tlistOrRange?: number[] | [ number, number ]): StationaryResults | TimeDependentResults | EigenResults
+// Perform modal / Craig-Bampton model-order reduction (mirrors MATLAB `reduce(model, ...)`), returning a ReducedStructuralModel or ReducedThermalModel.
+reduce(options?: PDEReduceOptions): ReducedStructuralModel | ReducedThermalModel
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

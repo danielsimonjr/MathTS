@@ -10,6 +10,30 @@ Definitions for the seven SI base dimensions, including the scale and permitted 
 import { BASE_UNITS } from '@danielsimonjr/mathts-core';
 ```
 
+## Details
+
+```text
+BASE_UNITS: Record<string, UnitDef>
+```
+
+## Examples
+
+Check that the metre is a base unit.
+
+```ts
+console.log(Object.hasOwn(BASE_UNITS, 'm'));
+```
+
+```text
+true
+```
+
+## Other imports
+
+```ts
+import { BASE_UNITS } from '@danielsimonjr/mathts-units';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

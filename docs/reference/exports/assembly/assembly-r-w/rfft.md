@@ -16,6 +16,21 @@ import { rfft } from '@danielsimonjr/mathts-wasm';
 rfft(data: Float64Array, n: number, result: Float64Array): void
 ```
 
+## Examples
+
+Transform a single impulse into four unit Fourier coefficients.
+
+```ts
+const samples = Float64Array.of(1, 0, 0, 0);
+const bins = new Float64Array(2 * samples.length);
+rfft(samples, samples.length, bins);
+console.log(bins.join(', '));
+```
+
+```text
+1, 0, 1, 0, 1, 0, 1, 0
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

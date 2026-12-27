@@ -16,6 +16,18 @@ import { filter } from '@danielsimonjr/mathts-compat';
 filter(x, test)
 ```
 
+## Examples
+
+Keep only positive readings.
+
+```ts
+console.log(JSON.stringify(filter([-2, 1, 0, 4], (n) => n > 0)));
+```
+
+```text
+[1,4]
+```
+
 ## Registered argument types
 
 ```text

@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include SparseMatrix in a custom math
 import { SparseMatrixDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(SparseMatrixDependencies);
+```
+
 ## Bundle contents
 
-[`MatrixDependencies`](../compat-m-1/MatrixDependencies.md), `createSparseMatrixClass`, [`isZeroDependencies`](../compat-i-4/isZeroDependencies.md), [`numericDependencies`](../compat-n-2/numericDependencies.md), `typedDependencies`
+[`MatrixDependencies`](../compat-m-1/MatrixDependencies.md), `createSparseMatrixClass`, [`isZeroDependencies`](../compat-i-3/isZeroDependencies.md), [`numericDependencies`](../compat-n-2/numericDependencies.md), `typedDependencies`
 
-See the reference for [`SparseMatrix`](SparseMatrix.md).
+## See also
+
+[`SparseMatrix`](SparseMatrix.md)
 
 ## Reference
 

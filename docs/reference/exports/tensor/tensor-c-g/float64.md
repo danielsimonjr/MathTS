@@ -16,6 +16,19 @@ import { float64 } from '@danielsimonjr/mathts-tensor';
 float64(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor
 ```
 
+## Examples
+
+Measure the storage in bytes for two entries after conversion.
+
+```ts
+const values = float64([0, 1]);
+console.log(values.dtype, values.nbytes);
+```
+
+```text
+float64 16
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

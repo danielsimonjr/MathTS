@@ -16,6 +16,20 @@ import { index } from '@danielsimonjr/mathts-compat';
 index(...number|string|BigNumber|Range|Array|Matrix)
 ```
 
+## Examples
+
+Select the second entry of a vector.
+
+```ts
+import { subset } from '@danielsimonjr/mathts-compat';
+
+console.log(subset([10, 20, 30], index(1)));
+```
+
+```text
+20
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

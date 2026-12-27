@@ -16,6 +16,43 @@ import { ParticleFilter } from '@danielsimonjr/mathts-functions';
 new ParticleFilter(private readonly transition: ParticleTransition, private readonly likelihood: ParticleLikelihood, options: ParticleFilterOptions = {})
 ```
 
+## Examples
+
+Initialize a seeded particle cloud and check that its weights sum to one.
+
+```ts
+const filter = new ParticleFilter(
+  (x) => [x[0]],
+  (x, y) => Math.exp(-0.5 * (x[0] - y[0]) ** 2),
+  { seed: 7 }
+);
+filter.initialize(128, [0], 1);
+console.log(filter.weights.reduce((a, b) => a + b, 0));
+```
+
+```text
+1
+```
+
+## Public members
+
+```text
+// Draw the particles from a normal distribution.
+initialize(numParticles: number, mean: ControlVectorInput, cov: WeightMatrixInput): this
+// Draw the particles uniformly from a box.
+initializeUniform(numParticles: number, bounds: readonly (readonly [ number, number ])[]): this
+// Particles, one state per row.
+get particles(): number[][]
+// Normalized particle weights.
+get weights(): number[]
+// State estimate and the weighted covariance of the particles.
+getStateEstimate(): FilterEstimate
+// Time update: move every particle through the state transition function.
+predict(...args: Extra): FilterEstimate
+// Measurement update: reweight the particles, estimate the state, and resample when the effective particle ratio is too small.
+correct(y: ControlVectorInput | number, ...args: Extra): FilterEstimate
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

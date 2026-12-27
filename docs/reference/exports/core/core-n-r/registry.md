@@ -10,6 +10,20 @@ The shared FunctionRegistry instance used by math to look up functions and manag
 import { registry } from '@danielsimonjr/mathts-core';
 ```
 
+## Details
+
+```text
+registry: FunctionRegistry
+```
+
+## Examples
+
+Read the matrix representation used by the shared registry.
+
+```ts
+console.log(registry.getConfig().matrix);
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

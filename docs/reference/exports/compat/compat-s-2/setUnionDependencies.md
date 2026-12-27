@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include setUnion in a custom math ins
 import { setUnionDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use setUnion in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(setUnionDependencies);
+console.log(math.setUnion([1, 2, 3, 4], [3, 4, 5, 6]));
+```
+
 ## Bundle contents
 
 [`IndexDependencies`](../compat-i-1/IndexDependencies.md), [`concatDependencies`](../compat-c-2/concatDependencies.md), `createSetUnion`, [`setIntersectDependencies`](setIntersectDependencies.md), [`setSymDifferenceDependencies`](setSymDifferenceDependencies.md), [`sizeDependencies`](../compat-s-3/sizeDependencies.md), [`subsetDependencies`](../compat-s-4/subsetDependencies.md), `typedDependencies`
 
-See the reference for [`setUnion`](setUnion.md).
+## See also
+
+[`setUnion`](setUnion.md)
 
 ## Reference
 

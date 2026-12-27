@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include stefanBoltzmann in a custom m
 import { stefanBoltzmannDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(stefanBoltzmannDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`UnitDependencies`](../compat-u-w/UnitDependencies.md), `createStefanBoltzmann`
 
-See the reference for [`stefanBoltzmann`](stefanBoltzmann.md).
+## See also
+
+[`stefanBoltzmann`](stefanBoltzmann.md)
 
 ## Reference
 

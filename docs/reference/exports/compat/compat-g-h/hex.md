@@ -16,6 +16,14 @@ import { hex } from '@danielsimonjr/mathts-compat';
 hex(value)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(hex(240));
+```
+
 ## Registered argument types
 
 ```text

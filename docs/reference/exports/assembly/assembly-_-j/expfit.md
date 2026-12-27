@@ -16,6 +16,19 @@ import { expfit } from '@danielsimonjr/mathts-wasm';
 expfit(xs: Float64Array, ys: Float64Array): Float64Array
 ```
 
+## Examples
+
+Fit an exponential to a sequence that doubles at each step.
+
+```ts
+const result = expfit(Float64Array.of(0, 1, 2), Float64Array.of(1, 2, 4));
+console.log(Array.from(result, (x) => x.toFixed(3)).join(', '));
+```
+
+```text
+1.000, 0.693
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

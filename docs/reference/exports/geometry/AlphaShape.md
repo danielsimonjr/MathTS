@@ -16,6 +16,69 @@ import { AlphaShape } from '@danielsimonjr/mathts-geometry';
 new AlphaShape(pointsInput: NativeMatrixInput<number[][]>, alphaRadius?: number)
 ```
 
+## Examples
+
+Measure the area enclosed by a triangular sample.
+
+```ts
+const shape = new AlphaShape(
+  [
+    [0, 0],
+    [3, 0],
+    [0, 4],
+  ],
+  3
+);
+console.log(shape.area());
+```
+
+```text
+6
+```
+
+## Public members
+
+```text
+// Kept Delaunay simplices (`triangles` in 2-D, `tetrahedra` in 3-D).
+readonly triangles: number[][]
+// Boundary facets of the alpha shape (edges `[u, v]` in 2-D, triangles `[a, b, c]` in 3-D).
+readonly edges: number[][]
+// Input point coordinates (`n x d`).
+readonly points: number[][]
+// Spatial dimension (`2` or `3`).
+readonly dimension: number
+// Active circumradius cutoff `R` (simplices with circumradius `<= R` are kept).
+readonly alphaRadius: number
+// Constructs an AlphaShape using MathTS's inverse-radius parameter `alpha > 0` (`circumradius <= 1 / alpha`).
+static fromInverseRadius(pointsInput: NativeMatrixInput<number[][]>, alpha: number): AlphaShape
+// Sorted descending array of unique critical circumradius values `[Infinity, r_max, ..., r_min]` (MATLAB `alphaSpectrum` parity).
+alphaSpectrum(): number[]
+// Kept Delaunay simplices of this alpha shape (MATLAB `alphaTriangulation` parity).
+alphaTriangulation(): number[][]
+// Boundary facets of this alpha shape (edges in 2-D, triangles in 3-D).
+boundaryFacets(): number[][]
+criticalAlpha(type?: CriticalAlphaType): number
+// Number of disconnected regions in the alpha shape.
+numRegions(): number
+// Tests whether query point(s) lie inside or on the boundary of the alpha shape.
+inShape(queryPoint: readonly number[]): boolean
+inShape(queryPoints: readonly (readonly number[])[]): boolean[]
+// Enclosed area (2-D) or boundary surface area (3-D).
+area(): number
+// Total perimeter of boundary edges (2-D).
+perimeter(): number
+// Boundary surface area (3-D) or enclosed sheet area (2-D).
+surfaceArea(): number
+// Enclosed volume (3-D) or enclosed area (2-D).
+volume(): number
+```
+
+## Other imports
+
+```ts
+import { AlphaShape } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

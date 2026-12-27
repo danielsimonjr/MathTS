@@ -16,6 +16,18 @@ import { multiply } from '@danielsimonjr/mathts-compat';
 multiply(x, y)
 ```
 
+## Examples
+
+Multiply a row by a column to obtain their dot product.
+
+```ts
+console.log(JSON.stringify(multiply([[2, 3]], [[4], [5]])));
+```
+
+```text
+[[23]]
+```
+
 ## Registered argument types
 
 ```text

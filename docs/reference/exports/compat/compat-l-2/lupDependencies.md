@@ -10,11 +10,29 @@ Pass this dependency bundle to create() to include lup in a custom math instance
 import { lupDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use lup in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(lupDependencies);
+console.log(
+  math.lup([
+    [2, 1],
+    [1, 4],
+  ])
+);
+```
+
 ## Bundle contents
 
-[`DenseMatrixDependencies`](../compat-d-1/DenseMatrixDependencies.md), [`SpaDependencies`](../compat-s-1/SpaDependencies.md), [`SparseMatrixDependencies`](../compat-s-1/SparseMatrixDependencies.md), [`absDependencies`](../compat-a-1/absDependencies.md), [`addScalarDependencies`](../compat-a-1/addScalarDependencies.md), `createLup`, [`divideScalarDependencies`](../compat-d-1/divideScalarDependencies.md), [`isZeroDependencies`](../compat-i-4/isZeroDependencies.md), [`largerDependencies`](../compat-l-1/largerDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`multiplyScalarDependencies`](../compat-m-3/multiplyScalarDependencies.md), [`subtractScalarDependencies`](../compat-s-4/subtractScalarDependencies.md), `typedDependencies`, [`unaryMinusDependencies`](../compat-u-w/unaryMinusDependencies.md)
+[`DenseMatrixDependencies`](../compat-d-1/DenseMatrixDependencies.md), [`SpaDependencies`](../compat-s-1/SpaDependencies.md), [`SparseMatrixDependencies`](../compat-s-1/SparseMatrixDependencies.md), [`absDependencies`](../compat-a-1/absDependencies.md), [`addScalarDependencies`](../compat-a-1/addScalarDependencies.md), `createLup`, [`divideScalarDependencies`](../compat-d-1/divideScalarDependencies.md), [`isZeroDependencies`](../compat-i-3/isZeroDependencies.md), [`largerDependencies`](../compat-l-1/largerDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`multiplyScalarDependencies`](../compat-m-3/multiplyScalarDependencies.md), [`subtractScalarDependencies`](../compat-s-4/subtractScalarDependencies.md), `typedDependencies`, [`unaryMinusDependencies`](../compat-u-w/unaryMinusDependencies.md)
 
-See the reference for [`lup`](lup.md).
+## See also
+
+[`lup`](lup.md)
 
 ## Reference
 

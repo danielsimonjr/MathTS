@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include ArrayNode in a custom math in
 import { ArrayNodeDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(ArrayNodeDependencies);
+```
+
 ## Bundle contents
 
 [`NodeDependencies`](../compat-n-1/NodeDependencies.md), `createArrayNode`
 
-See the reference for [`ArrayNode`](ArrayNode.md).
+## See also
+
+[`ArrayNode`](ArrayNode.md)
 
 ## Reference
 

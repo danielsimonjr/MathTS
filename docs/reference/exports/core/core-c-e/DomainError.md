@@ -16,6 +16,30 @@ import { DomainError } from '@danielsimonjr/mathts-core';
 new DomainError(messageOrParams: string | DomainErrorParams, options?: { cause?: unknown; })
 ```
 
+## Examples
+
+Read the error code so a caller can handle this condition independently of the message.
+
+```ts
+const error = new DomainError('A real square root requires a nonnegative input.');
+console.log(error.code);
+```
+
+```text
+DOMAIN_ERROR
+```
+
+## Public members
+
+```text
+// The function whose domain was left, when known.
+readonly fn: string | undefined
+// The offending value, when known.
+readonly value: string | number | bigint | undefined
+// The description of the domain, when known.
+readonly domain: string | undefined
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

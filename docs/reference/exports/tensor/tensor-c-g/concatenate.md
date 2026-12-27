@@ -16,6 +16,24 @@ import { concatenate } from '@danielsimonjr/mathts-tensor';
 concatenate(tensors: Tensor[], axis: number): Tensor
 ```
 
+## Examples
+
+Join two matrices along their column axis.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+const a = float64([
+  [1, 2],
+  [3, 4],
+]);
+console.log(JSON.stringify(concatenate([a, a], 1).toArray()));
+```
+
+```text
+[[1,2,1,2],[3,4,3,4]]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

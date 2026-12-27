@@ -16,6 +16,28 @@ import { AmbiguousUnitError } from '@danielsimonjr/mathts-core';
 new AmbiguousUnitError(token: string, readings: readonly string[], hint?: string)
 ```
 
+## Examples
+
+Read the error code so a caller can handle this condition independently of the message.
+
+```ts
+const error = new AmbiguousUnitError('ton', ['shortton', 'longton', 't']);
+console.log(error.code);
+```
+
+```text
+UNIT_AMBIGUOUS
+```
+
+## Public members
+
+```text
+readonly token: string
+readonly readings: readonly string[]
+// The machine-readable code: `UNIT_AMBIGUOUS`.
+get code(): ErrorCode
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -16,6 +16,28 @@ import { peta } from '@danielsimonjr/mathts-core';
 peta  // 1000000000000000
 ```
 
+## Examples
+
+Convert three petametres to metres.
+
+```ts
+console.log((3 * peta).toExponential(1));
+```
+
+```text
+3.0e+15
+```
+
+## Other imports
+
+```ts
+import { peta } from '@danielsimonjr/mathts-functions';
+```
+
+```ts
+import { peta } from '@danielsimonjr/mathts-units';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

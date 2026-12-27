@@ -10,6 +10,18 @@ Planck’s constant divided by 2π, in joule seconds. It relates a photon’s en
 import { reducedPlanckConstant } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Express this quantity using SI base units.
+
+```ts
+console.log(reducedPlanckConstant.toSI().toString());
+```
+
+```text
+1.0545718176461565e-34 (kg m^2) / s
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

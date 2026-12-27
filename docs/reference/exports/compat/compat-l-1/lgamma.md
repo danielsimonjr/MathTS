@@ -16,6 +16,14 @@ import { lgamma } from '@danielsimonjr/mathts-compat';
 lgamma(n)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(lgamma(4));
+```
+
 ## Registered argument types
 
 ```text

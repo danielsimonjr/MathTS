@@ -16,6 +16,14 @@ import { bigint } from '@danielsimonjr/mathts-compat';
 bigint(x)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(bigint('123123123123123123'));
+```
+
 ## Registered argument types
 
 ```text

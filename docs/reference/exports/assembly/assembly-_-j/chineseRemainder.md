@@ -16,6 +16,18 @@ import { chineseRemainder } from '@danielsimonjr/mathts-wasm';
 chineseRemainder(rem: Float64Array, mods: Float64Array): number
 ```
 
+## Examples
+
+Find the smallest nonnegative integer that leaves two modulo three and one modulo five.
+
+```ts
+console.log(chineseRemainder(Float64Array.of(2, 1), Float64Array.of(3, 5)));
+```
+
+```text
+11
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

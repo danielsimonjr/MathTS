@@ -16,6 +16,32 @@ import { DimensionError } from '@danielsimonjr/mathts-core';
 new DimensionError(actual: number | number[] | string, expected?: number | number[], relation?: string)
 ```
 
+## Examples
+
+Read the error code so a caller can handle this condition independently of the message.
+
+```ts
+const error = new DimensionError([2, 3], [2, 4]);
+console.log(error.code);
+```
+
+```text
+DIMENSION_MISMATCH
+```
+
+## Public members
+
+```text
+actual?: number | number[]
+expected?: number | number[]
+relation?: string
+isDimensionError: true
+// The machine-readable code: `DIMENSION_MISMATCH`.
+get code(): ErrorCode
+// Brand of the MathTS error framework.
+get isMathError(): true
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

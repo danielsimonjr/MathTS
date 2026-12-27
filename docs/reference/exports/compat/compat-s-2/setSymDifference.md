@@ -16,6 +16,14 @@ import { setSymDifference } from '@danielsimonjr/mathts-compat';
 setSymDifference(set1, set2)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(setSymDifference([1, 2, 3, 4], [3, 4, 5, 6]));
+```
+
 ## Registered argument types
 
 ```text

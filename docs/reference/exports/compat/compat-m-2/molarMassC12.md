@@ -10,6 +10,18 @@ Molar mass of carbon-12 in kilograms per mole.
 import { molarMassC12 } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Express this quantity using SI base units.
+
+```ts
+console.log(molarMassC12.toSI().toString());
+```
+
+```text
+0.0119999999958 kg / mol
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

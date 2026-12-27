@@ -16,6 +16,28 @@ import { machineEpsilon } from '@danielsimonjr/mathts-core';
 machineEpsilon  // 2.220446049250313e-16
 ```
 
+## Examples
+
+Check whether adding machine epsilon changes the value of one.
+
+```ts
+console.log(1 + machineEpsilon !== 1);
+```
+
+```text
+true
+```
+
+## Other imports
+
+```ts
+import { machineEpsilon } from '@danielsimonjr/mathts-functions';
+```
+
+```ts
+import { machineEpsilon } from '@danielsimonjr/mathts-numbers';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

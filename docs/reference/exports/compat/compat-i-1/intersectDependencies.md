@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include intersect in a custom math in
 import { intersectDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use intersect in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(intersectDependencies);
+console.log(math.intersect([0, 0], [10, 10], [10, 0], [0, 10]));
+```
+
 ## Bundle contents
 
-[`absDependencies`](../compat-a-1/absDependencies.md), [`addDependencies`](../compat-a-1/addDependencies.md), [`addScalarDependencies`](../compat-a-1/addScalarDependencies.md), `createIntersect`, [`divideScalarDependencies`](../compat-d-1/divideScalarDependencies.md), [`equalScalarDependencies`](../compat-e-1/equalScalarDependencies.md), [`flattenDependencies`](../compat-f-2/flattenDependencies.md), [`isNumericDependencies`](../compat-i-3/isNumericDependencies.md), [`isZeroDependencies`](../compat-i-4/isZeroDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`multiplyDependencies`](../compat-m-2/multiplyDependencies.md), [`multiplyScalarDependencies`](../compat-m-3/multiplyScalarDependencies.md), [`smallerDependencies`](../compat-s-3/smallerDependencies.md), [`subtractDependencies`](../compat-s-4/subtractDependencies.md), `typedDependencies`
+[`absDependencies`](../compat-a-1/absDependencies.md), [`addDependencies`](../compat-a-1/addDependencies.md), [`addScalarDependencies`](../compat-a-1/addScalarDependencies.md), `createIntersect`, [`divideScalarDependencies`](../compat-d-1/divideScalarDependencies.md), [`equalScalarDependencies`](../compat-e-1/equalScalarDependencies.md), [`flattenDependencies`](../compat-f-2/flattenDependencies.md), [`isNumericDependencies`](../compat-i-2/isNumericDependencies.md), [`isZeroDependencies`](../compat-i-3/isZeroDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`multiplyDependencies`](../compat-m-2/multiplyDependencies.md), [`multiplyScalarDependencies`](../compat-m-3/multiplyScalarDependencies.md), [`smallerDependencies`](../compat-s-3/smallerDependencies.md), [`subtractDependencies`](../compat-s-4/subtractDependencies.md), `typedDependencies`
 
-See the reference for [`intersect`](intersect.md).
+## See also
+
+[`intersect`](intersect.md)
 
 ## Reference
 

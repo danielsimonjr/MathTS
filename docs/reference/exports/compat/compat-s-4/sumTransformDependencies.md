@@ -10,6 +10,16 @@ Pass this dependency bundle to create() to include sumTransform in a custom math
 import { sumTransformDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(sumTransformDependencies);
+```
+
 ## Bundle contents
 
 [`addDependencies`](../compat-a-1/addDependencies.md), `createSumTransform`, [`numericDependencies`](../compat-n-2/numericDependencies.md), `typedDependencies`

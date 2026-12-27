@@ -10,6 +10,48 @@ Abstract base for quasi-Monte Carlo samplers that tracks dimension, sequence pos
 import { QMCEngine } from '@danielsimonjr/mathts-statistics';
 ```
 
+## Examples
+
+Use a concrete Sobol engine and reset its sample counter.
+
+```ts
+import { Sobol } from '@danielsimonjr/mathts-statistics';
+
+const engine = new Sobol(2);
+engine.random(4);
+console.log(engine instanceof QMCEngine, engine.numGenerated);
+engine.reset();
+console.log(engine.numGenerated);
+```
+
+```text
+true 4
+0
+```
+
+## Public members
+
+```text
+// Dimensionality of generated points.
+readonly d: number
+// Total number of points generated or skipped since creation or last reset.
+get numGenerated(): number
+// Draw `n` points in `[0, 1)^d` (or in the engine's target domain for distribution engines).
+random(n?: number): number[][]
+// Draw `n` integer samples from `[lBounds, uBounds)` (or `[lBounds, uBounds]` if `endpoint: true`).
+integers(lBounds: number | readonly number[], options?: QMCIntegersOptions): number[][]
+// Reset the engine back to its initial state (`numGenerated = 0`, initial PRNG stream).
+reset(): this
+// Advance the sequence by `n` points without returning them.
+fastForward(n: number): this
+```
+
+## Other imports
+
+```ts
+import { QMCEngine } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

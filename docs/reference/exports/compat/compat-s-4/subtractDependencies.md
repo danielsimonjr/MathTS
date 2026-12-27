@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include subtract in a custom math ins
 import { subtractDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(subtractDependencies);
+```
+
 ## Bundle contents
 
 [`DenseMatrixDependencies`](../compat-d-1/DenseMatrixDependencies.md), `createSubtract`, [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`subtractScalarDependencies`](subtractScalarDependencies.md), `typedDependencies`
 
-See the reference for [`subtract`](subtract.md).
+## See also
+
+[`subtract`](subtract.md)
 
 ## Reference
 

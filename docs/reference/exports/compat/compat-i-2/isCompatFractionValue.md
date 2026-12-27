@@ -16,6 +16,28 @@ import { isCompatFractionValue } from '@danielsimonjr/mathts-compat';
 isCompatFractionValue(value: unknown): value is CompatFractionValue
 ```
 
+## Examples
+
+Recognize the fraction representation used by the compatibility API.
+
+```ts
+import { fraction } from '@danielsimonjr/mathts-compat';
+
+console.log(isCompatFractionValue(fraction(2, 3)));
+```
+
+```text
+true
+```
+
+## Aliases
+
+```ts
+import { isMathjsFraction } from '@danielsimonjr/mathts-compat';
+```
+
+Compatibility name for the predicate that recognizes mathjs-tagged fraction.js values.
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

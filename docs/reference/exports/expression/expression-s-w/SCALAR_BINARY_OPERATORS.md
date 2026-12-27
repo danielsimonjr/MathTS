@@ -10,6 +10,18 @@ Definitions of binary scalar operators and their fold behavior, indexed by opera
 import { SCALAR_BINARY_OPERATORS } from '@danielsimonjr/mathts-expression';
 ```
 
+## Examples
+
+Evaluate multiplication directly through its operator definition.
+
+```ts
+console.log(SCALAR_BINARY_OPERATORS['*'].evaluate(3, 4));
+```
+
+```text
+12
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -16,6 +16,55 @@ import { OdeSolver } from '@danielsimonjr/mathts-functions';
 new OdeSolver(fun: OdeRhs, t0: number, y0: number | readonly number[], tBound: number, options: OdeSolverOptions = {})
 ```
 
+## Examples
+
+Integrate a constant rate to the final time.
+
+```ts
+const solver = new OdeSolver(() => [2], 0, [1], 1);
+solver.solve();
+console.log(solver.y[0].toFixed(2));
+```
+
+```text
+3.00
+```
+
+## Public members
+
+```text
+// State dimension.
+readonly n: number
+// Integration direction (`+1` forward, `-1` backward).
+readonly direction: 1 | -1
+// Target boundary time.
+readonly tBound: number
+// Method name.
+readonly method: string
+// Current time.
+t: number
+// Previous accepted time (`null` before first step).
+tOld: number | null
+// Current state vector.
+y: number[]
+// Lifecycle status: `'running'`, `'finished'`, or `'failed'`.
+status: 'running' | 'finished' | 'failed'
+// Number of RHS evaluations.
+nfev: number
+// Number of Jacobian evaluations.
+njev: number
+// Number of LU factorizations.
+nlu: number
+// Size of the last accepted step (`null` before the first step).
+get stepSize(): number | null
+// Perform one adaptive integration step.
+step(): string | null
+// Return the continuous interpolant covering the most recent accepted step `[tOld, t]`.
+denseOutput(): StepInterpolant
+// Step to `tBound` and collect the full trajectory and dense solution.
+solve(): SolveIvpResult
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

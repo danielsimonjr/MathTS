@@ -16,6 +16,18 @@ import { legendreP } from '@danielsimonjr/mathts-wasm';
 legendreP(n: number, x: number): number
 ```
 
+## Examples
+
+Evaluate the second Legendre polynomial at zero.
+
+```ts
+console.log(legendreP(2, 0));
+```
+
+```text
+-0.5
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

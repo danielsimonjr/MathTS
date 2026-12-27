@@ -16,6 +16,24 @@ import { argmin } from '@danielsimonjr/mathts-tensor';
 argmin(t: Tensor, axis?: number, opts?: AxisReductionOptions): Tensor
 ```
 
+## Examples
+
+Find the minimum in flattened row-major order.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+const a = float64([
+  [1, 2],
+  [3, 4],
+]);
+console.log(JSON.stringify(argmin(a).toArray()));
+```
+
+```text
+0
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

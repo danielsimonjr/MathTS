@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include planckTemperature in a custom
 import { planckTemperatureDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(planckTemperatureDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`UnitDependencies`](../compat-u-w/UnitDependencies.md), `createPlanckTemperature`
 
-See the reference for [`planckTemperature`](planckTemperature.md).
+## See also
+
+[`planckTemperature`](planckTemperature.md)
 
 ## Reference
 

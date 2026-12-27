@@ -16,6 +16,14 @@ import { zeta } from '@danielsimonjr/mathts-compat';
 zeta(s)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(zeta(0.2));
+```
+
 ## Registered argument types
 
 ```text

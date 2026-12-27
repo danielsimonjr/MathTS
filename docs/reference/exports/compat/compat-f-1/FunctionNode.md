@@ -16,6 +16,27 @@ import { FunctionNode } from '@danielsimonjr/mathts-compat';
 new FunctionNode<TFn extends MathNode | string, TArgs extends MathNode[]>(fn: TFn, args: [...TArgs])
 ```
 
+## Details
+
+```text
+FunctionNode: Symbols['FunctionNode']
+```
+
+## Examples
+
+Construct a sine call with a symbolic argument.
+
+```ts
+import { SymbolNode } from '@danielsimonjr/mathts-compat';
+
+const node = new FunctionNode('sin', [new SymbolNode('x')]);
+console.log(node.toString());
+```
+
+```text
+sin(x)
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

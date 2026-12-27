@@ -18,6 +18,18 @@ eps(x: number | Complex | TensorDtypeInput): number
 eps(x: Tensor): Tensor
 ```
 
+## Examples
+
+Check that adding one unit of spacing changes 1.
+
+```ts
+console.log(1 + eps() > 1);
+```
+
+```text
+true
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

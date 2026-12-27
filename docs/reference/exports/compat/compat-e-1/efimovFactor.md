@@ -16,6 +16,18 @@ import { efimovFactor } from '@danielsimonjr/mathts-compat';
 efimovFactor  // 22.7
 ```
 
+## Examples
+
+Estimate the ratio after two successive Efimov scaling steps.
+
+```ts
+console.log((efimovFactor ** 2).toFixed(2));
+```
+
+```text
+515.29
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

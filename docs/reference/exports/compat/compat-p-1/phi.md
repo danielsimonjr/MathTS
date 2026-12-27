@@ -16,6 +16,18 @@ import { phi } from '@danielsimonjr/mathts-compat';
 phi  // 1.618033988749895
 ```
 
+## Examples
+
+Check the defining identity for the golden ratio.
+
+```ts
+console.log(Math.abs(phi ** 2 - phi - 1) < 1e-12);
+```
+
+```text
+true
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

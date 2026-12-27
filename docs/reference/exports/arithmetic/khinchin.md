@@ -16,6 +16,24 @@ import { khinchin } from '@danielsimonjr/mathts-arithmetic';
 khinchin  // 2.6854520010653062
 ```
 
+## Examples
+
+Round the typical geometric mean of continued fraction coefficients.
+
+```ts
+console.log(khinchin.toFixed(6));
+```
+
+```text
+2.685452
+```
+
+## Other imports
+
+```ts
+import { khinchin } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include LOG10E in a custom math insta
 import { LOG10EDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(LOG10EDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), `createLOG10E`
 
-See the reference for [`LOG10E`](LOG10E.md).
+## See also
+
+[`LOG10E`](LOG10E.md)
 
 ## Reference
 

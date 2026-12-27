@@ -17,6 +17,23 @@ new DenseMatrix(data?: unknown[] | BridgeDenseMatrix | DenseMatrix | { data: unk
 new DenseMatrix(rows: number, cols: number, data?: number[] | number[][] | Float64Array<ArrayBufferLike>, view?: { isView: boolean; offset: number; rowStride: number; rank?: 1 | 2; })
 ```
 
+## Examples
+
+Read the second entry of the first row.
+
+```ts
+console.log(
+  new DenseMatrix([
+    [0, 2],
+    [3, 0],
+  ]).get([0, 1])
+);
+```
+
+```text
+2
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

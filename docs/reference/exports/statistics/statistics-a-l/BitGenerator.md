@@ -10,6 +10,58 @@ Abstract base for pseudorandom bit generators that supply the raw bits used by d
 import { BitGenerator } from '@danielsimonjr/mathts-statistics';
 ```
 
+## Examples
+
+Use a seeded PCG64 generator through the base interface.
+
+```ts
+import { PCG64 } from '@danielsimonjr/mathts-statistics';
+
+const bits = new PCG64(17);
+const sample = bits.nextDouble();
+console.log(bits instanceof BitGenerator, sample >= 0 && sample < 1);
+```
+
+```text
+true true
+```
+
+## Public members
+
+```text
+// Human-readable bit-generator identifier (e.g. `'PCG64'`, `'MT19937'`).
+abstract readonly name: string
+// Underlying SeedSequence used to seed and spawn this generator.
+readonly seedSeq: SeedSequence
+// Populate `this._rawLo` and `this._rawHi` with the next 64-bit unsigned output word without allocating a `BigInt` or tuple.
+abstract nextRaw64ToParts(): void
+// Low 32 bits populated by the latest nextRaw64ToParts call.
+get rawLo(): number
+// High 32 bits populated by the latest nextRaw64ToParts call.
+get rawHi(): number
+// Return the next unsigned 32-bit integer in `[0, 2^32 - 1]`.
+abstract nextUint32(): number
+// Return the next unsigned 64-bit integer as a `bigint` in `[0n, 2^64 - 1n]`.
+nextUint64(): bigint
+// Return the next uniform double in `[0, 1)` with 53 bits of precision, matching NumPy's `uint64_to_double(next_uint64()) = (x >> 11) * 2^-53`.
+nextDouble(): number
+// Return the next uniform float32 in `[0, 1)` with 24 bits of precision, matching NumPy's `(next_uint32() >> 8) * 2^-24`.
+nextFloat32(): number
+// Return one or more raw unsigned output words from this generator (`BigUint64Array` / `bigint` for 64-bit generators; `Uint32Array` / `number` for 32-bit `MT19937`).
+randomRaw(size?: number): bigint | BigUint64Array | number | Uint32Array
+// Spawn `nChildren` independent child generators of the same concrete class via `this.seedSeq.spawn(nChildren)`.
+abstract spawn(nChildren: number): BitGenerator[]
+// Current internal state snapshot (safe to serialize and restore).
+abstract get state(): BitGeneratorState
+abstract set state(value: BitGeneratorState)
+```
+
+## Other imports
+
+```ts
+import { BitGenerator } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

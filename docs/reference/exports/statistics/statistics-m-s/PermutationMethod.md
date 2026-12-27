@@ -16,6 +16,34 @@ import { PermutationMethod } from '@danielsimonjr/mathts-statistics';
 new PermutationMethod(opts?: PermutationMethodConfig)
 ```
 
+## Examples
+
+Plan a permutation test with independent samples.
+
+```ts
+const method = new PermutationMethod({ nResamples: 999, permutationType: 'independent' });
+console.log(method.permutationType, method.nResamples);
+```
+
+```text
+independent 999
+```
+
+## Public members
+
+```text
+readonly nResamples: number
+readonly batch: number | undefined
+readonly permutationType: PermutationType
+readonly seed: number | undefined
+```
+
+## Other imports
+
+```ts
+import { PermutationMethod } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

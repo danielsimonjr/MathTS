@@ -10,9 +10,19 @@ Pass this dependency bundle to create() to include rangeTransform in a custom ma
 import { rangeTransformDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(rangeTransformDependencies);
+```
+
 ## Bundle contents
 
-[`addDependencies`](../compat-a-1/addDependencies.md), [`bignumberDependencies`](../compat-b-1/bignumberDependencies-2.md), `createRangeTransform`, [`equalDependencies`](../compat-e-1/equalDependencies.md), [`isPositiveDependencies`](../compat-i-4/isPositiveDependencies.md), [`isZeroDependencies`](../compat-i-4/isZeroDependencies.md), [`largerDependencies`](../compat-l-1/largerDependencies.md), [`largerEqDependencies`](../compat-l-1/largerEqDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`smallerDependencies`](../compat-s-3/smallerDependencies.md), [`smallerEqDependencies`](../compat-s-3/smallerEqDependencies.md), `typedDependencies`
+[`addDependencies`](../compat-a-1/addDependencies.md), [`bignumberDependencies`](../compat-b-1/bignumberDependencies-2.md), `createRangeTransform`, [`equalDependencies`](../compat-e-1/equalDependencies.md), [`isPositiveDependencies`](../compat-i-3/isPositiveDependencies.md), [`isZeroDependencies`](../compat-i-3/isZeroDependencies.md), [`largerDependencies`](../compat-l-1/largerDependencies.md), [`largerEqDependencies`](../compat-l-1/largerEqDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`smallerDependencies`](../compat-s-3/smallerDependencies.md), [`smallerEqDependencies`](../compat-s-3/smallerEqDependencies.md), `typedDependencies`
 
 ## Reference
 

@@ -16,6 +16,41 @@ import { InverseJacobian } from '@danielsimonjr/mathts-functions';
 new InverseJacobian(jacobian: JacobianApproximation)
 ```
 
+## Examples
+
+Recover a step from the change in a linear residual.
+
+```ts
+import { BroydenFirst } from '@danielsimonjr/mathts-functions';
+
+const jac = new BroydenFirst();
+jac.setup([0], [0], (x) => [2 * x[0]]);
+jac.update([1], [2]);
+const inverse = new InverseJacobian(jac);
+console.log(inverse.matvec([6])[0].toFixed(1));
+```
+
+```text
+3.0
+```
+
+## Public members
+
+```text
+// Underlying forward Jacobian approximation.
+readonly jacobian: JacobianApproximation
+// Initialize the wrapped Jacobian.
+setup(x: readonly number[], F: readonly number[], func: (x: number[]) => number[]): void
+// Apply `J^{-1} * v` via `jacobian.solve(v)`.
+matvec(v: readonly number[]): number[]
+// Solve `J^{-1} * u = v` (i.e. compute `J * v`) via `jacobian.matvec(v)`.
+solve(v: readonly number[]): number[]
+// Update the wrapped Jacobian.
+update(x: readonly number[], F: readonly number[]): void
+// Materialize the dense inverse Jacobian matrix by applying `matvec` to basis vectors.
+todense(n?: number): number[][]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -16,6 +16,14 @@ import { equalText } from '@danielsimonjr/mathts-compat';
 equalText(x, y)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(equalText('Hello', 'Hello'));
+```
+
 ## Registered argument types
 
 ```text

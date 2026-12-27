@@ -17,6 +17,25 @@ diag(x)
 diag(x, k)
 ```
 
+## Examples
+
+Extract the main diagonal of a square array.
+
+```ts
+console.log(
+  JSON.stringify(
+    diag([
+      [1, 2],
+      [3, 4],
+    ])
+  )
+);
+```
+
+```text
+[1,4]
+```
+
 ## Registered argument types
 
 ```text

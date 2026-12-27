@@ -18,6 +18,14 @@ matrix("dense")
 matrix([...])
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(matrix([3, 4]));
+```
+
 ## Registered argument types
 
 ```text

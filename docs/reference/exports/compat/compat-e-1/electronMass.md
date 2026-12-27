@@ -10,6 +10,18 @@ Rest mass of an electron in kilograms.
 import { electronMass } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Express this quantity using SI base units.
+
+```ts
+console.log(electronMass.toSI().toString());
+```
+
+```text
+9.1093837015e-31 kg
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

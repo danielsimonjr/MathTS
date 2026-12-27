@@ -16,6 +16,18 @@ import { derivative } from '@danielsimonjr/mathts-autograd';
 derivative(fn: ScalarFn, x0: number): number
 ```
 
+## Examples
+
+Differentiate the square function at three.
+
+```ts
+console.log(derivative((x) => x.mul(x), 3));
+```
+
+```text
+6
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

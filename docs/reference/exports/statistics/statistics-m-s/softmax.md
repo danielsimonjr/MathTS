@@ -19,6 +19,28 @@ softmax(any, null)
 softmax(any, undefined)
 ```
 
+## Examples
+
+Turn log weights in a 1 to 3 ratio into probabilities.
+
+```ts
+console.log(
+  softmax([0, Math.log(3)])
+    .map((x) => x.toFixed(2))
+    .join(', ')
+);
+```
+
+```text
+0.25, 0.75
+```
+
+## Other imports
+
+```ts
+import { softmax } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

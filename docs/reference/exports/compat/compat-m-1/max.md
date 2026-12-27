@@ -18,6 +18,14 @@ max(A)
 max(A, dimension)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(max(2, 3, 4, 1));
+```
+
 ## Registered argument types
 
 ```text

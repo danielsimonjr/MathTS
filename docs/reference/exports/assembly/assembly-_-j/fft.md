@@ -16,6 +16,20 @@ import { fft } from '@danielsimonjr/mathts-wasm';
 fft(data: Float64Array, n: number, inverse: number): void
 ```
 
+## Examples
+
+Transform two real samples in place, with zero imaginary parts.
+
+```ts
+const data = Float64Array.of(3, 0, 1, 0);
+fft(data, 2, 0);
+console.log(data.join(', '));
+```
+
+```text
+4, 0, 2, 0
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

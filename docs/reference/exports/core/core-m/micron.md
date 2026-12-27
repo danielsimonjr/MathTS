@@ -16,6 +16,28 @@ import { micron } from '@danielsimonjr/mathts-core';
 micron  // 0.000001
 ```
 
+## Examples
+
+Convert two microns to metres.
+
+```ts
+console.log((2 * micron).toPrecision(6));
+```
+
+```text
+0.00000200000
+```
+
+## Other imports
+
+```ts
+import { micron } from '@danielsimonjr/mathts-functions';
+```
+
+```ts
+import { micron } from '@danielsimonjr/mathts-units';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

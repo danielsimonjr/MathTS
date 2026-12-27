@@ -16,6 +16,19 @@ import { rowReduce } from '@danielsimonjr/mathts-wasm';
 rowReduce(a: Float64Array, m: number, n: number, tol: number): Float64Array
 ```
 
+## Examples
+
+Reduce a two-row augmented matrix to read off x = 2 and y = 1.
+
+```ts
+const result = rowReduce(Float64Array.of(1, 1, 3, 0, 1, 1), 2, 3, 1e-12);
+console.log(result.join(', '));
+```
+
+```text
+1, 0, 2, 0, 1, 1
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

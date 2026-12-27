@@ -16,6 +16,14 @@ import { typeOf } from '@danielsimonjr/mathts-compat';
 typeOf(x)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(typeOf(3.5));
+```
+
 ## Registered argument types
 
 ```text

@@ -17,6 +17,19 @@ simplifyConstant(expr)
 simplifyConstant(expr, options)
 ```
 
+## Examples
+
+Fold a constant expression.
+
+```ts
+import { parse } from '@danielsimonjr/mathts-compat';
+console.log(String(simplifyConstant(parse('2 + 3'))));
+```
+
+```text
+5
+```
+
 ## Registered argument types
 
 ```text

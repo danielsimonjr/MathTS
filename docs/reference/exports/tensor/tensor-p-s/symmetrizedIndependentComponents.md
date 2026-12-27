@@ -16,6 +16,21 @@ import { symmetrizedIndependentComponents } from '@danielsimonjr/mathts-tensor';
 symmetrizedIndependentComponents(dims: ReadonlyArray<number>, sym: TensorSymmetrySpec): number[][]
 ```
 
+## Examples
+
+Count the independent entries of a symmetric two-by-two matrix.
+
+```ts
+import { symmetric } from '@danielsimonjr/mathts-tensor';
+
+const symmetry = symmetric([0, 1]);
+console.log(symmetrizedIndependentComponents([2, 2], symmetry).length);
+```
+
+```text
+3
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

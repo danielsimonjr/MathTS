@@ -17,6 +17,14 @@ distance([x1, y1], [x2, y2])
 distance([[x1, y1], [x2, y2]])
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(distance([0, 0], [4, 4]));
+```
+
 ## Registered argument types
 
 ```text

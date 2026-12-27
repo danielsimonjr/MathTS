@@ -16,6 +16,19 @@ import { integerDigits } from '@danielsimonjr/mathts-wasm';
 integerDigits(n: number, base: number): Float64Array
 ```
 
+## Examples
+
+Write thirteen in base two.
+
+```ts
+const result = integerDigits(13, 2);
+console.log(result.join(', '));
+```
+
+```text
+1, 1, 0, 1
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

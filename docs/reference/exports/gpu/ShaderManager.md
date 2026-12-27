@@ -16,6 +16,53 @@ import { ShaderManager } from '@danielsimonjr/mathts-gpu';
 new ShaderManager(context: GPUContext)
 ```
 
+## Examples
+
+Register a compute shader before compiling it on a device.
+
+```ts
+import { GPUContext } from '@danielsimonjr/mathts-gpu';
+
+const shaders = new ShaderManager(new GPUContext());
+shaders.registerShader('empty', '@compute @workgroup_size(1) fn main() {}');
+console.log(shaders.hasRegisteredShader('empty'));
+```
+
+```text
+true
+```
+
+## Public members
+
+```text
+// Get or compile a shader module by name.
+getShaderModule(name: string, code: string): GPUShaderModule
+// Get or create a compute pipeline.
+getPipeline(shaderName: string, entryPoint: string, code?: string, layout?: GPUPipelineLayout | 'auto'): GPUComputePipeline
+// Register a named shader's WGSL source (no compilation — pure bookkeeping).
+registerShader(name: string, code: string): void
+// Whether a shader name has been registered.
+hasRegisteredShader(name: string): boolean
+// Get a registered shader's WGSL source (throws if unregistered).
+getRegisteredShaderSource(name: string): string
+// Compile + cache a registered shader module by name.
+getRegisteredShaderModule(name: string): GPUShaderModule
+// Get or create a compute pipeline for a registered shader.
+getRegisteredPipeline(name: string, entryPoint?: string): GPUComputePipeline
+// Precompile every registered shader's module + default pipeline.
+precompileRegistered(): void
+// Clear the compiled-shader cache (registrations are retained).
+clearCache(): void
+// Cache statistics.
+getStats(): { cachedShaders: number; cachedPipelines: number; }
+```
+
+## Other imports
+
+```ts
+import { ShaderManager } from '@danielsimonjr/mathts-matrix';
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

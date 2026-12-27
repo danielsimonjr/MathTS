@@ -16,6 +16,28 @@ import { usolve } from '@danielsimonjr/mathts-compat';
 usolve(U, b)
 ```
 
+## Examples
+
+Solve an upper triangular system by back substitution.
+
+```ts
+console.log(
+  JSON.stringify(
+    usolve(
+      [
+        [2, 1],
+        [0, 3],
+      ],
+      [5, 3]
+    )
+  )
+);
+```
+
+```text
+[[2],[1]]
+```
+
 ## Registered argument types
 
 ```text

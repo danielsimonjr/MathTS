@@ -17,6 +17,19 @@ createEvaluate(parseFn?: (expr: string) => MathNode, mathScope?: Record<string, 
 createEvaluate(parseFn: (expr: string) => MathNode, mathScope: Record<string, unknown>, cacheKey?: () => string): EvaluateFunction
 ```
 
+## Examples
+
+Bind a variable at evaluation time and reuse the evaluator.
+
+```ts
+const evaluate = createEvaluate();
+console.log(evaluate('x ^ 2 + 1', { x: 3 }), evaluate('x ^ 2 + 1', { x: 4 }));
+```
+
+```text
+10 17
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

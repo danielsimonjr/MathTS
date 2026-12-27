@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include simplify in a custom math ins
 import { simplifyDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use simplify in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(simplifyDependencies);
+console.log(math.simplify('3 + 2 / 4'));
+```
+
 ## Bundle contents
 
 [`AccessorNodeDependencies`](../compat-a-1/AccessorNodeDependencies.md), [`ArrayNodeDependencies`](../compat-a-1/ArrayNodeDependencies.md), [`ConstantNodeDependencies`](../compat-c-1/ConstantNodeDependencies.md), [`FunctionNodeDependencies`](../compat-f-1/FunctionNodeDependencies.md), [`IndexNodeDependencies`](../compat-i-1/IndexNodeDependencies.md), [`ObjectNodeDependencies`](../compat-o/ObjectNodeDependencies.md), [`OperatorNodeDependencies`](../compat-o/OperatorNodeDependencies.md), [`ParenthesisNodeDependencies`](../compat-p-1/ParenthesisNodeDependencies.md), [`SymbolNodeDependencies`](../compat-s-1/SymbolNodeDependencies.md), `createSimplify`, [`equalDependencies`](../compat-e-1/equalDependencies.md), [`parseDependencies`](../compat-p-1/parseDependencies.md), [`replacerDependencies`](../compat-r-1/replacerDependencies.md), [`resolveDependencies`](../compat-r-2/resolveDependencies.md), [`simplifyConstantDependencies`](simplifyConstantDependencies.md), [`simplifyCoreDependencies`](simplifyCoreDependencies.md), `typedDependencies`
 
-See the reference for [`simplify`](simplify.md).
+## See also
+
+[`simplify`](simplify.md)
 
 ## Reference
 

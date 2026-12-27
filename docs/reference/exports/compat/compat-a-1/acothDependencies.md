@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include acoth in a custom math instan
 import { acothDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use acoth in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(acothDependencies);
+console.log(math.acoth(2));
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`ComplexDependencies`](../compat-c-1/ComplexDependencies.md), `createAcoth`, `typedDependencies`
 
-See the reference for [`acoth`](acoth.md).
+## See also
+
+[`acoth`](acoth.md)
 
 ## Reference
 

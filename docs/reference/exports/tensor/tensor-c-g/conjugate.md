@@ -16,6 +16,24 @@ import { conjugate } from '@danielsimonjr/mathts-tensor';
 conjugate(t: Tensor): Tensor
 ```
 
+## Examples
+
+Conjugation leaves real entries unchanged.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+const a = float64([
+  [1, 2],
+  [3, 4],
+]);
+console.log(JSON.stringify(conjugate(a).toArray()));
+```
+
+```text
+[[1,2],[3,4]]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

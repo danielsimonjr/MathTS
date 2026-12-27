@@ -10,6 +10,16 @@ Pass this dependency bundle to create() to include printTransform in a custom ma
 import { printTransformDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(printTransformDependencies);
+```
+
 ## Bundle contents
 
 [`addDependencies`](../compat-a-1/addDependencies.md), `createPrintTransform`, [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), `typedDependencies`, [`zerosDependencies`](../compat-x-z/zerosDependencies.md)

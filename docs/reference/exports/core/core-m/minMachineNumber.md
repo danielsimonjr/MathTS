@@ -16,6 +16,28 @@ import { minMachineNumber } from '@danielsimonjr/mathts-core';
 minMachineNumber  // 2.2250738585072014e-308
 ```
 
+## Examples
+
+Check whether the smallest normal double is larger than the smallest subnormal.
+
+```ts
+console.log(minMachineNumber > Number.MIN_VALUE);
+```
+
+```text
+true
+```
+
+## Other imports
+
+```ts
+import { minMachineNumber } from '@danielsimonjr/mathts-functions';
+```
+
+```ts
+import { minMachineNumber } from '@danielsimonjr/mathts-numbers';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -2,7 +2,7 @@
  * Keep the previous function, export and package URLs working after the move
  * to reference/exports. Older bucket links also go straight to the final page.
  */
-import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, posix, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -48,6 +48,12 @@ const formerBuckets = {
 const reference = 'reference/exports';
 const legacyReference = 'reference/functions';
 
+// The previous site published separate pages for aliases, instances and reexports.
+// Keep these addresses even if a package eventually stops exposing an alias.
+export const formerSymbols = JSON.parse(
+  readFileSync(new URL('./reference-redirects.json', import.meta.url), 'utf8')
+);
+
 /** The previous reference had a separate detail directory and two longer category paths. */
 function legacyPage(path) {
   const parts = path.split('/');
@@ -59,7 +65,17 @@ function legacyPage(path) {
 /** Write relative redirects after the canonical site is built. Never replace a real page. */
 export function writeSiteRedirects(root) {
   const redirects = new Map();
-  function redirect(from, to) {
+  const moved = new Map();
+  for (const [from, to] of Object.entries(formerSymbols)) {
+    for (const path of [from, to]) {
+      if (!/^(?:[A-Za-z0-9_()-]+\/){1,3}[A-Za-z0-9_-]+$/.test(path)) {
+        throw new Error(`Invalid reference path: ${path}`);
+      }
+    }
+    moved.set(`${reference}/${from}.html`, `${reference}/${to}.html`);
+  }
+  function redirect(from, destination) {
+    const to = moved.get(destination) ?? destination;
     if (existsSync(join(root, from))) return;
     if (!to || !existsSync(join(root, to))) throw new Error(`No published target for ${from}`);
     const href = posix.relative(posix.dirname(from), to);
@@ -94,6 +110,21 @@ export function writeSiteRedirects(root) {
     redirect(posix.join(legacyReference, legacyPage(path)), target);
     const key = posix.join(posix.dirname(posix.dirname(path)), posix.basename(path));
     destinations.set(key, destinations.has(key) ? null : target);
+  }
+  // Both the current export path and the older functions path go directly to
+  // the surviving symbol. Remember the old bucket for still earlier bookmarks.
+  for (const [from, to] of moved) {
+    if (moved.has(to)) throw new Error(`Redirect chain at ${from}`);
+    if (
+      existsSync(join(root, from)) &&
+      !readFileSync(join(root, from), 'utf8').includes('<title>Page moved | MathTS</title>')
+    ) {
+      throw new Error(`Cannot redirect a published page: ${from}`);
+    }
+    const path = from.slice(reference.length + 1);
+    redirect(from, to);
+    redirect(posix.join(legacyReference, legacyPage(path)), to);
+    destinations.set(posix.join(posix.dirname(posix.dirname(path)), posix.basename(path)), to);
   }
   for (const [bucket, names] of Object.entries(formerBuckets)) {
     for (const name of names.split(' ')) {

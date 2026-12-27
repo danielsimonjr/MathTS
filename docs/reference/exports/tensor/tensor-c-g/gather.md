@@ -16,6 +16,24 @@ import { gather } from '@danielsimonjr/mathts-tensor';
 gather(t: Tensor, axis: number, indices: readonly number[]): Tensor
 ```
 
+## Examples
+
+Select the second column twice.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+const a = float64([
+  [1, 2],
+  [3, 4],
+]);
+console.log(JSON.stringify(gather(a, 1, [1, 1]).toArray()));
+```
+
+```text
+[[2,2],[4,4]]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

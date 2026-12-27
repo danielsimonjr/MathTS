@@ -16,6 +16,19 @@ import { polynomialQuotient } from '@danielsimonjr/mathts-wasm';
 polynomialQuotient(a: Float64Array, b: Float64Array): Float64Array
 ```
 
+## Examples
+
+Divide x² − 1 by x − 1 and read off the coefficients of x + 1.
+
+```ts
+const result = polynomialQuotient(Float64Array.of(-1, 0, 1), Float64Array.of(-1, 1));
+console.log(result.join(', '));
+```
+
+```text
+1, 1
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

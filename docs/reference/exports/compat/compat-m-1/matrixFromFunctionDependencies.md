@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include matrixFromFunction in a custo
 import { matrixFromFunctionDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(matrixFromFunctionDependencies);
+```
+
 ## Bundle contents
 
-`createMatrixFromFunction`, [`isZeroDependencies`](../compat-i-4/isZeroDependencies.md), [`matrixDependencies`](matrixDependencies-2.md), `typedDependencies`
+`createMatrixFromFunction`, [`isZeroDependencies`](../compat-i-3/isZeroDependencies.md), [`matrixDependencies`](matrixDependencies-2.md), `typedDependencies`
 
-See the reference for [`matrixFromFunction`](matrixFromFunction.md).
+## See also
+
+[`matrixFromFunction`](matrixFromFunction.md)
 
 ## Reference
 

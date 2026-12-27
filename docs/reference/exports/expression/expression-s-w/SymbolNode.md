@@ -16,6 +16,24 @@ import { SymbolNode } from '@danielsimonjr/mathts-expression';
 new SymbolNode(name: string)
 ```
 
+## Details
+
+```text
+SymbolNode: ReturnType<typeof createSymbolNode>
+```
+
+## Examples
+
+Resolve a symbol in a supplied scope.
+
+```ts
+console.log(new SymbolNode('height').evaluate({ height: 12 }));
+```
+
+```text
+12
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -19,6 +19,18 @@ parse([expr1, expr2, expr3, ...])
 parse([expr1, expr2, expr3, ...], options)
 ```
 
+## Examples
+
+Inspect the top-level node of a parsed product.
+
+```ts
+console.log(parse('2 * x').type);
+```
+
+```text
+OperatorNode
+```
+
 ## Registered argument types
 
 ```text

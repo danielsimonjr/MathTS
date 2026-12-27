@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include planckMass in a custom math i
 import { planckMassDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(planckMassDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`UnitDependencies`](../compat-u-w/UnitDependencies.md), `createPlanckMass`
 
-See the reference for [`planckMass`](planckMass.md).
+## See also
+
+[`planckMass`](planckMass.md)
 
 ## Reference
 

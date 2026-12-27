@@ -18,6 +18,18 @@ rotationMatrix(theta, v)
 rotationMatrix(theta, v, format)
 ```
 
+## Examples
+
+Create a two-dimensional rotation through zero radians.
+
+```ts
+console.log(rotationMatrix(0).toString());
+```
+
+```text
+[[1, 0], [0, 1]]
+```
+
 ## Registered argument types
 
 ```text

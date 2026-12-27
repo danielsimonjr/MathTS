@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include median in a custom math insta
 import { medianDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use median in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(medianDependencies);
+console.log(math.median(5, 2, 7));
+```
+
 ## Bundle contents
 
 [`addDependencies`](../compat-a-1/addDependencies.md), [`compareDependencies`](../compat-c-2/compareDependencies.md), `createMedian`, [`divideDependencies`](../compat-d-1/divideDependencies.md), [`partitionSelectDependencies`](../compat-p-1/partitionSelectDependencies.md), `typedDependencies`, [`unaryPlusDependencies`](../compat-u-w/unaryPlusDependencies.md)
 
-See the reference for [`median`](median.md).
+## See also
+
+[`median`](median.md)
 
 ## Reference
 

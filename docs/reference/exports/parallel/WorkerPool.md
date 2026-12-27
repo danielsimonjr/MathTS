@@ -16,6 +16,59 @@ import { WorkerPool } from '@danielsimonjr/mathts-parallel';
 new WorkerPool(workerScript: string, maxWorkers?: number, options?: WorkerPoolOptions)
 ```
 
+## Details
+
+Supply a worker script for your own message protocol. In Node.js, pass a path or a file URL string. For the built-in numerical kernels use ComputePool or MathWorkerPool.
+
+The worker receives a task with an id and data. Echo the id in the reply so the pool can resolve the correct promise. To reject a task, reply with type "error" and an error message.
+
+The timeout in execute(data, transferables, timeoutMs) includes time in the queue. A timed-out active worker is replaced. Calling terminate() rejects outstanding tasks.
+
+## Examples
+
+Save the worker as double.mjs in a Node.js project.
+
+```ts
+import { parentPort } from 'node:worker_threads';
+
+parentPort.on('message', ({ id, data }) => {
+  parentPort.postMessage({ id, type: 'result', data: data * 2 });
+});
+```
+
+In a second module next to double.mjs, submit a task with a five-second deadline.
+
+```ts
+const script = new URL('./double.mjs', import.meta.url).href;
+const pool = new WorkerPool(script, 1);
+try {
+  console.log(await pool.execute(21, [], 5000));
+} finally {
+  await pool.terminate();
+}
+```
+
+```text
+42
+```
+
+## Public members
+
+```text
+// Consecutive never-ready worker crashes tolerated before the pool stops respawning.
+static readonly MAX_STARTUP_FAILURES = 3
+// Submit work to the pool.
+execute<T = unknown, R = unknown>(data: T, transferables?: TransferableLike[], timeoutMs?: number): Promise<R>
+terminate(): Promise<void>
+get activeTaskCount(): number
+get queuedTaskCount(): number
+get workerCount(): number
+```
+
+## See also
+
+[`ComputePool`](ComputePool.md), [`MathWorkerPool`](MathWorkerPool.md)
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

@@ -16,6 +16,18 @@ import { isFinite } from '@danielsimonjr/mathts-compat';
 isFinite(x)
 ```
 
+## Examples
+
+Test a finite real value.
+
+```ts
+console.log(isFinite(12.5));
+```
+
+```text
+true
+```
+
 ## Registered argument types
 
 ```text

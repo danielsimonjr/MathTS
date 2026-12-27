@@ -16,6 +16,19 @@ import { characteristicPolynomial } from '@danielsimonjr/mathts-wasm';
 characteristicPolynomial(a: Float64Array, n: number): Float64Array
 ```
 
+## Examples
+
+Find the coefficients for a diagonal matrix with entries two and three.
+
+```ts
+const result = characteristicPolynomial(Float64Array.of(2, 0, 0, 3), 2);
+console.log(result.join(', '));
+```
+
+```text
+6, -5, 1
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -10,6 +10,25 @@ Arithmetic operations used when a quantile probability is represented by a JavaS
 import { NUMBER_ARITH } from '@danielsimonjr/mathts-statistics';
 ```
 
+## Details
+
+```text
+NUMBER_ARITH: QuantileArith<number>
+```
+
+## Examples
+
+Find the lower sample index for a 75th percentile on five equally spaced points.
+
+```ts
+const p = NUMBER_ARITH.ratio(3, 4);
+console.log(NUMBER_ARITH.floor(NUMBER_ARITH.mul(5 - 1, p)));
+```
+
+```text
+3
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -17,6 +17,14 @@ symbolicEqual(expr1, expr2)
 symbolicEqual(expr1, expr2, options)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(symbolicEqual('x*y', 'y*x'));
+```
+
 ## Registered argument types
 
 ```text

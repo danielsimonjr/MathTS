@@ -16,6 +16,18 @@ import { and } from '@danielsimonjr/mathts-compat';
 and(x, y)
 ```
 
+## Examples
+
+Check whether a measurement lies strictly between zero and one.
+
+```ts
+console.log(and(0.7 > 0, 0.7 < 1));
+```
+
+```text
+true
+```
+
 ## Registered argument types
 
 ```text

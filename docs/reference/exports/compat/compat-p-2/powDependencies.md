@@ -10,11 +10,32 @@ Pass this dependency bundle to create() to include pow in a custom math instance
 import { powDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use pow in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(powDependencies);
+console.log(
+  math.pow(
+    [
+      [1, 2],
+      [4, 3],
+    ],
+    2
+  )
+);
+```
+
 ## Bundle contents
 
 [`ComplexDependencies`](../compat-c-1/ComplexDependencies.md), `createPow`, [`fractionDependencies`](../compat-f-2/fractionDependencies-2.md), [`identityDependencies`](../compat-i-1/identityDependencies.md), [`invDependencies`](../compat-i-1/invDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`multiplyDependencies`](../compat-m-2/multiplyDependencies.md), [`numberDependencies`](../compat-n-1/numberDependencies.md), `typedDependencies`
 
-See the reference for [`pow`](pow.md).
+## See also
+
+[`pow`](pow.md)
 
 ## Reference
 

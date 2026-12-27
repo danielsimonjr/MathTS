@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include Matrix in a custom math insta
 import { MatrixDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(MatrixDependencies);
+```
+
 ## Bundle contents
 
 `createMatrixClass`
 
-See the reference for [`Matrix`](Matrix.md).
+## See also
+
+[`Matrix`](Matrix.md)
 
 ## Reference
 

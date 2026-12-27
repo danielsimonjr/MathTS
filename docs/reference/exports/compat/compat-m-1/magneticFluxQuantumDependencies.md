@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include magneticFluxQuantum in a cust
 import { magneticFluxQuantumDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(magneticFluxQuantumDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`UnitDependencies`](../compat-u-w/UnitDependencies.md), `createMagneticFluxQuantum`
 
-See the reference for [`magneticFluxQuantum`](magneticFluxQuantum.md).
+## See also
+
+[`magneticFluxQuantum`](magneticFluxQuantum.md)
 
 ## Reference
 

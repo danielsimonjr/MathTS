@@ -16,6 +16,22 @@ import { forEach } from '@danielsimonjr/mathts-compat';
 forEach(x, callback)
 ```
 
+## Examples
+
+Accumulate the total of a vector.
+
+```ts
+let total = 0;
+forEach([2, 3, 5], (value) => {
+  total += value;
+});
+console.log(total);
+```
+
+```text
+10
+```
+
 ## Registered argument types
 
 ```text

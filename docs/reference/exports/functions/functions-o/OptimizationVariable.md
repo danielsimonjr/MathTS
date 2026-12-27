@@ -16,6 +16,46 @@ import { OptimizationVariable } from '@danielsimonjr/mathts-functions';
 new OptimizationVariable(name: string, shape: ArrayShape, options: OptimvarOptions = {})
 ```
 
+## Examples
+
+Evaluate a squared norm at the specified vector of coordinates.
+
+```ts
+import { optimvar } from '@danielsimonjr/mathts-functions';
+
+const x = optimvar('x', 2);
+console.log(
+  x instanceof OptimizationVariable,
+  x
+    .power(2)
+    .sum()
+    .evaluate({ x: [3, 4] })
+);
+```
+
+```text
+true 25
+```
+
+## Public members
+
+```text
+// Name; the key of the variable in points and solutions.
+readonly name: string
+// Kind of values that the elements take.
+type: OptimVariableType
+// The elements in row-major order.
+readonly cells: readonly VariableCell[]
+// Lower bounds with the size of the variable. Assign a number or an array to change them.
+get lowerBound(): NestedNumbers
+set lowerBound(value: NestedNumbers)
+// Upper bounds with the size of the variable. Assign a number or an array to change them.
+get upperBound(): NestedNumbers
+set upperBound(value: NestedNumbers)
+// Bounds of each element in row-major order.
+flatBounds(): { lower: number[]; upper: number[]; }
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

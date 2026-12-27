@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include log1p in a custom math instan
 import { log1pDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use log1p in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(log1pDependencies);
+console.log(math.log1p(2.5));
+```
+
 ## Bundle contents
 
 [`ComplexDependencies`](../compat-c-1/ComplexDependencies.md), `createLog1p`, [`divideScalarDependencies`](../compat-d-1/divideScalarDependencies.md), [`logDependencies`](../compat-l-2/logDependencies.md), `typedDependencies`
 
-See the reference for [`log1p`](log1p.md).
+## See also
+
+[`log1p`](log1p.md)
 
 ## Reference
 

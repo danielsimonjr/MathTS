@@ -10,6 +10,18 @@ Avogadro constant, exactly 6.02214076 × 10²³ entities per mole.
 import { avogadro } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Express this quantity using SI base units.
+
+```ts
+console.log(avogadro.toSI().toString());
+```
+
+```text
+6.02214076e+23 mol^-1
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -16,6 +16,24 @@ import { tensorKron } from '@danielsimonjr/mathts-tensor';
 tensorKron(a: Tensor, b: Tensor, opts?: TensorKronOpts): Tensor
 ```
 
+## Examples
+
+Each axis of a matrix Kronecker product has the product of the input dimensions.
+
+```ts
+import { float64 } from '@danielsimonjr/mathts-tensor';
+
+const a = float64([
+  [1, 2],
+  [3, 4],
+]);
+console.log(JSON.stringify(tensorKron(a, a).shape));
+```
+
+```text
+[4,4]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

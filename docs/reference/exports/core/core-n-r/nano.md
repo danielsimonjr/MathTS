@@ -16,6 +16,28 @@ import { nano } from '@danielsimonjr/mathts-core';
 nano  // 1e-9
 ```
 
+## Examples
+
+Convert three nanometres to metres.
+
+```ts
+console.log((3 * nano).toExponential(1));
+```
+
+```text
+3.0e-9
+```
+
+## Other imports
+
+```ts
+import { nano } from '@danielsimonjr/mathts-functions';
+```
+
+```ts
+import { nano } from '@danielsimonjr/mathts-units';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -16,6 +16,26 @@ import { Node } from '@danielsimonjr/mathts-expression';
 new Node()
 ```
 
+## Details
+
+```text
+Node: ReturnType<typeof nodeBaseFor>
+```
+
+## Examples
+
+Check whether a literal is a node in an expression tree.
+
+```ts
+import { ConstantNode } from '@danielsimonjr/mathts-expression';
+
+console.log(new ConstantNode(5) instanceof Node);
+```
+
+```text
+true
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -16,6 +16,18 @@ import { expIntegralEi } from '@danielsimonjr/mathts-wasm';
 expIntegralEi(x: number): number
 ```
 
+## Examples
+
+Evaluate the exponential integral at one.
+
+```ts
+console.log(expIntegralEi(1).toFixed(5));
+```
+
+```text
+1.89512
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

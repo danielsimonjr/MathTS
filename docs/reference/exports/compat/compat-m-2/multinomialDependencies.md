@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include multinomial in a custom math 
 import { multinomialDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use multinomial in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(multinomialDependencies);
+console.log(math.multinomial([1, 2, 1]));
+```
+
 ## Bundle contents
 
-[`addDependencies`](../compat-a-1/addDependencies.md), [`combinationsDependencies`](../compat-c-2/combinationsDependencies.md), `createMultinomial`, [`isIntegerDependencies`](../compat-i-3/isIntegerDependencies.md), [`isNegativeDependencies`](../compat-i-3/isNegativeDependencies.md), [`multiplyDependencies`](multiplyDependencies.md), [`sizeDependencies`](../compat-s-3/sizeDependencies.md), `typedDependencies`
+[`addDependencies`](../compat-a-1/addDependencies.md), [`combinationsDependencies`](../compat-c-1/combinationsDependencies.md), `createMultinomial`, [`isIntegerDependencies`](../compat-i-2/isIntegerDependencies.md), [`isNegativeDependencies`](../compat-i-2/isNegativeDependencies.md), [`multiplyDependencies`](multiplyDependencies.md), [`sizeDependencies`](../compat-s-3/sizeDependencies.md), `typedDependencies`
 
-See the reference for [`multinomial`](multinomial.md).
+## See also
+
+[`multinomial`](multinomial.md)
 
 ## Reference
 

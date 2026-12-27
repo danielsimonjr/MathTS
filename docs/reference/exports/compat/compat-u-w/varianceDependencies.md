@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include variance in a custom math ins
 import { varianceDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use variance in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(varianceDependencies);
+console.log(math.variance(2, 4, 6));
+```
+
 ## Bundle contents
 
-[`addDependencies`](../compat-a-1/addDependencies.md), `createVariance`, [`divideDependencies`](../compat-d-1/divideDependencies.md), [`isNaNDependencies`](../compat-i-3/isNaNDependencies.md), [`mapSlicesDependencies`](../compat-m-1/mapSlicesDependencies.md), [`multiplyDependencies`](../compat-m-2/multiplyDependencies.md), [`subtractDependencies`](../compat-s-4/subtractDependencies.md), `typedDependencies`
+[`addDependencies`](../compat-a-1/addDependencies.md), `createVariance`, [`divideDependencies`](../compat-d-1/divideDependencies.md), [`isNaNDependencies`](../compat-i-2/isNaNDependencies.md), [`mapSlicesDependencies`](../compat-m-1/mapSlicesDependencies.md), [`multiplyDependencies`](../compat-m-2/multiplyDependencies.md), [`subtractDependencies`](../compat-s-4/subtractDependencies.md), `typedDependencies`
 
-See the reference for [`variance`](variance.md).
+## See also
+
+[`variance`](variance.md)
 
 ## Reference
 

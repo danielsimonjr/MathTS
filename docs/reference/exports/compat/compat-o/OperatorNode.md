@@ -17,6 +17,27 @@ new OperatorNode<TOp extends OperatorNodeMap[TFn], TFn extends OperatorNodeFn, T
 new OperatorNode(op: string, fn: string, args: mathFunctions.MathNode[], implicit?: boolean, isPercentage?: boolean)
 ```
 
+## Details
+
+```text
+OperatorNode: Symbols['OperatorNode']
+```
+
+## Examples
+
+Build and evaluate a sum directly as a syntax tree.
+
+```ts
+import { ConstantNode } from '@danielsimonjr/mathts-compat';
+
+const sum = new OperatorNode('+', 'add', [new ConstantNode(2), new ConstantNode(3)]);
+console.log(sum.evaluate());
+```
+
+```text
+5
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

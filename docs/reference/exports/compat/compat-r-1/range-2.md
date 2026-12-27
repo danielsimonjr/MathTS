@@ -18,6 +18,14 @@ range(start, end, step)
 range(string)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(range(3, 7));
+```
+
 ## Registered argument types
 
 ```text

@@ -16,6 +16,14 @@ import { acot } from '@danielsimonjr/mathts-compat';
 acot(x)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(acot(0.5));
+```
+
 ## Registered argument types
 
 ```text

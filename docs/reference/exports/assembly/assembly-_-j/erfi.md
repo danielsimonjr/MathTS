@@ -16,6 +16,18 @@ import { erfi } from '@danielsimonjr/mathts-wasm';
 erfi(x: number): number
 ```
 
+## Examples
+
+Evaluate the imaginary error function at one.
+
+```ts
+console.log(erfi(1).toFixed(5));
+```
+
+```text
+1.65043
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

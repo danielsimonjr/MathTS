@@ -42,6 +42,11 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assembleData, astFactoryNote } from './generate-public-api-index.mjs';
+import {
+  categoryAliases,
+  categoryReferenceImports,
+  packageReferenceRows,
+} from './reference-families.mjs';
 import { renderFunctionPages, listFunctionPages } from './site-function-pages.mjs';
 import { renderExportPages, surfaceSlug } from './site-export-pages.mjs';
 import { THEME_CSS } from './site-theme.mjs';
@@ -179,7 +184,7 @@ async function runMain() {
   for (const pkg of data.packages) {
     for (const cat of pkg.categories) {
       for (const n of cat.names) {
-        if (n.detail || !n.href.startsWith(FUNCTION_PAGE_PREFIX)) continue;
+        if ((n.canonical?.detail ?? n.detail) || !n.href.startsWith(FUNCTION_PAGE_PREFIX)) continue;
         const rel = n.href.slice(FUNCTION_PAGE_PREFIX.length);
         if (!allPages.has(rel)) {
           throw new Error(
@@ -201,7 +206,12 @@ async function runMain() {
 
   // The public reference pages, rendered first: the package pages below link names to
   // them through the API index data.
-  const { pages: renderedPages, cards } = renderFunctionPages(OUT, publicPages);
+  const { pages: renderedPages, cards } = renderFunctionPages(
+    OUT,
+    publicPages,
+    categoryReferenceImports(data.packages),
+    categoryAliases(data.packages)
+  );
   const exportsRendered = renderExportPages(OUT, data, cards);
 
   const INDEX_CSS = `${THEME_CSS}
@@ -217,9 +227,10 @@ h1 span { color: var(--accent); }
 .install { margin-top: 1.25rem; display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
 .install code { font-size: 0.95rem; padding: 0.5rem 0.9rem; border: 1px solid var(--border); }
 .install a { font-size: 0.9rem; }
-.categories { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 1rem; }
+.categories { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 350px), 1fr)); gap: 1rem; }
 .cat-card { background: var(--bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 1.25rem; transition: border-color 0.2s; }
 .cat-card:hover { border-color: var(--accent); background: var(--surface); }
+.cat-card, .install, h1 { overflow-wrap: anywhere; min-width: 0; }
 .cat-card a { color: var(--text); text-decoration: none; }
 .cat-title { font-size: 1.1rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
 .cat-count { background: var(--surface-active); color: var(--text-strong); font-size: 0.75rem; padding: 0.15rem 0.5rem; border-radius: 12px; font-weight: 700; white-space: nowrap; }
@@ -238,9 +249,14 @@ h1 span { color: var(--accent); }
 .cat-desc { color: var(--text2); margin-top: 0.5rem; }
 .cat-count { color: var(--text2); font-size: 0.75rem; font-weight: 400; }
 .func-card { background: var(--bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 1.25rem; margin-bottom: 1rem; }
-.func-card:target { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.func-card:target, .func-card:has(.alternate:target) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .func-name { font-size: 1.15rem; font-weight: 700; color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
 .func-name a { color: inherit; }
+.alternate { color: var(--text2); font-weight: normal; font-size: .9rem; }
+.alternate code { color: var(--purple); }
+.search-box { width: 100%; padding: .65rem .85rem; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: .5rem; font-size: 1rem; }
+.container { overflow-wrap: anywhere; }
+@media (max-width: 540px) { .container { padding: 1rem; } h1 { font-size: 1.4rem; } }
 .func-desc { margin: 0.5rem 0; color: var(--text); }
 .func-section { margin-top: 0.75rem; }
 .func-section-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text2); letter-spacing: 0.05em; margin-bottom: 0.25rem; }
@@ -260,7 +276,8 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   for (const pkg of data.packages) {
     const heading = pkg.subpath ? `${pkg.npmName}${pkg.subpath.replace(/^\./, '')}` : pkg.npmName;
     const file = `${surfaceSlug(pkg)}.html`;
-    const catBlocks = pkg.categories
+    const rows = packageReferenceRows(pkg);
+    const catBlocks = rows
       .map((cat) => {
         const catCards = cat.names
           .map((n) => {
@@ -278,8 +295,16 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
               meta.push(
                 `<span><span class="k">Accel</span><span class="accel">${md(extra.accel)}</span></span>`
               );
-            return `<div class="func-card" id="${esc(n.name)}" data-name="${esc(n.name.toLowerCase())}">
-  <div class="func-name"><a href="../${esc(n.htmlHref)}">${esc(n.name)}</a></div>
+            // Keep each spelling as a valid fragment, even for a shared instance.
+            const alternates = (n.also ?? [])
+              .map((other) => {
+                const label =
+                  other.canonical?.relation === 'instance' ? 'Shared instance' : 'Also exported as';
+                return `<span class="alternate" id="${esc(other.name)}"> · ${label} <code>${esc(other.name)}</code></span>`;
+              })
+              .join('');
+            return `<div class="func-card" id="${esc(n.name)}" data-name="${esc([n.name, ...(n.also ?? []).map((item) => item.name)].join(' ').toLowerCase())}">
+  <div class="func-name"><a href="../${esc(n.htmlHref)}">${esc(n.name)}</a>${alternates}</div>
   <div class="func-desc">${card.description}</div>
   <div class="func-section">
     <div class="func-section-title">${card.label}</div>
@@ -325,9 +350,18 @@ ${footer(1, pkg)}
 </div>
 <script>
 function filterFuncs(value) {
-  const q = value.toLowerCase();
-  document.querySelectorAll('.func-card').forEach(card => {
-    card.style.display = (!q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q)) ? '' : 'none';
+  const q = value.trim().toLowerCase();
+  const cards = Array.from(document.querySelectorAll('.func-card'));
+  const matches = card => card.dataset.name.split(' ').includes(q);
+  const exact = q && cards.some(matches);
+  cards.forEach(card => {
+    const visible = exact ? matches(card) : !q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q);
+    card.style.display = visible ? '' : 'none';
+  });
+  document.querySelectorAll('.cat-heading').forEach(heading => {
+    let next = heading.nextElementSibling;
+    while (next?.classList.contains('func-card') && next.style.display === 'none') next = next.nextElementSibling;
+    heading.hidden = !next?.classList.contains('func-card');
   });
 }
 </script>
@@ -339,6 +373,7 @@ function filterFuncs(value) {
       heading,
       pkg,
       file,
+      listing: rows.flatMap((c) => c.names.map((n) => n.name)),
       names: pkg.categories.flatMap((c) => c.names.map((n) => n.name)),
     });
   }
@@ -353,11 +388,11 @@ function filterFuncs(value) {
     [`v${version}`, 'functions Version'],
   ];
   const cardsHtml = surfaces
-    .map(({ heading, pkg, file, names }) => {
+    .map(({ heading, pkg, file, names, listing }) => {
       const sample =
         astFactoryNote(pkg) ||
-        names.slice(0, 12).join(', ') +
-          (names.length > 12 ? `, ... (+${names.length - 12} more)` : '');
+        listing.slice(0, 12).join(', ') +
+          (listing.length > 12 ? `, ... (+${listing.length - 12} more)` : '');
       return `  <div class="cat-card" data-names="${esc(names.join(' '))}">
     <a href="functions/${file}">
       <div class="cat-title">${esc(heading)} <span class="cat-count">${pkg.entryCount}</span></div>

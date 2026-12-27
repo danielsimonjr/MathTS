@@ -16,6 +16,29 @@ import { arrayReduce } from '@danielsimonjr/mathts-tensor';
 arrayReduce(fn: ArrayReducer, input: Tensor | NestedTensorValue, axes: number | ReadonlyArray<number>, opts?: ArrayReduceOptions): Tensor
 ```
 
+## Examples
+
+Sum the elements of each row along axis 1.
+
+```ts
+console.log(
+  JSON.stringify(
+    arrayReduce(
+      'sum',
+      [
+        [1, 2],
+        [3, 4],
+      ],
+      1
+    ).toArray()
+  )
+);
+```
+
+```text
+[3,7]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

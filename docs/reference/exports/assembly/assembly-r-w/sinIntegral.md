@@ -16,6 +16,18 @@ import { sinIntegral } from '@danielsimonjr/mathts-wasm';
 sinIntegral(x: number): number
 ```
 
+## Examples
+
+Find the sine integral at one radian.
+
+```ts
+console.log(sinIntegral(1).toFixed(5));
+```
+
+```text
+0.94608
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

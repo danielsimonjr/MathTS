@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include random in a custom math insta
 import { randomDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use random in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(randomDependencies);
+console.log(math.random(10, 20));
+```
+
 ## Bundle contents
 
 `createRandom`, `typedDependencies`
 
-See the reference for [`random`](random.md).
+## See also
+
+[`random`](random.md)
 
 ## Reference
 

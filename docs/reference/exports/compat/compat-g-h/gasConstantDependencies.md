@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include gasConstant in a custom math 
 import { gasConstantDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(gasConstantDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`UnitDependencies`](../compat-u-w/UnitDependencies.md), `createGasConstant`
 
-See the reference for [`gasConstant`](gasConstant.md).
+## See also
+
+[`gasConstant`](gasConstant.md)
 
 ## Reference
 

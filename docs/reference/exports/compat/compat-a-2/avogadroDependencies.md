@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include avogadro in a custom math ins
 import { avogadroDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(avogadroDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`UnitDependencies`](../compat-u-w/UnitDependencies.md), `createAvogadro`
 
-See the reference for [`avogadro`](avogadro.md).
+## See also
+
+[`avogadro`](avogadro.md)
 
 ## Reference
 

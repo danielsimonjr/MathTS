@@ -16,6 +16,18 @@ import { nullish } from '@danielsimonjr/mathts-compat';
 nullish(x, y)
 ```
 
+## Examples
+
+Keep an explicit zero when applying a fallback.
+
+```ts
+console.log(nullish(0, 42));
+```
+
+```text
+0
+```
+
 ## Registered argument types
 
 ```text

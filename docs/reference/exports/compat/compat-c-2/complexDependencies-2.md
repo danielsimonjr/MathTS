@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include complex in a custom math inst
 import { complexDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use complex in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(complexDependencies);
+console.log(math.complex(2, 3));
+```
+
 ## Bundle contents
 
 [`ComplexDependencies`](../compat-c-1/ComplexDependencies.md), `createComplex`, `typedDependencies`
 
-See the reference for [`complex`](complex-2.md).
+## See also
+
+[`complex`](complex-2.md)
 
 ## Reference
 

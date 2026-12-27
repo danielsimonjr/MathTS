@@ -16,6 +16,135 @@ import { TapedTensor } from '@danielsimonjr/mathts-autograd';
 new TapedTensor(shape: ReadonlyArray<number>, primal: Float64Array, tape: Tape, id: number, axisLabels?: ReadonlyArray<Index>)
 ```
 
+## Examples
+
+Record an input vector and compute the sum of its squares.
+
+```ts
+import { Tape } from '@danielsimonjr/mathts-autograd';
+import { Tensor } from '@danielsimonjr/mathts-tensor';
+
+const tape = new Tape();
+const x = TapedTensor.fromTensorAsInput(new Tensor([2], new Float64Array([3, 4])), tape);
+console.log(x.mul(x).sum().data[0]);
+```
+
+```text
+25
+```
+
+## Public members
+
+```text
+readonly shape: ReadonlyArray<number>
+readonly primal: Float64Array
+readonly tape: Tape
+readonly id: number
+// Optional per-axis Index labels. When set, enables `contract`. Must have the same length as `shape` when present.
+readonly axisLabels?: ReadonlyArray<Index>
+readonly epoch: number
+get data(): Float64Array
+static fromTensorAsInput(t: Tensor, tape: Tape): TapedTensor
+// Break the autograd edge: returns a new leaf with the same primal values. Gradients do not flow back into the tensor this was detached from.
+detach(): TapedTensor
+// Reshape with the same total size as `Tensor.reshape`. Backward reshapes the upstream gradient back to the input shape.
+reshape(shape: ReadonlyArray<number>): TapedTensor
+// Elementwise ReLU; subgradient 0 at x = 0.
+relu(): TapedTensor
+// GELU (tanh approximation). Adjoint checked with finite differences in tests.
+gelu(): TapedTensor
+// Logistic sigmoid σ(x).
+sigmoid(): TapedTensor
+// Softmax along `axis` (default: last axis). Uses the max-shift for stability.
+softmax(axis?: number): TapedTensor
+// Log-softmax along `axis` (default: last axis). Max-shifted log-sum-exp, so large logits stay finite.
+logSoftmax(axis?: number): TapedTensor
+// Cross-entropy loss (log-softmax + NLL) along `axis` for class indices in `targets`. `targets` has the same shape as this tensor with the class axis removed.
+crossEntropy(targets: ReadonlyArray<number>, axis?: number): TapedTensor
+// Binary cross-entropy with logits: `BCEWithLogits(this, targets)`.
+binaryCrossEntropy(targets: TapedTensor | Float64Array | ReadonlyArray<number>): TapedTensor
+toPrimalTensor(): Tensor
+add(other: TapedTensor | number): TapedTensor
+sub(other: TapedTensor): TapedTensor
+// Elementwise division: this / other.
+divide(other: TapedTensor): TapedTensor
+mul(other: TapedTensor | number): TapedTensor
+scale(k: number): TapedTensor
+// Reverse-mode AD over `Tensor.contract`.
+contract(other: TapedTensor): TapedTensor
+matmul(other: TapedTensor): TapedTensor
+// Sum elements along the given axis/axes (or all axes if omitted).
+sum(axis?: number | ReadonlyArray<number>, opts?: { keepDims?: boolean; }): TapedTensor
+// Arithmetic mean along the given axis/axes (or all axes if omitted).
+mean(axis?: number | ReadonlyArray<number>, opts?: { keepDims?: boolean; }): TapedTensor
+// Product of elements along the given axis/axes (or all axes if omitted).
+prod(axis?: number | ReadonlyArray<number>, opts?: { keepDims?: boolean; }): TapedTensor
+// Maximum value along the given axis/axes (or all axes if omitted).
+max(axis?: number | ReadonlyArray<number>, opts?: { keepDims?: boolean; }): TapedTensor
+// Minimum value along the given axis/axes (or all axes if omitted).
+min(axis?: number | ReadonlyArray<number>, opts?: { keepDims?: boolean; }): TapedTensor
+// p-norm of the tensor.
+norm(opts?: { p?: 1 | 2 | 'fro' | 'inf'; axis?: number; keepDims?: boolean; }): TapedTensor
+// Elementwise natural logarithm.
+log(): TapedTensor
+// Elementwise exponential.
+exp(): TapedTensor
+// Elementwise sine.
+sin(): TapedTensor
+// Elementwise cosine.
+cos(): TapedTensor
+// Elementwise tangent.
+tan(): TapedTensor
+// Elementwise square root.
+sqrt(): TapedTensor
+// Elementwise square (x²).
+square(): TapedTensor
+// Elementwise power: x^k.
+pow(k: number | TapedTensor): TapedTensor
+// Elementwise reciprocal: 1 / x.
+reciprocal(): TapedTensor
+// Elementwise absolute value: |x|.
+abs(): TapedTensor
+// Hyperbolic sine. Adjoint: dX = dY · cosh(x).
+sinh(): TapedTensor
+// Hyperbolic cosine. Adjoint: dX = dY · sinh(x).
+cosh(): TapedTensor
+// Hyperbolic tangent. Adjoint: dX = dY · (1 − tanh²(x)) = dY · (1 − y²).
+tanh(): TapedTensor
+// Arcsine. Adjoint: dX = dY / √(1 − x²).
+asin(): TapedTensor
+// Arccosine. Adjoint: dX = −dY / √(1 − x²).
+acos(): TapedTensor
+// Arctangent. Adjoint: dX = dY / (1 + x²).
+atan(): TapedTensor
+// Inverse hyperbolic sine. Adjoint: dX = dY / √(x² + 1).
+asinh(): TapedTensor
+// Inverse hyperbolic cosine (x ≥ 1). Adjoint: dX = dY / √(x² − 1).
+acosh(): TapedTensor
+// Inverse hyperbolic tangent (|x| < 1). Adjoint: dX = dY / (1 − x²).
+atanh(): TapedTensor
+// Base-2 logarithm. Adjoint: dX = dY / (x · ln2).
+log2(): TapedTensor
+// Base-10 logarithm. Adjoint: dX = dY / (x · ln10).
+log10(): TapedTensor
+// log(1 + x) (accurate near 0). Adjoint: dX = dY / (1 + x).
+log1p(): TapedTensor
+// exp(x) − 1 (accurate near 0). Adjoint: dX = dY · eˣ = dY · (y + 1).
+expm1(): TapedTensor
+// Cube root. Adjoint: dX = dY / (3 · y²) where y = x^(1/3) (→∞ at x = 0).
+cbrt(): TapedTensor
+// Sign of x (−1/0/+1). Adjoint: 0 almost everywhere.
+sign(): TapedTensor
+// Two-argument arctangent: atan2(this, other), with this = y, other = x.
+atan2(other: TapedTensor): TapedTensor
+// Reverse-mode AD over `Tensor.tensordot`.
+tensordot(other: TapedTensor, axes: ReadonlyArray<readonly [ number, number ]>): TapedTensor
+// Reverse-mode AD over the full SVD of a rank-2 matrix.
+svd(): { U: TapedTensor; S: TapedTensor; V: TapedTensor; }
+// Reverse-mode AD over the eigendecomposition of a rank-2 matrix.
+eig(opts: { symmetric: boolean; }): { eigvals: TapedTensor; eigvecs: TapedTensor; }
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

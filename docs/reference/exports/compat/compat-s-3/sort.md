@@ -17,6 +17,14 @@ sort(x)
 sort(x, compare)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(sort([5, 10, 1]));
+```
+
 ## Registered argument types
 
 ```text

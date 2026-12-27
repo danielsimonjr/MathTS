@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include neutronMass in a custom math 
 import { neutronMassDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(neutronMassDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`UnitDependencies`](../compat-u-w/UnitDependencies.md), `createNeutronMass`
 
-See the reference for [`neutronMass`](neutronMass.md).
+## See also
+
+[`neutronMass`](neutronMass.md)
 
 ## Reference
 

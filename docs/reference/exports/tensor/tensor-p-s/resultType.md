@@ -16,6 +16,18 @@ import { resultType } from '@danielsimonjr/mathts-tensor';
 resultType(...inputs: ResultTypeInput[]): TensorDtype
 ```
 
+## Examples
+
+Find a result type wide enough for both integer inputs.
+
+```ts
+console.log(resultType('int8', 'int16'));
+```
+
+```text
+int16
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

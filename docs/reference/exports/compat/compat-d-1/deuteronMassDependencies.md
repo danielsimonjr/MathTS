@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include deuteronMass in a custom math
 import { deuteronMassDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(deuteronMassDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`UnitDependencies`](../compat-u-w/UnitDependencies.md), `createDeuteronMass`
 
-See the reference for [`deuteronMass`](deuteronMass.md).
+## See also
+
+[`deuteronMass`](deuteronMass.md)
 
 ## Reference
 

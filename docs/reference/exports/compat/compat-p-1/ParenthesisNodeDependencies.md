@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include ParenthesisNode in a custom m
 import { ParenthesisNodeDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(ParenthesisNodeDependencies);
+```
+
 ## Bundle contents
 
 [`NodeDependencies`](../compat-n-1/NodeDependencies.md), `createParenthesisNode`
 
-See the reference for [`ParenthesisNode`](ParenthesisNode.md).
+## See also
+
+[`ParenthesisNode`](ParenthesisNode.md)
 
 ## Reference
 

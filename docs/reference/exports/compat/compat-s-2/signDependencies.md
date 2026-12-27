@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include sign in a custom math instanc
 import { signDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use sign in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(signDependencies);
+console.log(math.sign(3.5));
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`FractionDependencies`](../compat-f-1/FractionDependencies.md), [`complexDependencies`](../compat-c-2/complexDependencies-2.md), `createSign`, `typedDependencies`
 
-See the reference for [`sign`](sign.md).
+## See also
+
+[`sign`](sign.md)
 
 ## Reference
 

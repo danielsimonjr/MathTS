@@ -10,6 +10,24 @@ Initial worksheet settings for index origin, numerical tolerances and other syst
 import { DEFAULT_SYSTEM_VARIABLES } from '@danielsimonjr/mathts-expression';
 ```
 
+## Details
+
+```text
+DEFAULT_SYSTEM_VARIABLES: Readonly<SystemVariables>
+```
+
+## Examples
+
+Read the first index used by an unmodified worksheet.
+
+```ts
+console.log(DEFAULT_SYSTEM_VARIABLES.ORIGIN);
+```
+
+```text
+1
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -16,6 +16,14 @@ import { cube } from '@danielsimonjr/mathts-compat';
 cube(x)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(cube(2));
+```
+
 ## Registered argument types
 
 ```text

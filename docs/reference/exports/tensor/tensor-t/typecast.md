@@ -16,6 +16,18 @@ import { typecast } from '@danielsimonjr/mathts-tensor';
 typecast(x: Tensor | TensorTypedArray | number | bigint, targetDtype: TensorDtypeInput): Tensor
 ```
 
+## Examples
+
+Reinterpret four bytes as two 16-bit integers.
+
+```ts
+console.log(typecast(new Uint8Array([1, 0, 2, 0]), 'uint16').size);
+```
+
+```text
+2
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include FibonacciHeap in a custom mat
 import { FibonacciHeapDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(FibonacciHeapDependencies);
+```
+
 ## Bundle contents
 
 `createFibonacciHeapClass`, [`largerDependencies`](../compat-l-1/largerDependencies.md), [`smallerDependencies`](../compat-s-3/smallerDependencies.md)
 
-See the reference for [`FibonacciHeap`](FibonacciHeap.md).
+## See also
+
+[`FibonacciHeap`](FibonacciHeap.md)
 
 ## Reference
 

@@ -24,6 +24,12 @@ import {
   resolveRowSpecifier,
   syncExportSources,
 } from '../generate-public-api-index.mjs';
+import {
+  categoryAliases,
+  categoryReferenceImports,
+  groupReferencePages,
+  packageReferenceRows,
+} from '../reference-families.mjs';
 import { isExportDetailPath } from '../reference-paths.mjs';
 import { exportSources } from '../site-export-pages.mjs';
 
@@ -595,19 +601,34 @@ test('the HTML and Markdown indexes link every export to its matching reference'
   const html = renderHtml(data, { themeCss: '' });
   const markdown = renderMarkdown(data);
   const links = [...html.matchAll(/<a href="([^"]+)" class="entry-name">/g)].map((m) => m[1]);
-  assert.equal(links.length, data.totals.entries);
+  const all = data.packages.flatMap((pkg) => pkg.categories.flatMap((cat) => cat.names));
+  const rows = data.packages.flatMap((pkg) => {
+    const visible = packageReferenceRows(pkg).flatMap((cat) => cat.names);
+    assert.equal(new Set(visible.map((n) => n.htmlHref)).size, visible.length, pkg.key);
+    const names = visible.flatMap((n) => [n.name, ...(n.also ?? []).map((a) => a.name)]);
+    assert.deepEqual(
+      names.sort(),
+      pkg.categories.flatMap((cat) => cat.names.map((n) => n.name)).sort()
+    );
+    return visible;
+  });
+  assert.deepEqual(
+    links,
+    rows.map((n) => n.htmlHref)
+  );
   const sources = [...markdown.matchAll(/^- \[`[^`]+`\]\((.+?\.md)\) ·/gm)].map((m) => m[1]);
-  assert.equal(sources.length, links.length);
+  assert.equal(sources.length, data.totals.entries);
   const directories = new Map();
-  for (const [i, href] of links.entries()) {
+  for (const [i, { htmlHref: href }] of all.entries()) {
     const source = sources[i];
     assert.match(source, /^\.\.\/reference\/exports\//);
     assert.doesNotMatch(source, /-api\/|\/packages\/typed-function\//);
     const relative = source.slice('../reference/exports/'.length);
     if (isExportDetailPath(relative)) {
       const folder = source.slice(0, source.lastIndexOf('/'));
-      directories.set(folder, (directories.get(folder) ?? 0) + 1);
-      assert.ok(directories.get(folder) <= 25, folder);
+      if (!directories.has(folder)) directories.set(folder, new Set());
+      directories.get(folder).add(source);
+      assert.ok(directories.get(folder).size <= 25, folder);
       const parts = relative.split('/');
       assert.equal(href, `reference/exports/${parts[0]}/${parts.at(-1).replace(/\.md$/, '.html')}`);
     } else {
@@ -634,6 +655,54 @@ test('the HTML and Markdown indexes link every export to its matching reference'
     get('parallel', 'chunkTyped').htmlHref,
     /^reference\/exports\/parallel\/workerpool\//
   );
+  const pool = get('parallel', 'ComputePool');
+  const instance = get('parallel', 'computePool');
+  assert.equal(instance.canonical.relation, 'instance');
+  assert.equal(instance.htmlHref, pool.htmlHref);
+  assert.equal(markdownHref(instance), markdownHref(pool));
+  assert.equal(get('compat', 'computePool').htmlHref, pool.htmlHref);
+  assert.deepEqual(
+    packageReferenceRows(data.packages.find((p) => p.key === 'parallel'))
+      .flatMap((cat) => cat.names)
+      .find((n) => n.name === 'ComputePool').also,
+    [instance]
+  );
+  assert.match(html, /<code>ComputePool<\/code>.*?<code>computePool<\/code>/);
+  assert.equal(get('core', 'pi').canonical.relation, 'alias');
+  assert.equal(get('core', 'PI').htmlHref, get('core', 'pi').htmlHref);
+  assert.notEqual(get('functions', 'isnan').htmlHref, get('functions', 'isNaN').htmlHref);
+  assert.equal(get('functions', 'IsNaN').htmlHref, get('functions', 'isNaN').htmlHref);
+  assert.equal(get('matrix', 'qrdelete').htmlHref, get('matrix', 'qrDelete').htmlHref);
+  assert.equal(get('linalg', 'DenseMatrix').htmlHref, get('matrix', 'DenseMatrix').htmlHref);
+  assert.equal(markdownHref(get('units', 'atto')), markdownHref(get('core', 'atto')));
+  assert.equal(get('signal', 'fft').htmlHref, get('signal', 'parallelFFT').htmlHref);
+  assert.notEqual(get('functions', 'fft').htmlHref, get('signal', 'fft').htmlHref);
+
+  const redirects = JSON.parse(
+    readFileSync(new URL('../reference-redirects.json', import.meta.url))
+  );
+  const aliases = categoryAliases(data.packages);
+  const live = new Set(all.map((n) => n.htmlHref));
+  const key = (href) => href.slice('reference/exports/'.length, -'.html'.length);
+  for (const { previousHtmlHref: old, htmlHref, detail } of all) {
+    if (!old || live.has(old)) continue;
+    assert.equal(redirects[key(old)], key(htmlHref), old);
+    if (!detail) assert.equal(aliases.get(old), htmlHref, old);
+  }
+  assert.ok(!aliases.has(get('functions', 'fft').htmlHref));
+  const imports = categoryReferenceImports(data.packages);
+  const abs = imports.get(get('arithmetic', 'abs').htmlHref);
+  assert.equal(abs[0].specifier, '@danielsimonjr/mathts-arithmetic');
+  assert.equal(abs.find((row) => row.specifier.endsWith('-functions')).relation, 'reexport');
+  const variant = abs.find((row) => row.specifier.endsWith('-core'));
+  assert.equal(variant.variant, true);
+  assert.deepEqual(variant.signatures, ['abs(x: NumericScalar): NumericScalar']);
+  assert.deepEqual(abs.find((row) => row.specifier.endsWith('-matrix')).signatures, []);
+  assert.equal(
+    imports.get(get('functions', 'apply').htmlHref).find((n) => n.name === 'apply').relation,
+    'alias'
+  );
+
   const scatter = get('tensor', 'scatter');
   assert.equal(scatter.href, 'tensor.md', 'the original function lookup stays unchanged');
   assert.match(markdownHref(scatter), /\/exports\/tensor\/tensor-[^/]+\/scatter\.md$/);
@@ -643,16 +712,16 @@ test('the HTML and Markdown indexes link every export to its matching reference'
   assert.equal(get('plot', 'histogram').htmlHref, 'reference/exports/plot/histogram.html');
   assert.match(get('statistics', 'histogram').htmlHref, /^reference\/exports\/statistics\//);
   assert.equal(get('functions', 'addCell').record.aliasOf, 'addGeometryCell');
-  assert.match(get('functions', 'addCell').htmlHref, /\/exports\/functions\/addCell\.html$/);
-  assert.match(
+  assert.equal(get('functions', 'addCell').htmlHref, get('functions', 'addGeometryCell').htmlHref);
+  assert.equal(
     markdownHref(get('functions', 'addCell')),
-    /\/exports\/functions\/functions-[^/]+\/addCell\.md$/
+    markdownHref(get('functions', 'addGeometryCell'))
   );
   assert.match(get('workbook', 'addCell').htmlHref, /\/workbook\/document\//);
   assert.equal(get('linalg', 'DenseMatrix').record.sourceFile, 'matrix/src/types/DenseMatrix.ts');
   assert.ok(get('functions', 'apply').detail.dispatch.includes('Array,number,function'));
   assert.ok(markdown.includes('/DenseMatrix.md) · class · `new DenseMatrix('));
-  assert.ok(markdown.includes('/apply.md) · alias · `apply(Array, number, function)'));
+  assert.ok(markdown.includes('/mapSlices.md) · alias · `apply(Array, number, function)'));
   assert.ok(markdown.includes('[See all AST exports](ast.md#exports)'));
   assert.ok(html.includes('href="functions/ast.html">About this package</a>'));
   assert.ok(html.includes('/docs/api/ast.md#exports">See all AST exports</a>'));
@@ -752,4 +821,31 @@ test('standalone regeneration preserves category pages and refuses to overwrite 
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test('similar names, equal literals, unrelated functions and subclass instances stay independent', () => {
+  class Pool {}
+  class CustomPool extends Pool {}
+  const values = [
+    { Pool, pool: new CustomPool(), Count: 1, count: 1, draw() {}, Draw() {} },
+    { Pool, count: 1, draw() {} },
+  ];
+  const packages = values.map((exports, i) => {
+    const key = 'pkg' + i;
+    const names = Object.keys(exports).map((name) => ({
+      name,
+      htmlHref: `reference/exports/${key}/${name}.html`,
+      detail: {},
+      record: { kind: name === 'Pool' ? 'class' : 'constant', sourceFile: key + '/index.ts' },
+    }));
+    return { key, surface: { specifier: key }, categories: [{ names }] };
+  });
+  groupReferencePages(packages, values);
+  const grouped = packages.flatMap((pkg) => pkg.categories[0].names).filter((n) => n.canonical);
+  assert.deepEqual(
+    grouped.map((n) => n.name),
+    ['Pool']
+  );
+  assert.equal(grouped[0].canonical.specifier, 'pkg0');
+  assert.doesNotThrow(() => JSON.stringify(packages));
 });

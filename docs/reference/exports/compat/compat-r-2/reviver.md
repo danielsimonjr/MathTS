@@ -16,6 +16,18 @@ import { reviver } from '@danielsimonjr/mathts-compat';
 reviver(key: string, value: unknown): unknown
 ```
 
+## Examples
+
+Restore the imaginary part of a serialized complex value.
+
+```ts
+console.log(JSON.parse('{"mathjs":"Complex","re":2,"im":3}', reviver).im);
+```
+
+```text
+3
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

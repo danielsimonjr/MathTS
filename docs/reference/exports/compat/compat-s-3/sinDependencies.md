@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include sin in a custom math instance
 import { sinDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use sin in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(sinDependencies);
+console.log(math.sin(2));
+```
+
 ## Bundle contents
 
 `createSin`, `typedDependencies`
 
-See the reference for [`sin`](../compat-s-2/sin.md).
+## See also
+
+[`sin`](../compat-s-2/sin.md)
 
 ## Reference
 

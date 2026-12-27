@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include compareNatural in a custom ma
 import { compareNaturalDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use compareNatural in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(compareNaturalDependencies);
+console.log(math.compareNatural(2, 3));
+```
+
 ## Bundle contents
 
 [`compareDependencies`](compareDependencies.md), `createCompareNatural`, `typedDependencies`
 
-See the reference for [`compareNatural`](compareNatural.md).
+## See also
+
+[`compareNatural`](compareNatural.md)
 
 ## Reference
 

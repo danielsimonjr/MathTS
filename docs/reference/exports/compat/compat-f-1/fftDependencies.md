@@ -10,11 +10,29 @@ Pass this dependency bundle to create() to include fft in a custom math instance
 import { fftDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use fft in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(fftDependencies);
+console.log(
+  math.fft([
+    [1, 0],
+    [1, 0],
+  ])
+);
+```
+
 ## Bundle contents
 
-[`addScalarDependencies`](../compat-a-1/addScalarDependencies.md), [`ceilDependencies`](../compat-c-1/ceilDependencies.md), [`conjDependencies`](../compat-c-3/conjDependencies.md), `createFft`, [`divideScalarDependencies`](../compat-d-1/divideScalarDependencies.md), [`dotDivideDependencies`](../compat-d-2/dotDivideDependencies.md), [`expDependencies`](../compat-e-2/expDependencies.md), [`iDependencies`](../compat-i-1/iDependencies.md), [`log2Dependencies`](../compat-l-2/log2Dependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`multiplyScalarDependencies`](../compat-m-3/multiplyScalarDependencies.md), [`powDependencies`](../compat-p-2/powDependencies.md), [`tauDependencies`](../compat-t/tauDependencies.md), `typedDependencies`
+[`addScalarDependencies`](../compat-a-1/addScalarDependencies.md), [`ceilDependencies`](../compat-c-1/ceilDependencies.md), [`conjDependencies`](../compat-c-2/conjDependencies.md), `createFft`, [`divideScalarDependencies`](../compat-d-1/divideScalarDependencies.md), [`dotDivideDependencies`](../compat-d-2/dotDivideDependencies.md), [`expDependencies`](../compat-e-2/expDependencies.md), [`iDependencies`](../compat-i-1/iDependencies.md), [`log2Dependencies`](../compat-l-2/log2Dependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`multiplyScalarDependencies`](../compat-m-3/multiplyScalarDependencies.md), [`powDependencies`](../compat-p-2/powDependencies.md), [`tauDependencies`](../compat-t/tauDependencies.md), `typedDependencies`
 
-See the reference for [`fft`](fft.md).
+## See also
+
+[`fft`](fft.md)
 
 ## Reference
 

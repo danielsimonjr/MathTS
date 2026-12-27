@@ -16,6 +16,28 @@ import { quetta } from '@danielsimonjr/mathts-core';
 quetta  // 1e+30
 ```
 
+## Examples
+
+Convert three quettametres to metres.
+
+```ts
+console.log((3 * quetta).toExponential(1));
+```
+
+```text
+3.0e+30
+```
+
+## Other imports
+
+```ts
+import { quetta } from '@danielsimonjr/mathts-functions';
+```
+
+```ts
+import { quetta } from '@danielsimonjr/mathts-units';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

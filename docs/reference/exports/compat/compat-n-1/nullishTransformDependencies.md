@@ -10,6 +10,16 @@ Pass this dependency bundle to create() to include nullishTransform in a custom 
 import { nullishTransformDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(nullishTransformDependencies);
+```
+
 ## Bundle contents
 
 `createNullishTransform`, [`deepEqualDependencies`](../compat-d-1/deepEqualDependencies.md), [`flattenDependencies`](../compat-f-2/flattenDependencies.md), [`matrixDependencies`](../compat-m-1/matrixDependencies-2.md), [`sizeDependencies`](../compat-s-3/sizeDependencies.md), `typedDependencies`

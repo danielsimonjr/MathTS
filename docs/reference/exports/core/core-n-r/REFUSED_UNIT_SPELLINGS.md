@@ -10,6 +10,30 @@ Maps rejected unit spellings to explanations of why the parser cannot accept the
 import { REFUSED_UNIT_SPELLINGS } from '@danielsimonjr/mathts-core';
 ```
 
+## Details
+
+```text
+REFUSED_UNIT_SPELLINGS: Readonly<Record<string, string>>
+```
+
+## Examples
+
+Check whether Mach is rejected as a fixed unit.
+
+```ts
+console.log(Object.hasOwn(REFUSED_UNIT_SPELLINGS, 'Mach'));
+```
+
+```text
+true
+```
+
+## Other imports
+
+```ts
+import { REFUSED_UNIT_SPELLINGS } from '@danielsimonjr/mathts-units';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

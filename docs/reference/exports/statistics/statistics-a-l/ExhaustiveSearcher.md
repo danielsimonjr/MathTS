@@ -16,6 +16,47 @@ import { ExhaustiveSearcher } from '@danielsimonjr/mathts-statistics';
 new ExhaustiveSearcher(X: readonly (readonly number[])[], opts?: ExhaustiveSearcherOptions)
 ```
 
+## Examples
+
+Locate the sample nearest to the query point.
+
+```ts
+const searcher = new ExhaustiveSearcher([
+  [0, 0],
+  [2, 0],
+  [5, 0],
+]);
+const nearest = searcher.knnsearch([[2.1, 0]], { k: 1 });
+console.log(nearest.idx[0][0], nearest.dist[0][0].toFixed(1));
+```
+
+```text
+1 0.1
+```
+
+## Public members
+
+```text
+// Stored reference observation matrix (`n × d`).
+readonly X: number[][]
+// Distance metric used for all queries.
+readonly distance: DistanceMetric
+// Number of reference observations (`n`).
+readonly numObservations: number
+// Feature dimensionality (`d`).
+readonly numDimensions: number
+// Finds the `k` exact nearest reference points in `X` for every query row in `Y`.
+knnsearch(Y: readonly (readonly number[])[], opts?: KnnSearchOptions): NeighborSearchResult
+// Finds all reference points in `X` within distance `r` (`<= r`) of each query row in `Y`.
+rangesearch(Y: readonly (readonly number[])[], r: number, opts?: RangeSearchOptions): NeighborSearchResult
+```
+
+## Other imports
+
+```ts
+import { ExhaustiveSearcher } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

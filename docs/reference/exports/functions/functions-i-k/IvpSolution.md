@@ -16,6 +16,42 @@ import { IvpSolution } from '@danielsimonjr/mathts-functions';
 new IvpSolution(ts: readonly number[], interpolants: readonly StepInterpolant[], private readonly fallbackState?: readonly number[])
 ```
 
+## Examples
+
+Read the initial state from a solution with no steps.
+
+```ts
+const solution = new IvpSolution([0], [], [3]);
+console.log(solution.eval(0)[0]);
+```
+
+```text
+3
+```
+
+## Public members
+
+```text
+// Breakpoint times `t_0, t_1, ..., t_m` in integration order.
+readonly ts: readonly number[]
+// Per-step continuous interpolants (length `ts.length - 1`).
+readonly interpolants: readonly StepInterpolant[]
+// Minimum time in the covered domain.
+readonly tMin: number
+// Maximum time in the covered domain.
+readonly tMax: number
+// True if `ts` is non-decreasing (forward integration).
+readonly ascending: boolean
+// State dimension `n`.
+readonly dim: number
+// Evaluate the continuous solution at a single time `t`.
+eval(t: number): number[]
+// Evaluate the continuous solution at an array of query times.
+evalMany(ts: readonly number[]): number[][]
+// Evaluate the analytical first derivative `y'(t)` of the continuous solution at `t`.
+evalDerivative(t: number): number[]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

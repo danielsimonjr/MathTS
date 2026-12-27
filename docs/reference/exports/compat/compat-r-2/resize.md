@@ -17,6 +17,14 @@ resize(x, size)
 resize(x, size, defaultValue)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(resize([1, 2, 3, 4, 5], [3]));
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

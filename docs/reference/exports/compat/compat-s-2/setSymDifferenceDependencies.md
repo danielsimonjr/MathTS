@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include setSymDifference in a custom 
 import { setSymDifferenceDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use setSymDifference in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(setSymDifferenceDependencies);
+console.log(math.setSymDifference([1, 2, 3, 4], [3, 4, 5, 6]));
+```
+
 ## Bundle contents
 
 [`IndexDependencies`](../compat-i-1/IndexDependencies.md), [`concatDependencies`](../compat-c-2/concatDependencies.md), `createSetSymDifference`, [`setDifferenceDependencies`](../compat-s-1/setDifferenceDependencies.md), [`sizeDependencies`](../compat-s-3/sizeDependencies.md), [`subsetDependencies`](../compat-s-4/subsetDependencies.md), `typedDependencies`
 
-See the reference for [`setSymDifference`](setSymDifference.md).
+## See also
+
+[`setSymDifference`](setSymDifference.md)
 
 ## Reference
 

@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include AccessorNode in a custom math
 import { AccessorNodeDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(AccessorNodeDependencies);
+```
+
 ## Bundle contents
 
 [`NodeDependencies`](../compat-n-1/NodeDependencies.md), `createAccessorNode`, [`subsetDependencies`](../compat-s-4/subsetDependencies.md)
 
-See the reference for [`AccessorNode`](AccessorNode.md).
+## See also
+
+[`AccessorNode`](AccessorNode.md)
 
 ## Reference
 

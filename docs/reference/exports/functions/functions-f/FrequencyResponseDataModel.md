@@ -16,6 +16,48 @@ import { FrequencyResponseDataModel } from '@danielsimonjr/mathts-functions';
 new FrequencyResponseDataModel(response: ComplexPoint[][][], frequency: number[], options: LtiSystemOptions = {})
 ```
 
+## Examples
+
+Create a single-channel response at two angular frequencies.
+
+```ts
+import { frd } from '@danielsimonjr/mathts-functions';
+
+const model = frd([1, 0.5], [1, 10]);
+console.log(model instanceof FrequencyResponseDataModel, model.frequency.join(', '));
+```
+
+```text
+true 1, 10
+```
+
+## Public members
+
+```text
+// Model representation tag (`'frd'`).
+readonly type = "frd"
+// Samples `response[k][output][input]`, delays excluded.
+readonly response: readonly ComplexPoint[][][]
+// Increasing frequencies in rad/s.
+readonly frequency: readonly number[]
+// Sample period (`0` for continuous time).
+readonly dt: number
+// Number of inputs.
+readonly inputs: number
+// Number of outputs.
+readonly outputs: number
+// Channel names and delays, as model options.
+readonly metadata: LtiSystemOptions
+// Transport delay of the channel `(output, input)`.
+channelDelay(output: number, input: number): number
+// The same data with the delays folded into the response (MATLAB `absorbDelay`).
+absorbDelay(): FrequencyResponseDataModel
+// Response at other frequencies by linear interpolation of the magnitude and the unwrapped phase, delays included. Frequencies outside the data range throw.
+interpolate(w: ControlVectorInput): ComplexPoint[][][]
+// Bode magnitude (dB) and unwrapped phase (degrees) of one channel, delays included.
+bode(output?: number, input?: number): BodeResult
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

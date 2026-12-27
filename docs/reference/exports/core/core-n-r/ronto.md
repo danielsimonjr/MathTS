@@ -16,6 +16,28 @@ import { ronto } from '@danielsimonjr/mathts-core';
 ronto  // 1e-27
 ```
 
+## Examples
+
+Convert three rontometres to metres.
+
+```ts
+console.log((3 * ronto).toExponential(1));
+```
+
+```text
+3.0e-27
+```
+
+## Other imports
+
+```ts
+import { ronto } from '@danielsimonjr/mathts-functions';
+```
+
+```ts
+import { ronto } from '@danielsimonjr/mathts-units';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

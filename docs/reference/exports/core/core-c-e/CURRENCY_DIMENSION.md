@@ -10,6 +10,34 @@ The independent dimension shared by monetary units in dimensional analysis.
 import { CURRENCY_DIMENSION } from '@danielsimonjr/mathts-core';
 ```
 
+## Details
+
+```text
+CURRENCY_DIMENSION: IndependentUnitDimensionValue
+```
+
+## Examples
+
+Read the dimension name shared by monetary units.
+
+```ts
+console.log(CURRENCY_DIMENSION.name);
+```
+
+```text
+MoneyUnit
+```
+
+## Other imports
+
+```ts
+import { CURRENCY_DIMENSION } from '@danielsimonjr/mathts-functions';
+```
+
+```ts
+import { CURRENCY_DIMENSION } from '@danielsimonjr/mathts-units';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

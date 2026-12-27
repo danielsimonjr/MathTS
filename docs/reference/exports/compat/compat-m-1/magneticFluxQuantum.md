@@ -10,6 +10,18 @@ Magnetic flux quantum in webers, equal to Planck’s constant divided by twice t
 import { magneticFluxQuantum } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Express this quantity using SI base units.
+
+```ts
+console.log(magneticFluxQuantum.toSI().toString());
+```
+
+```text
+2.0678338484619295e-15 (kg m^2) / (s^2 A)
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

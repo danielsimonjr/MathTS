@@ -16,6 +16,24 @@ import { cummin } from '@danielsimonjr/mathts-statistics';
 cummin(any)
 ```
 
+## Examples
+
+Keep the fastest lap time through each lap.
+
+```ts
+console.log(cummin([64, 61, 62, 59]).join(', '));
+```
+
+```text
+64, 61, 61, 59
+```
+
+## Other imports
+
+```ts
+import { cummin } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

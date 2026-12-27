@@ -10,11 +10,23 @@ Pass this dependency bundle to create() to include faraday in a custom math inst
 import { faradayDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Create an instance with this bundle.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(faradayDependencies);
+```
+
 ## Bundle contents
 
 [`BigNumberDependencies`](../compat-b-1/BigNumberDependencies.md), [`UnitDependencies`](../compat-u-w/UnitDependencies.md), `createFaraday`
 
-See the reference for [`faraday`](faraday.md).
+## See also
+
+[`faraday`](faraday.md)
 
 ## Reference
 

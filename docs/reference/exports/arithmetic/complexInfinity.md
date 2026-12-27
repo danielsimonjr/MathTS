@@ -10,6 +10,30 @@ Symbolic infinite magnitude with unspecified direction in the complex plane.
 import { complexInfinity } from '@danielsimonjr/mathts-arithmetic';
 ```
 
+## Details
+
+```text
+complexInfinity: DirectedInfinityValue
+```
+
+## Examples
+
+Inspect the direction of an unsigned complex infinity.
+
+```ts
+console.log(String(complexInfinity.direction));
+```
+
+```text
+null
+```
+
+## Other imports
+
+```ts
+import { complexInfinity } from '@danielsimonjr/mathts-functions';
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

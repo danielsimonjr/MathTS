@@ -10,11 +10,24 @@ Pass this dependency bundle to create() to include im in a custom math instance.
 import { imDependencies } from '@danielsimonjr/mathts-compat';
 ```
 
+## Examples
+
+Use im in a custom instance.
+
+```ts
+import { create } from '@danielsimonjr/mathts-compat';
+
+const math = create(imDependencies);
+console.log(math.im(2.4));
+```
+
 ## Bundle contents
 
 `createIm`, `typedDependencies`
 
-See the reference for [`im`](im.md).
+## See also
+
+[`im`](im.md)
 
 ## Reference
 

@@ -16,6 +16,18 @@ import { factorial } from '@danielsimonjr/mathts-compat';
 factorial(n)
 ```
 
+## Examples
+
+Count the orderings of five items.
+
+```ts
+console.log(factorial(5));
+```
+
+```text
+120
+```
+
 ## Registered argument types
 
 ```text

@@ -16,6 +16,41 @@ import { Tape } from '@danielsimonjr/mathts-autograd';
 new Tape()
 ```
 
+## Examples
+
+Pause recording for a calculation and verify that it resumes afterward.
+
+```ts
+const tape = new Tape();
+const inside = tape.noGrad(() => tape.recording);
+console.log(inside, tape.recording);
+```
+
+```text
+false true
+```
+
+## Public members
+
+```text
+// Allocate a fresh id for an input or intermediate.
+allocate(size: number): { id: number; gradSlot: Float64Array; }
+record(inputIds: ReadonlyArray<number>, outputSize: number, backward: BackwardFn): { id: number; gradSlot: Float64Array; }
+// Run `fn` without recording new tape nodes (inference / frozen subgraph). Gradients do not flow through values created inside the callback.
+noGrad<T>(fn: () => T): T
+// True when noGrad is not active and ops record nodes on this tape.
+get recording(): boolean
+// Seed the final output's gradient slot, then replay in reverse.
+backward(outputId: number, outputGrad: Float64Array, opts?: { retainGraph?: boolean; }): void
+// Drop every recorded node, closure and gradient slot and restart id allocation. TapedTensors created before the reset are invalid afterwards: do not use them.
+reset(): void
+// Incremented by reset; a TapedTensor records the epoch it was created in.
+epoch: number
+// Throw when `tensorEpoch` predates the last reset (its id may now name another slot).
+assertCurrentEpoch(tensorEpoch: number, what: string): void
+getInputGrad(id: number): Float64Array | undefined
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

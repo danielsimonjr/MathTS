@@ -16,6 +16,29 @@ import { RectSphereBivariateSpline } from '@danielsimonjr/mathts-functions';
 new RectSphereBivariateSpline(u: SplineVectorInput, v: SplineVectorInput, r: readonly (readonly number[])[], options: RectSphereBivariateSplineOptions = {})
 ```
 
+## Examples
+
+Recover a constant field on a latitude and longitude grid in radians.
+
+```ts
+const theta = [0.4, 1, 1.6, 2, 2.5, 3];
+const phi = [0, 1, 2, 3, 4, 5];
+const field = theta.map(() => phi.map(() => 2));
+const fit = new RectSphereBivariateSpline(theta, phi, field);
+console.log(fit.ev(1, 2).toFixed(2));
+```
+
+```text
+2.00
+```
+
+## Public members
+
+```text
+// `0` residual equal to `s`, `-1` interpolating, `-2` no interior knots, `2` or `3` no convergence.
+readonly ier: SurfaceStatus
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

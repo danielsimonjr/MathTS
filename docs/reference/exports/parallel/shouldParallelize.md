@@ -16,6 +16,22 @@ import { shouldParallelize } from '@danielsimonjr/mathts-parallel';
 shouldParallelize(elementCount: number, category?: OperationCategory): boolean
 ```
 
+## Examples
+
+A hundred elements fall below the default sorting threshold.
+
+```ts
+console.log(shouldParallelize(100, 'sort'));
+```
+
+```text
+false
+```
+
+## See also
+
+[`ThresholdDispatcher`](ThresholdDispatcher.md), [`shouldChunkParallelize`](shouldChunkParallelize.md)
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

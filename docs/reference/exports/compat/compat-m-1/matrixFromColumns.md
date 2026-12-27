@@ -18,6 +18,14 @@ matrixFromColumns(row1, row2)
 matrixFromColumns(row1, row2, row3)
 ```
 
+## Examples
+
+Call the compatibility function directly.
+
+```ts
+console.log(matrixFromColumns([1, 2, 3], [[4], [5], [6]]));
+```
+
 ## Registered argument types
 
 ```text

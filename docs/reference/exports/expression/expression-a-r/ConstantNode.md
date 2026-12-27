@@ -16,6 +16,24 @@ import { ConstantNode } from '@danielsimonjr/mathts-expression';
 new ConstantNode(value: unknown)
 ```
 
+## Details
+
+```text
+ConstantNode: ReturnType<typeof createConstantNode>
+```
+
+## Examples
+
+Evaluate a numeric literal.
+
+```ts
+console.log(new ConstantNode(42).evaluate());
+```
+
+```text
+42
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

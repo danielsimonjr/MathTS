@@ -16,6 +16,56 @@ import { OptimizationProblem } from '@danielsimonjr/mathts-functions';
 new OptimizationProblem(fields: OptimproblemFields = {})
 ```
 
+## Examples
+
+Evaluate the objective and a named capacity constraint at a trial point.
+
+```ts
+import { optimvar } from '@danielsimonjr/mathts-functions';
+
+const x = optimvar('x');
+const problem = new OptimizationProblem({
+  objective: x.power(2),
+  constraints: { capacity: x.le(4) },
+});
+const trial = problem.evaluate({ x: 5 });
+console.log(trial.objective, trial.infeasibility.capacity);
+```
+
+```text
+25 1
+```
+
+## Public members
+
+```text
+// Objective: a scalar expression, or an array or named expressions for several objectives.
+objective: ObjectiveInput | undefined
+// Constraints: one array, or named arrays.
+constraints: ConstraintsInput | undefined
+// Whether to minimize or maximize every objective.
+objectiveSense: 'minimize' | 'maximize'
+// Text for the reader.
+description: string
+// Constraint arrays by name; a single unnamed array has the name `constraints`.
+get namedConstraints(): Map<string, OptimizationConstraint>
+// Variables in alphabetical order; the solver columns follow this order.
+get variables(): Record<string, OptimizationVariable>
+// Zero-based columns of the variables in the solver form, as MATLAB `varindex(prob, name)`.
+varindex(): Record<string, number[]>
+varindex(name: string): number[]
+// The solver that `solve` uses, and every solver that accepts the problem.
+solvers(): { default: OptimSolverName; valid: OptimSolverName[]; }
+// Matrices and functions of the problem for one solver.
+toStructure(options?: { solver?: OptimSolverName; x0?: OptimPoint; }): OptimProgramStructure
+// Objective value and constraint violations at a point.
+evaluate(point: OptimPoint): OptimizationValue
+// Solve the problem, as MATLAB `solve(prob, x0, ...)`.
+solve(x0?: OptimPoint | OptimizationValues, options?: OptimSolveOptions): OptimSolution
+// Text of the problem.
+toString(): string
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

@@ -18,6 +18,18 @@ insert<T = unknown>(list: readonly T[], elem: unknown, pos: WolframPositionSpec)
 insert(arr: unknown, arg2: unknown, arg3: unknown, axis?: unknown): unknown
 ```
 
+## Examples
+
+Insert 2 before the element at index 1.
+
+```ts
+console.log(JSON.stringify(insert([1, 3], 1, 2)));
+```
+
+```text
+[1,2,3]
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

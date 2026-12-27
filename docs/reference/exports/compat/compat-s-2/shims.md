@@ -10,6 +10,24 @@ Namespace of compatibility functions that adapt MathTS operations to mathjs call
 import { shims } from '@danielsimonjr/mathts-compat';
 ```
 
+## Details
+
+```text
+shims: Omit<typeof namespace, 'add' | 'sin'> & { add: CompatNamespaceAdd; sin: PublicSin; dotMultiply: CompatDotMultiply; }
+```
+
+## Examples
+
+Check whether a compatibility adapter exists for fractions.
+
+```ts
+console.log(Object.hasOwn(shims, 'fraction'));
+```
+
+```text
+true
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

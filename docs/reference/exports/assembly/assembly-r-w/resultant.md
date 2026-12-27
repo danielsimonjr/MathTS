@@ -16,6 +16,18 @@ import { resultant } from '@danielsimonjr/mathts-wasm';
 resultant(p: Float64Array, q: Float64Array): number
 ```
 
+## Examples
+
+Check whether x² − 1 and x − 1 share a root.
+
+```ts
+console.log(resultant(Float64Array.of(-1, 0, 1), Float64Array.of(-1, 1)));
+```
+
+```text
+0
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)

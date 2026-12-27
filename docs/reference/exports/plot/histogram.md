@@ -16,6 +16,19 @@ import { histogram } from '@danielsimonjr/mathts-plot';
 histogram(data: unknown, opts?: PlotOptions & { bins?: number; }): string
 ```
 
+## Examples
+
+Bin six values into three intervals and check the SVG output.
+
+```ts
+const svg = histogram([1, 1, 2, 3, 4, 4], { bins: 3 });
+console.log(svg.includes('<svg'));
+```
+
+```text
+true
+```
+
 ## Reference
 
 - [Public API index](../../../api/API.md)

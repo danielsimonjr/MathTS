@@ -16,6 +16,18 @@ import { MAX_UNIT_STRING_LENGTH } from '@danielsimonjr/mathts-core';
 MAX_UNIT_STRING_LENGTH  // 10000
 ```
 
+## Examples
+
+Check the length limit before parsing a compound unit.
+
+```ts
+console.log('kg m / s^2'.length <= MAX_UNIT_STRING_LENGTH);
+```
+
+```text
+true
+```
+
 ## Reference
 
 - [Public API index](../../../../api/API.md)
