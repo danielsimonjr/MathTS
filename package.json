@@ -111,7 +111,8 @@
     "prepare": "bun --bun husky",
     "build:prod": "turbo run build:prod",
     "release": "changeset version && bun run build",
-    "version-packages": "changeset version && node tools/release/assemble-changelog.mjs && bun run sync:readme-functions-stats && bun install --lockfile-only",
+    "version-packages": "changeset version && node tools/release/assemble-changelog.mjs && bun run sync:readme-functions-stats && bun run release:lockfile",
+    "release:lockfile": "bun install --lockfile-only && bun install --lockfile-only",
     "test:bench": "vitest run --config vitest.config.bench.ts",
     "docs:api-index": "node tools/generate-public-api-index.mjs",
     "docs:api-index:check": "node tools/generate-public-api-index.mjs --check"

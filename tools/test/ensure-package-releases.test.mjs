@@ -263,6 +263,33 @@ test('the functions release guard tracks the CAS domain separately from its faca
   assert.match(domain.stderr, /@fixture\/functions@1\.0\.0 .*\ncas\/src\/domain\/index\.ts/);
 });
 
+test('the release lockfile records the new Functions range when CAS and Functions advance together', (t) => {
+  const fixture = makeFixture(t);
+  const { scripts } = JSON.parse(readFileSync(join(repoRoot, 'package.json'), 'utf8'));
+  fixture.write('package.json', {
+    name: 'fixture',
+    private: true,
+    workspaces: ['cas', 'functions'],
+    scripts: { 'release:lockfile': scripts['release:lockfile'] },
+  });
+  const refresh = (version) => {
+    fixture.write('cas/package.json', {
+      name: '@fixture/cas',
+      version,
+      dependencies: { '@fixture/functions': `^${version}` },
+    });
+    fixture.write('functions/package.json', { name: '@fixture/functions', version });
+    const result = run('bun', ['run', 'release:lockfile'], { cwd: fixture.work, env: fixture.env });
+    assert.equal(result.status, 0, failure(result));
+    return readFileSync(join(fixture.work, 'bun.lock'), 'utf8');
+  };
+
+  // Bun 1.4.2 can update both workspace versions on the first pass but keep
+  // the previous dependency range in an earlier workspace (#3160).
+  assert.match(refresh('0.1.0'), /"@fixture\/functions": "\^0\.1\.0"/);
+  assert.match(refresh('0.2.0'), /"@fixture\/functions": "\^0\.2\.0"/);
+});
+
 test('a new workspace waits for the version PR before triggering npm publication', (t) => {
   const fixture = makeFixture(t);
   fixture.write('packages/image/package.json', {
