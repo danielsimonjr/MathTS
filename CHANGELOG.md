@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Documented
+
+- Link the algebra, fusion, image, knots, Lie and topology references to their npm packages after the first publication in #3065. Show how to read the installed package version in the core, compat, plot and workbook Markdown examples.
+
+### Added
+
+- Display Lean theorem statements, nested tactics, goal changes and direct proof terms in MathML or LaTeX with `renderLeanProof`. The private Lean workspace also exposes `extractLeanProofs` for reviewed source files (#3162).
+
+### Added
+
+- Import the symbolic algebra and calculus API from `@danielsimonjr/mathts-cas`. The CAS and functions packages share one evaluator, one set of symbol constructors and one assumption store.
+- Use `hamiltonianVectorField` to derive the equations of motion in canonical coordinates and `poissonBracket` to compute how an observable changes along a flow.
+
+### Fixed
+
+- Keep the Functions dependency range in `bun.lock` in sync with the CAS manifest when both packages receive a release together.
+
 ### Changed
 
 - Moved `typed-function/` to the workspace root. It now owns the MathTS dispatch and conversion implementation. Core supplies its numeric types and keeps the same public exports.
