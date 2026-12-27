@@ -1,8 +1,0 @@
-### Added
-
-- **Wave 6 per-function reference pages for 26 statistics categories (#3020):** the generator's `CATEGORIES` gained the 26 remaining `statistics` pairs (named-distributions through learned-distributions), and every page of a wave-6 category is restricted to the names `docs/api/API.md` lists for the package root entry point: a record of a category in the new `PUBLIC_API_ONLY_CATEGORIES` set whose name the api index does not list gets no page (pinned by unit tests), so the six `create*` DI factories of `statistics/(root)`, the wrapper `logSoftmax`, four correlation measures, two parallel-summary lifecycle helpers, `bernoulliNumbers` and the fifteen probability-laws specials that only the functions root exports stay out. 404 pages under `docs/reference/functions/statistics/` carry hand-written one-line summaries, Details, Examples (each `// =>` computed against the built packages and checked by the doc-test at 1e-12; promise-returning functions keep examples in prose) and See Also with exact-case relative links, and `docs/api/API.md` links the statistics sections to the pages.
-
-### Fixed
-
-- The 665 `{name@category}` placeholders of the wave-6 statistics pages are real Markdown now: 661 resolve to exact-case relative links to the paged function, and 4 stay inline code because no page exists (`ClassifierFunction`, `betainc`, `cumprod`) or the reference is the page itself (`covarianceFunction`).
-- The `ppcc_max` reference example is platform-stable: it prints the golden-section search result rounded (`Math.round(... * 1e6) / 1e6`), because the last digits of the raw value differ between Linux and Windows beyond the 1e-12 doc-test tolerance.

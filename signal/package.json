@@ -1,6 +1,6 @@
 {
   "name": "@danielsimonjr/mathts-signal",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Standalone signal-processing functions for MathTS",
   "author": "Daniel Simon Jr.",
   "license": "MIT",
@@ -62,12 +62,12 @@
   },
   "dependencies": {
     "@danielsimonjr/mathts-arithmetic": "^0.4.0",
-    "@danielsimonjr/mathts-core": "^0.33.1",
+    "@danielsimonjr/mathts-core": "^0.33.2",
     "@danielsimonjr/mathts-geometry": "^0.3.0",
-    "@danielsimonjr/mathts-gpu": "^0.5.1",
-    "@danielsimonjr/mathts-matrix": "^0.16.1",
-    "@danielsimonjr/mathts-parallel": "^0.14.1",
-    "@danielsimonjr/mathts-statistics": "^0.8.1",
+    "@danielsimonjr/mathts-gpu": "^0.5.2",
+    "@danielsimonjr/mathts-matrix": "^0.16.2",
+    "@danielsimonjr/mathts-parallel": "^0.14.2",
+    "@danielsimonjr/mathts-statistics": "^0.9.0",
     "@danielsimonjr/mathts-trigonometry": "^0.3.1"
   },
   "devDependencies": {
