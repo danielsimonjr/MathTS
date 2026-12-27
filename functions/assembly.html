@@ -35,9 +35,14 @@ h1 span { color: var(--accent); }
 .cat-desc { color: var(--text2); margin-top: 0.5rem; }
 .cat-count { color: var(--text2); font-size: 0.75rem; font-weight: 400; }
 .func-card { background: var(--bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 1.25rem; margin-bottom: 1rem; }
-.func-card:target { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.func-card:target, .func-card:has(.alternate:target) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .func-name { font-size: 1.15rem; font-weight: 700; color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
 .func-name a { color: inherit; }
+.alternate { color: var(--text2); font-weight: normal; font-size: .9rem; }
+.alternate code { color: var(--purple); }
+.search-box { width: 100%; padding: .65rem .85rem; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: .5rem; font-size: 1rem; }
+.container { overflow-wrap: anywhere; }
+@media (max-width: 540px) { .container { padding: 1rem; } h1 { font-size: 1.4rem; } }
 .func-desc { margin: 0.5rem 0; color: var(--text); }
 .func-section { margin-top: 0.75rem; }
 .func-section-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text2); letter-spacing: 0.05em; margin-bottom: 0.25rem; }
@@ -67,7 +72,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Runs one collection pass of the AssemblyScript managed heap.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">__collect(): void</div>
+    <div class="example">__collect()</div>
   </div>
 </div>
 <div class="func-card" id="__new" data-name="__new">
@@ -75,7 +80,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Allocates <code>size</code> bytes on the AssemblyScript managed heap.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">__new(size: number, id: number): number</div>
+    <div class="example">__new(size, id)</div>
   </div>
 </div>
 <div class="func-card" id="__pin" data-name="__pin">
@@ -83,7 +88,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Mark an AssemblyScript pointer as in use and return its byte address.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">__pin(ptr: number): number</div>
+    <div class="example">__pin(ptr)</div>
   </div>
 </div>
 <div class="func-card" id="__rtti_base" data-name="__rtti_base">
@@ -99,7 +104,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Releases one pin of an AssemblyScript managed allocation.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">__unpin(ptr: number): void</div>
+    <div class="example">__unpin(ptr)</div>
   </div>
 </div>
 <div class="func-card" id="abort_column" data-name="abort_column">
@@ -107,7 +112,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Reads the column of the last AssemblyScript <code>abort</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">abort_column(): u32</div>
+    <div class="example">abort_column()</div>
   </div>
 </div>
 <div class="func-card" id="abort_file" data-name="abort_file">
@@ -115,7 +120,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Reads the source-file pointer of the last AssemblyScript <code>abort</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">abort_file(): usize</div>
+    <div class="example">abort_file()</div>
   </div>
 </div>
 <div class="func-card" id="abort_line" data-name="abort_line">
@@ -123,7 +128,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Reads the line of the last AssemblyScript <code>abort</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">abort_line(): u32</div>
+    <div class="example">abort_line()</div>
   </div>
 </div>
 <div class="func-card" id="abort_message" data-name="abort_message">
@@ -131,7 +136,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Reads the message pointer of the last AssemblyScript <code>abort</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">abort_message(): usize</div>
+    <div class="example">abort_message()</div>
   </div>
 </div>
 <div class="func-card" id="abort_take" data-name="abort_take">
@@ -139,7 +144,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Reports and clears the pending flag of the last AssemblyScript <code>abort</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">abort_take(): bool</div>
+    <div class="example">abort_take()</div>
   </div>
 </div>
 <div class="func-card" id="heap_reset" data-name="heap_reset">
@@ -147,7 +152,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Returns the bump pointer of the stub-heap to its start.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">heap_reset(): void</div>
+    <div class="example">heap_reset()</div>
   </div>
 </div>
 <div class="func-card" id="memory" data-name="memory">
@@ -164,7 +169,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Airy function of the first kind over an array.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">airy_ai_f64(xs: Float64Array): Float64Array</div>
+    <div class="example">airy_ai_f64(xs)</div>
   </div>
 </div>
 <div class="func-card" id="airy_bi_f64" data-name="airy_bi_f64">
@@ -172,7 +177,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Airy function of the second kind over an array.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">airy_bi_f64(xs: Float64Array): Float64Array</div>
+    <div class="example">airy_bi_f64(xs)</div>
   </div>
 </div>
 <div class="func-card" id="apply_window_f64" data-name="apply_window_f64">
@@ -180,7 +185,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Applies a spectral window to a sample buffer, in place.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">apply_window_f64(samples: Float64Array, windowType: i32): i32</div>
+    <div class="example">apply_window_f64(samples, windowType)</div>
   </div>
 </div>
 <div class="func-card" id="argsort_f64" data-name="argsort_f64">
@@ -188,7 +193,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Stable argsort permutation of a <code>Float64Array</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">argsort_f64(data: Float64Array): Int32Array</div>
+    <div class="example">argsort_f64(data)</div>
   </div>
 </div>
 <div class="func-card" id="array_abs_ptr" data-name="array_abs_ptr">
@@ -196,7 +201,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Absolute value of <code>n</code> doubles over raw linear memory (pointer ABI).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_abs_ptr(inPtr: usize, outPtr: usize, n: i32): void</div>
+    <div class="example">array_abs_ptr(inPtr, outPtr, n)</div>
   </div>
 </div>
 <div class="func-card" id="array_atan_ptr" data-name="array_atan_ptr">
@@ -204,7 +209,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Arc tangent of <code>n</code> doubles over raw linear memory (pointer ABI).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_atan_ptr(inPtr: usize, outPtr: usize, n: i32): void</div>
+    <div class="example">array_atan_ptr(inPtr, outPtr, n)</div>
   </div>
 </div>
 <div class="func-card" id="array_atanh_ptr" data-name="array_atanh_ptr">
@@ -212,7 +217,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Inverse hyperbolic tangent of <code>n</code> doubles over raw linear memory (pointer ABI).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_atanh_ptr(inPtr: usize, outPtr: usize, n: i32): void</div>
+    <div class="example">array_atanh_ptr(inPtr, outPtr, n)</div>
   </div>
 </div>
 <div class="func-card" id="array_cos_ptr" data-name="array_cos_ptr">
@@ -220,7 +225,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Cosine of <code>n</code> doubles over raw linear memory (pointer ABI).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_cos_ptr(inPtr: usize, outPtr: usize, n: i32): void</div>
+    <div class="example">array_cos_ptr(inPtr, outPtr, n)</div>
   </div>
 </div>
 <div class="func-card" id="array_cot_ptr" data-name="array_cot_ptr">
@@ -228,7 +233,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Cotangent of <code>n</code> doubles over raw linear memory (pointer ABI).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_cot_ptr(inPtr: usize, outPtr: usize, n: i32): void</div>
+    <div class="example">array_cot_ptr(inPtr, outPtr, n)</div>
   </div>
 </div>
 <div class="func-card" id="array_csc_ptr" data-name="array_csc_ptr">
@@ -236,7 +241,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Cosecant of <code>n</code> doubles over raw linear memory (pointer ABI).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_csc_ptr(inPtr: usize, outPtr: usize, n: i32): void</div>
+    <div class="example">array_csc_ptr(inPtr, outPtr, n)</div>
   </div>
 </div>
 <div class="func-card" id="array_erfc_ptr" data-name="array_erfc_ptr">
@@ -244,7 +249,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Complementary error function of <code>n</code> doubles over raw linear memory (pointer ABI).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_erfc_ptr(inPtr: usize, outPtr: usize, n: i32): void</div>
+    <div class="example">array_erfc_ptr(inPtr, outPtr, n)</div>
   </div>
 </div>
 <div class="func-card" id="array_exp_ptr" data-name="array_exp_ptr">
@@ -252,7 +257,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Natural exponential of <code>n</code> doubles over raw linear memory (pointer ABI).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_exp_ptr(inPtr: usize, outPtr: usize, n: i32): void</div>
+    <div class="example">array_exp_ptr(inPtr, outPtr, n)</div>
   </div>
 </div>
 <div class="func-card" id="array_expm1_ptr" data-name="array_expm1_ptr">
@@ -260,7 +265,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc"><code>e^x - 1</code> of <code>n</code> doubles over raw linear memory (pointer ABI).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_expm1_ptr(inPtr: usize, outPtr: usize, n: i32): void</div>
+    <div class="example">array_expm1_ptr(inPtr, outPtr, n)</div>
   </div>
 </div>
 <div class="func-card" id="array_log_ptr" data-name="array_log_ptr">
@@ -268,7 +273,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Natural logarithm of <code>n</code> doubles over raw linear memory (pointer ABI).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_log_ptr(inPtr: usize, outPtr: usize, n: i32): void</div>
+    <div class="example">array_log_ptr(inPtr, outPtr, n)</div>
   </div>
 </div>
 <div class="func-card" id="array_log10_ptr" data-name="array_log10_ptr">
@@ -276,7 +281,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Base-10 logarithm of <code>n</code> doubles over raw linear memory (pointer ABI).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_log10_ptr(inPtr: usize, outPtr: usize, n: i32): void</div>
+    <div class="example">array_log10_ptr(inPtr, outPtr, n)</div>
   </div>
 </div>
 <div class="func-card" id="array_log1p_ptr" data-name="array_log1p_ptr">
@@ -284,7 +289,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc"><code>log(1 + x)</code> of <code>n</code> doubles over raw linear memory (pointer ABI).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_log1p_ptr(inPtr: usize, outPtr: usize, n: i32): void</div>
+    <div class="example">array_log1p_ptr(inPtr, outPtr, n)</div>
   </div>
 </div>
 <div class="func-card" id="array_log2_ptr" data-name="array_log2_ptr">
@@ -292,7 +297,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Base-2 logarithm of <code>n</code> doubles over raw linear memory (pointer ABI).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_log2_ptr(inPtr: usize, outPtr: usize, n: i32): void</div>
+    <div class="example">array_log2_ptr(inPtr, outPtr, n)</div>
   </div>
 </div>
 <div class="func-card" id="array_sec_ptr" data-name="array_sec_ptr">
@@ -300,7 +305,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Secant of <code>n</code> doubles over raw linear memory (pointer ABI).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_sec_ptr(inPtr: usize, outPtr: usize, n: i32): void</div>
+    <div class="example">array_sec_ptr(inPtr, outPtr, n)</div>
   </div>
 </div>
 <div class="func-card" id="array_sin_ptr" data-name="array_sin_ptr">
@@ -308,7 +313,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Sine of <code>n</code> doubles over raw linear memory (pointer ABI).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_sin_ptr(inPtr: usize, outPtr: usize, n: i32): void</div>
+    <div class="example">array_sin_ptr(inPtr, outPtr, n)</div>
   </div>
 </div>
 <div class="func-card" id="array_sinh_ptr" data-name="array_sinh_ptr">
@@ -316,7 +321,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Hyperbolic sine of <code>n</code> doubles over raw linear memory (pointer ABI).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_sinh_ptr(inPtr: usize, outPtr: usize, n: i32): void</div>
+    <div class="example">array_sinh_ptr(inPtr, outPtr, n)</div>
   </div>
 </div>
 <div class="func-card" id="array_tan_ptr" data-name="array_tan_ptr">
@@ -324,7 +329,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Tangent of <code>n</code> doubles over raw linear memory (pointer ABI).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_tan_ptr(inPtr: usize, outPtr: usize, n: i32): void</div>
+    <div class="example">array_tan_ptr(inPtr, outPtr, n)</div>
   </div>
 </div>
 <div class="func-card" id="array_tanh_ptr" data-name="array_tanh_ptr">
@@ -332,7 +337,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Hyperbolic tangent of <code>n</code> doubles over raw linear memory (pointer ABI).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_tanh_ptr(inPtr: usize, outPtr: usize, n: i32): void</div>
+    <div class="example">array_tanh_ptr(inPtr, outPtr, n)</div>
   </div>
 </div>
 <div class="func-card" id="bartlett_psd_f64" data-name="bartlett_psd_f64">
@@ -340,7 +345,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Bartlett averaged power spectral density.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">bartlett_psd_f64(samples: Float64Array, frameLength: i32): Float64Array</div>
+    <div class="example">bartlett_psd_f64(samples, frameLength)</div>
   </div>
 </div>
 <div class="func-card" id="bessel_j_f64" data-name="bessel_j_f64">
@@ -348,7 +353,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Bessel function <code>J_ν</code> of fixed integer order over an array.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">bessel_j_f64(order: i32, xs: Float64Array): Float64Array</div>
+    <div class="example">bessel_j_f64(order, xs)</div>
   </div>
 </div>
 <div class="func-card" id="bessel_j0_f64" data-name="bessel_j0_f64">
@@ -356,7 +361,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Bessel function <code>J_0</code> over an array.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">bessel_j0_f64(xs: Float64Array): Float64Array</div>
+    <div class="example">bessel_j0_f64(xs)</div>
   </div>
 </div>
 <div class="func-card" id="bessel_j1_f64" data-name="bessel_j1_f64">
@@ -364,7 +369,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Bessel function <code>J_1</code> over an array.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">bessel_j1_f64(xs: Float64Array): Float64Array</div>
+    <div class="example">bessel_j1_f64(xs)</div>
   </div>
 </div>
 <div class="func-card" id="bessel_jn_f64" data-name="bessel_jn_f64">
@@ -372,7 +377,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Bessel function <code>J_n</code> of an integer order over an array.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">bessel_jn_f64(n: i32, xs: Float64Array): Float64Array</div>
+    <div class="example">bessel_jn_f64(n, xs)</div>
   </div>
 </div>
 <div class="func-card" id="bessel_y_f64" data-name="bessel_y_f64">
@@ -380,7 +385,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Bessel function <code>Y_ν</code> of fixed integer order over an array.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">bessel_y_f64(order: i32, xs: Float64Array): Float64Array</div>
+    <div class="example">bessel_y_f64(order, xs)</div>
   </div>
 </div>
 <div class="func-card" id="bessel_y0_f64" data-name="bessel_y0_f64">
@@ -388,7 +393,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Bessel function <code>Y_0</code> over an array.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">bessel_y0_f64(xs: Float64Array): Float64Array</div>
+    <div class="example">bessel_y0_f64(xs)</div>
   </div>
 </div>
 <div class="func-card" id="bessel_y1_f64" data-name="bessel_y1_f64">
@@ -396,7 +401,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Bessel function <code>Y_1</code> over an array.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">bessel_y1_f64(xs: Float64Array): Float64Array</div>
+    <div class="example">bessel_y1_f64(xs)</div>
   </div>
 </div>
 <div class="func-card" id="bessel_yn_f64" data-name="bessel_yn_f64">
@@ -404,7 +409,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Bessel function <code>Y_n</code> of an integer order over an array.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">bessel_yn_f64(n: i32, xs: Float64Array): Float64Array</div>
+    <div class="example">bessel_yn_f64(n, xs)</div>
   </div>
 </div>
 <div class="func-card" id="carlson_rc_f64" data-name="carlson_rc_f64">
@@ -412,7 +417,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Carlson degenerate symmetric integral <code>RC</code> over arrays.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">carlson_rc_f64(xs: Float64Array, ys: Float64Array): Float64Array</div>
+    <div class="example">carlson_rc_f64(xs, ys)</div>
   </div>
 </div>
 <div class="func-card" id="carlson_rd_f64" data-name="carlson_rd_f64">
@@ -420,7 +425,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Carlson symmetric integral <code>RD</code> over arrays.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">carlson_rd_f64(xs: Float64Array, ys: Float64Array, zs: Float64Array): Float64Array</div>
+    <div class="example">carlson_rd_f64(xs, ys, zs)</div>
   </div>
 </div>
 <div class="func-card" id="carlson_rf_f64" data-name="carlson_rf_f64">
@@ -428,7 +433,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Carlson symmetric integral <code>RF</code> over arrays.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">carlson_rf_f64(xs: Float64Array, ys: Float64Array, zs: Float64Array): Float64Array</div>
+    <div class="example">carlson_rf_f64(xs, ys, zs)</div>
   </div>
 </div>
 <div class="func-card" id="carlson_rj_f64" data-name="carlson_rj_f64">
@@ -436,7 +441,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Carlson symmetric integral <code>RJ</code> over arrays.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">carlson_rj_f64(xs: Float64Array, ys: Float64Array, zs: Float64Array, ps: Float64Array): Float64Array</div>
+    <div class="example">carlson_rj_f64(xs, ys, zs, ps)</div>
   </div>
 </div>
 <div class="func-card" id="cheb_fit_f64" data-name="cheb_fit_f64">
@@ -444,7 +449,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Least-squares fit in the Chebyshev basis.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cheb_fit_f64(xs: Float64Array, ys: Float64Array, degree: i32): Float64Array</div>
+    <div class="example">cheb_fit_f64(xs, ys, degree)</div>
   </div>
 </div>
 <div class="func-card" id="chebyshev_t_ptr" data-name="chebyshev_t_ptr">
@@ -452,7 +457,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Chebyshev polynomial of the first kind over raw linear memory (pointer ABI).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">chebyshev_t_ptr(order: f64, inPtr: usize, outPtr: usize, n: i32): void</div>
+    <div class="example">chebyshev_t_ptr(order, inPtr, outPtr, n)</div>
   </div>
 </div>
 <div class="func-card" id="chirp_z_transform_f64" data-name="chirp_z_transform_f64">
@@ -460,7 +465,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Chirp-Z transform (Bluestein's algorithm).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">chirp_z_transform_f64(samples: Float64Array, m: i32, phiStartRe: f64, phiStartIm: f64, phiStepRe: f64, phiStepIm: f64): Float64Array</div>
+    <div class="example">chirp_z_transform_f64(samples, m, phiStartRe, phiStartIm, phiStepRe, phiStepIm)</div>
   </div>
 </div>
 <div class="func-card" id="divided_difference_f64" data-name="divided_difference_f64">
@@ -468,7 +473,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Newton divided-difference coefficients.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">divided_difference_f64(xs: Float64Array, ys: Float64Array): Float64Array</div>
+    <div class="example">divided_difference_f64(xs, ys)</div>
   </div>
 </div>
 <div class="func-card" id="elliptic_e_f64" data-name="elliptic_e_f64">
@@ -476,7 +481,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Complete elliptic integral of the second kind over an array.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">elliptic_e_f64(ms: Float64Array): Float64Array</div>
+    <div class="example">elliptic_e_f64(ms)</div>
   </div>
 </div>
 <div class="func-card" id="elliptic_e_incomplete_f64" data-name="elliptic_e_incomplete_f64">
@@ -484,7 +489,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Incomplete elliptic integral of the second kind over arrays.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">elliptic_e_incomplete_f64(phis: Float64Array, ms: Float64Array): Float64Array</div>
+    <div class="example">elliptic_e_incomplete_f64(phis, ms)</div>
   </div>
 </div>
 <div class="func-card" id="elliptic_f_incomplete_f64" data-name="elliptic_f_incomplete_f64">
@@ -492,7 +497,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Incomplete elliptic integral of the first kind over arrays.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">elliptic_f_incomplete_f64(phis: Float64Array, ms: Float64Array): Float64Array</div>
+    <div class="example">elliptic_f_incomplete_f64(phis, ms)</div>
   </div>
 </div>
 <div class="func-card" id="elliptic_k_f64" data-name="elliptic_k_f64">
@@ -500,7 +505,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Complete elliptic integral of the first kind over an array.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">elliptic_k_f64(ms: Float64Array): Float64Array</div>
+    <div class="example">elliptic_k_f64(ms)</div>
   </div>
 </div>
 <div class="func-card" id="elliptic_pi_incomplete_f64" data-name="elliptic_pi_incomplete_f64">
@@ -508,7 +513,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Incomplete elliptic integral of the third kind over arrays.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">elliptic_pi_incomplete_f64(ns: Float64Array, phis: Float64Array, ms: Float64Array): Float64Array</div>
+    <div class="example">elliptic_pi_incomplete_f64(ns, phis, ms)</div>
   </div>
 </div>
 <div class="func-card" id="goertzel_f64" data-name="goertzel_f64">
@@ -516,7 +521,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Goertzel power of one DFT bin.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">goertzel_f64(samples: Float64Array, targetFreq: f64, sampleRate: f64): f64</div>
+    <div class="example">goertzel_f64(samples, targetFreq, sampleRate)</div>
   </div>
 </div>
 <div class="func-card" id="legendre_fit_f64" data-name="legendre_fit_f64">
@@ -524,7 +529,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Least-squares fit in the Legendre basis.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">legendre_fit_f64(xs: Float64Array, ys: Float64Array, degree: i32): Float64Array</div>
+    <div class="example">legendre_fit_f64(xs, ys, degree)</div>
   </div>
 </div>
 <div class="func-card" id="legendre_p_ptr" data-name="legendre_p_ptr">
@@ -532,7 +537,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Legendre polynomial over raw linear memory (pointer ABI).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">legendre_p_ptr(order: f64, inPtr: usize, outPtr: usize, n: i32): void</div>
+    <div class="example">legendre_p_ptr(order, inPtr, outPtr, n)</div>
   </div>
 </div>
 <div class="func-card" id="lgamma_f64" data-name="lgamma_f64">
@@ -540,7 +545,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Log-gamma over an array.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">lgamma_f64(xs: Float64Array): Float64Array</div>
+    <div class="example">lgamma_f64(xs)</div>
   </div>
 </div>
 <div class="func-card" id="poly_discriminant_f64" data-name="poly_discriminant_f64">
@@ -548,7 +553,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Discriminant of a polynomial.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">poly_discriminant_f64(p: Float64Array): f64</div>
+    <div class="example">poly_discriminant_f64(p)</div>
   </div>
 </div>
 <div class="func-card" id="poly_div_mod_f64" data-name="poly_div_mod_f64">
@@ -556,7 +561,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Long division of two polynomials.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">poly_div_mod_f64(num: Float64Array, den: Float64Array): Float64Array</div>
+    <div class="example">poly_div_mod_f64(num, den)</div>
   </div>
 </div>
 <div class="func-card" id="poly_fit_f64" data-name="poly_fit_f64">
@@ -564,7 +569,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Least-squares polynomial fit.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">poly_fit_f64(xs: Float64Array, ys: Float64Array, degree: i32): Float64Array</div>
+    <div class="example">poly_fit_f64(xs, ys, degree)</div>
   </div>
 </div>
 <div class="func-card" id="poly_mul_f64" data-name="poly_mul_f64">
@@ -572,7 +577,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Multiplies two polynomials.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">poly_mul_f64(a: Float64Array, b: Float64Array): Float64Array</div>
+    <div class="example">poly_mul_f64(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="poly_resultant_f64" data-name="poly_resultant_f64">
@@ -580,7 +585,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Resultant of two polynomials.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">poly_resultant_f64(p: Float64Array, q: Float64Array): f64</div>
+    <div class="example">poly_resultant_f64(p, q)</div>
   </div>
 </div>
 <div class="func-card" id="rank_f64" data-name="rank_f64">
@@ -588,7 +593,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Ranks (0-indexed sorted positions) of a <code>Float64Array</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">rank_f64(data: Float64Array): Int32Array</div>
+    <div class="example">rank_f64(data)</div>
   </div>
 </div>
 <div class="func-card" id="sort_f64" data-name="sort_f64">
@@ -596,7 +601,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Sorts a <code>Float64Array</code> in place, ascending, <code>NaN</code> last.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sort_f64(data: Float64Array): Float64Array</div>
+    <div class="example">sort_f64(data)</div>
   </div>
 </div>
 <div class="func-card" id="tridiag_solve_f64" data-name="tridiag_solve_f64">
@@ -604,7 +609,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Solves a tridiagonal linear system by the Thomas algorithm.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">tridiag_solve_f64(diag: Float64Array, lower: Float64Array, upper: Float64Array, rhs: Float64Array): Float64Array</div>
+    <div class="example">tridiag_solve_f64(diag, lower, upper, rhs)</div>
   </div>
 </div>
 <div class="func-card" id="welch_psd_f64" data-name="welch_psd_f64">
@@ -612,7 +617,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Welch averaged power spectral density.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">welch_psd_f64(samples: Float64Array, frameLength: i32, overlap: i32, windowType: i32): Float64Array</div>
+    <div class="example">welch_psd_f64(samples, frameLength, overlap, windowType)</div>
   </div>
 </div>
 <h2 class="cat-heading" id="cat-matrix-kernels">matrix-kernels <span class="cat-count">5</span></h2>
@@ -621,7 +626,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Cholesky decomposition of a symmetric positive-definite matrix: <code>A = L * Lᵀ</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_cholesky(a: Float64Array, n: i32, l_out: Float64Array): i32</div>
+    <div class="example">matrix_cholesky(a, n, l_out)</div>
   </div>
 </div>
 <div class="func-card" id="matrix_determinant" data-name="matrix_determinant">
@@ -629,7 +634,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Determinant of a square matrix through LU.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_determinant(a: Float64Array, n: i32, work: Float64Array): f64</div>
+    <div class="example">matrix_determinant(a, n, work)</div>
   </div>
 </div>
 <div class="func-card" id="matrix_inverse" data-name="matrix_inverse">
@@ -637,7 +642,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Dense inverse through LU and column-wise back-substitution.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_inverse(a: Float64Array, n: i32, result: Float64Array, work: Float64Array): i32</div>
+    <div class="example">matrix_inverse(a, n, result, work)</div>
   </div>
 </div>
 <div class="func-card" id="matrix_lu_decompose" data-name="matrix_lu_decompose">
@@ -645,7 +650,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">LU decomposition with partial pivoting: <code>P <em> A = L </em> U</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_lu_decompose(a: Float64Array, n: i32, l_out: Float64Array, u_out: Float64Array, perm_out: Int32Array): i32</div>
+    <div class="example">matrix_lu_decompose(a, n, l_out, u_out, perm_out)</div>
   </div>
 </div>
 <div class="func-card" id="matrix_qr_decompose" data-name="matrix_qr_decompose">
@@ -653,7 +658,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">QR decomposition via Householder reflections.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_qr_decompose(a: Float64Array, m: i32, n: i32, q_out: Float64Array, r_out: Float64Array, v_work: Float64Array | null): i32</div>
+    <div class="example">matrix_qr_decompose(a, m, n, q_out, r_out, v_work)</div>
   </div>
 </div>
 <h2 class="cat-heading" id="cat-ops">ops <span class="cat-count">265</span></h2>
@@ -662,7 +667,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Absolute value of an <code>f64</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">abs_f64(a: f64): f64</div>
+    <div class="example">abs_f64(a)</div>
   </div>
 </div>
 <div class="func-card" id="acos_f64" data-name="acos_f64">
@@ -670,7 +675,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Arc cosine of an <code>f64</code>, in radians.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">acos_f64(a: f64): f64</div>
+    <div class="example">acos_f64(a)</div>
   </div>
 </div>
 <div class="func-card" id="acosh_f64" data-name="acosh_f64">
@@ -678,7 +683,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Inverse hyperbolic cosine of an <code>f64</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">acosh_f64(a: f64): f64</div>
+    <div class="example">acosh_f64(a)</div>
   </div>
 </div>
 <div class="func-card" id="add_f64" data-name="add_f64">
@@ -686,7 +691,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Adds two <code>f64</code> values.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">add_f64(a: f64, b: f64): f64</div>
+    <div class="example">add_f64(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="array_abs" data-name="array_abs">
@@ -694,7 +699,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Absolute value of every element, written to <code>result</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_abs(a: Float64Array, result: Float64Array): void</div>
+    <div class="example">array_abs(a, result)</div>
   </div>
 </div>
 <div class="func-card" id="array_add" data-name="array_add">
@@ -702,7 +707,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Adds two arrays element-wise, written to <code>result</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_add(a: Float64Array, b: Float64Array, result: Float64Array): void</div>
+    <div class="example">array_add(a, b, result)</div>
   </div>
 </div>
 <div class="func-card" id="array_add_inplace" data-name="array_add_inplace">
@@ -710,7 +715,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Adds two arrays element-wise, writing the sum back into the first.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_add_inplace(a: Float64Array, b: Float64Array): void</div>
+    <div class="example">array_add_inplace(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="array_add_scalar" data-name="array_add_scalar">
@@ -718,7 +723,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Adds one value to every element, written to <code>result</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_add_scalar(a: Float64Array, scalar: f64, result: Float64Array): void</div>
+    <div class="example">array_add_scalar(a, scalar, result)</div>
   </div>
 </div>
 <div class="func-card" id="array_add_scalar_inplace" data-name="array_add_scalar_inplace">
@@ -726,7 +731,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Adds one value to every element, writing back into the array.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_add_scalar_inplace(a: Float64Array, scalar: f64): void</div>
+    <div class="example">array_add_scalar_inplace(a, scalar)</div>
   </div>
 </div>
 <div class="func-card" id="array_argmax" data-name="array_argmax">
@@ -734,7 +739,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Index of the largest element.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_argmax(data: Float64Array): i32</div>
+    <div class="example">array_argmax(data)</div>
   </div>
 </div>
 <div class="func-card" id="array_argmin" data-name="array_argmin">
@@ -742,7 +747,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Index of the smallest element.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_argmin(data: Float64Array): i32</div>
+    <div class="example">array_argmin(data)</div>
   </div>
 </div>
 <div class="func-card" id="array_axpby" data-name="array_axpby">
@@ -750,7 +755,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Scales two arrays and adds the scaled terms, written to <code>result</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_axpby(alpha: f64, a: Float64Array, beta: f64, b: Float64Array, result: Float64Array): void</div>
+    <div class="example">array_axpby(alpha, a, beta, b, result)</div>
   </div>
 </div>
 <div class="func-card" id="array_clamp_inplace" data-name="array_clamp_inplace">
@@ -758,7 +763,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Clamps every element into <code>[lo, hi]</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_clamp_inplace(a: Float64Array, lo: f64, hi: f64): void</div>
+    <div class="example">array_clamp_inplace(a, lo, hi)</div>
   </div>
 </div>
 <div class="func-card" id="array_copy" data-name="array_copy">
@@ -766,7 +771,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Copies one array into another.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_copy(src: Float64Array, dst: Float64Array): void</div>
+    <div class="example">array_copy(src, dst)</div>
   </div>
 </div>
 <div class="func-card" id="array_cos" data-name="array_cos">
@@ -774,7 +779,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Cosine of every element, in radians, written to <code>result</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_cos(a: Float64Array, result: Float64Array): void</div>
+    <div class="example">array_cos(a, result)</div>
   </div>
 </div>
 <div class="func-card" id="array_cosine_similarity" data-name="array_cosine_similarity">
@@ -782,7 +787,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Cosine of the angle between two vectors.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_cosine_similarity(a: Float64Array, b: Float64Array): f64</div>
+    <div class="example">array_cosine_similarity(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="array_distance" data-name="array_distance">
@@ -790,7 +795,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Euclidean distance between two vectors.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_distance(a: Float64Array, b: Float64Array): f64</div>
+    <div class="example">array_distance(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="array_div" data-name="array_div">
@@ -798,7 +803,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Divides two arrays element-wise, written to <code>result</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_div(a: Float64Array, b: Float64Array, result: Float64Array): void</div>
+    <div class="example">array_div(a, b, result)</div>
   </div>
 </div>
 <div class="func-card" id="array_dot" data-name="array_dot">
@@ -806,7 +811,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Dot product of two vectors.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_dot(a: Float64Array, b: Float64Array): f64</div>
+    <div class="example">array_dot(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="array_exp" data-name="array_exp">
@@ -814,7 +819,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Natural exponential of every element, written to <code>result</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_exp(a: Float64Array, result: Float64Array): void</div>
+    <div class="example">array_exp(a, result)</div>
   </div>
 </div>
 <div class="func-card" id="array_fill" data-name="array_fill">
@@ -822,7 +827,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Fills an array with one value.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_fill(a: Float64Array, value: f64): void</div>
+    <div class="example">array_fill(a, value)</div>
   </div>
 </div>
 <div class="func-card" id="array_log" data-name="array_log">
@@ -830,7 +835,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Natural logarithm of every element, written to <code>result</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_log(a: Float64Array, result: Float64Array): void</div>
+    <div class="example">array_log(a, result)</div>
   </div>
 </div>
 <div class="func-card" id="array_max" data-name="array_max">
@@ -838,7 +843,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Largest element of an array.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_max(data: Float64Array): f64</div>
+    <div class="example">array_max(data)</div>
   </div>
 </div>
 <div class="func-card" id="array_mean" data-name="array_mean">
@@ -846,7 +851,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Arithmetic mean of an array.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_mean(data: Float64Array): f64</div>
+    <div class="example">array_mean(data)</div>
   </div>
 </div>
 <div class="func-card" id="array_min" data-name="array_min">
@@ -854,7 +859,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Smallest element of an array.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_min(data: Float64Array): f64</div>
+    <div class="example">array_min(data)</div>
   </div>
 </div>
 <div class="func-card" id="array_mul" data-name="array_mul">
@@ -862,7 +867,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Multiplies two arrays element-wise, written to <code>result</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_mul(a: Float64Array, b: Float64Array, result: Float64Array): void</div>
+    <div class="example">array_mul(a, b, result)</div>
   </div>
 </div>
 <div class="func-card" id="array_neg" data-name="array_neg">
@@ -870,7 +875,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Negates every element, written to <code>result</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_neg(a: Float64Array, result: Float64Array): void</div>
+    <div class="example">array_neg(a, result)</div>
   </div>
 </div>
 <div class="func-card" id="array_norm" data-name="array_norm">
@@ -878,7 +883,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Euclidean (L2) norm of an array.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_norm(data: Float64Array): f64</div>
+    <div class="example">array_norm(data)</div>
   </div>
 </div>
 <div class="func-card" id="array_norm_l1" data-name="array_norm_l1">
@@ -886,7 +891,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">L1 norm (sum of absolute values) of an array.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_norm_l1(data: Float64Array): f64</div>
+    <div class="example">array_norm_l1(data)</div>
   </div>
 </div>
 <div class="func-card" id="array_norm_linf" data-name="array_norm_linf">
@@ -894,7 +899,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">L-infinity (maximum absolute) norm of an array.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_norm_linf(data: Float64Array): f64</div>
+    <div class="example">array_norm_linf(data)</div>
   </div>
 </div>
 <div class="func-card" id="array_product" data-name="array_product">
@@ -902,7 +907,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Product of every element.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_product(data: Float64Array): f64</div>
+    <div class="example">array_product(data)</div>
   </div>
 </div>
 <div class="func-card" id="array_scale" data-name="array_scale">
@@ -910,7 +915,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Multiplies every element by one value, written to <code>result</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_scale(a: Float64Array, scalar: f64, result: Float64Array): void</div>
+    <div class="example">array_scale(a, scalar, result)</div>
   </div>
 </div>
 <div class="func-card" id="array_scale_inplace" data-name="array_scale_inplace">
@@ -918,7 +923,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Multiplies every element by one value, writing back into the array.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_scale_inplace(a: Float64Array, scalar: f64): void</div>
+    <div class="example">array_scale_inplace(a, scalar)</div>
   </div>
 </div>
 <div class="func-card" id="array_sin" data-name="array_sin">
@@ -926,7 +931,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Sine of every element, in radians, written to <code>result</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_sin(a: Float64Array, result: Float64Array): void</div>
+    <div class="example">array_sin(a, result)</div>
   </div>
 </div>
 <div class="func-card" id="array_sqrt" data-name="array_sqrt">
@@ -934,7 +939,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Square root of every element, written to <code>result</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_sqrt(a: Float64Array, result: Float64Array): void</div>
+    <div class="example">array_sqrt(a, result)</div>
   </div>
 </div>
 <div class="func-card" id="array_square" data-name="array_square">
@@ -942,7 +947,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Squares every element, written to <code>result</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_square(a: Float64Array, result: Float64Array): void</div>
+    <div class="example">array_square(a, result)</div>
   </div>
 </div>
 <div class="func-card" id="array_stddev" data-name="array_stddev">
@@ -950,7 +955,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Population standard deviation of an array.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_stddev(data: Float64Array): f64</div>
+    <div class="example">array_stddev(data)</div>
   </div>
 </div>
 <div class="func-card" id="array_sub" data-name="array_sub">
@@ -958,7 +963,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Subtracts two arrays element-wise, written to <code>result</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_sub(a: Float64Array, b: Float64Array, result: Float64Array): void</div>
+    <div class="example">array_sub(a, b, result)</div>
   </div>
 </div>
 <div class="func-card" id="array_sum" data-name="array_sum">
@@ -966,7 +971,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Sum of every element.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_sum(data: Float64Array): f64</div>
+    <div class="example">array_sum(data)</div>
   </div>
 </div>
 <div class="func-card" id="array_variance" data-name="array_variance">
@@ -974,7 +979,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Population variance of an array.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">array_variance(data: Float64Array): f64</div>
+    <div class="example">array_variance(data)</div>
   </div>
 </div>
 <div class="func-card" id="asin_f64" data-name="asin_f64">
@@ -982,7 +987,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Arc sine of an <code>f64</code>, in radians.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">asin_f64(a: f64): f64</div>
+    <div class="example">asin_f64(a)</div>
   </div>
 </div>
 <div class="func-card" id="asinh_f64" data-name="asinh_f64">
@@ -990,7 +995,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Inverse hyperbolic sine of an <code>f64</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">asinh_f64(a: f64): f64</div>
+    <div class="example">asinh_f64(a)</div>
   </div>
 </div>
 <div class="func-card" id="atan_f64" data-name="atan_f64">
@@ -998,7 +1003,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Arc tangent of an <code>f64</code>, in radians.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">atan_f64(a: f64): f64</div>
+    <div class="example">atan_f64(a)</div>
   </div>
 </div>
 <div class="func-card" id="atan2_f64" data-name="atan2_f64">
@@ -1006,7 +1011,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Two-argument arc tangent, in radians.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">atan2_f64(y: f64, x: f64): f64</div>
+    <div class="example">atan2_f64(y, x)</div>
   </div>
 </div>
 <div class="func-card" id="atanh_f64" data-name="atanh_f64">
@@ -1014,7 +1019,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Inverse hyperbolic tangent of an <code>f64</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">atanh_f64(a: f64): f64</div>
+    <div class="example">atanh_f64(a)</div>
   </div>
 </div>
 <div class="func-card" id="bitAnd_i32_array" data-name="bitand_i32_array">
@@ -1022,7 +1027,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Bitwise AND of two <code>Int32Array</code> buffers, element-wise.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">bitAnd_i32_array(a: Int32Array, b: Int32Array, result: Int32Array): void</div>
+    <div class="example">bitAnd_i32_array(a, b, result)</div>
   </div>
 </div>
 <div class="func-card" id="bitNot_i32_array" data-name="bitnot_i32_array">
@@ -1030,7 +1035,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Bitwise NOT of an <code>Int32Array</code> buffer, element-wise.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">bitNot_i32_array(a: Int32Array, result: Int32Array): void</div>
+    <div class="example">bitNot_i32_array(a, result)</div>
   </div>
 </div>
 <div class="func-card" id="bitOr_i32_array" data-name="bitor_i32_array">
@@ -1038,7 +1043,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Bitwise OR of two <code>Int32Array</code> buffers, element-wise.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">bitOr_i32_array(a: Int32Array, b: Int32Array, result: Int32Array): void</div>
+    <div class="example">bitOr_i32_array(a, b, result)</div>
   </div>
 </div>
 <div class="func-card" id="bitXor_i32_array" data-name="bitxor_i32_array">
@@ -1046,7 +1051,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Bitwise XOR of two <code>Int32Array</code> buffers, element-wise.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">bitXor_i32_array(a: Int32Array, b: Int32Array, result: Int32Array): void</div>
+    <div class="example">bitXor_i32_array(a, b, result)</div>
   </div>
 </div>
 <div class="func-card" id="carmichaelLambda" data-name="carmichaellambda">
@@ -1062,7 +1067,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Cube root of an <code>f64</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cbrt_f64(a: f64): f64</div>
+    <div class="example">cbrt_f64(a)</div>
   </div>
 </div>
 <div class="func-card" id="ceil_f64" data-name="ceil_f64">
@@ -1070,7 +1075,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Round toward positive infinity.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">ceil_f64(a: f64): f64</div>
+    <div class="example">ceil_f64(a)</div>
   </div>
 </div>
 <div class="func-card" id="characteristicPolynomial" data-name="characteristicpolynomial">
@@ -1102,7 +1107,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Clamps a value into <code>[lo, hi]</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">clamp_f64(value: f64, lo: f64, hi: f64): f64</div>
+    <div class="example">clamp_f64(value, lo, hi)</div>
   </div>
 </div>
 <div class="func-card" id="complex_abs" data-name="complex_abs">
@@ -1110,7 +1115,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Magnitude of a complex value.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_abs(a: Complex): f64</div>
+    <div class="example">complex_abs(a)</div>
   </div>
 </div>
 <div class="func-card" id="complex_abs_squared" data-name="complex_abs_squared">
@@ -1118,7 +1123,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Squared magnitude of a complex value.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_abs_squared(a: Complex): f64</div>
+    <div class="example">complex_abs_squared(a)</div>
   </div>
 </div>
 <div class="func-card" id="complex_acos" data-name="complex_acos">
@@ -1126,7 +1131,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Complex arc cosine.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_acos(a: Complex): Complex</div>
+    <div class="example">complex_acos(a)</div>
   </div>
 </div>
 <div class="func-card" id="complex_acosh" data-name="complex_acosh">
@@ -1134,7 +1139,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Complex inverse hyperbolic cosine.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_acosh(a: Complex): Complex</div>
+    <div class="example">complex_acosh(a)</div>
   </div>
 </div>
 <div class="func-card" id="complex_add" data-name="complex_add">
@@ -1142,7 +1147,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Adds two complex values.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_add(a: Complex, b: Complex): Complex</div>
+    <div class="example">complex_add(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="complex_approx_equals" data-name="complex_approx_equals">
@@ -1150,7 +1155,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Approximate equality of two complex values.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_approx_equals(a: Complex, b: Complex, tolerance: f64): bool</div>
+    <div class="example">complex_approx_equals(a, b, tolerance)</div>
   </div>
 </div>
 <div class="func-card" id="complex_arg" data-name="complex_arg">
@@ -1158,7 +1163,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Phase angle of a complex value.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_arg(a: Complex): f64</div>
+    <div class="example">complex_arg(a)</div>
   </div>
 </div>
 <div class="func-card" id="complex_array_abs" data-name="complex_array_abs">
@@ -1166,7 +1171,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Magnitude of every complex element.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_array_abs(a: Float64Array, result: Float64Array): void</div>
+    <div class="example">complex_array_abs(a, result)</div>
   </div>
 </div>
 <div class="func-card" id="complex_array_abs_squared" data-name="complex_array_abs_squared">
@@ -1174,7 +1179,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Squared magnitude of every complex element.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_array_abs_squared(a: Float64Array, result: Float64Array): void</div>
+    <div class="example">complex_array_abs_squared(a, result)</div>
   </div>
 </div>
 <div class="func-card" id="complex_array_add" data-name="complex_array_add">
@@ -1182,7 +1187,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Adds two complex arrays element-wise.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_array_add(a: Float64Array, b: Float64Array, result: Float64Array): void</div>
+    <div class="example">complex_array_add(a, b, result)</div>
   </div>
 </div>
 <div class="func-card" id="complex_array_add_inplace" data-name="complex_array_add_inplace">
@@ -1190,7 +1195,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Adds a complex buffer into another, in place.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_array_add_inplace(a: Float64Array, b: Float64Array): void</div>
+    <div class="example">complex_array_add_inplace(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="complex_array_arg" data-name="complex_array_arg">
@@ -1198,7 +1203,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Phase angle of every complex element.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_array_arg(a: Float64Array, result: Float64Array): void</div>
+    <div class="example">complex_array_arg(a, result)</div>
   </div>
 </div>
 <div class="func-card" id="complex_array_conj" data-name="complex_array_conj">
@@ -1206,7 +1211,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Conjugates every complex element, written to <code>result</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_array_conj(a: Float64Array, result: Float64Array): void</div>
+    <div class="example">complex_array_conj(a, result)</div>
   </div>
 </div>
 <div class="func-card" id="complex_array_conj_inplace" data-name="complex_array_conj_inplace">
@@ -1214,7 +1219,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Conjugates a complex array in place.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_array_conj_inplace(a: Float64Array): void</div>
+    <div class="example">complex_array_conj_inplace(a)</div>
   </div>
 </div>
 <div class="func-card" id="complex_array_copy" data-name="complex_array_copy">
@@ -1222,7 +1227,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Copies one complex array into another.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_array_copy(src: Float64Array, dst: Float64Array): void</div>
+    <div class="example">complex_array_copy(src, dst)</div>
   </div>
 </div>
 <div class="func-card" id="complex_array_div" data-name="complex_array_div">
@@ -1230,7 +1235,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Divides complex arrays element-wise.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_array_div(a: Float64Array, b: Float64Array, result: Float64Array): void</div>
+    <div class="example">complex_array_div(a, b, result)</div>
   </div>
 </div>
 <div class="func-card" id="complex_array_dot" data-name="complex_array_dot">
@@ -1238,7 +1243,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Dot product of two complex arrays.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_array_dot(a: Float64Array, b: Float64Array): Complex</div>
+    <div class="example">complex_array_dot(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="complex_array_exp" data-name="complex_array_exp">
@@ -1246,7 +1251,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Complex exponential of every element.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_array_exp(a: Float64Array, result: Float64Array): void</div>
+    <div class="example">complex_array_exp(a, result)</div>
   </div>
 </div>
 <div class="func-card" id="complex_array_fill" data-name="complex_array_fill">
@@ -1254,7 +1259,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Creates a complex array filled with one complex value.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_array_fill(n: i32, re: f64, im: f64): Float64Array</div>
+    <div class="example">complex_array_fill(n, re, im)</div>
   </div>
 </div>
 <div class="func-card" id="complex_array_get" data-name="complex_array_get">
@@ -1262,7 +1267,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Reads one complex element as a managed value.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_array_get(data: Float64Array, index: i32): Complex</div>
+    <div class="example">complex_array_get(data, index)</div>
   </div>
 </div>
 <div class="func-card" id="complex_array_get_im" data-name="complex_array_get_im">
@@ -1270,7 +1275,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Reads the imaginary part of one complex element.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_array_get_im(data: Float64Array, index: i32): f64</div>
+    <div class="example">complex_array_get_im(data, index)</div>
   </div>
 </div>
 <div class="func-card" id="complex_array_get_re" data-name="complex_array_get_re">
@@ -1278,7 +1283,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Reads the real part of one complex element.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_array_get_re(data: Float64Array, index: i32): f64</div>
+    <div class="example">complex_array_get_re(data, index)</div>
   </div>
 </div>
 <div class="func-card" id="complex_array_imag" data-name="complex_array_imag">
@@ -1286,7 +1291,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Extracts the imaginary parts of a complex array.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_array_imag(a: Float64Array, result: Float64Array): void</div>
+    <div class="example">complex_array_imag(a, result)</div>
   </div>
 </div>
 <div class="func-card" id="complex_array_length" data-name="complex_array_length">
@@ -1294,7 +1299,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Element count of a complex array.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_array_length(data: Float64Array): i32</div>
+    <div class="example">complex_array_length(data)</div>
   </div>
 </div>
 <div class="func-card" id="complex_array_log" data-name="complex_array_log">
@@ -1302,7 +1307,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Complex natural logarithm of every element.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_array_log(a: Float64Array, result: Float64Array): void</div>
+    <div class="example">complex_array_log(a, result)</div>
   </div>
 </div>
 <div class="func-card" id="complex_array_mean" data-name="complex_array_mean">
@@ -1310,7 +1315,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Mean of a complex array.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_array_mean(a: Float64Array): Complex</div>
+    <div class="example">complex_array_mean(a)</div>
   </div>
 </div>
 <div class="func-card" id="complex_array_mul" data-name="complex_array_mul">
@@ -1318,7 +1323,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Multiplies complex arrays element-wise.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_array_mul(a: Float64Array, b: Float64Array, result: Float64Array): void</div>
+    <div class="example">complex_array_mul(a, b, result)</div>
   </div>
 </div>
 <div class="func-card" id="complex_array_neg" data-name="complex_array_neg">
@@ -1326,7 +1331,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Negates every complex element, written to <code>result</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_array_neg(a: Float64Array, result: Float64Array): void</div>
+    <div class="example">complex_array_neg(a, result)</div>
   </div>
 </div>
 <div class="func-card" id="complex_array_norm" data-name="complex_array_norm">
@@ -1334,7 +1339,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Euclidean norm of a complex array.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_array_norm(a: Float64Array): f64</div>
+    <div class="example">complex_array_norm(a)</div>
   </div>
 </div>
 <div class="func-card" id="complex_array_ones" data-name="complex_array_ones">
@@ -1342,7 +1347,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Creates a complex array of <code>n</code> ones.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_array_ones(n: i32): Float64Array</div>
+    <div class="example">complex_array_ones(n)</div>
   </div>
 </div>
 <div class="func-card" id="complex_array_real" data-name="complex_array_real">
@@ -1350,7 +1355,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Extracts the real parts of a complex array.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_array_real(a: Float64Array, result: Float64Array): void</div>
+    <div class="example">complex_array_real(a, result)</div>
   </div>
 </div>
 <div class="func-card" id="complex_array_scale_complex" data-name="complex_array_scale_complex">
@@ -1358,7 +1363,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Multiplies a complex array by one complex scale.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_array_scale_complex(a: Float64Array, re: f64, im: f64, result: Float64Array): void</div>
+    <div class="example">complex_array_scale_complex(a, re, im, result)</div>
   </div>
 </div>
 <div class="func-card" id="complex_array_scale_inplace" data-name="complex_array_scale_inplace">
@@ -1366,7 +1371,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Scales a complex array by a real scalar, in place.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_array_scale_inplace(a: Float64Array, scalar: f64): void</div>
+    <div class="example">complex_array_scale_inplace(a, scalar)</div>
   </div>
 </div>
 <div class="func-card" id="complex_array_scale_real" data-name="complex_array_scale_real">
@@ -1374,7 +1379,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Scales a complex array by one real value, written to <code>result</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_array_scale_real(a: Float64Array, scalar: f64, result: Float64Array): void</div>
+    <div class="example">complex_array_scale_real(a, scalar, result)</div>
   </div>
 </div>
 <div class="func-card" id="complex_array_set" data-name="complex_array_set">
@@ -1382,7 +1387,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Writes one complex element from a managed value.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_array_set(data: Float64Array, index: i32, value: Complex): void</div>
+    <div class="example">complex_array_set(data, index, value)</div>
   </div>
 </div>
 <div class="func-card" id="complex_array_set_parts" data-name="complex_array_set_parts">
@@ -1390,7 +1395,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Writes one complex element from two numbers.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_array_set_parts(data: Float64Array, index: i32, re: f64, im: f64): void</div>
+    <div class="example">complex_array_set_parts(data, index, re, im)</div>
   </div>
 </div>
 <div class="func-card" id="complex_array_sqrt" data-name="complex_array_sqrt">
@@ -1398,7 +1403,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Complex square root of every element.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_array_sqrt(a: Float64Array, result: Float64Array): void</div>
+    <div class="example">complex_array_sqrt(a, result)</div>
   </div>
 </div>
 <div class="func-card" id="complex_array_sub" data-name="complex_array_sub">
@@ -1406,7 +1411,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Subtracts complex arrays element-wise.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_array_sub(a: Float64Array, b: Float64Array, result: Float64Array): void</div>
+    <div class="example">complex_array_sub(a, b, result)</div>
   </div>
 </div>
 <div class="func-card" id="complex_array_sum" data-name="complex_array_sum">
@@ -1414,7 +1419,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Sum of a complex array.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_array_sum(a: Float64Array): Complex</div>
+    <div class="example">complex_array_sum(a)</div>
   </div>
 </div>
 <div class="func-card" id="complex_array_zeros" data-name="complex_array_zeros">
@@ -1422,7 +1427,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Creates a complex array of <code>n</code> zeros.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_array_zeros(n: i32): Float64Array</div>
+    <div class="example">complex_array_zeros(n)</div>
   </div>
 </div>
 <div class="func-card" id="complex_asin" data-name="complex_asin">
@@ -1430,7 +1435,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Complex arc sine.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_asin(a: Complex): Complex</div>
+    <div class="example">complex_asin(a)</div>
   </div>
 </div>
 <div class="func-card" id="complex_asinh" data-name="complex_asinh">
@@ -1438,7 +1443,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Complex inverse hyperbolic sine.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_asinh(a: Complex): Complex</div>
+    <div class="example">complex_asinh(a)</div>
   </div>
 </div>
 <div class="func-card" id="complex_atan" data-name="complex_atan">
@@ -1446,7 +1451,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Complex arc tangent.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_atan(a: Complex): Complex</div>
+    <div class="example">complex_atan(a)</div>
   </div>
 </div>
 <div class="func-card" id="complex_atanh" data-name="complex_atanh">
@@ -1454,7 +1459,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Complex inverse hyperbolic tangent.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_atanh(a: Complex): Complex</div>
+    <div class="example">complex_atanh(a)</div>
   </div>
 </div>
 <div class="func-card" id="complex_axpby" data-name="complex_axpby">
@@ -1462,7 +1467,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Linear combination of two complex values.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_axpby(alpha: Complex, a: Complex, beta: Complex, b: Complex): Complex</div>
+    <div class="example">complex_axpby(alpha, a, beta, b)</div>
   </div>
 </div>
 <div class="func-card" id="complex_conj" data-name="complex_conj">
@@ -1470,7 +1475,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Complex conjugate.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_conj(a: Complex): Complex</div>
+    <div class="example">complex_conj(a)</div>
   </div>
 </div>
 <div class="func-card" id="complex_cos" data-name="complex_cos">
@@ -1478,7 +1483,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Complex cosine.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_cos(a: Complex): Complex</div>
+    <div class="example">complex_cos(a)</div>
   </div>
 </div>
 <div class="func-card" id="complex_cosh" data-name="complex_cosh">
@@ -1486,7 +1491,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Complex hyperbolic cosine.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_cosh(a: Complex): Complex</div>
+    <div class="example">complex_cosh(a)</div>
   </div>
 </div>
 <div class="func-card" id="complex_cpow" data-name="complex_cpow">
@@ -1494,7 +1499,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Complex-to-complex power.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_cpow(a: Complex, b: Complex): Complex</div>
+    <div class="example">complex_cpow(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="complex_cube" data-name="complex_cube">
@@ -1502,7 +1507,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Cubes a complex value.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_cube(a: Complex): Complex</div>
+    <div class="example">complex_cube(a)</div>
   </div>
 </div>
 <div class="func-card" id="complex_distance" data-name="complex_distance">
@@ -1510,7 +1515,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Euclidean distance between two complex values.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_distance(a: Complex, b: Complex): f64</div>
+    <div class="example">complex_distance(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="complex_div" data-name="complex_div">
@@ -1518,7 +1523,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Divides two complex values.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_div(a: Complex, b: Complex): Complex</div>
+    <div class="example">complex_div(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="complex_equals" data-name="complex_equals">
@@ -1526,7 +1531,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Exact equality of two complex values.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_equals(a: Complex, b: Complex): bool</div>
+    <div class="example">complex_equals(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="complex_exp" data-name="complex_exp">
@@ -1534,7 +1539,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Complex exponential.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_exp(a: Complex): Complex</div>
+    <div class="example">complex_exp(a)</div>
   </div>
 </div>
 <div class="func-card" id="complex_from_imag" data-name="complex_from_imag">
@@ -1542,7 +1547,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Builds a complex value with a real part of zero.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_from_imag(im: f64): Complex</div>
+    <div class="example">complex_from_imag(im)</div>
   </div>
 </div>
 <div class="func-card" id="complex_from_polar" data-name="complex_from_polar">
@@ -1550,7 +1555,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Builds a complex value from magnitude and angle.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_from_polar(r: f64, theta: f64): Complex</div>
+    <div class="example">complex_from_polar(r, theta)</div>
   </div>
 </div>
 <div class="func-card" id="complex_from_real" data-name="complex_from_real">
@@ -1558,7 +1563,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Builds a complex value with an imaginary part of zero.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_from_real(re: f64): Complex</div>
+    <div class="example">complex_from_real(re)</div>
   </div>
 </div>
 <div class="func-card" id="complex_is_finite" data-name="complex_is_finite">
@@ -1566,7 +1571,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Whether both parts of a complex value are finite.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_is_finite(a: Complex): bool</div>
+    <div class="example">complex_is_finite(a)</div>
   </div>
 </div>
 <div class="func-card" id="complex_is_imaginary" data-name="complex_is_imaginary">
@@ -1574,7 +1579,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Whether the real part of a complex value is zero.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_is_imaginary(a: Complex): bool</div>
+    <div class="example">complex_is_imaginary(a)</div>
   </div>
 </div>
 <div class="func-card" id="complex_is_nan" data-name="complex_is_nan">
@@ -1582,7 +1587,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Whether one part of a complex value is <code>NaN</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_is_nan(a: Complex): bool</div>
+    <div class="example">complex_is_nan(a)</div>
   </div>
 </div>
 <div class="func-card" id="complex_is_real" data-name="complex_is_real">
@@ -1590,7 +1595,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Whether the imaginary part of a complex value is zero.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_is_real(a: Complex): bool</div>
+    <div class="example">complex_is_real(a)</div>
   </div>
 </div>
 <div class="func-card" id="complex_is_zero" data-name="complex_is_zero">
@@ -1598,7 +1603,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Whether both parts of a complex value are zero.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_is_zero(a: Complex): bool</div>
+    <div class="example">complex_is_zero(a)</div>
   </div>
 </div>
 <div class="func-card" id="complex_log" data-name="complex_log">
@@ -1606,7 +1611,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Complex natural logarithm.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_log(a: Complex): Complex</div>
+    <div class="example">complex_log(a)</div>
   </div>
 </div>
 <div class="func-card" id="complex_log10" data-name="complex_log10">
@@ -1614,7 +1619,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Complex base-10 logarithm.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_log10(a: Complex): Complex</div>
+    <div class="example">complex_log10(a)</div>
   </div>
 </div>
 <div class="func-card" id="complex_log2" data-name="complex_log2">
@@ -1622,7 +1627,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Complex base-2 logarithm.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_log2(a: Complex): Complex</div>
+    <div class="example">complex_log2(a)</div>
   </div>
 </div>
 <div class="func-card" id="complex_mul" data-name="complex_mul">
@@ -1630,7 +1635,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Multiplies two complex values.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_mul(a: Complex, b: Complex): Complex</div>
+    <div class="example">complex_mul(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="complex_neg" data-name="complex_neg">
@@ -1638,7 +1643,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Negates a complex value.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_neg(a: Complex): Complex</div>
+    <div class="example">complex_neg(a)</div>
   </div>
 </div>
 <div class="func-card" id="complex_pow" data-name="complex_pow">
@@ -1646,7 +1651,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Raises a complex value to a real power.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_pow(a: Complex, n: f64): Complex</div>
+    <div class="example">complex_pow(a, n)</div>
   </div>
 </div>
 <div class="func-card" id="complex_reciprocal" data-name="complex_reciprocal">
@@ -1654,7 +1659,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Reciprocal of a complex value.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_reciprocal(a: Complex): Complex</div>
+    <div class="example">complex_reciprocal(a)</div>
   </div>
 </div>
 <div class="func-card" id="complex_sin" data-name="complex_sin">
@@ -1662,7 +1667,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Complex sine.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_sin(a: Complex): Complex</div>
+    <div class="example">complex_sin(a)</div>
   </div>
 </div>
 <div class="func-card" id="complex_sinh" data-name="complex_sinh">
@@ -1670,7 +1675,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Complex hyperbolic sine.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_sinh(a: Complex): Complex</div>
+    <div class="example">complex_sinh(a)</div>
   </div>
 </div>
 <div class="func-card" id="complex_sqrt" data-name="complex_sqrt">
@@ -1678,7 +1683,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Complex square root.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_sqrt(a: Complex): Complex</div>
+    <div class="example">complex_sqrt(a)</div>
   </div>
 </div>
 <div class="func-card" id="complex_square" data-name="complex_square">
@@ -1686,7 +1691,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Squares a complex value.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_square(a: Complex): Complex</div>
+    <div class="example">complex_square(a)</div>
   </div>
 </div>
 <div class="func-card" id="complex_sub" data-name="complex_sub">
@@ -1694,7 +1699,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Subtracts two complex values.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_sub(a: Complex, b: Complex): Complex</div>
+    <div class="example">complex_sub(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="complex_tan" data-name="complex_tan">
@@ -1702,7 +1707,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Complex tangent.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_tan(a: Complex): Complex</div>
+    <div class="example">complex_tan(a)</div>
   </div>
 </div>
 <div class="func-card" id="complex_tanh" data-name="complex_tanh">
@@ -1710,7 +1715,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Complex hyperbolic tangent.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_tanh(a: Complex): Complex</div>
+    <div class="example">complex_tanh(a)</div>
   </div>
 </div>
 <div class="func-card" id="complex_to_polar" data-name="complex_to_polar">
@@ -1718,7 +1723,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Magnitude and phase of a complex value.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex_to_polar(a: Complex): Float64Array</div>
+    <div class="example">complex_to_polar(a)</div>
   </div>
 </div>
 <div class="func-card" id="cos_f64" data-name="cos_f64">
@@ -1726,7 +1731,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Cosine of an <code>f64</code>, in radians.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cos_f64(a: f64): f64</div>
+    <div class="example">cos_f64(a)</div>
   </div>
 </div>
 <div class="func-card" id="cosh_f64" data-name="cosh_f64">
@@ -1734,7 +1739,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Hyperbolic cosine of an <code>f64</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cosh_f64(a: f64): f64</div>
+    <div class="example">cosh_f64(a)</div>
   </div>
 </div>
 <div class="func-card" id="cosIntegral" data-name="cosintegral">
@@ -1750,7 +1755,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Eigenvector centrality power iteration over raw linear memory (pointer ABI).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">csr_eigenvector_centrality_ptr(valPtr: usize, colPtr: usize, rowPtr: usize, vecPtr: usize, nextPtr: usize, n: i32, maxIter: i32, tol: f64): i32</div>
+    <div class="example">csr_eigenvector_centrality_ptr(valPtr, colPtr, rowPtr, vecPtr, nextPtr, n, maxIter, tol)</div>
   </div>
 </div>
 <div class="func-card" id="csr_matvec_ptr" data-name="csr_matvec_ptr">
@@ -1758,7 +1763,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">CSR sparse matrix-vector multiply over raw linear memory (pointer ABI).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">csr_matvec_ptr(valPtr: usize, colPtr: usize, rowPtr: usize, xPtr: usize, yPtr: usize, rows: i32): void</div>
+    <div class="example">csr_matvec_ptr(valPtr, colPtr, rowPtr, xPtr, yPtr, rows)</div>
   </div>
 </div>
 <div class="func-card" id="csr_pagerank_ptr" data-name="csr_pagerank_ptr">
@@ -1766,7 +1771,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">PageRank power iteration over raw linear memory (pointer ABI).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">csr_pagerank_ptr(valPtr: usize, colPtr: usize, rowPtr: usize, outDegPtr: usize, rankPtr: usize, nextPtr: usize, n: i32, d: f64, maxIter: i32, tol: f64): i32</div>
+    <div class="example">csr_pagerank_ptr(valPtr, colPtr, rowPtr, outDegPtr, rankPtr, nextPtr, n, d, maxIter, tol)</div>
   </div>
 </div>
 <div class="func-card" id="cube_f64" data-name="cube_f64">
@@ -1774,7 +1779,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Cubes an <code>f64</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cube_f64(a: f64): f64</div>
+    <div class="example">cube_f64(a)</div>
   </div>
 </div>
 <div class="func-card" id="discriminant" data-name="discriminant">
@@ -1790,7 +1795,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Divides two <code>f64</code> values.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">div_f64(a: f64, b: f64): f64</div>
+    <div class="example">div_f64(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="divisors" data-name="divisors">
@@ -1846,7 +1851,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Natural exponential of an <code>f64</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">exp_f64(a: f64): f64</div>
+    <div class="example">exp_f64(a)</div>
   </div>
 </div>
 <div class="func-card" id="expfit" data-name="expfit">
@@ -1870,7 +1875,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc"><code>e^x - 1</code> with full precision near zero.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">expm1_f64(a: f64): f64</div>
+    <div class="example">expm1_f64(a)</div>
   </div>
 </div>
 <div class="func-card" id="fft" data-name="fft">
@@ -1886,7 +1891,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Round toward negative infinity.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">floor_f64(a: f64): f64</div>
+    <div class="example">floor_f64(a)</div>
   </div>
 </div>
 <div class="func-card" id="harmonicNumber" data-name="harmonicnumber">
@@ -1918,7 +1923,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">N-D multilinear interpolation on a regular grid (pointer ABI).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">interpn_linear_ptr(gridsPtr: usize, gridOffsetsPtr: usize, gridLensPtr: usize, stridesPtr: usize, valsPtr: usize, queryPtr: usize, outPtr: usize, dims: i32, nQueries: i32, locIdxPtr: usize, locFracPtr: usize): i32</div>
+    <div class="example">interpn_linear_ptr(gridsPtr, gridOffsetsPtr, gridLensPtr, stridesPtr, valsPtr, queryPtr, outPtr, dims, nQueries, locIdxPtr, locFracPtr)</div>
   </div>
 </div>
 <div class="func-card" id="isFinite_f64" data-name="isfinite_f64">
@@ -1926,7 +1931,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Whether an <code>f64</code> is finite.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isFinite_f64(a: f64): bool</div>
+    <div class="example">isFinite_f64(a)</div>
   </div>
 </div>
 <div class="func-card" id="isNaN_f64" data-name="isnan_f64">
@@ -1934,7 +1939,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Whether an <code>f64</code> is <code>NaN</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isNaN_f64(a: f64): bool</div>
+    <div class="example">isNaN_f64(a)</div>
   </div>
 </div>
 <div class="func-card" id="jacobiSymbol" data-name="jacobisymbol">
@@ -1950,7 +1955,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Fused k-means assignment step over raw linear memory (pointer ABI).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">kmeans_assign_ptr(xPtr: usize, cPtr: usize, labelsPtr: usize, n: i32, k: i32, d: i32): f64</div>
+    <div class="example">kmeans_assign_ptr(xPtr, cPtr, labelsPtr, n, k, d)</div>
   </div>
 </div>
 <div class="func-card" id="laguerreL" data-name="laguerrel">
@@ -1966,7 +1971,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Left shift of two <code>Int32Array</code> buffers, element-wise.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">leftShift_i32_array(a: Int32Array, b: Int32Array, result: Int32Array): void</div>
+    <div class="example">leftShift_i32_array(a, b, result)</div>
   </div>
 </div>
 <div class="func-card" id="legendreP" data-name="legendrep">
@@ -2006,7 +2011,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Natural logarithm of an <code>f64</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">log_f64(a: f64): f64</div>
+    <div class="example">log_f64(a)</div>
   </div>
 </div>
 <div class="func-card" id="log10_f64" data-name="log10_f64">
@@ -2014,7 +2019,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Base-10 logarithm of an <code>f64</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">log10_f64(a: f64): f64</div>
+    <div class="example">log10_f64(a)</div>
   </div>
 </div>
 <div class="func-card" id="LOG10E" data-name="log10e">
@@ -2030,7 +2035,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc"><code>log(1 + x)</code> with full precision near zero.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">log1p_f64(a: f64): f64</div>
+    <div class="example">log1p_f64(a)</div>
   </div>
 </div>
 <div class="func-card" id="log2_f64" data-name="log2_f64">
@@ -2038,7 +2043,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Base-2 logarithm of an <code>f64</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">log2_f64(a: f64): f64</div>
+    <div class="example">log2_f64(a)</div>
   </div>
 </div>
 <div class="func-card" id="LOG2E" data-name="log2e">
@@ -2070,7 +2075,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Adds two matrices, element-wise.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_add(a: Float64Array, b: Float64Array, result: Float64Array): void</div>
+    <div class="example">matrix_add(a, b, result)</div>
   </div>
 </div>
 <div class="func-card" id="matrix_add_inplace" data-name="matrix_add_inplace">
@@ -2078,7 +2083,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Adds one matrix into another, in place.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_add_inplace(a: Float64Array, b: Float64Array): void</div>
+    <div class="example">matrix_add_inplace(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="matrix_add_scalar" data-name="matrix_add_scalar">
@@ -2086,7 +2091,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Adds one value to every element, written to <code>result</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_add_scalar(a: Float64Array, scalar: f64, result: Float64Array): void</div>
+    <div class="example">matrix_add_scalar(a, scalar, result)</div>
   </div>
 </div>
 <div class="func-card" id="matrix_add_scalar_inplace" data-name="matrix_add_scalar_inplace">
@@ -2094,7 +2099,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Shifts every element of a matrix in place.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_add_scalar_inplace(data: Float64Array, scalar: f64): void</div>
+    <div class="example">matrix_add_scalar_inplace(data, scalar)</div>
   </div>
 </div>
 <div class="func-card" id="matrix_axpy" data-name="matrix_axpy">
@@ -2102,7 +2107,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Scaled vector add: <code>y = alpha*x + y</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_axpy(alpha: f64, x: Float64Array, y: Float64Array): void</div>
+    <div class="example">matrix_axpy(alpha, x, y)</div>
   </div>
 </div>
 <div class="func-card" id="matrix_copy" data-name="matrix_copy">
@@ -2110,7 +2115,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Copies one matrix buffer into another.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_copy(src: Float64Array, dst: Float64Array): void</div>
+    <div class="example">matrix_copy(src, dst)</div>
   </div>
 </div>
 <div class="func-card" id="matrix_diag" data-name="matrix_diag">
@@ -2118,7 +2123,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Creates a square diagonal matrix from one vector.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_diag(values: Float64Array): Float64Array</div>
+    <div class="example">matrix_diag(values)</div>
   </div>
 </div>
 <div class="func-card" id="matrix_div_elementwise" data-name="matrix_div_elementwise">
@@ -2126,7 +2131,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Divides two matrices, element-wise.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_div_elementwise(a: Float64Array, b: Float64Array, result: Float64Array): void</div>
+    <div class="example">matrix_div_elementwise(a, b, result)</div>
   </div>
 </div>
 <div class="func-card" id="matrix_fill" data-name="matrix_fill">
@@ -2134,7 +2139,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Creates a row-major buffer filled with one value.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_fill(rows: i32, cols: i32, value: f64): Float64Array</div>
+    <div class="example">matrix_fill(rows, cols, value)</div>
   </div>
 </div>
 <div class="func-card" id="matrix_gemm" data-name="matrix_gemm">
@@ -2142,7 +2147,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">General matrix multiply: <code>C = alpha*A*B + beta*C</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_gemm(alpha: f64, a: Float64Array, m: i32, k: i32, b: Float64Array, n: i32, beta: f64, c: Float64Array): void</div>
+    <div class="example">matrix_gemm(alpha, a, m, k, b, n, beta, c)</div>
   </div>
 </div>
 <div class="func-card" id="matrix_gemv" data-name="matrix_gemv">
@@ -2150,7 +2155,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">General matrix-vector multiply: <code>y = alpha*A*x + beta*y</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_gemv(alpha: f64, a: Float64Array, m: i32, n: i32, x: Float64Array, beta: f64, y: Float64Array): void</div>
+    <div class="example">matrix_gemv(alpha, a, m, n, x, beta, y)</div>
   </div>
 </div>
 <div class="func-card" id="matrix_get" data-name="matrix_get">
@@ -2158,7 +2163,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Reads one element of a row-major matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_get(data: Float64Array, cols: i32, row: i32, col: i32): f64</div>
+    <div class="example">matrix_get(data, cols, row, col)</div>
   </div>
 </div>
 <div class="func-card" id="matrix_get_col" data-name="matrix_get_col">
@@ -2166,7 +2171,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Extracts one column of a row-major matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_get_col(data: Float64Array, rows: i32, cols: i32, col: i32): Float64Array</div>
+    <div class="example">matrix_get_col(data, rows, cols, col)</div>
   </div>
 </div>
 <div class="func-card" id="matrix_get_diag" data-name="matrix_get_diag">
@@ -2174,7 +2179,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Extracts the diagonal of a row-major matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_get_diag(data: Float64Array, rows: i32, cols: i32): Float64Array</div>
+    <div class="example">matrix_get_diag(data, rows, cols)</div>
   </div>
 </div>
 <div class="func-card" id="matrix_get_row" data-name="matrix_get_row">
@@ -2182,7 +2187,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Extracts one row of a row-major matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_get_row(data: Float64Array, cols: i32, row: i32): Float64Array</div>
+    <div class="example">matrix_get_row(data, cols, row)</div>
   </div>
 </div>
 <div class="func-card" id="matrix_identity" data-name="matrix_identity">
@@ -2190,7 +2195,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Creates the <code>n</code> by <code>n</code> identity matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_identity(n: i32): Float64Array</div>
+    <div class="example">matrix_identity(n)</div>
   </div>
 </div>
 <div class="func-card" id="matrix_is_diagonal" data-name="matrix_is_diagonal">
@@ -2198,7 +2203,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Whether a matrix is diagonal within a tolerance.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_is_diagonal(data: Float64Array, rows: i32, cols: i32, tolerance: f64): bool</div>
+    <div class="example">matrix_is_diagonal(data, rows, cols, tolerance)</div>
   </div>
 </div>
 <div class="func-card" id="matrix_is_identity" data-name="matrix_is_identity">
@@ -2206,7 +2211,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Whether a matrix equals the identity within a tolerance.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_is_identity(data: Float64Array, rows: i32, cols: i32, tolerance: f64): bool</div>
+    <div class="example">matrix_is_identity(data, rows, cols, tolerance)</div>
   </div>
 </div>
 <div class="func-card" id="matrix_is_square" data-name="matrix_is_square">
@@ -2214,7 +2219,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Whether the dimensions describe a square matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_is_square(rows: i32, cols: i32): bool</div>
+    <div class="example">matrix_is_square(rows, cols)</div>
   </div>
 </div>
 <div class="func-card" id="matrix_is_symmetric" data-name="matrix_is_symmetric">
@@ -2222,7 +2227,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Whether a matrix is symmetric within a tolerance.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_is_symmetric(data: Float64Array, rows: i32, cols: i32, tolerance: f64): bool</div>
+    <div class="example">matrix_is_symmetric(data, rows, cols, tolerance)</div>
   </div>
 </div>
 <div class="func-card" id="matrix_max" data-name="matrix_max">
@@ -2230,7 +2235,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Largest element.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_max(data: Float64Array): f64</div>
+    <div class="example">matrix_max(data)</div>
   </div>
 </div>
 <div class="func-card" id="matrix_mean" data-name="matrix_mean">
@@ -2238,7 +2243,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Mean of every element.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_mean(data: Float64Array): f64</div>
+    <div class="example">matrix_mean(data)</div>
   </div>
 </div>
 <div class="func-card" id="matrix_min" data-name="matrix_min">
@@ -2246,7 +2251,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Smallest element.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_min(data: Float64Array): f64</div>
+    <div class="example">matrix_min(data)</div>
   </div>
 </div>
 <div class="func-card" id="matrix_mul_elementwise" data-name="matrix_mul_elementwise">
@@ -2254,7 +2259,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Hadamard product of two matrices, element-wise.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_mul_elementwise(a: Float64Array, b: Float64Array, result: Float64Array): void</div>
+    <div class="example">matrix_mul_elementwise(a, b, result)</div>
   </div>
 </div>
 <div class="func-card" id="matrix_multiply" data-name="matrix_multiply">
@@ -2262,7 +2267,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Matrix product of two row-major buffers.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_multiply(a: Float64Array, aRows: i32, aCols: i32, b: Float64Array, bCols: i32, result: Float64Array): void</div>
+    <div class="example">matrix_multiply(a, aRows, aCols, b, bCols, result)</div>
   </div>
 </div>
 <div class="func-card" id="matrix_multiply_simd_ptr" data-name="matrix_multiply_simd_ptr">
@@ -2270,7 +2275,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">SIMD matrix product over raw linear memory (pointer ABI).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_multiply_simd_ptr(aPtr: usize, aRows: i32, aCols: i32, bPtr: usize, bCols: i32, cPtr: usize): void</div>
+    <div class="example">matrix_multiply_simd_ptr(aPtr, aRows, aCols, bPtr, bCols, cPtr)</div>
   </div>
 </div>
 <div class="func-card" id="matrix_neg" data-name="matrix_neg">
@@ -2278,7 +2283,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Negates a matrix, element-wise.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_neg(a: Float64Array, result: Float64Array): void</div>
+    <div class="example">matrix_neg(a, result)</div>
   </div>
 </div>
 <div class="func-card" id="matrix_norm_frobenius" data-name="matrix_norm_frobenius">
@@ -2286,7 +2291,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Frobenius norm of a row-major buffer.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_norm_frobenius(data: Float64Array): f64</div>
+    <div class="example">matrix_norm_frobenius(data)</div>
   </div>
 </div>
 <div class="func-card" id="matrix_ones" data-name="matrix_ones">
@@ -2294,7 +2299,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Creates a row-major buffer of ones.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_ones(rows: i32, cols: i32): Float64Array</div>
+    <div class="example">matrix_ones(rows, cols)</div>
   </div>
 </div>
 <div class="func-card" id="matrix_outer" data-name="matrix_outer">
@@ -2302,7 +2307,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Outer product of two vectors.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_outer(x: Float64Array, y: Float64Array, result: Float64Array): void</div>
+    <div class="example">matrix_outer(x, y, result)</div>
   </div>
 </div>
 <div class="func-card" id="matrix_scale" data-name="matrix_scale">
@@ -2310,7 +2315,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Scales a matrix by one value, written to <code>result</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_scale(a: Float64Array, scalar: f64, result: Float64Array): void</div>
+    <div class="example">matrix_scale(a, scalar, result)</div>
   </div>
 </div>
 <div class="func-card" id="matrix_scale_inplace" data-name="matrix_scale_inplace">
@@ -2318,7 +2323,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Scales a matrix in place.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_scale_inplace(data: Float64Array, scalar: f64): void</div>
+    <div class="example">matrix_scale_inplace(data, scalar)</div>
   </div>
 </div>
 <div class="func-card" id="matrix_set" data-name="matrix_set">
@@ -2326,7 +2331,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Writes one element of a row-major matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_set(data: Float64Array, cols: i32, row: i32, col: i32, value: f64): void</div>
+    <div class="example">matrix_set(data, cols, row, col, value)</div>
   </div>
 </div>
 <div class="func-card" id="matrix_sub" data-name="matrix_sub">
@@ -2334,7 +2339,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Subtracts two matrices, element-wise.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_sub(a: Float64Array, b: Float64Array, result: Float64Array): void</div>
+    <div class="example">matrix_sub(a, b, result)</div>
   </div>
 </div>
 <div class="func-card" id="matrix_sum" data-name="matrix_sum">
@@ -2342,7 +2347,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Sum of every element.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_sum(data: Float64Array): f64</div>
+    <div class="example">matrix_sum(data)</div>
   </div>
 </div>
 <div class="func-card" id="matrix_sum_cols" data-name="matrix_sum_cols">
@@ -2350,7 +2355,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Column sums of a row-major matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_sum_cols(data: Float64Array, rows: i32, cols: i32, result: Float64Array): void</div>
+    <div class="example">matrix_sum_cols(data, rows, cols, result)</div>
   </div>
 </div>
 <div class="func-card" id="matrix_sum_rows" data-name="matrix_sum_rows">
@@ -2358,7 +2363,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Row sums of a row-major matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_sum_rows(data: Float64Array, rows: i32, cols: i32, result: Float64Array): void</div>
+    <div class="example">matrix_sum_rows(data, rows, cols, result)</div>
   </div>
 </div>
 <div class="func-card" id="matrix_trace" data-name="matrix_trace">
@@ -2366,7 +2371,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Trace (diagonal sum) of a row-major matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_trace(data: Float64Array, rows: i32, cols: i32): f64</div>
+    <div class="example">matrix_trace(data, rows, cols)</div>
   </div>
 </div>
 <div class="func-card" id="matrix_transpose" data-name="matrix_transpose">
@@ -2374,7 +2379,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Transpose of a row-major buffer.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_transpose(a: Float64Array, rows: i32, cols: i32, result: Float64Array): void</div>
+    <div class="example">matrix_transpose(a, rows, cols, result)</div>
   </div>
 </div>
 <div class="func-card" id="matrix_vector_multiply" data-name="matrix_vector_multiply">
@@ -2382,7 +2387,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Matrix-vector product: <code>y = A * x</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_vector_multiply(a: Float64Array, rows: i32, cols: i32, x: Float64Array, result: Float64Array): void</div>
+    <div class="example">matrix_vector_multiply(a, rows, cols, x, result)</div>
   </div>
 </div>
 <div class="func-card" id="matrix_zeros" data-name="matrix_zeros">
@@ -2390,7 +2395,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Creates a row-major zero matrix buffer.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_zeros(rows: i32, cols: i32): Float64Array</div>
+    <div class="example">matrix_zeros(rows, cols)</div>
   </div>
 </div>
 <div class="func-card" id="max_f64" data-name="max_f64">
@@ -2398,7 +2403,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Larger of two <code>f64</code> values.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">max_f64(a: f64, b: f64): f64</div>
+    <div class="example">max_f64(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="medfilt" data-name="medfilt">
@@ -2414,7 +2419,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Smaller of two <code>f64</code> values.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">min_f64(a: f64, b: f64): f64</div>
+    <div class="example">min_f64(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="mod_f64" data-name="mod_f64">
@@ -2422,7 +2427,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Remainder of a division.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">mod_f64(a: f64, b: f64): f64</div>
+    <div class="example">mod_f64(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="moebiusMu" data-name="moebiusmu">
@@ -2438,7 +2443,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Multiplies two <code>f64</code> values.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">mul_f64(a: f64, b: f64): f64</div>
+    <div class="example">mul_f64(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="neg_f64" data-name="neg_f64">
@@ -2446,7 +2451,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Negates an <code>f64</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">neg_f64(a: f64): f64</div>
+    <div class="example">neg_f64(a)</div>
   </div>
 </div>
 <div class="func-card" id="nthRoot_f64" data-name="nthroot_f64">
@@ -2454,7 +2459,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Real n-th root of an <code>f64</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">nthRoot_f64(a: f64, n: f64): f64</div>
+    <div class="example">nthRoot_f64(a, n)</div>
   </div>
 </div>
 <div class="func-card" id="nullspace" data-name="nullspace">
@@ -2478,7 +2483,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Pairwise squared Euclidean distance matrix over raw linear memory (pointer ABI).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pairwise_sq_dist_ptr(aPtr: usize, bPtr: usize, outPtr: usize, nA: i32, nB: i32, d: i32): void</div>
+    <div class="example">pairwise_sq_dist_ptr(aPtr, bPtr, outPtr, nA, nB, d)</div>
   </div>
 </div>
 <div class="func-card" id="pairwise_sq_dist_self_ptr" data-name="pairwise_sq_dist_self_ptr">
@@ -2486,7 +2491,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Symmetric pairwise squared distance matrix of one point set (pointer ABI).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pairwise_sq_dist_self_ptr(aPtr: usize, outPtr: usize, n: i32, d: i32): void</div>
+    <div class="example">pairwise_sq_dist_self_ptr(aPtr, outPtr, n, d)</div>
   </div>
 </div>
 <div class="func-card" id="partitions" data-name="partitions">
@@ -2558,7 +2563,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Raises an <code>f64</code> to a power.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pow_f64(a: f64, b: f64): f64</div>
+    <div class="example">pow_f64(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="powerfit" data-name="powerfit">
@@ -2574,7 +2579,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Power spectrum of interleaved complex data.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">powerSpectrum(data: Float64Array, n: i32, result: Float64Array): void</div>
+    <div class="example">powerSpectrum(data, n, result)</div>
   </div>
 </div>
 <div class="func-card" id="primeFactors" data-name="primefactors">
@@ -2630,7 +2635,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Arithmetic right shift of two <code>Int32Array</code> buffers, element-wise.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">rightArithShift_i32_array(a: Int32Array, b: Int32Array, result: Int32Array): void</div>
+    <div class="example">rightArithShift_i32_array(a, b, result)</div>
   </div>
 </div>
 <div class="func-card" id="rightLogShift_i32_array" data-name="rightlogshift_i32_array">
@@ -2638,7 +2643,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Logical right shift of two <code>Int32Array</code> buffers, element-wise.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">rightLogShift_i32_array(a: Int32Array, b: Int32Array, result: Int32Array): void</div>
+    <div class="example">rightLogShift_i32_array(a, b, result)</div>
   </div>
 </div>
 <div class="func-card" id="round_f64" data-name="round_f64">
@@ -2646,7 +2651,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Round to the nearest integer, ties away from zero.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">round_f64(a: f64): f64</div>
+    <div class="example">round_f64(a)</div>
   </div>
 </div>
 <div class="func-card" id="rowReduce" data-name="rowreduce">
@@ -2662,7 +2667,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Sign of an <code>f64</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sign_f64(a: f64): f64</div>
+    <div class="example">sign_f64(a)</div>
   </div>
 </div>
 <div class="func-card" id="sin_f64" data-name="sin_f64">
@@ -2670,7 +2675,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Sine of an <code>f64</code>, in radians.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sin_f64(a: f64): f64</div>
+    <div class="example">sin_f64(a)</div>
   </div>
 </div>
 <div class="func-card" id="sinh_f64" data-name="sinh_f64">
@@ -2678,7 +2683,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Hyperbolic sine of an <code>f64</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sinh_f64(a: f64): f64</div>
+    <div class="example">sinh_f64(a)</div>
   </div>
 </div>
 <div class="func-card" id="sinIntegral" data-name="sinintegral">
@@ -2694,7 +2699,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Square root of an <code>f64</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sqrt_f64(a: f64): f64</div>
+    <div class="example">sqrt_f64(a)</div>
   </div>
 </div>
 <div class="func-card" id="SQRT1_2" data-name="sqrt1_2">
@@ -2718,7 +2723,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Squares an <code>f64</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">square_f64(a: f64): f64</div>
+    <div class="example">square_f64(a)</div>
   </div>
 </div>
 <div class="func-card" id="sub_f64" data-name="sub_f64">
@@ -2726,7 +2731,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Subtracts two <code>f64</code> values.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sub_f64(a: f64, b: f64): f64</div>
+    <div class="example">sub_f64(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="tan_f64" data-name="tan_f64">
@@ -2734,7 +2739,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Tangent of an <code>f64</code>, in radians.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">tan_f64(a: f64): f64</div>
+    <div class="example">tan_f64(a)</div>
   </div>
 </div>
 <div class="func-card" id="tanh_f64" data-name="tanh_f64">
@@ -2742,7 +2747,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Hyperbolic tangent of an <code>f64</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">tanh_f64(a: f64): f64</div>
+    <div class="example">tanh_f64(a)</div>
   </div>
 </div>
 <div class="func-card" id="tensorTranspose" data-name="tensortranspose">
@@ -2750,7 +2755,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Permutes the axes of a row-major dense tensor.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">tensorTranspose(data: Float64Array, shape: Float64Array, perm: Float64Array): Float64Array</div>
+    <div class="example">tensorTranspose(data, shape, perm)</div>
   </div>
 </div>
 <div class="func-card" id="trunc_f64" data-name="trunc_f64">
@@ -2758,7 +2763,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Round toward zero.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">trunc_f64(a: f64): f64</div>
+    <div class="example">trunc_f64(a)</div>
   </div>
 </div>
 <div class="func-card" id="vector_matrix_multiply" data-name="vector_matrix_multiply">
@@ -2766,7 +2771,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Vector-matrix product: <code>y = xᵀ * A</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">vector_matrix_multiply(x: Float64Array, a: Float64Array, rows: i32, cols: i32, result: Float64Array): void</div>
+    <div class="example">vector_matrix_multiply(x, a, rows, cols, result)</div>
   </div>
 </div>
 <div class="func-card" id="windowFunction" data-name="windowfunction">
@@ -2791,7 +2796,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Builds a complex number from magnitude and angle.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complexFromPolar(r: f64, theta: f64): Complex</div>
+    <div class="example">complexFromPolar(r, theta)</div>
   </div>
 </div>
 
@@ -2801,9 +2806,18 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
 </div>
 <script>
 function filterFuncs(value) {
-  const q = value.toLowerCase();
-  document.querySelectorAll('.func-card').forEach(card => {
-    card.style.display = (!q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q)) ? '' : 'none';
+  const q = value.trim().toLowerCase();
+  const cards = Array.from(document.querySelectorAll('.func-card'));
+  const matches = card => card.dataset.name.split(' ').includes(q);
+  const exact = q && cards.some(matches);
+  cards.forEach(card => {
+    const visible = exact ? matches(card) : !q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q);
+    card.style.display = visible ? '' : 'none';
+  });
+  document.querySelectorAll('.cat-heading').forEach(heading => {
+    let next = heading.nextElementSibling;
+    while (next?.classList.contains('func-card') && next.style.display === 'none') next = next.nextElementSibling;
+    heading.hidden = !next?.classList.contains('func-card');
   });
 }
 </script>

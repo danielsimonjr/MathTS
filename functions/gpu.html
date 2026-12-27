@@ -35,9 +35,14 @@ h1 span { color: var(--accent); }
 .cat-desc { color: var(--text2); margin-top: 0.5rem; }
 .cat-count { color: var(--text2); font-size: 0.75rem; font-weight: 400; }
 .func-card { background: var(--bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 1.25rem; margin-bottom: 1rem; }
-.func-card:target { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.func-card:target, .func-card:has(.alternate:target) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .func-name { font-size: 1.15rem; font-weight: 700; color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
 .func-name a { color: inherit; }
+.alternate { color: var(--text2); font-weight: normal; font-size: .9rem; }
+.alternate code { color: var(--purple); }
+.search-box { width: 100%; padding: .65rem .85rem; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: .5rem; font-size: 1rem; }
+.container { overflow-wrap: anywhere; }
+@media (max-width: 540px) { .container { padding: 1rem; } h1 { font-size: 1.4rem; } }
 .func-desc { margin: 0.5rem 0; color: var(--text); }
 .func-section { margin-top: 0.75rem; }
 .func-section-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text2); letter-spacing: 0.05em; margin-bottom: 0.25rem; }
@@ -75,7 +80,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Drops the process-wide GPU context and releases its device.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">destroyGlobalGPU(): void</div>
+    <div class="example">destroyGlobalGPU()</div>
   </div>
 </div>
 <div class="func-card" id="detectGPUCapabilities" data-name="detectgpucapabilities">
@@ -83,7 +88,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Reads the adapter limits and adapter info into the public capabilities object.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function detectGPUCapabilities(preferHighPerformance?: boolean): Promise&lt;GPUCapabilities&gt;;</div>
+    <div class="example">detectGPUCapabilities(preferHighPerformance?)</div>
   </div>
 </div>
 <div class="func-card" id="disableGpu" data-name="disablegpu">
@@ -91,7 +96,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Opt back out of the f32 WebGPU tier.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">disableGpu(): void</div>
+    <div class="example">disableGpu()</div>
   </div>
 </div>
 <div class="func-card" id="disableGpuUnavailableWarnings" data-name="disablegpuunavailablewarnings">
@@ -99,7 +104,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Turns the missing-adapter console warning back off.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">disableGpuUnavailableWarnings(): void</div>
+    <div class="example">disableGpuUnavailableWarnings()</div>
   </div>
 </div>
 <div class="func-card" id="enableGpu" data-name="enablegpu">
@@ -107,7 +112,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Opt in to the f32 WebGPU tier for implicit GPU routing.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">enableGpu(): void</div>
+    <div class="example">enableGpu()</div>
   </div>
 </div>
 <div class="func-card" id="enableGpuUnavailableWarnings" data-name="enablegpuunavailablewarnings">
@@ -115,7 +120,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Turns on the console warning for the missing-adapter path.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">enableGpuUnavailableWarnings(): void</div>
+    <div class="example">enableGpuUnavailableWarnings()</div>
   </div>
 </div>
 <div class="func-card" id="getGlobalGPUContext" data-name="getglobalgpucontext">
@@ -123,7 +128,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Returns the process-wide GPU context.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">getGlobalGPUContext(): GPUContext</div>
+    <div class="example">getGlobalGPUContext()</div>
   </div>
 </div>
 <div class="func-card" id="getGPUAdapter" data-name="getgpuadapter">
@@ -131,7 +136,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Requests the WebGPU adapter directly.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function getGPUAdapter(options?: GPURequestAdapterOptions): Promise&lt;GPUAdapter | null&gt;;</div>
+    <div class="example">getGPUAdapter(options?)</div>
   </div>
 </div>
 <div class="func-card" id="getGpuDevice" data-name="getgpudevice">
@@ -139,7 +144,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Resolves the shared GPU device.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function getGpuDevice(options?: GPUContextOptions): Promise&lt;GPUDevice | null&gt;;</div>
+    <div class="example">getGpuDevice(options?)</div>
   </div>
 </div>
 <div class="func-card" id="getMaxMatrixSize" data-name="getmaxmatrixsize">
@@ -147,7 +152,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Computes the largest square matrix dimension the GPU can hold.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">getMaxMatrixSize(capabilities: GPUCapabilities, bytesPerElement?: number): number</div>
+    <div class="example">getMaxMatrixSize(capabilities, bytesPerElement?)</div>
   </div>
 </div>
 <div class="func-card" id="getRecommendedWorkgroupSize" data-name="getrecommendedworkgroupsize">
@@ -155,7 +160,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Chooses the compute workgroup shape for one capabilities record.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">getRecommendedWorkgroupSize(capabilities: GPUCapabilities): [number, number, number]</div>
+    <div class="example">getRecommendedWorkgroupSize(capabilities)</div>
   </div>
 </div>
 <div class="func-card" id="GPU_MIN_ELEMENTS" data-name="gpu_min_elements">
@@ -179,7 +184,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Reports WebGPU availability as the process has measured it so far.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">hasWebGPU(): boolean</div>
+    <div class="example">hasWebGPU()</div>
   </div>
 </div>
 <div class="func-card" id="hasWebGPUSurface" data-name="haswebgpusurface">
@@ -187,7 +192,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Reports whether the WebGPU API surface is present, without proving an adapter.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">hasWebGPUSurface(): boolean</div>
+    <div class="example">hasWebGPUSurface()</div>
   </div>
 </div>
 <div class="func-card" id="initializeGlobalGPU" data-name="initializeglobalgpu">
@@ -195,7 +200,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Initializes the global GPU context.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function initializeGlobalGPU(options?: GPUContextOptions): Promise&lt;boolean&gt;;</div>
+    <div class="example">initializeGlobalGPU(options?)</div>
   </div>
 </div>
 <div class="func-card" id="initializeGlobalGPUWithReason" data-name="initializeglobalgpuwithreason">
@@ -203,7 +208,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Initializes the global GPU context and resolves a stable failure reason.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function initializeGlobalGPUWithReason(options?: GPUContextOptions): Promise&lt;GlobalGPUInitResult&gt;;</div>
+    <div class="example">initializeGlobalGPUWithReason(options?)</div>
   </div>
 </div>
 <div class="func-card" id="isBrowser" data-name="isbrowser">
@@ -211,7 +216,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Reports whether the current runtime looks like a browser.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isBrowser(): boolean</div>
+    <div class="example">isBrowser()</div>
   </div>
 </div>
 <div class="func-card" id="isGpuEnabled" data-name="isgpuenabled">
@@ -219,7 +224,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Whether the f32 WebGPU tier has been opted into.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isGpuEnabled(): boolean</div>
+    <div class="example">isGpuEnabled()</div>
   </div>
 </div>
 <div class="func-card" id="isGPUSuitableForMatrixOps" data-name="isgpusuitableformatrixops">
@@ -227,7 +232,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Reads a capabilities record into one boolean, synchronously.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isGPUSuitableForMatrixOps(capabilities?: GPUCapabilities, minBufferSize?: number): boolean</div>
+    <div class="example">isGPUSuitableForMatrixOps(capabilities?, minBufferSize?)</div>
   </div>
 </div>
 <div class="func-card" id="resetGpuDevice" data-name="resetgpudevice">
@@ -235,7 +240,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Clears the cached device promise so the next device request re-initializes.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">resetGpuDevice(): void</div>
+    <div class="example">resetGpuDevice()</div>
   </div>
 </div>
 <div class="func-card" id="resetWebGPUAvailabilityCache" data-name="resetwebgpuavailabilitycache">
@@ -243,7 +248,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Clears the recorded adapter availability so the next availability check re-derives it.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">resetWebGPUAvailabilityCache(): void</div>
+    <div class="example">resetWebGPUAvailabilityCache()</div>
   </div>
 </div>
 <div class="func-card" id="serializeGpu" data-name="serializegpu">
@@ -251,7 +256,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Runs one GPU task serialized behind every in-flight GPU dispatch in the process.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function serializeGpu&lt;T&gt;(task: () =&gt; Promise&lt;T&gt;): Promise&lt;T&gt;;</div>
+    <div class="example">serializeGpu(task)</div>
   </div>
 </div>
 <div class="func-card" id="ShaderManager" data-name="shadermanager">
@@ -269,9 +274,18 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
 </div>
 <script>
 function filterFuncs(value) {
-  const q = value.toLowerCase();
-  document.querySelectorAll('.func-card').forEach(card => {
-    card.style.display = (!q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q)) ? '' : 'none';
+  const q = value.trim().toLowerCase();
+  const cards = Array.from(document.querySelectorAll('.func-card'));
+  const matches = card => card.dataset.name.split(' ').includes(q);
+  const exact = q && cards.some(matches);
+  cards.forEach(card => {
+    const visible = exact ? matches(card) : !q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q);
+    card.style.display = visible ? '' : 'none';
+  });
+  document.querySelectorAll('.cat-heading').forEach(heading => {
+    let next = heading.nextElementSibling;
+    while (next?.classList.contains('func-card') && next.style.display === 'none') next = next.nextElementSibling;
+    heading.hidden = !next?.classList.contains('func-card');
   });
 }
 </script>

@@ -35,9 +35,14 @@ h1 span { color: var(--accent); }
 .cat-desc { color: var(--text2); margin-top: 0.5rem; }
 .cat-count { color: var(--text2); font-size: 0.75rem; font-weight: 400; }
 .func-card { background: var(--bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 1.25rem; margin-bottom: 1rem; }
-.func-card:target { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.func-card:target, .func-card:has(.alternate:target) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .func-name { font-size: 1.15rem; font-weight: 700; color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
 .func-name a { color: inherit; }
+.alternate { color: var(--text2); font-weight: normal; font-size: .9rem; }
+.alternate code { color: var(--purple); }
+.search-box { width: 100%; padding: .65rem .85rem; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: .5rem; font-size: 1rem; }
+.container { overflow-wrap: anywhere; }
+@media (max-width: 540px) { .container { padding: 1rem; } h1 { font-size: 1.4rem; } }
 .func-desc { margin: 0.5rem 0; color: var(--text); }
 .func-section { margin-top: 0.75rem; }
 .func-section-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text2); letter-spacing: 0.05em; margin-bottom: 0.25rem; }
@@ -67,7 +72,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Inverse cosine (arc cosine) in radians.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">acos(a: number): number | Complex</div>
+    <div class="example">acos(a)</div>
   </div>
 </div>
 <div class="func-card" id="acosd" data-name="acosd">
@@ -75,7 +80,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Inverse cosine in degrees (MATLAB <code>acosd</code>).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">acosd(x: number): number | Complex</div>
+    <div class="example">acosd(x)</div>
   </div>
 </div>
 <div class="func-card" id="acosh" data-name="acosh">
@@ -83,7 +88,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Inverse hyperbolic cosine in radians.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">acosh(a: number): number | Complex</div>
+    <div class="example">acosh(a)</div>
   </div>
 </div>
 <div class="func-card" id="acot" data-name="acot">
@@ -91,7 +96,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Inverse cotangent (arc cotangent) in radians.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">acot(a: number): number</div>
+    <div class="example">acot(a)</div>
   </div>
 </div>
 <div class="func-card" id="acotd" data-name="acotd">
@@ -99,7 +104,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Inverse cotangent in degrees (MATLAB <code>acotd</code>).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">acotd(x: number): number</div>
+    <div class="example">acotd(x)</div>
   </div>
 </div>
 <div class="func-card" id="acsc" data-name="acsc">
@@ -107,7 +112,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Inverse cosecant (arc cosecant) in radians.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">acsc(a: number): number | Complex</div>
+    <div class="example">acsc(a)</div>
   </div>
 </div>
 <div class="func-card" id="acscd" data-name="acscd">
@@ -115,7 +120,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Inverse cosecant in degrees (MATLAB <code>acscd</code>).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">acscd(x: number): number | Complex</div>
+    <div class="example">acscd(x)</div>
   </div>
 </div>
 <div class="func-card" id="asec" data-name="asec">
@@ -123,7 +128,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Inverse secant (arc secant) in radians.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">asec(a: number): number | Complex</div>
+    <div class="example">asec(a)</div>
   </div>
 </div>
 <div class="func-card" id="asecd" data-name="asecd">
@@ -131,7 +136,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Inverse secant in degrees (MATLAB <code>asecd</code>).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">asecd(x: number): number | Complex</div>
+    <div class="example">asecd(x)</div>
   </div>
 </div>
 <div class="func-card" id="asin" data-name="asin">
@@ -139,7 +144,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Inverse sine (arc sine) in radians.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">asin(a: number): number | Complex</div>
+    <div class="example">asin(a)</div>
   </div>
 </div>
 <div class="func-card" id="asind" data-name="asind">
@@ -147,7 +152,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Inverse sine in degrees (MATLAB <code>asind</code>).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">asind(x: number): number | Complex</div>
+    <div class="example">asind(x)</div>
   </div>
 </div>
 <div class="func-card" id="asinh" data-name="asinh">
@@ -155,7 +160,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Inverse hyperbolic sine in radians.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">asinh(a: number): number</div>
+    <div class="example">asinh(a)</div>
   </div>
 </div>
 <div class="func-card" id="atan" data-name="atan">
@@ -163,7 +168,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Inverse tangent (arc tangent) in radians.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">atan(a: number): number</div>
+    <div class="example">atan(a)</div>
   </div>
 </div>
 <div class="func-card" id="atan2" data-name="atan2">
@@ -171,7 +176,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Two-argument arc tangent <code>atan2(y, x)</code> in radians.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">atan2(args_0: BigNumber, args_1: BigNumber): BigNumber</div>
+    <div class="example">atan2(y, x)</div>
   </div>
 </div>
 <div class="func-card" id="atan2d" data-name="atan2d">
@@ -179,7 +184,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Four-quadrant inverse tangent in degrees (MATLAB <code>atan2d</code>).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">atan2d(y: number, x: number): number</div>
+    <div class="example">atan2d(y, x)</div>
   </div>
 </div>
 <div class="func-card" id="atan2xy" data-name="atan2xy">
@@ -187,7 +192,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Angle of the point <code>(x, y)</code> in <code>(-pi, pi]</code>, with the abscissa first.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">atan2xy(...args: unknown[]): unknown</div>
+    <div class="example">atan2xy(...args)</div>
   </div>
 </div>
 <div class="func-card" id="atand" data-name="atand">
@@ -195,7 +200,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Inverse tangent in degrees (MATLAB <code>atand</code>).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">atand(x: number): number</div>
+    <div class="example">atand(x)</div>
   </div>
 </div>
 <div class="func-card" id="atanh" data-name="atanh">
@@ -203,7 +208,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Inverse hyperbolic tangent in radians.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">atanh(a: number): number | Complex</div>
+    <div class="example">atanh(a)</div>
   </div>
   <div class="meta"><span><span class="k">Accel</span><span class="accel">WASM (≥16384)</span></span></div>
 </div>
@@ -212,7 +217,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Convert Cartesian to polar (<code>cart2pol(x, y)</code>) or cylindrical (<code>cart2pol(x, y, z)</code>) coordinates.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cart2pol(x: number, y: number): Polar2DCoordinates&lt;number&gt;</div>
+    <div class="example">cart2pol(x, y)</div>
   </div>
 </div>
 <div class="func-card" id="cart2sph" data-name="cart2sph">
@@ -220,7 +225,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Convert 3-D Cartesian <code>(x, y, z)</code> to spherical <code>{ azimuth, elevation, r }</code> coordinates.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cart2sph(x: number, y: number, z: number): SphericalCoordinates&lt;number&gt;</div>
+    <div class="example">cart2sph(x, y, z)</div>
   </div>
 </div>
 <div class="func-card" id="cos" data-name="cos">
@@ -228,7 +233,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Cosine of an angle in radians.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cos(a: number): number</div>
+    <div class="example">cos(x)</div>
   </div>
   <div class="meta"><span><span class="k">Accel</span><span class="accel">WASM (≥16384)</span></span></div>
 </div>
@@ -237,7 +242,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Cosine of an angle in degrees (MATLAB <code>cosd</code>).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cosd(x: number): number</div>
+    <div class="example">cosd(x)</div>
   </div>
 </div>
 <div class="func-card" id="cospi" data-name="cospi">
@@ -245,7 +250,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc"><code>cos(pi * x)</code> computed accurately near half-integers (MATLAB <code>cospi</code>).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cospi(x: number): number</div>
+    <div class="example">cospi(x)</div>
   </div>
 </div>
 <div class="func-card" id="cot" data-name="cot">
@@ -253,7 +258,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Cotangent of an angle in radians, <code>1 / tan(x)</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cot(a: number): number</div>
+    <div class="example">cot(a)</div>
   </div>
 </div>
 <div class="func-card" id="cotd" data-name="cotd">
@@ -261,7 +266,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Cotangent of an angle in degrees (MATLAB <code>cotd</code>).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cotd(x: number): number</div>
+    <div class="example">cotd(x)</div>
   </div>
 </div>
 <div class="func-card" id="csc" data-name="csc">
@@ -269,7 +274,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Cosecant of an angle in radians, <code>1 / sin(x)</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">csc(a: number): number</div>
+    <div class="example">csc(a)</div>
   </div>
 </div>
 <div class="func-card" id="cscd" data-name="cscd">
@@ -277,7 +282,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Cosecant of an angle in degrees (MATLAB <code>cscd</code>).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cscd(x: number): number</div>
+    <div class="example">cscd(x)</div>
   </div>
 </div>
 <div class="func-card" id="dmsList" data-name="dmslist">
@@ -285,7 +290,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Convert decimal degrees to a <code>[degrees, minutes, seconds]</code> triple.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">dmsList(angle: number | string): DMSTriple</div>
+    <div class="example">dmsList(angle)</div>
   </div>
 </div>
 <div class="func-card" id="fromDMS" data-name="fromdms">
@@ -293,7 +298,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Convert a degrees-minutes-seconds representation to decimal degrees.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">fromDMS(dms: DMSInput): number</div>
+    <div class="example">fromDMS(dms)</div>
   </div>
 </div>
 <div class="func-card" id="gudermannian" data-name="gudermannian">
@@ -301,7 +306,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Gudermannian function <code>gd(x) = atan(sinh(x))</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">gudermannian(x: number): number</div>
+    <div class="example">gudermannian(x)</div>
   </div>
 </div>
 <div class="func-card" id="haversineFn" data-name="haversinefn">
@@ -309,7 +314,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Trigonometric haversine <code>hav(z) = sin(z / 2)^2</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">haversineFn(x: number): number</div>
+    <div class="example">haversineFn(x)</div>
   </div>
 </div>
 <div class="func-card" id="hypot" data-name="hypot">
@@ -317,7 +322,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Hypotenuse <code>sqrt(a^2 + b^2)</code> without intermediate overflow.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">hypot(args_0: BigNumber): BigNumber</div>
+    <div class="example">hypot(x)</div>
   </div>
 </div>
 <div class="func-card" id="inverseGudermannian" data-name="inversegudermannian">
@@ -325,7 +330,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Inverse Gudermannian function <code>gd^-1(x) = asinh(tan(x))</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">inverseGudermannian(x: number): number</div>
+    <div class="example">inverseGudermannian(x)</div>
   </div>
 </div>
 <div class="func-card" id="inverseHaversine" data-name="inversehaversine">
@@ -333,7 +338,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Inverse trigonometric haversine <code>hav^-1(y) = 2 * asin(sqrt(y))</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">inverseHaversine(x: number): number</div>
+    <div class="example">inverseHaversine(x)</div>
   </div>
 </div>
 <div class="func-card" id="pol2cart" data-name="pol2cart">
@@ -341,7 +346,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Convert polar (<code>pol2cart(theta, rho)</code>) or cylindrical (<code>pol2cart(theta, rho, z)</code>) coordinates to Cartesian.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pol2cart(theta: number, rho: number): Cartesian2DCoordinates&lt;number&gt;</div>
+    <div class="example">pol2cart(theta, rho)</div>
   </div>
 </div>
 <div class="func-card" id="sec" data-name="sec">
@@ -349,7 +354,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Secant of an angle in radians, <code>1 / cos(x)</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sec(a: number): number</div>
+    <div class="example">sec(a)</div>
   </div>
   <div class="meta"><span><span class="k">Accel</span><span class="accel">WASM ([16384, 1048576))</span></span></div>
 </div>
@@ -358,7 +363,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Secant of an angle in degrees (MATLAB <code>secd</code>).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">secd(x: number): number</div>
+    <div class="example">secd(x)</div>
   </div>
 </div>
 <div class="func-card" id="sin" data-name="sin">
@@ -366,7 +371,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Sine of an angle in radians.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sin(a: number): number</div>
+    <div class="example">sin(x)</div>
   </div>
   <div class="meta"><span><span class="k">Accel</span><span class="accel">WASM ([16384, 65536))</span></span></div>
 </div>
@@ -375,7 +380,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Unnormalized cardinal sine <code>sin(x) / x</code> with <code>sincUnnormalized(0) = 1</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sincUnnormalized(x: Complex): Complex</div>
+    <div class="example">sincUnnormalized(x)</div>
   </div>
 </div>
 <div class="func-card" id="sind" data-name="sind">
@@ -383,7 +388,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Sine of an angle in degrees (MATLAB <code>sind</code>).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sind(x: number): number</div>
+    <div class="example">sind(x)</div>
   </div>
 </div>
 <div class="func-card" id="sinpi" data-name="sinpi">
@@ -391,7 +396,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc"><code>sin(pi * x)</code> computed accurately near integers (MATLAB <code>sinpi</code>).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sinpi(x: number): number</div>
+    <div class="example">sinpi(x)</div>
   </div>
 </div>
 <div class="func-card" id="sph2cart" data-name="sph2cart">
@@ -399,7 +404,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Convert 3-D spherical <code>(azimuth, elevation, r)</code> to Cartesian <code>{ x, y, z }</code> coordinates.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sph2cart(azimuth: number, elevation: number, r: number): Cartesian3DCoordinates&lt;number&gt;</div>
+    <div class="example">sph2cart(azimuth, elevation, r)</div>
   </div>
 </div>
 <div class="func-card" id="tan" data-name="tan">
@@ -407,7 +412,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Tangent of an angle in radians.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">tan(a: number): number</div>
+    <div class="example">tan(x)</div>
   </div>
 </div>
 <div class="func-card" id="tand" data-name="tand">
@@ -415,7 +420,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Tangent of an angle in degrees (MATLAB <code>tand</code>).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">tand(x: number): number</div>
+    <div class="example">tand(x)</div>
   </div>
 </div>
 <div class="func-card" id="toDegrees" data-name="todegrees">
@@ -423,7 +428,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Convert radians to degrees.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">toDegrees(x: number): number</div>
+    <div class="example">toDegrees(x)</div>
   </div>
 </div>
 <div class="func-card" id="toRadians" data-name="toradians">
@@ -431,7 +436,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Convert degrees to radians.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">toRadians(x: number): number</div>
+    <div class="example">toRadians(x)</div>
   </div>
 </div>
 
@@ -441,9 +446,18 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
 </div>
 <script>
 function filterFuncs(value) {
-  const q = value.toLowerCase();
-  document.querySelectorAll('.func-card').forEach(card => {
-    card.style.display = (!q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q)) ? '' : 'none';
+  const q = value.trim().toLowerCase();
+  const cards = Array.from(document.querySelectorAll('.func-card'));
+  const matches = card => card.dataset.name.split(' ').includes(q);
+  const exact = q && cards.some(matches);
+  cards.forEach(card => {
+    const visible = exact ? matches(card) : !q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q);
+    card.style.display = visible ? '' : 'none';
+  });
+  document.querySelectorAll('.cat-heading').forEach(heading => {
+    let next = heading.nextElementSibling;
+    while (next?.classList.contains('func-card') && next.style.display === 'none') next = next.nextElementSibling;
+    heading.hidden = !next?.classList.contains('func-card');
   });
 }
 </script>

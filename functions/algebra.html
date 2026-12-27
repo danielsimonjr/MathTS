@@ -35,9 +35,14 @@ h1 span { color: var(--accent); }
 .cat-desc { color: var(--text2); margin-top: 0.5rem; }
 .cat-count { color: var(--text2); font-size: 0.75rem; font-weight: 400; }
 .func-card { background: var(--bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 1.25rem; margin-bottom: 1rem; }
-.func-card:target { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.func-card:target, .func-card:has(.alternate:target) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .func-name { font-size: 1.15rem; font-weight: 700; color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
 .func-name a { color: inherit; }
+.alternate { color: var(--text2); font-weight: normal; font-size: .9rem; }
+.alternate code { color: var(--purple); }
+.search-box { width: 100%; padding: .65rem .85rem; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: .5rem; font-size: 1rem; }
+.container { overflow-wrap: anywhere; }
+@media (max-width: 540px) { .container { padding: 1rem; } h1 { font-size: 1.4rem; } }
 .func-desc { margin: 0.5rem 0; color: var(--text); }
 .func-section { margin-top: 0.75rem; }
 .func-section-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text2); letter-spacing: 0.05em; margin-bottom: 0.25rem; }
@@ -67,7 +72,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute the largest abelian quotient of a finitely presented group.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">abelianization(group: GroupPresentation): AbelianInvariants</div>
+    <div class="example">abelianization(group)</div>
   </div>
 </div>
 <div class="func-card" id="addLaurent" data-name="addlaurent">
@@ -75,7 +80,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Add two Laurent polynomials.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">addLaurent(a: LaurentPolynomial, b: LaurentPolynomial): LaurentPolynomial</div>
+    <div class="example">addLaurent(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="characterTable" data-name="charactertable">
@@ -83,7 +88,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute the ordinary irreducible characters of a small finite group.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">characterTable(table: Table): ExactCharacterTable</div>
+    <div class="example">characterTable(table)</div>
   </div>
 </div>
 <div class="func-card" id="CyclotomicNumber" data-name="cyclotomicnumber">
@@ -99,7 +104,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Find a Laurent polynomial quotient with zero remainder.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">divideLaurentExact(a: LaurentPolynomial, b: LaurentPolynomial, ring?: 'Z' | 'Q'): LaurentPolynomial</div>
+    <div class="example">divideLaurentExact(a, b, ring?)</div>
   </div>
 </div>
 <div class="func-card" id="evaluateLaurent" data-name="evaluatelaurent">
@@ -107,7 +112,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Substitute exact values in variable order.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">evaluateLaurent(a: LaurentPolynomial, values: readonly (bigint | Fraction)[]): Fraction</div>
+    <div class="example">evaluateLaurent(a, values)</div>
   </div>
 </div>
 <div class="func-card" id="finitePoset" data-name="finiteposet">
@@ -115,7 +120,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build a finite partial order from strict comparisons.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">finitePoset(size: number, relations: readonly (readonly [number, number])[]): FinitePoset</div>
+    <div class="example">finitePoset(size, relations)</div>
   </div>
 </div>
 <div class="func-card" id="formatLaurent" data-name="formatlaurent">
@@ -123,7 +128,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Print a Laurent polynomial in descending lexicographic order.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">formatLaurent(a: LaurentPolynomial): string</div>
+    <div class="example">formatLaurent(a)</div>
   </div>
 </div>
 <div class="func-card" id="freeReduce" data-name="freereduce">
@@ -131,7 +136,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Cancel adjacent inverse letters in a group word.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">freeReduce(word: GroupWord): number[]</div>
+    <div class="example">freeReduce(word)</div>
   </div>
 </div>
 <div class="func-card" id="hecke" data-name="hecke">
@@ -139,7 +144,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Evaluate a signed Hecke word in the permutation basis.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">hecke(strands: number, word?: readonly number[]): HeckeElement</div>
+    <div class="example">hecke(strands, word?)</div>
   </div>
 </div>
 <div class="func-card" id="heckeBasis" data-name="heckebasis">
@@ -147,7 +152,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">List the permutation basis of the type A Hecke algebra.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">heckeBasis(strands: number): number[][]</div>
+    <div class="example">heckeBasis(strands)</div>
   </div>
 </div>
 <div class="func-card" id="hookLengths" data-name="hooklengths">
@@ -155,7 +160,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute the hook length at every cell of a Young diagram.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">hookLengths(shape: readonly number[]): number[][]</div>
+    <div class="example">hookLengths(shape)</div>
   </div>
 </div>
 <div class="func-card" id="integerModuleMap" data-name="integermodulemap">
@@ -163,7 +168,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Find kernel and image bases and the cokernel of a homomorphism of free abelian groups.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">integerModuleMap(matrix: readonly (readonly (bigint | number)[])[], sourceRank?: number): IntegerModuleMap</div>
+    <div class="example">integerModuleMap(matrix, sourceRank?)</div>
   </div>
 </div>
 <div class="func-card" id="inverseRsk" data-name="inversersk">
@@ -171,7 +176,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Recover a sorted biword from insertion and recording tableaux.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">inverseRsk(insertion: YoungTableau, recording: YoungTableau): { top: number[]; bottom: number[]; }</div>
+    <div class="example">inverseRsk(insertion, recording)</div>
   </div>
 </div>
 <div class="func-card" id="jonesWenzl" data-name="joneswenzl">
@@ -179,7 +184,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Construct a Jones–Wenzl projector over the rational functions in q.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">jonesWenzl(strands: number): TemperleyLiebElement</div>
+    <div class="example">jonesWenzl(strands)</div>
   </div>
 </div>
 <div class="func-card" id="kostkaNumber" data-name="kostkanumber">
@@ -187,7 +192,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Count semistandard tableaux with prescribed letter multiplicities.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">kostkaNumber(shape: readonly number[], weight: readonly number[]): bigint</div>
+    <div class="example">kostkaNumber(shape, weight)</div>
   </div>
 </div>
 <div class="func-card" id="laurent" data-name="laurent">
@@ -195,7 +200,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Construct a Laurent polynomial from exponent vectors and exact coefficients.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">laurent(variables: readonly string[], terms: Iterable&lt;LaurentTerm&gt;): LaurentPolynomial</div>
+    <div class="example">laurent(variables, terms)</div>
   </div>
 </div>
 <div class="func-card" id="littlewoodRichardson" data-name="littlewoodrichardson">
@@ -203,7 +208,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute a Littlewood–Richardson coefficient in a product of two Schur functions.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">littlewoodRichardson(left: readonly number[], right: readonly number[], outer: readonly number[]): bigint</div>
+    <div class="example">littlewoodRichardson(left, right, outer)</div>
   </div>
 </div>
 <div class="func-card" id="lowIndexSubgroups" data-name="lowindexsubgroups">
@@ -211,7 +216,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">List the subgroups up to a given index using transitive actions with a distinguished point.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">lowIndexSubgroups(group: GroupPresentation, maxIndex: number): LowIndexSubgroup[]</div>
+    <div class="example">lowIndexSubgroups(group, maxIndex)</div>
   </div>
 </div>
 <div class="func-card" id="multiplyHecke" data-name="multiplyhecke">
@@ -219,7 +224,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Multiply two expansions in the standard Hecke basis.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">multiplyHecke(a: HeckeElement, b: HeckeElement): HeckeElement</div>
+    <div class="example">multiplyHecke(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="multiplyLaurent" data-name="multiplylaurent">
@@ -227,7 +232,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Multiply two Laurent polynomials.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">multiplyLaurent(a: LaurentPolynomial, b: LaurentPolynomial): LaurentPolynomial</div>
+    <div class="example">multiplyLaurent(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="multiplyTemperleyLieb" data-name="multiplytemperleylieb">
@@ -235,7 +240,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Stack the first Temperley–Lieb expansion above the second.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">multiplyTemperleyLieb(a: TemperleyLiebElement, b: TemperleyLiebElement): TemperleyLiebElement</div>
+    <div class="example">multiplyTemperleyLieb(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="ocneanuTrace" data-name="ocneanutrace">
@@ -243,7 +248,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute the normalized Ocneanu trace of a Hecke element.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">ocneanuTrace(element: HeckeElement): Poly</div>
+    <div class="example">ocneanuTrace(element)</div>
   </div>
 </div>
 <div class="func-card" id="presentedWordIdentity" data-name="presentedwordidentity">
@@ -251,7 +256,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Determine whether a word represents the identity when a decision is available.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">presentedWordIdentity(group: GroupPresentation, word: GroupWord, limit?: number): boolean | 'unknown'</div>
+    <div class="example">presentedWordIdentity(group, word, limit?)</div>
   </div>
 </div>
 <div class="func-card" id="quantumBinomial" data-name="quantumbinomial">
@@ -259,7 +264,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute the symmetric quantum binomial coefficient.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">quantumBinomial(n: number, k: number): LaurentPolynomial</div>
+    <div class="example">quantumBinomial(n, k)</div>
   </div>
 </div>
 <div class="func-card" id="quantumFactorial" data-name="quantumfactorial">
@@ -267,7 +272,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Multiply the symmetric quantum integers from 1 through n.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">quantumFactorial(n: number): LaurentPolynomial</div>
+    <div class="example">quantumFactorial(n)</div>
   </div>
 </div>
 <div class="func-card" id="quantumInteger" data-name="quantuminteger">
@@ -275,7 +280,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute the symmetric quantum integer in q.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">quantumInteger(n: number): LaurentPolynomial</div>
+    <div class="example">quantumInteger(n)</div>
   </div>
 </div>
 <div class="func-card" id="rsk" data-name="rsk">
@@ -283,7 +288,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Apply Robinson–Schensted–Knuth row insertion to a word or sorted biword.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">rsk(first: readonly number[], second?: readonly number[]): { insertion: number[][]; recording: number[][]; }</div>
+    <div class="example">rsk(first, second?)</div>
   </div>
 </div>
 <div class="func-card" id="schurPolynomial" data-name="schurpolynomial">
@@ -291,7 +296,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Expand a Schur polynomial in a specified list of variables.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">schurPolynomial(shape: readonly number[], variables: readonly string[]): LaurentPolynomial</div>
+    <div class="example">schurPolynomial(shape, variables)</div>
   </div>
 </div>
 <div class="func-card" id="semistandardTableaux" data-name="semistandardtableaux">
@@ -299,7 +304,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Enumerate semistandard Young tableaux with a bounded alphabet.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">semistandardTableaux(shape: readonly number[], alphabet: number): number[][][]</div>
+    <div class="example">semistandardTableaux(shape, alphabet)</div>
   </div>
 </div>
 <div class="func-card" id="standardTableauCount" data-name="standardtableaucount">
@@ -307,7 +312,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Count standard Young tableaux exactly without listing the fillings.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">standardTableauCount(shape: readonly number[]): bigint</div>
+    <div class="example">standardTableauCount(shape)</div>
   </div>
 </div>
 <div class="func-card" id="standardTableaux" data-name="standardtableaux">
@@ -315,7 +320,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">List the standard Young tableaux of a given shape.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">standardTableaux(shape: readonly number[]): number[][][]</div>
+    <div class="example">standardTableaux(shape)</div>
   </div>
 </div>
 <div class="func-card" id="subtractLaurent" data-name="subtractlaurent">
@@ -323,7 +328,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Subtract one Laurent polynomial from another.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">subtractLaurent(a: LaurentPolynomial, b: LaurentPolynomial): LaurentPolynomial</div>
+    <div class="example">subtractLaurent(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="temperleyLieb" data-name="temperleylieb">
@@ -331,7 +336,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Evaluate a product of adjacent cup-cap generators.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">temperleyLieb(strands: number, word?: readonly number[]): TemperleyLiebElement</div>
+    <div class="example">temperleyLieb(strands, word?)</div>
   </div>
 </div>
 <div class="func-card" id="temperleyLiebBasis" data-name="temperleyliebbasis">
@@ -339,7 +344,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Enumerate the noncrossing pairings on a rectangle.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">temperleyLiebBasis(strands: number): number[][]</div>
+    <div class="example">temperleyLiebBasis(strands)</div>
   </div>
 </div>
 <div class="func-card" id="toddCoxeter" data-name="toddcoxeter">
@@ -347,7 +352,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Enumerate the right cosets of a subgroup given by generating words.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">toddCoxeter(group: GroupPresentation, subgroup?: readonly GroupWord[], limit?: number): CosetAction</div>
+    <div class="example">toddCoxeter(group, subgroup?, limit?)</div>
   </div>
 </div>
 
@@ -357,9 +362,18 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
 </div>
 <script>
 function filterFuncs(value) {
-  const q = value.toLowerCase();
-  document.querySelectorAll('.func-card').forEach(card => {
-    card.style.display = (!q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q)) ? '' : 'none';
+  const q = value.trim().toLowerCase();
+  const cards = Array.from(document.querySelectorAll('.func-card'));
+  const matches = card => card.dataset.name.split(' ').includes(q);
+  const exact = q && cards.some(matches);
+  cards.forEach(card => {
+    const visible = exact ? matches(card) : !q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q);
+    card.style.display = visible ? '' : 'none';
+  });
+  document.querySelectorAll('.cat-heading').forEach(heading => {
+    let next = heading.nextElementSibling;
+    while (next?.classList.contains('func-card') && next.style.display === 'none') next = next.nextElementSibling;
+    heading.hidden = !next?.classList.contains('func-card');
   });
 }
 </script>

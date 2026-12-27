@@ -35,9 +35,14 @@ h1 span { color: var(--accent); }
 .cat-desc { color: var(--text2); margin-top: 0.5rem; }
 .cat-count { color: var(--text2); font-size: 0.75rem; font-weight: 400; }
 .func-card { background: var(--bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 1.25rem; margin-bottom: 1rem; }
-.func-card:target { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.func-card:target, .func-card:has(.alternate:target) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .func-name { font-size: 1.15rem; font-weight: 700; color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
 .func-name a { color: inherit; }
+.alternate { color: var(--text2); font-weight: normal; font-size: .9rem; }
+.alternate code { color: var(--purple); }
+.search-box { width: 100%; padding: .65rem .85rem; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: .5rem; font-size: 1rem; }
+.container { overflow-wrap: anywhere; }
+@media (max-width: 540px) { .container { padding: 1rem; } h1 { font-size: 1.4rem; } }
 .func-desc { margin: 0.5rem 0; color: var(--text); }
 .func-section { margin-top: 0.75rem; }
 .func-section-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text2); letter-spacing: 0.05em; margin-bottom: 0.25rem; }
@@ -67,7 +72,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Run a workbook from its <code>.mtsw</code> source in a worker thread with a hard wall-clock timeout.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function runWorkbookWithTimeout(</div>
+    <div class="example">runWorkbookWithTimeout(source, options)</div>
   </div>
 </div>
 <div class="func-card" id="WorkbookTimeoutError" data-name="workbooktimeouterror">
@@ -84,7 +89,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Add a cell to a workbook and return a new workbook.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">addCell(wb: Workbook, spec: { id: string; type: CellType; content?: string; dependsOn?: string[]; }, position?: CellPosition): Workbook</div>
+    <div class="example">addCell(wb, spec, position?)</div>
   </div>
 </div>
 <div class="func-card" id="buildDependencyGraph" data-name="builddependencygraph">
@@ -92,7 +97,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build the dependency graph of a cell list.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">buildDependencyGraph(cells: Cell[]): DependencyGraph</div>
+    <div class="example">buildDependencyGraph(cells)</div>
   </div>
 </div>
 <div class="func-card" id="detectCellType" data-name="detectcelltype">
@@ -100,7 +105,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Detect the type of a cell from its YAML mapping and return the type key.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">detectCellType(cell: Record&lt;string, unknown&gt;): CellType</div>
+    <div class="example">detectCellType(cell)</div>
   </div>
 </div>
 <div class="func-card" id="detectCycles" data-name="detectcycles">
@@ -108,7 +113,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Detect the circular dependencies of a dependency graph.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">detectCycles(graph: DependencyGraph): string[][]</div>
+    <div class="example">detectCycles(graph)</div>
   </div>
 </div>
 <div class="func-card" id="editCell" data-name="editcell">
@@ -116,7 +121,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Change the content, type or dependencies of a cell and return a new workbook.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">editCell(wb: Workbook, id: string, changes: { content?: string; type?: CellType; dependsOn?: string[]; }): Workbook</div>
+    <div class="example">editCell(wb, id, changes)</div>
   </div>
 </div>
 <div class="func-card" id="getAncestors" data-name="getancestors">
@@ -124,7 +129,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Return the ancestor closure of a cell: the cell and everything it depends on.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">getAncestors(graph: DependencyGraph, id: string): string[]</div>
+    <div class="example">getAncestors(graph, id)</div>
   </div>
 </div>
 <div class="func-card" id="getDependents" data-name="getdependents">
@@ -132,7 +137,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Return every cell that transitively depends on a cell.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">getDependents(graph: DependencyGraph, cellId: string): string[]</div>
+    <div class="example">getDependents(graph, id)</div>
   </div>
 </div>
 <div class="func-card" id="moveCell" data-name="movecell">
@@ -140,7 +145,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Move a cell to a new position and return a new workbook.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">moveCell(wb: Workbook, id: string, position: CellPosition): Workbook</div>
+    <div class="example">moveCell(wb, id, position)</div>
   </div>
 </div>
 <div class="func-card" id="parseWorkbook" data-name="parseworkbook">
@@ -148,7 +153,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Parse a workbook from <code>.mtsw</code> YAML source and return a parse result.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">parseWorkbook(content: string): ParseResult</div>
+    <div class="example">parseWorkbook(content)</div>
   </div>
 </div>
 <div class="func-card" id="removeCell" data-name="removecell">
@@ -156,7 +161,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Remove a cell from a workbook and return the new workbook.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">removeCell(wb: Workbook, id: string, options?: { force?: boolean; }): RemoveResult</div>
+    <div class="example">removeCell(wb, id, options?)</div>
   </div>
 </div>
 <div class="func-card" id="renameCell" data-name="renamecell">
@@ -164,7 +169,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Rename a cell and return a new workbook.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">renameCell(wb: Workbook, oldId: string, newId: string): Workbook</div>
+    <div class="example">renameCell(wb, oldId, newId)</div>
   </div>
 </div>
 <div class="func-card" id="SCHEMA_VERSION" data-name="schema_version">
@@ -180,7 +185,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Serialize a workbook to YAML that round-trips through <code>parseWorkbook</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">serializeWorkbook(workbook: Workbook): string</div>
+    <div class="example">serializeWorkbook(workbook)</div>
   </div>
 </div>
 <div class="func-card" id="setMetadata" data-name="setmetadata">
@@ -188,7 +193,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Set workbook-level metadata fields and return a new workbook.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">setMetadata(wb: Workbook, changes: { title?: string; author?: string; description?: string; tags?: string[]; }): Workbook</div>
+    <div class="example">setMetadata(wb, changes)</div>
   </div>
 </div>
 <div class="func-card" id="stripOutputs" data-name="stripoutputs">
@@ -196,7 +201,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Strip the cached outputs and errors from a workbook and return a new workbook.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">stripOutputs(workbook: Workbook): Workbook</div>
+    <div class="example">stripOutputs(workbook)</div>
   </div>
 </div>
 <div class="func-card" id="toDOT" data-name="todot">
@@ -204,7 +209,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Render a dependency graph as a Graphviz DOT source.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">toDOT(graph: DependencyGraph): string</div>
+    <div class="example">toDOT(graph)</div>
   </div>
 </div>
 <div class="func-card" id="toMermaid" data-name="tomermaid">
@@ -212,7 +217,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Render a dependency graph as a Mermaid <code>graph TD</code> source.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">toMermaid(graph: DependencyGraph): string</div>
+    <div class="example">toMermaid(graph)</div>
   </div>
 </div>
 <div class="func-card" id="topologicalSort" data-name="topologicalsort">
@@ -237,7 +242,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Create a <code>WorkbookExecutor</code> for a workbook.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">createExecutor(workbook: Workbook): WorkbookExecutor</div>
+    <div class="example">createExecutor(workbook)</div>
   </div>
 </div>
 <div class="func-card" id="handleRequest" data-name="handlerequest">
@@ -245,7 +250,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Route one JSON-RPC 2.0 request to a workbook session.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function handleRequest(session: Session, request: JsonRpcRequest): Promise&lt;HandleResult&gt;;</div>
+    <div class="example">handleRequest(session, request)</div>
   </div>
 </div>
 <div class="func-card" id="Session" data-name="session">
@@ -270,7 +275,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Convert a cell result to text for the terminal.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">formatResult(value: unknown): string</div>
+    <div class="example">formatResult(value)</div>
   </div>
 </div>
 <div class="func-card" id="mathMLToSVG" data-name="mathmltosvg">
@@ -278,7 +283,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Wrap a MathML fragment in an SVG document.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">mathMLToSVG(mathml: string, options?: MathSvgOptions): string</div>
+    <div class="example">mathMLToSVG(mathml, options?)</div>
   </div>
 </div>
 <div class="func-card" id="toTeX" data-name="totex">
@@ -286,7 +291,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Render a render document to a self-contained LaTeX document.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">toTeX(doc: RenderDoc, options?: ToTexOptions): string</div>
+    <div class="example">toTeX(doc, options?)</div>
   </div>
 </div>
 
@@ -296,9 +301,18 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
 </div>
 <script>
 function filterFuncs(value) {
-  const q = value.toLowerCase();
-  document.querySelectorAll('.func-card').forEach(card => {
-    card.style.display = (!q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q)) ? '' : 'none';
+  const q = value.trim().toLowerCase();
+  const cards = Array.from(document.querySelectorAll('.func-card'));
+  const matches = card => card.dataset.name.split(' ').includes(q);
+  const exact = q && cards.some(matches);
+  cards.forEach(card => {
+    const visible = exact ? matches(card) : !q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q);
+    card.style.display = visible ? '' : 'none';
+  });
+  document.querySelectorAll('.cat-heading').forEach(heading => {
+    let next = heading.nextElementSibling;
+    while (next?.classList.contains('func-card') && next.style.display === 'none') next = next.nextElementSibling;
+    heading.hidden = !next?.classList.contains('func-card');
   });
 }
 </script>

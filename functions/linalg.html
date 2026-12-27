@@ -35,9 +35,14 @@ h1 span { color: var(--accent); }
 .cat-desc { color: var(--text2); margin-top: 0.5rem; }
 .cat-count { color: var(--text2); font-size: 0.75rem; font-weight: 400; }
 .func-card { background: var(--bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 1.25rem; margin-bottom: 1rem; }
-.func-card:target { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.func-card:target, .func-card:has(.alternate:target) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .func-name { font-size: 1.15rem; font-weight: 700; color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
 .func-name a { color: inherit; }
+.alternate { color: var(--text2); font-weight: normal; font-size: .9rem; }
+.alternate code { color: var(--purple); }
+.search-box { width: 100%; padding: .65rem .85rem; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: .5rem; font-size: 1rem; }
+.container { overflow-wrap: anywhere; }
+@media (max-width: 540px) { .container { padding: 1rem; } h1 { font-size: 1.4rem; } }
 .func-desc { margin: 0.5rem 0; color: var(--text); }
 .func-section { margin-top: 0.75rem; }
 .func-section-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text2); letter-spacing: 0.05em; margin-bottom: 0.25rem; }
@@ -67,11 +72,11 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Estimate the 1-norm condition number of a square matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">condest(input: DenseMatrix | SparseMatrix, p?: number): number</div>
+    <div class="example">condest(input, p?)</div>
   </div>
 </div>
 <div class="func-card" id="DenseMatrix" data-name="densematrix">
-  <div class="func-name"><a href="../reference/exports/linalg/DenseMatrix.html">DenseMatrix</a></div>
+  <div class="func-name"><a href="../reference/exports/matrix/DenseMatrix.html">DenseMatrix</a></div>
   <div class="func-desc">Stores the entries of a rectangular matrix in a dense representation, including zeros.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
@@ -83,7 +88,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Extract the diagonal of a matrix, or of each matrix in a stack (NumPy <code>linalg.diagonal</code>).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">diagonal(...args: unknown[]): unknown</div>
+    <div class="example">diagonal(...args)</div>
   </div>
 </div>
 <div class="func-card" id="eigvalsWasm" data-name="eigvalswasm">
@@ -91,7 +96,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Eigenvalues-only eigendecomposition (async wrapper over the JS kernel).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function eigvalsWasm(</div>
+    <div class="example">eigvalsWasm(matrix, options?)</div>
   </div>
 </div>
 <div class="func-card" id="eigWasm" data-name="eigwasm">
@@ -99,7 +104,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Full eigendecomposition, async wrapper (WASM path retired).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function eigWasm(matrix: DecompositionMatrixInput, options?: EigOptions): Promise&lt;EigResult&gt;;</div>
+    <div class="example">eigWasm(matrix, options?)</div>
   </div>
 </div>
 <div class="func-card" id="lq" data-name="lq">
@@ -107,7 +112,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">LQ decomposition: <code>A = L · Q</code> with lower-triangular <code>L</code> and orthonormal-row <code>Q</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">lq(A: DecompositionMatrixInput): LQResult</div>
+    <div class="example">lq(A)</div>
   </div>
 </div>
 <div class="func-card" id="luSolve" data-name="lusolve">
@@ -115,11 +120,11 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Solve <code>A x = b</code> from the LU factors of <code>lu</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">luSolve(fac: LUResult, b: ArrayLike&lt;number&gt;): number[]</div>
+    <div class="example">luSolve(fac, b)</div>
   </div>
 </div>
 <div class="func-card" id="matrixPinv" data-name="matrixpinv">
-  <div class="func-name"><a href="../reference/exports/linalg/matrixPinv.html">matrixPinv</a></div>
+  <div class="func-name"><a href="../reference/exports/matrix/matrixPinv.html">matrixPinv</a></div>
   <div class="func-desc">Computes the Moore–Penrose pseudoinverse of a matrix using singular value decomposition.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
@@ -131,7 +136,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Real (default) or complex Schur decomposition <code>A = Q · T · Qᵀ</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrixSchur(A: DecompositionMatrixInput, opts?: 'real' | (SchurOptions &amp; { output?: 'real'; })): SchurResult</div>
+    <div class="example">matrixSchur(A, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="powerIteration" data-name="poweriteration">
@@ -139,7 +144,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Dominant eigenvalue and eigenvector of a square matrix by power iteration.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">powerIteration(matrix: DecompositionMatrixInput, options?: { maxIterations?: number; tolerance?: number; }): { value: number; vector: number[]; }</div>
+    <div class="example">powerIteration(matrix, options?)</div>
   </div>
 </div>
 <div class="func-card" id="ql" data-name="ql">
@@ -147,7 +152,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">QL decomposition: <code>A = Q · L</code> with orthonormal-column <code>Q</code> and lower-triangular <code>L</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">ql(A: DecompositionMatrixInput): QLResult</div>
+    <div class="example">ql(A)</div>
   </div>
 </div>
 <div class="func-card" id="qrPivoted" data-name="qrpivoted">
@@ -155,7 +160,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Rank-revealing QR with Businger-Golub column pivoting: <code>A[:, P] = Q · R</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">qrPivoted(A: DecompositionMatrixInput, opts?: QRPivotedOptions): QRPivotedResult</div>
+    <div class="example">qrPivoted(A, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="rq" data-name="rq">
@@ -163,11 +168,11 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">RQ decomposition: <code>A = R · Q</code> with upper-triangular <code>R</code> and orthonormal-row <code>Q</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">rq(A: DecompositionMatrixInput): RQResult</div>
+    <div class="example">rq(A)</div>
   </div>
 </div>
 <div class="func-card" id="SparseMatrix" data-name="sparsematrix">
-  <div class="func-name"><a href="../reference/exports/linalg/SparseMatrix.html">SparseMatrix</a></div>
+  <div class="func-name"><a href="../reference/exports/matrix/SparseMatrix.html">SparseMatrix</a></div>
   <div class="func-desc">Represents a matrix using its stored entries and their indices, so implicit zeros need no separate values.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
@@ -179,7 +184,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Spectral radius (|largest eigenvalue|) as a Promise wrapper over power iteration.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function spectralRadiusWasm(</div>
+    <div class="example">spectralRadiusWasm(matrix, options?)</div>
   </div>
 </div>
 <div class="func-card" id="svdWasm" data-name="svdwasm">
@@ -187,11 +192,11 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Thin (economy) SVD as a Promise wrapper over the JS kernel.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function svdWasm(matrix: DecompositionMatrixInput, options?: SVDOptions): Promise&lt;SVDResult&gt;;</div>
+    <div class="example">svdWasm(matrix, options?)</div>
   </div>
 </div>
 <div class="func-card" id="transposeNestedArray" data-name="transposenestedarray">
-  <div class="func-name"><a href="../reference/exports/linalg/transposeNestedArray.html">transposeNestedArray</a></div>
+  <div class="func-name"><a href="../reference/exports/matrix/transposeNestedArray.html">transposeNestedArray</a></div>
   <div class="func-desc">Transposes a nested array of numbers by turning input rows into output columns.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
@@ -204,7 +209,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Cholesky decomposition of a symmetric positive-definite matrix into <code>L <em> Lᵀ</code> or <code>Uᵀ </em> U</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cholesky(input: DecompositionMatrixInput, options?: 'lower' | { lower?: true; upper?: false; checkFinite?: boolean; }): CholeskyResult</div>
+    <div class="example">cholesky(input, options?)</div>
   </div>
 </div>
 <h2 class="cat-heading" id="cat-cas">cas <span class="cat-count">4</span></h2>
@@ -213,7 +218,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">MATLAB-style Cholesky factor of a symmetric positive-definite matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">chol(A: DenseMatrix, triangle?: CholeskyTriangle): DenseMatrix</div>
+    <div class="example">chol(A, triangle?)</div>
   </div>
 </div>
 <div class="func-card" id="eig" data-name="eig">
@@ -221,7 +226,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Eigendecomposition of a square matrix: values, vectors and their imaginary parts.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">eig(matrix: DecompositionMatrixInput, options?: EigOptions): EigResult</div>
+    <div class="example">eig(matrix, options?)</div>
   </div>
 </div>
 <div class="func-card" id="lu" data-name="lu">
@@ -229,7 +234,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">The LU factorization (unified name).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">lu(A: readonly (readonly number[])[] | DenseMatrix): ReturnType&lt;typeof matrixLu&gt;</div>
+    <div class="example">lu(A)</div>
   </div>
 </div>
 <div class="func-card" id="mpower" data-name="mpower">
@@ -237,7 +242,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Matrix power <code>A^p</code> for a scalar, a <code>DenseMatrix</code>, or any accepted matrix input.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">mpower(A: number, p: number): number</div>
+    <div class="example">mpower(A, p)</div>
   </div>
 </div>
 <h2 class="cat-heading" id="cat-factories">factories <span class="cat-count">1</span></h2>
@@ -246,7 +251,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">QR decomposition of a matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">qr(DenseMatrix)</div>
+    <div class="example">qr(x)</div>
   </div>
 </div>
 <h2 class="cat-heading" id="cat-matrix-functions">matrix-functions <span class="cat-count">1</span></h2>
@@ -255,24 +260,16 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">True for a sparse matrix of either matrix family.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isSparseMatrix(x: unknown): x is SparseMatrix | NativeSparseMatrix</div>
+    <div class="example">isSparseMatrix(x)</div>
   </div>
 </div>
-<h2 class="cat-heading" id="cat-operations">operations <span class="cat-count">291</span></h2>
-<div class="func-card" id="adjugate" data-name="adjugate">
-  <div class="func-name"><a href="../reference/exports/matrix/operations/a-b/adjugate-2.html">adjugate</a></div>
+<h2 class="cat-heading" id="cat-operations">operations <span class="cat-count">283</span></h2>
+<div class="func-card" id="adjugate" data-name="adjugate adjugate">
+  <div class="func-name"><a href="../reference/exports/matrix/operations/a-b/adjugate-2.html">adjugate</a><span class="alternate" id="Adjugate"> · Also exported as <code>Adjugate</code></span></div>
   <div class="func-desc">The transpose of the cofactor (classical adjoint) of a square numeric matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">adjugate(A: LinalgMatrixInput): number[][]</div>
-  </div>
-</div>
-<div class="func-card" id="Adjugate" data-name="adjugate">
-  <div class="func-name"><a href="../reference/exports/matrix/operations/a-b/Adjugate.html">Adjugate</a></div>
-  <div class="func-desc">The transpose of the cofactor (classical adjoint) of a square numeric matrix.</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">Adjugate(A: LinalgMatrixInput): number[][]</div>
+    <div class="example">adjugate(A)</div>
   </div>
 </div>
 <div class="func-card" id="AntihermitianMatrixQ" data-name="antihermitianmatrixq">
@@ -280,7 +277,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether <code>A + A† = 0</code> within a tolerance (skew-Hermitian test).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">AntihermitianMatrixQ(A: ComplexOrRealMatrixInput, tol?: number): boolean</div>
+    <div class="example">AntihermitianMatrixQ(A, tol?)</div>
   </div>
 </div>
 <div class="func-card" id="AntisymmetricMatrixQ" data-name="antisymmetricmatrixq">
@@ -288,7 +285,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether <code>Aᵀ = -A</code> within a tolerance (skew-symmetric test).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">AntisymmetricMatrixQ(A: ComplexOrRealMatrixInput, tol?: number): boolean</div>
+    <div class="example">AntisymmetricMatrixQ(A, tol?)</div>
   </div>
 </div>
 <div class="func-card" id="ArrayDot" data-name="arraydot">
@@ -296,7 +293,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Contract the last <code>depth</code> axes of one array with the first <code>depth</code> axes of another.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">ArrayDot(a: PageArrayInput, b: PageArrayInput, depth?: number): unknown</div>
+    <div class="example">ArrayDot(a, b, depth?)</div>
   </div>
 </div>
 <div class="func-card" id="ArrayExpand" data-name="arrayexpand">
@@ -304,7 +301,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Expand a symbolic array expression into distributive normal form.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">ArrayExpand(expr: SymbolicArrayExpr): SymbolicArrayExpr</div>
+    <div class="example">ArrayExpand(expr)</div>
   </div>
 </div>
 <div class="func-card" id="ArrayFilter" data-name="arrayfilter">
@@ -312,7 +309,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Apply a function to every centered neighborhood (patch) of an N-D array.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">ArrayFilter(f: (patch: unknown) =&gt; number, array: PageArrayInput, radius: number | readonly number[], options?: ArrayFilterOptions | ArrayFilterPadding): unknown</div>
+    <div class="example">ArrayFilter(f, array, radius, options?)</div>
   </div>
 </div>
 <div class="func-card" id="ArrayResample" data-name="arrayresample">
@@ -320,7 +317,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Resize an N-D array along each axis with separable 1-D interpolation.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">ArrayResample(array: PageArrayInput, targetDims: number | readonly number[], options?: ArrayResampleOptions): unknown</div>
+    <div class="example">ArrayResample(array, targetDims, options?)</div>
   </div>
 </div>
 <div class="func-card" id="ArrayRules" data-name="arrayrules">
@@ -328,7 +325,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">List the index-value rules of the entries that differ from a default value.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">ArrayRules&lt;T = number&gt;(array: PageArrayInput | readonly unknown[], defaultValue?: T, options?: ArrayRulesOptions): ArrayRulesResult&lt;T&gt;</div>
+    <div class="example">ArrayRules(array, defaultValue?, options?)</div>
   </div>
 </div>
 <div class="func-card" id="Arrays" data-name="arrays">
@@ -336,7 +333,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build an array-domain descriptor with a membership test.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">Arrays(dims: readonly number[], domain?: ArrayDomainName, symmetry?: ArraySymmetryName): ArrayDomainSpec</div>
+    <div class="example">Arrays(dims, domain?, symmetry?)</div>
   </div>
 </div>
 <div class="func-card" id="ArraySimplify" data-name="arraysimplify">
@@ -344,7 +341,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Expand a symbolic array expression and apply the symmetry rules.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">ArraySimplify(expr: SymbolicArrayExpr): SymbolicArrayExpr</div>
+    <div class="example">ArraySimplify(expr)</div>
   </div>
 </div>
 <div class="func-card" id="ArraySymbol" data-name="arraysymbol">
@@ -352,7 +349,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build a named symbolic array expression node with domain and symmetry.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">ArraySymbol(name: string, dims: readonly number[], domain?: ArrayDomainName, symmetry?: ArraySymmetryName): ArraySymbolExpr</div>
+    <div class="example">ArraySymbol(name, dims, domain?, symmetry?)</div>
   </div>
 </div>
 <div class="func-card" id="aslinearoperator" data-name="aslinearoperator">
@@ -360,7 +357,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Wrap a matrix or operator in a <code>LinearOperator</code> object.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">aslinearoperator(A: LinearOperatorLike): LinearOperator</div>
+    <div class="example">aslinearoperator(A)</div>
   </div>
 </div>
 <div class="func-card" id="balance" data-name="balance">
@@ -368,7 +365,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Balance a square matrix by diagonal similarity and symmetric permutation.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">balance(A: LinalgMatrixInput, opts?: 'noperm' | BalanceOptions): BalanceResult</div>
+    <div class="example">balance(A, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="Band" data-name="band">
@@ -376,7 +373,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Place a value, vector, sequence of blocks, or single block along a matrix diagonal.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">Band&lt;T = number&gt;(start: readonly [number, number], values: T | readonly T[] | readonly (readonly T[])[], shape: readonly [number, number], background?: T): T[][]</div>
+    <div class="example">Band(start, values, shape, background?)</div>
   </div>
 </div>
 <div class="func-card" id="bandwidth" data-name="bandwidth">
@@ -384,7 +381,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Measure the lower and upper half-bandwidth of a matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">bandwidth(A: LinalgMatrixInput | SparseMatrix, type: 'lower' | 'upper'): number</div>
+    <div class="example">bandwidth(A, type)</div>
   </div>
 </div>
 <div class="func-card" id="bicg" data-name="bicg">
@@ -392,7 +389,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Solve a linear system with the biconjugate-gradient method.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">bicg(A: SparseOperatorInput, b: readonly number[], opts?: SparseKrylovOptions): SparseKrylovResult</div>
+    <div class="example">bicg(A, b, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="bicgstabl" data-name="bicgstabl">
@@ -400,7 +397,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Solve a linear system with stabilized biconjugate gradients (<code>BiCGStab(ℓ)</code>).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">bicgstabl(A: SparseOperatorInput, b: readonly number[], opts?: BicgstablOptions): SparseKrylovResult</div>
+    <div class="example">bicgstabl(A, b, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="BlockLowerTriangularMatrix" data-name="blocklowertriangularmatrix">
@@ -408,7 +405,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Assemble a block lower-triangular matrix from a grid of blocks.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">BlockLowerTriangularMatrix(blocks: ReadonlyArray&lt;ReadonlyArray&lt;ComplexOrRealMatrixInput&gt;&gt;): number[][] | Complex[][]</div>
+    <div class="example">BlockLowerTriangularMatrix(blocks)</div>
   </div>
 </div>
 <div class="func-card" id="BlockUpperTriangularMatrix" data-name="blockuppertriangularmatrix">
@@ -416,7 +413,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Assemble a block upper-triangular matrix from a grid of blocks.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">BlockUpperTriangularMatrix(blocks: ReadonlyArray&lt;ReadonlyArray&lt;ComplexOrRealMatrixInput&gt;&gt;): number[][] | Complex[][]</div>
+    <div class="example">BlockUpperTriangularMatrix(blocks)</div>
   </div>
 </div>
 <div class="func-card" id="BoxMatrix" data-name="boxmatrix">
@@ -424,7 +421,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build the rectangular box (moving-average) kernel of radius <code>r</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">BoxMatrix(r: KernelRadiusSpec, w?: KernelWidthSpec): number[][]</div>
+    <div class="example">BoxMatrix(r, w?)</div>
   </div>
 </div>
 <div class="func-card" id="bunchKaufman" data-name="bunchkaufman">
@@ -432,7 +429,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Factor a symmetric or Hermitian matrix in Bunch–Kaufman form.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">bunchKaufman(A: LinalgMatrixInput, options?: BunchKaufmanOptions): BunchKaufmanResult</div>
+    <div class="example">bunchKaufman(A, options?)</div>
   </div>
 </div>
 <div class="func-card" id="BunchKaufmanDecomposition" data-name="bunchkaufmandecomposition">
@@ -440,7 +437,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">The Bunch–Kaufman factorization of a symmetric or Hermitian matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">BunchKaufmanDecomposition(A: LinalgMatrixInput, options?: BunchKaufmanOptions): BunchKaufmanResult</div>
+    <div class="example">BunchKaufmanDecomposition(A, options?)</div>
   </div>
 </div>
 <div class="func-card" id="CauchyMatrix" data-name="cauchymatrix">
@@ -448,7 +445,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build a Cauchy matrix <code>1 / (x[i] + y[j])</code> from two vectors.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">CauchyMatrix(x: ComplexVectorInput, y?: ComplexVectorInput): number[][] | Complex[][]</div>
+    <div class="example">CauchyMatrix(x, y?)</div>
   </div>
 </div>
 <div class="func-card" id="cdf2rdf" data-name="cdf2rdf">
@@ -456,7 +453,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Convert a complex diagonalization into real block-diagonal form.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cdf2rdf(V: ComplexMatrixParts | LinalgMatrixInput, D: ComplexMatrixParts | readonly SchurEigenvalue[] | LinalgMatrixInput): Cdf2RdfResult</div>
+    <div class="example">cdf2rdf(V, D)</div>
   </div>
 </div>
 <div class="func-card" id="CenterArray" data-name="centerarray">
@@ -464,7 +461,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Center an array inside a larger or smaller target shape, padding or cropping.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">CenterArray&lt;T = number&gt;(arr: T | unknown[], dims: number | readonly number[], pad?: T): unknown[]</div>
+    <div class="example">CenterArray(arr, dims, pad?)</div>
   </div>
 </div>
 <div class="func-card" id="cgs" data-name="cgs">
@@ -472,7 +469,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Solve a linear system with the conjugate-gradient-squared method.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cgs(A: SparseOperatorInput, b: readonly number[], opts?: SparseKrylovOptions): SparseKrylovResult</div>
+    <div class="example">cgs(A, b, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="cho_factor" data-name="cho_factor">
@@ -480,7 +477,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Snake-case spelling of <code>choFactor</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cho_factor(A: LinalgMatrixInput, options?: ChoFactorOptions): ChoFactorResult</div>
+    <div class="example">cho_factor(A, options?)</div>
   </div>
 </div>
 <div class="func-card" id="cho_solve" data-name="cho_solve">
@@ -488,7 +485,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Snake-case spelling of <code>choSolve</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cho_solve(factor: ChoFactorInput, b: readonly number[] | Float64Array, options?: ChoSolveOptions): number[]</div>
+    <div class="example">cho_solve(factor, b, options?)</div>
   </div>
 </div>
 <div class="func-card" id="cho_solve_banded" data-name="cho_solve_banded">
@@ -496,7 +493,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Snake-case spelling of <code>choSolveBanded</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cho_solve_banded(factor: ChoBandedFactorInput, b: readonly number[] | Float64Array, options?: ChoSolveOptions): number[]</div>
+    <div class="example">cho_solve_banded(factor, b, options?)</div>
   </div>
 </div>
 <div class="func-card" id="choFactor" data-name="chofactor">
@@ -504,7 +501,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute a triangular factor for later <code>choSolve</code> calls.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">choFactor(A: LinalgMatrixInput, options?: ChoFactorOptions): ChoFactorResult</div>
+    <div class="example">choFactor(A, options?)</div>
   </div>
 </div>
 <div class="func-card" id="cholesky_banded" data-name="cholesky_banded">
@@ -512,7 +509,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Snake-case spelling of <code>choleskyBanded</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cholesky_banded(ab: LinalgMatrixInput, options?: ChoFactorOptions): number[][]</div>
+    <div class="example">cholesky_banded(ab, options?)</div>
   </div>
 </div>
 <div class="func-card" id="choleskyBanded" data-name="choleskybanded">
@@ -520,7 +517,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Factor a banded Hermitian positive-definite matrix in band storage.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">choleskyBanded(ab: LinalgMatrixInput, options?: ChoFactorOptions): number[][]</div>
+    <div class="example">choleskyBanded(ab, options?)</div>
   </div>
 </div>
 <div class="func-card" id="choleskyBatched" data-name="choleskybatched">
@@ -528,7 +525,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Factor a stack of Hermitian positive-definite matrices page by page.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">choleskyBatched&lt;T extends TensorBoxLike&gt;(A: T, options?: CholeskyModeOption): T</div>
+    <div class="example">choleskyBatched(A, options?)</div>
   </div>
 </div>
 <div class="func-card" id="cholFlag" data-name="cholflag">
@@ -536,7 +533,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute a Cholesky factor and report the first non-positive pivot.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cholFlag(A: LinalgMatrixInput, triangle?: CholeskyTriangle): CholFlagResult</div>
+    <div class="example">cholFlag(A, triangle?)</div>
   </div>
 </div>
 <div class="func-card" id="choSolve" data-name="chosolve">
@@ -544,7 +541,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Solve a linear system from a Cholesky factor.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">choSolve(factor: ChoFactorInput, b: readonly number[] | Float64Array, options?: ChoSolveOptions): number[]</div>
+    <div class="example">choSolve(factor, b, options?)</div>
   </div>
 </div>
 <div class="func-card" id="choSolveBanded" data-name="chosolvebanded">
@@ -552,7 +549,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Solve a banded Hermitian positive-definite system from a banded Cholesky factor.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">choSolveBanded(factor: ChoBandedFactorInput, b: readonly number[] | Float64Array, options?: ChoSolveOptions): number[]</div>
+    <div class="example">choSolveBanded(factor, b, options?)</div>
   </div>
 </div>
 <div class="func-card" id="clarkson_woodruff_transform" data-name="clarkson_woodruff_transform">
@@ -560,7 +557,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Snake-case spelling of <code>clarksonWoodruffTransform</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">clarkson_woodruff_transform(A: LinalgMatrixInput, sketchSize: number, options?: ClarksonWoodruffOptions): number[][]</div>
+    <div class="example">clarkson_woodruff_transform(A, sketchSize, options?)</div>
   </div>
 </div>
 <div class="func-card" id="clarksonWoodruffTransform" data-name="clarksonwoodrufftransform">
@@ -568,7 +565,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Apply the Clarkson–Woodruff sketch (<code>S·A</code>) to reduce a tall matrix to <code>sketchSize</code> rows.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">clarksonWoodruffTransform(A: LinalgMatrixInput, sketchSize: number, options?: ClarksonWoodruffOptions): number[][]</div>
+    <div class="example">clarksonWoodruffTransform(A, sketchSize, options?)</div>
   </div>
 </div>
 <div class="func-card" id="colamd" data-name="colamd">
@@ -576,7 +573,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Order the columns of a sparse matrix by the approximate minimum-degree heuristic.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">colamd(A: SparseMatrixInput): number[]</div>
+    <div class="example">colamd(A)</div>
   </div>
 </div>
 <div class="func-card" id="colperm" data-name="colperm">
@@ -584,7 +581,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Sort the columns of a sparse matrix by nonzero counts.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">colperm(A: SparseMatrixInput): number[]</div>
+    <div class="example">colperm(A)</div>
   </div>
 </div>
 <div class="func-card" id="ComponentExpand" data-name="componentexpand">
@@ -592,7 +589,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Evaluate a symbolic array expression into explicit nested arrays or indexed labels.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">ComponentExpand(expr: SymbolicArrayExpr, bindings?: Readonly&lt;Record&lt;string, PageArrayInput&gt;&gt;): unknown</div>
+    <div class="example">ComponentExpand(expr, bindings?)</div>
   </div>
 </div>
 <div class="func-card" id="cond1" data-name="cond1">
@@ -600,7 +597,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Condition number of a matrix in the 1-norm (largest and smallest column-sum ratio).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cond1(A: LinalgMatrixInput): number</div>
+    <div class="example">cond1(A)</div>
   </div>
 </div>
 <div class="func-card" id="conde" data-name="conde">
@@ -608,7 +605,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Frobenius-norm condition number of a square matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">conde(A: LinalgMatrixInput): number</div>
+    <div class="example">conde(A)</div>
   </div>
 </div>
 <div class="func-card" id="condeig" data-name="condeig">
@@ -616,7 +613,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Per-eigenvalue condition numbers of a general square matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">condeig(A: LinalgMatrixInput, options: CondeigOptions &amp; { fullOutput: true; }): CondeigFullResult</div>
+    <div class="example">condeig(A, options)</div>
   </div>
 </div>
 <div class="func-card" id="condi" data-name="condi">
@@ -624,7 +621,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Infinity-norm condition number of a square matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">condi(A: LinalgMatrixInput): number</div>
+    <div class="example">condi(A)</div>
   </div>
 </div>
 <div class="func-card" id="convolution_matrix" data-name="convolution_matrix">
@@ -632,7 +629,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build the convolution operator matrix of a kernel vector.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">convolution_matrix(a: ComplexVectorInput, n: number, mode?: ConvolutionMode): number[][] | Complex[][]</div>
+    <div class="example">convolution_matrix(a, n, mode?)</div>
   </div>
 </div>
 <div class="func-card" id="convolutionMatrix" data-name="convolutionmatrix">
@@ -640,23 +637,15 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Snake-case partner of <code>convolution_matrix</code> (camelCase spelling).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">convolutionMatrix(a: ComplexVectorInput, n: number, mode?: ConvolutionMode): number[][] | Complex[][]</div>
+    <div class="example">convolutionMatrix(a, n, mode?)</div>
   </div>
 </div>
-<div class="func-card" id="coreNilpotentDecomposition" data-name="corenilpotentdecomposition">
-  <div class="func-name"><a href="../reference/exports/matrix/operations/c-2/coreNilpotentDecomposition-2.html">coreNilpotentDecomposition</a></div>
+<div class="func-card" id="coreNilpotentDecomposition" data-name="corenilpotentdecomposition corenilpotentdecomposition">
+  <div class="func-name"><a href="../reference/exports/matrix/operations/c-2/coreNilpotentDecomposition-2.html">coreNilpotentDecomposition</a><span class="alternate" id="CoreNilpotentDecomposition"> · Also exported as <code>CoreNilpotentDecomposition</code></span></div>
   <div class="func-desc">Split a square matrix into its core (nonzero eigenvalue) and nilpotent parts.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">coreNilpotentDecomposition(A: LinalgMatrixInput, tol?: number): CoreNilpotentResult</div>
-  </div>
-</div>
-<div class="func-card" id="CoreNilpotentDecomposition" data-name="corenilpotentdecomposition">
-  <div class="func-name"><a href="../reference/exports/matrix/operations/c-1/CoreNilpotentDecomposition.html">CoreNilpotentDecomposition</a></div>
-  <div class="func-desc">Split a matrix into its core (nonzero eigenvalue) and nilpotent parts.</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">CoreNilpotentDecomposition(A: LinalgMatrixInput, tol?: number): CoreNilpotentResult</div>
+    <div class="example">coreNilpotentDecomposition(A, tol?)</div>
   </div>
 </div>
 <div class="func-card" id="coshm" data-name="coshm">
@@ -664,7 +653,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Matrix hyperbolic cosine, <code>cosh(A)</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">coshm(A: readonly (readonly number[])[]): number[][]</div>
+    <div class="example">coshm(A)</div>
   </div>
 </div>
 <div class="func-card" id="cossin" data-name="cossin">
@@ -672,7 +661,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute the cosine-sine (CS) decomposition of a partitioned orthogonal matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cossin(X: LinalgMatrixInput | readonly [number[][], number[][], number[][], number[][]], options: CossinOptions &amp; { separate: true; }): CossinSeparateResult</div>
+    <div class="example">cossin(X, options)</div>
   </div>
 </div>
 <div class="func-card" id="crossBatched" data-name="crossbatched">
@@ -680,7 +669,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute cross products of batches of two- or three-component vectors.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">crossBatched(a: PageArrayInput, b: PageArrayInput, options?: CrossBatchedOptions): unknown</div>
+    <div class="example">crossBatched(a, b, options?)</div>
   </div>
 </div>
 <div class="func-card" id="CrossMatrix" data-name="crossmatrix">
@@ -688,7 +677,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build the plus-shaped (cross) kernel of radius <code>r</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">CrossMatrix(r: KernelRadiusSpec, w?: KernelWidthSpec): number[][]</div>
+    <div class="example">CrossMatrix(r, w?)</div>
   </div>
 </div>
 <div class="func-card" id="decomposition" data-name="decomposition">
@@ -696,7 +685,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build a reusable decomposition object for a matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">decomposition(A: LinalgMatrixInput, type?: DecompositionType, options?: DecompositionOptions): MatrixDecomposition</div>
+    <div class="example">decomposition(A, type?, options?)</div>
   </div>
 </div>
 <div class="func-card" id="density" data-name="density">
@@ -704,7 +693,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Fraction of stored nonzero entries in a sparse matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">density(A: SparseMatrixInput): number</div>
+    <div class="example">density(A)</div>
   </div>
 </div>
 <div class="func-card" id="detBatched" data-name="detbatched">
@@ -712,7 +701,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Determinant of every matrix page in a stack.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">detBatched(A: PageArrayInput): unknown</div>
+    <div class="example">detBatched(A)</div>
   </div>
 </div>
 <div class="func-card" id="DiagonalizableMatrixQ" data-name="diagonalizablematrixq">
@@ -720,7 +709,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a matrix is diagonalizable over the complex numbers.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">DiagonalizableMatrixQ(A: ComplexOrRealMatrixInput, tol?: number): boolean</div>
+    <div class="example">DiagonalizableMatrixQ(A, tol?)</div>
   </div>
 </div>
 <div class="func-card" id="DiagonalMatrixQ" data-name="diagonalmatrixq">
@@ -728,7 +717,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a matrix is diagonal.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">DiagonalMatrixQ(A: ComplexOrRealMatrixInput, tolOrOptions?: number | TriangularPredicateOptions): boolean</div>
+    <div class="example">DiagonalMatrixQ(A, tolOrOptions?)</div>
   </div>
 </div>
 <div class="func-card" id="diags" data-name="diags">
@@ -736,7 +725,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build a sparse matrix from diagonals.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">diags(diagonals: number | readonly number[] | ReadonlyArray&lt;number | readonly number[]&gt;, offsets?: number | readonly number[], shape?: readonly [number, number]): SparseMatrix</div>
+    <div class="example">diags(diagonals, offsets?, shape?)</div>
   </div>
 </div>
 <div class="func-card" id="diagsvd" data-name="diagsvd">
@@ -744,7 +733,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build a rectangular diagonal matrix from singular values.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">diagsvd(s: ArrayLike&lt;number&gt;, M: number, N: number): number[][]</div>
+    <div class="example">diagsvd(s, M, N)</div>
   </div>
 </div>
 <div class="func-card" id="DiamondMatrix" data-name="diamondmatrix">
@@ -752,7 +741,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build the diamond-shaped kernel of radius <code>r</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">DiamondMatrix(r: KernelRadiusSpec, w?: KernelWidthSpec): number[][]</div>
+    <div class="example">DiamondMatrix(r, w?)</div>
   </div>
 </div>
 <div class="func-card" id="DiskMatrix" data-name="diskmatrix">
@@ -760,7 +749,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build the disk (elliptical) kernel of radius <code>r</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">DiskMatrix(r: KernelRadiusSpec, w?: KernelWidthSpec): number[][]</div>
+    <div class="example">DiskMatrix(r, w?)</div>
   </div>
 </div>
 <div class="func-card" id="dissect" data-name="dissect">
@@ -768,7 +757,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Nested-dissection ordering of a symmetric sparse pattern.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">dissect(A: SparseMatrixInput): number[]</div>
+    <div class="example">dissect(A)</div>
   </div>
 </div>
 <div class="func-card" id="dmperm" data-name="dmperm">
@@ -776,7 +765,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Dulmage-Mendelsohn decomposition of a sparse matrix's structural pattern.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">dmperm(A: SparseMatrixInput): DmpermResult</div>
+    <div class="example">dmperm(A)</div>
   </div>
 </div>
 <div class="func-card" id="DrazinInverse" data-name="drazininverse">
@@ -784,7 +773,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute the Drazin inverse of a matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">DrazinInverse(A: readonly (readonly number[])[], options?: RankToleranceOptions): number[][]</div>
+    <div class="example">DrazinInverse(A, options?)</div>
   </div>
 </div>
 <div class="func-card" id="eigBanded" data-name="eigbanded">
@@ -792,7 +781,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Eigenvalues and eigenvectors of a symmetric or Hermitian band matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">eigBanded(aBand: ComplexOrRealMatrixInput, options: EigBandedOptions &amp; { eigvalsOnly: true; }): number[]</div>
+    <div class="example">eigBanded(aBand, options)</div>
   </div>
 </div>
 <div class="func-card" id="eigBatched" data-name="eigbatched">
@@ -800,7 +789,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Eigenvalues of every matrix page in a stack.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">eigBatched(A: PageArrayInput, options?: PageEigOptions): PageEigResult</div>
+    <div class="example">eigBatched(A, options?)</div>
   </div>
 </div>
 <div class="func-card" id="EigenvalueDecomposition" data-name="eigenvaluedecomposition">
@@ -808,7 +797,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Diagonalize a diagonalizable square matrix as <code>S·D·S⁻¹</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">EigenvalueDecomposition(A: LinalgMatrixInput): EigenvalueDecompositionResult</div>
+    <div class="example">EigenvalueDecomposition(A)</div>
   </div>
 </div>
 <div class="func-card" id="eigh" data-name="eigh">
@@ -816,7 +805,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Eigenvalues and orthonormal eigenvectors of a symmetric or Hermitian matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">eigh(A: LinalgMatrixInput, options: EighOptions &amp; ({ eigvalsOnly: true; } | { eigvals_only: true; })): number[]</div>
+    <div class="example">eigh(A, options)</div>
   </div>
 </div>
 <div class="func-card" id="eighTridiagonal" data-name="eightridiagonal">
@@ -824,7 +813,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Eigenpairs of a symmetric tridiagonal matrix from its two diagonals.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">eighTridiagonal(d: ArrayLike&lt;number&gt;, e: ArrayLike&lt;number&gt;, options: EighTridiagonalOptions &amp; { eigvalsOnly: true; }): number[]</div>
+    <div class="example">eighTridiagonal(d, e, options)</div>
   </div>
 </div>
 <div class="func-card" id="eigsK" data-name="eigsk">
@@ -832,7 +821,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Select <code>k</code> eigenvalues and eigenvectors of a square matrix by a criterion or shift.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">eigsK(A: LinalgMatrixInput, k?: number, sigma?: EigsSigma, options?: EigsKOptions): EigsKResult</div>
+    <div class="example">eigsK(A, k?, sigma?, options?)</div>
   </div>
 </div>
 <div class="func-card" id="eigsSparse" data-name="eigssparse">
@@ -840,7 +829,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Arnoldi eigensolver for large or matrix-free square operators.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">eigsSparse(A: LinearOperatorLike, k?: number, opts?: EigsSparseOptions): EigsSparseResult</div>
+    <div class="example">eigsSparse(A, k?, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="eigvals" data-name="eigvals">
@@ -848,7 +837,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Eigenvalues of a square matrix as complex pairs.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">eigvals(matrix: DecompositionMatrixInput, options?: Omit&lt;EigOptions, 'computeVectors' | 'left' | 'right' | 'vectorLayout'&gt;): Array&lt;{ re: number; im: number; }&gt;</div>
+    <div class="example">eigvals(A, options?)</div>
   </div>
 </div>
 <div class="func-card" id="eigvalsBanded" data-name="eigvalsbanded">
@@ -856,7 +845,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Eigenvalues of a symmetric or Hermitian band matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">eigvalsBanded(aBand: ComplexOrRealMatrixInput, options?: EigvalsBandedOptions): number[]</div>
+    <div class="example">eigvalsBanded(aBand, options?)</div>
   </div>
 </div>
 <div class="func-card" id="eigvalsh" data-name="eigvalsh">
@@ -864,7 +853,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Eigenvalues of a symmetric or Hermitian matrix in ascending order.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">eigvalsh(A: LinalgMatrixInput, options?: Omit&lt;EighOptions, 'eigvalsOnly' | 'eigvals_only'&gt;): number[]</div>
+    <div class="example">eigvalsh(A, options?)</div>
   </div>
 </div>
 <div class="func-card" id="eigvalshTridiagonal" data-name="eigvalshtridiagonal">
@@ -872,7 +861,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Eigenvalues of a symmetric tridiagonal matrix from its two diagonals.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">eigvalshTridiagonal(d: ArrayLike&lt;number&gt;, e: ArrayLike&lt;number&gt;, options?: EigenSelection): number[]</div>
+    <div class="example">eigvalshTridiagonal(d, e, options?)</div>
   </div>
 </div>
 <div class="func-card" id="equilibrate" data-name="equilibrate">
@@ -880,7 +869,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Permute and scale a square sparse matrix toward a well-conditioned form.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">equilibrate(A: SparseMatrixInput): EquilibrateResult</div>
+    <div class="example">equilibrate(A)</div>
   </div>
 </div>
 <div class="func-card" id="etree" data-name="etree">
@@ -888,7 +877,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Elimination tree of a sparse matrix pattern.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">etree(A: SparseMatrixInput, mode?: EtreeMode): number[]</div>
+    <div class="example">etree(A, mode?)</div>
   </div>
 </div>
 <div class="func-card" id="expmCond" data-name="expmcond">
@@ -896,7 +885,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Condition number estimate for the matrix exponential.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">expmCond(A: LinalgMatrixInput): number</div>
+    <div class="example">expmCond(A)</div>
   </div>
 </div>
 <div class="func-card" id="expmFrechet" data-name="expmfrechet">
@@ -904,7 +893,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Fréchet derivative of the matrix exponential in a given direction.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">expmFrechet(A: LinalgMatrixInput, E: LinalgMatrixInput, options?: ExpmFrechetOptions): ExpmFrechetResult</div>
+    <div class="example">expmFrechet(A, E, options?)</div>
   </div>
 </div>
 <div class="func-card" id="expmMultiply" data-name="expmmultiply">
@@ -912,7 +901,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute <code>exp(t·A)·B</code> without forming the exponential.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">expmMultiply(A: LinearOperatorLike, B: SparseRhs, opts?: ExpmMultiplyOptions): number[] | number[][] | number[][][]</div>
+    <div class="example">expmMultiply(A, B, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="expmv" data-name="expmv">
@@ -920,7 +909,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Apply <code>exp(t·A)·b</code> without forming <code>exp(t·A)</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">expmv(A: LinalgMatrixInput | SparseMatrix, b: readonly number[] | Float64Array | readonly (readonly number[])[] | DenseMatrix, t?: number | readonly number[], options?: ExpmvOptions): number[] | number[][] | Array&lt;number[] | number[][]&gt;</div>
+    <div class="example">expmv(A, b, t?, options?)</div>
   </div>
 </div>
 <div class="func-card" id="factorized" data-name="factorized">
@@ -928,7 +917,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Factor a sparse matrix once and reuse the LU solve.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">factorized(A: SparseMatrixInput, opts?: SpluOptions): { (b: readonly number[] | Float64Array, trans?: SparseSolveTrans): number[]; (b: ReadonlyArray&lt;readonly number[]&gt; | DenseMatrix | SparseMatrix, trans?: SparseSolveTrans): number[][]; (b: SparseRhs, trans?: SparseSolveTrans): number[] | number[][]; }</div>
+    <div class="example">factorized(A, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="fiedler_companion" data-name="fiedler_companion">
@@ -936,7 +925,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Snake-case spelling of <code>fiedlerCompanion</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">fiedler_companion(a: ComplexVectorInput): number[][] | Complex[][]</div>
+    <div class="example">fiedler_companion(a)</div>
   </div>
 </div>
 <div class="func-card" id="fiedlerCompanion" data-name="fiedlercompanion">
@@ -944,7 +933,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build the Fiedler companion matrix of a polynomial.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">fiedlerCompanion(a: ComplexVectorInput): number[][] | Complex[][]</div>
+    <div class="example">fiedlerCompanion(a)</div>
   </div>
 </div>
 <div class="func-card" id="FrobeniusDecomposition" data-name="frobeniusdecomposition">
@@ -952,7 +941,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Reduce a rational matrix to block diagonal companion (Frobenius) form.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">FrobeniusDecomposition(A: readonly (readonly number[])[]): FrobeniusDecompositionResult</div>
+    <div class="example">FrobeniusDecomposition(A)</div>
   </div>
 </div>
 <div class="func-card" id="FrobeniusReduce" data-name="frobeniusreduce">
@@ -960,7 +949,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Return the block diagonal companion (Frobenius) form of a rational matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">FrobeniusReduce(A: readonly (readonly number[])[]): number[][]</div>
+    <div class="example">FrobeniusReduce(A)</div>
   </div>
 </div>
 <div class="func-card" id="funmMultiplyKrylov" data-name="funmmultiplykrylov">
@@ -968,7 +957,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute <code>f(t·A)·b</code> with a restarted Krylov scheme.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">funmMultiplyKrylov(f: (H: number[][]) =&gt; number[][], A: LinearOperatorLike, b: readonly number[], opts?: FunmMultiplyKrylovOptions): number[]</div>
+    <div class="example">funmMultiplyKrylov(f, A, b, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="GaborMatrix" data-name="gabormatrix">
@@ -976,7 +965,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build the Gabor filter kernel of wave vector <code>k</code> and phase <code>phi</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">GaborMatrix(spec: ScaleKernelSpec, k: readonly [number, number], phi?: number, options?: GaborMatrixOptions): number[][]</div>
+    <div class="example">GaborMatrix(spec, k, phi?, options?)</div>
   </div>
 </div>
 <div class="func-card" id="gallery" data-name="gallery">
@@ -984,7 +973,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build a named test matrix of the MATLAB <code>gallery</code> collection.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">gallery(name: GalleryName | 3 | 5 | string, ...args: unknown[]): number[][] | Complex[][]</div>
+    <div class="example">gallery(name, ...args)</div>
   </div>
 </div>
 <div class="func-card" id="GaussianMatrix" data-name="gaussianmatrix">
@@ -992,7 +981,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build the Gaussian smoothing kernel (with optional derivatives).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">GaussianMatrix(spec: ScaleKernelSpec, derivatives?: number | readonly [number, number], options?: GaussianMatrixOptions): number[][]</div>
+    <div class="example">GaussianMatrix(spec, derivatives?, options?)</div>
   </div>
 </div>
 <div class="func-card" id="gcrotmk" data-name="gcrotmk">
@@ -1000,7 +989,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Solve a square system with the flexible GCROT(m, k) method.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">gcrotmk(A: SparseOperatorInput, b: readonly number[], opts?: GcrotmkOptions): SparseKrylovResult</div>
+    <div class="example">gcrotmk(A, b, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="gsvd" data-name="gsvd">
@@ -1008,7 +997,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Generalized singular value decomposition of a matrix pair.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">gsvd(A: LinalgMatrixInput, B: LinalgMatrixInput): GsvdResult</div>
+    <div class="example">gsvd(A, B)</div>
   </div>
 </div>
 <div class="func-card" id="HermiteDecomposition" data-name="hermitedecomposition">
@@ -1016,7 +1005,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Hermite (row-reduced echelon over the integers) form of an integer matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">HermiteDecomposition(A: IntegerMatrixInput): HermiteDecompositionResult</div>
+    <div class="example">HermiteDecomposition(A)</div>
   </div>
 </div>
 <div class="func-card" id="HermiteReduce" data-name="hermitereduce">
@@ -1024,7 +1013,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Return the Hermite normal form of an integer matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">HermiteReduce(A: IntegerMatrixInput): bigint[][]</div>
+    <div class="example">HermiteReduce(A)</div>
   </div>
 </div>
 <div class="func-card" id="HermitianMatrix" data-name="hermitianmatrix">
@@ -1032,7 +1021,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build the Hermitian matrix matching one triangle of the input.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">HermitianMatrix(A: ComplexOrRealMatrixInput, mode?: SymmetryMode): number[][] | Complex[][]</div>
+    <div class="example">HermitianMatrix(A, mode?)</div>
   </div>
 </div>
 <div class="func-card" id="HermitianMatrixQ" data-name="hermitianmatrixq">
@@ -1040,7 +1029,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether <code>A = A†</code> within a tolerance.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">HermitianMatrixQ(A: ComplexOrRealMatrixInput, tol?: number): boolean</div>
+    <div class="example">HermitianMatrixQ(A, tol?)</div>
   </div>
 </div>
 <div class="func-card" id="IndefiniteMatrixQ" data-name="indefinitematrixq">
@@ -1048,7 +1037,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a real symmetric matrix has both positive and negative eigenvalues.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">IndefiniteMatrixQ(A: ComplexOrRealMatrixInput, tol?: number): boolean</div>
+    <div class="example">IndefiniteMatrixQ(A, tol?)</div>
   </div>
 </div>
 <div class="func-card" id="Indexed" data-name="indexed">
@@ -1056,7 +1045,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Read one entry of an array, or build the indexed symbolic label.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">Indexed(array: PageArrayInput | SymbolicArrayExpr, index: ArrayIndexName | readonly ArrayIndexName[]): number | Complex | IndexedExpr | unknown[]</div>
+    <div class="example">Indexed(array, index)</div>
   </div>
 </div>
 <div class="func-card" id="innerProduct" data-name="innerproduct">
@@ -1064,7 +1053,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Multi-axis inner product over the last axes of two arrays.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">innerProduct(a: unknown, b: unknown): number | unknown[]</div>
+    <div class="example">innerProduct(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="invBatched" data-name="invbatched">
@@ -1072,7 +1061,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Invert every matrix page in a stack.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">invBatched&lt;T extends TensorBoxLike&gt;(A: T): T</div>
+    <div class="example">invBatched(A)</div>
   </div>
 </div>
 <div class="func-card" id="invpascal" data-name="invpascal">
@@ -1080,7 +1069,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build the inverse Pascal matrix of order <code>n</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">invpascal(n: number, kind?: InvPascalKind): number[][]</div>
+    <div class="example">invpascal(n, kind?)</div>
   </div>
 </div>
 <div class="func-card" id="isbanded" data-name="isbanded">
@@ -1088,7 +1077,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test the band structure of a matrix within a tolerance.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isbanded(A: ComplexOrRealMatrixInput, lower: number, upper: number, tol?: number): boolean</div>
+    <div class="example">isbanded(A, lower, upper, tol?)</div>
   </div>
 </div>
 <div class="func-card" id="isdiag" data-name="isdiag">
@@ -1096,7 +1085,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a matrix is diagonal within a tolerance.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isdiag(A: ComplexOrRealMatrixInput, tol?: number): boolean</div>
+    <div class="example">isdiag(A, tol?)</div>
   </div>
 </div>
 <div class="func-card" id="ishermitian" data-name="ishermitian">
@@ -1104,7 +1093,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a matrix equals its conjugate transpose.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">ishermitian(A: ComplexOrRealMatrixInput, skewOrTol?: SkewFlag | number, tol?: number): boolean</div>
+    <div class="example">ishermitian(A, skewOrTol?, tol?)</div>
   </div>
 </div>
 <div class="func-card" id="isLinearOperator" data-name="islinearoperator">
@@ -1112,7 +1101,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value carries the <code>LinearOperator</code> brand.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isLinearOperator(value: unknown): value is LinearOperator</div>
+    <div class="example">isLinearOperator(value)</div>
   </div>
 </div>
 <div class="func-card" id="isNonThreadable" data-name="isnonthreadable">
@@ -1120,7 +1109,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is a <code>NonThreadable</code> wrapper.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isNonThreadable(value: unknown): value is NonThreadableValue</div>
+    <div class="example">isNonThreadable(value)</div>
   </div>
 </div>
 <div class="func-card" id="isSptriangular" data-name="issptriangular">
@@ -1128,7 +1117,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a sparse matrix's stored pattern is triangular.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isSptriangular(A: SparseMatrixInput): IsSptriangularResult</div>
+    <div class="example">isSptriangular(A)</div>
   </div>
 </div>
 <div class="func-card" id="issymmetric" data-name="issymmetric">
@@ -1136,7 +1125,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a matrix equals its transpose.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">issymmetric(A: ComplexOrRealMatrixInput, skewOrTol?: SkewFlag | number, tol?: number): boolean</div>
+    <div class="example">issymmetric(A, skewOrTol?, tol?)</div>
   </div>
 </div>
 <div class="func-card" id="istril" data-name="istril">
@@ -1144,7 +1133,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a matrix is lower triangular within a tolerance.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">istril(A: ComplexOrRealMatrixInput, tol?: number): boolean</div>
+    <div class="example">istril(A, tol?)</div>
   </div>
 </div>
 <div class="func-card" id="istriu" data-name="istriu">
@@ -1152,23 +1141,15 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a matrix is upper triangular within a tolerance.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">istriu(A: ComplexOrRealMatrixInput, tol?: number): boolean</div>
+    <div class="example">istriu(A, tol?)</div>
   </div>
 </div>
-<div class="func-card" id="jordanDecomposition" data-name="jordandecomposition">
-  <div class="func-name"><a href="../reference/exports/matrix/operations/i-j/jordanDecomposition-2.html">jordanDecomposition</a></div>
+<div class="func-card" id="jordanDecomposition" data-name="jordandecomposition jordandecomposition">
+  <div class="func-name"><a href="../reference/exports/matrix/operations/i-j/jordanDecomposition-2.html">jordanDecomposition</a><span class="alternate" id="JordanDecomposition"> · Also exported as <code>JordanDecomposition</code></span></div>
   <div class="func-desc">Lower-case spelling of <code>JordanDecomposition</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">jordanDecomposition(A: LinalgMatrixInput): JordanDecompositionResult</div>
-  </div>
-</div>
-<div class="func-card" id="JordanDecomposition" data-name="jordandecomposition">
-  <div class="func-name"><a href="../reference/exports/matrix/operations/i-j/JordanDecomposition.html">JordanDecomposition</a></div>
-  <div class="func-desc">Compute the Jordan form <code>A = P·J·P⁻¹</code> of a square matrix.</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">JordanDecomposition(A: LinalgMatrixInput): JordanDecompositionResult</div>
+    <div class="example">jordanDecomposition(A)</div>
   </div>
 </div>
 <div class="func-card" id="JordanMatrix" data-name="jordanmatrix">
@@ -1176,7 +1157,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build a Jordan block or a block-diagonal Jordan matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">JordanMatrix(blocksOrLambda: readonly JordanBlockSpec[] | ScalarEntry, size?: number): number[][] | Complex[][]</div>
+    <div class="example">JordanMatrix(blocksOrLambda, size?)</div>
   </div>
 </div>
 <div class="func-card" id="JordanReduce" data-name="jordanreduce">
@@ -1184,11 +1165,11 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Tighten a rational matrix to its Jordan form over the complex numbers.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">JordanReduce(A: ExactMatrixInput): number[][] | Complex[][]</div>
+    <div class="example">JordanReduce(A)</div>
   </div>
 </div>
 <div class="func-card" id="LaplacianNd" data-name="laplaciannd">
-  <div class="func-name"><a href="../reference/exports/linalg/LaplacianNd.html">LaplacianNd</a></div>
+  <div class="func-name"><a href="../reference/exports/matrix/LaplacianNd.html">LaplacianNd</a></div>
   <div class="func-desc">Applies the discrete Laplacian on a multidimensional grid without constructing the full matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
@@ -1200,7 +1181,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Factor a symmetric or Hermitian matrix as <code>L·D·Lᵀ</code> with exact arithmetic.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">LDLDecomposition(A: readonly (readonly number[])[]): LDLDecompositionResult</div>
+    <div class="example">LDLDecomposition(A)</div>
   </div>
 </div>
 <div class="func-card" id="lgmres" data-name="lgmres">
@@ -1208,11 +1189,11 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Solve a square system with restarted GMRES augmented by outer approximations.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">lgmres(A: SparseOperatorInput, b: readonly number[], opts?: LgmresOptions): SparseKrylovResult</div>
+    <div class="example">lgmres(A, b, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="LinAlgError" data-name="linalgerror">
-  <div class="func-name"><a href="../reference/exports/linalg/LinAlgError.html">LinAlgError</a></div>
+  <div class="func-name"><a href="../reference/exports/matrix/LinAlgError.html">LinAlgError</a></div>
   <div class="func-desc">Alias of NumericError for failures such as a singular matrix or an iteration that does not converge.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
@@ -1220,7 +1201,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   </div>
 </div>
 <div class="func-card" id="LinearOperator" data-name="linearoperator">
-  <div class="func-name"><a href="../reference/exports/linalg/LinearOperator.html">LinearOperator</a></div>
+  <div class="func-name"><a href="../reference/exports/matrix/LinearOperator.html">LinearOperator</a></div>
   <div class="func-desc">Represents a linear transformation through callbacks for matrix products without storing every matrix entry.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
@@ -1232,7 +1213,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Locally optimal block preconditioned conjugate gradient eigensolver.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">lobpcg(A: LinearOperatorLike, X: ReadonlyArray&lt;readonly number[]&gt; | DenseMatrix, opts?: LobpcgOptions): LobpcgResult</div>
+    <div class="example">lobpcg(A, X, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="LowerTriangularMatrix" data-name="lowertriangularmatrix">
@@ -1240,7 +1221,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build a lower-triangular matrix from one triangle of the input.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">LowerTriangularMatrix(A: ComplexOrRealMatrixInput, k?: number): number[][] | Complex[][]</div>
+    <div class="example">LowerTriangularMatrix(A, k?)</div>
   </div>
 </div>
 <div class="func-card" id="LowerTriangularMatrixQ" data-name="lowertriangularmatrixq">
@@ -1248,7 +1229,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a matrix is lower triangular (within tolerance and offset <code>k</code>).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">LowerTriangularMatrixQ(A: ComplexOrRealMatrixInput, tolOrOptions?: number | TriangularPredicateOptions): boolean</div>
+    <div class="example">LowerTriangularMatrixQ(A, tolOrOptions?)</div>
   </div>
 </div>
 <div class="func-card" id="lscov" data-name="lscov">
@@ -1256,7 +1237,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Weighted least-squares solution with covariance estimates.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">lscov(A: LinalgMatrixInput, b: readonly number[] | Float64Array, V?: readonly number[] | Float64Array | LinalgMatrixInput, alg?: LscovAlgorithm): LscovResult</div>
+    <div class="example">lscov(A, b, V?, alg?)</div>
   </div>
 </div>
 <div class="func-card" id="lsmr" data-name="lsmr">
@@ -1264,7 +1245,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Solve a rectangular least-squares problem with LSMR.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">lsmr(A: SparseOperatorInput, b: readonly number[], opts?: LsmrOptions): LsmrResult</div>
+    <div class="example">lsmr(A, b, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="lsqminnorm" data-name="lsqminnorm">
@@ -1272,7 +1253,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Minimum-norm least-squares solution with tolerance control.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">lsqminnorm(A: LinalgMatrixInput, b: readonly number[] | Float64Array, tolOrOpts: LsqMinNormOptions &amp; { returnInfo: true; }): LsqMinNormInfo&lt;number[]&gt;</div>
+    <div class="example">lsqminnorm(A, b, tolOrOpts)</div>
   </div>
 </div>
 <div class="func-card" id="lsqr" data-name="lsqr">
@@ -1280,7 +1261,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Solve a rectangular least-squares problem with LSQR.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">lsqr(A: SparseOperatorInput, b: readonly number[], opts?: LsqrOptions): LsqrResult</div>
+    <div class="example">lsqr(A, b, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="lstsq" data-name="lstsq">
@@ -1288,7 +1269,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Least-squares solution of <code>A·x ≈ b</code> with rank control.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">lstsq(A: DecompositionMatrixInput, b: readonly number[] | Float64Array, options: LstsqOptions &amp; { fullOutput: true; }): LstsqResult&lt;number[]&gt;</div>
+    <div class="example">lstsq(A, b, options)</div>
   </div>
 </div>
 <div class="func-card" id="lstsqFull" data-name="lstsqfull">
@@ -1296,7 +1277,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Structured least-squares solver always returning the full result object.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">lstsqFull(A: LinalgMatrixInput, b: readonly number[] | Float64Array, options?: Omit&lt;LstsqOptions, 'fullOutput'&gt;): LstsqResult&lt;number[]&gt;</div>
+    <div class="example">lstsqFull(A, b, options?)</div>
   </div>
 </div>
 <div class="func-card" id="lu_factor" data-name="lu_factor">
@@ -1304,7 +1285,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Snake-case spelling of <code>luFactor</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">lu_factor(A: LinalgMatrixInput, options?: LuFactorOptions): LuFactorResult</div>
+    <div class="example">lu_factor(A, options?)</div>
   </div>
 </div>
 <div class="func-card" id="luFactor" data-name="lufactor">
@@ -1312,7 +1293,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute the packed LU factorization with partial pivoting.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">luFactor(A: LinalgMatrixInput, options?: LuFactorOptions): LuFactorResult</div>
+    <div class="example">luFactor(A, options?)</div>
   </div>
 </div>
 <div class="func-card" id="magic" data-name="magic">
@@ -1320,7 +1301,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build the <code>n × n</code> magic square with equal row, column, and diagonal sums.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">magic(n: number): number[][]</div>
+    <div class="example">magic(n)</div>
   </div>
 </div>
 <div class="func-card" id="matmulBatched" data-name="matmulbatched">
@@ -1328,7 +1309,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Batched matrix product over the last two axes of stacked arrays.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matmulBatched&lt;T extends TensorBoxLike&gt;(a: T, b: PageArrayInput): T</div>
+    <div class="example">matmulBatched(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="matmulToeplitz" data-name="matmultoeplitz">
@@ -1336,7 +1317,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Multiply a Toeplitz matrix by a vector or matrix without building it.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matmulToeplitz(c: readonly number[] | readonly [readonly number[], readonly number[]], x: readonly number[]): number[]</div>
+    <div class="example">matmulToeplitz(c, x)</div>
   </div>
 </div>
 <div class="func-card" id="Matrices" data-name="matrices">
@@ -1344,7 +1325,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build the matrix-space domain descriptor with a membership test.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">Matrices(dims: ArrayMatrixDimensions, domain?: ArrayDomainName, symmetry?: ArraySymmetryName): ArrayDomainSpec</div>
+    <div class="example">Matrices(dims, domain?, symmetry?)</div>
   </div>
 </div>
 <div class="func-card" id="matrix_norm" data-name="matrix_norm">
@@ -1352,7 +1333,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Snake-case spelling of <code>matrixNorm</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrix_norm(x: unknown, options?: MatrixNormOptions): number | unknown[]</div>
+    <div class="example">matrix_norm(x, options?)</div>
   </div>
 </div>
 <div class="func-card" id="matrixBalance" data-name="matrixbalance">
@@ -1360,11 +1341,11 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Balance a square matrix by permutation and power-of-two diagonal scaling.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrixBalance(A: ComplexOrRealMatrixInput, options: MatrixBalanceOptions &amp; { separate: true; }): MatrixBalanceSeparateResult</div>
+    <div class="example">matrixBalance(A, options)</div>
   </div>
 </div>
 <div class="func-card" id="MatrixDecomposition" data-name="matrixdecomposition">
-  <div class="func-name"><a href="../reference/exports/linalg/MatrixDecomposition.html">MatrixDecomposition</a></div>
+  <div class="func-name"><a href="../reference/exports/matrix/MatrixDecomposition.html">MatrixDecomposition</a></div>
   <div class="func-desc">Factors a matrix once so that subsequent systems with different right-hand sides can reuse the factors.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
@@ -1376,7 +1357,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Matrix norm of the last two axes, with batching support.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrixNorm(x: unknown, options?: MatrixNormOptions): number | unknown[]</div>
+    <div class="example">matrixNorm(x, options?)</div>
   </div>
 </div>
 <div class="func-card" id="MatrixSymbol" data-name="matrixsymbol">
@@ -1384,7 +1365,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build a named symbolic matrix expression node.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">MatrixSymbol(name: string, dims: ArrayMatrixDimensions, domain?: ArrayDomainName, symmetry?: ArraySymmetryName): ArraySymbolExpr</div>
+    <div class="example">MatrixSymbol(name, dims, domain?, symmetry?)</div>
   </div>
 </div>
 <div class="func-card" id="matvec" data-name="matvec">
@@ -1392,24 +1373,16 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Apply a matrix (or a stack of them) to a vector.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matvec(matrix: Float64Array, rows: number, cols: number, vector: Float64Array): Float64Array</div>
+    <div class="example">matvec(data, rows, cols, vector)</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">Float64Array</span></span></div>
 </div>
-<div class="func-card" id="minors" data-name="minors">
-  <div class="func-name"><a href="../reference/exports/matrix/operations/m/minors-2.html">minors</a></div>
+<div class="func-card" id="minors" data-name="minors minors">
+  <div class="func-name"><a href="../reference/exports/matrix/operations/m/minors-2.html">minors</a><span class="alternate" id="Minors"> · Also exported as <code>Minors</code></span></div>
   <div class="func-desc">Compute the minors of a rectangular matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">minors(A: LinalgMatrixInput, k?: number): number[][]</div>
-  </div>
-</div>
-<div class="func-card" id="Minors" data-name="minors">
-  <div class="func-name"><a href="../reference/exports/matrix/operations/m/Minors.html">Minors</a></div>
-  <div class="func-desc">Compute the minors of a rectangular matrix.</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">Minors(A: LinalgMatrixInput, k?: number): number[][]</div>
+    <div class="example">minors(A, k?)</div>
   </div>
 </div>
 <div class="func-card" id="multiDot" data-name="multidot">
@@ -1417,7 +1390,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Multiply a chain of matrices with the optimal bracketing.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">multiDot(arrays: readonly (PageArrayInput | Float64Array)[]): unknown</div>
+    <div class="example">multiDot(arrays)</div>
   </div>
 </div>
 <div class="func-card" id="NegativeDefiniteMatrixQ" data-name="negativedefinitematrixq">
@@ -1425,7 +1398,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a symmetric or Hermitian matrix has all eigenvalues negative.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">NegativeDefiniteMatrixQ(A: ComplexOrRealMatrixInput, tol?: number): boolean</div>
+    <div class="example">NegativeDefiniteMatrixQ(A, tol?)</div>
   </div>
 </div>
 <div class="func-card" id="NegativeSemidefiniteMatrixQ" data-name="negativesemidefinitematrixq">
@@ -1433,7 +1406,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a symmetric or Hermitian matrix has no positive eigenvalues.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">NegativeSemidefiniteMatrixQ(A: ComplexOrRealMatrixInput, tol?: number): boolean</div>
+    <div class="example">NegativeSemidefiniteMatrixQ(A, tol?)</div>
   </div>
 </div>
 <div class="func-card" id="nnz" data-name="nnz">
@@ -1441,7 +1414,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Count the nonzero entries of a matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">nnz(A: SparseMatrixInput): number</div>
+    <div class="example">nnz(A)</div>
   </div>
 </div>
 <div class="func-card" id="NonThreadable" data-name="nonthreadable">
@@ -1449,7 +1422,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Wrap a value to protect it from list threading.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">NonThreadable&lt;T&gt;(value: T): NonThreadableValue&lt;T&gt;</div>
+    <div class="example">NonThreadable(value)</div>
   </div>
 </div>
 <div class="func-card" id="nonzeros" data-name="nonzeros">
@@ -1457,7 +1430,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">List the nonzero entries of a sparse matrix in storage order.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">nonzeros(A: SparseMatrixInput): number[]</div>
+    <div class="example">nonzeros(A)</div>
   </div>
 </div>
 <div class="func-card" id="norm1" data-name="norm1">
@@ -1465,7 +1438,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">1-norm of a vector or matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">norm1(x: unknown): number | Unit</div>
+    <div class="example">norm1(x)</div>
   </div>
 </div>
 <div class="func-card" id="NormalMatrixQ" data-name="normalmatrixq">
@@ -1473,7 +1446,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether <code>A·Aᴴ = Aᴴ·A</code> within a tolerance.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">NormalMatrixQ(A: ComplexOrRealMatrixInput, tol?: number): boolean</div>
+    <div class="example">NormalMatrixQ(A, tol?)</div>
   </div>
 </div>
 <div class="func-card" id="norme" data-name="norme">
@@ -1481,7 +1454,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Frobenius (Euclidean) norm of a vector or matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">norme(x: unknown): number | Unit</div>
+    <div class="example">norme(x)</div>
   </div>
 </div>
 <div class="func-card" id="normest" data-name="normest">
@@ -1489,7 +1462,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Estimate the 2-norm of a matrix by the power method.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">normest(A: LinalgMatrixInput | SparseMatrix, tol?: number, maxIter?: number): number</div>
+    <div class="example">normest(A, tol?, maxIter?)</div>
   </div>
 </div>
 <div class="func-card" id="normi" data-name="normi">
@@ -1497,7 +1470,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Infinity norm of a vector or matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">normi(x: unknown): number | Unit</div>
+    <div class="example">normi(x)</div>
   </div>
 </div>
 <div class="func-card" id="onenormest" data-name="onenormest">
@@ -1505,7 +1478,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Estimate the 1-norm of a matrix or operator without forming it.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">onenormest(A: LinearOperatorLike, opts?: { t?: number; itmax?: number; computeVectors?: false; }): number</div>
+    <div class="example">onenormest(A, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="ordeig" data-name="ordeig">
@@ -1513,7 +1486,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Eigenvalues of a (quasi-)triangular matrix pair from the diagonal blocks.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">ordeig(T: LinalgMatrixInput, BB?: LinalgMatrixInput): SchurEigenvalue[]</div>
+    <div class="example">ordeig(T, BB?)</div>
   </div>
 </div>
 <div class="func-card" id="OrderedSchurDecomposition" data-name="orderedschurdecomposition">
@@ -1521,7 +1494,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Schur form with the eigenvalues in a requested order.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">OrderedSchurDecomposition(A: readonly [number[][], number[][]], order?: SchurOrder): OrderedGeneralizedSchurResult</div>
+    <div class="example">OrderedSchurDecomposition(A, order?)</div>
   </div>
 </div>
 <div class="func-card" id="ordqz" data-name="ordqz">
@@ -1529,7 +1502,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Reorder a generalized Schur (QZ) decomposition by an eigenvalue rule.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">ordqz(AA: LinalgMatrixInput, BB: LinalgMatrixInput, Q: LinalgMatrixInput, Z: LinalgMatrixInput, select: SchurSelect): OrdQzResult</div>
+    <div class="example">ordqz(AA, BB, Q, Z, select)</div>
   </div>
 </div>
 <div class="func-card" id="ordschur" data-name="ordschur">
@@ -1537,7 +1510,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Reorder a real Schur decomposition by an eigenvalue rule.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">ordschur(U: LinalgMatrixInput, T: LinalgMatrixInput, select: SchurSelect): OrdSchurResult</div>
+    <div class="example">ordschur(U, T, select)</div>
   </div>
 </div>
 <div class="func-card" id="OrthogonalMatrix" data-name="orthogonalmatrix">
@@ -1545,7 +1518,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build a random orthogonal matrix or the orthogonal factor of one.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">OrthogonalMatrix(input: number | ComplexOrRealMatrixInput, seed?: number): number[][]</div>
+    <div class="example">OrthogonalMatrix(n, seed?)</div>
   </div>
 </div>
 <div class="func-card" id="OrthogonalMatrixQ" data-name="orthogonalmatrixq">
@@ -1553,7 +1526,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a matrix has orthonormal columns, rows, or both.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">OrthogonalMatrixQ(A: ComplexOrRealMatrixInput, tolOrOptions?: number | OrthogonalityOptions): boolean</div>
+    <div class="example">OrthogonalMatrixQ(A, tolOrOptions?)</div>
   </div>
 </div>
 <div class="func-card" id="orthogonalProcrustes" data-name="orthogonalprocrustes">
@@ -1561,7 +1534,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Solve the orthogonal Procrustes problem <code>min ‖A·R - B‖</code> over orthogonal <code>R</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">orthogonalProcrustes(A: ComplexOrRealMatrixInput, B: ComplexOrRealMatrixInput): OrthogonalProcrustesResult</div>
+    <div class="example">orthogonalProcrustes(A, B)</div>
   </div>
 </div>
 <div class="func-card" id="outer2d" data-name="outer2d">
@@ -1569,7 +1542,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Outer product of two (nested) numeric arrays.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">outer2d(a: unknown, b: unknown): number[][]</div>
+    <div class="example">outer2d(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="PadLeft" data-name="padleft">
@@ -1577,7 +1550,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Pad a list on the left to a target size.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">PadLeft(list: readonly unknown[], n?: PadSize, padding?: unknown, margin?: number | readonly number[]): unknown[]</div>
+    <div class="example">PadLeft(list, n?, padding?, margin?)</div>
   </div>
 </div>
 <div class="func-card" id="PadRight" data-name="padright">
@@ -1585,7 +1558,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Pad a list on the right to a target size.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">PadRight(list: readonly unknown[], n?: PadSize, padding?: unknown, margin?: number | readonly number[]): unknown[]</div>
+    <div class="example">PadRight(list, n?, padding?, margin?)</div>
   </div>
 </div>
 <div class="func-card" id="pagectranspose" data-name="pagectranspose">
@@ -1593,7 +1566,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Conjugate-transpose the 2-D pages of a stacked array.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pagectranspose&lt;T extends TensorBoxLike&gt;(X: T, opts?: PageOrderOptions): T</div>
+    <div class="example">pagectranspose(X, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="pageeig" data-name="pageeig">
@@ -1601,7 +1574,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Eigenvalues and eigenvectors of stacked square pages.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pageeig(X: PageArrayInput, opts?: PageEigOptions): PageEigResult</div>
+    <div class="example">pageeig(X, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="pageinv" data-name="pageinv">
@@ -1609,7 +1582,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Invert the 2-D pages of a stacked array.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pageinv&lt;T extends TensorBoxLike&gt;(X: T, opts?: PageOrderOptions): T</div>
+    <div class="example">pageinv(X, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="pagelsqminnorm" data-name="pagelsqminnorm">
@@ -1617,7 +1590,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Minimum-norm least-squares solve per page.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pagelsqminnorm(A: PageArrayInput, B: PageArrayInput, options?: PageToleranceOptions): unknown</div>
+    <div class="example">pagelsqminnorm(A, B, options?)</div>
   </div>
 </div>
 <div class="func-card" id="pagemldivide" data-name="pagemldivide">
@@ -1625,7 +1598,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Solve <code>A·X = B</code> page by page (left division).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pagemldivide&lt;T extends TensorBoxLike&gt;(A: T, B: PageArrayInput, opts?: PageOrderOptions): T</div>
+    <div class="example">pagemldivide(A, B, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="pagemrdivide" data-name="pagemrdivide">
@@ -1633,7 +1606,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Solve <code>X·B = A</code> page by page (right division).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pagemrdivide&lt;T extends TensorBoxLike&gt;(A: T, B: PageArrayInput, opts?: PageOrderOptions): T</div>
+    <div class="example">pagemrdivide(A, B, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="pagenorm" data-name="pagenorm">
@@ -1641,7 +1614,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Matrix norm of each 2-D page.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pagenorm(X: PageArrayInput, pOrOpts?: MatrixNormOptions['ord'] | PageNormOptions, opts?: PageOrderOptions): unknown</div>
+    <div class="example">pagenorm(X, p?, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="pagepinv" data-name="pagepinv">
@@ -1649,7 +1622,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Pseudoinverse of each 2-D page.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pagepinv(X: PageArrayInput, options?: PageToleranceOptions): unknown</div>
+    <div class="example">pagepinv(X, options?)</div>
   </div>
 </div>
 <div class="func-card" id="pagesvd" data-name="pagesvd">
@@ -1657,7 +1630,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">SVD of each 2-D page.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pagesvd(X: PageArrayInput, opts: PageSvdOptions &amp; ({ computeUv: false; } | { compute_uv: false; })): unknown</div>
+    <div class="example">pagesvd(X, opts)</div>
   </div>
 </div>
 <div class="func-card" id="pagetranspose" data-name="pagetranspose">
@@ -1665,7 +1638,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Transpose the 2-D pages of a stacked array.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pagetranspose&lt;T extends TensorBoxLike&gt;(X: T, opts?: PageOrderOptions): T</div>
+    <div class="example">pagetranspose(X, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="pcg" data-name="pcg">
@@ -1673,23 +1646,15 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Preconditioned conjugate-gradient solve for SPD systems.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pcg(A: SparseOperatorInput, b: readonly number[], opts?: PcgOptions): SparseKrylovResult</div>
+    <div class="example">pcg(A, b, opts?)</div>
   </div>
 </div>
-<div class="func-card" id="permanent" data-name="permanent">
-  <div class="func-name"><a href="../reference/exports/matrix/operations/p-1/permanent-2.html">permanent</a></div>
+<div class="func-card" id="permanent" data-name="permanent permanent">
+  <div class="func-name"><a href="../reference/exports/matrix/operations/p-1/permanent-2.html">permanent</a><span class="alternate" id="Permanent"> · Also exported as <code>Permanent</code></span></div>
   <div class="func-desc">Compute the permanent of a square matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">permanent(A: LinalgMatrixInput): number</div>
-  </div>
-</div>
-<div class="func-card" id="Permanent" data-name="permanent">
-  <div class="func-name"><a href="../reference/exports/matrix/operations/p-1/Permanent.html">Permanent</a></div>
-  <div class="func-desc">Compute the permanent of a square matrix.</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">Permanent(A: LinalgMatrixInput): number</div>
+    <div class="example">permanent(A)</div>
   </div>
 </div>
 <div class="func-card" id="PermutationMatrix" data-name="permutationmatrix">
@@ -1697,7 +1662,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build a permutation matrix from a permutation list.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">PermutationMatrix(perm: SpecialMatrixVectorInput): number[][]</div>
+    <div class="example">PermutationMatrix(perm)</div>
   </div>
 </div>
 <div class="func-card" id="PfaffianDet" data-name="pfaffiandet">
@@ -1705,7 +1670,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Pfaffian of an antisymmetric matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">PfaffianDet(A: readonly (readonly number[])[]): number</div>
+    <div class="example">PfaffianDet(A)</div>
   </div>
 </div>
 <div class="func-card" id="pinvh" data-name="pinvh">
@@ -1713,7 +1678,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Moore-Penrose pseudoinverse of a symmetric or Hermitian matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pinvh(A: ComplexOrRealMatrixInput, options: PinvhOptions &amp; { returnRank: true; }): PinvhRankResult</div>
+    <div class="example">pinvh(A, options)</div>
   </div>
 </div>
 <div class="func-card" id="planerot" data-name="planerot">
@@ -1721,7 +1686,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build the Givens plane rotation zeroing the second entry of a 2-vector.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">planerot(x: readonly number[] | Float64Array): PlanerotResult</div>
+    <div class="example">planerot(x)</div>
   </div>
 </div>
 <div class="func-card" id="PolynomialHermiteDecomposition" data-name="polynomialhermitedecomposition">
@@ -1729,7 +1694,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Row Hermite form of a polynomial matrix with its transformation.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">PolynomialHermiteDecomposition(A: PolynomialMatrixInput, options: CoefficientOutputOptions): PolynomialHermiteResult&lt;Fraction[]&gt;</div>
+    <div class="example">PolynomialHermiteDecomposition(A, options)</div>
   </div>
 </div>
 <div class="func-card" id="PolynomialHermiteReduce" data-name="polynomialhermitereduce">
@@ -1737,7 +1702,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Row Hermite form of a polynomial matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">PolynomialHermiteReduce(A: PolynomialMatrixInput, options: CoefficientOutputOptions): Fraction[][][]</div>
+    <div class="example">PolynomialHermiteReduce(A, options)</div>
   </div>
 </div>
 <div class="func-card" id="PolynomialSmithDecomposition" data-name="polynomialsmithdecomposition">
@@ -1745,7 +1710,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Diagonal (Smith) form of a polynomial matrix with both transformations.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">PolynomialSmithDecomposition(A: PolynomialMatrixInput, options: CoefficientOutputOptions): PolynomialSmithResult&lt;Fraction[]&gt;</div>
+    <div class="example">PolynomialSmithDecomposition(A, options)</div>
   </div>
 </div>
 <div class="func-card" id="PolynomialSmithReduce" data-name="polynomialsmithreduce">
@@ -1753,7 +1718,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Smith diagonal form of a polynomial matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">PolynomialSmithReduce(A: PolynomialMatrixInput, options: CoefficientOutputOptions): Fraction[][][]</div>
+    <div class="example">PolynomialSmithReduce(A, options)</div>
   </div>
 </div>
 <div class="func-card" id="PopovDecomposition" data-name="popovdecomposition">
@@ -1761,7 +1726,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Popov (row-reduced) form of a polynomial matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">PopovDecomposition(A: PolynomialMatrixInput, options: CoefficientOutputOptions): PopovDecompositionResult&lt;Fraction[]&gt;</div>
+    <div class="example">PopovDecomposition(A, options)</div>
   </div>
 </div>
 <div class="func-card" id="PositiveDefiniteMatrixQ" data-name="positivedefinitematrixq">
@@ -1769,7 +1734,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a symmetric or Hermitian matrix has all eigenvalues positive.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">PositiveDefiniteMatrixQ(A: ComplexOrRealMatrixInput, tol?: number): boolean</div>
+    <div class="example">PositiveDefiniteMatrixQ(A, tol?)</div>
   </div>
 </div>
 <div class="func-card" id="PositiveSemidefiniteMatrixQ" data-name="positivesemidefinitematrixq">
@@ -1777,7 +1742,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a symmetric or Hermitian matrix has no negative eigenvalues.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">PositiveSemidefiniteMatrixQ(A: ComplexOrRealMatrixInput, tol?: number): boolean</div>
+    <div class="example">PositiveSemidefiniteMatrixQ(A, tol?)</div>
   </div>
 </div>
 <div class="func-card" id="qmr" data-name="qmr">
@@ -1785,7 +1750,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Solve a square system with the quasi-minimal-residual method.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">qmr(A: SparseOperatorInput, b: readonly number[], opts?: QmrOptions): SparseKrylovResult</div>
+    <div class="example">qmr(A, b, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="qr_delete" data-name="qr_delete">
@@ -1793,7 +1758,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Snake-case spelling of <code>qrDelete</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">qr_delete(Q: LinalgMatrixInput, R: LinalgMatrixInput, k: number, p?: number, which?: QrWhich): QrUpdateResult</div>
+    <div class="example">qr_delete(Q, R, k, p?, which?)</div>
   </div>
 </div>
 <div class="func-card" id="qr_insert" data-name="qr_insert">
@@ -1801,7 +1766,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Snake-case spelling of <code>qrInsert</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">qr_insert(Q: LinalgMatrixInput, R: LinalgMatrixInput, u: readonly number[] | Float64Array | readonly (readonly number[])[], k: number, which?: QrWhich): QrUpdateResult</div>
+    <div class="example">qr_insert(Q, R, u, k, which?)</div>
   </div>
 </div>
 <div class="func-card" id="qr_update" data-name="qr_update">
@@ -1809,39 +1774,23 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Snake-case spelling of <code>qrUpdate</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">qr_update(Q: LinalgMatrixInput, R: LinalgMatrixInput, u: readonly number[] | Float64Array | readonly (readonly number[])[], v: readonly number[] | Float64Array | readonly (readonly number[])[]): QrUpdateResult</div>
+    <div class="example">qr_update(Q, R, u, v)</div>
   </div>
 </div>
-<div class="func-card" id="qrdelete" data-name="qrdelete">
-  <div class="func-name"><a href="../reference/exports/matrix/operations/q-r/qrdelete-2.html">qrdelete</a></div>
-  <div class="func-desc">Lower-case spelling of <code>qrDelete</code>.</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">qrdelete(Q: LinalgMatrixInput, R: LinalgMatrixInput, k: number, p?: number, which?: QrWhich): QrUpdateResult</div>
-  </div>
-</div>
-<div class="func-card" id="qrDelete" data-name="qrdelete">
-  <div class="func-name"><a href="../reference/exports/matrix/operations/q-r/qrDelete.html">qrDelete</a></div>
+<div class="func-card" id="qrDelete" data-name="qrdelete qrdelete">
+  <div class="func-name"><a href="../reference/exports/matrix/operations/q-r/qrDelete.html">qrDelete</a><span class="alternate" id="qrdelete"> · Also exported as <code>qrdelete</code></span></div>
   <div class="func-desc">Remove rows or columns from a QR factorization by Givens downdating.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">qrDelete(Q: LinalgMatrixInput, R: LinalgMatrixInput, k: number, p?: number, which?: QrWhich): QrUpdateResult</div>
+    <div class="example">qrDelete(Q, R, k, p?, which?)</div>
   </div>
 </div>
-<div class="func-card" id="qrinsert" data-name="qrinsert">
-  <div class="func-name"><a href="../reference/exports/matrix/operations/q-r/qrinsert-2.html">qrinsert</a></div>
-  <div class="func-desc">Lower-case spelling of <code>qrInsert</code>.</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">qrinsert(Q: LinalgMatrixInput, R: LinalgMatrixInput, u: readonly number[] | Float64Array | readonly (readonly number[])[], k: number, which?: QrWhich): QrUpdateResult</div>
-  </div>
-</div>
-<div class="func-card" id="qrInsert" data-name="qrinsert">
-  <div class="func-name"><a href="../reference/exports/matrix/operations/q-r/qrInsert.html">qrInsert</a></div>
+<div class="func-card" id="qrInsert" data-name="qrinsert qrinsert">
+  <div class="func-name"><a href="../reference/exports/matrix/operations/q-r/qrInsert.html">qrInsert</a><span class="alternate" id="qrinsert"> · Also exported as <code>qrinsert</code></span></div>
   <div class="func-desc">Insert rows or columns into a QR factorization by Givens rotations.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">qrInsert(Q: LinalgMatrixInput, R: LinalgMatrixInput, u: readonly number[] | Float64Array | readonly (readonly number[])[], k: number, which?: QrWhich): QrUpdateResult</div>
+    <div class="example">qrInsert(Q, R, u, k, which?)</div>
   </div>
 </div>
 <div class="func-card" id="qrMultiply" data-name="qrmultiply">
@@ -1849,23 +1798,15 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Apply a QR factor to new right-hand sides.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">qrMultiply(A: LinalgMatrixInput, c: readonly number[], options?: QrMultiplyOptions): QrMultiplyResult&lt;number[]&gt;</div>
+    <div class="example">qrMultiply(A, c, options?)</div>
   </div>
 </div>
-<div class="func-card" id="qrupdate" data-name="qrupdate">
-  <div class="func-name"><a href="../reference/exports/matrix/operations/q-r/qrupdate-2.html">qrupdate</a></div>
-  <div class="func-desc">Lower-case spelling of <code>qrUpdate</code>.</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">qrupdate(Q: LinalgMatrixInput, R: LinalgMatrixInput, u: readonly number[] | Float64Array | readonly (readonly number[])[], v: readonly number[] | Float64Array | readonly (readonly number[])[]): QrUpdateResult</div>
-  </div>
-</div>
-<div class="func-card" id="qrUpdate" data-name="qrupdate">
-  <div class="func-name"><a href="../reference/exports/matrix/operations/q-r/qrUpdate.html">qrUpdate</a></div>
+<div class="func-card" id="qrUpdate" data-name="qrupdate qrupdate">
+  <div class="func-name"><a href="../reference/exports/matrix/operations/q-r/qrUpdate.html">qrUpdate</a><span class="alternate" id="qrupdate"> · Also exported as <code>qrupdate</code></span></div>
   <div class="func-desc">Apply a rank-1 (or column block) update to a QR factorization.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">qrUpdate(Q: LinalgMatrixInput, R: LinalgMatrixInput, u: readonly number[] | Float64Array | readonly (readonly number[])[], v: readonly number[] | Float64Array | readonly (readonly number[])[]): QrUpdateResult</div>
+    <div class="example">qrUpdate(Q, R, u, v)</div>
   </div>
 </div>
 <div class="func-card" id="RangeSpace" data-name="rangespace">
@@ -1873,7 +1814,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Orthonormal basis of the column space (range) of a matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">RangeSpace(A: readonly (readonly number[])[], options?: RankToleranceOptions): number[][]</div>
+    <div class="example">RangeSpace(A, options?)</div>
   </div>
 </div>
 <div class="func-card" id="RankDecomposition" data-name="rankdecomposition">
@@ -1881,7 +1822,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Factor a matrix as <code>C·F</code> with the rank in between.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">RankDecomposition(A: readonly (readonly number[])[], options?: RankToleranceOptions): RankDecompositionResult</div>
+    <div class="example">RankDecomposition(A, options?)</div>
   </div>
 </div>
 <div class="func-card" id="rcond" data-name="rcond">
@@ -1889,7 +1830,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Reciprocal condition number estimate (1-norm) of a square matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">rcond(A: LinalgMatrixInput): number</div>
+    <div class="example">rcond(A)</div>
   </div>
 </div>
 <div class="func-card" id="ReflectionMatrix" data-name="reflectionmatrix">
@@ -1897,7 +1838,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build the Householder-like reflection across the hyperplane normal to a vector.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">ReflectionMatrix(v: ComplexVectorInput): number[][] | Complex[][]</div>
+    <div class="example">ReflectionMatrix(v)</div>
   </div>
 </div>
 <div class="func-card" id="rosser" data-name="rosser">
@@ -1905,7 +1846,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build the classic 8 × 8 Rosser test matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">rosser(): number[][]</div>
+    <div class="example">rosser()</div>
   </div>
 </div>
 <div class="func-card" id="rsf2csf" data-name="rsf2csf">
@@ -1913,7 +1854,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Convert a real Schur form to its complex Schur form.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">rsf2csf(U: LinalgMatrixInput, T?: LinalgMatrixInput): Rsf2CsfResult</div>
+    <div class="example">rsf2csf(U, T?)</div>
   </div>
 </div>
 <div class="func-card" id="ScalingMatrix" data-name="scalingmatrix">
@@ -1921,7 +1862,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build the diagonal scaling matrix of a vector of factors.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">ScalingMatrix(s: SpecialMatrixVectorInput | number, v?: SpecialMatrixVectorInput): number[][]</div>
+    <div class="example">ScalingMatrix(s, v?)</div>
   </div>
 </div>
 <div class="func-card" id="ShearingMatrix" data-name="shearingmatrix">
@@ -1929,7 +1870,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build a shear transformation by an angle along a direction.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">ShearingMatrix(theta: number, v: SpecialMatrixVectorInput, n: SpecialMatrixVectorInput): number[][]</div>
+    <div class="example">ShearingMatrix(theta, v, n)</div>
   </div>
 </div>
 <div class="func-card" id="ShenCastanMatrix" data-name="shencastanmatrix">
@@ -1937,7 +1878,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build the Shen-Castan IIR-smoothing kernel (with optional derivatives).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">ShenCastanMatrix(spec: ScaleKernelSpec, derivatives?: number | readonly [number, number], options?: ShenCastanMatrixOptions): number[][]</div>
+    <div class="example">ShenCastanMatrix(spec, derivatives?, options?)</div>
   </div>
 </div>
 <div class="func-card" id="sinhm" data-name="sinhm">
@@ -1945,7 +1886,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Matrix hyperbolic sine, <code>sinh(A)</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sinhm(A: readonly (readonly number[])[]): number[][]</div>
+    <div class="example">sinhm(A)</div>
   </div>
 </div>
 <div class="func-card" id="SmithDecomposition" data-name="smithdecomposition">
@@ -1953,7 +1894,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Two-sided diagonal (Smith) form of an integer matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">SmithDecomposition(A: IntegerMatrixInput): SmithDecompositionResult</div>
+    <div class="example">SmithDecomposition(A)</div>
   </div>
 </div>
 <div class="func-card" id="SmithReduce" data-name="smithreduce">
@@ -1961,7 +1902,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Return the Smith normal form of an integer matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">SmithReduce(A: IntegerMatrixInput): bigint[][]</div>
+    <div class="example">SmithReduce(A)</div>
   </div>
 </div>
 <div class="func-card" id="solveBatched" data-name="solvebatched">
@@ -1969,7 +1910,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Solve <code>A·x = b</code> for stacks of square matrices.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">solveBatched&lt;T extends TensorBoxLike&gt;(A: T, b: PageArrayInput): T</div>
+    <div class="example">solveBatched(A, b)</div>
   </div>
 </div>
 <div class="func-card" id="solveCirculant" data-name="solvecirculant">
@@ -1977,7 +1918,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Solve <code>C·x = b</code> for the circulant matrix of first column <code>c</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">solveCirculant(c: readonly number[], b: readonly number[], options?: SolveCirculantOptions): number[]</div>
+    <div class="example">solveCirculant(c, b, options?)</div>
   </div>
 </div>
 <div class="func-card" id="solvehBanded" data-name="solvehbanded">
@@ -1985,7 +1926,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Solve a Hermitian positive-definite banded system (upper-stored bands).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">solvehBanded(ab: readonly (readonly number[])[], b: readonly number[], options?: SolvehBandedOptions): number[]</div>
+    <div class="example">solvehBanded(ab, b, options?)</div>
   </div>
 </div>
 <div class="func-card" id="spalloc" data-name="spalloc">
@@ -1993,7 +1934,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Allocate an empty sparse matrix of given shape.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">spalloc(m: number, n: number, nzmax?: number): SparseMatrix</div>
+    <div class="example">spalloc(m, n, nzmax?)</div>
   </div>
 </div>
 <div class="func-card" id="Span" data-name="span">
@@ -2001,7 +1942,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build a slice specification <code>start ;; end</code> with a step.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">Span(start?: SpanEnd, end?: SpanEnd, step?: number): SpanSpec</div>
+    <div class="example">Span(start?, end?, step?)</div>
   </div>
 </div>
 <div class="func-card" id="sparseBlockDiag" data-name="sparseblockdiag">
@@ -2009,7 +1950,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Stack matrices into one sparse block-diagonal matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sparseBlockDiag(matrices: readonly SparseMatrixInput[]): SparseMatrix</div>
+    <div class="example">sparseBlockDiag(matrices)</div>
   </div>
 </div>
 <div class="func-card" id="sparseBmat" data-name="sparsebmat">
@@ -2017,7 +1958,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Assemble a sparse matrix from a 2-D grid of blocks.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sparseBmat(blocks: ReadonlyArray&lt;readonly SparseBlockEntry[]&gt;): SparseMatrix</div>
+    <div class="example">sparseBmat(blocks)</div>
   </div>
 </div>
 <div class="func-card" id="sparseConnectedComponents" data-name="sparseconnectedcomponents">
@@ -2025,7 +1966,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Label the connected components of a sparse adjacency pattern.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sparseConnectedComponents(A: SparseMatrixInput, opts?: ConnectedComponentsOptions): ConnectedComponentsResult</div>
+    <div class="example">sparseConnectedComponents(A, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="sparseExpm" data-name="sparseexpm">
@@ -2033,7 +1974,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Sparse matrix exponential by Padé scaling-and-squaring.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sparseExpm(A: SparseMatrixInput): SparseMatrix</div>
+    <div class="example">sparseExpm(A)</div>
   </div>
 </div>
 <div class="func-card" id="sparseEye" data-name="sparseeye">
@@ -2041,7 +1982,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build a sparse identity (or shifted identity) matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sparseEye(m: number, n?: number, k?: number): SparseMatrix</div>
+    <div class="example">sparseEye(m, n?, k?)</div>
   </div>
 </div>
 <div class="func-card" id="sparseFind" data-name="sparsefind">
@@ -2049,7 +1990,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">List the stored nonzero triples of a sparse matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sparseFind(A: SparseMatrixInput): SparseFindResult</div>
+    <div class="example">sparseFind(A)</div>
   </div>
 </div>
 <div class="func-card" id="sparseHstack" data-name="sparsehstack">
@@ -2057,7 +1998,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Concatenate sparse matrices row-wise (side by side).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sparseHstack(blocks: readonly SparseMatrixInput[]): SparseMatrix</div>
+    <div class="example">sparseHstack(blocks)</div>
   </div>
 </div>
 <div class="func-card" id="sparseInv" data-name="sparseinv">
@@ -2065,7 +2006,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Sparse inverse of a square matrix through its LU factors.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sparseInv(A: SparseMatrixInput): SparseMatrix</div>
+    <div class="example">sparseInv(A)</div>
   </div>
 </div>
 <div class="func-card" id="sparseKron" data-name="sparsekron">
@@ -2073,7 +2014,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Sparse Kronecker product of two matrices.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sparseKron(A: SparseMatrixInput, B: SparseMatrixInput): SparseMatrix</div>
+    <div class="example">sparseKron(A, B)</div>
   </div>
 </div>
 <div class="func-card" id="sparseKronsum" data-name="sparsekronsum">
@@ -2081,7 +2022,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Sparse Kronecker sum <code>A ⊗ I + I ⊗ B</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sparseKronsum(A: SparseMatrixInput, B: SparseMatrixInput): SparseMatrix</div>
+    <div class="example">sparseKronsum(A, B)</div>
   </div>
 </div>
 <div class="func-card" id="sparseMatrixPower" data-name="sparsematrixpower">
@@ -2089,7 +2030,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Integer power of a sparse square matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sparseMatrixPower(A: SparseMatrixInput, power: number): SparseMatrix</div>
+    <div class="example">sparseMatrixPower(A, power)</div>
   </div>
 </div>
 <div class="func-card" id="sparseVstack" data-name="sparsevstack">
@@ -2097,7 +2038,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Concatenate sparse matrices column-wise (one on top of the other).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sparseVstack(blocks: readonly SparseMatrixInput[]): SparseMatrix</div>
+    <div class="example">sparseVstack(blocks)</div>
   </div>
 </div>
 <div class="func-card" id="spaugment" data-name="spaugment">
@@ -2105,7 +2046,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build the <code>[c·I, A; Aᵀ, 0]</code> augmented block matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">spaugment(A: SparseMatrixInput, c?: number): SparseMatrix</div>
+    <div class="example">spaugment(A, c?)</div>
   </div>
 </div>
 <div class="func-card" id="spbandwidth" data-name="spbandwidth">
@@ -2113,7 +2054,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Lower and upper half-bandwidth of a sparse matrix's stored structure.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">spbandwidth(A: SparseMatrixInput): SpbandwidthResult</div>
+    <div class="example">spbandwidth(A)</div>
   </div>
 </div>
 <div class="func-card" id="spdiags" data-name="spdiags">
@@ -2121,7 +2062,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build a sparse matrix from an m × n grid of diagonals.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">spdiags(data: readonly number[] | ReadonlyArray&lt;readonly number[] | Float64Array&gt;, diagsOffsets: number | readonly number[], m?: number, n?: number): SparseMatrix</div>
+    <div class="example">spdiags(data, offsets, m?, n?)</div>
   </div>
 </div>
 <div class="func-card" id="spfun" data-name="spfun">
@@ -2129,7 +2070,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Apply a function to the stored nonzeros only.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">spfun(fn: (value: number, row: number, col: number) =&gt; number, A: SparseMatrixInput): SparseMatrix</div>
+    <div class="example">spfun(fn, A)</div>
   </div>
 </div>
 <div class="func-card" id="spilu" data-name="spilu">
@@ -2137,7 +2078,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Incomplete LU factorization with SuperLU's ILU options.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">spilu(A: SparseMatrixInput, opts?: SpiluOptions): SuperLU</div>
+    <div class="example">spilu(A, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="splu" data-name="splu">
@@ -2145,7 +2086,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Sparse LU factorization (SuperLU) of a square matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">splu(A: SparseMatrixInput, opts?: SpluOptions): SuperLU</div>
+    <div class="example">splu(A, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="spnorm" data-name="spnorm">
@@ -2153,7 +2094,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Sparse matrix norm in the supported orders.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">spnorm(A: SparseMatrixInput, ord?: SparseNormOrd): number</div>
+    <div class="example">spnorm(A, ord?)</div>
   </div>
 </div>
 <div class="func-card" id="spones" data-name="spones">
@@ -2161,7 +2102,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Replace stored nonzeros with ones.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">spones(A: SparseMatrixInput): SparseMatrix</div>
+    <div class="example">spones(A)</div>
   </div>
 </div>
 <div class="func-card" id="sprand" data-name="sprand">
@@ -2169,7 +2110,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Sparse random matrix with uniform entries.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sprand(m: number, n: number, p: number, seed?: SparseRngSeed): SparseMatrix</div>
+    <div class="example">sprand(m, n, p, seed?)</div>
   </div>
 </div>
 <div class="func-card" id="sprandn" data-name="sprandn">
@@ -2177,7 +2118,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Sparse random matrix with normal entries.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sprandn(m: number, n: number, p: number, seed?: SparseRngSeed): SparseMatrix</div>
+    <div class="example">sprandn(m, n, p, seed?)</div>
   </div>
 </div>
 <div class="func-card" id="sprandsym" data-name="sprandsym">
@@ -2185,7 +2126,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Sparse random symmetric matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sprandsym(n: number, p: number, opts?: SprandsymOptions): SparseMatrix</div>
+    <div class="example">sprandsym(n, p, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="sprank" data-name="sprank">
@@ -2193,7 +2134,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Structural rank of a sparse pattern.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sprank(A: SparseMatrixInput): number</div>
+    <div class="example">sprank(A)</div>
   </div>
 </div>
 <div class="func-card" id="spsolve" data-name="spsolve">
@@ -2201,7 +2142,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Solve a sparse square system with the exact LU factors.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">spsolve(A: SparseMatrixInput, b: readonly number[] | Float64Array, opts?: SpluOptions): number[]</div>
+    <div class="example">spsolve(A, b, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="spsolveTriangular" data-name="spsolvetriangular">
@@ -2209,7 +2150,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Solve a triangular sparse system by direct substitution.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">spsolveTriangular(A: SparseMatrixInput, b: readonly number[] | Float64Array, opts?: SpsolveTriangularOptions): number[]</div>
+    <div class="example">spsolveTriangular(A, b, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="SquareMatrixQ" data-name="squarematrixq">
@@ -2217,11 +2158,11 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is a nonempty square 2-D array or matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">SquareMatrixQ(expr: unknown): boolean</div>
+    <div class="example">SquareMatrixQ(expr)</div>
   </div>
 </div>
 <div class="func-card" id="SuperLU" data-name="superlu">
-  <div class="func-name"><a href="../reference/exports/linalg/SuperLU.html">SuperLU</a></div>
+  <div class="func-name"><a href="../reference/exports/matrix/SuperLU.html">SuperLU</a></div>
   <div class="func-desc">Stores a sparse LU or incomplete LU factorization and uses it to solve linear systems.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
@@ -2233,7 +2174,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Singular value decomposition <code>A = U·diag(S)·Vᵀ</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">svd&lt;const TOpts extends SVDOptions | 'econ' | 'full' | undefined = undefined&gt;(matrix: DecompositionMatrixInput, options?: TOpts): SVDReturn&lt;TOpts&gt;</div>
+    <div class="example">svd(matrix, options?)</div>
   </div>
 </div>
 <div class="func-card" id="svdappend" data-name="svdappend">
@@ -2241,7 +2182,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Incremental SVD update when appending rows or columns.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">svdappend(U: LinalgMatrixInput, S: readonly number[] | Float64Array, V: LinalgMatrixInput, B: LinalgMatrixInput, options?: SvdAppendOptions): SvdAppendResult</div>
+    <div class="example">svdappend(U, S, V, B, options?)</div>
   </div>
 </div>
 <div class="func-card" id="svdBatched" data-name="svdbatched">
@@ -2249,7 +2190,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">SVD of stacked matrix pages.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">svdBatched(A: PageArrayInput, options: PageSvdOptions &amp; ({ computeUv: false; } | { compute_uv: false; })): unknown</div>
+    <div class="example">svdBatched(A, options)</div>
   </div>
 </div>
 <div class="func-card" id="svdsketch" data-name="svdsketch">
@@ -2257,7 +2198,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Tolerance-driven adaptive randomized SVD sketch.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">svdsketch(A: LinalgMatrixInput, tol?: number, options?: SvdSketchOptions): SvdSketchResult</div>
+    <div class="example">svdsketch(A, tol?, options?)</div>
   </div>
 </div>
 <div class="func-card" id="svdvals" data-name="svdvals">
@@ -2265,7 +2206,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Singular values of a matrix or a batched stack.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">svdvals(A: LinalgMatrixInput | readonly unknown[]): number[] | unknown[]</div>
+    <div class="example">svdvals(A)</div>
   </div>
 </div>
 <div class="func-card" id="symamd" data-name="symamd">
@@ -2273,7 +2214,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Symmetric approximate minimum-degree ordering.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">symamd(A: SparseMatrixInput): number[]</div>
+    <div class="example">symamd(A)</div>
   </div>
 </div>
 <div class="func-card" id="symbfact" data-name="symbfact">
@@ -2281,7 +2222,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Symbolic Cholesky factorization of a sparse pattern.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">symbfact(A: SparseMatrixInput, mode?: EtreeMode): SymbfactResult</div>
+    <div class="example">symbfact(A, mode?)</div>
   </div>
 </div>
 <div class="func-card" id="SymbolicDeltaProductArray" data-name="symbolicdeltaproductarray">
@@ -2289,7 +2230,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build the delta array of grouped equal-index patterns.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">SymbolicDeltaProductArray(dims: readonly number[], groups: readonly (readonly number[])[]): ArrayDeltaExpr</div>
+    <div class="example">SymbolicDeltaProductArray(dims, groups)</div>
   </div>
 </div>
 <div class="func-card" id="SymbolicIdentityArray" data-name="symbolicidentityarray">
@@ -2297,7 +2238,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build the symbolic identity (index-equal) array for paired axes.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">SymbolicIdentityArray(dims: readonly number[]): ArrayDeltaExpr</div>
+    <div class="example">SymbolicIdentityArray(dims)</div>
   </div>
 </div>
 <div class="func-card" id="SymbolicOnesArray" data-name="symboliconesarray">
@@ -2305,7 +2246,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build the symbolic all-ones array of given dimensions.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">SymbolicOnesArray(dims: readonly number[]): ArrayDeltaExpr</div>
+    <div class="example">SymbolicOnesArray(dims)</div>
   </div>
 </div>
 <div class="func-card" id="SymbolicZerosArray" data-name="symboliczerosarray">
@@ -2313,7 +2254,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build the symbolic all-zero array of given dimensions.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">SymbolicZerosArray(dims: readonly number[]): ArrayZeroExpr</div>
+    <div class="example">SymbolicZerosArray(dims)</div>
   </div>
 </div>
 <div class="func-card" id="SymmetricMatrix" data-name="symmetricmatrix">
@@ -2321,7 +2262,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build the symmetric matrix matching one triangle of the input.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">SymmetricMatrix(A: ComplexOrRealMatrixInput, mode?: SymmetryMode): number[][] | Complex[][]</div>
+    <div class="example">SymmetricMatrix(A, mode?)</div>
   </div>
 </div>
 <div class="func-card" id="SymmetricMatrixQ" data-name="symmetricmatrixq">
@@ -2329,7 +2270,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether <code>Aᵀ = A</code> within a tolerance.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">SymmetricMatrixQ(A: ComplexOrRealMatrixInput, tol?: number): boolean</div>
+    <div class="example">SymmetricMatrixQ(A, tol?)</div>
   </div>
 </div>
 <div class="func-card" id="Symmetrize" data-name="symmetrize">
@@ -2337,7 +2278,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Project an array onto a symmetry class.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">Symmetrize(tensor: PageArrayInput, symmetry?: ArraySymmetry): SymmetrizedArrayObject</div>
+    <div class="example">Symmetrize(tensor, symmetry?)</div>
   </div>
 </div>
 <div class="func-card" id="SymmetrizedArray" data-name="symmetrizedarray">
@@ -2345,7 +2286,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build a symmetric or structured array from symmetry rules.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">SymmetrizedArray(rules: readonly SymmetrizedRule[], dims: readonly number[], symmetry?: ArraySymmetry): SymmetrizedArrayObject</div>
+    <div class="example">SymmetrizedArray(rules, dims, symmetry?)</div>
   </div>
 </div>
 <div class="func-card" id="symmlq" data-name="symmlq">
@@ -2353,7 +2294,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Solve a symmetric (possibly indefinite) system with SYMMLQ.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">symmlq(A: SparseOperatorInput, b: readonly number[], opts?: SparseKrylovOptions): SparseKrylovResult</div>
+    <div class="example">symmlq(A, b, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="symrcm" data-name="symrcm">
@@ -2361,7 +2302,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Reverse Cuthill-McKee ordering of a symmetric pattern.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">symrcm(A: SparseMatrixInput): number[]</div>
+    <div class="example">symrcm(A)</div>
   </div>
 </div>
 <div class="func-card" id="tanhm" data-name="tanhm">
@@ -2369,7 +2310,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Matrix hyperbolic tangent, <code>tanh(A)</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">tanhm(A: readonly (readonly number[])[]): number[][]</div>
+    <div class="example">tanhm(A)</div>
   </div>
 </div>
 <div class="func-card" id="tanm" data-name="tanm">
@@ -2377,7 +2318,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Matrix tangent, <code>tan(A)</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">tanm(A: readonly (readonly number[])[]): number[][]</div>
+    <div class="example">tanm(A)</div>
   </div>
 </div>
 <div class="func-card" id="TargetStructure" data-name="targetstructure">
@@ -2385,7 +2326,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Rebuild an array in the requested structural form.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">TargetStructure(array: PageArrayInput, structure: 'Structured'): StructuredArray</div>
+    <div class="example">TargetStructure(array, structure)</div>
   </div>
 </div>
 <div class="func-card" id="tensorinv" data-name="tensorinv">
@@ -2393,7 +2334,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Inverse of an array as a linear map between tensors.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">tensorinv(a: PageArrayInput, ind?: number): unknown</div>
+    <div class="example">tensorinv(a, ind?)</div>
   </div>
 </div>
 <div class="func-card" id="tensorsolve" data-name="tensorsolve">
@@ -2401,7 +2342,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Solve <code>tensordot(a, x, axes) = b</code> for the array <code>x</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">tensorsolve(a: PageArrayInput, b: PageArrayInput, axes?: readonly number[]): unknown</div>
+    <div class="example">tensorsolve(a, b, axes?)</div>
   </div>
 </div>
 <div class="func-card" id="TensorWedge" data-name="tensorwedge">
@@ -2409,7 +2350,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Antisymmetrize the product of arrays (the wedge / exterior product).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">TensorWedge(...tensors: readonly (PageArrayInput | SymmetrizedArrayObject | number)[]): SymmetrizedArrayObject</div>
+    <div class="example">TensorWedge(...tensors)</div>
   </div>
 </div>
 <div class="func-card" id="tfqmr" data-name="tfqmr">
@@ -2417,7 +2358,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Solve a square system with transpose-free QMR.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">tfqmr(A: SparseOperatorInput, b: readonly number[], opts?: SparseKrylovOptions): SparseKrylovResult</div>
+    <div class="example">tfqmr(A, b, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="toeplitz" data-name="toeplitz">
@@ -2425,7 +2366,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build a Toeplitz matrix from column (and optionally row) vectors.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">toeplitz(c: readonly number[] | Float64Array, r?: readonly number[] | Float64Array): number[][]</div>
+    <div class="example">toeplitz(c, r?)</div>
   </div>
 </div>
 <div class="func-card" id="traceOffset" data-name="traceoffset">
@@ -2433,7 +2374,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Sum a diagonal of a stacked array along two axes.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">traceOffset(A: unknown, offset?: number, axis1?: number, axis2?: number): number | unknown[]</div>
+    <div class="example">traceOffset(A, offset?, axis1?, axis2?)</div>
   </div>
 </div>
 <div class="func-card" id="UnitVector" data-name="unitvector">
@@ -2441,7 +2382,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build the canonical unit vector with a target structure.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">UnitVector(k: number): number[]</div>
+    <div class="example">UnitVector(k)</div>
   </div>
 </div>
 <div class="func-card" id="unmesh" data-name="unmesh">
@@ -2449,7 +2390,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Oriented edge-node incidence structure of a mesh.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">unmesh(edges: ReadonlyArray&lt;readonly [number, number]&gt; | SparseMatrixInput, numNodes?: number): UnmeshResult</div>
+    <div class="example">unmesh(edges, numNodes?)</div>
   </div>
 </div>
 <div class="func-card" id="UpperTriangularMatrix" data-name="uppertriangularmatrix">
@@ -2457,7 +2398,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build an upper-triangular matrix from one triangle of the input.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">UpperTriangularMatrix(A: ComplexOrRealMatrixInput, k?: number): number[][] | Complex[][]</div>
+    <div class="example">UpperTriangularMatrix(A, k?)</div>
   </div>
 </div>
 <div class="func-card" id="UpperTriangularMatrixQ" data-name="uppertriangularmatrixq">
@@ -2465,7 +2406,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a matrix is upper triangular (within tolerance and offset <code>k</code>).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">UpperTriangularMatrixQ(A: ComplexOrRealMatrixInput, tolOrOptions?: number | TriangularPredicateOptions): boolean</div>
+    <div class="example">UpperTriangularMatrixQ(A, tolOrOptions?)</div>
   </div>
 </div>
 <div class="func-card" id="vec" data-name="vec">
@@ -2473,7 +2414,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Vectorize a list, flatten a matrix, or build a numeric range.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">vec(start: number, stop: number): number[]</div>
+    <div class="example">vec(start, stop)</div>
   </div>
 </div>
 <div class="func-card" id="vecdot" data-name="vecdot">
@@ -2481,7 +2422,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Dot product along one axis of two arrays (conjugating the first).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">vecdot(a: readonly number[] | Float64Array, b: readonly number[] | Float64Array, axis?: number): number</div>
+    <div class="example">vecdot(a, b, axis?)</div>
   </div>
 </div>
 <div class="func-card" id="vecmat" data-name="vecmat">
@@ -2489,7 +2430,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Vector-matrix product <code>xᴴ·A</code> (conjugating the vector).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">vecmat(x: readonly number[] | Float64Array, A: readonly (readonly number[])[]): number[]</div>
+    <div class="example">vecmat(x, A)</div>
   </div>
 </div>
 <div class="func-card" id="vecnorm" data-name="vecnorm">
@@ -2497,7 +2438,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Vector <code>p</code>-norm along a dimension.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">vecnorm(A: readonly number[] | Float64Array | LinalgMatrixInput, p?: number | 'fro', dim?: 1 | 2): number | number[]</div>
+    <div class="example">vecnorm(A, p?, dim?)</div>
   </div>
 </div>
 <div class="func-card" id="vector_norm" data-name="vector_norm">
@@ -2505,7 +2446,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Snake-case spelling of <code>vectorNorm</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">vector_norm(x: unknown, options?: VectorNormOptions): number | unknown[]</div>
+    <div class="example">vector_norm(x, options?)</div>
   </div>
 </div>
 <div class="func-card" id="VectorGreater" data-name="vectorgreater">
@@ -2513,7 +2454,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test an ordering chain <code>x ≻ y</code> under an ordering cone.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">VectorGreater(values: readonly (PageArrayInput | Float64Array | number)[], cone?: OrderingCone): boolean</div>
+    <div class="example">VectorGreater(values, cone?)</div>
   </div>
 </div>
 <div class="func-card" id="VectorGreaterEqual" data-name="vectorgreaterequal">
@@ -2521,7 +2462,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test an ordering chain <code>x ≽ y</code> under an ordering cone.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">VectorGreaterEqual(values: readonly (PageArrayInput | Float64Array | number)[], cone?: OrderingCone): boolean</div>
+    <div class="example">VectorGreaterEqual(values, cone?)</div>
   </div>
 </div>
 <div class="func-card" id="VectorLess" data-name="vectorless">
@@ -2529,7 +2470,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test an ordering chain <code>x ≺ y</code> under an ordering cone.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">VectorLess(values: readonly (PageArrayInput | Float64Array | number)[], cone?: OrderingCone): boolean</div>
+    <div class="example">VectorLess(values, cone?)</div>
   </div>
 </div>
 <div class="func-card" id="VectorLessEqual" data-name="vectorlessequal">
@@ -2537,7 +2478,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test an ordering chain <code>x ≼ y</code> under an ordering cone.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">VectorLessEqual(values: readonly (PageArrayInput | Float64Array | number)[], cone?: OrderingCone): boolean</div>
+    <div class="example">VectorLessEqual(values, cone?)</div>
   </div>
 </div>
 <div class="func-card" id="vectorNorm" data-name="vectornorm">
@@ -2545,7 +2486,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Vector norm over chosen axes of an N-D array.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">vectorNorm(x: unknown, options?: VectorNormOptions): number | unknown[]</div>
+    <div class="example">vectorNorm(x, options?)</div>
   </div>
 </div>
 <div class="func-card" id="VectorQ" data-name="vectorq">
@@ -2553,7 +2494,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is a 1-D vector (optionally of entries passing a predicate).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">VectorQ(expr: unknown, test?: (entry: unknown) =&gt; boolean): boolean</div>
+    <div class="example">VectorQ(expr, test?)</div>
   </div>
 </div>
 <div class="func-card" id="Vectors" data-name="vectors">
@@ -2561,7 +2502,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build the vector-space domain descriptor with a membership test.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">Vectors(d: number, domain?: ArrayDomainName): ArrayDomainSpec</div>
+    <div class="example">Vectors(d, domain?)</div>
   </div>
 </div>
 <div class="func-card" id="VectorSymbol" data-name="vectorsymbol">
@@ -2569,7 +2510,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build a named symbolic vector expression node.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">VectorSymbol(name: string, d: number, domain?: ArrayDomainName): ArraySymbolExpr</div>
+    <div class="example">VectorSymbol(name, d, domain?)</div>
   </div>
 </div>
 <div class="func-card" id="vhlookup" data-name="vhlookup">
@@ -2577,7 +2518,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Look up a 2-D table value by row and column key.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">vhlookup(z1: unknown, z2: unknown, A: readonly (readonly unknown[])[], options?: VhlookupOptions): unknown</div>
+    <div class="example">vhlookup(z1, z2, A, options?)</div>
   </div>
 </div>
 <div class="func-card" id="wilkinson" data-name="wilkinson">
@@ -2585,7 +2526,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build the <code>n × n</code> Wilkinson W+ test matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">wilkinson(n: number): number[][]</div>
+    <div class="example">wilkinson(n)</div>
   </div>
 </div>
 <h2 class="cat-heading" id="cat-typed">typed <span class="cat-count">10</span></h2>
@@ -2594,7 +2535,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Condition number of a matrix (<code>1</code>-norm, or the default 2-norm).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cond(...args: unknown[]): number</div>
+    <div class="example">cond(...args)</div>
   </div>
 </div>
 <div class="func-card" id="lowRankApprox" data-name="lowrankapprox">
@@ -2602,7 +2543,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Best rank-<code>k</code> Frobenius approximation by truncated SVD.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">lowRankApprox(...args: unknown[]): number[][]</div>
+    <div class="example">lowRankApprox(...args)</div>
   </div>
 </div>
 <div class="func-card" id="matrixExpm" data-name="matrixexpm">
@@ -2610,7 +2551,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Matrix exponential by Padé-13 scaling-and-squaring (Higham 2005), in the class of the argument.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrixExpm(...args: unknown[]): DenseMatrix | SparseMatrix | number[][] | BridgeDenseMatrix | BridgeSparseMatrix</div>
+    <div class="example">matrixExpm(...args)</div>
   </div>
 </div>
 <div class="func-card" id="matrixLogm" data-name="matrixlogm">
@@ -2618,7 +2559,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute the matrix logarithm of a square matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrixLogm(...args: unknown[]): DenseMatrix | SparseMatrix | number[][] | BridgeDenseMatrix | BridgeSparseMatrix</div>
+    <div class="example">matrixLogm(...args)</div>
   </div>
 </div>
 <div class="func-card" id="matrixSqrtm" data-name="matrixsqrtm">
@@ -2626,7 +2567,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Principal matrix square root by Newton iteration (with eigendecomposition fallback).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrixSqrtm(...args: unknown[]): DenseMatrix | SparseMatrix | number[][] | BridgeDenseMatrix | BridgeSparseMatrix</div>
+    <div class="example">matrixSqrtm(...args)</div>
   </div>
 </div>
 <div class="func-card" id="matrixTranspose" data-name="matrixtranspose">
@@ -2634,7 +2575,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Transpose the last two axes of an array (<code>numpy.matrix_transpose</code>).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matrixTranspose(a: ArrayManipulationInput): ArrayManipulationOutput</div>
+    <div class="example">matrixTranspose(a)</div>
   </div>
 </div>
 <div class="func-card" id="norm2" data-name="norm2">
@@ -2642,7 +2583,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">2-norm (spectral norm of a matrix, Euclidean norm of a vector), preserving <code>Unit</code> dimensions.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">norm2(...args: unknown[]): number | UnitInstance | Unit</div>
+    <div class="example">norm2(...args)</div>
   </div>
 </div>
 <div class="func-card" id="normFro" data-name="normfro">
@@ -2650,7 +2591,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Frobenius norm of an array (root of the sum of squares of the entries).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">normFro(...args: unknown[]): number</div>
+    <div class="example">normFro(...args)</div>
   </div>
 </div>
 <div class="func-card" id="pinv" data-name="pinv">
@@ -2658,7 +2599,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Moore-Penrose pseudoinverse by full SVD with <code>rcond * max(S)</code> thresholding.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pinv(args_0: number): number</div>
+    <div class="example">pinv(x)</div>
   </div>
 </div>
 <div class="func-card" id="singularValues" data-name="singularvalues">
@@ -2666,12 +2607,12 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Singular values of a matrix, in descending order, length <code>min(m, n)</code>, all non-negative.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">singularValues(...args: unknown[]): number[]</div>
+    <div class="example">singularValues(...args)</div>
   </div>
 </div>
 <h2 class="cat-heading" id="cat-types">types <span class="cat-count">16</span></h2>
 <div class="func-card" id="BsrMatrix" data-name="bsrmatrix">
-  <div class="func-name"><a href="../reference/exports/linalg/BsrMatrix.html">BsrMatrix</a></div>
+  <div class="func-name"><a href="../reference/exports/matrix/BsrMatrix.html">BsrMatrix</a></div>
   <div class="func-desc">Stores a sparse matrix as dense rectangular blocks grouped by block row.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
@@ -2679,7 +2620,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   </div>
 </div>
 <div class="func-card" id="CooMatrix" data-name="coomatrix">
-  <div class="func-name"><a href="../reference/exports/linalg/CooMatrix.html">CooMatrix</a></div>
+  <div class="func-name"><a href="../reference/exports/matrix/CooMatrix.html">CooMatrix</a></div>
   <div class="func-desc">Stores sparse entries as row, column and value triplets while preserving duplicate coordinates.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
@@ -2687,7 +2628,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   </div>
 </div>
 <div class="func-card" id="CscMatrix" data-name="cscmatrix">
-  <div class="func-name"><a href="../reference/exports/linalg/CscMatrix.html">CscMatrix</a></div>
+  <div class="func-name"><a href="../reference/exports/matrix/CscMatrix.html">CscMatrix</a></div>
   <div class="func-desc">Stores sparse entries by column with row indices and column pointers for efficient column access.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
@@ -2695,7 +2636,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   </div>
 </div>
 <div class="func-card" id="CsrMatrix" data-name="csrmatrix">
-  <div class="func-name"><a href="../reference/exports/linalg/CsrMatrix.html">CsrMatrix</a></div>
+  <div class="func-name"><a href="../reference/exports/matrix/CsrMatrix.html">CsrMatrix</a></div>
   <div class="func-desc">Stores sparse entries by row with column indices and row pointers for efficient row access.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
@@ -2703,7 +2644,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   </div>
 </div>
 <div class="func-card" id="DiaMatrix" data-name="diamatrix">
-  <div class="func-name"><a href="../reference/exports/linalg/DiaMatrix.html">DiaMatrix</a></div>
+  <div class="func-name"><a href="../reference/exports/matrix/DiaMatrix.html">DiaMatrix</a></div>
   <div class="func-desc">Stores a sparse matrix by its populated diagonals and their offsets from the main diagonal.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
@@ -2711,7 +2652,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   </div>
 </div>
 <div class="func-card" id="DokMatrix" data-name="dokmatrix">
-  <div class="func-name"><a href="../reference/exports/linalg/DokMatrix.html">DokMatrix</a></div>
+  <div class="func-name"><a href="../reference/exports/matrix/DokMatrix.html">DokMatrix</a></div>
   <div class="func-desc">Stores sparse entries in a dictionary keyed by coordinates for incremental insertion, lookup and deletion.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
@@ -2723,7 +2664,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">SciPy <code>issparse</code> parity: reports whether a value is any MathTS sparse matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">issparse(value: unknown): value is AnySparseMatrix</div>
+    <div class="example">issparse(value)</div>
   </div>
 </div>
 <div class="func-card" id="isspmatrix" data-name="isspmatrix">
@@ -2731,11 +2672,11 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Alias of <code>issparse</code> (SciPy <code>isspmatrix</code>); the same predicate under a second name.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isspmatrix(value: unknown): value is AnySparseMatrix</div>
+    <div class="example">isspmatrix(value)</div>
   </div>
 </div>
 <div class="func-card" id="LilMatrix" data-name="lilmatrix">
-  <div class="func-name"><a href="../reference/exports/linalg/LilMatrix.html">LilMatrix</a></div>
+  <div class="func-name"><a href="../reference/exports/matrix/LilMatrix.html">LilMatrix</a></div>
   <div class="func-desc">Stores a sorted list of column indices and corresponding values for each row of a sparse matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
@@ -2747,7 +2688,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Convert a sparse matrix, dense matrix, or 2-D array to Block Sparse Row (BSR) form.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">tobsr(input: SparseMatrixInput, blocksize?: [number, number]): BsrMatrix</div>
+    <div class="example">tobsr(input, blocksize?)</div>
   </div>
 </div>
 <div class="func-card" id="tocoo" data-name="tocoo">
@@ -2755,7 +2696,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Convert a sparse matrix, dense matrix, or 2-D array to Coordinate (COO) triplet form.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">tocoo(input: SparseMatrixInput): CooMatrix</div>
+    <div class="example">tocoo(input)</div>
   </div>
 </div>
 <div class="func-card" id="tocsc" data-name="tocsc">
@@ -2763,7 +2704,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Convert a sparse matrix, dense matrix, or 2-D array to Compressed Sparse Column (CSC).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">tocsc(input: SparseMatrixInput): CscMatrix</div>
+    <div class="example">tocsc(input)</div>
   </div>
 </div>
 <div class="func-card" id="tocsr" data-name="tocsr">
@@ -2771,7 +2712,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Convert a sparse matrix, dense matrix, or 2-D array to Compressed Sparse Row (CSR).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">tocsr(input: SparseMatrixInput): CsrMatrix</div>
+    <div class="example">tocsr(input)</div>
   </div>
 </div>
 <div class="func-card" id="todia" data-name="todia">
@@ -2779,7 +2720,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Convert a sparse matrix, dense matrix, or 2-D array to Diagonal (DIA) form.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">todia(input: SparseMatrixInput): DiaMatrix</div>
+    <div class="example">todia(input)</div>
   </div>
 </div>
 <div class="func-card" id="todok" data-name="todok">
@@ -2787,7 +2728,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Convert a sparse matrix, dense matrix, or 2-D array to Dictionary-of-Keys (DOK) form.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">todok(input: SparseMatrixInput): DokMatrix</div>
+    <div class="example">todok(input)</div>
   </div>
 </div>
 <div class="func-card" id="tolil" data-name="tolil">
@@ -2795,7 +2736,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Convert a sparse matrix, dense matrix, or 2-D array to List-of-Lists (LIL) form.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">tolil(input: SparseMatrixInput): LilMatrix</div>
+    <div class="example">tolil(input)</div>
   </div>
 </div>
 
@@ -2805,9 +2746,18 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
 </div>
 <script>
 function filterFuncs(value) {
-  const q = value.toLowerCase();
-  document.querySelectorAll('.func-card').forEach(card => {
-    card.style.display = (!q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q)) ? '' : 'none';
+  const q = value.trim().toLowerCase();
+  const cards = Array.from(document.querySelectorAll('.func-card'));
+  const matches = card => card.dataset.name.split(' ').includes(q);
+  const exact = q && cards.some(matches);
+  cards.forEach(card => {
+    const visible = exact ? matches(card) : !q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q);
+    card.style.display = visible ? '' : 'none';
+  });
+  document.querySelectorAll('.cat-heading').forEach(heading => {
+    let next = heading.nextElementSibling;
+    while (next?.classList.contains('func-card') && next.style.display === 'none') next = next.nextElementSibling;
+    heading.hidden = !next?.classList.contains('func-card');
   });
 }
 </script>

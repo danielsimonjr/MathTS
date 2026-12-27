@@ -35,9 +35,14 @@ h1 span { color: var(--accent); }
 .cat-desc { color: var(--text2); margin-top: 0.5rem; }
 .cat-count { color: var(--text2); font-size: 0.75rem; font-weight: 400; }
 .func-card { background: var(--bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 1.25rem; margin-bottom: 1rem; }
-.func-card:target { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.func-card:target, .func-card:has(.alternate:target) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .func-name { font-size: 1.15rem; font-weight: 700; color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
 .func-name a { color: inherit; }
+.alternate { color: var(--text2); font-weight: normal; font-size: .9rem; }
+.alternate code { color: var(--purple); }
+.search-box { width: 100%; padding: .65rem .85rem; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: .5rem; font-size: 1rem; }
+.container { overflow-wrap: anywhere; }
+@media (max-width: 540px) { .container { padding: 1rem; } h1 { font-size: 1.4rem; } }
 .func-desc { margin: 0.5rem 0; color: var(--text); }
 .func-section { margin-top: 0.75rem; }
 .func-section-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text2); letter-spacing: 0.05em; margin-bottom: 0.25rem; }
@@ -67,7 +72,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute the Alexander polynomial from an oriented braid word.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">alexanderPolynomial(strands: number, word: readonly number[]): LaurentPolynomial</div>
+    <div class="example">alexanderPolynomial(strands, word)</div>
   </div>
 </div>
 <div class="func-card" id="analyzeDiagram" data-name="analyzediagram">
@@ -75,7 +80,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Validate an oriented planar diagram and trace its components and faces.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">analyzeDiagram(diagram: PlanarDiagram): DiagramAnalysis</div>
+    <div class="example">analyzeDiagram(diagram)</div>
   </div>
 </div>
 <div class="func-card" id="braidClosure" data-name="braidclosure">
@@ -83,7 +88,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Join corresponding top and bottom positions of a downward braid.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">braidClosure(strands: number, word: readonly number[]): PlanarDiagram</div>
+    <div class="example">braidClosure(strands, word)</div>
   </div>
 </div>
 <div class="func-card" id="braidEqual" data-name="braidequal">
@@ -91,7 +96,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Decide equality of two words in the same braid group.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">braidEqual(strands: number, left: readonly number[], right: readonly number[]): boolean</div>
+    <div class="example">braidEqual(strands, left, right)</div>
   </div>
 </div>
 <div class="func-card" id="colouredJonesPolynomial" data-name="colouredjonespolynomial">
@@ -99,7 +104,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute the reduced, zero-framed coloured Jones polynomial of a knot.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">colouredJonesPolynomial(diagram: PlanarDiagram, colour: number): LaurentPolynomial</div>
+    <div class="example">colouredJonesPolynomial(diagram, colour)</div>
   </div>
 </div>
 <div class="func-card" id="connectedSum" data-name="connectedsum">
@@ -107,7 +112,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Splice two oriented knots into one knot.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">connectedSum(a: PlanarDiagram, b: PlanarDiagram): PlanarDiagram</div>
+    <div class="example">connectedSum(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="conwayPolynomial" data-name="conwaypolynomial">
@@ -115,7 +120,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute the Conway polynomial of an oriented braid closure.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">conwayPolynomial(strands: number, word: readonly number[]): LaurentPolynomial</div>
+    <div class="example">conwayPolynomial(strands, word)</div>
   </div>
 </div>
 <div class="func-card" id="diagramFromDowker" data-name="diagramfromdowker">
@@ -123,7 +128,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Reconstruct a knot from an extended Dowker–Thistlethwaite code.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">diagramFromDowker(code: DowkerCode): PlanarDiagram</div>
+    <div class="example">diagramFromDowker(code)</div>
   </div>
 </div>
 <div class="func-card" id="diagramFromGauss" data-name="diagramfromgauss">
@@ -131,7 +136,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Recover an oriented diagram from a signed Gauss code.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">diagramFromGauss(code: GaussCode): PlanarDiagram</div>
+    <div class="example">diagramFromGauss(code)</div>
   </div>
 </div>
 <div class="func-card" id="dowkerCode" data-name="dowkercode">
@@ -139,7 +144,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Pair odd and even visits in a knot traversal.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">dowkerCode(diagram: PlanarDiagram): DowkerCode</div>
+    <div class="example">dowkerCode(diagram)</div>
   </div>
 </div>
 <div class="func-card" id="foxColourings" data-name="foxcolourings">
@@ -147,7 +152,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Count all Fox colourings with a prime number of colours.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">foxColourings(diagram: PlanarDiagram, p: number): bigint</div>
+    <div class="example">foxColourings(diagram, p)</div>
   </div>
 </div>
 <div class="func-card" id="garsideNormalForm" data-name="garsidenormalform">
@@ -155,7 +160,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute the classical left normal form of a braid.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">garsideNormalForm(strands: number, word: readonly number[]): GarsideForm</div>
+    <div class="example">garsideNormalForm(strands, word)</div>
   </div>
 </div>
 <div class="func-card" id="gaussCode" data-name="gausscode">
@@ -163,7 +168,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Traverse oriented components and record their signed crossing visits.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">gaussCode(diagram: PlanarDiagram): GaussCode</div>
+    <div class="example">gaussCode(diagram)</div>
   </div>
 </div>
 <div class="func-card" id="goeritzMatrix" data-name="goeritzmatrix">
@@ -171,7 +176,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute the reduced Goeritz matrix and signature correction.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">goeritzMatrix(diagram: PlanarDiagram): GoeritzForm</div>
+    <div class="example">goeritzMatrix(diagram)</div>
   </div>
 </div>
 <div class="func-card" id="homflyPolynomial" data-name="homflypolynomial">
@@ -179,7 +184,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute the HOMFLY-PT polynomial of a braid closure.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">homflyPolynomial(strands: number, word: readonly number[]): LaurentPolynomial</div>
+    <div class="example">homflyPolynomial(strands, word)</div>
   </div>
 </div>
 <div class="func-card" id="insertReidemeisterI" data-name="insertreidemeisteri">
@@ -187,7 +192,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Insert a signed kink in an oriented diagram.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">insertReidemeisterI(diagram: PlanarDiagram, position: ArcPosition, sign?: 1 | -1, overFirst?: boolean): PlanarDiagram</div>
+    <div class="example">insertReidemeisterI(diagram, position, sign?, overFirst?)</div>
   </div>
 </div>
 <div class="func-card" id="insertReidemeisterII" data-name="insertreidemeisterii">
@@ -195,7 +200,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Insert two crossings that bound a removable bigon.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">insertReidemeisterII(diagram: PlanarDiagram, over: ArcPosition, under: ArcPosition, sign?: 1 | -1): PlanarDiagram</div>
+    <div class="example">insertReidemeisterII(diagram, over, under, sign?)</div>
   </div>
 </div>
 <div class="func-card" id="jonesPolynomial" data-name="jonespolynomial">
@@ -203,7 +208,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute the Jones polynomial in T, the square root of t.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">jonesPolynomial(diagram: PlanarDiagram, method?: BracketMethod): LaurentPolynomial</div>
+    <div class="example">jonesPolynomial(diagram, method?)</div>
   </div>
 </div>
 <div class="func-card" id="kauffmanBracket" data-name="kauffmanbracket">
@@ -211,7 +216,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute the exact Kauffman bracket as a Laurent polynomial in A.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">kauffmanBracket(diagram: PlanarDiagram, method?: BracketMethod): LaurentPolynomial</div>
+    <div class="example">kauffmanBracket(diagram, method?)</div>
   </div>
 </div>
 <div class="func-card" id="khovanovHomology" data-name="khovanovhomology">
@@ -219,7 +224,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Find the nonzero bigraded groups of unreduced even Khovanov homology.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">khovanovHomology(diagram: PlanarDiagram, coefficients?: 'Z' | 'Q'): KhovanovGroup[]</div>
+    <div class="example">khovanovHomology(diagram, coefficients?)</div>
   </div>
 </div>
 <div class="func-card" id="levineTristramSignature" data-name="levinetristramsignature">
@@ -227,7 +232,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute the Levine–Tristram signature of a braid closure at a root of unity.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">levineTristramSignature(strands: number, word: readonly number[], order: number, power?: number): number</div>
+    <div class="example">levineTristramSignature(strands, word, order, power?)</div>
   </div>
 </div>
 <div class="func-card" id="linkDeterminant" data-name="linkdeterminant">
@@ -235,7 +240,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute an absolute integer determinant from the Fox colouring relations.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">linkDeterminant(diagram: PlanarDiagram): bigint</div>
+    <div class="example">linkDeterminant(diagram)</div>
   </div>
 </div>
 <div class="func-card" id="linkingNumber" data-name="linkingnumber">
@@ -243,7 +248,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute the signed linking number of two oriented components.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">linkingNumber(diagram: PlanarDiagram, first?: number, second?: number): number</div>
+    <div class="example">linkingNumber(diagram, first?, second?)</div>
   </div>
 </div>
 <div class="func-card" id="linkSignature" data-name="linksignature">
@@ -251,7 +256,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute the ordinary signature of an oriented link.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">linkSignature(diagram: PlanarDiagram): number</div>
+    <div class="example">linkSignature(diagram)</div>
   </div>
 </div>
 <div class="func-card" id="mirrorDiagram" data-name="mirrordiagram">
@@ -259,7 +264,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Exchange overpasses and underpasses while keeping arc orientations.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">mirrorDiagram(diagram: PlanarDiagram): PlanarDiagram</div>
+    <div class="example">mirrorDiagram(diagram)</div>
   </div>
 </div>
 <div class="func-card" id="pretzelLink" data-name="pretzellink">
@@ -267,7 +272,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Join signed twist boxes into a pretzel diagram.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pretzelLink(twists: readonly number[]): PlanarDiagram</div>
+    <div class="example">pretzelLink(twists)</div>
   </div>
 </div>
 <div class="func-card" id="primeKnot" data-name="primeknot">
@@ -275,7 +280,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Return a diagram of a named prime knot with at most eight crossings.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">primeKnot(name: string): PlanarDiagram</div>
+    <div class="example">primeKnot(name)</div>
   </div>
 </div>
 <div class="func-card" id="primeKnotNames" data-name="primeknotnames">
@@ -291,7 +296,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Count colourings of an oriented diagram by a finite quandle.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">quandleColourings(diagram: PlanarDiagram, table: readonly (readonly number[])[]): bigint</div>
+    <div class="example">quandleColourings(diagram, table)</div>
   </div>
 </div>
 <div class="func-card" id="reduceBraidWord" data-name="reducebraidword">
@@ -299,7 +304,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Cancel adjacent inverse letters in a braid word.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">reduceBraidWord(strands: number, word: readonly number[]): number[]</div>
+    <div class="example">reduceBraidWord(strands, word)</div>
   </div>
 </div>
 <div class="func-card" id="reducedBurau" data-name="reducedburau">
@@ -307,7 +312,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute the reduced Burau matrix of a braid over the Laurent ring in t.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">reducedBurau(strands: number, word: readonly number[]): LaurentPolynomial[][]</div>
+    <div class="example">reducedBurau(strands, word)</div>
   </div>
 </div>
 <div class="func-card" id="reidemeisterMove" data-name="reidemeistermove">
@@ -315,7 +320,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Remove a kink or a cancelling bigon, or slide a strand over a triangle.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">reidemeisterMove(diagram: PlanarDiagram, crossings: readonly number[]): PlanarDiagram</div>
+    <div class="example">reidemeisterMove(diagram, crossings)</div>
   </div>
 </div>
 <div class="func-card" id="seifertCircles" data-name="seifertcircles">
@@ -323,7 +328,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Trace circles after smoothing every crossing along the orientation.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">seifertCircles(diagram: PlanarDiagram): number[][]</div>
+    <div class="example">seifertCircles(diagram)</div>
   </div>
 </div>
 <div class="func-card" id="seifertGenusBound" data-name="seifertgenusbound">
@@ -331,7 +336,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Bound the knot genus using the canonical Seifert surface.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">seifertGenusBound(diagram: PlanarDiagram): number</div>
+    <div class="example">seifertGenusBound(diagram)</div>
   </div>
 </div>
 <div class="func-card" id="seifertMatrix" data-name="seifertmatrix">
@@ -339,7 +344,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute the integral Seifert form on the canonical surface of a braid closure.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">seifertMatrix(strands: number, word: readonly number[]): bigint[][]</div>
+    <div class="example">seifertMatrix(strands, word)</div>
   </div>
 </div>
 <div class="func-card" id="torusLink" data-name="toruslink">
@@ -347,7 +352,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Construct a torus link by closing a power of a braid.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">torusLink(p: number, q: number): PlanarDiagram</div>
+    <div class="example">torusLink(p, q)</div>
   </div>
 </div>
 <div class="func-card" id="twoBridgeLink" data-name="twobridgelink">
@@ -355,7 +360,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Construct a two-bridge diagram from continued-fraction coefficients.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">twoBridgeLink(twists: readonly number[]): PlanarDiagram</div>
+    <div class="example">twoBridgeLink(twists)</div>
   </div>
 </div>
 <div class="func-card" id="wirtingerPresentation" data-name="wirtingerpresentation">
@@ -363,7 +368,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Construct a presentation of the link complement group.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">wirtingerPresentation(diagram: PlanarDiagram): WirtingerPresentation</div>
+    <div class="example">wirtingerPresentation(diagram)</div>
   </div>
 </div>
 <div class="func-card" id="writhe" data-name="writhe">
@@ -371,7 +376,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Sum all crossing signs of an oriented diagram.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">writhe(diagram: PlanarDiagram): number</div>
+    <div class="example">writhe(diagram)</div>
   </div>
 </div>
 
@@ -381,9 +386,18 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
 </div>
 <script>
 function filterFuncs(value) {
-  const q = value.toLowerCase();
-  document.querySelectorAll('.func-card').forEach(card => {
-    card.style.display = (!q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q)) ? '' : 'none';
+  const q = value.trim().toLowerCase();
+  const cards = Array.from(document.querySelectorAll('.func-card'));
+  const matches = card => card.dataset.name.split(' ').includes(q);
+  const exact = q && cards.some(matches);
+  cards.forEach(card => {
+    const visible = exact ? matches(card) : !q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q);
+    card.style.display = visible ? '' : 'none';
+  });
+  document.querySelectorAll('.cat-heading').forEach(heading => {
+    let next = heading.nextElementSibling;
+    while (next?.classList.contains('func-card') && next.style.display === 'none') next = next.nextElementSibling;
+    heading.hidden = !next?.classList.contains('func-card');
   });
 }
 </script>

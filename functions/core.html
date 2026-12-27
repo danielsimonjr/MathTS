@@ -35,9 +35,14 @@ h1 span { color: var(--accent); }
 .cat-desc { color: var(--text2); margin-top: 0.5rem; }
 .cat-count { color: var(--text2); font-size: 0.75rem; font-weight: 400; }
 .func-card { background: var(--bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 1.25rem; margin-bottom: 1rem; }
-.func-card:target { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.func-card:target, .func-card:has(.alternate:target) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .func-name { font-size: 1.15rem; font-weight: 700; color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
 .func-name a { color: inherit; }
+.alternate { color: var(--text2); font-weight: normal; font-size: .9rem; }
+.alternate code { color: var(--purple); }
+.search-box { width: 100%; padding: .65rem .85rem; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: .5rem; font-size: 1rem; }
+.container { overflow-wrap: anywhere; }
+@media (max-width: 540px) { .container { padding: 1rem; } h1 { font-size: 1.4rem; } }
 .func-desc { margin: 0.5rem 0; color: var(--text); }
 .func-section { margin-top: 0.75rem; }
 .func-section-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text2); letter-spacing: 0.05em; margin-bottom: 0.25rem; }
@@ -93,7 +98,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Whether deterministic mode is on.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isDeterministic(): boolean</div>
+    <div class="example">isDeterministic()</div>
   </div>
 </div>
 <div class="func-card" id="setDeterministic" data-name="setdeterministic">
@@ -101,7 +106,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Turn deterministic mode on or off.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">setDeterministic(on: boolean): void</div>
+    <div class="example">setDeterministic(on)</div>
   </div>
 </div>
 <h2 class="cat-heading" id="cat-error">error <span class="cat-count">12</span></h2>
@@ -118,7 +123,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Create an <code>IndexError</code> without the <code>new</code> operator.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">createIndexError(index: number, min?: number, max?: number): IndexError</div>
+    <div class="example">createIndexError(index, min?, max?)</div>
   </div>
 </div>
 <div class="func-card" id="DimensionError" data-name="dimensionerror">
@@ -150,7 +155,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build the human-readable message of an error code.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">formatErrorMessage&lt;C extends ErrorCode&gt;(code: C, params: ErrorMessageParams[C]): string</div>
+    <div class="example">formatErrorMessage(code, params)</div>
   </div>
 </div>
 <div class="func-card" id="IndexError" data-name="indexerror">
@@ -166,7 +171,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is an error code.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isErrorCode(value: unknown): value is ErrorCode</div>
+    <div class="example">isErrorCode(value)</div>
   </div>
 </div>
 <div class="func-card" id="isMathError" data-name="ismatherror">
@@ -174,7 +179,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is an error of the MathTS error framework.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isMathError(value: unknown): value is MathErrorLike</div>
+    <div class="example">isMathError(value)</div>
   </div>
 </div>
 <div class="func-card" id="MathError" data-name="matherror">
@@ -207,7 +212,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Create a dependency-injection factory function.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">factory&lt;TDeps extends Record&lt;string, unknown&gt; = Record&lt;string, unknown&gt;, TResult = unknown&gt;(name: string, dependencies: readonly DependencyName[], create: CreateFunction&lt;TDeps, TResult&gt;, meta?: FactoryMeta): FactoryFunction&lt;TResult&gt;</div>
+    <div class="example">factory(name, dependencies, create, meta?)</div>
   </div>
 </div>
 <div class="func-card" id="isBigNumber" data-name="isbignumber">
@@ -215,7 +220,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is a <code>BigNumber</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isBigNumber(x: unknown): x is BigNumber &amp; { toNumber(): number; }</div>
+    <div class="example">isBigNumber(x)</div>
   </div>
 </div>
 <h2 class="cat-heading" id="cat-function-registry">function-registry <span class="cat-count">5</span></h2>
@@ -224,7 +229,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Create a factory function definition for the function registry.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">createFactory&lt;T = TypedFunction&gt;(name: string, dependencies: string[], factory: (deps: FactoryDependencies) =&gt; T): FactoryFunction&lt;T&gt;</div>
+    <div class="example">createFactory(name, dependencies, factory)</div>
   </div>
 </div>
 <div class="func-card" id="DEFAULT_CONFIG" data-name="default_config">
@@ -259,13 +264,13 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
     <div class="example">import { registry } from '@danielsimonjr/mathts-core';</div>
   </div>
 </div>
-<h2 class="cat-heading" id="cat-numeric">numeric <span class="cat-count">58</span></h2>
+<h2 class="cat-heading" id="cat-numeric">numeric <span class="cat-count">54</span></h2>
 <div class="func-card" id="accuracy" data-name="accuracy">
   <div class="func-name"><a href="../reference/exports/core/numeric/a-r/accuracy.html">accuracy</a></div>
   <div class="func-desc">Effective number of digits to the right of the decimal point of a value (Wolfram <code>Accuracy</code> parity).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">accuracy(x: PrecisionInput): number</div>
+    <div class="example">accuracy(x)</div>
   </div>
 </div>
 <div class="func-card" id="boxMuller" data-name="boxmuller">
@@ -273,7 +278,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">A Box–Muller normal pair from two uniforms.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">boxMuller(u1: number, u2: number): [number, number]</div>
+    <div class="example">boxMuller(u1, u2)</div>
   </div>
 </div>
 <div class="func-card" id="chop" data-name="chop">
@@ -281,7 +286,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Replace approximate numbers below a threshold with <code>0</code> (Wolfram <code>Chop</code> parity).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">chop(x: number, delta?: number): number</div>
+    <div class="example">chop(x, delta?)</div>
   </div>
 </div>
 <div class="func-card" id="createSeededRng" data-name="createseededrng">
@@ -289,7 +294,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">A forkable, serializable seeded random stream.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">createSeededRng(seed: number | string): SeededRng</div>
+    <div class="example">createSeededRng(seed)</div>
   </div>
 </div>
 <div class="func-card" id="createSeededRngFromState" data-name="createseededrngfromstate">
@@ -297,7 +302,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Rebuild a seeded stream from a state snapshot.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">createSeededRngFromState(state: SeededRngState): SeededRng</div>
+    <div class="example">createSeededRngFromState(state)</div>
   </div>
 </div>
 <div class="func-card" id="digits" data-name="digits">
@@ -305,7 +310,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Query or update the global arbitrary-precision decimal digit count (MATLAB <code>digits</code> parity).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">digits(n?: number): number</div>
+    <div class="example">digits(n?)</div>
   </div>
 </div>
 <div class="func-card" id="divideByScale" data-name="dividebyscale">
@@ -313,19 +318,11 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Divide a sequence by an exact power-of-2 scale.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">divideByScale(xs: ArrayLike&lt;number&gt;, scale: number): number[]</div>
+    <div class="example">divideByScale(xs, scale)</div>
   </div>
 </div>
-<div class="func-card" id="e" data-name="e">
-  <div class="func-name"><a href="../reference/exports/core/e-2.html">e</a></div>
-  <div class="func-desc">Euler’s number, the base of the natural logarithm, approximately 2.71828.</div>
-  <div class="func-section">
-    <div class="func-section-title">Value</div>
-    <div class="example">e  // 2.718281828459045</div>
-  </div>
-</div>
-<div class="func-card" id="E" data-name="e">
-  <div class="func-name"><a href="../reference/exports/core/E.html">E</a></div>
+<div class="func-card" id="E" data-name="e e">
+  <div class="func-name"><a href="../reference/exports/core/E.html">E</a><span class="alternate" id="e"> · Also exported as <code>e</code></span></div>
   <div class="func-desc">Euler’s number, the base of the natural logarithm, approximately 2.71828.</div>
   <div class="func-section">
     <div class="func-section-title">Value</div>
@@ -337,7 +334,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">The minimum and the maximum of a range, with the index of each.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">extrema(xs: ArrayLike&lt;number&gt;, start?: number, end?: number): Extrema</div>
+    <div class="example">extrema(xs, start?, end?)</div>
   </div>
 </div>
 <div class="func-card" id="inexactNumberQ" data-name="inexactnumberq">
@@ -345,7 +342,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is a finite inexact number.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">inexactNumberQ(x: unknown): boolean</div>
+    <div class="example">inexactNumberQ(x)</div>
   </div>
 </div>
 <div class="func-card" id="LN10" data-name="ln10">
@@ -465,7 +462,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">A Mulberry32 uniform sample for a seed.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">mulberry32(seed: number): () =&gt; number</div>
+    <div class="example">mulberry32(seed)</div>
   </div>
 </div>
 <div class="func-card" id="neumaierCumsum" data-name="neumaiercumsum">
@@ -473,7 +470,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Neumaier-compensated running prefix sums.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">neumaierCumsum(xs: ArrayLike&lt;number&gt;, out: { [index: number]: number; }): void</div>
+    <div class="example">neumaierCumsum(xs, out)</div>
   </div>
 </div>
 <div class="func-card" id="neumaierSum" data-name="neumaiersum">
@@ -481,7 +478,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Sum with Neumaier compensation.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">neumaierSum(xs: ArrayLike&lt;number&gt;): number</div>
+    <div class="example">neumaierSum(xs)</div>
   </div>
 </div>
 <div class="func-card" id="norm2" data-name="norm2">
@@ -489,7 +486,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">2-norm (spectral norm of a matrix, Euclidean norm of a vector), preserving <code>Unit</code> dimensions.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">norm2(...args: unknown[]): number | UnitInstance | Unit</div>
+    <div class="example">norm2(...args)</div>
   </div>
 </div>
 <div class="func-card" id="numeratorDenominator" data-name="numeratordenominator">
@@ -497,7 +494,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Decompose a rational or finite numeric value into its reduced <code>[numerator, denominator]</code> pair of <code>bigint</code>s.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">numeratorDenominator(x: RationalInput): [bigint, bigint]</div>
+    <div class="example">numeratorDenominator(x)</div>
   </div>
 </div>
 <div class="func-card" id="pairwiseDot" data-name="pairwisedot">
@@ -505,7 +502,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Dot product with pairwise summation of the products.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pairwiseDot(a: ArrayLike&lt;number&gt;, b: ArrayLike&lt;number&gt;, start?: number, end?: number): number</div>
+    <div class="example">pairwiseDot(a, b, start?, end?)</div>
   </div>
 </div>
 <div class="func-card" id="pairwiseDotChecked" data-name="pairwisedotchecked">
@@ -513,7 +510,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc"><code>pairwiseDot</code> that answers <code>undefined</code> on a non-number element.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pairwiseDotChecked(a: ArrayLike&lt;unknown&gt;, b: ArrayLike&lt;unknown&gt;): number | undefined</div>
+    <div class="example">pairwiseDotChecked(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="pairwiseSum" data-name="pairwisesum">
@@ -521,7 +518,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Add a range of numbers using pairwise summation.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pairwiseSum(xs: ArrayLike&lt;number&gt;, start?: number, end?: number, shift?: number): number</div>
+    <div class="example">pairwiseSum(xs, start?, end?, shift?)</div>
   </div>
 </div>
 <div class="func-card" id="pairwiseSumChecked" data-name="pairwisesumchecked">
@@ -529,35 +526,19 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc"><code>pairwiseSum</code> that answers <code>undefined</code> on a non-number element.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pairwiseSumChecked(xs: ArrayLike&lt;unknown&gt;): number | undefined</div>
+    <div class="example">pairwiseSumChecked(xs)</div>
   </div>
 </div>
-<div class="func-card" id="phi" data-name="phi">
-  <div class="func-name"><a href="../reference/exports/core/phi-2.html">phi</a></div>
-  <div class="func-desc">The golden ratio, (1 + √5) / 2, approximately 1.61803.</div>
-  <div class="func-section">
-    <div class="func-section-title">Value</div>
-    <div class="example">phi  // 1.618033988749895</div>
-  </div>
-</div>
-<div class="func-card" id="PHI" data-name="phi">
-  <div class="func-name"><a href="../reference/exports/core/PHI.html">PHI</a></div>
+<div class="func-card" id="PHI" data-name="phi phi">
+  <div class="func-name"><a href="../reference/exports/core/PHI.html">PHI</a><span class="alternate" id="phi"> · Also exported as <code>phi</code></span></div>
   <div class="func-desc">The golden ratio, (1 + √5) / 2, approximately 1.61803.</div>
   <div class="func-section">
     <div class="func-section-title">Value</div>
     <div class="example">PHI  // 1.618033988749895</div>
   </div>
 </div>
-<div class="func-card" id="pi" data-name="pi">
-  <div class="func-name"><a href="../reference/exports/core/pi-2.html">pi</a></div>
-  <div class="func-desc">The ratio of a circle’s circumference to its diameter, approximately 3.14159.</div>
-  <div class="func-section">
-    <div class="func-section-title">Value</div>
-    <div class="example">pi  // 3.141592653589793</div>
-  </div>
-</div>
-<div class="func-card" id="PI" data-name="pi">
-  <div class="func-name"><a href="../reference/exports/core/PI.html">PI</a></div>
+<div class="func-card" id="PI" data-name="pi pi">
+  <div class="func-name"><a href="../reference/exports/core/PI.html">PI</a><span class="alternate" id="pi"> · Also exported as <code>pi</code></span></div>
   <div class="func-desc">The ratio of a circle’s circumference to its diameter, approximately 3.14159.</div>
   <div class="func-section">
     <div class="func-section-title">Value</div>
@@ -569,7 +550,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">The power of 2 at or below a finite positive number.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">powerOfTwoBelow(max: number): number</div>
+    <div class="example">powerOfTwoBelow(max)</div>
   </div>
 </div>
 <div class="func-card" id="powerOfTwoScaleOf" data-name="poweroftwoscaleof">
@@ -577,7 +558,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">The exact power-of-2 scale of a dataset.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">powerOfTwoScaleOf(...arrays: ArrayLike&lt;number&gt;[]): number</div>
+    <div class="example">powerOfTwoScaleOf(...arrays)</div>
   </div>
 </div>
 <div class="func-card" id="precision" data-name="precision">
@@ -585,7 +566,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Effective number of significant decimal digits of a value (Wolfram <code>Precision</code> parity).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">precision(x: PrecisionInput): number</div>
+    <div class="example">precision(x)</div>
   </div>
 </div>
 <div class="func-card" id="realExponent" data-name="realexponent">
@@ -593,7 +574,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute the real-valued exponent <code>log_base(|x|)</code> without rounding or flooring (Wolfram <code>RealExponent</code> parity).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">realExponent(x: PrecisionScalar, base?: number): number</div>
+    <div class="example">realExponent(x, base?)</div>
   </div>
 </div>
 <div class="func-card" id="realValuedNumberQ" data-name="realvaluednumberq">
@@ -601,7 +582,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is an explicit finite real number.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">realValuedNumberQ(x: unknown): boolean</div>
+    <div class="example">realValuedNumberQ(x)</div>
   </div>
 </div>
 <div class="func-card" id="ROOT_SAFE_MIN" data-name="root_safe_min">
@@ -617,7 +598,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Row-major strides of a tensor shape.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">rowMajorStrides(shape: readonly number[]): number[]</div>
+    <div class="example">rowMajorStrides(shape)</div>
   </div>
 </div>
 <div class="func-card" id="scaledDistance" data-name="scaleddistance">
@@ -625,7 +606,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute Euclidean distance using a running scale.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">scaledDistance(a: ArrayLike&lt;number&gt;, b: ArrayLike&lt;number&gt;): number</div>
+    <div class="example">scaledDistance(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="scaleForVariance" data-name="scaleforvariance">
@@ -633,7 +614,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">The power-of-2 scale for a statistic that squares its variance.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">scaleForVariance(variance: number, ...arrays: ArrayLike&lt;number&gt;[]): number</div>
+    <div class="example">scaleForVariance(variance, ...arrays)</div>
   </div>
 </div>
 <div class="func-card" id="setAccuracy" data-name="setaccuracy">
@@ -641,7 +622,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Return a representation of <code>x</code> with decimal-place accuracy set to <code>a</code> (Wolfram <code>SetAccuracy</code> parity).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">setAccuracy(x: PrecisionInput, a: number): PrecisionResult</div>
+    <div class="example">setAccuracy(x, a)</div>
   </div>
 </div>
 <div class="func-card" id="setPrecision" data-name="setprecision">
@@ -649,7 +630,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Return a representation of <code>x</code> with significant-digit precision set to <code>p</code> (Wolfram <code>SetPrecision</code> parity).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">setPrecision(x: PrecisionInput, p: number): PrecisionResult</div>
+    <div class="example">setPrecision(x, p)</div>
   </div>
 </div>
 <div class="func-card" id="SQRT1_2" data-name="sqrt1_2">
@@ -681,7 +662,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether two sums of squares keep every digit.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">squareSumsKeepDigits(saa: number, sbb: number): boolean</div>
+    <div class="example">squareSumsKeepDigits(saa, sbb)</div>
   </div>
 </div>
 <div class="func-card" id="stdFromSquaredDeviations" data-name="stdfromsquareddeviations">
@@ -689,7 +670,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">The digit-safe root of a sum of squared deviations.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">stdFromSquaredDeviations(xs: ArrayLike&lt;number&gt;, m2: number, divisor: number): number</div>
+    <div class="example">stdFromSquaredDeviations(xs, m2, divisor)</div>
   </div>
 </div>
 <div class="func-card" id="sumSquaredDeviations" data-name="sumsquareddeviations">
@@ -697,7 +678,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">The numerically stable sum of squared deviations from the mean.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sumSquaredDeviations(xs: ArrayLike&lt;number&gt;): number</div>
+    <div class="example">sumSquaredDeviations(xs)</div>
   </div>
 </div>
 <div class="func-card" id="sumSquaredDeviationsChecked" data-name="sumsquareddeviationschecked">
@@ -705,19 +686,11 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc"><code>sumSquaredDeviations</code> that answers <code>undefined</code> on a non-number element.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sumSquaredDeviationsChecked(xs: ArrayLike&lt;unknown&gt;): number | undefined</div>
+    <div class="example">sumSquaredDeviationsChecked(xs)</div>
   </div>
 </div>
-<div class="func-card" id="tau" data-name="tau">
-  <div class="func-name"><a href="../reference/exports/core/tau-2.html">tau</a></div>
-  <div class="func-desc">The angle of one full turn in radians, equal to 2π.</div>
-  <div class="func-section">
-    <div class="func-section-title">Value</div>
-    <div class="example">tau  // 6.283185307179586</div>
-  </div>
-</div>
-<div class="func-card" id="TAU" data-name="tau">
-  <div class="func-name"><a href="../reference/exports/core/TAU.html">TAU</a></div>
+<div class="func-card" id="TAU" data-name="tau tau">
+  <div class="func-name"><a href="../reference/exports/core/TAU.html">TAU</a><span class="alternate" id="tau"> · Also exported as <code>tau</code></span></div>
   <div class="func-desc">The angle of one full turn in radians, equal to 2π.</div>
   <div class="func-section">
     <div class="func-section-title">Value</div>
@@ -727,10 +700,10 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
 <h2 class="cat-heading" id="cat-scalar-arithmetic">scalar-arithmetic <span class="cat-count">11</span></h2>
 <div class="func-card" id="abs" data-name="abs">
   <div class="func-name"><a href="../reference/exports/arithmetic/arith-dispatch/a-l/abs.html">abs</a></div>
-  <div class="func-desc">Absolute value or complex magnitude.</div>
+  <div class="func-desc"><code>abs(x)</code> gives the distance of a real or complex number from zero. For an array or matrix, it gives the absolute value of each entry.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">abs(a: number): number</div>
+    <div class="example">abs(x)</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint, Complex, Fraction, Float64Array</span></span><span><span class="k">Accel</span><span class="accel">WASM (≥1024)</span></span></div>
 </div>
@@ -739,7 +712,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Add two scalar values with typed dispatch over the numeric types.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">addScalar(number, number)</div>
+    <div class="example">addScalar(x, y)</div>
   </div>
 </div>
 <div class="func-card" id="divideScalar" data-name="dividescalar">
@@ -747,7 +720,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Divide two scalar values with typed dispatch over the numeric types.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">divideScalar(number, number)</div>
+    <div class="example">divideScalar(x, y)</div>
   </div>
 </div>
 <div class="func-card" id="equal" data-name="equal">
@@ -755,7 +728,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Tolerance-aware equality for scalars and collections.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">equal(args_0: BigNumber, args_1: BigNumber): boolean</div>
+    <div class="example">equal(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="fix" data-name="fix">
@@ -763,7 +736,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Round a value toward zero.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">fix(args_0: BigNumber): BigNumber</div>
+    <div class="example">fix(x)</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, Complex, Fraction, Float64Array</span></span></div>
 </div>
@@ -772,7 +745,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Whether a value holds a numeric datatype.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isNumeric(number)</div>
+    <div class="example">isNumeric(x)</div>
   </div>
 </div>
 <div class="func-card" id="multiplyScalar" data-name="multiplyscalar">
@@ -780,7 +753,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Multiply two scalar values with typed dispatch over the numeric types.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">multiplyScalar(number, number)</div>
+    <div class="example">multiplyScalar(x, y)</div>
   </div>
 </div>
 <div class="func-card" id="number" data-name="number">
@@ -788,7 +761,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Convert a value to a plain <code>number</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">number(x?: number | string | boolean | bigint | null | CoreBigNumber | CoreFraction): number</div>
+    <div class="example">number(x?)</div>
   </div>
 </div>
 <div class="func-card" id="pow" data-name="pow">
@@ -796,7 +769,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Raise a value to a power.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pow(args_0: BigNumber, args_1: BigNumber): BigNumber | Complex</div>
+    <div class="example">pow(x, y)</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint, Complex, Fraction, Array (matrix)</span></span><span><span class="k">Accel</span><span class="accel">WASM (matrix, ≥13,824)</span></span></div>
 </div>
@@ -805,7 +778,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Round to a decimal count with half-away-from-zero ties.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">round(args_0: BigNumber): BigNumber</div>
+    <div class="example">round(x)</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint, Complex, Fraction, Float64Array</span></span></div>
 </div>
@@ -814,7 +787,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Subtract two scalar values with typed dispatch over the numeric types.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">subtractScalar(number, number)</div>
+    <div class="example">subtractScalar(x, y)</div>
   </div>
 </div>
 <h2 class="cat-heading" id="cat-type-guards">type-guards <span class="cat-count">2</span></h2>
@@ -823,7 +796,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is a native <code>Fraction</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isFraction(x: unknown): x is Fraction</div>
+    <div class="example">isFraction(x)</div>
   </div>
 </div>
 <div class="func-card" id="isUnitValue" data-name="isunitvalue">
@@ -840,7 +813,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Create a new isolated typed-function instance.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">create() =&gt; TypedInstance</div>
+    <div class="example">create()</div>
   </div>
 </div>
 <div class="func-card" id="createMathTSTyped" data-name="createmathtstyped">
@@ -848,7 +821,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Create a new typed-function instance pre-configured with the MathTS types.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">createMathTSTyped() =&gt; TypedInstance</div>
+    <div class="example">createMathTSTyped()</div>
   </div>
 </div>
 <div class="func-card" id="createTypedFunction" data-name="createtypedfunction">
@@ -856,7 +829,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Create a typed function on the shared MathTS instance.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">createTypedFunction&lt;T&gt;(name: string, signatures: { [signature: string]: (...args: never[]) =&gt; T; }, typedInstance?: TypedInstance) =&gt; (...args: unknown[]) =&gt; T</div>
+    <div class="example">createTypedFunction(name, signatures, typedInstance?)</div>
   </div>
 </div>
 <div class="func-card" id="initTypedWasm" data-name="inittypedwasm">
@@ -864,7 +837,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Initialize WASM-accelerated dispatch for the typed functions.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function initTypedWasm(options?: { preferWasm?: boolean }): Promise&lt;boolean&gt;;</div>
+    <div class="example">initTypedWasm(options?)</div>
   </div>
 </div>
 <div class="func-card" id="isArray" data-name="isarray">
@@ -872,7 +845,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is a JavaScript array.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isArray(arg: any) =&gt; arg is any[]</div>
+    <div class="example">isArray(arg)</div>
   </div>
 </div>
 <div class="func-card" id="isBigInt" data-name="isbigint">
@@ -880,7 +853,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is a primitive <code>bigint</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isBigInt(x: unknown): x is bigint</div>
+    <div class="example">isBigInt(x)</div>
   </div>
 </div>
 <div class="func-card" id="isBoolean" data-name="isboolean">
@@ -888,7 +861,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is a primitive boolean.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isBoolean(x: unknown): x is boolean</div>
+    <div class="example">isBoolean(x)</div>
   </div>
 </div>
 <div class="func-card" id="isDenseMatrix" data-name="isdensematrix">
@@ -896,7 +869,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">True for a dense matrix of either matrix family.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isDenseMatrix(x: unknown): x is DenseMatrix | NativeDenseMatrix</div>
+    <div class="example">isDenseMatrix(x)</div>
   </div>
 </div>
 <div class="func-card" id="isFunction" data-name="isfunction">
@@ -904,7 +877,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is a callable function.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isFunction(x: unknown): x is (...args: unknown[]) =&gt; unknown</div>
+    <div class="example">isFunction(x)</div>
   </div>
 </div>
 <div class="func-card" id="isMatrix" data-name="ismatrix">
@@ -912,7 +885,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">True for a matrix of either matrix family.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isMatrix(x: unknown): x is Matrix | NativeMatrix&lt;number&gt;</div>
+    <div class="example">isMatrix(x)</div>
   </div>
 </div>
 <div class="func-card" id="isNull" data-name="isnull">
@@ -920,7 +893,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is exactly <code>null</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isNull(x: unknown): x is null</div>
+    <div class="example">isNull(x)</div>
   </div>
 </div>
 <div class="func-card" id="isNumber" data-name="isnumber">
@@ -928,7 +901,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is a primitive JavaScript number.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isNumber(x: unknown): x is number</div>
+    <div class="example">isNumber(x)</div>
   </div>
 </div>
 <div class="func-card" id="isObject" data-name="isobject">
@@ -936,7 +909,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is a plain object.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isObject(x: unknown): x is Record&lt;string, unknown&gt;</div>
+    <div class="example">isObject(x)</div>
   </div>
 </div>
 <div class="func-card" id="isSparseMatrix" data-name="issparsematrix">
@@ -944,7 +917,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">True for a sparse matrix of either matrix family.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isSparseMatrix(x: unknown): x is SparseMatrix | NativeSparseMatrix</div>
+    <div class="example">isSparseMatrix(x)</div>
   </div>
 </div>
 <div class="func-card" id="isString" data-name="isstring">
@@ -952,7 +925,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is a primitive string.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isString(x: unknown): x is string</div>
+    <div class="example">isString(x)</div>
   </div>
 </div>
 <div class="func-card" id="isTypedWasmAvailable" data-name="istypedwasmavailable">
@@ -960,7 +933,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Report whether typed-function WASM dispatch is active.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isTypedWasmAvailable(): boolean</div>
+    <div class="example">isTypedWasmAvailable()</div>
   </div>
 </div>
 <div class="func-card" id="isUndefined" data-name="isundefined">
@@ -968,7 +941,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is exactly <code>undefined</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isUndefined(x: unknown): x is undefined</div>
+    <div class="example">isUndefined(x)</div>
   </div>
 </div>
 <div class="func-card" id="isUnit" data-name="isunit">
@@ -976,7 +949,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is a <code>Unit</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isUnit(x: unknown): x is Unit</div>
+    <div class="example">isUnit(x)</div>
   </div>
 </div>
 <div class="func-card" id="MATHTS_CONVERSIONS" data-name="mathts_conversions">
@@ -1000,7 +973,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">The shared typed-function instance with the MathTS types.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">mathTyped&lt;Signatures extends SignatureRecord&gt;(name: string, signatures: Signatures): TypedResult&lt;{ Complex: Complex; Fraction: Fraction; BigNumber: BigNumber; }, Signatures&gt;</div>
+    <div class="example">mathTyped(name, signatures)</div>
   </div>
 </div>
 <div class="func-card" id="registerNativeTypes" data-name="registernativetypes">
@@ -1008,7 +981,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Set the mathjs duck-typing markers on the native class prototypes.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">registerNativeTypes() =&gt; void</div>
+    <div class="example">registerNativeTypes()</div>
   </div>
 </div>
 <div class="func-card" id="typed" data-name="typed">
@@ -1016,7 +989,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">The default typed-function instance of the vendored package.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">typed(name: string, signatures: Record&lt;string, SignatureImpl | ReferTo | ReferToSelf&gt;): TypedFunction</div>
+    <div class="example">typed(name, signatures)</div>
   </div>
 </div>
 <div class="func-card" id="TypeRegistry" data-name="typeregistry">
@@ -1027,7 +1000,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
     <div class="example">new TypeRegistry()</div>
   </div>
 </div>
-<h2 class="cat-heading" id="cat-types">types <span class="cat-count">201</span></h2>
+<h2 class="cat-heading" id="cat-types">types <span class="cat-count">200</span></h2>
 <div class="func-card" id="$UnitSystem" data-name="$unitsystem">
   <div class="func-name"><a href="../reference/exports/core/dollar-UnitSystem.html">$UnitSystem</a></div>
   <div class="func-desc">Reads or changes the default unit system through its value property. The set method also switches systems by name.</div>
@@ -1041,7 +1014,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Add two exact scales when they carry the same irrational powers.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">addExactScales(a: ExactScale, b: ExactScale): ExactScale | null</div>
+    <div class="example">addExactScales(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="ALL_UNITS" data-name="all_units">
@@ -1073,7 +1046,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Construct an uncertain value <code>val ± unc</code> (Wolfram <code>Around</code> parity).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">Around(val: number, unc: number | readonly [number, number]): AroundValue&lt;number&gt;</div>
+    <div class="example">Around(val, unc)</div>
   </div>
 </div>
 <div class="func-card" id="AroundReplace" data-name="aroundreplace">
@@ -1081,7 +1054,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Propagate first-order Gaussian uncertainty through an expression or function (Wolfram <code>AroundReplace</code> parity).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">AroundReplace(target: string | ((vars: Record&lt;string, number&gt;) =&gt; number), replacements: Readonly&lt;Record&lt;string, AroundBinding&gt;&gt;): AroundValue&lt;number&gt;</div>
+    <div class="example">AroundReplace(target, replacements)</div>
   </div>
 </div>
 <div class="func-card" id="atto" data-name="atto">
@@ -1129,7 +1102,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Convert a value to an arbitrary-precision <code>BigNumber</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">bignumber(x?: number | string | bigint | boolean | null | CoreBigNumber | CoreFraction): CoreBigNumber</div>
+    <div class="example">bignumber(x?)</div>
   </div>
 </div>
 <div class="func-card" id="BigNumber" data-name="bignumber">
@@ -1209,7 +1182,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">The exact value a finite double holds.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">binaryExactScale(x: number): ExactScale</div>
+    <div class="example">binaryExactScale(x)</div>
   </div>
 </div>
 <div class="func-card" id="blob" data-name="blob">
@@ -1265,7 +1238,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Check dimensional compatibility and consistency of units, unit lists, or an equation.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">checkUnits(first: UnitInstance | string | readonly (UnitInstance | string)[], second?: UnitInstance | string | Readonly&lt;Record&lt;string, UnitInstance | string&gt;&gt;): CheckUnitsResult</div>
+    <div class="example">checkUnits(expression, bindings?)</div>
   </div>
 </div>
 <div class="func-card" id="clearExactScaleNumberCache" data-name="clearexactscalenumbercache">
@@ -1273,7 +1246,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Drop the memo table of rounded exact scales.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">clearExactScaleNumberCache(): void</div>
+    <div class="example">clearExactScaleNumberCache()</div>
   </div>
 </div>
 <div class="func-card" id="Complex" data-name="complex">
@@ -1313,7 +1286,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Relative uncertainty of a CODATA 2022 physical constant by its SciPy key.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">constantPrecision(key: string): number</div>
+    <div class="example">constantPrecision(key)</div>
   </div>
 </div>
 <div class="func-card" id="constantUnit" data-name="constantunit">
@@ -1321,7 +1294,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Unit string of a CODATA 2022 physical constant by its SciPy key.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">constantUnit(key: string): string</div>
+    <div class="example">constantUnit(key)</div>
   </div>
 </div>
 <div class="func-card" id="convert_temperature" data-name="convert_temperature">
@@ -1329,7 +1302,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Convert a temperature between Celsius, Kelvin, Fahrenheit and Rankine scales.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">convert_temperature(val: number, old_scale: string, new_scale: string): number</div>
+    <div class="example">convert_temperature(val, old_scale, new_scale)</div>
   </div>
 </div>
 <div class="func-card" id="createRangeClass" data-name="createrangeclass">
@@ -1337,7 +1310,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build the Range class through the factory pattern.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">createRangeClass(scope: Record&lt;string, unknown&gt;): { new (start?: number | bigint | BigNumber | null, end?: number | bigint | BigNumber | null, step?: number | bigint | BigNumber | null): { readonly type: string; get isRange(): true; start: number; end: number; step: number; _cache: number[] | null; _cacheStart?: number; _cacheEnd?: number; _cacheStep?: number; clone(): any; size(): number[]; min(): number | undefined; max(): number | undefined; forEach(callback: RangeForEachCallback): void; map&lt;T&gt;(callback: RangeMapCallback&lt;T&gt;): T[]; toArray(): number[]; valueOf(): number[]; format(options?: RangeFormatOptions | number | ((value: number) =&gt; string)): string; toString(): string; toJSON(): RangeJSON; }; parse(str: string): { readonly type: string; get isRange(): true; start: number; end: number; step: number; _cache: number[] | null; _cacheStart?: number; _cacheEnd?: number; _cacheStep?: number; clone(): any; size(): number[]; min(): number | undefined; max(): number | undefined; forEach(callback: RangeForEachCallback): void; map&lt;T&gt;(callback: RangeMapCallback&lt;T&gt;): T[]; toArray(): number[]; valueOf(): number[]; format(options?: RangeFormatOptions | number | ((value: number) =&gt; string)): string; toString(): string; toJSON(): RangeJSON; } | null; fromJSON(json: RangeJSON): { readonly type: string; get isRange(): true; start: number; end: number; step: number; _cache: number[] | null; _cacheStart?: number; _cacheEnd?: number; _cacheStep?: number; clone(): any; size(): number[]; min(): number | undefined; max(): number | undefined; forEach(callback: RangeForEachCallback): void; map&lt;T&gt;(callback: RangeMapCallback&lt;T&gt;): T[]; toArray(): number[]; valueOf(): number[]; format(options?: RangeFormatOptions | number | ((value: number) =&gt; string)): string; toString(): string; toJSON(): RangeJSON; }; }</div>
+    <div class="example">createRangeClass(scope)</div>
   </div>
 </div>
 <div class="func-card" id="CURRENCY_DIMENSION" data-name="currency_dimension">
@@ -1361,7 +1334,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Convert a monetary amount between currencies (Wolfram <code>CurrencyConvert</code> parity).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">CurrencyConvert(value: CurrencyAmount, toCurrency: string, options?: CurrencyConvertOptions): CurrencyAmount</div>
+    <div class="example">CurrencyConvert(value, toCurrency, options?)</div>
   </div>
 </div>
 <div class="func-card" id="deci" data-name="deci">
@@ -1377,7 +1350,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">The exact value of a decimal literal.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">decimalExactScale(text: string): ExactScale | null</div>
+    <div class="example">decimalExactScale(text)</div>
   </div>
 </div>
 <div class="func-card" id="deka" data-name="deka">
@@ -1401,7 +1374,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build a Dimensions record from a partial spec.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">dim(partial: Partial&lt;Dimensions&gt;): Dimensions</div>
+    <div class="example">dim(partial)</div>
   </div>
 </div>
 <div class="func-card" id="DIMENSIONLESS" data-name="dimensionless">
@@ -1425,7 +1398,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Divide two exact scales.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">divideExactScales(a: ExactScale, b: ExactScale): ExactScale</div>
+    <div class="example">divideExactScales(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="Dual" data-name="dual">
@@ -1449,7 +1422,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Evaluate an expression with unit-carrying quantities and physical constants.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">evaluateWithUnits(expr: string, bindings?: Readonly&lt;Record&lt;string, UnitInstance | number | string&gt;&gt;, options?: EvaluateWithUnitsOptions): UnitInstance | number</div>
+    <div class="example">evaluateWithUnits(expr, bindings?, options?)</div>
   </div>
 </div>
 <div class="func-card" id="exa" data-name="exa">
@@ -1465,7 +1438,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">How many exact scales have a memoized double.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">exactScaleNumberCacheSize(): number</div>
+    <div class="example">exactScaleNumberCacheSize()</div>
   </div>
 </div>
 <div class="func-card" id="exactScaleOf" data-name="exactscaleof">
@@ -1473,7 +1446,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">The exact decimal a finite number was meant as.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">exactScaleOf(x: number): ExactScale</div>
+    <div class="example">exactScaleOf(x)</div>
   </div>
 </div>
 <div class="func-card" id="exactScalesEqual" data-name="exactscalesequal">
@@ -1481,7 +1454,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Whether two exact scales are the same number.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">exactScalesEqual(a: ExactScale, b: ExactScale): boolean</div>
+    <div class="example">exactScalesEqual(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="exactScaleToNumber" data-name="exactscaletonumber">
@@ -1489,7 +1462,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">The scale as a double, rounded once.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">exactScaleToNumber(s: ExactScale): number</div>
+    <div class="example">exactScaleToNumber(s)</div>
   </div>
 </div>
 <div class="func-card" id="exbi" data-name="exbi">
@@ -1521,7 +1494,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Search the CODATA physical-constant key names.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">find(sub?: string | null): string[]</div>
+    <div class="example">find(sub?)</div>
   </div>
 </div>
 <div class="func-card" id="findConstant" data-name="findconstant">
@@ -1529,7 +1502,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Search CODATA 2022 constant keys by case-insensitive substring.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">findConstant(sub?: string | null): string[]</div>
+    <div class="example">findConstant(sub?)</div>
   </div>
 </div>
 <div class="func-card" id="findUnits" data-name="findunits">
@@ -1537,7 +1510,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Find registered units matching a dimension query.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">findUnits(query?: string | UnitInstance | Dimensions | SiDimensionVector, options?: FindUnitsOptions): string[]</div>
+    <div class="example">findUnits(query?, options?)</div>
   </div>
 </div>
 <div class="func-card" id="fluid_ounce_imp" data-name="fluid_ounce_imp">
@@ -1553,7 +1526,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Print an exact scale as text.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">formatExactScale(s: ExactScale): string</div>
+    <div class="example">formatExactScale(s)</div>
   </div>
 </div>
 <div class="func-card" id="Fraction" data-name="fraction">
@@ -1617,7 +1590,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Map a Dimensions record onto the length-10 unit exponent vector.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">fromSiDimensions(dimensions: Dimensions): number[]</div>
+    <div class="example">fromSiDimensions(dimensions)</div>
   </div>
 </div>
 <div class="func-card" id="fromSiDimensionVector" data-name="fromsidimensionvector">
@@ -1625,7 +1598,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Map the 7-component SI dimension tuple onto the length-10 unit vector.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">fromSiDimensionVector(vector: readonly SiDimensionExponent[]): number[]</div>
+    <div class="example">fromSiDimensionVector(vector)</div>
   </div>
 </div>
 <div class="func-card" id="gallon_imp" data-name="gallon_imp">
@@ -1641,7 +1614,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Return a frozen copy of the current session exchange-rate table.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">getExchangeRates(): Readonly&lt;Record&lt;string, number&gt;&gt;</div>
+    <div class="example">getExchangeRates()</div>
   </div>
 </div>
 <div class="func-card" id="getPrefix" data-name="getprefix">
@@ -1649,7 +1622,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Look up one SI prefix multiplier.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">getPrefix(name: string): number | undefined</div>
+    <div class="example">getPrefix(name)</div>
   </div>
 </div>
 <div class="func-card" id="getUnitDef" data-name="getunitdef">
@@ -1657,7 +1630,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Look up the exact (non-prefixed) definition of a named unit.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">getUnitDef(name: string): UnitDef | undefined</div>
+    <div class="example">getUnitDef(name)</div>
   </div>
 </div>
 <div class="func-card" id="getUnitPrefix" data-name="getunitprefix">
@@ -1665,7 +1638,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Look up a prefix in the set a unit takes.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">getUnitPrefix(unit: string, name: string): UnitPrefix | undefined</div>
+    <div class="example">getUnitPrefix(unit, name)</div>
   </div>
 </div>
 <div class="func-card" id="getUnitRow" data-name="getunitrow">
@@ -1673,7 +1646,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Read one built-in unit-table row.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">getUnitRow(name: string): UnitRow | undefined</div>
+    <div class="example">getUnitRow(name)</div>
   </div>
 </div>
 <div class="func-card" id="getUnitSystem" data-name="getunitsystem">
@@ -1681,7 +1654,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Return the name of the active unit system.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">getUnitSystem(): string</div>
+    <div class="example">getUnitSystem()</div>
   </div>
 </div>
 <div class="func-card" id="gibi" data-name="gibi">
@@ -1708,16 +1681,8 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
     <div class="example">hecto  // 100</div>
   </div>
 </div>
-<div class="func-card" id="i" data-name="i">
-  <div class="func-name"><a href="../reference/exports/core/i-2.html">i</a></div>
-  <div class="func-desc">The imaginary unit as a Complex value with real part 0 and imaginary part 1. Its square is −1.</div>
-  <div class="func-section">
-    <div class="func-section-title">Import</div>
-    <div class="example">import { i } from '@danielsimonjr/mathts-core';</div>
-  </div>
-</div>
-<div class="func-card" id="I" data-name="i">
-  <div class="func-name"><a href="../reference/exports/core/I.html">I</a></div>
+<div class="func-card" id="I" data-name="i i">
+  <div class="func-name"><a href="../reference/exports/core/I.html">I</a><span class="alternate" id="i"> · Also exported as <code>i</code></span></div>
   <div class="func-desc">The imaginary unit as a Complex value with real part 0 and imaginary part 1. Its square is −1.</div>
   <div class="func-section">
     <div class="func-section-title">Import</div>
@@ -1729,7 +1694,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Define a custom physical quantity backed by an independent or composite dimension.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">IndependentPhysicalQuantity(name: string, dimension?: IndependentUnitDimensionValue | string | readonly DimensionPowerPair[], canonicalUnit?: string): IndependentPhysicalQuantityValue</div>
+    <div class="example">IndependentPhysicalQuantity(name, dimension?, canonicalUnit?)</div>
   </div>
 </div>
 <div class="func-card" id="IndependentUnitDimension" data-name="independentunitdimension">
@@ -1737,7 +1702,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Define a custom independent base dimension (Wolfram <code>IndependentUnitDimension</code> parity).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">IndependentUnitDimension(name: string): IndependentUnitDimensionValue</div>
+    <div class="example">IndependentUnitDimension(name)</div>
   </div>
 </div>
 <div class="func-card" id="InflationAdjust" data-name="inflationadjust">
@@ -1745,7 +1710,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Adjust a monetary amount for inflation between two years (Wolfram <code>InflationAdjust</code> parity).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">InflationAdjust(amount: number, fromYear: number, toYear: number, options?: InflationAdjustOptions): number</div>
+    <div class="example">InflationAdjust(amount, fromYear, toYear, options?)</div>
   </div>
 </div>
 <div class="func-card" id="irrationalPower" data-name="irrationalpower">
@@ -1753,7 +1718,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">The power of one named irrational in a scale.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">irrationalPower(s: ExactScale, name: IrrationalName): number</div>
+    <div class="example">irrationalPower(s, name)</div>
   </div>
 </div>
 <div class="func-card" id="isAround" data-name="isaround">
@@ -1761,7 +1726,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is an <code>Around</code> value.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isAround(value: unknown): value is AroundValue</div>
+    <div class="example">isAround(value)</div>
   </div>
 </div>
 <div class="func-card" id="isComplex" data-name="iscomplex">
@@ -1769,7 +1734,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value carries the <code>Complex</code> prototype flag.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isComplex(x: unknown): x is Complex</div>
+    <div class="example">isComplex(x)</div>
   </div>
 </div>
 <div class="func-card" id="isCurrencyAmount" data-name="iscurrencyamount">
@@ -1777,7 +1742,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is a <code>CurrencyAmount</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isCurrencyAmount(value: unknown): value is CurrencyAmount</div>
+    <div class="example">isCurrencyAmount(value)</div>
   </div>
 </div>
 <div class="func-card" id="isDual" data-name="isdual">
@@ -1785,7 +1750,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is a Dual.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isDual(x: unknown): x is Dual</div>
+    <div class="example">isDual(x)</div>
   </div>
 </div>
 <div class="func-card" id="isIndependentPhysicalQuantity" data-name="isindependentphysicalquantity">
@@ -1793,7 +1758,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is an independent physical quantity.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isIndependentPhysicalQuantity(value: unknown): value is IndependentPhysicalQuantityValue</div>
+    <div class="example">isIndependentPhysicalQuantity(value)</div>
   </div>
 </div>
 <div class="func-card" id="isIndependentUnitDimension" data-name="isindependentunitdimension">
@@ -1801,7 +1766,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is an independent unit dimension.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isIndependentUnitDimension(value: unknown): value is IndependentUnitDimensionValue</div>
+    <div class="example">isIndependentUnitDimension(value)</div>
   </div>
 </div>
 <div class="func-card" id="isMixedMagnitude" data-name="ismixedmagnitude">
@@ -1809,7 +1774,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is a <code>MixedMagnitude</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isMixedMagnitude(value: unknown): value is MixedMagnitudeValue</div>
+    <div class="example">isMixedMagnitude(value)</div>
   </div>
 </div>
 <div class="func-card" id="isQuantityArray" data-name="isquantityarray">
@@ -1817,7 +1782,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is a <code>QuantityArray</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isQuantityArray(value: unknown): value is QuantityArrayValue</div>
+    <div class="example">isQuantityArray(value)</div>
   </div>
 </div>
 <div class="func-card" id="isQuantityVariable" data-name="isquantityvariable">
@@ -1825,7 +1790,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is a <code>QuantityVariable</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isQuantityVariable(value: unknown): value is QuantityVariableValue</div>
+    <div class="example">isQuantityVariable(value)</div>
   </div>
 </div>
 <div class="func-card" id="isRationalScale" data-name="isrationalscale">
@@ -1833,7 +1798,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Whether a scale is a plain rational.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isRationalScale(s: ExactScale): boolean</div>
+    <div class="example">isRationalScale(s)</div>
   </div>
 </div>
 <div class="func-card" id="isVectorAround" data-name="isvectoraround">
@@ -1841,7 +1806,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is a <code>VectorAround</code> value.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isVectorAround(value: unknown): value is VectorAroundValue</div>
+    <div class="example">isVectorAround(value)</div>
   </div>
 </div>
 <div class="func-card" id="kibi" data-name="kibi">
@@ -1865,7 +1830,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Convert a vacuum wavelength in meters to optical frequency in hertz.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">lambda2nu(lambda_: number): number</div>
+    <div class="example">lambda2nu(lambda_)</div>
   </div>
 </div>
 <div class="func-card" id="LN2_EXACT_SCALE" data-name="ln2_exact_scale">
@@ -1897,7 +1862,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute a mean with uncertainty (Wolfram <code>MeanAround</code> parity).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">MeanAround(data: readonly number[] | Float64Array): AroundValue&lt;number&gt;</div>
+    <div class="example">MeanAround(data)</div>
   </div>
 </div>
 <div class="func-card" id="mebi" data-name="mebi">
@@ -1945,7 +1910,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Construct a mixed-unit magnitude list (Wolfram <code>MixedMagnitude</code> parity).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">MixedMagnitude(values: readonly number[]): MixedMagnitudeValue</div>
+    <div class="example">MixedMagnitude(values)</div>
   </div>
 </div>
 <div class="func-card" id="mmHg" data-name="mmhg">
@@ -1961,7 +1926,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Create a monetary quantity with currency dimension (Mathcad money units).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">money(amount: number, currency: string, perUnit?: string | null): CurrencyAmount</div>
+    <div class="example">money(amount, currency, perUnit?)</div>
   </div>
 </div>
 <div class="func-card" id="multiplyExactScales" data-name="multiplyexactscales">
@@ -1969,7 +1934,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Multiply exact scales.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">multiplyExactScales(...factors: readonly ExactScale[]): ExactScale</div>
+    <div class="example">multiplyExactScales(...factors)</div>
   </div>
 </div>
 <div class="func-card" id="NAMED_IRRATIONALS" data-name="named_irrationals">
@@ -1993,7 +1958,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">The exact value of a named scale.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">namedExactScale(name: string): ExactScale | undefined</div>
+    <div class="example">namedExactScale(name)</div>
   </div>
 </div>
 <div class="func-card" id="namedIrrationalScale" data-name="namedirrationalscale">
@@ -2001,7 +1966,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">One named irrational as a scale.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">namedIrrationalScale(name: IrrationalName): ExactScale</div>
+    <div class="example">namedIrrationalScale(name)</div>
   </div>
 </div>
 <div class="func-card" id="nano" data-name="nano">
@@ -2025,7 +1990,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Register a custom unit system.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">newUnitSystem(name: string, spec: readonly string[] | Readonly&lt;Record&lt;string, string&gt;&gt;, options?: NewUnitSystemOptions): UnitSystemSummary</div>
+    <div class="example">newUnitSystem(name, spec, options?)</div>
   </div>
 </div>
 <div class="func-card" id="NondimensionalizationTransform" data-name="nondimensionalizationtransform">
@@ -2033,7 +1998,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute Buckingham pi groups and dimensionless substitutions for a variable system.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">NondimensionalizationTransform(variables: readonly NondimensionalVariableInput[], options?: NondimensionalizationOptions): NondimensionalizationResult</div>
+    <div class="example">NondimensionalizationTransform(variables, options?)</div>
   </div>
 </div>
 <div class="func-card" id="nu2lambda" data-name="nu2lambda">
@@ -2041,7 +2006,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Convert an optical frequency in hertz to a vacuum wavelength in meters.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">nu2lambda(nu: number): number</div>
+    <div class="example">nu2lambda(nu)</div>
   </div>
 </div>
 <div class="func-card" id="pebi" data-name="pebi">
@@ -2089,7 +2054,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Raise an exact scale to an integer power.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">powerExactScale(a: ExactScale, n: number): ExactScale</div>
+    <div class="example">powerExactScale(a, n)</div>
   </div>
 </div>
 <div class="func-card" id="prepareUnitAxis" data-name="prepareunitaxis">
@@ -2097,7 +2062,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Prepare a series of quantities for plotting with a unit-aware axis.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">prepareUnitAxis(values: readonly (number | UnitInstance)[] | Float64Array | QuantitySeriesLike, targetUnit?: string): PreparedUnitAxis</div>
+    <div class="example">prepareUnitAxis(values, targetUnit?)</div>
   </div>
 </div>
 <div class="func-card" id="Quantity" data-name="quantity">
@@ -2105,7 +2070,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Construct a quantity (Wolfram <code>Quantity</code> parity).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">Quantity(expr: string): UnitInstance</div>
+    <div class="example">Quantity(expr)</div>
   </div>
 </div>
 <div class="func-card" id="QuantityArray" data-name="quantityarray">
@@ -2113,7 +2078,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Construct a vectorized container of quantities with one shared unit (Wolfram <code>QuantityArray</code> parity).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">QuantityArray(magnitudes: readonly number[] | readonly (readonly number[])[] | Float64Array, unit: string | UnitInstance): QuantityArrayValue</div>
+    <div class="example">QuantityArray(magnitudes, unit)</div>
   </div>
 </div>
 <div class="func-card" id="QuantityMagnitude" data-name="quantitymagnitude">
@@ -2121,7 +2086,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Extract the numeric magnitude of a quantity, optionally after conversion (Wolfram <code>QuantityMagnitude</code> parity).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">QuantityMagnitude(quantity: UnitInstance, targetUnit?: string | UnitInstance): Numeric | null</div>
+    <div class="example">QuantityMagnitude(quantity, targetUnit?)</div>
   </div>
 </div>
 <div class="func-card" id="QuantityUnit" data-name="quantityunit">
@@ -2129,7 +2094,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Extract the unit string of a quantity (Wolfram <code>QuantityUnit</code> parity).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">QuantityUnit(quantity: UnitInstance | QuantityArrayValue | QuantityVariableValue | number): string</div>
+    <div class="example">QuantityUnit(quantity)</div>
   </div>
 </div>
 <div class="func-card" id="QuantityVariable" data-name="quantityvariable">
@@ -2137,7 +2102,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Construct a symbolic physical variable (Wolfram <code>QuantityVariable</code> parity).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">QuantityVariable(identifier: string, physicalQuantity: string | IndependentPhysicalQuantityValue): QuantityVariableValue</div>
+    <div class="example">QuantityVariable(identifier, physicalQuantity)</div>
   </div>
 </div>
 <div class="func-card" id="QuantityVariableCanonicalUnit" data-name="quantityvariablecanonicalunit">
@@ -2145,7 +2110,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Return the canonical unit string of a quantity variable (Wolfram <code>QuantityVariableCanonicalUnit</code> parity).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">QuantityVariableCanonicalUnit(qv: QuantityVariableValue): string</div>
+    <div class="example">QuantityVariableCanonicalUnit(qv)</div>
   </div>
 </div>
 <div class="func-card" id="QuantityVariableDimensions" data-name="quantityvariabledimensions">
@@ -2153,7 +2118,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Return the physical dimensions of a quantity variable (Wolfram <code>QuantityVariableDimensions</code> parity).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">QuantityVariableDimensions(qv: QuantityVariableValue): readonly DimensionPowerPair[]</div>
+    <div class="example">QuantityVariableDimensions(qv)</div>
   </div>
 </div>
 <div class="func-card" id="QuantityVariableIdentifier" data-name="quantityvariableidentifier">
@@ -2161,7 +2126,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Return the symbolic identifier of a quantity variable (Wolfram <code>QuantityVariableIdentifier</code> parity).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">QuantityVariableIdentifier(qv: QuantityVariableValue): string</div>
+    <div class="example">QuantityVariableIdentifier(qv)</div>
   </div>
 </div>
 <div class="func-card" id="QuantityVariablePhysicalQuantity" data-name="quantityvariablephysicalquantity">
@@ -2169,7 +2134,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Return the physical quantity name of a quantity variable (Wolfram <code>QuantityVariablePhysicalQuantity</code> parity).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">QuantityVariablePhysicalQuantity(qv: QuantityVariableValue): string</div>
+    <div class="example">QuantityVariablePhysicalQuantity(qv)</div>
   </div>
 </div>
 <div class="func-card" id="quecto" data-name="quecto">
@@ -2201,7 +2166,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">An exact scale from a ratio of integers.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">ratioExactScale(num: number | bigint, den?: number | bigint): ExactScale</div>
+    <div class="example">ratioExactScale(num, den?)</div>
   </div>
 </div>
 <div class="func-card" id="rationalPow" data-name="rationalpow">
@@ -2209,7 +2174,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Exact rational powers of fractions.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">rationalPow(base: Fraction, exp: Fraction): Fraction | null</div>
+    <div class="example">rationalPow(base, exp)</div>
   </div>
 </div>
 <div class="func-card" id="readScaleExpression" data-name="readscaleexpression">
@@ -2217,7 +2182,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Parse a scale expression exactly.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">readScaleExpression(text: string, resolve?: (name: string) =&gt; ExactScale | undefined): ExactScale</div>
+    <div class="example">readScaleExpression(text, resolve?)</div>
   </div>
 </div>
 <div class="func-card" id="readUnitScale" data-name="readunitscale">
@@ -2225,7 +2190,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Parse a unit-table scale expression.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">readUnitScale(expression: string): ExactScale</div>
+    <div class="example">readUnitScale(expression)</div>
   </div>
 </div>
 <div class="func-card" id="REFUSED_UNIT_SPELLINGS" data-name="refused_unit_spellings">
@@ -2241,7 +2206,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Remove a user-defined unit from the unit registry.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">removeUnit(name: string, options?: RemoveUnitOptions): void</div>
+    <div class="example">removeUnit(name, options?)</div>
   </div>
 </div>
 <div class="func-card" id="removeUnitSystem" data-name="removeunitsystem">
@@ -2249,7 +2214,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Remove a custom unit system.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">removeUnitSystem(name: string): void</div>
+    <div class="example">removeUnitSystem(name)</div>
   </div>
 </div>
 <div class="func-card" id="resetExchangeRates" data-name="resetexchangerates">
@@ -2257,7 +2222,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Restore the session exchange-rate table to the built-in static reference rates.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">resetExchangeRates(): void</div>
+    <div class="example">resetExchangeRates()</div>
   </div>
 </div>
 <div class="func-card" id="ronna" data-name="ronna">
@@ -2289,7 +2254,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Separate a quantity into its numeric magnitude and its valueless unit.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">separateUnits(input: UnitInstance | string | number): SeparatedUnits</div>
+    <div class="example">separateUnits(input)</div>
   </div>
 </div>
 <div class="func-card" id="setExchangeRates" data-name="setexchangerates">
@@ -2297,7 +2262,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Set the session-wide offline exchange-rate table used by <code>CurrencyConvert</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">setExchangeRates(rates: Readonly&lt;Record&lt;string, number&gt;&gt;, base?: string): void</div>
+    <div class="example">setExchangeRates(rates, base?)</div>
   </div>
 </div>
 <div class="func-card" id="setUnitSystem" data-name="setunitsystem">
@@ -2305,7 +2270,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Select the active unit system.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">setUnitSystem(name: string): void</div>
+    <div class="example">setUnitSystem(name)</div>
   </div>
 </div>
 <div class="func-card" id="SI_DIMENSION_LENGTH" data-name="si_dimension_length">
@@ -2353,7 +2318,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Propagate units and SI dimensions through a symbolic expression.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">symbolicUnits(expr: string, bindings?: Readonly&lt;Record&lt;string, string | UnitInstance | QuantityVariableValue&gt;&gt;): SymbolicUnitsResult</div>
+    <div class="example">symbolicUnits(expr, bindings?)</div>
   </div>
 </div>
 <div class="func-card" id="TargetUnits" data-name="targetunits">
@@ -2361,7 +2326,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Create a target-unit specification, or convert a quantity to it immediately (Wolfram <code>TargetUnits</code> parity).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">TargetUnits(spec: string | UnitInstance): TargetUnitsSpec</div>
+    <div class="example">TargetUnits(spec)</div>
   </div>
 </div>
 <div class="func-card" id="tebi" data-name="tebi">
@@ -2393,7 +2358,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Convert a quantity into SI base units.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">toSI(value: UnitInstance | string): UnitInstance</div>
+    <div class="example">toSI(value)</div>
   </div>
 </div>
 <div class="func-card" id="toSiDimensions" data-name="tosidimensions">
@@ -2401,7 +2366,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Map the length-10 unit exponent vector onto the SI dimension record.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">toSiDimensions(vector: readonly number[], options?: SiDimensionOptions): Dimensions</div>
+    <div class="example">toSiDimensions(vector, options?)</div>
   </div>
 </div>
 <div class="func-card" id="toSiDimensionVector" data-name="tosidimensionvector">
@@ -2409,7 +2374,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Map the length-10 vector onto the exact SI 7-tuple.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">toSiDimensionVector(vector: readonly number[], options?: SiDimensionOptions): SiDimensionVector</div>
+    <div class="example">toSiDimensionVector(vector, options?)</div>
   </div>
 </div>
 <div class="func-card" id="toUnitSystem" data-name="tounitsystem">
@@ -2417,7 +2382,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Convert a quantity into the canonical units of a named unit system.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">toUnitSystem(value: UnitInstance | string, systemName: string): UnitInstance</div>
+    <div class="example">toUnitSystem(value, systemName)</div>
   </div>
 </div>
 <div class="func-card" id="troy_ounce" data-name="troy_ounce">
@@ -2497,7 +2462,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Generate a Haar-random unitary matrix, or project a matrix onto its unitary polar factor.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">UnitaryMatrix(n: number, options: UnitaryMatrixOptions &amp; { readonly real: true; }): number[][]</div>
+    <div class="example">UnitaryMatrix(n, options)</div>
   </div>
 </div>
 <div class="func-card" id="UnitaryMatrixQ" data-name="unitarymatrixq">
@@ -2505,7 +2470,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a matrix is unitary or real orthogonal within a tolerance.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">UnitaryMatrixQ(matrix: UnitaryMatrixInput, tolOrOptions?: number | { readonly tolerance?: number; readonly normalized?: boolean; }): boolean</div>
+    <div class="example">UnitaryMatrixQ(matrix, tolOrOptions?)</div>
   </div>
 </div>
 <div class="func-card" id="unitInfo" data-name="unitinfo">
@@ -2513,7 +2478,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Return structured metadata about a unit.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">unitInfo(name: string): UnitInfoResult</div>
+    <div class="example">unitInfo(name)</div>
   </div>
 </div>
 <div class="func-card" id="UnitParseError" data-name="unitparseerror">
@@ -2529,7 +2494,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">The exact factor of a unit prefix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">unitPrefixExactScale(prefix: UnitPrefix): ExactScale</div>
+    <div class="example">unitPrefixExactScale(prefix)</div>
   </div>
 </div>
 <div class="func-card" id="unitReadingSearchSteps" data-name="unitreadingsearchsteps">
@@ -2537,7 +2502,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">How many steps the unit reading search has done.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">unitReadingSearchSteps(): number</div>
+    <div class="example">unitReadingSearchSteps()</div>
   </div>
 </div>
 <div class="func-card" id="unitRowExactOffset" data-name="unitrowexactoffset">
@@ -2545,7 +2510,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">The exact additive offset of a built-in affine unit.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">unitRowExactOffset(name: string): ExactScale | undefined</div>
+    <div class="example">unitRowExactOffset(name)</div>
   </div>
 </div>
 <div class="func-card" id="unitRowExactScale" data-name="unitrowexactscale">
@@ -2553,7 +2518,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">The exact scale of a built-in unit's row.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">unitRowExactScale(name: string): ExactScale | undefined</div>
+    <div class="example">unitRowExactScale(name)</div>
   </div>
 </div>
 <div class="func-card" id="unitRowValue" data-name="unitrowvalue">
@@ -2561,7 +2526,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">The double a built-in unit's scale rounds to.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">unitRowValue(name: string): number | undefined</div>
+    <div class="example">unitRowValue(name)</div>
   </div>
 </div>
 <div class="func-card" id="unitSystems" data-name="unitsystems">
@@ -2569,7 +2534,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">List every registered unit system.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">unitSystems(): string[]</div>
+    <div class="example">unitSystems()</div>
   </div>
 </div>
 <div class="func-card" id="value" data-name="value">
@@ -2577,7 +2542,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Value of a CODATA 2022 physical constant by its SciPy key name.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">value(key: string): number</div>
+    <div class="example">value(key)</div>
   </div>
 </div>
 <div class="func-card" id="VectorAround" data-name="vectoraround">
@@ -2585,7 +2550,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Construct a vector of possibly correlated uncertain values (Wolfram <code>VectorAround</code> parity).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">VectorAround(values: readonly (number | UnitInstance)[], uncertainty: VectorAroundUncertainty): VectorAroundValue</div>
+    <div class="example">VectorAround(values, uncertainty)</div>
   </div>
 </div>
 <div class="func-card" id="yobi" data-name="yobi">
@@ -2643,9 +2608,18 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
 </div>
 <script>
 function filterFuncs(value) {
-  const q = value.toLowerCase();
-  document.querySelectorAll('.func-card').forEach(card => {
-    card.style.display = (!q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q)) ? '' : 'none';
+  const q = value.trim().toLowerCase();
+  const cards = Array.from(document.querySelectorAll('.func-card'));
+  const matches = card => card.dataset.name.split(' ').includes(q);
+  const exact = q && cards.some(matches);
+  cards.forEach(card => {
+    const visible = exact ? matches(card) : !q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q);
+    card.style.display = visible ? '' : 'none';
+  });
+  document.querySelectorAll('.cat-heading').forEach(heading => {
+    let next = heading.nextElementSibling;
+    while (next?.classList.contains('func-card') && next.style.display === 'none') next = next.nextElementSibling;
+    heading.hidden = !next?.classList.contains('func-card');
   });
 }
 </script>

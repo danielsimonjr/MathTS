@@ -35,9 +35,14 @@ h1 span { color: var(--accent); }
 .cat-desc { color: var(--text2); margin-top: 0.5rem; }
 .cat-count { color: var(--text2); font-size: 0.75rem; font-weight: 400; }
 .func-card { background: var(--bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 1.25rem; margin-bottom: 1rem; }
-.func-card:target { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.func-card:target, .func-card:has(.alternate:target) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .func-name { font-size: 1.15rem; font-weight: 700; color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
 .func-name a { color: inherit; }
+.alternate { color: var(--text2); font-weight: normal; font-size: .9rem; }
+.alternate code { color: var(--purple); }
+.search-box { width: 100%; padding: .65rem .85rem; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: .5rem; font-size: 1rem; }
+.container { overflow-wrap: anywhere; }
+@media (max-width: 540px) { .container { padding: 1rem; } h1 { font-size: 1.4rem; } }
 .func-desc { margin: 0.5rem 0; color: var(--text); }
 .func-section { margin-top: 0.75rem; }
 .func-section-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text2); letter-spacing: 0.05em; margin-bottom: 0.25rem; }
@@ -67,7 +72,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute a braid matrix for identical particles with fixed total charge.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">braidRepresentation(m: ModularCategory, particle: number, strands: number, total: number, word: readonly number[]): { paths: number[][]; matrix: C[][]; }</div>
+    <div class="example">braidRepresentation(m, particle, strands, total, word)</div>
   </div>
 </div>
 <div class="func-card" id="centralCharge" data-name="centralcharge">
@@ -75,7 +80,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Read the topological central charge modulo eight.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">centralCharge(m: ModularCategory): { numerator: number; denominator: number; }</div>
+    <div class="example">centralCharge(m)</div>
   </div>
 </div>
 <div class="func-card" id="centralChargePhase" data-name="centralchargephase">
@@ -83,7 +88,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute the normalized Gauss sum of a modular category.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">centralChargePhase(m: ModularCategory): C</div>
+    <div class="example">centralChargePhase(m)</div>
   </div>
 </div>
 <div class="func-card" id="checkHexagon" data-name="checkhexagon">
@@ -91,7 +96,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Verify the hexagon identities for a multiplicity-free braided category.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">checkHexagon(m: ModularCategory): boolean</div>
+    <div class="example">checkHexagon(m)</div>
   </div>
 </div>
 <div class="func-card" id="checkModularData" data-name="checkmodulardata">
@@ -99,7 +104,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Check the modular relations of S and T using exact arithmetic.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">checkModularData(m: ModularCategory): boolean</div>
+    <div class="example">checkModularData(m)</div>
   </div>
 </div>
 <div class="func-card" id="checkPentagon" data-name="checkpentagon">
@@ -107,7 +112,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Verify associator invertibility and the pentagon identities exactly.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">checkPentagon(m: ModularCategory): boolean</div>
+    <div class="example">checkPentagon(m)</div>
   </div>
 </div>
 <div class="func-card" id="cyclicCategory" data-name="cycliccategory">
@@ -115,7 +120,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Construct a pointed modular category on a cyclic group of order one through eight.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cyclicCategory(n: number, m?: number): ModularCategory</div>
+    <div class="example">cyclicCategory(n, m?)</div>
   </div>
 </div>
 <div class="func-card" id="fibonacciCategory" data-name="fibonaccicategory">
@@ -123,7 +128,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Construct the even subcategory of SU(2) at level three.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">fibonacciCategory(): ModularCategory</div>
+    <div class="example">fibonacciCategory()</div>
   </div>
 </div>
 <div class="func-card" id="frobeniusPerronDimensions" data-name="frobeniusperrondimensions">
@@ -131,7 +136,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Approximate positive dimensions for all simple objects.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">frobeniusPerronDimensions(ring: FusionRing, tolerance?: number): number[]</div>
+    <div class="example">frobeniusPerronDimensions(ring, tolerance?)</div>
   </div>
 </div>
 <div class="func-card" id="fusionProduct" data-name="fusionproduct">
@@ -139,7 +144,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Multiply integral combinations of simple objects.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">fusionProduct(ring: FusionRing, left: readonly bigint[], right: readonly bigint[]): bigint[]</div>
+    <div class="example">fusionProduct(ring, left, right)</div>
   </div>
 </div>
 <div class="func-card" id="fusionRing" data-name="fusionring">
@@ -147,7 +152,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Validate a finite table of simple-object products.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">fusionRing(N: FusionRing['N']): FusionRing</div>
+    <div class="example">fusionRing(N)</div>
   </div>
 </div>
 <div class="func-card" id="fusionRingProduct" data-name="fusionringproduct">
@@ -155,7 +160,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Construct a tensor product of based fusion rings.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">fusionRingProduct(a: FusionRing, b: FusionRing): FusionRing</div>
+    <div class="example">fusionRingProduct(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="isingCategory" data-name="isingcategory">
@@ -163,7 +168,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Construct the Ising category with σ twist exp(πi/8).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isingCategory(): ModularCategory</div>
+    <div class="example">isingCategory()</div>
   </div>
 </div>
 <div class="func-card" id="lensSpaceWRT" data-name="lensspacewrt">
@@ -171,7 +176,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute the Witten–Reshetikhin–Turaev invariant of an oriented lens space.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">lensSpaceWRT(m: ModularCategory, p: number, q?: number): C</div>
+    <div class="example">lensSpaceWRT(m, p, q?)</div>
   </div>
 </div>
 <div class="func-card" id="pairedTuraevViro" data-name="pairedturaevviro">
@@ -179,7 +184,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Evaluate a Turaev–Viro sum on a validated branched triangulation.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pairedTuraevViro(m: ModularCategory, triangulation: BranchedTriangulation, maxStates?: number): C</div>
+    <div class="example">pairedTuraevViro(m, triangulation, maxStates?)</div>
   </div>
 </div>
 <div class="func-card" id="su2Category" data-name="su2category">
@@ -187,7 +192,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Construct the SU(2) category at a positive level up to eight.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">su2Category(level: number): ModularCategory</div>
+    <div class="example">su2Category(level)</div>
   </div>
 </div>
 <div class="func-card" id="turaevViro" data-name="turaevviro">
@@ -195,7 +200,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Evaluate a Turaev–Viro state sum from ordered tetrahedra.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">turaevViro(m: ModularCategory, tetrahedra: readonly Tet[], maxStates?: number): C</div>
+    <div class="example">turaevViro(m, tetrahedra, maxStates?)</div>
   </div>
 </div>
 <div class="func-card" id="universalGrading" data-name="universalgrading">
@@ -203,7 +208,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Find the largest group grading of a fusion ring.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">universalGrading(ring: FusionRing): { degrees: number[]; table: number[][]; }</div>
+    <div class="example">universalGrading(ring)</div>
   </div>
 </div>
 <div class="func-card" id="verlindeDimension" data-name="verlindedimension">
@@ -211,7 +216,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Calculate the exact dimension of a surface state space.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">verlindeDimension(m: ModularCategory, genus: number, points?: readonly number[]): bigint</div>
+    <div class="example">verlindeDimension(m, genus, points?)</div>
   </div>
 </div>
 
@@ -221,9 +226,18 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
 </div>
 <script>
 function filterFuncs(value) {
-  const q = value.toLowerCase();
-  document.querySelectorAll('.func-card').forEach(card => {
-    card.style.display = (!q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q)) ? '' : 'none';
+  const q = value.trim().toLowerCase();
+  const cards = Array.from(document.querySelectorAll('.func-card'));
+  const matches = card => card.dataset.name.split(' ').includes(q);
+  const exact = q && cards.some(matches);
+  cards.forEach(card => {
+    const visible = exact ? matches(card) : !q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q);
+    card.style.display = visible ? '' : 'none';
+  });
+  document.querySelectorAll('.cat-heading').forEach(heading => {
+    let next = heading.nextElementSibling;
+    while (next?.classList.contains('func-card') && next.style.display === 'none') next = next.nextElementSibling;
+    heading.hidden = !next?.classList.contains('func-card');
   });
 }
 </script>

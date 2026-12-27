@@ -35,9 +35,14 @@ h1 span { color: var(--accent); }
 .cat-desc { color: var(--text2); margin-top: 0.5rem; }
 .cat-count { color: var(--text2); font-size: 0.75rem; font-weight: 400; }
 .func-card { background: var(--bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 1.25rem; margin-bottom: 1rem; }
-.func-card:target { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.func-card:target, .func-card:has(.alternate:target) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .func-name { font-size: 1.15rem; font-weight: 700; color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
 .func-name a { color: inherit; }
+.alternate { color: var(--text2); font-weight: normal; font-size: .9rem; }
+.alternate code { color: var(--purple); }
+.search-box { width: 100%; padding: .65rem .85rem; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: .5rem; font-size: 1rem; }
+.container { overflow-wrap: anywhere; }
+@media (max-width: 540px) { .container { padding: 1rem; } h1 { font-size: 1.4rem; } }
 .func-desc { margin: 0.5rem 0; color: var(--text); }
 .func-section { margin-top: 0.75rem; }
 .func-section-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text2); letter-spacing: 0.05em; margin-bottom: 0.25rem; }
@@ -61,21 +66,13 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
 </header>
 
 <input type="text" class="search-box" aria-label="Filter @danielsimonjr/mathts-parallel" placeholder="Filter @danielsimonjr/mathts-parallel..." oninput="filterFuncs(this.value)">
-<h2 class="cat-heading" id="cat--root-">(root) <span class="cat-count">6</span></h2>
-<div class="func-card" id="computePool" data-name="computepool">
-  <div class="func-name"><a href="../reference/exports/parallel/computePool-2.html">computePool</a></div>
-  <div class="func-desc">Shared pool for dispatching MathTS computations to workers.</div>
-  <div class="func-section">
-    <div class="func-section-title">Import</div>
-    <div class="example">import { computePool } from '@danielsimonjr/mathts-parallel';</div>
-  </div>
-</div>
-<div class="func-card" id="ComputePool" data-name="computepool">
-  <div class="func-name"><a href="../reference/exports/parallel/ComputePool.html">ComputePool</a></div>
+<h2 class="cat-heading" id="cat--root-">(root) <span class="cat-count">5</span></h2>
+<div class="func-card" id="ComputePool" data-name="computepool computepool">
+  <div class="func-name"><a href="../reference/exports/parallel/ComputePool.html">ComputePool</a><span class="alternate" id="computePool"> · Shared instance <code>computePool</code></span></div>
   <div class="func-desc">Schedules MathTS operations through a worker pool and uses per-operation thresholds to choose parallel execution.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">new ComputePool(config?: Partial&lt;ComputePoolConfig&gt;)</div>
+    <div class="example">new ComputePool(config?)</div>
   </div>
 </div>
 <div class="func-card" id="DEFAULT_POOL_CONFIG" data-name="default_pool_config">
@@ -99,7 +96,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Resolves a per-op threshold alias to its numeric form.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">resolveOpThreshold(t: OpThreshold): number</div>
+    <div class="example">resolveOpThreshold(t)</div>
   </div>
 </div>
 <div class="func-card" id="WorkerPool" data-name="workerpool">
@@ -107,7 +104,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Runs queued tasks on available workers and waits for a worker to become free when the pool is busy.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">new WorkerPool(workerScript: string, maxWorkers?: number, options?: WorkerPoolOptions)</div>
+    <div class="example">new WorkerPool(workerScript, maxWorkers?, options?)</div>
   </div>
 </div>
 <h2 class="cat-heading" id="cat-operations">operations <span class="cat-count">47</span></h2>
@@ -156,7 +153,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Gives the absolute values of a <code>Float64Array</code>, in parallel form.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function parallelAbs(</div>
+    <div class="example">parallelAbs(data, options?)</div>
   </div>
 </div>
 <div class="func-card" id="parallelAdd" data-name="paralleladd">
@@ -164,7 +161,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Adds two arrays element-wise, in parallel form.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function parallelAdd(</div>
+    <div class="example">parallelAdd(a, b, options?)</div>
   </div>
 </div>
 <div class="func-card" id="parallelCos" data-name="parallelcos">
@@ -172,7 +169,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Gives the cosines of a <code>Float64Array</code>, in parallel form.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function parallelCos(</div>
+    <div class="example">parallelCos(data, options?)</div>
   </div>
 </div>
 <div class="func-card" id="parallelCount" data-name="parallelcount">
@@ -180,7 +177,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Counts the elements a predicate accepts.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function parallelCount&lt;T&gt;(</div>
+    <div class="example">parallelCount(data, predicate?, options?)</div>
   </div>
 </div>
 <div class="func-card" id="parallelDistance" data-name="paralleldistance">
@@ -188,7 +185,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Computes the Euclidean distance between two vectors.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function parallelDistance(</div>
+    <div class="example">parallelDistance(a, b, options?)</div>
   </div>
 </div>
 <div class="func-card" id="parallelDivide" data-name="paralleldivide">
@@ -196,7 +193,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Divides two arrays element-wise, in parallel form.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function parallelDivide(</div>
+    <div class="example">parallelDivide(a, b, options?)</div>
   </div>
 </div>
 <div class="func-card" id="parallelDot" data-name="paralleldot">
@@ -204,7 +201,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Computes the dot product of two vectors.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function parallelDot(</div>
+    <div class="example">parallelDot(a, b, options?)</div>
   </div>
 </div>
 <div class="func-card" id="parallelElementwise" data-name="parallelelementwise">
@@ -212,7 +209,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Applies one of four named binary operations element-wise.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function parallelElementwise(</div>
+    <div class="example">parallelElementwise(a, b, op, options?)</div>
   </div>
 </div>
 <div class="func-card" id="parallelEvery" data-name="parallelevery">
@@ -220,7 +217,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Tests whether every element passes a predicate.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function parallelEvery&lt;T&gt;(</div>
+    <div class="example">parallelEvery(data, predicate, options?)</div>
   </div>
 </div>
 <div class="func-card" id="parallelExp" data-name="parallelexp">
@@ -228,7 +225,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Gives e^x for every element of a <code>Float64Array</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function parallelExp(</div>
+    <div class="example">parallelExp(data, options?)</div>
   </div>
 </div>
 <div class="func-card" id="parallelFilter" data-name="parallelfilter">
@@ -236,7 +233,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Keeps the elements a predicate keeps, in parallel form.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function parallelFilter&lt;T&gt;(</div>
+    <div class="example">parallelFilter(data, predicate, options?)</div>
   </div>
 </div>
 <div class="func-card" id="parallelFind" data-name="parallelfind">
@@ -244,7 +241,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Finds the first element a predicate accepts, in parallel form.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function parallelFind&lt;T&gt;(</div>
+    <div class="example">parallelFind(data, predicate, options?)</div>
   </div>
 </div>
 <div class="func-card" id="parallelForEach" data-name="parallelforeach">
@@ -252,7 +249,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Runs a function over every element, for side effects only.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function parallelForEach&lt;T&gt;(</div>
+    <div class="example">parallelForEach(data, fn, options?)</div>
   </div>
 </div>
 <div class="func-card" id="parallelHistogram" data-name="parallelhistogram">
@@ -260,7 +257,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Bins values into a histogram.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function parallelHistogram(</div>
+    <div class="example">parallelHistogram(data, bins, min?, max?, options?)</div>
   </div>
 </div>
 <div class="func-card" id="parallelLog" data-name="parallellog">
@@ -268,7 +265,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Gives the natural logarithm of every element of a <code>Float64Array</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function parallelLog(</div>
+    <div class="example">parallelLog(data, options?)</div>
   </div>
 </div>
 <div class="func-card" id="parallelMap" data-name="parallelmap">
@@ -276,7 +273,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Applies a function to every element of an array in parallel form.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function parallelMap&lt;T, R&gt;(</div>
+    <div class="example">parallelMap(data, fn, options?)</div>
   </div>
 </div>
 <div class="func-card" id="parallelMatmul" data-name="parallelmatmul">
@@ -284,7 +281,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Multiplies two row-major matrices, dispatching by threshold.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function parallelMatmul(</div>
+    <div class="example">parallelMatmul(a, aRows, aCols, b, bCols, options?)</div>
   </div>
 </div>
 <div class="func-card" id="parallelMatvec" data-name="parallelmatvec">
@@ -292,7 +289,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Multiplies a matrix by a vector, dispatching by threshold.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function parallelMatvec(</div>
+    <div class="example">parallelMatvec(matrix, rows, cols, vector, options?)</div>
   </div>
 </div>
 <div class="func-card" id="parallelMax" data-name="parallelmax">
@@ -300,7 +297,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Gives the maximum of a <code>Float64Array</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function parallelMax(data: Float64Array, options?: ReduceOptions): Promise&lt;ParallelResult&lt;number&gt;&gt;;</div>
+    <div class="example">parallelMax(data, options?)</div>
   </div>
 </div>
 <div class="func-card" id="parallelMean" data-name="parallelmean">
@@ -308,7 +305,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Computes the mean of a <code>Float64Array</code> in parallel form.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function parallelMean(data: Float64Array, options?: ReduceOptions): Promise&lt;ParallelResult&lt;number&gt;&gt;;</div>
+    <div class="example">parallelMean(data, options?)</div>
   </div>
 </div>
 <div class="func-card" id="parallelMin" data-name="parallelmin">
@@ -316,7 +313,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Gives the minimum of a <code>Float64Array</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function parallelMin(data: Float64Array, options?: ReduceOptions): Promise&lt;ParallelResult&lt;number&gt;&gt;;</div>
+    <div class="example">parallelMin(data, options?)</div>
   </div>
 </div>
 <div class="func-card" id="parallelMinMax" data-name="parallelminmax">
@@ -324,7 +321,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Gives the minimum and maximum of a <code>Float64Array</code> with their indices.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function parallelMinMax(</div>
+    <div class="example">parallelMinMax(data, options?)</div>
   </div>
 </div>
 <div class="func-card" id="parallelMultiply" data-name="parallelmultiply">
@@ -332,7 +329,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Multiplies two arrays element-wise, in parallel form.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function parallelMultiply(</div>
+    <div class="example">parallelMultiply(a, b, options?)</div>
   </div>
 </div>
 <div class="func-card" id="parallelNegate" data-name="parallelnegate">
@@ -340,7 +337,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Negates every element of a <code>Float64Array</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function parallelNegate(</div>
+    <div class="example">parallelNegate(data, options?)</div>
   </div>
 </div>
 <div class="func-card" id="parallelNorm" data-name="parallelnorm">
@@ -348,7 +345,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Computes the Euclidean (L2) norm of a <code>Float64Array</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function parallelNorm(data: Float64Array, options?: ReduceOptions): Promise&lt;ParallelResult&lt;number&gt;&gt;;</div>
+    <div class="example">parallelNorm(data, options?)</div>
   </div>
 </div>
 <div class="func-card" id="parallelOuter" data-name="parallelouter">
@@ -356,7 +353,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Computes the outer product of two vectors.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function parallelOuter(</div>
+    <div class="example">parallelOuter(a, b, options?)</div>
   </div>
 </div>
 <div class="func-card" id="parallelReduce" data-name="parallelreduce">
@@ -364,7 +361,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Reduces an array with a caller-supplied function in parallel form.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function parallelReduce&lt;T, R&gt;(</div>
+    <div class="example">parallelReduce(data, fn, initial, options?)</div>
   </div>
 </div>
 <div class="func-card" id="parallelScale" data-name="parallelscale">
@@ -372,7 +369,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Multiplies every element by a scalar, in parallel form.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function parallelScale(</div>
+    <div class="example">parallelScale(data, scalar, options?)</div>
   </div>
 </div>
 <div class="func-card" id="parallelSin" data-name="parallelsin">
@@ -380,7 +377,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Gives the sines of a <code>Float64Array</code>, in parallel form.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function parallelSin(</div>
+    <div class="example">parallelSin(data, options?)</div>
   </div>
 </div>
 <div class="func-card" id="parallelSome" data-name="parallelsome">
@@ -388,7 +385,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Tests whether at least one element passes a predicate.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function parallelSome&lt;T&gt;(</div>
+    <div class="example">parallelSome(data, predicate, options?)</div>
   </div>
 </div>
 <div class="func-card" id="parallelSort" data-name="parallelsort">
@@ -396,7 +393,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Sorts an array with the pool's merge sort.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function parallelSort&lt;T&gt;(</div>
+    <div class="example">parallelSort(data, compare?, options?)</div>
   </div>
 </div>
 <div class="func-card" id="parallelSqrt" data-name="parallelsqrt">
@@ -404,7 +401,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Gives the square roots of a <code>Float64Array</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function parallelSqrt(</div>
+    <div class="example">parallelSqrt(data, options?)</div>
   </div>
 </div>
 <div class="func-card" id="parallelSquare" data-name="parallelsquare">
@@ -412,7 +409,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Squares every element of a <code>Float64Array</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function parallelSquare(</div>
+    <div class="example">parallelSquare(data, options?)</div>
   </div>
 </div>
 <div class="func-card" id="parallelStd" data-name="parallelstd">
@@ -420,7 +417,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Computes the standard deviation of a <code>Float64Array</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function parallelStd(data: Float64Array, options?: ReduceOptions): Promise&lt;ParallelResult&lt;number&gt;&gt;;</div>
+    <div class="example">parallelStd(data, options?)</div>
   </div>
 </div>
 <div class="func-card" id="parallelSubtract" data-name="parallelsubtract">
@@ -428,7 +425,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Subtracts two arrays element-wise, in parallel form.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function parallelSubtract(</div>
+    <div class="example">parallelSubtract(a, b, options?)</div>
   </div>
 </div>
 <div class="func-card" id="parallelSum" data-name="parallelsum">
@@ -436,7 +433,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Sums a <code>Float64Array</code> in parallel form.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function parallelSum(data: Float64Array, options?: ReduceOptions): Promise&lt;ParallelResult&lt;number&gt;&gt;;</div>
+    <div class="example">parallelSum(data, options?)</div>
   </div>
 </div>
 <div class="func-card" id="parallelTan" data-name="paralleltan">
@@ -444,7 +441,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Gives the tangents of a <code>Float64Array</code>, in parallel form.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function parallelTan(</div>
+    <div class="example">parallelTan(data, options?)</div>
   </div>
 </div>
 <div class="func-card" id="parallelTranspose" data-name="paralleltranspose">
@@ -452,7 +449,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Transposes a row-major matrix in parallel form.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function parallelTranspose(</div>
+    <div class="example">parallelTranspose(data, rows, cols, options?)</div>
   </div>
 </div>
 <div class="func-card" id="parallelUnary" data-name="parallelunary">
@@ -460,7 +457,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Applies one of nine named unary operations element-wise.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function parallelUnary(</div>
+    <div class="example">parallelUnary(data, fn, options?)</div>
   </div>
 </div>
 <div class="func-card" id="parallelVariance" data-name="parallelvariance">
@@ -468,7 +465,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Computes the mean, variance and standard deviation of a <code>Float64Array</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function parallelVariance(</div>
+    <div class="example">parallelVariance(data, options?)</div>
   </div>
 </div>
 <div class="func-card" id="rightArithShift" data-name="rightarithshift">
@@ -487,13 +484,13 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
     <div class="example">rightLogShift(a: Int32Array, b: Int32Array | number, options?: ChunkOptions): Int32Array</div>
   </div>
 </div>
-<h2 class="cat-heading" id="cat-strategies">strategies <span class="cat-count">14</span></h2>
+<h2 class="cat-heading" id="cat-strategies">strategies <span class="cat-count">13</span></h2>
 <div class="func-card" id="calculateChunks" data-name="calculatechunks">
   <div class="func-name"><a href="../reference/exports/parallel/strategies/c-p/calculateChunks.html">calculateChunks</a></div>
   <div class="func-desc">Estimate how many pieces to send to workers.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">calculateChunks(elementCount: number, category?: OperationCategory): number</div>
+    <div class="example">calculateChunks(elementCount, category?)</div>
   </div>
 </div>
 <div class="func-card" id="calculateOptimalChunks" data-name="calculateoptimalchunks">
@@ -501,7 +498,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Estimate the number of chunks from size constraints.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">calculateOptimalChunks(totalElements: number, options?: ChunkOptions): number</div>
+    <div class="example">calculateOptimalChunks(totalElements, options?)</div>
   </div>
 </div>
 <div class="func-card" id="chunkArray" data-name="chunkarray">
@@ -509,7 +506,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Divide an array into pieces and record their original positions.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">chunkArray&lt;T&gt;(data: T[], options?: ChunkOptions): ChunkResult&lt;T[]&gt;</div>
+    <div class="example">chunkArray(data, options?)</div>
   </div>
 </div>
 <div class="func-card" id="chunkFloat64Array" data-name="chunkfloat64array">
@@ -517,7 +514,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Split a floating-point array into views of the original buffer.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">chunkFloat64Array(data: Float64Array, options?: ChunkOptions): ChunkResult&lt;Float64Array&gt;</div>
+    <div class="example">chunkFloat64Array(data, options?)</div>
   </div>
 </div>
 <div class="func-card" id="DEFAULT_THRESHOLDS" data-name="default_thresholds">
@@ -533,7 +530,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Choose between parallel and sequential execution for a batch.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">dispatch(elementCount: number, category?: OperationCategory): DispatchResult</div>
+    <div class="example">dispatch(elementCount, category?)</div>
   </div>
 </div>
 <div class="func-card" id="mergeArrayChunks" data-name="mergearraychunks">
@@ -541,7 +538,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Concatenate array chunks in their supplied order.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">mergeArrayChunks&lt;T&gt;(chunks: T[][]): T[]</div>
+    <div class="example">mergeArrayChunks(chunks)</div>
   </div>
 </div>
 <div class="func-card" id="mergeFloat64Chunks" data-name="mergefloat64chunks">
@@ -549,7 +546,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Join floating-point chunks in their supplied order.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">mergeFloat64Chunks(chunks: Float64Array[]): Float64Array</div>
+    <div class="example">mergeFloat64Chunks(chunks)</div>
   </div>
 </div>
 <div class="func-card" id="partition2D" data-name="partition2d">
@@ -557,7 +554,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Partition a rectangular array into horizontal strips.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">partition2D(rows: number, cols: number, options?: ChunkOptions): Array&lt;[number, number, number, number]&gt;</div>
+    <div class="example">partition2D(rows, cols, options?)</div>
   </div>
 </div>
 <div class="func-card" id="partitionRange" data-name="partitionrange">
@@ -565,7 +562,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Split a half-open interval into contiguous index ranges.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">partitionRange(start: number, end: number, options?: ChunkOptions): Array&lt;[number, number]&gt;</div>
+    <div class="example">partitionRange(start, end, options?)</div>
   </div>
 </div>
 <div class="func-card" id="shouldChunkParallelize" data-name="shouldchunkparallelize">
@@ -584,29 +581,21 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
     <div class="example">shouldParallelize(elementCount: number, category?: OperationCategory): boolean</div>
   </div>
 </div>
-<div class="func-card" id="thresholdDispatcher" data-name="thresholddispatcher">
-  <div class="func-name"><a href="../reference/exports/parallel/thresholdDispatcher-2.html">thresholdDispatcher</a></div>
-  <div class="func-desc">Shared dispatcher that selects sequential or parallel execution based on workload thresholds.</div>
-  <div class="func-section">
-    <div class="func-section-title">Import</div>
-    <div class="example">import { thresholdDispatcher } from '@danielsimonjr/mathts-parallel';</div>
-  </div>
-</div>
-<div class="func-card" id="ThresholdDispatcher" data-name="thresholddispatcher">
-  <div class="func-name"><a href="../reference/exports/parallel/ThresholdDispatcher.html">ThresholdDispatcher</a></div>
+<div class="func-card" id="ThresholdDispatcher" data-name="thresholddispatcher thresholddispatcher">
+  <div class="func-name"><a href="../reference/exports/parallel/ThresholdDispatcher.html">ThresholdDispatcher</a><span class="alternate" id="thresholdDispatcher"> · Shared instance <code>thresholdDispatcher</code></span></div>
   <div class="func-desc">Chooses an execution strategy using the operation category, amount of data and configured thresholds.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">new ThresholdDispatcher(thresholds?: Partial&lt;ThresholdConfig&gt;, pool?: ComputePool)</div>
   </div>
 </div>
-<h2 class="cat-heading" id="cat-workerpool">workerpool <span class="cat-count">31</span></h2>
+<h2 class="cat-heading" id="cat-workerpool">workerpool <span class="cat-count">30</span></h2>
 <div class="func-card" id="assertArrayData" data-name="assertarraydata">
   <div class="func-name"><a href="../reference/exports/parallel/workerpool/a-v/assertArrayData.html">assertArrayData</a></div>
   <div class="func-desc">Checks that a data argument of a worker-pool operation is array-like.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">assertArrayData(op: string, x: unknown): void</div>
+    <div class="example">assertArrayData(op, x)</div>
   </div>
 </div>
 <div class="func-card" id="canUseSharedMemory" data-name="canusesharedmemory">
@@ -614,7 +603,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Whether the process can use shared memory.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">canUseSharedMemory(): boolean</div>
+    <div class="example">canUseSharedMemory()</div>
   </div>
 </div>
 <div class="func-card" id="canUseWasm" data-name="canusewasm">
@@ -622,7 +611,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Whether the process has a WebAssembly engine.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">canUseWasm(): boolean</div>
+    <div class="example">canUseWasm()</div>
   </div>
 </div>
 <div class="func-card" id="chunkPairTyped" data-name="chunkpairtyped">
@@ -630,7 +619,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Splits two same-kind typed arrays into aligned chunks.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">chunkPairTyped&lt;T extends Float64Array | Int32Array&gt;(a: T, b: T, chunkSize: number): [T, T][]</div>
+    <div class="example">chunkPairTyped(a, b, chunkSize)</div>
   </div>
 </div>
 <div class="func-card" id="chunkTyped" data-name="chunktyped">
@@ -638,7 +627,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Splits a typed array into chunks of at most <code>chunkSize</code> elements.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">chunkTyped&lt;T extends Float64Array | Int32Array&gt;(data: T, chunkSize: number): T[]</div>
+    <div class="example">chunkTyped(data, chunkSize)</div>
   </div>
 </div>
 <div class="func-card" id="createSharedBuffer" data-name="createsharedbuffer">
@@ -646,7 +635,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Creates a <code>SharedArrayBuffer</code> of a given byte length.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">createSharedBuffer(byteLength: number): SharedArrayBuffer</div>
+    <div class="example">createSharedBuffer(byteLength)</div>
   </div>
 </div>
 <div class="func-card" id="createSharedFloat64Array" data-name="createsharedfloat64array">
@@ -654,7 +643,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Creates a <code>Float64Array</code> backed by a new <code>SharedArrayBuffer</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">createSharedFloat64Array(length: number): Float64Array</div>
+    <div class="example">createSharedFloat64Array(length)</div>
   </div>
 </div>
 <div class="func-card" id="DEFAULT_WORKER_CONFIG" data-name="default_worker_config">
@@ -670,7 +659,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Calls a visitor once for every row-major multi-index of a shape.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">forEachMultiIndex(sizes: readonly number[], cb: (idx: number[]) =&gt; void): void</div>
+    <div class="example">forEachMultiIndex(sizes, cb)</div>
   </div>
 </div>
 <div class="func-card" id="getCapabilities" data-name="getcapabilities">
@@ -678,7 +667,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Reports the transfer capabilities of the current runtime.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">getCapabilities(): WorkerpoolCapabilities</div>
+    <div class="example">getCapabilities()</div>
   </div>
 </div>
 <div class="func-card" id="getPoolStats" data-name="getpoolstats">
@@ -686,7 +675,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Reports the counts of workers and tasks of the global worker pool.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">getPoolStats(): PoolStats</div>
+    <div class="example">getPoolStats()</div>
   </div>
 </div>
 <div class="func-card" id="getWasmFeatures" data-name="getwasmfeatures">
@@ -694,7 +683,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Returns the WASM feature status of the worker task queue.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">getWasmFeatures(): WasmFeatureStatus | null</div>
+    <div class="example">getWasmFeatures()</div>
   </div>
 </div>
 <div class="func-card" id="initializePool" data-name="initializepool">
@@ -710,7 +699,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Initializes the WASM support of the worker task queue and reports the feature status.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function initWorkerWasm(): Promise&lt;WasmFeatureStatus | null&gt;;</div>
+    <div class="example">initWorkerWasm()</div>
   </div>
 </div>
 <div class="func-card" id="isSharedBuffer" data-name="issharedbuffer">
@@ -718,7 +707,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Checks whether a value is shared memory or a view of shared memory.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isSharedBuffer(value: unknown): value is SharedArrayBuffer | ArrayBufferView</div>
+    <div class="example">isSharedBuffer(value)</div>
   </div>
 </div>
 <div class="func-card" id="isWorkerWasmAvailable" data-name="isworkerwasmavailable">
@@ -726,23 +715,15 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Whether the WASM task queue of the worker pool is available.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isWorkerWasmAvailable(): boolean</div>
+    <div class="example">isWorkerWasmAvailable()</div>
   </div>
 </div>
-<div class="func-card" id="mathWorkerPool" data-name="mathworkerpool">
-  <div class="func-name"><a href="../reference/exports/parallel/mathWorkerPool-2.html">mathWorkerPool</a></div>
-  <div class="func-desc">Shared worker pool for splitting large workloads into chunks and combining the results.</div>
-  <div class="func-section">
-    <div class="func-section-title">Import</div>
-    <div class="example">import { mathWorkerPool } from '@danielsimonjr/mathts-parallel';</div>
-  </div>
-</div>
-<div class="func-card" id="MathWorkerPool" data-name="mathworkerpool">
-  <div class="func-name"><a href="../reference/exports/parallel/MathWorkerPool.html">MathWorkerPool</a></div>
+<div class="func-card" id="MathWorkerPool" data-name="mathworkerpool mathworkerpool">
+  <div class="func-name"><a href="../reference/exports/parallel/MathWorkerPool.html">MathWorkerPool</a><span class="alternate" id="mathWorkerPool"> · Shared instance <code>mathWorkerPool</code></span></div>
   <div class="func-desc">Schedules computations across workers and chooses how to divide large inputs into chunks.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">new MathWorkerPool(config?: Partial&lt;WorkerPoolConfig&gt;)</div>
+    <div class="example">new MathWorkerPool(config?)</div>
   </div>
 </div>
 <div class="func-card" id="matmulSequential" data-name="matmulsequential">
@@ -750,7 +731,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Multiplies the row-major matrix A (aRows x aCols) by the row-major matrix B (aCols x bCols) in flat <code>Float64Array</code> buffers.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matmulSequential(a: Float64Array, aRows: number, aCols: number, b: Float64Array, bCols: number): Float64Array</div>
+    <div class="example">matmulSequential(a, aRows, aCols, b, bCols)</div>
   </div>
 </div>
 <div class="func-card" id="MIN_WORKER_CHUNK" data-name="min_worker_chunk">
@@ -766,7 +747,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Resolves the path of the built worker script (<code>dist/worker.js</code>).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">function resolveDefaultWorkerScript(): Promise&lt;string | undefined&gt;;</div>
+    <div class="example">resolveDefaultWorkerScript()</div>
   </div>
 </div>
 <div class="func-card" id="tensordotRange" data-name="tensordotrange">
@@ -774,7 +755,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Computes a contiguous range <code>[outStart, outEnd)</code> of output elements of a tensor contraction.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">tensordotRange(a: Float64Array, aShape: readonly number[], b: Float64Array, bShape: readonly number[], axesA: readonly number[], axesB: readonly number[], resultShape: readonly number[], outStart: number, outEnd: number): Float64Array</div>
+    <div class="example">tensordotRange(a, aShape, b, bShape, axesA, axesB, resultShape, outStart, outEnd)</div>
   </div>
 </div>
 <div class="func-card" id="terminatePool" data-name="terminatepool">
@@ -790,7 +771,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Reads a data argument of a worker-pool operation as a plain Array.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">toArrayData&lt;T = unknown&gt;(op: string, x: unknown): T[]</div>
+    <div class="example">toArrayData(op, x)</div>
   </div>
 </div>
 <div class="func-card" id="toFloat64Data" data-name="tofloat64data">
@@ -798,7 +779,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Reads a data argument of a worker-pool operation as a <code>Float64Array</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">toFloat64Data(op: string, x: unknown): Float64Array</div>
+    <div class="example">toFloat64Data(op, x)</div>
   </div>
 </div>
 <div class="func-card" id="toInt32Data" data-name="toint32data">
@@ -806,7 +787,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Reads a data argument of a worker-pool operation as an <code>Int32Array</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">toInt32Data(op: string, x: unknown): Int32Array</div>
+    <div class="example">toInt32Data(op, x)</div>
   </div>
 </div>
 <div class="func-card" id="Transfer" data-name="transfer">
@@ -822,7 +803,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Marks an <code>ArrayBuffer</code> for zero-copy transfer to a worker.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">transferArrayBuffer(buffer: ArrayBuffer): Transfer</div>
+    <div class="example">transferArrayBuffer(buffer)</div>
   </div>
 </div>
 <div class="func-card" id="transferFloat64" data-name="transferfloat64">
@@ -830,7 +811,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Marks a <code>Float64Array</code> for zero-copy transfer to a worker.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">transferFloat64(array: Float64Array): Transfer</div>
+    <div class="example">transferFloat64(array)</div>
   </div>
 </div>
 <div class="func-card" id="transferTypedArray" data-name="transfertypedarray">
@@ -838,7 +819,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Marks a typed array of any element type for zero-copy transfer to a worker.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">transferTypedArray(typedArray: ArrayBufferView &amp; { buffer: ArrayBuffer; }): Transfer</div>
+    <div class="example">transferTypedArray(typedArray)</div>
   </div>
 </div>
 <div class="func-card" id="viteDepsWorkerFallback" data-name="vitedepsworkerfallback">
@@ -846,7 +827,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Returns the worker URL a Vite dev server can serve.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">viteDepsWorkerFallback(sibling: { readonly href: string; }): string</div>
+    <div class="example">viteDepsWorkerFallback(sibling)</div>
   </div>
 </div>
 
@@ -856,9 +837,18 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
 </div>
 <script>
 function filterFuncs(value) {
-  const q = value.toLowerCase();
-  document.querySelectorAll('.func-card').forEach(card => {
-    card.style.display = (!q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q)) ? '' : 'none';
+  const q = value.trim().toLowerCase();
+  const cards = Array.from(document.querySelectorAll('.func-card'));
+  const matches = card => card.dataset.name.split(' ').includes(q);
+  const exact = q && cards.some(matches);
+  cards.forEach(card => {
+    const visible = exact ? matches(card) : !q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q);
+    card.style.display = visible ? '' : 'none';
+  });
+  document.querySelectorAll('.cat-heading').forEach(heading => {
+    let next = heading.nextElementSibling;
+    while (next?.classList.contains('func-card') && next.style.display === 'none') next = next.nextElementSibling;
+    heading.hidden = !next?.classList.contains('func-card');
   });
 }
 </script>

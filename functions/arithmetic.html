@@ -35,9 +35,14 @@ h1 span { color: var(--accent); }
 .cat-desc { color: var(--text2); margin-top: 0.5rem; }
 .cat-count { color: var(--text2); font-size: 0.75rem; font-weight: 400; }
 .func-card { background: var(--bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 1.25rem; margin-bottom: 1rem; }
-.func-card:target { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.func-card:target, .func-card:has(.alternate:target) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .func-name { font-size: 1.15rem; font-weight: 700; color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
 .func-name a { color: inherit; }
+.alternate { color: var(--text2); font-weight: normal; font-size: .9rem; }
+.alternate code { color: var(--purple); }
+.search-box { width: 100%; padding: .65rem .85rem; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: .5rem; font-size: 1rem; }
+.container { overflow-wrap: anywhere; }
+@media (max-width: 540px) { .container { padding: 1rem; } h1 { font-size: 1.4rem; } }
 .func-desc { margin: 0.5rem 0; color: var(--text); }
 .func-section { margin-top: 0.75rem; }
 .func-section-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text2); letter-spacing: 0.05em; margin-bottom: 0.25rem; }
@@ -64,10 +69,10 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
 <h2 class="cat-heading" id="cat-arith-dispatch">arith-dispatch <span class="cat-count">45</span></h2>
 <div class="func-card" id="abs" data-name="abs">
   <div class="func-name"><a href="../reference/exports/arithmetic/arith-dispatch/a-l/abs.html">abs</a></div>
-  <div class="func-desc">Absolute value or complex magnitude.</div>
+  <div class="func-desc"><code>abs(x)</code> gives the distance of a real or complex number from zero. For an array or matrix, it gives the absolute value of each entry.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">abs(a: number): number</div>
+    <div class="example">abs(x)</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint, Complex, Fraction, Float64Array</span></span><span><span class="k">Accel</span><span class="accel">WASM (≥1024)</span></span></div>
 </div>
@@ -76,7 +81,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Polymorphic addition for numbers, exact types, matrices, and collections.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">add(a: number, b: number): number</div>
+    <div class="example">add(a, b)</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint, Complex, Fraction, Float64Array</span></span></div>
 </div>
@@ -85,7 +90,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Principal cube root, with an optional all-roots form.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cbrt(args_0: BigNumber): BigNumber</div>
+    <div class="example">cbrt(x)</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, Complex, BigNumber, Float64Array</span></span></div>
 </div>
@@ -94,7 +99,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Round a value toward positive infinity.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">ceil(args_0: BigNumber): BigNumber</div>
+    <div class="example">ceil(x)</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, Complex, Fraction, Float64Array</span></span></div>
 </div>
@@ -103,7 +108,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compare two values and return <code>-1</code>, <code>0</code>, or <code>1</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">compare(args_0: BigNumber, args_1: BigNumber): number | BigNumber</div>
+    <div class="example">compare(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="cosh" data-name="cosh">
@@ -111,7 +116,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Hyperbolic cosine.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cosh(a: number): number</div>
+    <div class="example">cosh(x)</div>
   </div>
 </div>
 <div class="func-card" id="cube" data-name="cube">
@@ -119,7 +124,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Cube a scalar or collection element.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cube(args_0: BigNumber): BigNumber</div>
+    <div class="example">cube(x)</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint, Complex, Fraction, Float64Array</span></span></div>
 </div>
@@ -128,7 +133,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Polymorphic division for scalars, matrices, and collections.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">divide(args_0: BigNumber, args_1: BigNumber): BigNumber</div>
+    <div class="example">divide(a, b)</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint, Complex, Fraction, Float64Array</span></span></div>
 </div>
@@ -137,7 +142,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Dot product of two vectors.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">dot(args_0: Float64Array&lt;ArrayBufferLike&gt;, args_1: Float64Array&lt;ArrayBufferLike&gt;): number</div>
+    <div class="example">dot(a, b)</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">Float64Array, array</span></span></div>
 </div>
@@ -146,7 +151,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Tolerance-aware equality for scalars and collections.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">equal(args_0: BigNumber, args_1: BigNumber): boolean</div>
+    <div class="example">equal(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="exp" data-name="exp">
@@ -154,7 +159,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Natural exponential <code>e^x</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">exp(a: number): number</div>
+    <div class="example">exp(x)</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, Complex, BigNumber, Float64Array</span></span></div>
 </div>
@@ -163,7 +168,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute <code>exp(x) - 1</code> with higher precision near zero.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">expm1(args_0: BigNumber): BigNumber</div>
+    <div class="example">expm1(x)</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, Complex, Float64Array</span></span></div>
 </div>
@@ -172,7 +177,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Round a value toward zero.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">fix(args_0: BigNumber): BigNumber</div>
+    <div class="example">fix(x)</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, Complex, Fraction, Float64Array</span></span></div>
 </div>
@@ -181,7 +186,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Round a value toward negative infinity.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">floor(args_0: BigNumber): BigNumber</div>
+    <div class="example">floor(x)</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, Complex, Fraction, Float64Array</span></span></div>
 </div>
@@ -190,7 +195,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Floored integer division.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">floorDivide(args_0: BigNumber, args_1: BigNumber): BigNumber</div>
+    <div class="example">floorDivide(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="gcd" data-name="gcd">
@@ -198,7 +203,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Greatest common divisor of integers.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">gcd(a: number, b: number, ...rest: number[]): number</div>
+    <div class="example">gcd(a, b, ...rest)</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint</span></span></div>
 </div>
@@ -207,7 +212,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether <code>a &gt; b</code> with tolerance-aware numeric comparison.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">larger(args_0: BigNumber, args_1: BigNumber): boolean</div>
+    <div class="example">larger(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="largerEq" data-name="largereq">
@@ -215,7 +220,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether <code>a &gt;= b</code> with tolerance-aware numeric comparison.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">largerEq(args_0: BigNumber, args_1: BigNumber): boolean</div>
+    <div class="example">largerEq(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="lcm" data-name="lcm">
@@ -223,7 +228,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Least common multiple of integers.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">lcm(args_0: BigNumber, args_1: BigNumber): BigNumber</div>
+    <div class="example">lcm(x, y)</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint</span></span></div>
 </div>
@@ -232,7 +237,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Natural logarithm, element-wise for a matrix and scalar otherwise.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">log(...args: unknown[]): unknown</div>
+    <div class="example">log(...args)</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, Complex, BigNumber, Float64Array</span></span><span><span class="k">Accel</span><span class="accel">WASM (≥16384)</span></span></div>
 </div>
@@ -241,7 +246,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Base-10 logarithm.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">log10(a: number): number | Complex</div>
+    <div class="example">log10(x)</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, Complex, BigNumber, Float64Array</span></span><span><span class="k">Accel</span><span class="accel">WASM (≥1024)</span></span></div>
 </div>
@@ -250,7 +255,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute <code>log(1 + x)</code> with higher precision near zero.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">log1p(args_0: BigNumber): BigNumber | Complex</div>
+    <div class="example">log1p(x)</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, Complex, Float64Array</span></span><span><span class="k">Accel</span><span class="accel">WASM ([1024, 16384))</span></span></div>
 </div>
@@ -259,7 +264,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Base-2 logarithm.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">log2(args_0: BigNumber): BigNumber | Complex</div>
+    <div class="example">log2(x)</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, Complex, BigNumber, Float64Array</span></span></div>
 </div>
@@ -268,7 +273,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Maximum of values, array elements, or an axis reduction.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">max(data: Float64Array): number</div>
+    <div class="example">max(array)</div>
   </div>
 </div>
 <div class="func-card" id="mean" data-name="mean">
@@ -276,7 +281,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Arithmetic mean of values.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">mean(a: number[] | number[][]): number</div>
+    <div class="example">mean(array)</div>
   </div>
 </div>
 <div class="func-card" id="min" data-name="min">
@@ -284,7 +289,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Minimum of values, array elements, or an axis reduction.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">min(data: Float64Array): number</div>
+    <div class="example">min(array)</div>
   </div>
 </div>
 <div class="func-card" id="mod" data-name="mod">
@@ -292,7 +297,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Floored modulo with the sign of the divisor.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">mod(args_0: BigNumber, args_1: BigNumber): BigNumber</div>
+    <div class="example">mod(a, b)</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint, Fraction, BigNumber, Array</span></span></div>
 </div>
@@ -301,7 +306,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Polymorphic multiplication and matrix products.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">multiply(args_0: BigNumber, args_1: BigNumber): BigNumber</div>
+    <div class="example">multiply(a, b)</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint, Complex, Fraction, Float64Array</span></span><span><span class="k">Accel</span><span class="accel">WASM (matrix, ≥13,824)</span></span></div>
 </div>
@@ -310,7 +315,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Norm of a scalar, vector, or matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">norm(args_0: BigNumber): BigNumber</div>
+    <div class="example">norm(x)</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, Float64Array, DenseMatrix</span></span></div>
 </div>
@@ -319,7 +324,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Principal n-th root of a value.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">nthRoot(args_0: BigNumber): BigNumber</div>
+    <div class="example">nthRoot(a)</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, Complex</span></span></div>
 </div>
@@ -328,7 +333,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Raise a value to a power.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pow(args_0: BigNumber, args_1: BigNumber): BigNumber | Complex</div>
+    <div class="example">pow(x, y)</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint, Complex, Fraction, Array (matrix)</span></span><span><span class="k">Accel</span><span class="accel">WASM (matrix, ≥13,824)</span></span></div>
 </div>
@@ -337,7 +342,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Round to a decimal count with half-away-from-zero ties.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">round(args_0: BigNumber): BigNumber</div>
+    <div class="example">round(x)</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint, Complex, Fraction, Float64Array</span></span></div>
 </div>
@@ -346,7 +351,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Sign of a real value, or the unit-modulus direction of a complex value.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sign(args_0: BigNumber): BigNumber</div>
+    <div class="example">sign(x)</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint, Complex, Fraction, Float64Array</span></span></div>
 </div>
@@ -355,7 +360,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Hyperbolic sine.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sinh(a: number): number</div>
+    <div class="example">sinh(x)</div>
   </div>
 </div>
 <div class="func-card" id="smaller" data-name="smaller">
@@ -363,7 +368,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether <code>a &lt; b</code> with tolerance-aware numeric comparison.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">smaller(args_0: BigNumber, args_1: BigNumber): boolean</div>
+    <div class="example">smaller(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="smallerEq" data-name="smallereq">
@@ -371,7 +376,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether <code>a &lt;= b</code> with tolerance-aware numeric comparison.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">smallerEq(args_0: BigNumber, args_1: BigNumber): boolean</div>
+    <div class="example">smallerEq(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="sqrt" data-name="sqrt">
@@ -379,7 +384,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Square root with complex promotion for negative real inputs.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sqrt(a: UnitInstance): UnitInstance</div>
+    <div class="example">sqrt(x)</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, Complex, BigNumber, Float64Array</span></span></div>
 </div>
@@ -388,7 +393,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Square a scalar or collection element.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">square(args_0: BigNumber): BigNumber</div>
+    <div class="example">square(x)</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint, Complex, Fraction, Float64Array</span></span></div>
 </div>
@@ -397,7 +402,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Standard deviation of values.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">std(a: number[] | number[][]): number</div>
+    <div class="example">std(array)</div>
   </div>
 </div>
 <div class="func-card" id="subtract" data-name="subtract">
@@ -405,7 +410,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Polymorphic subtraction for numbers, exact types, matrices, and collections.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">subtract(args_0: BigNumber, args_1: BigNumber): BigNumber</div>
+    <div class="example">subtract(a, b)</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint, Complex, Fraction, Float64Array</span></span></div>
 </div>
@@ -414,7 +419,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Sum values with pairwise summation.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sum(...args: unknown[]): unknown</div>
+    <div class="example">sum(...args)</div>
   </div>
 </div>
 <div class="func-card" id="tanh" data-name="tanh">
@@ -422,7 +427,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Hyperbolic tangent.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">tanh(a: number): number</div>
+    <div class="example">tanh(x)</div>
   </div>
 </div>
 <div class="func-card" id="unaryMinus" data-name="unaryminus">
@@ -430,7 +435,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Negate a value.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">unaryMinus(args_0: BigNumber): BigNumber</div>
+    <div class="example">unaryMinus(x)</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint, Complex, Fraction, Float64Array</span></span></div>
 </div>
@@ -439,7 +444,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Return a numeric value unchanged or convert a non-numeric value to a number.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">unaryPlus(args_0: BigNumber): BigNumber</div>
+    <div class="example">unaryPlus(x)</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint, Complex, Fraction</span></span></div>
 </div>
@@ -448,7 +453,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Variance of values with selectable normalization.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">variance(a: number[] | number[][]): number</div>
+    <div class="example">variance(array)</div>
   </div>
 </div>
 <h2 class="cat-heading" id="cat-arith-factories">arith-factories <span class="cat-count">1</span></h2>
@@ -457,7 +462,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Extended greatest common divisor: <code>[g, x, y]</code> with <code>a*x + b*y = g</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">xgcd(args_0: BigNumber, args_1: BigNumber): [BigNumber, number | BigNumber, BigNumber]</div>
+    <div class="example">xgcd(a, b)</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number</span></span></div>
 </div>
@@ -467,7 +472,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Return <code>[|z|, arg(z)]</code>, the modulus and principal argument of a real or complex value.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">absArg(args_0: BigNumber): [number, number]</div>
+    <div class="example">absArg(z)</div>
   </div>
 </div>
 <div class="func-card" id="angle" data-name="angle">
@@ -475,7 +480,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Phase angle of a real or complex value, or the angle of a 2-D point.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">angle(args_0: BigNumber): number</div>
+    <div class="example">angle(z)</div>
   </div>
 </div>
 <div class="func-card" id="angleBisector" data-name="anglebisector">
@@ -483,7 +488,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute the interior or exterior angle-bisector ray of <code>&lt; p1 q p2</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">angleBisector(p1: unknown, q: unknown, p2: unknown, kind?: 'interior' | 'exterior'): GeometricRay</div>
+    <div class="example">angleBisector(p1, q, p2, kind?)</div>
   </div>
 </div>
 <div class="func-card" id="anglePath" data-name="anglepath">
@@ -491,7 +496,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Generate a 2-D turtle path from step lengths and relative turns.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">anglePath(steps: readonly (number | readonly [number, number])[], options?: AnglePathOptions): [number, number][]</div>
+    <div class="example">anglePath(steps, options?)</div>
   </div>
 </div>
 <div class="func-card" id="anglePath3D" data-name="anglepath3d">
@@ -499,7 +504,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Generate a 3-D turtle path from Euler yaw-pitch-roll steps.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">anglePath3D(steps: readonly (readonly number[])[], options?: AnglePath3DOptions): [number, number, number][]</div>
+    <div class="example">anglePath3D(steps, options?)</div>
   </div>
 </div>
 <div class="func-card" id="angleVector" data-name="anglevector">
@@ -507,7 +512,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Construct a 2-D vector from an angle, radius, and optional base point.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">angleVector(a: number | number[], b?: number | [number, number]): [number, number]</div>
+    <div class="example">angleVector(a, b?)</div>
   </div>
 </div>
 <div class="func-card" id="around" data-name="around">
@@ -515,7 +520,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Round to a given number of decimal places with ties to even.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">around(args_0: BigNumber): BigNumber</div>
+    <div class="example">around(x)</div>
   </div>
 </div>
 <div class="func-card" id="bitget" data-name="bitget">
@@ -523,7 +528,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Get the bit at a 1-based position.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">bitget(args_0: Float64Array&lt;ArrayBufferLike&gt;, args_1: Float64Array&lt;ArrayBufferLike&gt;): Float64Array&lt;ArrayBufferLike&gt;</div>
+    <div class="example">bitget(a, bit)</div>
   </div>
 </div>
 <div class="func-card" id="bitset" data-name="bitset">
@@ -531,7 +536,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Set or clear the bit at a 1-based position.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">bitset(args_0: bigint, args_1: bigint): bigint</div>
+    <div class="example">bitset(a, bit)</div>
   </div>
 </div>
 <div class="func-card" id="bitwiseCount" data-name="bitwisecount">
@@ -539,7 +544,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Count the 1-bits in the absolute value of an integer.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">bitwiseCount(args_0: Int32Array&lt;ArrayBufferLike&gt;): Uint8Array&lt;ArrayBufferLike&gt;</div>
+    <div class="example">bitwiseCount(x)</div>
   </div>
 </div>
 <div class="func-card" id="boole" data-name="boole">
@@ -547,7 +552,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Convert a Boolean value to <code>1</code> or <code>0</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">boole(args_0: boolean): number</div>
+    <div class="example">boole(true)</div>
   </div>
 </div>
 <div class="func-card" id="cantorStaircase" data-name="cantorstaircase">
@@ -555,7 +560,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Evaluate the Cantor function (Devil's staircase).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cantorStaircase(args_0: Float64Array&lt;ArrayBufferLike&gt;): Float64Array&lt;ArrayBufferLike&gt;</div>
+    <div class="example">cantorStaircase(x)</div>
   </div>
 </div>
 <div class="func-card" id="ceilTo" data-name="ceilto">
@@ -563,7 +568,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Round a value up to a multiple of a step.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">ceilTo(args_0: BigNumber): BigNumber</div>
+    <div class="example">ceilTo(x)</div>
   </div>
 </div>
 <div class="func-card" id="champernowneNumber" data-name="champernownenumber">
@@ -571,7 +576,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute the Champernowne constant in a given integer base.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">champernowneNumber(base?: number): number</div>
+    <div class="example">champernowneNumber(base?)</div>
   </div>
 </div>
 <div class="func-card" id="circlePoints" data-name="circlepoints">
@@ -579,7 +584,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Generate equally spaced points on a circle.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">circlePoints(n: number, options?: CirclePointsOptions): [number, number][]</div>
+    <div class="example">circlePoints(n, options?)</div>
   </div>
 </div>
 <div class="func-card" id="complexInfinity" data-name="complexinfinity">
@@ -595,7 +600,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Copy the sign of one value onto the magnitude of another.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">copysign(args_0: BigNumber, args_1: BigNumber): BigNumber</div>
+    <div class="example">copysign(x1, x2)</div>
   </div>
 </div>
 <div class="func-card" id="degreeRad" data-name="degreerad">
@@ -611,7 +616,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Angle between two planes or two half-planes.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">dihedralAngle(a: unknown, b: unknown, c?: unknown, d?: unknown): number</div>
+    <div class="example">dihedralAngle(a, b, c?, d?)</div>
   </div>
 </div>
 <div class="func-card" id="directedInfinity" data-name="directedinfinity">
@@ -619,7 +624,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Construct a directed infinity in the complex plane.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">directedInfinity(direction?: number | Complex): DirectedInfinityValue</div>
+    <div class="example">directedInfinity(direction?)</div>
   </div>
 </div>
 <div class="func-card" id="divmod" data-name="divmod">
@@ -627,7 +632,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Return the floored quotient and remainder of two values.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">divmod(args_0: BigNumber, args_1: BigNumber): [BigNumber, BigNumber]</div>
+    <div class="example">divmod(x1, x2)</div>
   </div>
 </div>
 <div class="func-card" id="eulerGamma" data-name="eulergamma">
@@ -643,7 +648,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Construct a 3x3 Euler rotation matrix from three angles and axes.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">eulerMatrix(angles: readonly [number, number, number] | number[], axes?: readonly [number, number, number] | number[]): Mat3</div>
+    <div class="example">eulerMatrix(angles, axes?)</div>
   </div>
 </div>
 <div class="func-card" id="exp2" data-name="exp2">
@@ -651,7 +656,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute <code>2^x</code> element-wise for real, complex, and dual inputs.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">exp2(args_0: BigNumber): BigNumber</div>
+    <div class="example">exp2(x)</div>
   </div>
 </div>
 <div class="func-card" id="fabs" data-name="fabs">
@@ -659,7 +664,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Real-only floating-point absolute value.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">fabs(args_0: BigNumber): BigNumber</div>
+    <div class="example">fabs(x)</div>
   </div>
 </div>
 <div class="func-card" id="floatPower" data-name="floatpower">
@@ -667,7 +672,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Element-wise IEEE-754 power <code>x1 ** x2</code> with broadcasting.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">floatPower(args_0: BigNumber, args_1: BigNumber): number</div>
+    <div class="example">floatPower(x1, x2)</div>
   </div>
 </div>
 <div class="func-card" id="floorTo" data-name="floorto">
@@ -675,7 +680,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Round a value down to a multiple of a step.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">floorTo(args_0: BigNumber): BigNumber</div>
+    <div class="example">floorTo(x)</div>
   </div>
 </div>
 <div class="func-card" id="fmod" data-name="fmod">
@@ -683,7 +688,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Remainder of division toward zero, with the sign of the dividend.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">fmod(args_0: BigNumber, args_1: BigNumber): BigNumber</div>
+    <div class="example">fmod(x1, x2)</div>
   </div>
 </div>
 <div class="func-card" id="fractionalPart" data-name="fractionalpart">
@@ -691,7 +696,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Fractional part <code>x - integerPart(x)</code>, preserving the sign of <code>x</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">fractionalPart(args_0: BigNumber): BigNumber</div>
+    <div class="example">fractionalPart(x)</div>
   </div>
 </div>
 <div class="func-card" id="frexp" data-name="frexp">
@@ -699,7 +704,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Decompose a float into a mantissa and a power-of-two exponent.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">frexp(args_0: Float64Array&lt;ArrayBufferLike&gt;): [Float64Array&lt;ArrayBufferLike&gt;, Int32Array&lt;ArrayBufferLike&gt;]</div>
+    <div class="example">frexp(x)</div>
   </div>
 </div>
 <div class="func-card" id="fromPolarCoordinates" data-name="frompolarcoordinates">
@@ -707,7 +712,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Convert polar coordinates <code>[r, theta]</code> to Cartesian coordinates <code>[x, y]</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">fromPolarCoordinates(coords: unknown): unknown</div>
+    <div class="example">fromPolarCoordinates(coords)</div>
   </div>
 </div>
 <div class="func-card" id="fromSphericalCoordinates" data-name="fromsphericalcoordinates">
@@ -715,7 +720,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Convert spherical coordinates <code>[r, theta, phi]</code> to Cartesian coordinates <code>[x, y, z]</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">fromSphericalCoordinates(coords: unknown): unknown</div>
+    <div class="example">fromSphericalCoordinates(coords)</div>
   </div>
 </div>
 <div class="func-card" id="functionInjective" data-name="functioninjective">
@@ -723,7 +728,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Numerically test whether a real univariate function is one-to-one on an interval.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">functionInjective(f: (x: number) =&gt; number, domain?: [number, number], options?: FunctionAnalysisOptions): boolean</div>
+    <div class="example">functionInjective(f, domain?, options?)</div>
   </div>
 </div>
 <div class="func-card" id="functionSign" data-name="functionsign">
@@ -731,7 +736,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Numerically determine the constant sign of a real univariate function on an interval.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">functionSign(f: (x: number) =&gt; number, domain?: [number, number], options?: FunctionAnalysisOptions): 1 | -1 | 0 | null</div>
+    <div class="example">functionSign(f, domain?, options?)</div>
   </div>
 </div>
 <div class="func-card" id="glaisher" data-name="glaisher">
@@ -755,7 +760,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Heaviside step function with a configurable value at zero.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">heaviside(args_0: BigNumber): BigNumber</div>
+    <div class="example">heaviside(x1)</div>
   </div>
 </div>
 <div class="func-card" id="hypotElementwise" data-name="hypotelementwise">
@@ -763,7 +768,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Element-wise Euclidean hypotenuse <code>sqrt(x1^2 + x2^2)</code> without overflow.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">hypotElementwise(args_0: BigNumber, args_1: BigNumber): BigNumber</div>
+    <div class="example">hypotElementwise(x1, x2)</div>
   </div>
 </div>
 <div class="func-card" id="i0" data-name="i0">
@@ -771,7 +776,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Modified Bessel function of the first kind, order 0.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">i0(args_0: BigNumber): number</div>
+    <div class="example">i0(x)</div>
   </div>
 </div>
 <div class="func-card" id="idivide" data-name="idivide">
@@ -779,7 +784,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Integer division with an explicit rounding mode.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">idivide(args_0: BigNumber, args_1: BigNumber): BigNumber</div>
+    <div class="example">idivide(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="indeterminate" data-name="indeterminate">
@@ -795,7 +800,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Integer part of a value, truncated toward zero.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">integerPart(args_0: BigNumber): BigNumber</div>
+    <div class="example">integerPart(x)</div>
   </div>
 </div>
 <div class="func-card" id="khinchin" data-name="khinchin">
@@ -811,7 +816,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Multiply a value by an exact power of two: <code>x * 2^i</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">ldexp(args_0: Float64Array&lt;ArrayBufferLike&gt;, args_1: Float64Array&lt;ArrayBufferLike&gt;): Float64Array&lt;ArrayBufferLike&gt;</div>
+    <div class="example">ldexp(x, i)</div>
   </div>
 </div>
 <div class="func-card" id="ln0" data-name="ln0">
@@ -819,7 +824,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Natural logarithm that returns <code>0</code> at <code>x = 0</code> instead of <code>-Infinity</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">ln0(args_0: BigNumber): BigNumber</div>
+    <div class="example">ln0(x)</div>
   </div>
 </div>
 <div class="func-card" id="logaddexp" data-name="logaddexp">
@@ -827,7 +832,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute <code>ln(exp(x1) + exp(x2))</code> without overflow or underflow.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">logaddexp(args_0: BigNumber, args_1: BigNumber): BigNumber</div>
+    <div class="example">logaddexp(x1, x2)</div>
   </div>
 </div>
 <div class="func-card" id="logaddexp2" data-name="logaddexp2">
@@ -835,7 +840,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute <code>log2(2^x1 + 2^x2)</code> without overflow or underflow.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">logaddexp2(args_0: BigNumber, args_1: BigNumber): BigNumber</div>
+    <div class="example">logaddexp2(x1, x2)</div>
   </div>
 </div>
 <div class="func-card" id="mixedFractionParts" data-name="mixedfractionparts">
@@ -843,7 +848,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Split a value into <code>[integerPart, fractionalPart]</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">mixedFractionParts(args_0: BigNumber): [BigNumber, BigNumber]</div>
+    <div class="example">mixedFractionParts(x)</div>
   </div>
 </div>
 <div class="func-card" id="modf" data-name="modf">
@@ -851,7 +856,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Split a float into fractional and integral parts.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">modf(args_0: Float64Array&lt;ArrayBufferLike&gt;): [Float64Array&lt;ArrayBufferLike&gt;, Float64Array&lt;ArrayBufferLike&gt;]</div>
+    <div class="example">modf(x)</div>
   </div>
 </div>
 <div class="func-card" id="nextafter" data-name="nextafter">
@@ -859,7 +864,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Return the next representable float after <code>x1</code> toward <code>x2</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">nextafter(args_0: Float64Array&lt;ArrayBufferLike&gt;, args_1: Float64Array&lt;ArrayBufferLike&gt;): Float64Array&lt;ArrayBufferLike&gt;</div>
+    <div class="example">nextafter(x1, x2)</div>
   </div>
 </div>
 <div class="func-card" id="numericalOrder" data-name="numericalorder">
@@ -867,7 +872,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Canonical numerical ordering of two real or complex values.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">numericalOrder(args_0: BigNumber, args_1: BigNumber): number</div>
+    <div class="example">numericalOrder(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="packbits" data-name="packbits">
@@ -875,7 +880,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Pack binary-valued elements into bits in a <code>Uint8Array</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">packbits(a: unknown, options?: PackbitsOptions): Uint8Array | number[][]</div>
+    <div class="example">packbits(a, options?)</div>
   </div>
 </div>
 <div class="func-card" id="planarAngle" data-name="planarangle">
@@ -883,7 +888,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Angle <code>&lt; q1 p q2</code> at a vertex <code>p</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">planarAngle(p: unknown, q1: unknown, q2: unknown, orientation?: PlanarAngleOrientation): number</div>
+    <div class="example">planarAngle(p, q1, q2, orientation?)</div>
   </div>
 </div>
 <div class="func-card" id="polygonAngle" data-name="polygonangle">
@@ -891,7 +896,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Interior or exterior angles at the vertices of a 2-D polygon.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">polygonAngle(vertices: unknown, options?: PolygonAngleOptions): number[] | number</div>
+    <div class="example">polygonAngle(vertices, options?)</div>
   </div>
 </div>
 <div class="func-card" id="polyhedronAngle" data-name="polyhedronangle">
@@ -899,7 +904,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Edge dihedral angles or vertex solid angles of a closed polyhedron mesh.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">polyhedronAngle(vertices: unknown, faces: unknown, mode?: 'dihedral' | 'solid'): PolyhedronEdgeAngle[] | number[]</div>
+    <div class="example">polyhedronAngle(vertices, faces, mode?)</div>
   </div>
 </div>
 <div class="func-card" id="quotient" data-name="quotient">
@@ -907,7 +912,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Integer quotient <code>floor((m - d) / n)</code> with an optional offset.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">quotient(args_0: BigNumber, args_1: BigNumber): BigNumber</div>
+    <div class="example">quotient(m, n)</div>
   </div>
 </div>
 <div class="func-card" id="ratios" data-name="ratios">
@@ -915,7 +920,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute successive ratios of a sequence.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">ratios(list: unknown, k?: number): unknown[] | Float64Array</div>
+    <div class="example">ratios(list, k?)</div>
   </div>
 </div>
 <div class="func-card" id="realAbs" data-name="realabs">
@@ -923,7 +928,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Absolute value that accepts only real values, including real-valued <code>Complex</code> inputs.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">realAbs(args_0: BigNumber): BigNumber</div>
+    <div class="example">realAbs(x)</div>
   </div>
 </div>
 <div class="func-card" id="realIfClose" data-name="realifclose">
@@ -931,7 +936,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Return the real part when all imaginary parts are close to zero.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">realIfClose(args_0: Complex): number | Complex</div>
+    <div class="example">realIfClose(a)</div>
   </div>
 </div>
 <div class="func-card" id="reallog" data-name="reallog">
@@ -939,7 +944,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Natural logarithm for non-negative real inputs; throw for negative inputs.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">reallog(args_0: BigNumber): BigNumber</div>
+    <div class="example">reallog(x)</div>
   </div>
 </div>
 <div class="func-card" id="realpow" data-name="realpow">
@@ -947,7 +952,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Real power <code>x^y</code> that throws when the result would be complex.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">realpow(args_0: BigNumber, args_1: BigNumber): BigNumber</div>
+    <div class="example">realpow(x, y)</div>
   </div>
 </div>
 <div class="func-card" id="realSign" data-name="realsign">
@@ -955,7 +960,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Sign of a real value: <code>-1</code>, <code>0</code>, or <code>1</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">realSign(args_0: BigNumber): BigNumber</div>
+    <div class="example">realSign(x)</div>
   </div>
 </div>
 <div class="func-card" id="realsqrt" data-name="realsqrt">
@@ -963,7 +968,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Square root for non-negative real inputs; throw for negative inputs.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">realsqrt(args_0: BigNumber): BigNumber</div>
+    <div class="example">realsqrt(x)</div>
   </div>
 </div>
 <div class="func-card" id="reciprocal" data-name="reciprocal">
@@ -971,7 +976,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Return the element-wise multiplicative inverse <code>1 / x</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">reciprocal(args_0: BigNumber): BigNumber</div>
+    <div class="example">reciprocal(x)</div>
   </div>
 </div>
 <div class="func-card" id="rem" data-name="rem">
@@ -979,7 +984,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Remainder after division toward zero, with the sign of the dividend.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">rem(args_0: BigNumber, args_1: BigNumber): BigNumber</div>
+    <div class="example">rem(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="rescale" data-name="rescale">
@@ -987,7 +992,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Linearly rescale values between intervals.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">rescale(args_0: Float64Array&lt;ArrayBufferLike&gt;): unknown</div>
+    <div class="example">rescale(list)</div>
   </div>
 </div>
 <div class="func-card" id="rint" data-name="rint">
@@ -995,7 +1000,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Round to the nearest integer with ties to even.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">rint(args_0: BigNumber): BigNumber</div>
+    <div class="example">rint(x)</div>
   </div>
 </div>
 <div class="func-card" id="rollPitchYawMatrix" data-name="rollpitchyawmatrix">
@@ -1003,7 +1008,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Construct a 3x3 roll-pitch-yaw rotation matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">rollPitchYawMatrix(angles: readonly [number, number, number] | number[], axes?: readonly [number, number, number] | number[]): Mat3</div>
+    <div class="example">rollPitchYawMatrix(angles, axes?)</div>
   </div>
 </div>
 <div class="func-card" id="roundTo" data-name="roundto">
@@ -1011,7 +1016,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Round a value to the nearest multiple of a step.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">roundTo(args_0: BigNumber): BigNumber</div>
+    <div class="example">roundTo(x)</div>
   </div>
 </div>
 <div class="func-card" id="signbit" data-name="signbit">
@@ -1019,7 +1024,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test the IEEE-754 sign bit of a real value.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">signbit(args_0: BigNumber): boolean</div>
+    <div class="example">signbit(x)</div>
   </div>
 </div>
 <div class="func-card" id="solidAngle" data-name="solidangle">
@@ -1027,7 +1032,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Solid angle subtended by an ordered boundary as seen from an apex.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">solidAngle(apex: unknown, points: unknown): number</div>
+    <div class="example">solidAngle(apex, points)</div>
   </div>
 </div>
 <div class="func-card" id="spacing" data-name="spacing">
@@ -1035,7 +1040,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Signed distance from <code>x</code> to the adjacent float away from zero.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">spacing(args_0: Float64Array&lt;ArrayBufferLike&gt;): Float64Array&lt;ArrayBufferLike&gt;</div>
+    <div class="example">spacing(x)</div>
   </div>
 </div>
 <div class="func-card" id="toPolarCoordinates" data-name="topolarcoordinates">
@@ -1043,7 +1048,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Convert Cartesian coordinates <code>[x, y]</code> to polar coordinates <code>[r, theta]</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">toPolarCoordinates(coords: unknown): unknown</div>
+    <div class="example">toPolarCoordinates(coords)</div>
   </div>
 </div>
 <div class="func-card" id="toSphericalCoordinates" data-name="tosphericalcoordinates">
@@ -1051,7 +1056,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Convert Cartesian coordinates <code>[x, y, z]</code> to spherical coordinates <code>[r, theta, phi]</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">toSphericalCoordinates(coords: unknown): unknown</div>
+    <div class="example">toSphericalCoordinates(coords)</div>
   </div>
 </div>
 <div class="func-card" id="triangleConstruct" data-name="triangleconstruct">
@@ -1059,7 +1064,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Construct centers, circles, sub-triangles, and lines of a triangle.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">triangleConstruct(vertices: unknown, type: TriangleConstructType): number[] | GeometricCircle | number[][] | number[][][] | GeometricRay[]</div>
+    <div class="example">triangleConstruct(vertices, type)</div>
   </div>
 </div>
 <div class="func-card" id="trunc" data-name="trunc">
@@ -1067,7 +1072,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Truncate values toward zero, element-wise.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">trunc(args_0: BigNumber): BigNumber</div>
+    <div class="example">trunc(x)</div>
   </div>
 </div>
 <div class="func-card" id="truncTo" data-name="truncto">
@@ -1075,7 +1080,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Truncate a value toward zero to a multiple of a step.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">truncTo(args_0: BigNumber): BigNumber</div>
+    <div class="example">truncTo(x)</div>
   </div>
 </div>
 <div class="func-card" id="undefinedValue" data-name="undefinedvalue">
@@ -1091,7 +1096,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Return <code>0</code> for zero and <code>1</code> for any nonzero value.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">unitize(args_0: BigNumber): number</div>
+    <div class="example">unitize(x)</div>
   </div>
 </div>
 <div class="func-card" id="unpackbits" data-name="unpackbits">
@@ -1099,7 +1104,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Unpack a byte array into a binary-valued <code>Uint8Array</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">unpackbits(a: unknown, options?: UnpackbitsOptions): Uint8Array | number[][]</div>
+    <div class="example">unpackbits(a, options?)</div>
   </div>
 </div>
 <div class="func-card" id="vectorAngle" data-name="vectorangle">
@@ -1107,7 +1112,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Angle between two real or complex vectors.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">vectorAngle(uInput: unknown, vInput: unknown): number</div>
+    <div class="example">vectorAngle(u, v)</div>
   </div>
 </div>
 
@@ -1117,9 +1122,18 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
 </div>
 <script>
 function filterFuncs(value) {
-  const q = value.toLowerCase();
-  document.querySelectorAll('.func-card').forEach(card => {
-    card.style.display = (!q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q)) ? '' : 'none';
+  const q = value.trim().toLowerCase();
+  const cards = Array.from(document.querySelectorAll('.func-card'));
+  const matches = card => card.dataset.name.split(' ').includes(q);
+  const exact = q && cards.some(matches);
+  cards.forEach(card => {
+    const visible = exact ? matches(card) : !q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q);
+    card.style.display = visible ? '' : 'none';
+  });
+  document.querySelectorAll('.cat-heading').forEach(heading => {
+    let next = heading.nextElementSibling;
+    while (next?.classList.contains('func-card') && next.style.display === 'none') next = next.nextElementSibling;
+    heading.hidden = !next?.classList.contains('func-card');
   });
 }
 </script>

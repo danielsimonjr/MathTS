@@ -35,9 +35,14 @@ h1 span { color: var(--accent); }
 .cat-desc { color: var(--text2); margin-top: 0.5rem; }
 .cat-count { color: var(--text2); font-size: 0.75rem; font-weight: 400; }
 .func-card { background: var(--bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 1.25rem; margin-bottom: 1rem; }
-.func-card:target { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.func-card:target, .func-card:has(.alternate:target) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .func-name { font-size: 1.15rem; font-weight: 700; color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
 .func-name a { color: inherit; }
+.alternate { color: var(--text2); font-weight: normal; font-size: .9rem; }
+.alternate code { color: var(--purple); }
+.search-box { width: 100%; padding: .65rem .85rem; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: .5rem; font-size: 1rem; }
+.container { overflow-wrap: anywhere; }
+@media (max-width: 540px) { .container { padding: 1rem; } h1 { font-size: 1.4rem; } }
 .func-desc { margin: 0.5rem 0; color: var(--text); }
 .func-section { margin-top: 0.75rem; }
 .func-section-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text2); letter-spacing: 0.05em; margin-bottom: 0.25rem; }
@@ -540,7 +545,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Contract the last <code>depth</code> axes of one array with the first <code>depth</code> axes of another.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">ArrayDot(a: PageArrayInput, b: PageArrayInput, depth?: number): unknown</div>
+    <div class="example">ArrayDot(a, b, depth?)</div>
   </div>
 </div>
 <div class="func-card" id="ArrayExpand" data-name="arrayexpand">
@@ -548,7 +553,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Expand a symbolic array expression into distributive normal form.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">ArrayExpand(expr: SymbolicArrayExpr): SymbolicArrayExpr</div>
+    <div class="example">ArrayExpand(expr)</div>
   </div>
 </div>
 <div class="func-card" id="ArrayFilter" data-name="arrayfilter">
@@ -556,7 +561,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Apply a function to every centered neighborhood (patch) of an N-D array.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">ArrayFilter(f: (patch: unknown) =&gt; number, array: PageArrayInput, radius: number | readonly number[], options?: ArrayFilterOptions | ArrayFilterPadding): unknown</div>
+    <div class="example">ArrayFilter(f, array, radius, options?)</div>
   </div>
 </div>
 <div class="func-card" id="arrayReduce" data-name="arrayreduce">
@@ -572,7 +577,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Resize an N-D array along each axis with separable 1-D interpolation.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">ArrayResample(array: PageArrayInput, targetDims: number | readonly number[], options?: ArrayResampleOptions): unknown</div>
+    <div class="example">ArrayResample(array, targetDims, options?)</div>
   </div>
 </div>
 <div class="func-card" id="ArrayRules" data-name="arrayrules">
@@ -580,7 +585,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">List the index-value rules of the entries that differ from a default value.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">ArrayRules&lt;T = number&gt;(array: PageArrayInput | readonly unknown[], defaultValue?: T, options?: ArrayRulesOptions): ArrayRulesResult&lt;T&gt;</div>
+    <div class="example">ArrayRules(array, defaultValue?, options?)</div>
   </div>
 </div>
 <div class="func-card" id="Arrays" data-name="arrays">
@@ -588,7 +593,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build an array-domain descriptor with a membership test.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">Arrays(dims: readonly number[], domain?: ArrayDomainName, symmetry?: ArraySymmetryName): ArrayDomainSpec</div>
+    <div class="example">Arrays(dims, domain?, symmetry?)</div>
   </div>
 </div>
 <div class="func-card" id="ArraySimplify" data-name="arraysimplify">
@@ -596,7 +601,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Expand a symbolic array expression and apply the symmetry rules.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">ArraySimplify(expr: SymbolicArrayExpr): SymbolicArrayExpr</div>
+    <div class="example">ArraySimplify(expr)</div>
   </div>
 </div>
 <div class="func-card" id="ArraySymbol" data-name="arraysymbol">
@@ -604,7 +609,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build a named symbolic array expression node with domain and symmetry.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">ArraySymbol(name: string, dims: readonly number[], domain?: ArrayDomainName, symmetry?: ArraySymmetryName): ArraySymbolExpr</div>
+    <div class="example">ArraySymbol(name, dims, domain?, symmetry?)</div>
   </div>
 </div>
 <div class="func-card" id="choleskyBatched" data-name="choleskybatched">
@@ -612,7 +617,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Factor a stack of Hermitian positive-definite matrices page by page.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">choleskyBatched&lt;T extends TensorBoxLike&gt;(A: T, options?: CholeskyModeOption): T</div>
+    <div class="example">choleskyBatched(A, options?)</div>
   </div>
 </div>
 <div class="func-card" id="choose" data-name="choose">
@@ -636,7 +641,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Evaluate a symbolic array expression into explicit nested arrays or indexed labels.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">ComponentExpand(expr: SymbolicArrayExpr, bindings?: Readonly&lt;Record&lt;string, PageArrayInput&gt;&gt;): unknown</div>
+    <div class="example">ComponentExpand(expr, bindings?)</div>
   </div>
 </div>
 <div class="func-card" id="compress" data-name="compress">
@@ -668,7 +673,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute cross products of batches of two- or three-component vectors.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">crossBatched(a: PageArrayInput, b: PageArrayInput, options?: CrossBatchedOptions): unknown</div>
+    <div class="example">crossBatched(a, b, options?)</div>
   </div>
 </div>
 <div class="func-card" id="detBatched" data-name="detbatched">
@@ -676,7 +681,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Determinant of every matrix page in a stack.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">detBatched(A: PageArrayInput): unknown</div>
+    <div class="example">detBatched(A)</div>
   </div>
 </div>
 <div class="func-card" id="eigBatched" data-name="eigbatched">
@@ -684,7 +689,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Eigenvalues of every matrix page in a stack.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">eigBatched(A: PageArrayInput, options?: PageEigOptions): PageEigResult</div>
+    <div class="example">eigBatched(A, options?)</div>
   </div>
 </div>
 <div class="func-card" id="einsum" data-name="einsum">
@@ -764,7 +769,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Invert every matrix page in a stack.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">invBatched&lt;T extends TensorBoxLike&gt;(A: T): T</div>
+    <div class="example">invBatched(A)</div>
   </div>
 </div>
 <div class="func-card" id="leviCivitaTensor" data-name="levicivitatensor">
@@ -780,7 +785,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Batched matrix product over the last two axes of stacked arrays.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matmulBatched&lt;T extends TensorBoxLike&gt;(a: T, b: PageArrayInput): T</div>
+    <div class="example">matmulBatched(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="nonzero" data-name="nonzero">
@@ -804,7 +809,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Conjugate-transpose the 2-D pages of a stacked array.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pagectranspose&lt;T extends TensorBoxLike&gt;(X: T, opts?: PageOrderOptions): T</div>
+    <div class="example">pagectranspose(X, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="pageeig" data-name="pageeig">
@@ -812,7 +817,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Eigenvalues and eigenvectors of stacked square pages.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pageeig(X: PageArrayInput, opts?: PageEigOptions): PageEigResult</div>
+    <div class="example">pageeig(X, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="pageinv" data-name="pageinv">
@@ -820,7 +825,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Invert the 2-D pages of a stacked array.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pageinv&lt;T extends TensorBoxLike&gt;(X: T, opts?: PageOrderOptions): T</div>
+    <div class="example">pageinv(X, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="pagemldivide" data-name="pagemldivide">
@@ -828,7 +833,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Solve <code>A·X = B</code> page by page (left division).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pagemldivide&lt;T extends TensorBoxLike&gt;(A: T, B: PageArrayInput, opts?: PageOrderOptions): T</div>
+    <div class="example">pagemldivide(A, B, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="pagemrdivide" data-name="pagemrdivide">
@@ -836,7 +841,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Solve <code>X·B = A</code> page by page (right division).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pagemrdivide&lt;T extends TensorBoxLike&gt;(A: T, B: PageArrayInput, opts?: PageOrderOptions): T</div>
+    <div class="example">pagemrdivide(A, B, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="pagenorm" data-name="pagenorm">
@@ -844,7 +849,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Matrix norm of each 2-D page.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pagenorm(X: PageArrayInput, pOrOpts?: MatrixNormOptions['ord'] | PageNormOptions, opts?: PageOrderOptions): unknown</div>
+    <div class="example">pagenorm(X, p?, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="pagesvd" data-name="pagesvd">
@@ -852,7 +857,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">SVD of each 2-D page.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pagesvd(X: PageArrayInput, opts: PageSvdOptions &amp; ({ computeUv: false; } | { compute_uv: false; })): unknown</div>
+    <div class="example">pagesvd(X, opts)</div>
   </div>
 </div>
 <div class="func-card" id="pagetranspose" data-name="pagetranspose">
@@ -860,7 +865,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Transpose the 2-D pages of a stacked array.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pagetranspose&lt;T extends TensorBoxLike&gt;(X: T, opts?: PageOrderOptions): T</div>
+    <div class="example">pagetranspose(X, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="partition" data-name="partition">
@@ -940,7 +945,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Solve <code>A·x = b</code> for stacks of square matrices.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">solveBatched&lt;T extends TensorBoxLike&gt;(A: T, b: PageArrayInput): T</div>
+    <div class="example">solveBatched(A, b)</div>
   </div>
 </div>
 <div class="func-card" id="stack" data-name="stack">
@@ -956,7 +961,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">SVD of stacked matrix pages.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">svdBatched(A: PageArrayInput, options: PageSvdOptions &amp; ({ computeUv: false; } | { compute_uv: false; })): unknown</div>
+    <div class="example">svdBatched(A, options)</div>
   </div>
 </div>
 <div class="func-card" id="swapaxes" data-name="swapaxes">
@@ -1214,9 +1219,18 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
 </div>
 <script>
 function filterFuncs(value) {
-  const q = value.toLowerCase();
-  document.querySelectorAll('.func-card').forEach(card => {
-    card.style.display = (!q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q)) ? '' : 'none';
+  const q = value.trim().toLowerCase();
+  const cards = Array.from(document.querySelectorAll('.func-card'));
+  const matches = card => card.dataset.name.split(' ').includes(q);
+  const exact = q && cards.some(matches);
+  cards.forEach(card => {
+    const visible = exact ? matches(card) : !q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q);
+    card.style.display = visible ? '' : 'none';
+  });
+  document.querySelectorAll('.cat-heading').forEach(heading => {
+    let next = heading.nextElementSibling;
+    while (next?.classList.contains('func-card') && next.style.display === 'none') next = next.nextElementSibling;
+    heading.hidden = !next?.classList.contains('func-card');
   });
 }
 </script>

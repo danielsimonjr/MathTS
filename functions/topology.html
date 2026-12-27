@@ -35,9 +35,14 @@ h1 span { color: var(--accent); }
 .cat-desc { color: var(--text2); margin-top: 0.5rem; }
 .cat-count { color: var(--text2); font-size: 0.75rem; font-weight: 400; }
 .func-card { background: var(--bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 1.25rem; margin-bottom: 1rem; }
-.func-card:target { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.func-card:target, .func-card:has(.alternate:target) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .func-name { font-size: 1.15rem; font-weight: 700; color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
 .func-name a { color: inherit; }
+.alternate { color: var(--text2); font-weight: normal; font-size: .9rem; }
+.alternate code { color: var(--purple); }
+.search-box { width: 100%; padding: .65rem .85rem; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: .5rem; font-size: 1rem; }
+.container { overflow-wrap: anywhere; }
+@media (max-width: 540px) { .container { padding: 1rem; } h1 { font-size: 1.4rem; } }
 .func-desc { margin: 0.5rem 0; color: var(--text); }
 .func-section { margin-top: 0.75rem; }
 .func-section-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text2); letter-spacing: 0.05em; margin-bottom: 0.25rem; }
@@ -67,7 +72,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build a planar alpha filtration with squared radius values.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">alphaFiltration(points: readonly (readonly number[])[]): FilteredFace[]</div>
+    <div class="example">alphaFiltration(points)</div>
   </div>
 </div>
 <div class="func-card" id="barycentricSubdivision" data-name="barycentricsubdivision">
@@ -75,7 +80,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Replace every nonempty face by a vertex and each chain of faces by a simplex.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">barycentricSubdivision(complex: SimplicialComplex): SimplicialComplex</div>
+    <div class="example">barycentricSubdivision(complex)</div>
   </div>
 </div>
 <div class="func-card" id="boundaryFaces" data-name="boundaryfaces">
@@ -83,7 +88,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Delete each vertex in turn. The position of a deletion determines its boundary sign.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">boundaryFaces(face: Simplex): Simplex[]</div>
+    <div class="example">boundaryFaces(face)</div>
   </div>
 </div>
 <div class="func-card" id="chainCohomology" data-name="chaincohomology">
@@ -91,7 +96,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Dualize the boundary maps before computing homology. Integral torsion can move up by one degree.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">chainCohomology(chains: FiniteChains, coefficients?: Coefficients): AbelianInvariants[]</div>
+    <div class="example">chainCohomology(chains, coefficients?)</div>
   </div>
 </div>
 <div class="func-card" id="chainHomology" data-name="chainhomology">
@@ -99,7 +104,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute the free rank and integral torsion in each degree. A prime argument selects field coefficients.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">chainHomology(chains: FiniteChains, coefficients?: Coefficients): AbelianInvariants[]</div>
+    <div class="example">chainHomology(chains, coefficients?)</div>
   </div>
 </div>
 <div class="func-card" id="classifySurface" data-name="classifysurface">
@@ -107,7 +112,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Check local incidence and orientation consistency. Genus counts handles for orientable surfaces and crosscaps otherwise.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">classifySurface(complex: SimplicialComplex): SurfaceType</div>
+    <div class="example">classifySurface(complex)</div>
   </div>
 </div>
 <div class="func-card" id="closedStar" data-name="closedstar">
@@ -115,7 +120,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Collect the simplices incident to a given face and every subface of those simplices.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">closedStar(complex: SimplicialComplex, face: Simplex): SimplicialComplex</div>
+    <div class="example">closedStar(complex, face)</div>
   </div>
 </div>
 <div class="func-card" id="cubicalChains" data-name="cubicalchains">
@@ -123,7 +128,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute integral cellular boundaries of a cubical complex.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cubicalChains(complex: CubicalComplex): FiniteChains</div>
+    <div class="example">cubicalChains(complex)</div>
   </div>
 </div>
 <div class="func-card" id="cubicalComplex" data-name="cubicalcomplex">
@@ -131,7 +136,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Form a cubical complex from unit pixels or voxels.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cubicalComplex(occupied: readonly (readonly number[])[]): CubicalComplex</div>
+    <div class="example">cubicalComplex(occupied)</div>
   </div>
 </div>
 <div class="func-card" id="diagramBottleneckDistance" data-name="diagrambottleneckdistance">
@@ -139,7 +144,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Find the minimum possible largest matching cost between two persistence diagrams.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">diagramBottleneckDistance(a: Diagram, b: Diagram): number</div>
+    <div class="example">diagramBottleneckDistance(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="diagramWassersteinDistance" data-name="diagramwassersteindistance">
@@ -147,7 +152,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute the Wasserstein distance between persistence diagrams with maximum-norm pair costs.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">diagramWassersteinDistance(a: Diagram, b: Diagram, order?: number): number</div>
+    <div class="example">diagramWassersteinDistance(a, b, order?)</div>
   </div>
 </div>
 <div class="func-card" id="facetsOf" data-name="facetsof">
@@ -155,7 +160,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">List all maximal faces, including isolated vertices.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">facetsOf(complex: SimplicialComplex): Simplex[]</div>
+    <div class="example">facetsOf(complex)</div>
   </div>
 </div>
 <div class="func-card" id="fundamentalPresentation" data-name="fundamentalpresentation">
@@ -163,7 +168,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Collapse a spanning tree and read oriented triangle relations. Short relations can eliminate generators.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">fundamentalPresentation(complex: SimplicialComplex): GroupPresentation</div>
+    <div class="example">fundamentalPresentation(complex)</div>
   </div>
 </div>
 <div class="func-card" id="inducedCohomologyMap" data-name="inducedcohomologymap">
@@ -171,7 +176,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Pull integral cohomology back along a simplicial map.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">inducedCohomologyMap(source: SimplicialComplex, target: SimplicialComplex, map: (vertex: number) =&gt; number, degree: number): InducedMap</div>
+    <div class="example">inducedCohomologyMap(source, target, map, degree)</div>
   </div>
 </div>
 <div class="func-card" id="inducedHomologyMap" data-name="inducedhomologymap">
@@ -179,7 +184,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Push integral homology forward along a simplicial map.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">inducedHomologyMap(source: SimplicialComplex, target: SimplicialComplex, map: (vertex: number) =&gt; number, degree: number): InducedMap</div>
+    <div class="example">inducedHomologyMap(source, target, map, degree)</div>
   </div>
 </div>
 <div class="func-card" id="lensSpaceHomology" data-name="lensspacehomology">
@@ -187,7 +192,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute the integral homology groups of the lens space L(p,q).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">lensSpaceHomology(p: number, q?: number): AbelianInvariants[]</div>
+    <div class="example">lensSpaceHomology(p, q?)</div>
   </div>
 </div>
 <div class="func-card" id="lensSpacesHomeomorphic" data-name="lensspaceshomeomorphic">
@@ -195,7 +200,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Decide whether two lens spaces with the same first parameter are homeomorphic.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">lensSpacesHomeomorphic(p: number, q: number, qPrime: number, oriented?: boolean): boolean</div>
+    <div class="example">lensSpacesHomeomorphic(p, q, qPrime, oriented?)</div>
   </div>
 </div>
 <div class="func-card" id="lensSpaceTriangulation" data-name="lensspacetriangulation">
@@ -203,7 +208,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Construct a paired triangulation of L(p,q).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">lensSpaceTriangulation(p: number, q?: number): PairedTriangulation</div>
+    <div class="example">lensSpaceTriangulation(p, q?)</div>
   </div>
 </div>
 <div class="func-card" id="pairedTriangulation" data-name="pairedtriangulation">
@@ -211,7 +216,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Glue tetrahedra in pairs along faces and validate the resulting closed three-manifold.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pairedTriangulation(pairs: readonly FacePairing[]): PairedTriangulation</div>
+    <div class="example">pairedTriangulation(pairs)</div>
   </div>
 </div>
 <div class="func-card" id="persistenceBarcode" data-name="persistencebarcode">
@@ -219,7 +224,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Reduce a filtration over a prime field. Intervals are half open, and surviving classes have infinite death time.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">persistenceBarcode(filtration: readonly FilteredFace[], prime: number): PersistenceBar[]</div>
+    <div class="example">persistenceBarcode(filtration, prime)</div>
   </div>
 </div>
 <div class="func-card" id="poincareSphere" data-name="poincaresphere">
@@ -227,7 +232,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Construct a five-tetrahedron triangulation of the Poincaré homology sphere.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">poincareSphere(): PairedTriangulation</div>
+    <div class="example">poincareSphere()</div>
   </div>
 </div>
 <div class="func-card" id="projectivePlaneComplex" data-name="projectiveplanecomplex">
@@ -235,7 +240,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Construct a six-vertex triangulation of the real projective plane.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">projectivePlaneComplex(): SimplicialComplex</div>
+    <div class="example">projectivePlaneComplex()</div>
   </div>
 </div>
 <div class="func-card" id="ripsFiltration" data-name="ripsfiltration">
@@ -243,7 +248,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Assign Euclidean diameters to simplices on a finite point cloud. An optional cutoff excludes larger simplices.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">ripsFiltration(points: readonly (readonly number[])[], dimension: number, diameter?: number): FilteredFace[]</div>
+    <div class="example">ripsFiltration(points, dimension, diameter?)</div>
   </div>
 </div>
 <div class="func-card" id="simplexCone" data-name="simplexcone">
@@ -251,7 +256,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Join the base to a fresh vertex. A cone on a circle is a disk.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">simplexCone(complex: SimplicialComplex, apex: number): SimplicialComplex</div>
+    <div class="example">simplexCone(complex, apex)</div>
   </div>
 </div>
 <div class="func-card" id="simplexLink" data-name="simplexlink">
@@ -259,7 +264,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Find the part of the closed star disjoint from a given face. The link of a vertex in a triangulated surface without boundary is a cycle.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">simplexLink(complex: SimplicialComplex, face: Simplex): SimplicialComplex</div>
+    <div class="example">simplexLink(complex, face)</div>
   </div>
 </div>
 <div class="func-card" id="simplicialChains" data-name="simplicialchains">
@@ -267,7 +272,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Return oriented boundary maps in ascending degree. To compute relative chains, supply the subcomplex to quotient out.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">simplicialChains(complex: SimplicialComplex, relative?: SimplicialComplex): FiniteChains</div>
+    <div class="example">simplicialChains(complex, relative?)</div>
   </div>
 </div>
 <div class="func-card" id="simplicialComplex" data-name="simplicialcomplex">
@@ -275,7 +280,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Build every nonempty subface of a finite collection of facets. The vertex order is canonical.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">simplicialComplex(facets: Iterable&lt;Simplex&gt;): SimplicialComplex</div>
+    <div class="example">simplicialComplex(facets)</div>
   </div>
 </div>
 <div class="func-card" id="simplicialEulerCharacteristic" data-name="simplicialeulercharacteristic">
@@ -283,7 +288,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Count even-dimensional faces and subtract the number of odd-dimensional faces.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">simplicialEulerCharacteristic(complex: SimplicialComplex): number</div>
+    <div class="example">simplicialEulerCharacteristic(complex)</div>
   </div>
 </div>
 <div class="func-card" id="simplicialHomology" data-name="simplicialhomology">
@@ -291,7 +296,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compute unreduced homology from oriented faces. The Klein bottle has a torsion class of order two.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">simplicialHomology(complex: SimplicialComplex, coefficients?: Coefficients, relative?: SimplicialComplex): AbelianInvariants[]</div>
+    <div class="example">simplicialHomology(complex, coefficients?, relative?)</div>
   </div>
 </div>
 <div class="func-card" id="simplicialJoin" data-name="simplicialjoin">
@@ -299,7 +304,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Take unions of faces from two complexes with disjoint vertex labels.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">simplicialJoin(a: SimplicialComplex, b: SimplicialComplex): SimplicialComplex</div>
+    <div class="example">simplicialJoin(a, b)</div>
   </div>
 </div>
 <div class="func-card" id="simplicialSuspension" data-name="simplicialsuspension">
@@ -307,7 +312,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Join with two isolated vertices. Suspending a circle gives a sphere.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">simplicialSuspension(complex: SimplicialComplex, a: number, b: number): SimplicialComplex</div>
+    <div class="example">simplicialSuspension(complex, a, b)</div>
   </div>
 </div>
 <div class="func-card" id="skeleton" data-name="skeleton">
@@ -315,7 +320,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Retain faces through the given dimension. Removing the interior of a triangle leaves a cycle.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">skeleton(complex: SimplicialComplex, k: number): SimplicialComplex</div>
+    <div class="example">skeleton(complex, k)</div>
   </div>
 </div>
 <div class="func-card" id="sphereComplex" data-name="spherecomplex">
@@ -323,7 +328,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Construct the boundary of a simplex one dimension higher.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sphereComplex(n: number): SimplicialComplex</div>
+    <div class="example">sphereComplex(n)</div>
   </div>
 </div>
 <div class="func-card" id="squareSurface" data-name="squaresurface">
@@ -331,7 +336,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Triangulate a periodic square grid. Reverse one edge identification to obtain a Klein bottle.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">squareSurface(kind: 'torus' | 'klein'): SimplicialComplex</div>
+    <div class="example">squareSurface(kind)</div>
   </div>
 </div>
 <div class="func-card" id="validateChains" data-name="validatechains">
@@ -339,7 +344,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Check that consecutive boundary maps compose to zero in the selected coefficient ring. Invalid inputs throw.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">validateChains(chains: FiniteChains, coefficients?: Coefficients): void</div>
+    <div class="example">validateChains(chains, coefficients?)</div>
   </div>
 </div>
 
@@ -349,9 +354,18 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
 </div>
 <script>
 function filterFuncs(value) {
-  const q = value.toLowerCase();
-  document.querySelectorAll('.func-card').forEach(card => {
-    card.style.display = (!q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q)) ? '' : 'none';
+  const q = value.trim().toLowerCase();
+  const cards = Array.from(document.querySelectorAll('.func-card'));
+  const matches = card => card.dataset.name.split(' ').includes(q);
+  const exact = q && cards.some(matches);
+  cards.forEach(card => {
+    const visible = exact ? matches(card) : !q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q);
+    card.style.display = visible ? '' : 'none';
+  });
+  document.querySelectorAll('.cat-heading').forEach(heading => {
+    let next = heading.nextElementSibling;
+    while (next?.classList.contains('func-card') && next.style.display === 'none') next = next.nextElementSibling;
+    heading.hidden = !next?.classList.contains('func-card');
   });
 }
 </script>

@@ -35,9 +35,14 @@ h1 span { color: var(--accent); }
 .cat-desc { color: var(--text2); margin-top: 0.5rem; }
 .cat-count { color: var(--text2); font-size: 0.75rem; font-weight: 400; }
 .func-card { background: var(--bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 1.25rem; margin-bottom: 1rem; }
-.func-card:target { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.func-card:target, .func-card:has(.alternate:target) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .func-name { font-size: 1.15rem; font-weight: 700; color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
 .func-name a { color: inherit; }
+.alternate { color: var(--text2); font-weight: normal; font-size: .9rem; }
+.alternate code { color: var(--purple); }
+.search-box { width: 100%; padding: .65rem .85rem; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: .5rem; font-size: 1rem; }
+.container { overflow-wrap: anywhere; }
+@media (max-width: 540px) { .container { padding: 1rem; } h1 { font-size: 1.4rem; } }
 .func-desc { margin: 0.5rem 0; color: var(--text); }
 .func-section { margin-top: 0.75rem; }
 .func-section-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text2); letter-spacing: 0.05em; margin-bottom: 0.25rem; }
@@ -67,7 +72,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compile expression text once and run it many times against the default scope.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">compileExpression(expr: string, options?: EvaluateOptions): CallableCompiledExpression</div>
+    <div class="example">compileExpression(expr, options?)</div>
   </div>
 </div>
 <div class="func-card" id="compileExpressionWithDeps" data-name="compileexpressionwithdeps">
@@ -75,7 +80,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compile expression text against an explicit parse function and math scope.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">compileExpressionWithDeps(parseFn: (expr: string) =&gt; MathNode, mathScope: Record&lt;string, unknown&gt;, expr: string, options?: EvaluateOptions): CompiledExpression</div>
+    <div class="example">compileExpressionWithDeps(parseFn, mathScope, expr, options?)</div>
   </div>
 </div>
 <div class="func-card" id="createEvaluate" data-name="createevaluate">
@@ -92,7 +97,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Compile a parsed expression tree against an explicit math scope.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">compile(node: MathNode, mathScope: Record&lt;string, unknown&gt;): CompiledExpression</div>
+    <div class="example">compile(node, mathScope)</div>
   </div>
 </div>
 <div class="func-card" id="evaluate" data-name="evaluate">
@@ -100,7 +105,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Evaluate a math expression string against the full activated math scope.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">evaluate(expr: string, scope?: Record&lt;string, unknown&gt; | Scope, options?: PhysicsEvaluateOptions): number</div>
+    <div class="example">evaluate(expr, scope?, options?)</div>
   </div>
 </div>
 <div class="func-card" id="parse" data-name="parse">
@@ -108,7 +113,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Parse a math expression string into an AST node.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">parse(expr: string, options?: ParseOptions): activatedFactories.MathNode</div>
+    <div class="example">parse(expr, options?)</div>
   </div>
 </div>
 
@@ -118,9 +123,18 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
 </div>
 <script>
 function filterFuncs(value) {
-  const q = value.toLowerCase();
-  document.querySelectorAll('.func-card').forEach(card => {
-    card.style.display = (!q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q)) ? '' : 'none';
+  const q = value.trim().toLowerCase();
+  const cards = Array.from(document.querySelectorAll('.func-card'));
+  const matches = card => card.dataset.name.split(' ').includes(q);
+  const exact = q && cards.some(matches);
+  cards.forEach(card => {
+    const visible = exact ? matches(card) : !q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q);
+    card.style.display = visible ? '' : 'none';
+  });
+  document.querySelectorAll('.cat-heading').forEach(heading => {
+    let next = heading.nextElementSibling;
+    while (next?.classList.contains('func-card') && next.style.display === 'none') next = next.nextElementSibling;
+    heading.hidden = !next?.classList.contains('func-card');
   });
 }
 </script>

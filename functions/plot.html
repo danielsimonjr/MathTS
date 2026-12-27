@@ -35,9 +35,14 @@ h1 span { color: var(--accent); }
 .cat-desc { color: var(--text2); margin-top: 0.5rem; }
 .cat-count { color: var(--text2); font-size: 0.75rem; font-weight: 400; }
 .func-card { background: var(--bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 1.25rem; margin-bottom: 1rem; }
-.func-card:target { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.func-card:target, .func-card:has(.alternate:target) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .func-name { font-size: 1.15rem; font-weight: 700; color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
 .func-name a { color: inherit; }
+.alternate { color: var(--text2); font-weight: normal; font-size: .9rem; }
+.alternate code { color: var(--purple); }
+.search-box { width: 100%; padding: .65rem .85rem; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: .5rem; font-size: 1rem; }
+.container { overflow-wrap: anywhere; }
+@media (max-width: 540px) { .container { padding: 1rem; } h1 { font-size: 1.4rem; } }
 .func-desc { margin: 0.5rem 0; color: var(--text); }
 .func-section { margin-top: 0.75rem; }
 .func-section-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text2); letter-spacing: 0.05em; margin-bottom: 0.25rem; }
@@ -84,7 +89,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Bar chart of one or many series.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">bar(x: Layer2D['x'], y: Layer2D['y'], opts?: PlotOptions): string</div>
+    <div class="example">bar(x, y, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="bodePlot" data-name="bodeplot">
@@ -92,7 +97,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Bode plot of a system as SVG (default) or TikZ.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">bodePlot(sys: FrequencyCurveInput, options: BodePlotOptions &amp; { plotLayout: 'list'; }): [string, string]</div>
+    <div class="example">bodePlot(sys, options)</div>
   </div>
 </div>
 <div class="func-card" id="contour" data-name="contour">
@@ -100,7 +105,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Contour plot of a 2-D grid through marching squares.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">contour(z: unknown, opts?: PlotOptions &amp; { levels?: number; }): string</div>
+    <div class="example">contour(z, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="errorbar" data-name="errorbar">
@@ -108,7 +113,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Vertical error bars for one or many series.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">errorbar(x: Layer2D['x'], y: Layer2D['y'], yerr: Layer2D['yerr'], opts?: PlotOptions): string</div>
+    <div class="example">errorbar(x, y, yerr, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="graphPlot" data-name="graphplot">
@@ -116,7 +121,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Drawing of a graph as SVG (default) or TikZ.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">graphPlot(input: GraphInput, options?: GraphPlotOptions): string</div>
+    <div class="example">graphPlot(input, options?)</div>
   </div>
 </div>
 <div class="func-card" id="heatmap" data-name="heatmap">
@@ -124,7 +129,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Heatmap of a 2-D grid, colored by viridis over the data range.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">heatmap(z: unknown, opts?: PlotOptions): string</div>
+    <div class="example">heatmap(z, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="histogram" data-name="histogram">
@@ -140,7 +145,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Line chart of one or many series.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">line(x: Layer2D['x'], y: Layer2D['y'], opts?: PlotOptions): string</div>
+    <div class="example">line(x, y, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="nicholsPlot" data-name="nicholsplot">
@@ -148,7 +153,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Nichols plot of a system as SVG (default) or TikZ.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">nicholsPlot(sys: FrequencyCurveInput, options?: NicholsPlotOptions): string</div>
+    <div class="example">nicholsPlot(sys, options?)</div>
   </div>
 </div>
 <div class="func-card" id="nyquistPlot" data-name="nyquistplot">
@@ -156,7 +161,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Nyquist plot of a system as SVG (default) or TikZ.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">nyquistPlot(sys: FrequencyCurveInput, options?: NyquistPlotOptions): string</div>
+    <div class="example">nyquistPlot(sys, options?)</div>
   </div>
 </div>
 <div class="func-card" id="overlay" data-name="overlay">
@@ -164,7 +169,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Several 2-D layers of any mark-type mix on shared auto-scaled axes.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">overlay(layers: Layer2D[], opts?: PlotOptions): string</div>
+    <div class="example">overlay(layers, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="plot" data-name="plot">
@@ -172,7 +177,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Generic entry point of the 2-D and 3-D plots, with four data forms.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">plot(a: unknown, b?: unknown, c?: PlotOptions): string</div>
+    <div class="example">plot(a, b?, c?)</div>
   </div>
 </div>
 <div class="func-card" id="polar" data-name="polar">
@@ -180,7 +185,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Polar plot of <code>r(θ)</code> as SVG (default) or TikZ.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">polar(theta: PolarData, r: PolarData, opts?: PolarOptions): string</div>
+    <div class="example">polar(theta, r, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="poleZeroPlot" data-name="polezeroplot">
@@ -188,7 +193,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Pole-zero plot of a system as SVG (default) or TikZ.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">poleZeroPlot(sys: LtiModelInput, options?: PoleZeroPlotOptions): string</div>
+    <div class="example">poleZeroPlot(sys, options?)</div>
   </div>
 </div>
 <div class="func-card" id="quiver" data-name="quiver">
@@ -196,7 +201,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">2-D vector field of one or many series.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">quiver(x: Layer2D['x'], y: Layer2D['y'], u: Layer2D['u'], v: Layer2D['v'], opts?: PlotOptions): string</div>
+    <div class="example">quiver(x, y, u, v, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="scatter" data-name="scatter">
@@ -204,7 +209,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Scatter plot of one or many series.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">scatter(x: Layer2D['x'], y: Layer2D['y'], opts?: PlotOptions): string</div>
+    <div class="example">scatter(x, y, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="step" data-name="step">
@@ -220,7 +225,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Generic TikZ entry point with the same polymorphism as <code>plot</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">toTikZ(a: unknown, b?: unknown, c?: PlotOptions): string</div>
+    <div class="example">toTikZ(a, b?, c?)</div>
   </div>
 </div>
 <div class="func-card" id="update" data-name="update">
@@ -228,7 +233,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Mount a plot in a DOM element and patch a live line chart in place.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">update(el: PlotHostElement, y: Layer2D['y'], opts?: PlotOptions): void</div>
+    <div class="example">update(el, data, opts?)</div>
   </div>
 </div>
 <h2 class="cat-heading" id="cat-numeric">numeric <span class="cat-count">2</span></h2>
@@ -237,7 +242,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc"><code>{ X, Y, Z }</code> coordinate matrices for a 3-D surface (Mathcad <code>CreateMesh</code>).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">createMesh(f: MeshFunction | MeshFunctionTuple, options?: CreateMeshOptions): MeshResult</div>
+    <div class="example">createMesh(f, options?)</div>
   </div>
 </div>
 <div class="func-card" id="createSpace" data-name="createspace">
@@ -245,7 +250,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Sample a parametric curve or surface in three dimensions.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">createSpace(f: SpaceCurveFunction | SpaceCurveFunctionTuple, options?: CreateSpaceOptions): SpaceResult</div>
+    <div class="example">createSpace(f, options?)</div>
   </div>
 </div>
 <h2 class="cat-heading" id="cat-render">render <span class="cat-count">1</span></h2>
@@ -254,7 +259,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Color of the viridis colormap at a position, as <code>#rrggbb</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">viridis(t: number): string</div>
+    <div class="example">viridis(t)</div>
   </div>
 </div>
 <h2 class="cat-heading" id="cat-shapes">shapes <span class="cat-count">6</span></h2>
@@ -263,7 +268,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Converts cylindrical <code>(r, theta, z)</code> (radians) to Cartesian <code>[x, y, z]</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cyl2xyz(r: number, theta: number, z: number): Coord3Tuple</div>
+    <div class="example">cyl2xyz(r, theta, z)</div>
   </div>
 </div>
 <div class="func-card" id="pol2xy" data-name="pol2xy">
@@ -271,7 +276,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Converts 2-D polar <code>(r, theta)</code> (radians) to Cartesian <code>[x, y]</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pol2xy(r: number, theta: number): Coord2Tuple</div>
+    <div class="example">pol2xy(r, theta)</div>
   </div>
 </div>
 <div class="func-card" id="sph2xyz" data-name="sph2xyz">
@@ -279,7 +284,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Converts spherical <code>(r, theta, phi)</code> (radians, Mathcad convention) to Cartesian <code>[x, y, z]</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sph2xyz(r: number, theta: number, phi: number): Coord3Tuple</div>
+    <div class="example">sph2xyz(r, theta, phi)</div>
   </div>
 </div>
 <div class="func-card" id="xy2pol" data-name="xy2pol">
@@ -287,7 +292,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Converts 2-D Cartesian <code>(x, y)</code> to polar <code>[r, theta]</code> (radians).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">xy2pol(x: number, y: number): Coord2Tuple</div>
+    <div class="example">xy2pol(x, y)</div>
   </div>
 </div>
 <div class="func-card" id="xyz2cyl" data-name="xyz2cyl">
@@ -295,7 +300,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Converts 3-D Cartesian <code>(x, y, z)</code> to cylindrical <code>[r, theta, z]</code> (radians).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">xyz2cyl(x: number, y: number, z: number): Coord3Tuple</div>
+    <div class="example">xyz2cyl(x, y, z)</div>
   </div>
 </div>
 <div class="func-card" id="xyz2sph" data-name="xyz2sph">
@@ -303,7 +308,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Converts 3-D Cartesian <code>(x, y, z)</code> to spherical <code>[r, theta, phi]</code> (radians, Mathcad convention).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">xyz2sph(x: number, y: number, z: number): Coord3Tuple</div>
+    <div class="example">xyz2sph(x, y, z)</div>
   </div>
 </div>
 <h2 class="cat-heading" id="cat-three">three <span class="cat-count">3</span></h2>
@@ -312,7 +317,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Parametric 3-D curve, projected to SVG (default) or TikZ.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">curve3d(space: { X: unknown; Y: unknown; Z: unknown; }, opts?: P3Opts): string</div>
+    <div class="example">curve3d(space, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="scatter3d" data-name="scatter3d">
@@ -320,7 +325,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">3-D scatter of <code>(x, y, z)</code> point triples, projected to SVG (default) or TikZ.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">scatter3d(space: { X: unknown; Y: unknown; Z: unknown; }, opts?: P3Opts): string</div>
+    <div class="example">scatter3d(space, opts?)</div>
   </div>
 </div>
 <div class="func-card" id="surface" data-name="surface">
@@ -328,7 +333,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">3-D surface over a 2-D grid, projected to SVG (default) or TikZ.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">surface(z: unknown, opts?: Omit&lt;PlotOptions, 'kind'&gt; &amp; { azim?: number; elev?: number; kind?: 'wireframe' | 'filled'; }): string</div>
+    <div class="example">surface(z, opts?)</div>
   </div>
 </div>
 
@@ -338,9 +343,18 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
 </div>
 <script>
 function filterFuncs(value) {
-  const q = value.toLowerCase();
-  document.querySelectorAll('.func-card').forEach(card => {
-    card.style.display = (!q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q)) ? '' : 'none';
+  const q = value.trim().toLowerCase();
+  const cards = Array.from(document.querySelectorAll('.func-card'));
+  const matches = card => card.dataset.name.split(' ').includes(q);
+  const exact = q && cards.some(matches);
+  cards.forEach(card => {
+    const visible = exact ? matches(card) : !q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q);
+    card.style.display = visible ? '' : 'none';
+  });
+  document.querySelectorAll('.cat-heading').forEach(heading => {
+    let next = heading.nextElementSibling;
+    while (next?.classList.contains('func-card') && next.style.display === 'none') next = next.nextElementSibling;
+    heading.hidden = !next?.classList.contains('func-card');
   });
 }
 </script>

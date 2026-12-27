@@ -35,9 +35,14 @@ h1 span { color: var(--accent); }
 .cat-desc { color: var(--text2); margin-top: 0.5rem; }
 .cat-count { color: var(--text2); font-size: 0.75rem; font-weight: 400; }
 .func-card { background: var(--bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 1.25rem; margin-bottom: 1rem; }
-.func-card:target { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.func-card:target, .func-card:has(.alternate:target) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .func-name { font-size: 1.15rem; font-weight: 700; color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
 .func-name a { color: inherit; }
+.alternate { color: var(--text2); font-weight: normal; font-size: .9rem; }
+.alternate code { color: var(--purple); }
+.search-box { width: 100%; padding: .65rem .85rem; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: .5rem; font-size: 1rem; }
+.container { overflow-wrap: anywhere; }
+@media (max-width: 540px) { .container { padding: 1rem; } h1 { font-size: 1.4rem; } }
 .func-desc { margin: 0.5rem 0; color: var(--text); }
 .func-section { margin-top: 0.75rem; }
 .func-section-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text2); letter-spacing: 0.05em; margin-bottom: 0.25rem; }
@@ -67,15 +72,15 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Joins type names into a typed-function signature string.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">buildSignature(...types: string[]): string</div>
+    <div class="example">buildSignature(...types)</div>
   </div>
 </div>
 <div class="func-card" id="create" data-name="create">
-  <div class="func-name"><a href="../reference/exports/typed-function/create.html">create</a></div>
-  <div class="func-desc">Create a new dispatcher with its own type definitions and conversions.</div>
+  <div class="func-name"><a href="../reference/exports/core/typed-function/c-t/create.html">create</a></div>
+  <div class="func-desc">Create a new isolated typed-function instance.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">create() =&gt; VendorTypedInstance</div>
+    <div class="example">create()</div>
   </div>
 </div>
 <div class="func-card" id="createRobustSubtypeTest" data-name="createrobustsubtypetest">
@@ -83,7 +88,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Builds a type test that combines a subtype check with a parent-type fallback.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">createRobustSubtypeTest(typeName: string, instanceProp: string, parentProp: string): (x: unknown) =&gt; boolean</div>
+    <div class="example">createRobustSubtypeTest(typeName, instanceProp, parentProp)</div>
   </div>
 </div>
 <div class="func-card" id="createRobustTypeDef" data-name="createrobusttypedef">
@@ -91,7 +96,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Builds a <code>TypeDef</code> from the layered robust type test.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">createRobustTypeDef(name: string, instanceProp: string, protoProp?: string): TypeDef</div>
+    <div class="example">createRobustTypeDef(name, instanceProp, protoProp?)</div>
   </div>
 </div>
 <div class="func-card" id="createRobustTypeTest" data-name="createrobusttypetest">
@@ -99,7 +104,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Builds a layered type test that survives minification and cross-realm boundaries.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">createRobustTypeTest(typeName: string, instanceProp: string, protoProp?: string): (x: unknown) =&gt; boolean</div>
+    <div class="example">createRobustTypeTest(typeName, instanceProp, protoProp?)</div>
   </div>
 </div>
 <div class="func-card" id="createSafeConversion" data-name="createsafeconversion">
@@ -107,7 +112,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Wraps a class constructor as a conversion that always calls <code>new</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">createSafeConversion&lt;T&gt;(TargetClass: new (...args: never[]) =&gt; T, transform?: (value: unknown) =&gt; unknown[]): (value: unknown) =&gt; T</div>
+    <div class="example">createSafeConversion(TargetClass, transform?)</div>
   </div>
 </div>
 <div class="func-card" id="createSafeConversionDef" data-name="createsafeconversiondef">
@@ -115,7 +120,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Builds a <code>ConversionDef</code> around a constructor-backed safe conversion.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">createSafeConversionDef&lt;T&gt;(from: string, to: string, TargetClass: new (...args: never[]) =&gt; T, transform?: (value: unknown) =&gt; unknown[]): ConversionDef</div>
+    <div class="example">createSafeConversionDef(from, to, TargetClass, transform?)</div>
   </div>
 </div>
 <div class="func-card" id="createSymbolTypeDef" data-name="createsymboltypedef">
@@ -123,7 +128,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Builds a <code>TypeDef</code> from the symbol-only type test.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">createSymbolTypeDef(name: string): TypeDef</div>
+    <div class="example">createSymbolTypeDef(name)</div>
   </div>
 </div>
 <div class="func-card" id="createSymbolTypeTest" data-name="createsymboltypetest">
@@ -131,7 +136,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Builds a type test that checks the <code>Symbol.for('typed-function:type')</code> property.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">createSymbolTypeTest(typeName: string): (x: unknown) =&gt; boolean</div>
+    <div class="example">createSymbolTypeTest(typeName)</div>
   </div>
 </div>
 <div class="func-card" id="isArray" data-name="isarray">
@@ -139,7 +144,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is a JavaScript array.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isArray(arg: any) =&gt; arg is any[]</div>
+    <div class="example">isArray(arg)</div>
   </div>
 </div>
 <div class="func-card" id="isArrayBuffer" data-name="isarraybuffer">
@@ -147,7 +152,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is an <code>ArrayBuffer</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isArrayBuffer(x: unknown) =&gt; x is ArrayBuffer</div>
+    <div class="example">isArrayBuffer(x)</div>
   </div>
 </div>
 <div class="func-card" id="isBigInt" data-name="isbigint">
@@ -155,7 +160,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is a primitive <code>bigint</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isBigInt(x: unknown): x is bigint</div>
+    <div class="example">isBigInt(x)</div>
   </div>
 </div>
 <div class="func-card" id="isBoolean" data-name="isboolean">
@@ -163,7 +168,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is a primitive boolean.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isBoolean(x: unknown): x is boolean</div>
+    <div class="example">isBoolean(x)</div>
   </div>
 </div>
 <div class="func-card" id="isFiniteNumber" data-name="isfinitenumber">
@@ -171,7 +176,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is a finite number.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isFiniteNumber(x: unknown) =&gt; x is number</div>
+    <div class="example">isFiniteNumber(x)</div>
   </div>
 </div>
 <div class="func-card" id="isFloat32Array" data-name="isfloat32array">
@@ -179,7 +184,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is a <code>Float32Array</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isFloat32Array(x: unknown) =&gt; x is Float32Array</div>
+    <div class="example">isFloat32Array(x)</div>
   </div>
 </div>
 <div class="func-card" id="isFloat64Array" data-name="isfloat64array">
@@ -187,7 +192,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is a <code>Float64Array</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isFloat64Array(x: unknown) =&gt; x is Float64Array</div>
+    <div class="example">isFloat64Array(x)</div>
   </div>
 </div>
 <div class="func-card" id="isFunction" data-name="isfunction">
@@ -195,7 +200,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is a callable function.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isFunction(x: unknown): x is (...args: unknown[]) =&gt; unknown</div>
+    <div class="example">isFunction(x)</div>
   </div>
 </div>
 <div class="func-card" id="isInt32Array" data-name="isint32array">
@@ -203,7 +208,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is an <code>Int32Array</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isInt32Array(x: unknown) =&gt; x is Int32Array</div>
+    <div class="example">isInt32Array(x)</div>
   </div>
 </div>
 <div class="func-card" id="isInteger" data-name="isinteger">
@@ -211,7 +216,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Whether a value is an integer.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isInteger(number)</div>
+    <div class="example">isInteger(x)</div>
   </div>
 </div>
 <div class="func-card" id="isNaN" data-name="isnan">
@@ -219,7 +224,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Whether a value is <code>NaN</code> (not a number).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isNaN(number)</div>
+    <div class="example">isNaN(x)</div>
   </div>
 </div>
 <div class="func-card" id="isNonNegativeInteger" data-name="isnonnegativeinteger">
@@ -227,7 +232,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is an integer of at least zero.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isNonNegativeInteger(x: unknown) =&gt; x is number</div>
+    <div class="example">isNonNegativeInteger(x)</div>
   </div>
 </div>
 <div class="func-card" id="isNull" data-name="isnull">
@@ -235,7 +240,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is exactly <code>null</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isNull(x: unknown): x is null</div>
+    <div class="example">isNull(x)</div>
   </div>
 </div>
 <div class="func-card" id="isNullOrUndefined" data-name="isnullorundefined">
@@ -243,7 +248,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is <code>null</code> or <code>undefined</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isNullOrUndefined(x: unknown) =&gt; x is null | undefined</div>
+    <div class="example">isNullOrUndefined(x)</div>
   </div>
 </div>
 <div class="func-card" id="isNumber" data-name="isnumber">
@@ -251,7 +256,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is a primitive JavaScript number.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isNumber(x: unknown): x is number</div>
+    <div class="example">isNumber(x)</div>
   </div>
 </div>
 <div class="func-card" id="isObject" data-name="isobject">
@@ -259,7 +264,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is a plain object.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isObject(x: unknown): x is Record&lt;string, unknown&gt;</div>
+    <div class="example">isObject(x)</div>
   </div>
 </div>
 <div class="func-card" id="isPositiveInteger" data-name="ispositiveinteger">
@@ -267,7 +272,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is an integer greater than zero.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isPositiveInteger(x: unknown) =&gt; x is number</div>
+    <div class="example">isPositiveInteger(x)</div>
   </div>
 </div>
 <div class="func-card" id="isString" data-name="isstring">
@@ -275,7 +280,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is a primitive string.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isString(x: unknown): x is string</div>
+    <div class="example">isString(x)</div>
   </div>
 </div>
 <div class="func-card" id="isTypedArray" data-name="istypedarray">
@@ -283,7 +288,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is a typed-array view.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isTypedArray(x: unknown) =&gt; x is ArrayBufferView</div>
+    <div class="example">isTypedArray(x)</div>
   </div>
 </div>
 <div class="func-card" id="isUint32Array" data-name="isuint32array">
@@ -291,7 +296,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is a <code>Uint32Array</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isUint32Array(x: unknown) =&gt; x is Uint32Array</div>
+    <div class="example">isUint32Array(x)</div>
   </div>
 </div>
 <div class="func-card" id="isUndefined" data-name="isundefined">
@@ -299,7 +304,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Test whether a value is exactly <code>undefined</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isUndefined(x: unknown): x is undefined</div>
+    <div class="example">isUndefined(x)</div>
   </div>
 </div>
 <div class="func-card" id="NoMatchingSignatureError" data-name="nomatchingsignatureerror">
@@ -315,7 +320,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Parses a signature string into its type names.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">parseSignature(signature: string): string[]</div>
+    <div class="example">parseSignature(signature)</div>
   </div>
 </div>
 <div class="func-card" id="TypeConversionError" data-name="typeconversionerror">
@@ -327,8 +332,8 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   </div>
 </div>
 <div class="func-card" id="typed" data-name="typed">
-  <div class="func-name"><a href="../reference/exports/typed-function/typed.html">typed</a></div>
-  <div class="func-desc">Build an overloaded function that selects an implementation by matching the argument types to registered signatures.</div>
+  <div class="func-name"><a href="../reference/exports/core/typed-function/c-t/typed.html">typed</a></div>
+  <div class="func-desc">The default typed-function instance of the vendored package.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">typed(name, signatures)</div>
@@ -349,9 +354,18 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
 </div>
 <script>
 function filterFuncs(value) {
-  const q = value.toLowerCase();
-  document.querySelectorAll('.func-card').forEach(card => {
-    card.style.display = (!q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q)) ? '' : 'none';
+  const q = value.trim().toLowerCase();
+  const cards = Array.from(document.querySelectorAll('.func-card'));
+  const matches = card => card.dataset.name.split(' ').includes(q);
+  const exact = q && cards.some(matches);
+  cards.forEach(card => {
+    const visible = exact ? matches(card) : !q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q);
+    card.style.display = visible ? '' : 'none';
+  });
+  document.querySelectorAll('.cat-heading').forEach(heading => {
+    let next = heading.nextElementSibling;
+    while (next?.classList.contains('func-card') && next.style.display === 'none') next = next.nextElementSibling;
+    heading.hidden = !next?.classList.contains('func-card');
   });
 }
 </script>

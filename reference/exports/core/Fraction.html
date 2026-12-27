@@ -4,9 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Fraction — @danielsimonjr/mathts-core — MathTS Reference</title>
-<meta name="description" content="An exact rational number represented by an integer numerator and denominator.">
-<style>
-:root { --bg: #f2f4f8; --surface: #eff0f1; --surface-active: #d6d8da; --border: #c5c7c9;
+<style>:root { --bg: #f2f4f8; --surface: #eff0f1; --surface-active: #d6d8da; --border: #c5c7c9;
   --text: #222; --text-strong: #000; --text2: #5e5e5e; --accent: #1f70c2; --focus: #3584e4;
   --green: #108024; --purple: #572be7; --orange: #a55c0e; --pink: #be3989; --red: #cf222e;
   --code-bg: #eff0f1; color-scheme: light; }
@@ -27,44 +25,178 @@ code { background: var(--code-bg); padding: 0.2em 0.4em; border-radius: 0.8em; f
 .search-box:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
 header { border-bottom: 1px solid var(--border); }
 footer { margin-top: 3rem; padding: 1rem 0; border-top: 1px solid var(--border); color: var(--text2); font-size: 0.85rem; text-align: center; }
-.container { max-width: 960px; margin: 0 auto; padding: 2rem 16px; }
-header { padding-bottom: 1rem; margin-bottom: 2rem; }
-.breadcrumb { font-size: 0.85rem; color: var(--text2); margin-bottom: 0.5rem; }
-.breadcrumb a { color: var(--accent); }
-h1 { font-size: 1.75rem; font-weight: 600; margin-bottom: 1rem; }
-h2 { font-size: 1.25rem; margin: 1.5rem 0 0.5rem; }
-h3 { font-size: 1.05rem; margin: 1.25rem 0 0.5rem; }
-p { margin: 0.5rem 0; }
-ul, ol { margin: 0.5rem 0 0.5rem 1.5rem; }
-li { margin: 0.25rem 0; }
-pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 0.75rem 1rem; overflow-x: auto; margin: 0.75rem 0; }
-pre code { background: none; padding: 0; }
-table { border-collapse: collapse; margin: 0.75rem 0; width: 100%; }
-th, td { border: 1px solid var(--border); padding: 0.4rem 0.6rem; text-align: left; }
-th { background: var(--surface); }
-.container { overflow-wrap: anywhere; }
-</style>
+:root { --paper: #fff; --ink: #202939; --muted: #57657a; --rule: #d8dfe7;
+  --accent: #135e9c; --symbol: #ad4314; --highlight: #f4f7fb; --code-bg: #eff3f8; }
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #1b2029; --ink: #e6ebf4; --muted: #b5c0d2; --rule: #404d61;
+    --accent: #86caff; --symbol: #ffad7d; --highlight: #222b37; --code-bg: #2a3545; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--paper); color: var(--ink); }
+main { max-width: 1090px; margin: auto; padding: 0 32px 4rem; overflow-wrap: anywhere; }
+:target { scroll-margin-top: 1rem; }
+a { text-underline-offset: .17em; }
+a:focus-visible, summary:focus-visible, button:focus-visible { outline-offset: 3px; }
+.breadcrumb { padding: 1rem 0; border-bottom: 1px solid var(--rule); color: var(--muted); font-size: .875rem; }
+.breadcrumb a { margin: 0 .35rem; }
+.breadcrumb a:first-child { font-weight: 650; margin-left: 0; }
+.symbol-layout { display: grid; grid-template-columns: minmax(0,1fr) 196px; column-gap: clamp(2rem,6vw,5rem); align-items: start; }
+.symbol-nav { grid-column: 2; grid-row: 1; position: sticky; top: 1rem; margin-top: 2.5rem; border-left: 1px solid var(--rule); padding: 0 0 0 1.25rem; max-height: calc(100vh - 2rem); overflow: auto; font-size: .875rem; }
+.symbol-nav strong { display: block; margin-bottom: .5rem; font-size: .75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .09em; }
+.symbol-nav a { display: block; padding: .23rem 0; }
+.symbol-nav .sub { padding-left: .85rem; font-size: .8125rem; color: var(--muted); }
+article { grid-column: 1; grid-row: 1; min-width: 0; }
+h1 { font-size: clamp(2.1rem,5vw,2.9rem); font-weight: 600; color: var(--symbol); letter-spacing: -.04em; margin: 1.75rem 0 1rem; }
+h2 { font-size: 1.375rem; letter-spacing: -.02em; font-weight: 600; margin-bottom: .85rem; }
+h3 { font-size: 1.06rem; font-weight: 600; margin: 1.5rem 0 .75rem; }
+h2 + h3 { margin-top: 1rem; }
+p { margin: .6rem 0; }
+ul, ol { padding-left: 1.25rem; }
+li { padding-left: .25rem; margin: .45rem 0; }
+li::marker { color: var(--symbol); }
+section { margin-top: 1.6rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+code { padding: .1em .3em; border-radius: .25em; }
+a code { color: inherit; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .9rem; line-height: 1.65; padding: .75rem 1rem; margin: .6rem 0; background: var(--highlight); }
+pre code { background: none; padding: 0; font-size: inherit; }
+.usage { border-left: 3px solid var(--symbol); padding: .25rem 0 .25rem 1.1rem; margin: 1.15rem 0; }
+.usage code.call { padding: 0; background: none; font-size: 1.2rem; font-weight: 600; color: var(--text-strong); }
+.usage p { margin: .15rem 0 0; font-size: 1.075rem; }
+details { margin-top: 1rem; }
+summary { cursor: pointer; color: var(--accent); font-weight: 550; }
+summary:hover { text-decoration: underline; }
+summary h2 { display: inline; color: inherit; }
+details[open] > summary { margin-bottom: .675rem; }
+table { border-collapse: collapse; margin: 1rem 0; width: 100%; }
+th, td { border: 1px solid var(--rule); padding: .45rem .65rem; text-align: left; }
+th { background: var(--highlight); }
+.example { margin: .85rem 0; border: 1px solid var(--rule); border-radius: .375rem; }
+.cell { display: grid; grid-template-columns: 5.75rem minmax(0,1fr); align-items: baseline; padding: .65rem .85rem; }
+.cell pre { margin: 0; padding: 0; background: none; }
+.cell .prompt { color: var(--muted); font: .8rem/1.6 Menlo,Consolas,monospace; }
+.input { background: var(--highlight); border-radius: .375rem; }
+.input .prompt { color: var(--accent); }
+.output { border-top: 1px solid var(--rule); }
+.output .prompt { color: var(--symbol); }
+.related { display: flex; flex-wrap: wrap; list-style: none; padding: 0; gap: .35rem 1rem; }
+.related li { padding: 0; margin: 0; }
+.related a { display: inline-block; padding: .15rem 0; }
+.related a code { background: none; padding: 0; }
+.metadata { font-size: .9rem; }
+.metadata strong { font-weight: 600; color: var(--muted); }
+@media (max-width: 800px) {
+  main { padding: 0 1.1rem 3rem; }
+  .symbol-layout { display: flex; flex-direction: column; }
+  .symbol-nav { display: flex; flex-wrap: wrap; gap: 0 1rem; position: static; margin: .5rem 0 0; border: none; padding: 0; max-height: none; }
+  .symbol-nav strong, .symbol-nav .sub { display: none; }
+  article { width: 100%; }
+  h1 { margin-top: 1.1rem; }
+}
+@media (max-width: 520px) {
+  .cell { grid-template-columns: minmax(0,1fr); gap: .25rem; padding: .55rem .65rem; }
+  .cell .prompt { font-size: .75rem; }
+  pre { font-size: .84rem; }
+}
+@media print {
+  .symbol-nav { display: none; }
+  .symbol-layout { display: block; }
+  .example { break-inside: avoid; }
+}</style>
 </head>
 <body>
-<main class="container">
-<nav class="breadcrumb"><a href="../../../index.html">MathTS Reference</a> &rsaquo; <a href="../../../functions/core.html#Fraction">@danielsimonjr/mathts-core</a> &rsaquo; class</nav>
+<main>
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../../index.html">MathTS Reference</a> &rsaquo; <a href="../../../functions/core.html#Fraction">@danielsimonjr/mathts-core</a> &rsaquo; class</nav>
+<div class="symbol-layout">
+<nav class="symbol-nav" aria-label="On this page"><strong>On this page</strong><a href="#import">Import</a>
+<a href="#usage">Usage</a>
+<a href="#examples">Examples</a>
+<a href="#members">Public members</a>
+<a href="#reexport">Other imports</a>
+<a href="#reference">Reference</a></nav>
+<article>
 <h1>Fraction</h1>
-<p>An exact rational number represented by an integer numerator and denominator.</p>
-<h2 id="import">Import</h2>
-<pre><code>import { Fraction } from '@danielsimonjr/mathts-core';</code></pre>
-<h2 id="usage">Usage</h2>
-<pre><code>new Fraction(numerator: bigint | number | string | Fraction | BigNumberLike, denominator?: bigint | number | string | Fraction | BigNumberLike)</code></pre>
-
-
-
-<h2 id="reference">Reference</h2>
-<ul>
-<li><a href="../../../API.html">Public API index</a></li>
+<div class="usage"><code class="call">new Fraction(numerator: bigint | number | string | Fraction | BigNumberLike, denominator?: bigint | number | string | Fraction | BigNumberLike)</code><p>An exact rational number represented by an integer numerator and denominator.</p></div>
+<section><h2 id="import">Import</h2><pre><code>import { Fraction } from '@danielsimonjr/mathts-core';</code></pre></section>
+<section><h2 id="usage">Usage</h2><pre><code>new Fraction(numerator: bigint | number | string | Fraction | BigNumberLike, denominator?: bigint | number | string | Fraction | BigNumberLike)</code></pre></section>
+<section><h2 id="examples">Examples</h2><p>Add two rational numbers and keep the reduced fraction.</p><div class="example"><div class="cell input"><span class="prompt">In[1]:=</span><pre><code>const total = new Fraction(1, 3).add(new Fraction(1, 6));
+console.log(total.toFraction());</code></pre></div><div class="cell output"><span class="prompt">Out[1]=</span><pre><code>1/2</code></pre></div></div></section>
+<section><details><summary><h2 id="members">Public members</h2></summary><ul><li><code>readonly type = &quot;Fraction&quot;</code></li>
+<li><code>readonly numerator: bigint</code></li>
+<li><code>readonly denominator: bigint</code></li>
+<li><code>static fromNumber(n: number, maxDenominator?: bigint): Fraction</code><p>Create a Fraction from a number (with optional precision)</p></li>
+<li><code>static fromDecimalString(str: string): Fraction</code><p>Create a Fraction from a decimal string</p></li>
+<li><code>static parse(str: string): Fraction</code><p>Parse a fraction from a string Supports formats: &quot;3/4&quot;, &quot;-3/4&quot;, &quot;3&quot;, &quot;3.14&quot;, &quot;0.(3)&quot;</p></li>
+<li><code>static fromJSON(json: { n: string; d: string; } | { numerator: string; denominator: string; }): Fraction</code><p>Create a Fraction from a JSON object</p></li>
+<li><code>static compare(a: Fraction, b: Fraction): number</code><p>Compare two fractions</p></li>
+<li><code>valueOf(): number</code></li>
+<li><code>toString(): string</code></li>
+<li><code>toJSON(): JsonTagged&lt;'Fraction', { n: number | string; d: number | string; }&gt;</code></li>
+<li><code>toNumber(): number</code><p>Convert to number</p></li>
+<li><code>toDecimal(precision?: number): string</code><p>Convert to decimal string with specified precision</p></li>
+<li><code>toFraction(showMixed?: boolean): string</code><p>Format the exact ratio, optionally as a mixed number.</p></li>
+<li><code>toContinued(): bigint[]</code><p>Continued-fraction coefficients of the absolute value, as in fraction.js. The sign is lost: use toContinuedFraction for an expansion that gives the fraction back.</p></li>
+<li><code>toLatex(showMixed?: boolean): string</code><p>Convert to LaTeX string</p></li>
+<li><code>toMixed(): { whole: bigint; numerator: bigint; denominator: bigint; }</code><p>Convert to mixed number representation</p></li>
+<li><code>add(other: Scalar): Fraction</code><p>Addition: a/b + c/d = (ad + bc) / bd</p></li>
+<li><code>subtract(other: Scalar): Fraction</code><p>Subtraction: a/b - c/d = (ad - bc) / bd</p></li>
+<li><code>multiply(other: Scalar): Fraction</code><p>Multiplication: a/b * c/d = ac / bd.</p></li>
+<li><code>divide(other: Scalar): Fraction</code><p>Division: a/b ÷ c/d = ad / bc</p></li>
+<li><code>mul(other: Scalar): Fraction</code></li>
+<li><code>sub(other: Scalar): Fraction</code></li>
+<li><code>div(other: Scalar): Fraction</code></li>
+<li><code>negate(): Fraction</code><p>Negation: -(a/b) = -a/b</p></li>
+<li><code>neg(): Fraction</code></li>
+<li><code>abs(): Fraction</code><p>Absolute value: |a/b|</p></li>
+<li><code>inverse(): Fraction</code><p>Reciprocal: b/a</p></li>
+<li><code>pow(n: number | bigint): Fraction</code><p>Power.</p></li>
+<li><code>pow(n: Fraction | string): Fraction | null</code></li>
+<li><code>mod(other: Fraction): Fraction</code><p>Modulo operation</p></li>
+<li><code>equals(other: Fraction): boolean</code><p>Check equality</p></li>
+<li><code>lessThan(other: Fraction): boolean</code><p>Check if less than</p></li>
+<li><code>lessThanOrEqual(other: Fraction): boolean</code><p>Check if less than or equal</p></li>
+<li><code>greaterThan(other: Fraction): boolean</code><p>Check if greater than</p></li>
+<li><code>greaterThanOrEqual(other: Fraction): boolean</code><p>Check if greater than or equal</p></li>
+<li><code>compareTo(other: Fraction): number</code><p>Compare with another fraction</p></li>
+<li><code>compare(other: Fraction): number</code></li>
+<li><code>simplify(eps?: FractionOperand): Fraction</code></li>
+<li><code>isZero(): boolean</code><p>Check if this is zero</p></li>
+<li><code>isPositive(): boolean</code><p>Check if this is positive</p></li>
+<li><code>isNegative(): boolean</code><p>Check if this is negative</p></li>
+<li><code>isInteger(): boolean</code><p>Check if this is an integer</p></li>
+<li><code>isUnit(): boolean</code><p>Check if this is a unit fraction (1/n)</p></li>
+<li><code>floor(places?: number | bigint): Fraction</code></li>
+<li><code>ceil(places?: number | bigint): Fraction</code></li>
+<li><code>round(places?: number): Fraction</code></li>
+<li><code>trunc(): Fraction</code><p>Truncate (round toward zero)</p></li>
+<li><code>sign(): number</code><p>Get the sign: -1, 0, or 1</p></li>
+<li><code>clone(): Fraction</code><p>Clone this fraction</p></li>
+<li><code>gcd(other: FractionOperand): Fraction</code></li>
+<li><code>lcm(other: FractionOperand): Fraction</code></li>
+<li><code>toContinuedFraction(): bigint[]</code></li>
+<li><code>static fromContinuedFraction(cf: bigint[]): Fraction</code><p>Create fraction from continued fraction</p></li>
+<li><code>divisible(other: FractionOperand): boolean</code><p>True when <code>this / other</code> is an integer (mathjs / fraction.js <code>divisible</code>). The signs do not matter; zero is divisible by every non-zero value, and nothing is divisible by zero.</p></li>
+<li><code>roundTo(multiple: FractionOperand): Fraction</code></li>
+<li><code>log(base: FractionOperand): Fraction | null</code><p>The logarithm of this value to <code>base</code> as an exact Fraction, when it is rational (mathjs / fraction.js <code>log</code>): <code>(27/8).log(9/4)</code> is <code>3/2</code>, <code>(1).log(b)</code> is <code>0</code>.</p></li>
+<li><code>mediant(other: Fraction): Fraction</code><p>Mediant of two fractions: (a+c)/(b+d) Used in Stern-Brocot tree and Farey sequences</p></li></ul></details></section>
+<section><h2 id="reexport">Other imports</h2><pre><code>import { Fraction } from '@danielsimonjr/mathts-numbers';</code></pre></section>
+<section><h2 id="reference">Reference</h2><ul><li><a href="../../../API.html">Public API index</a></li>
 <li><a href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/core.md">@danielsimonjr/mathts-core package guide</a></li>
 <li>Source <a href="https://github.com/danielsimonjr/mathts/blob/main/core/src/types/fraction/fraction.ts"><code>core/src/types/fraction/fraction.ts</code></a></li>
-
-<li><a href="https://github.com/danielsimonjr/mathts/blob/main/docs/reference/exports/core/core-f-k/Fraction.md">Page source (Markdown)</a></li>
-</ul>
+<li><a href="https://github.com/danielsimonjr/mathts/blob/main/docs/reference/exports/core/core-f-l/Fraction.md">Page source (Markdown)</a></li></ul></section>
+</article>
+</div>
 </main>
+<script>
+// A deep link to a collapsed signature or section should show its contents.
+function revealSection() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (!target) return;
+  for (let group = target.closest('details'); group; group = group.parentElement.closest('details')) {
+    group.open = true;
+  }
+}
+window.addEventListener('hashchange', revealSection);
+revealSection();
+</script>
 </body>
 </html>
