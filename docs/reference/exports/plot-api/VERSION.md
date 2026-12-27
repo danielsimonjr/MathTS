@@ -10,10 +10,10 @@ The version string of the installed MathTS plot package.
 import { VERSION } from '@danielsimonjr/mathts-plot';
 ```
 
-## Value
+## Usage
 
-```text
-VERSION  // "0.6.0"
+```ts
+console.log(VERSION);
 ```
 
 ## Reference

@@ -2,7 +2,7 @@
 
 <!-- BEGIN GENERATED (tools/function-pages/generate-function-pages.mjs) -->
 
-**Package:** [`@danielsimonjr/mathts-fusion`](https://github.com/danielsimonjr/MathTS/blob/main/fusion/README.md)
+**Package:** [`@danielsimonjr/mathts-fusion`](https://www.npmjs.com/package/@danielsimonjr/mathts-fusion)
 
 **Source:** [`fusion/src/models.ts`](https://github.com/danielsimonjr/MathTS/blob/main/fusion/src/models.ts)
 

@@ -181,7 +181,10 @@ export function* exportSources(data) {
       '## Import',
       '```ts\n' + statement + '\n```',
     ];
-    if (lines.length) {
+    // The committed examples should report the reader's installed package version.
+    if (name === 'VERSION' || name === 'compatVersion') {
+      parts.push('## Usage', '```ts\nconsole.log(' + name + ');\n```');
+    } else if (lines.length) {
       parts.push(
         detail.value !== undefined ? '## Value' : '## Usage',
         '```text\n' + lines.join('\n') + '\n```'

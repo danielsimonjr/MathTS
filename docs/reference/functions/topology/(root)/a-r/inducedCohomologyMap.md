@@ -2,7 +2,7 @@
 
 <!-- BEGIN GENERATED (tools/function-pages/generate-function-pages.mjs) -->
 
-**Package:** [`@danielsimonjr/mathts-topology`](https://github.com/danielsimonjr/MathTS/blob/main/topology/README.md)
+**Package:** [`@danielsimonjr/mathts-topology`](https://www.npmjs.com/package/@danielsimonjr/mathts-topology)
 
 **Source:** [`topology/src/induced.ts`](https://github.com/danielsimonjr/MathTS/blob/main/topology/src/induced.ts)
 

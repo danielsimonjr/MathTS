@@ -2,7 +2,7 @@
 
 <!-- BEGIN GENERATED (tools/function-pages/generate-function-pages.mjs) -->
 
-**Package:** [`@danielsimonjr/mathts-lie`](https://github.com/danielsimonjr/MathTS/blob/main/lie/README.md)
+**Package:** [`@danielsimonjr/mathts-lie`](https://www.npmjs.com/package/@danielsimonjr/mathts-lie)
 
 **Source:** [`lie/src/representations.ts`](https://github.com/danielsimonjr/MathTS/blob/main/lie/src/representations.ts)
 

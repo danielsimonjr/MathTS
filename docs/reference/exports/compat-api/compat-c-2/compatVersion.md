@@ -10,10 +10,10 @@ Installed version of the MathTS compatibility package. Use version to inspect th
 import { compatVersion } from '@danielsimonjr/mathts-compat';
 ```
 
-## Value
+## Usage
 
-```text
-compatVersion  // "0.8.3"
+```ts
+console.log(compatVersion);
 ```
 
 ## Reference
