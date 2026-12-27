@@ -77,7 +77,12 @@
         }
       ]
     },
-    { "name": "OutlineFixture.termOnly", "statement": "1 = 1", "steps": [] },
+    {
+      "name": "OutlineFixture.termOnly",
+      "statement": "1 = 1",
+      "steps": [],
+      "term": "rfl"
+    },
     {
       "name": "OutlineFixture.named",
       "statement": "∀ (x y : Nat), x = y → x = y",
@@ -139,6 +144,35 @@
           "tactic": "calc\n    x = y := by exact h\n    _ = z := by exact k"
         }
       ]
+    },
+    {
+      "name": "OutlineFixture.mixed",
+      "statement": "∀ (x y z : Nat), x = y → y = z → x = z",
+      "steps": [
+        {
+          "after": "no goals",
+          "before": "x y z : Nat\nh : x = y\nk : y = z\n⊢ x = z",
+          "children": [
+            {
+              "after": "no goals",
+              "before": "x y z : Nat\nh : x = y\nk : y = z\n⊢ y = z",
+              "children": [],
+              "kind": "Lean.Parser.Tactic.exact",
+              "line": 33,
+              "tactic": "exact k"
+            }
+          ],
+          "kind": "Lean.calcTactic",
+          "line": 31,
+          "tactic": "calc\n    x = y := h\n    _ = z := by exact k"
+        }
+      ]
+    },
+    {
+      "name": "OutlineFixture.swap",
+      "statement": "∀ (p q : Prop), p ∧ q → q ∧ p",
+      "steps": [],
+      "term": "fun p q h => ⟨h.right, h.left⟩"
     }
   ]
 }

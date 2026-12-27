@@ -69,10 +69,33 @@ for (const decl of declarations) {
 }
 ```
 
-The renderer provides statement-level Markdown, LaTeX and MathML. It
-does not reconstruct a proof outline. See the separate [quantum topology
+The statement renderer provides Markdown, LaTeX and MathML. See the separate [quantum topology
 catalogue](tools/quantum/README.md) for proposed comparisons and source
 licences. This catalogue is independent of the fixture checks.
+
+## Display a Lean proof
+
+Use `renderLeanProof` with saved proof events to show the theorem, tactics,
+local hypotheses and goals, or a directly written proof term. Run this example
+from the repository root after building the workspace.
+
+```ts
+import { readFileSync } from 'node:fs';
+import { renderLeanProof } from '@danielsimonjr/mathts-lean';
+
+const json = readFileSync('lean/tools/Outline/events.json', 'utf8');
+const name = 'OutlineFixture.byCases';
+const mathML = renderLeanProof(json, name, 'mathml');
+const latex = renderLeanProof(json, name, 'latex');
+console.log(mathML.stepCount, latex.stepCount); // 3 3
+```
+
+Use `.content` for the rendered document or fragment. Rendering saved data
+never runs Lean and never certifies a proof. To collect events from a reviewed
+Lean file, see the [proof rendering guide](../docs/api/lean.md#render-a-proof)
+and [command-line examples](tools/Outline/README.md).
+
+## Translate definitions
 
 `translateLeanDefinitions(json, { repository, commit, license })` returns
 TypeScript source and a map of exported names. Review the source before

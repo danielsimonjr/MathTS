@@ -30,7 +30,7 @@ function runIsolated(
   outline = false
 ) {
   if (
-    !module ||
+    typeof module !== 'string' ||
     !/^[A-Za-z][A-Za-z_0-9]*$/.test(module) ||
     !decl ||
     !namesValid(decl) ||
@@ -124,14 +124,17 @@ function runIsolated(
 }
 
 /**
- * Repository-only outline experiment. Re-elaboration runs source code inside the same sandbox.
+ * Re-elaboration runs source code inside the same sandbox as the declaration extractor.
  * The returned text is untrusted and must be checked by the outline reader.
  */
 export function isolatedOutline({ module, decl, source, allowExternalCode }) {
   if (allowExternalCode !== true || typeof source !== 'string' || !source)
     throw new TypeError('An explicit source directory and consent are required');
-  if (typeof decl !== 'string' || decl.split(',').length > 8)
-    throw new RangeError('Expected at most eight theorems');
+  if (typeof decl !== 'string' || decl.length > 8192)
+    throw new TypeError('Expected a bounded list of theorems');
+  const names = decl.split(',');
+  if (names.length > 8) throw new RangeError('Expected at most eight theorems');
+  if (new Set(names).size !== names.length) throw new TypeError('Duplicate theorem names');
   return runIsolated({ module, decl, source }, process.env.LEAN_SYSROOT, false, true);
 }
 

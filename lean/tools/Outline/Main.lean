@@ -24,7 +24,7 @@ private def outline (tree : InfoTree) (target : Name) (count : IO.Ref Nat) : IO 
 
 private def inspectTheorem (state : Command.State) (target : Name) (count : IO.Ref Nat) : IO Json := do
   let env := state.env
-  let some (.thmInfo _) := env.find? target | throw (IO.userError "expected a theorem")
+  let some (.thmInfo thm) := env.find? target | throw (IO.userError "expected a theorem")
   if (env.getModuleIdxFor? target).isSome then throw (IO.userError "expected a local theorem")
   let audit : MetaM String := do
     for ax in ← collectAxioms target do
@@ -35,8 +35,15 @@ private def inspectTheorem (state : Command.State) (target : Name) (count : IO.R
   let mut steps := #[]
   for tree in state.infoState.trees do
     steps := steps ++ (← outline tree target count).toArray
-  return Json.mkObj [("name",toJson target.toString),("statement", toJson statement),
+  let row := [("name",toJson target.toString),("statement", toJson statement),
     ("steps",Json.arr steps)]
+  if !steps.isEmpty then return Json.mkObj row
+  -- Term proofs have no tactic events. Show Lean's elaborated expression
+  -- without attributing invented tactic steps or source locations to it.
+  let pretty : MetaM String := withOptions (fun o => o.setBool `pp.proofs true) do
+    return (← Meta.ppExpr thm.value).pretty
+  let (term, _, _) ← pretty.toIO {fileName := "Outline", fileMap := default} {env}
+  return Json.mkObj (("term", toJson term) :: row)
 
 unsafe def main (args : List String) : IO Unit := do
   let [modName, decl] := args | throw (IO.userError "expected module and declaration")

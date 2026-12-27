@@ -1,6 +1,6 @@
 # Lean function reference
 
-**`extractLean` compiles and runs outside code.** Review the input and use
+**`extractLean` and `extractLeanProofs` run outside code.** Review the input and use
 an isolated machine before granting consent. Reading a saved extraction and
 generating theorem source require neither Lean nor permission to execute code.
 
@@ -69,6 +69,38 @@ proof is replayed.
   directory, a module basename without `.lean` and the full declaration name.
   The promise resolves to validated extraction data. Serialize it with
   `JSON.stringify` for `readLean`.
+
+## Proof rendering
+
+These experimental functions run without Lean in the package root.
+
+- `renderLeanProof(json, name, format, { depth }?)` accepts proof event JSON
+  or a schema-v1 extraction, the full theorem name and `'mathml'` or `'latex'`.
+  It returns `name`, `format`, `content`, `status`, `stepCount`, `collapsed`
+  and `outlineReason`. Only visible tactics count as steps. An elaborated term
+  can be present when the reason says no tactics were recorded. Missing names,
+  definitions, malformed documents and unapproved axioms are rejected.
+- `parseLeanProofs(json, { depth, decl }?)` validates a Lean 4.37.1 event file.
+  An optional comma-separated `decl` requires the same names in the same order.
+  Each record has a name, statement, optional term, status, format, outline
+  and reason for any absent outline. Source strings are untrusted.
+
+Both calls accept a display depth of 1 to 12, default 4. The reader checks
+all events, including hidden branches. A document can contain up to 2 MiB,
+eight theorem records and 256 events nested up to 32 levels. A rendered table
+is limited to 4,096 rows and a budget of 4,194,304 UTF-16 units for its rows.
+
+The renderer typesets standard operators and binders from Lean's printed
+goals. It retains unfamiliar syntax as text and keeps ambiguous arithmetic
+such as division in infix form. The declaration-only path uses the typed
+statement renderer and its arithmetic notes. A printed `no goals` describes an
+elaboration event. The status of source events remains `unchecked`.
+
+The Node subpath exports `extractLeanProofs({ source, module, decl, allowExternalCode: true })`.
+It runs a reviewed standalone module in the [isolated extractor](../../lean/tools/Extract/README.md)
+and resolves to a validated JSON **string** with all event depths. Pass this
+string directly to either function above. The [guide](../api/lean.md#render-a-proof)
+shows both live extraction and offline rendering.
 
 ## Package checks
 

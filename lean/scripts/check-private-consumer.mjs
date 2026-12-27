@@ -34,6 +34,7 @@ test('private Lean 0.1.x consumers can import the root and Node entry', (t) => {
   assert.match(manifest.version, /^0\.1\./);
   for (const file of [
     'tools/Extract/Main.lean',
+    'tools/Outline/Main.lean',
     'lake/lake-manifest.json',
     'lake/lean-toolchain',
   ]) {
@@ -47,7 +48,7 @@ test('private Lean 0.1.x consumers can import the root and Node entry', (t) => {
   // Check the browser root independently, without ambient Node declarations.
   writeFileSync(
     join(dir, 'browser.mts'),
-    "import { leanCertificate, readLean } from '@danielsimonjr/mathts-lean';\n"
+    "import { leanCertificate, readLean, renderLeanProof } from '@danielsimonjr/mathts-lean';\n"
   );
   writeFileSync(
     join(dir, 'browser.json'),
@@ -70,6 +71,7 @@ test('private Lean 0.1.x consumers can import the root and Node entry', (t) => {
   });
   copyFileSync(join(root, 'scripts/consumer.mts'), join(dir, 'consumer.mts'));
   copyFileSync(join(root, 'tests/fixtures/lean-translation.json'), join(dir, 'extract.json'));
+  copyFileSync(join(root, 'tools/Outline/events.json'), join(dir, 'events.json'));
   execFileSync(
     process.execPath,
     [

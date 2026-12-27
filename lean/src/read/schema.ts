@@ -113,6 +113,11 @@ export function parseLeanExtraction(
   json: string,
   options: { inspect?: boolean } = {}
 ): LeanExtraction {
+  return validateExtraction(decodeLeanJSON(json), options);
+}
+
+/** Apply the common input limit before parsing either kind of saved Lean document. */
+export function decodeLeanJSON(json: string): unknown {
   const limit = 2 * 1024 * 1024;
   if (
     typeof json !== 'string' ||
@@ -120,7 +125,14 @@ export function parseLeanExtraction(
     new TextEncoder().encode(json).length > limit
   )
     throw new RangeError('Lean extraction exceeds 2 MiB');
-  const input: unknown = JSON.parse(json);
+  return JSON.parse(json);
+}
+
+/** Check a freshly decoded declaration document, including the axiom policy. */
+export function validateExtraction(
+  input: unknown,
+  options: { inspect?: boolean } = {}
+): LeanExtraction {
   record(input);
   shape(input, 'schemaVersion leanVersion declarations');
   requireValue(input.schemaVersion === 1, 'unsupported schemaVersion');
