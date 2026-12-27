@@ -1,5 +1,12 @@
 # @danielsimonjr/mathts-compat
 
+## 0.8.5
+
+### Patch Changes
+
+- Updated dependencies [f1895d0]
+  - @danielsimonjr/mathts-functions@0.94.0
+
 ## 0.8.4
 
 ### Patch Changes

@@ -1,5 +1,15 @@
 # @danielsimonjr/mathts-workbook
 
+## 0.7.1
+
+### Patch Changes
+
+- Updated dependencies [f1895d0]
+- Updated dependencies [f118aa3]
+  - @danielsimonjr/mathts-functions@0.94.0
+  - @danielsimonjr/mathts-lean@0.1.2
+  - @danielsimonjr/mathts-plot@0.6.2
+
 ## 0.7.0
 
 ### Minor Changes

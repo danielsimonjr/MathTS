@@ -28,8 +28,8 @@
       "name": "@danielsimonjr/mathts-algebra",
       "version": "0.2.0",
       "dependencies": {
-        "@danielsimonjr/mathts-core": "^0.33.0",
-        "@danielsimonjr/mathts-matrix": "^0.16.0",
+        "@danielsimonjr/mathts-core": "^0.33.2",
+        "@danielsimonjr/mathts-matrix": "^0.16.2",
       },
       "devDependencies": {
         "@types/node": "^26.4.0",
@@ -92,9 +92,9 @@
     },
     "cas": {
       "name": "@danielsimonjr/mathts-cas",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "dependencies": {
-        "@danielsimonjr/mathts-functions": "^0.93.0",
+        "@danielsimonjr/mathts-functions": "^0.94.0",
       },
       "devDependencies": {
         "@types/node": "^26.4.0",
@@ -105,16 +105,16 @@
     },
     "compat": {
       "name": "@danielsimonjr/mathts-compat",
-      "version": "0.8.4",
+      "version": "0.8.5",
       "dependencies": {
-        "@danielsimonjr/mathts-core": "^0.33.0",
-        "@danielsimonjr/mathts-expression": "^0.16.0",
-        "@danielsimonjr/mathts-functions": "^0.92.0",
+        "@danielsimonjr/mathts-core": "^0.33.2",
+        "@danielsimonjr/mathts-expression": "^0.16.1",
+        "@danielsimonjr/mathts-functions": "^0.94.0",
         "@danielsimonjr/mathts-geometry": "^0.3.0",
-        "@danielsimonjr/mathts-matrix": "^0.16.0",
-        "@danielsimonjr/mathts-numbers": "^0.4.0",
-        "@danielsimonjr/mathts-parallel": "^0.14.0",
-        "@danielsimonjr/mathts-statistics": "^0.8.0",
+        "@danielsimonjr/mathts-matrix": "^0.16.2",
+        "@danielsimonjr/mathts-numbers": "^0.4.1",
+        "@danielsimonjr/mathts-parallel": "^0.14.2",
+        "@danielsimonjr/mathts-statistics": "^0.9.0",
       },
       "devDependencies": {
         "@types/node": "^26.4.0",
@@ -131,7 +131,7 @@
       "name": "@danielsimonjr/mathts-core",
       "version": "0.33.2",
       "dependencies": {
-        "@danielsimonjr/mathts-typed-function": "^0.3.1",
+        "@danielsimonjr/mathts-typed-function": "^0.3.2",
       },
       "devDependencies": {
         "tsdown": "^0.23.0",
@@ -167,20 +167,20 @@
     },
     "functions": {
       "name": "@danielsimonjr/mathts-functions",
-      "version": "0.93.0",
+      "version": "0.94.0",
       "dependencies": {
         "@danielsimonjr/mathts-arithmetic": "^0.4.0",
-        "@danielsimonjr/mathts-core": "^0.33.1",
+        "@danielsimonjr/mathts-core": "^0.33.2",
         "@danielsimonjr/mathts-expression": "^0.16.1",
         "@danielsimonjr/mathts-geometry": "^0.3.0",
-        "@danielsimonjr/mathts-gpu": "^0.5.1",
-        "@danielsimonjr/mathts-image": "^0.1.0",
-        "@danielsimonjr/mathts-matrix": "^0.16.1",
-        "@danielsimonjr/mathts-parallel": "^0.14.1",
-        "@danielsimonjr/mathts-signal": "^0.3.0",
-        "@danielsimonjr/mathts-statistics": "^0.8.1",
+        "@danielsimonjr/mathts-gpu": "^0.5.2",
+        "@danielsimonjr/mathts-image": "^0.2.0",
+        "@danielsimonjr/mathts-matrix": "^0.16.2",
+        "@danielsimonjr/mathts-parallel": "^0.14.2",
+        "@danielsimonjr/mathts-signal": "^0.3.1",
+        "@danielsimonjr/mathts-statistics": "^0.9.0",
         "@danielsimonjr/mathts-trigonometry": "^0.3.1",
-        "@danielsimonjr/mathts-units": "^0.10.0",
+        "@danielsimonjr/mathts-units": "^0.10.1",
       },
       "devDependencies": {
         "@types/node": "^26.4.0",
@@ -195,7 +195,7 @@
       "name": "@danielsimonjr/mathts-fusion",
       "version": "0.2.0",
       "dependencies": {
-        "@danielsimonjr/mathts-algebra": "^0.1.0",
+        "@danielsimonjr/mathts-algebra": "^0.2.0",
       },
       "devDependencies": {
         "@types/node": "^26.4.0",
@@ -235,10 +235,10 @@
       "name": "@danielsimonjr/mathts-image",
       "version": "0.2.0",
       "dependencies": {
-        "@danielsimonjr/mathts-core": "^0.33.1",
+        "@danielsimonjr/mathts-core": "^0.33.2",
         "@danielsimonjr/mathts-geometry": "^0.3.0",
-        "@danielsimonjr/mathts-matrix": "^0.16.1",
-        "@danielsimonjr/mathts-signal": "^0.3.0",
+        "@danielsimonjr/mathts-matrix": "^0.16.2",
+        "@danielsimonjr/mathts-signal": "^0.3.1",
       },
       "devDependencies": {
         "@types/node": "^26.4.0",
@@ -251,8 +251,8 @@
       "name": "@danielsimonjr/mathts-knots",
       "version": "0.2.0",
       "dependencies": {
-        "@danielsimonjr/mathts-algebra": "^0.1.0",
-        "@danielsimonjr/mathts-topology": "^0.1.0",
+        "@danielsimonjr/mathts-algebra": "^0.2.0",
+        "@danielsimonjr/mathts-topology": "^0.2.0",
       },
       "devDependencies": {
         "@types/node": "^26.4.0",
@@ -263,11 +263,11 @@
     },
     "lean": {
       "name": "@danielsimonjr/mathts-lean",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "dependencies": {
         "@danielsimonjr/mathts-core": "^0.33.2",
         "@danielsimonjr/mathts-expression": "^0.16.1",
-        "@danielsimonjr/mathts-functions": "^0.93.0",
+        "@danielsimonjr/mathts-functions": "^0.94.0",
       },
       "devDependencies": {
         "@types/node": "^26.4.0",
@@ -281,8 +281,8 @@
       "name": "@danielsimonjr/mathts-lie",
       "version": "0.2.0",
       "dependencies": {
-        "@danielsimonjr/mathts-algebra": "^0.1.0",
-        "@danielsimonjr/mathts-core": "^0.33.1",
+        "@danielsimonjr/mathts-algebra": "^0.2.0",
+        "@danielsimonjr/mathts-core": "^0.33.2",
       },
       "devDependencies": {
         "@types/node": "^26.4.0",
@@ -309,9 +309,9 @@
       "name": "@danielsimonjr/mathts-matrix",
       "version": "0.16.2",
       "dependencies": {
-        "@danielsimonjr/mathts-core": "^0.33.1",
-        "@danielsimonjr/mathts-gpu": "^0.5.1",
-        "@danielsimonjr/mathts-parallel": "^0.14.1",
+        "@danielsimonjr/mathts-core": "^0.33.2",
+        "@danielsimonjr/mathts-gpu": "^0.5.2",
+        "@danielsimonjr/mathts-parallel": "^0.14.2",
       },
       "devDependencies": {
         "@types/node": "^26.4.0",
@@ -326,7 +326,7 @@
       "name": "@danielsimonjr/mathts-numbers",
       "version": "0.4.1",
       "dependencies": {
-        "@danielsimonjr/mathts-core": "^0.33.0",
+        "@danielsimonjr/mathts-core": "^0.33.1",
       },
       "devDependencies": {
         "@types/node": "^26.4.0",
@@ -339,7 +339,7 @@
       "name": "@danielsimonjr/mathts-parallel",
       "version": "0.14.2",
       "dependencies": {
-        "@danielsimonjr/mathts-core": "^0.33.1",
+        "@danielsimonjr/mathts-core": "^0.33.2",
       },
       "devDependencies": {
         "@types/node": "^26.4.0",
@@ -364,11 +364,11 @@
     },
     "plot": {
       "name": "@danielsimonjr/mathts-plot",
-      "version": "0.6.1",
+      "version": "0.6.2",
       "dependencies": {
-        "@danielsimonjr/mathts-core": "^0.33.0",
+        "@danielsimonjr/mathts-core": "^0.33.2",
         "@danielsimonjr/mathts-expression": "^0.16.0",
-        "@danielsimonjr/mathts-functions": "^0.92.0",
+        "@danielsimonjr/mathts-functions": "^0.94.0",
       },
       "devDependencies": {
         "@resvg/resvg-wasm": "^2.6.2",
@@ -390,12 +390,12 @@
       "version": "0.3.1",
       "dependencies": {
         "@danielsimonjr/mathts-arithmetic": "^0.4.0",
-        "@danielsimonjr/mathts-core": "^0.33.1",
+        "@danielsimonjr/mathts-core": "^0.33.2",
         "@danielsimonjr/mathts-geometry": "^0.3.0",
-        "@danielsimonjr/mathts-gpu": "^0.5.1",
-        "@danielsimonjr/mathts-matrix": "^0.16.1",
-        "@danielsimonjr/mathts-parallel": "^0.14.1",
-        "@danielsimonjr/mathts-statistics": "^0.8.1",
+        "@danielsimonjr/mathts-gpu": "^0.5.2",
+        "@danielsimonjr/mathts-matrix": "^0.16.2",
+        "@danielsimonjr/mathts-parallel": "^0.14.2",
+        "@danielsimonjr/mathts-statistics": "^0.9.0",
         "@danielsimonjr/mathts-trigonometry": "^0.3.1",
       },
       "devDependencies": {
@@ -410,10 +410,10 @@
       "version": "0.9.0",
       "dependencies": {
         "@danielsimonjr/mathts-arithmetic": "^0.4.0",
-        "@danielsimonjr/mathts-core": "^0.33.1",
+        "@danielsimonjr/mathts-core": "^0.33.2",
         "@danielsimonjr/mathts-geometry": "^0.3.0",
-        "@danielsimonjr/mathts-matrix": "^0.16.1",
-        "@danielsimonjr/mathts-parallel": "^0.14.1",
+        "@danielsimonjr/mathts-matrix": "^0.16.2",
+        "@danielsimonjr/mathts-parallel": "^0.14.2",
       },
       "devDependencies": {
         "@types/node": "^26.4.0",
@@ -440,9 +440,9 @@
       "name": "@danielsimonjr/mathts-topology",
       "version": "0.2.0",
       "dependencies": {
-        "@danielsimonjr/mathts-algebra": "^0.1.0",
+        "@danielsimonjr/mathts-algebra": "^0.2.0",
         "@danielsimonjr/mathts-geometry": "^0.3.0",
-        "@danielsimonjr/mathts-matrix": "^0.16.0",
+        "@danielsimonjr/mathts-matrix": "^0.16.2",
       },
       "devDependencies": {
         "@types/node": "^26.4.0",
@@ -478,7 +478,7 @@
       "name": "@danielsimonjr/mathts-units",
       "version": "0.10.1",
       "dependencies": {
-        "@danielsimonjr/mathts-core": "^0.33.0",
+        "@danielsimonjr/mathts-core": "^0.33.2",
       },
       "devDependencies": {
         "@types/node": "^26.4.0",
@@ -489,15 +489,15 @@
     },
     "workbook": {
       "name": "@danielsimonjr/mathts-workbook",
-      "version": "0.7.0",
+      "version": "0.7.1",
       "bin": {
         "mtsw": "dist/cli.js",
       },
       "dependencies": {
-        "@danielsimonjr/mathts-core": "^0.33.1",
+        "@danielsimonjr/mathts-core": "^0.33.2",
         "@danielsimonjr/mathts-expression": "^0.16.1",
-        "@danielsimonjr/mathts-functions": "^0.92.2",
-        "@danielsimonjr/mathts-plot": "^0.6.0",
+        "@danielsimonjr/mathts-functions": "^0.94.0",
+        "@danielsimonjr/mathts-plot": "^0.6.2",
         "yaml": "^2.3.0",
       },
       "devDependencies": {
@@ -508,7 +508,7 @@
         "vitest": "^5.0.0",
       },
       "peerDependencies": {
-        "@danielsimonjr/mathts-lean": "^0.1.0",
+        "@danielsimonjr/mathts-lean": "^0.1.2",
       },
       "optionalPeers": [
         "@danielsimonjr/mathts-lean",

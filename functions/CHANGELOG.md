@@ -1,5 +1,11 @@
 # @danielsimonjr/mathts-functions
 
+## 0.94.0
+
+### Minor Changes
+
+- f1895d0: Add the CAS workspace and expose Hamiltonian vector fields and Poisson brackets through both package entry points. Existing functions imports keep the same symbolic types and assumptions.
+
 ## 0.93.0
 
 ### Minor Changes

@@ -1,6 +1,6 @@
 {
   "name": "@danielsimonjr/mathts-cas",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Computer algebra, symbolic calculus and equation solving for MathTS",
   "author": "Daniel Simon Jr.",
   "license": "MIT",
@@ -46,7 +46,7 @@
     "sourcemap": true
   },
   "dependencies": {
-    "@danielsimonjr/mathts-functions": "^0.93.0"
+    "@danielsimonjr/mathts-functions": "^0.94.0"
   },
   "devDependencies": {
     "@types/node": "^26.4.0",
