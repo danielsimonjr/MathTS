@@ -89,10 +89,10 @@ test('version-packages runs README function stats sync after changeset version',
   const script = rootPkg.scripts['version-packages'];
   assert.match(script, /changeset version/);
   assert.match(script, /sync:readme-functions-stats/);
-  assert.match(script, /bun install --lockfile-only/);
+  assert.match(script, /bun run release:lockfile/);
   const syncIdx = script.indexOf('sync:readme-functions-stats');
   const versionIdx = script.indexOf('changeset version');
-  const lockIdx = script.indexOf('bun install --lockfile-only');
+  const lockIdx = script.indexOf('bun run release:lockfile');
   assert.ok(versionIdx < syncIdx, 'sync must run after changeset version');
   assert.ok(syncIdx < lockIdx, 'lock refresh must run after README sync');
 });
