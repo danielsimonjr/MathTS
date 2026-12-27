@@ -1,5 +1,11 @@
 # @danielsimonjr/mathts-wasm
 
+## 0.6.2
+
+### Patch Changes
+
+- 5bfdcc0: Correct the source reference for the JavaScript FFT implementation after its move to the signal workspace. The WebAssembly kernels are unchanged.
+
 ## 0.6.1
 
 ### Patch Changes

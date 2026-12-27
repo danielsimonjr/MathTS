@@ -1,5 +1,34 @@
 # @danielsimonjr/mathts-workbook
 
+## 0.7.0
+
+### Minor Changes
+
+- d05cee9: Preview Lean export and local replay for standalone arithmetic equalities when the optional Lean peer is available. Ordinary workbook export needs no compiler or additional package.
+
+### Patch Changes
+
+- 7349cc7: Reject cycles and missing dependencies before running cells in a directly constructed workbook, including targeted reports.
+- Updated dependencies [0e243a8]
+- Updated dependencies [0513456]
+- Updated dependencies [ee84e28]
+- Updated dependencies [ee84e28]
+- Updated dependencies [cf03d7a]
+- Updated dependencies [ee84e28]
+- Updated dependencies [245220b]
+- Updated dependencies [cb88b95]
+- Updated dependencies [83cd12b]
+- Updated dependencies [bce1602]
+- Updated dependencies [ee84e28]
+- Updated dependencies [ee84e28]
+- Updated dependencies [0513456]
+- Updated dependencies [dff26e9]
+- Updated dependencies [c76e912]
+  - @danielsimonjr/mathts-functions@0.93.0
+  - @danielsimonjr/mathts-core@0.33.2
+  - @danielsimonjr/mathts-lean@0.1.1
+  - @danielsimonjr/mathts-plot@0.6.1
+
 ## 0.6.8
 
 ### Patch Changes

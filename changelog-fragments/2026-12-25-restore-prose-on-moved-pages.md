@@ -1,3 +1,0 @@
-### Fixed
-
-- The wave-7 re-bucketing of the statistics categories (the `api-bindings`, `parallel-summaries`, `probability-laws` and `statistical-inference` letter buckets split 25/25) dropped the hand-written prose after the `<!-- END GENERATED -->` marker of 69 moved pages. Every page's prose is restored verbatim from the pre-split commit, with the relative links inside the restored prose recomputed to the moved link targets. The generator now preserves hand-written prose across page moves between buckets: `writePage` looks for a stale page of the same function elsewhere under the pages root, carries its prose into the new page, and removes the stale page, so a regeneration never re-drops the prose (pinned by two unit tests).

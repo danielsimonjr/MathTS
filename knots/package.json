@@ -1,6 +1,6 @@
 {
   "name": "@danielsimonjr/mathts-knots",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Oriented diagrams and link polynomials for MathTS",
   "author": "Daniel Simon Jr.",
   "license": "MIT",
@@ -34,8 +34,8 @@
     "build:prod": "tsdown --minify && tsc -p tsconfig.dts.json && node ../tools/ensure-js-sourcemaps.mjs"
   },
   "dependencies": {
-    "@danielsimonjr/mathts-algebra": "^0.1.0",
-    "@danielsimonjr/mathts-topology": "^0.1.0"
+    "@danielsimonjr/mathts-algebra": "^0.2.0",
+    "@danielsimonjr/mathts-topology": "^0.2.0"
   },
   "devDependencies": {
     "@types/node": "^26.4.0",

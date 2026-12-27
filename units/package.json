@@ -1,6 +1,6 @@
 {
   "name": "@danielsimonjr/mathts-units",
-  "version": "0.10.0",
+  "version": "0.10.1",
   "description": "Standalone units & dimensional-analysis for MathTS -- the Unit class, unit registry, and SI prefixes, re-exported as a focused package",
   "author": "Daniel Simon Jr.",
   "license": "MIT",
@@ -51,7 +51,7 @@
     "sourcemap": true
   },
   "dependencies": {
-    "@danielsimonjr/mathts-core": "^0.33.0"
+    "@danielsimonjr/mathts-core": "^0.33.2"
   },
   "devDependencies": {
     "@types/node": "^26.4.0",

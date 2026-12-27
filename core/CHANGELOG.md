@@ -1,5 +1,16 @@
 # @danielsimonjr/mathts-core
 
+## 0.33.2
+
+### Patch Changes
+
+- ee84e28: Share the boxed matrix guard through core and move matrix factories into the matrix package. Existing functions and compat imports continue to work.
+- cf03d7a: `Fraction.toContinuedFraction` uses the floor as its first term, so `fromContinuedFraction` returns the same fraction for a negative one.
+- cb88b95: Move the typed-function workspace to the repository root and share its dispatch, conversion, and prototype registration code with core. Existing imports and numeric overloads are preserved.
+- bce1602: Correct a spurious infinity in norm2 near the binary64 limit and keep recursive pairwise splits positive for large arrays.
+- Updated dependencies [cb88b95]
+  - @danielsimonjr/mathts-typed-function@0.3.2
+
 ## 0.33.1
 
 ### Patch Changes

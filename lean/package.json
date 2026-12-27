@@ -1,6 +1,6 @@
 {
   "name": "@danielsimonjr/mathts-lean",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Optional Lean 4 integration for MathTS",
   "author": "Daniel Simon Jr.",
   "license": "MIT",
@@ -46,9 +46,9 @@
     "build:prod": "tsdown --minify && tsc -p tsconfig.dts.json && node ../tools/ensure-js-sourcemaps.mjs"
   },
   "dependencies": {
-    "@danielsimonjr/mathts-core": "^0.33.1",
+    "@danielsimonjr/mathts-core": "^0.33.2",
     "@danielsimonjr/mathts-expression": "^0.16.1",
-    "@danielsimonjr/mathts-functions": "^0.92.2"
+    "@danielsimonjr/mathts-functions": "^0.93.0"
   },
   "devDependencies": {
     "@types/node": "^26.4.0",
