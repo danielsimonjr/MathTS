@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>types — MathTS Reference</title>
+<style>
+:root { --bg: #f2f4f8; --surface: #eff0f1; --surface-active: #d6d8da; --border: #c5c7c9;
+  --text: #222; --text-strong: #000; --text2: #5e5e5e; --accent: #1f70c2; --focus: #3584e4;
+  --green: #108024; --purple: #572be7; --orange: #a55c0e; --pink: #be3989; --red: #cf222e;
+  --code-bg: #eff0f1; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --bg: #2b2e33; --surface: #1e2024; --surface-active: #5d5d6a; --border: #9096a2;
+  --text: #f5f5f5; --text-strong: #fff; --text2: #dddddd; --accent: #00aff4; --focus: #4c97f2;
+  --green: #6cff87; --purple: #a280ff; --orange: #e07d13; --pink: #ff4db8; --red: #ff6b6b;
+  --code-bg: #1e2024; color-scheme: dark; } }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'; font-size: 16px; background: var(--bg); color: var(--text); line-height: 1.6; }
+h1, h2, h3 { line-height: 1.2; color: var(--text-strong); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+*:focus-visible { outline: 2px solid var(--focus); }
+code, pre, .mono { font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+code { background: var(--code-bg); padding: 0.2em 0.4em; border-radius: 0.8em; font-size: 0.875rem; }
+.search-box { width: 100%; padding: 0.6rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 0.8em; color: var(--text); font-size: 1rem; margin: 1.5rem 0; }
+.search-box:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
+header { border-bottom: 1px solid var(--border); }
+footer { margin-top: 3rem; padding: 1rem 0; border-top: 1px solid var(--border); color: var(--text2); font-size: 0.85rem; text-align: center; }
+.container { max-width: 960px; margin: 0 auto; padding: 2rem 16px; }
+header { padding-bottom: 1rem; margin-bottom: 2rem; }
+.breadcrumb { font-size: 0.85rem; color: var(--text2); margin-bottom: 0.5rem; }
+.breadcrumb a { color: var(--accent); }
+h1 { font-size: 1.75rem; font-weight: 600; margin-bottom: 1rem; }
+h2 { font-size: 1.25rem; margin: 1.5rem 0 0.5rem; }
+h3 { font-size: 1.05rem; margin: 1.25rem 0 0.5rem; }
+p { margin: 0.5rem 0; }
+ul, ol { margin: 0.5rem 0 0.5rem 1.5rem; }
+li { margin: 0.25rem 0; }
+pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 0.75rem 1rem; overflow-x: auto; margin: 0.75rem 0; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; margin: 0.75rem 0; width: 100%; }
+th, td { border: 1px solid var(--border); padding: 0.4rem 0.6rem; text-align: left; }
+th { background: var(--surface); }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <div class="breadcrumb"><a href="../../../../index.html">MathTS Reference</a></div>
+</header>
+<h1 id="types">types</h1>
+<p>Generated index of every function in this category. See <a href="../../../../API.html">Function Reference</a> for the overview.</p>
+<h2 id="a-f">a-f</h2>
+<ul><li><a href="a-f/Around.html"><code>Around</code></a></li><li><a href="a-f/AroundReplace.html"><code>AroundReplace</code></a></li><li><a href="a-f/addExactScales.html"><code>addExactScales</code></a></li><li><a href="a-f/binaryExactScale.html"><code>binaryExactScale</code></a></li><li><a href="a-f/CurrencyConvert.html"><code>CurrencyConvert</code></a></li><li><a href="a-f/checkUnits.html"><code>checkUnits</code></a></li><li><a href="a-f/clearExactScaleNumberCache.html"><code>clearExactScaleNumberCache</code></a></li><li><a href="a-f/constantPrecision.html"><code>constantPrecision</code></a></li><li><a href="a-f/constantUnit.html"><code>constantUnit</code></a></li><li><a href="a-f/convert_temperature.html"><code>convert_temperature</code></a></li><li><a href="a-f/createRangeClass.html"><code>createRangeClass</code></a></li><li><a href="a-f/decimalExactScale.html"><code>decimalExactScale</code></a></li><li><a href="a-f/dim.html"><code>dim</code></a></li><li><a href="a-f/divideExactScales.html"><code>divideExactScales</code></a></li><li><a href="a-f/evaluateWithUnits.html"><code>evaluateWithUnits</code></a></li><li><a href="a-f/exactScaleNumberCacheSize.html"><code>exactScaleNumberCacheSize</code></a></li><li><a href="a-f/exactScaleOf.html"><code>exactScaleOf</code></a></li><li><a href="a-f/exactScaleToNumber.html"><code>exactScaleToNumber</code></a></li><li><a href="a-f/exactScalesEqual.html"><code>exactScalesEqual</code></a></li><li><a href="a-f/find.html"><code>find</code></a></li><li><a href="a-f/findConstant.html"><code>findConstant</code></a></li><li><a href="a-f/findUnits.html"><code>findUnits</code></a></li><li><a href="a-f/formatExactScale.html"><code>formatExactScale</code></a></li><li><a href="a-f/fromSiDimensionVector.html"><code>fromSiDimensionVector</code></a></li><li><a href="a-f/fromSiDimensions.html"><code>fromSiDimensions</code></a></li></ul>
+<h2 id="g-m">g-m</h2>
+<ul><li><a href="g-m/getExchangeRates.html"><code>getExchangeRates</code></a></li><li><a href="g-m/getPrefix.html"><code>getPrefix</code></a></li><li><a href="g-m/getUnitDef.html"><code>getUnitDef</code></a></li><li><a href="g-m/getUnitPrefix.html"><code>getUnitPrefix</code></a></li><li><a href="g-m/getUnitRow.html"><code>getUnitRow</code></a></li><li><a href="g-m/getUnitSystem.html"><code>getUnitSystem</code></a></li><li><a href="g-m/IndependentPhysicalQuantity.html"><code>IndependentPhysicalQuantity</code></a></li><li><a href="g-m/IndependentUnitDimension.html"><code>IndependentUnitDimension</code></a></li><li><a href="g-m/InflationAdjust.html"><code>InflationAdjust</code></a></li><li><a href="g-m/irrationalPower.html"><code>irrationalPower</code></a></li><li><a href="g-m/isAround.html"><code>isAround</code></a></li><li><a href="g-m/isCurrencyAmount.html"><code>isCurrencyAmount</code></a></li><li><a href="g-m/isDual.html"><code>isDual</code></a></li><li><a href="g-m/isIndependentPhysicalQuantity.html"><code>isIndependentPhysicalQuantity</code></a></li><li><a href="g-m/isIndependentUnitDimension.html"><code>isIndependentUnitDimension</code></a></li><li><a href="g-m/isMixedMagnitude.html"><code>isMixedMagnitude</code></a></li><li><a href="g-m/isQuantityArray.html"><code>isQuantityArray</code></a></li><li><a href="g-m/isQuantityVariable.html"><code>isQuantityVariable</code></a></li><li><a href="g-m/isRationalScale.html"><code>isRationalScale</code></a></li><li><a href="g-m/isVectorAround.html"><code>isVectorAround</code></a></li><li><a href="g-m/lambda2nu.html"><code>lambda2nu</code></a></li><li><a href="g-m/MeanAround.html"><code>MeanAround</code></a></li><li><a href="g-m/MixedMagnitude.html"><code>MixedMagnitude</code></a></li><li><a href="g-m/money.html"><code>money</code></a></li><li><a href="g-m/multiplyExactScales.html"><code>multiplyExactScales</code></a></li></ul>
+<h2 id="n-r">n-r</h2>
+<ul><li><a href="n-r/NondimensionalizationTransform.html"><code>NondimensionalizationTransform</code></a></li><li><a href="n-r/namedExactScale.html"><code>namedExactScale</code></a></li><li><a href="n-r/namedIrrationalScale.html"><code>namedIrrationalScale</code></a></li><li><a href="n-r/newUnitSystem.html"><code>newUnitSystem</code></a></li><li><a href="n-r/nu2lambda.html"><code>nu2lambda</code></a></li><li><a href="n-r/powerExactScale.html"><code>powerExactScale</code></a></li><li><a href="n-r/prepareUnitAxis.html"><code>prepareUnitAxis</code></a></li><li><a href="n-r/Quantity.html"><code>Quantity</code></a></li><li><a href="n-r/QuantityArray.html"><code>QuantityArray</code></a></li><li><a href="n-r/QuantityMagnitude.html"><code>QuantityMagnitude</code></a></li><li><a href="n-r/QuantityUnit.html"><code>QuantityUnit</code></a></li><li><a href="n-r/QuantityVariable.html"><code>QuantityVariable</code></a></li><li><a href="n-r/QuantityVariableCanonicalUnit.html"><code>QuantityVariableCanonicalUnit</code></a></li><li><a href="n-r/QuantityVariableDimensions.html"><code>QuantityVariableDimensions</code></a></li><li><a href="n-r/QuantityVariableIdentifier.html"><code>QuantityVariableIdentifier</code></a></li><li><a href="n-r/QuantityVariablePhysicalQuantity.html"><code>QuantityVariablePhysicalQuantity</code></a></li><li><a href="n-r/ratioExactScale.html"><code>ratioExactScale</code></a></li><li><a href="n-r/rationalPow.html"><code>rationalPow</code></a></li><li><a href="n-r/readScaleExpression.html"><code>readScaleExpression</code></a></li><li><a href="n-r/readUnitScale.html"><code>readUnitScale</code></a></li><li><a href="n-r/removeUnit.html"><code>removeUnit</code></a></li><li><a href="n-r/removeUnitSystem.html"><code>removeUnitSystem</code></a></li><li><a href="n-r/resetExchangeRates.html"><code>resetExchangeRates</code></a></li></ul>
+<h2 id="s-v">s-v</h2>
+<ul><li><a href="s-v/separateUnits.html"><code>separateUnits</code></a></li><li><a href="s-v/setExchangeRates.html"><code>setExchangeRates</code></a></li><li><a href="s-v/setUnitSystem.html"><code>setUnitSystem</code></a></li><li><a href="s-v/symbolicUnits.html"><code>symbolicUnits</code></a></li><li><a href="s-v/TargetUnits.html"><code>TargetUnits</code></a></li><li><a href="s-v/toSI.html"><code>toSI</code></a></li><li><a href="s-v/toSiDimensionVector.html"><code>toSiDimensionVector</code></a></li><li><a href="s-v/toSiDimensions.html"><code>toSiDimensions</code></a></li><li><a href="s-v/toUnitSystem.html"><code>toUnitSystem</code></a></li><li><a href="s-v/UnitaryMatrix.html"><code>UnitaryMatrix</code></a></li><li><a href="s-v/UnitaryMatrixQ.html"><code>UnitaryMatrixQ</code></a></li><li><a href="s-v/unitInfo.html"><code>unitInfo</code></a></li><li><a href="s-v/unitPrefixExactScale.html"><code>unitPrefixExactScale</code></a></li><li><a href="s-v/unitReadingSearchSteps.html"><code>unitReadingSearchSteps</code></a></li><li><a href="s-v/unitRowExactOffset.html"><code>unitRowExactOffset</code></a></li><li><a href="s-v/unitRowExactScale.html"><code>unitRowExactScale</code></a></li><li><a href="s-v/unitRowValue.html"><code>unitRowValue</code></a></li><li><a href="s-v/unitSystems.html"><code>unitSystems</code></a></li><li><a href="s-v/VectorAround.html"><code>VectorAround</code></a></li><li><a href="s-v/value.html"><code>value</code></a></li></ul>
+</div>
+</body>
+</html>

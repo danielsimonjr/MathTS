@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>parseWorkbook — MathTS Reference</title>
+<style>
+:root { --bg: #f2f4f8; --surface: #eff0f1; --surface-active: #d6d8da; --border: #c5c7c9;
+  --text: #222; --text-strong: #000; --text2: #5e5e5e; --accent: #1f70c2; --focus: #3584e4;
+  --green: #108024; --purple: #572be7; --orange: #a55c0e; --pink: #be3989; --red: #cf222e;
+  --code-bg: #eff0f1; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --bg: #2b2e33; --surface: #1e2024; --surface-active: #5d5d6a; --border: #9096a2;
+  --text: #f5f5f5; --text-strong: #fff; --text2: #dddddd; --accent: #00aff4; --focus: #4c97f2;
+  --green: #6cff87; --purple: #a280ff; --orange: #e07d13; --pink: #ff4db8; --red: #ff6b6b;
+  --code-bg: #1e2024; color-scheme: dark; } }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'; font-size: 16px; background: var(--bg); color: var(--text); line-height: 1.6; }
+h1, h2, h3 { line-height: 1.2; color: var(--text-strong); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+*:focus-visible { outline: 2px solid var(--focus); }
+code, pre, .mono { font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+code { background: var(--code-bg); padding: 0.2em 0.4em; border-radius: 0.8em; font-size: 0.875rem; }
+.search-box { width: 100%; padding: 0.6rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 0.8em; color: var(--text); font-size: 1rem; margin: 1.5rem 0; }
+.search-box:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
+header { border-bottom: 1px solid var(--border); }
+footer { margin-top: 3rem; padding: 1rem 0; border-top: 1px solid var(--border); color: var(--text2); font-size: 0.85rem; text-align: center; }
+.container { max-width: 960px; margin: 0 auto; padding: 2rem 16px; }
+header { padding-bottom: 1rem; margin-bottom: 2rem; }
+.breadcrumb { font-size: 0.85rem; color: var(--text2); margin-bottom: 0.5rem; }
+.breadcrumb a { color: var(--accent); }
+h1 { font-size: 1.75rem; font-weight: 600; margin-bottom: 1rem; }
+h2 { font-size: 1.25rem; margin: 1.5rem 0 0.5rem; }
+h3 { font-size: 1.05rem; margin: 1.25rem 0 0.5rem; }
+p { margin: 0.5rem 0; }
+ul, ol { margin: 0.5rem 0 0.5rem 1.5rem; }
+li { margin: 0.25rem 0; }
+pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 0.75rem 1rem; overflow-x: auto; margin: 0.75rem 0; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; margin: 0.75rem 0; width: 100%; }
+th, td { border: 1px solid var(--border); padding: 0.4rem 0.6rem; text-align: left; }
+th { background: var(--surface); }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">document</a> &rsaquo; parseWorkbook</div>
+</header>
+<h1 id="parseworkbook">parseWorkbook</h1>
+<p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-workbook"><code>@danielsimonjr/mathts-workbook</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/workbook/src/document/parser.ts"><code>workbook/src/document/parser.ts</code></a></p>
+<p><strong>Surfaces:</strong> package root</p>
+<p><strong>Usage</strong></p>
+<pre><code class="language-ts">parseWorkbook(content: string): ParseResult</code></pre>
+<p><strong>See Also:</strong> <a href="detectCellType.html"><code>detectCellType</code></a> · <a href="serializeWorkbook.html"><code>serializeWorkbook</code></a> · <a href="stripOutputs.html"><code>stripOutputs</code></a></p>
+<p>Parse a workbook from <code>.mtsw</code> YAML source and return a parse result.</p>
+<h2 id="details">Details</h2>
+<ul><li><code>parseWorkbook(content)</code> reads the workbook YAML document and returns a <code>ParseResult</code>: <code>success</code>, <code>workbook</code> (when the parse succeeds), and the lists <code>errors</code> and <code>warnings</code> when they hold a message.</li><li>The workbook mapping carries <code>version</code>, <code>metadata</code>, <code>runtime</code> and <code>cells</code>. <code>version</code> defaults to <code>'1.0'</code>; <code>runtime</code> defaults to <code>{ engine: 'mathts', execution: 'reactive' }</code> and accepts <code>execution</code> <code>'reactive'</code>, <code>'sequential'</code>, or <code>'manual'</code>; empty content gives a failed result with the error <code>Empty workbook content</code>.</li><li>Each cell carries <code>id</code> plus exactly one type key (<code>code</code>, <code>markdown</code>, <code>tensor</code>, <code>equation</code>, <code>visualization</code>, <code>data</code>, <code>test</code>, or <code>export</code>), and the key's value is the content. The types <code>tensor</code> and <code>export</code> parse but run nothing: the parser marks each as reserved but not yet supported.</li><li>Every cell id must be an identifier (<code>[A-Za-z_][A-Za-z0-9_]*</code>) and unique, and each <code>depends_on</code> entry must name an existing cell.</li><li>Non-structural keys of a cell go to its <code>metadata</code>, and <code>output</code> with <code>error</code> are read back as cached results. Keys like <code>__proto__</code> are rejected as prototype pollution, and the YAML parser itself runs with the hardened core-schema options.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<pre><code class="language-ts">const result = parseWorkbook(
+  'version: &quot;1.0&quot;\nmetadata:\n  title: Demo\ncells:\n  - id: a\n    code: &quot;1 + 1&quot;\n  - id: b\n    code: a\n    depends_on: [a]'
+);
+result.success; // =&gt; true
+result.workbook.cells.length; // =&gt; 2
+result.workbook.metadata.title; // =&gt; 'Demo'</code></pre>
+<h3 id="scope">Scope</h3>
+<p>An invalid cell reports the problems instead of throwing:</p>
+<pre><code class="language-ts">const result = parseWorkbook('version: &quot;1.0&quot;\ncells:\n  - id: a\n    code: &quot;1&quot;\n    markdown: x');
+result.success; // =&gt; false
+result.errors; // =&gt; ['Cell &quot;a&quot;: multiple type keys (markdown, code)']</code></pre>
+<p>The reserved types parse with an error about the missing executor:</p>
+<pre><code class="language-ts">const result = parseWorkbook('version: &quot;1.0&quot;\ncells:\n  - id: a\n    tensor: [1, 2, 3]');
+result.success; // =&gt; false
+result.errors[0]; // =&gt; 'Cell &quot;a&quot;: type \'tensor\' is reserved but not yet supported (supported: code, markdown, data, test, equation, visualization)'</code></pre>
+<p>A workbook with no cells parses with a warning:</p>
+<pre><code class="language-ts">const result = parseWorkbook('version: &quot;1.0&quot;');
+result.success; // =&gt; true
+result.warnings; // =&gt; ['Workbook has no cells']</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="serializeWorkbook.html"><code>serializeWorkbook</code></a> writes a workbook back to YAML. <a href="detectCellType.html"><code>detectCellType</code></a> resolves the type key of one cell. <a href="stripOutputs.html"><code>stripOutputs</code></a> removes the cached results of a parsed workbook.</p>
+</div>
+</body>
+</html>

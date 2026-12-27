@@ -1,75 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>toTeX — MathTS Reference</title>
-<style>
-:root { --bg: #f2f4f8; --surface: #eff0f1; --surface-active: #d6d8da; --border: #c5c7c9;
-  --text: #222; --text-strong: #000; --text2: #5e5e5e; --accent: #1f70c2; --focus: #3584e4;
-  --green: #108024; --purple: #572be7; --orange: #a55c0e; --pink: #be3989; --red: #cf222e;
-  --code-bg: #eff0f1; color-scheme: light; }
-@media (prefers-color-scheme: dark) { :root { --bg: #2b2e33; --surface: #1e2024; --surface-active: #5d5d6a; --border: #9096a2;
-  --text: #f5f5f5; --text-strong: #fff; --text2: #dddddd; --accent: #00aff4; --focus: #4c97f2;
-  --green: #6cff87; --purple: #a280ff; --orange: #e07d13; --pink: #ff4db8; --red: #ff6b6b;
-  --code-bg: #1e2024; color-scheme: dark; } }
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'; font-size: 16px; background: var(--bg); color: var(--text); line-height: 1.6; }
-h1, h2, h3 { line-height: 1.2; color: var(--text-strong); }
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
-*:focus-visible { outline: 2px solid var(--focus); }
-code, pre, .mono { font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
-code { background: var(--code-bg); padding: 0.2em 0.4em; border-radius: 0.8em; font-size: 0.875rem; }
-.search-box { width: 100%; padding: 0.6rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 0.8em; color: var(--text); font-size: 1rem; margin: 1.5rem 0; }
-.search-box:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
-header { border-bottom: 1px solid var(--border); }
-footer { margin-top: 3rem; padding: 1rem 0; border-top: 1px solid var(--border); color: var(--text2); font-size: 0.85rem; text-align: center; }
-.container { max-width: 960px; margin: 0 auto; padding: 2rem 16px; }
-header { padding-bottom: 1rem; margin-bottom: 2rem; }
-.breadcrumb { font-size: 0.85rem; color: var(--text2); margin-bottom: 0.5rem; }
-.breadcrumb a { color: var(--accent); }
-h1 { font-size: 1.75rem; font-weight: 600; margin-bottom: 1rem; }
-h2 { font-size: 1.25rem; margin: 1.5rem 0 0.5rem; }
-h3 { font-size: 1.05rem; margin: 1.25rem 0 0.5rem; }
-p { margin: 0.5rem 0; }
-ul, ol { margin: 0.5rem 0 0.5rem 1.5rem; }
-li { margin: 0.25rem 0; }
-pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 0.75rem 1rem; overflow-x: auto; margin: 0.75rem 0; }
-pre code { background: none; padding: 0; }
-table { border-collapse: collapse; margin: 0.75rem 0; width: 100%; }
-th, td { border: 1px solid var(--border); padding: 0.4rem 0.6rem; text-align: left; }
-th { background: var(--surface); }
-</style>
-</head>
-<body>
-<div class="container">
-<header>
-  <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">render</a> &rsaquo; toTeX</div>
-</header>
-<h1 id="totex">toTeX</h1>
-<p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-workbook"><code>@danielsimonjr/mathts-workbook</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/workbook/src/render/tex.ts"><code>workbook/src/render/tex.ts</code></a></p>
-<p><strong>Surfaces:</strong> package root</p>
-<p><strong>Usage</strong></p>
-<pre><code class="language-ts">toTeX(doc: RenderDoc, options?: ToTexOptions): string</code></pre>
-<p>Render a render document to a self-contained LaTeX document.</p>
-<h2 id="details">Details</h2>
-<ul><li><code>toTeX(doc, options?)</code> joins the rendered cell bodies into a standalone document with a preamble (<code>article</code>, <code>amsmath</code>, <code>tikz</code>, <code>listings</code>, <code>xcolor</code>, <code>geometry</code>, <code>hyperref</code>). With <code>options.fragment</code>, the preamble, the title and the author are left out, so the result is a body for <code>\input</code>.</li><li><code>doc</code> carries <code>title</code>, <code>author</code> and <code>cells</code>; <code>options.parse</code> is a parser for equation cells, called with the content of each equation cell; its <code>toTex()</code> output is typeset as display math, and a parser that throws, or is absent, leaves the escaping source in <code>\texttt</code>.</li><li>A markdown cell is rendered through <code>markdownToTex</code>; a code cell as a <code>lstlisting</code> with its id as a caption and its output or error as a <code>verbatim</code> block; a test cell as a colored <code>[PASS]</code>, <code>[FAIL]</code>, <code>[ERROR]</code> or <code>[NOT RUN]</code> status line; a data cell as a <code>verbatim</code> block; a chart cell as embedded TikZ. All plain text is LaTeX-escaped, and the function never throws.</li></ul>
-<h2 id="examples">Examples</h2>
-<h3 id="basic-examples">Basic Examples</h3>
-<pre><code class="language-ts">const doc = { cells: [{ type: 'markdown', content: 'hi' }] };
-toTeX(doc, { fragment: true }); // =&gt; 'hi'</code></pre>
-<h3 id="scope">Scope</h3>
-<p>An equation cell through a parser, with its <code>toTex</code> output as display math:</p>
-<pre><code class="language-ts">const doc = { cells: [{ type: 'equation', content: 'x^2' }] };
-toTeX(doc, { fragment: true, parse: (expr) =&gt; ({ toTex: () =&gt; expr + '-tex' }) }); // =&gt; '\\[ x^2-tex \\]'</code></pre>
-<p>A title and an author land in the preamble:</p>
-<pre><code class="language-ts">const doc = { title: 'T', cells: [{ type: 'markdown', content: 'hi' }] };
-toTeX(doc).split('\n')[7]; // =&gt; '\\title{T}'</code></pre>
-<h2 id="see-also">See Also</h2>
-<p><a href="formatResult.html"><code>formatResult</code></a> renders one result as terminal text. <a href="mathMLToSVG.html"><code>mathMLToSVG</code></a> typesets a MathML fragment as SVG.</p>
-</div>
-</body>
-</html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Page moved | MathTS</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="../../../../exports/workbook/render/f-t/toTeX.html">
+<script>location.replace("../../../../exports/workbook/render/f-t/toTeX.html" + location.search + location.hash)</script>
+<noscript><meta http-equiv="refresh" content="0; url=../../../../exports/workbook/render/f-t/toTeX.html"></noscript>
+</head><body><p>This page has moved. <a href="../../../../exports/workbook/render/f-t/toTeX.html">Continue to toTeX</a>.</p></body></html>

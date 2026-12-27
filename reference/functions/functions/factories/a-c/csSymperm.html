@@ -1,72 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>csSymperm — MathTS Reference</title>
-<style>
-:root { --bg: #f2f4f8; --surface: #eff0f1; --surface-active: #d6d8da; --border: #c5c7c9;
-  --text: #222; --text-strong: #000; --text2: #5e5e5e; --accent: #1f70c2; --focus: #3584e4;
-  --green: #108024; --purple: #572be7; --orange: #a55c0e; --pink: #be3989; --red: #cf222e;
-  --code-bg: #eff0f1; color-scheme: light; }
-@media (prefers-color-scheme: dark) { :root { --bg: #2b2e33; --surface: #1e2024; --surface-active: #5d5d6a; --border: #9096a2;
-  --text: #f5f5f5; --text-strong: #fff; --text2: #dddddd; --accent: #00aff4; --focus: #4c97f2;
-  --green: #6cff87; --purple: #a280ff; --orange: #e07d13; --pink: #ff4db8; --red: #ff6b6b;
-  --code-bg: #1e2024; color-scheme: dark; } }
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'; font-size: 16px; background: var(--bg); color: var(--text); line-height: 1.6; }
-h1, h2, h3 { line-height: 1.2; color: var(--text-strong); }
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
-*:focus-visible { outline: 2px solid var(--focus); }
-code, pre, .mono { font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
-code { background: var(--code-bg); padding: 0.2em 0.4em; border-radius: 0.8em; font-size: 0.875rem; }
-.search-box { width: 100%; padding: 0.6rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 0.8em; color: var(--text); font-size: 1rem; margin: 1.5rem 0; }
-.search-box:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
-header { border-bottom: 1px solid var(--border); }
-footer { margin-top: 3rem; padding: 1rem 0; border-top: 1px solid var(--border); color: var(--text2); font-size: 0.85rem; text-align: center; }
-.container { max-width: 960px; margin: 0 auto; padding: 2rem 16px; }
-header { padding-bottom: 1rem; margin-bottom: 2rem; }
-.breadcrumb { font-size: 0.85rem; color: var(--text2); margin-bottom: 0.5rem; }
-.breadcrumb a { color: var(--accent); }
-h1 { font-size: 1.75rem; font-weight: 600; margin-bottom: 1rem; }
-h2 { font-size: 1.25rem; margin: 1.5rem 0 0.5rem; }
-h3 { font-size: 1.05rem; margin: 1.25rem 0 0.5rem; }
-p { margin: 0.5rem 0; }
-ul, ol { margin: 0.5rem 0 0.5rem 1.5rem; }
-li { margin: 0.25rem 0; }
-pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 0.75rem 1rem; overflow-x: auto; margin: 0.75rem 0; }
-pre code { background: none; padding: 0; }
-table { border-collapse: collapse; margin: 0.75rem 0; width: 100%; }
-th, td { border: 1px solid var(--border); padding: 0.4rem 0.6rem; text-align: left; }
-th { background: var(--surface); }
-</style>
-</head>
-<body>
-<div class="container">
-<header>
-  <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">factories</a> &rsaquo; csSymperm</div>
-</header>
-<h1 id="cssymperm">csSymperm</h1>
-<p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/factories/tiers/tier-04.ts"><code>functions/src/factories/tiers/tier-04.ts</code></a></p>
-<p><strong>Surfaces:</strong> functions export · expression scope</p>
-<p><strong>Usage</strong></p>
-<pre><code class="language-ts">csSymperm(a: SparseMatrixData, pinv: number[] | null, values: boolean): SparseMatrixData</code></pre>
-<p><strong>See Also:</strong> <a href="concat.html"><code>concat</code></a> · <a href="csAmd.html"><code>csAmd</code></a> · <a href="csCounts.html"><code>csCounts</code></a> · <a href="csSqr.html"><code>csSqr</code></a> · <a href="../i-l/inv.html"><code>inv</code></a> · <a href="../i-l/isInteger.html"><code>isInteger</code></a> · <a href="../i-l/lsolve.html"><code>lsolve</code></a> · <a href="../i-l/lsolveAll.html"><code>lsolveAll</code></a></p>
-<p>Symmetric permutation <code>C = P·A·P'</code> of a sparse matrix, reading only its upper triangular part (the CSparse port <code>cs_symperm</code>).</p>
-<h2 id="details">Details</h2>
-<ul><li><code>csSymperm(a, pinv, values)</code> permutes the rows and columns of <code>A</code> by the inverse permutation <code>pinv</code> (<code>null</code> for the identity) and returns the permuted CSC data. With <code>values = false</code> the result carries structure only (<code>_values</code> is <code>null</code>).</li><li>The function reads the <strong>upper triangular part</strong> of <code>A</code> only (<code>row &lt;= column</code>): an entry below the diagonal stays out, which is why a caller that holds just the triangle of <code>A</code> still gets a full symmetric result. A conjugated entry appears where the transpose reflection would write a <code>conj</code>-sensitive value.</li><li><code>csChol</code> calls this function on each factorization whose analysis carries a permutation, so the symmetric path of the Cholesky factorization stays allocation-free of extra passes.</li></ul>
-<h2 id="examples">Examples</h2>
-<h3 id="basic-examples">Basic Examples</h3>
-<p>The structure of a permuted one-by-one matrix (values suppressed):</p>
-<pre><code class="language-ts">const a0 = { _size: [1, 1], _index: [0], _ptr: [0, 1], _values: [4] };
-const c = csSymperm(a0, null, false);
-c._values; // =&gt; null
-c._index; // =&gt; [0]</code></pre>
-<h2 id="see-also">See Also</h2>
-<p><a href="csChol.html"><code>csChol</code></a> is the consumer that symmetrizes with a permutation, and <a href="csSqr.html"><code>csSqr</code></a> produces the <a href="../../typed/p-1/pinv.html"><code>pinv</code></a> it reads.</p>
-</div>
-</body>
-</html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Page moved | MathTS</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="../../../../exports/functions/factories/a-c/csSymperm.html">
+<script>location.replace("../../../../exports/functions/factories/a-c/csSymperm.html" + location.search + location.hash)</script>
+<noscript><meta http-equiv="refresh" content="0; url=../../../../exports/functions/factories/a-c/csSymperm.html"></noscript>
+</head><body><p>This page has moved. <a href="../../../../exports/functions/factories/a-c/csSymperm.html">Continue to csSymperm</a>.</p></body></html>
