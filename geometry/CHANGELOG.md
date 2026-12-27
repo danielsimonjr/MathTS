@@ -1,5 +1,13 @@
 # @danielsimonjr/mathts-geometry
 
+## 0.3.1
+
+### Patch Changes
+
+- Updated dependencies [cf88ea3]
+  - @danielsimonjr/mathts-parallel@0.15.0
+  - @danielsimonjr/mathts-matrix@0.16.3
+
 ## 0.3.0
 
 ### Minor Changes
