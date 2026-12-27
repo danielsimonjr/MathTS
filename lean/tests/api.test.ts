@@ -1,7 +1,7 @@
 import { it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { leanCertificate, readLean } from '../src/api.js';
-import { checkLean, extractLean } from '../src/node.js';
+import { checkLean, extractLean, extractLeanProofs } from '../src/node.js';
 
 it('keeps generation separate from verification', async () => {
   const cert = leanCertificate('factor', 'x^4-1');
@@ -22,6 +22,21 @@ it('renders individual declarations and preserves translation attribution', () =
       name
     )
   ).toContain('function translated0');
+});
+
+it('rejects unsafe proof requests before re-elaborating any source', async () => {
+  const options = { module: 'Fixture', source: '.', decl: 'OutlineFixture.byCases' };
+  await expect(Reflect.apply(extractLeanProofs, undefined, [options])).rejects.toThrow(/consent/);
+  const inherited = Object.assign(Object.create({ allowExternalCode: true }), options);
+  await expect(extractLeanProofs(inherited)).rejects.toThrow(/consent/);
+  const request = { ...options, allowExternalCode: true } as const;
+  await expect(extractLeanProofs({ ...request, source: '' })).rejects.toThrow(/source directory/);
+  await expect(extractLeanProofs({ ...request, module: '../Fixture' })).rejects.toThrow(/Expected/);
+  await expect(extractLeanProofs({ ...request, decl: 'A,B.C,../D' })).rejects.toThrow(/Expected/);
+  await expect(extractLeanProofs({ ...request, decl: 'A,A' })).rejects.toThrow(/Duplicate/);
+  await expect(extractLeanProofs({ ...request, decl: 'A,B,C,D,E,F,G,H,I' })).rejects.toThrow(
+    /eight/
+  );
 });
 
 it('refuses empty requests and never invokes Lake through PATH when no toolchain is installed', async () => {

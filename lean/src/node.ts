@@ -24,6 +24,7 @@ export async function checkLeanIdentities(
 import { leanCertificate } from './api.js';
 import { parse } from '@danielsimonjr/mathts-functions';
 import type { LeanExtraction } from './read/schema.js';
+import { parseLeanProofs } from './read/outline.js';
 
 /** Recompute the call and theorem from the operation and input. Never execute a supplied source field. */
 export async function checkLean(proposal: ReturnType<typeof leanCertificate>) {
@@ -57,4 +58,30 @@ export async function extractLean(options: {
     decl: options.decl,
     dependencies: options.dependencies,
   });
+}
+
+/**
+ * Re-elaborate a local Lean module in the isolated extractor with explicit consent.
+ * Returns validated event JSON for renderLeanProof, preserving every tactic depth.
+ * The text remains untrusted and does not certify any of the named theorems.
+ */
+export async function extractLeanProofs(options: {
+  allowExternalCode: true;
+  module: string;
+  source: string;
+  decl: string;
+}): Promise<string> {
+  if (
+    !options ||
+    !Object.hasOwn(options, 'allowExternalCode') ||
+    options.allowExternalCode !== true
+  )
+    throw new TypeError('External code requires explicit consent');
+  const { module, source, decl } = options;
+  const { isolatedOutline } = await import(
+    new URL('../tools/Extract/extract.mjs', import.meta.url).href
+  );
+  const raw: string = isolatedOutline({ module, source, decl, allowExternalCode: true });
+  parseLeanProofs(raw, { decl });
+  return raw;
 }

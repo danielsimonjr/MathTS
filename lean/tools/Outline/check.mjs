@@ -1,10 +1,21 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { parseOutline, proofOutlines, withoutSource } from './outline.mjs';
-import { isolatedOutline } from '../Extract/extract.mjs';
+import { renderLeanProof } from '../../dist/index.js';
+import { extractLeanProofs } from '../../dist/node.js';
 
-const decl = ['byCases', 'arithmetic', 'inductionStep', 'termOnly', 'named', 'chain']
+const decl = [
+  'byCases',
+  'arithmetic',
+  'inductionStep',
+  'termOnly',
+  'named',
+  'chain',
+  'mixed',
+  'swap',
+]
   .map((x) => 'OutlineFixture.' + x)
   .join(',');
 const options = { module: 'Fixture', decl, source: fileURLToPath(new URL('.', import.meta.url)) };
@@ -22,19 +33,54 @@ assert.ok(
 );
 
 const built = readFileSync(new URL('./events.json', import.meta.url), 'utf8');
+for (const format of ['mathml', 'latex']) {
+  const name = 'OutlineFixture.byCases';
+  const cli = execFileSync(
+    process.execPath,
+    [
+      fileURLToPath(new URL('./outline.mjs', import.meta.url)),
+      '--json',
+      fileURLToPath(new URL('./events.json', import.meta.url)),
+      '--decl',
+      name,
+      '--format',
+      format,
+      '--depth',
+      '1',
+    ],
+    { encoding: 'utf8' }
+  );
+  assert.equal(cli.trimEnd(), renderLeanProof(built, name, format, { depth: 1 }).content);
+}
+let events = built;
 if (process.argv.includes('--live')) {
-  const actual = isolatedOutline({ ...options, allowExternalCode: true });
-  assert.deepEqual(parseOutline(actual, decl, 12), parseOutline(built, decl, 12));
-  assert.throws(
-    () =>
-      proofOutlines({
-        module: 'UnprovedFixture',
-        decl: 'LeanFixture.unproved',
-        source: fileURLToPath(new URL('../Extract/fixtures/', import.meta.url)),
-        allowExternalCode: true,
-      }),
+  events = await extractLeanProofs({ ...options, allowExternalCode: true });
+  assert.deepEqual(parseOutline(events, decl, 12), parseOutline(built, decl, 12));
+  await assert.rejects(
+    extractLeanProofs({
+      module: 'UnprovedFixture',
+      decl: 'LeanFixture.unproved',
+      source: fileURLToPath(new URL('../Extract/fixtures/', import.meta.url)),
+      allowExternalCode: true,
+    }),
     /unapproved axioms/
   );
+}
+for (const name of decl.split(',')) {
+  for (const format of ['mathml', 'latex']) {
+    const proof = renderLeanProof(events, name, format);
+    assert.equal(proof.status, 'unchecked');
+    assert.match(proof.content, format === 'mathml' ? /<math\b/ : /\\begin\{/);
+    if (name === 'OutlineFixture.termOnly' || name === 'OutlineFixture.swap') {
+      assert.equal(proof.stepCount, 0);
+      assert.match(proof.content, name === 'OutlineFixture.swap' ? /h\.right/ : /rfl/);
+      assert.match(proof.outlineReason, /No supported tactic/);
+    } else {
+      assert.ok(proof.stepCount > 0);
+      assert.equal(proof.outlineReason, null);
+      assert.match(proof.content, format === 'mathml' ? /<mo>⊢<\/mo>/ : /\\vdash/);
+    }
+  }
 }
 const [cases, arithmetic, induction, term, named, chain] = parseOutline(built, decl);
 assert.equal(cases.outline[0].kind, 'Lean.Parser.Tactic.cases');

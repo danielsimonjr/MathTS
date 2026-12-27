@@ -107,6 +107,68 @@ console.log(saved.names.includes('LeanTranslation.natSub')); // true
 console.log(saved.toText('LeanTranslation.natSub'));
 ```
 
+## Render a proof
+
+The two branches of `OutlineFixture.byCases` both end with `exact hp`.
+Their contexts explain where `hp` came from. The output shows the `inl`
+and `inr` cases separately, each with its own goal before and after the
+tactic. Each numbered step refers back to a source line.
+
+From the repository root, run `bun install` and
+`bunx turbo run build --filter=@danielsimonjr/mathts-lean`. Try the saved
+events without a Lean installation.
+
+```ts
+import { readFileSync, writeFileSync } from 'node:fs';
+import { renderLeanProof } from '@danielsimonjr/mathts-lean';
+
+const json = readFileSync('lean/tools/Outline/events.json', 'utf8');
+const name = 'OutlineFixture.byCases';
+const web = renderLeanProof(json, name, 'mathml');
+const paper = renderLeanProof(json, name, 'latex');
+writeFileSync('proof.mml', web.content);
+writeFileSync('proof.tex', paper.content);
+console.log(web.stepCount, web.status); // 3 unchecked
+```
+
+The MathML is a complete `<math>` element. The LaTeX is a math-mode array.
+Load `amsmath` and `amssymb` and put `\input{proof.tex}` inside `\[ ... \]`.
+Use a Unicode-capable engine and font for non-ASCII source text. For a shorter
+display, pass `{ depth: 1 }` as the fourth argument. The parent keeps both
+goal states and shows where its children were folded.
+
+### Collect events from a local theorem
+
+**This step runs the supplied Lean file.** Review the file first. On Linux,
+set `LEAN_SYSROOT` to a trusted Lean 4.37.1 installation and enable Bubblewrap
+user namespaces. The repository fixture `lean/tools/Outline/Fixture.lean`
+contains this direct proof.
+
+```lean
+theorem OutlineFixture.swap (p q : Prop) : p ∧ q → q ∧ p := fun h => ⟨h.2, h.1⟩
+```
+
+```ts
+import { extractLeanProofs } from '@danielsimonjr/mathts-lean/node';
+import { renderLeanProof } from '@danielsimonjr/mathts-lean';
+
+const decl = 'OutlineFixture.swap';
+const json = await extractLeanProofs({
+  module: 'Fixture',
+  source: 'lean/tools/Outline',
+  decl,
+  allowExternalCode: true,
+});
+console.log(renderLeanProof(json, decl, 'latex').content);
+```
+
+Lean returns the elaborated term `fun p q h => ⟨h.right, h.left⟩`.
+The display shows the reversed pair of projections and reports zero tactic
+steps. Save the JSON to render it later in either format. A schema-v1
+declaration alone contains no proof body, so the renderer labels that
+omission and keeps the statement. See the [API reference](../reference/lean.md#proof-rendering)
+for result fields and limits.
+
 ## Workbook commands
 
 With the optional private Lean peer available, `mtsw export --format lean book.mtsw`

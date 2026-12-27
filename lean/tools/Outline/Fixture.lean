@@ -26,3 +26,10 @@ theorem OutlineFixture.chain (x y z : Nat) (h : x = y) (k : y = z) : x = z := by
   calc
     x = y := by exact h
     _ = z := by exact k
+
+theorem OutlineFixture.mixed (x y z : Nat) (h : x = y) (k : y = z) : x = z := by
+  calc
+    x = y := h
+    _ = z := by exact k
+
+theorem OutlineFixture.swap (p q : Prop) : p ∧ q → q ∧ p := fun h => ⟨h.2, h.1⟩

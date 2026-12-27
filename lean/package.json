@@ -28,6 +28,7 @@
     "scripts/comparator.mjs",
     "tools/Extract/Main.lean",
     "tools/Extract/extract.mjs",
+    "tools/Outline/Main.lean",
     "scripts/replay.mjs",
     "lake/lake-manifest.json",
     "lake/lean-toolchain",
@@ -52,6 +53,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.4.0",
+    "@xmldom/xmldom": "^0.9.12",
     "tsdown": "^0.23.0",
     "typescript": "^7.0.2",
     "vitest": "^5.0.0"

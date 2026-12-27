@@ -265,12 +265,13 @@
       "name": "@danielsimonjr/mathts-lean",
       "version": "0.1.1",
       "dependencies": {
-        "@danielsimonjr/mathts-core": "^0.33.1",
+        "@danielsimonjr/mathts-core": "^0.33.2",
         "@danielsimonjr/mathts-expression": "^0.16.1",
-        "@danielsimonjr/mathts-functions": "^0.92.2",
+        "@danielsimonjr/mathts-functions": "^0.93.0",
       },
       "devDependencies": {
         "@types/node": "^26.4.0",
+        "@xmldom/xmldom": "^0.9.12",
         "tsdown": "^0.23.0",
         "typescript": "^7.0.2",
         "vitest": "^5.0.0",

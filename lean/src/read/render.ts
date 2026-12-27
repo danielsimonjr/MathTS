@@ -4,6 +4,7 @@ import {
   escapeMathML,
   mathMLDocument,
 } from '@danielsimonjr/mathts-expression';
+import { leanText } from './text.js';
 import { notation, infix, texSymbols } from './notation.js';
 import type { LeanApplication, LeanBinder, LeanDeclaration, LeanExpression } from './schema.js';
 
@@ -16,32 +17,6 @@ export interface LeanStatement {
   notes: string[];
   outline: null;
   status: LeanDeclaration['status'];
-}
-
-function clean(value: string): string {
-  return Array.from(value, (ch) => {
-    const cp = ch.codePointAt(0)!;
-    return cp < 32 ||
-      (cp >= 127 && cp <= 159) ||
-      (cp >= 0xd800 && cp <= 0xdfff) ||
-      cp === 0xfffe ||
-      cp === 0xffff ||
-      (cp >= 0x2028 && cp <= 0x202e) ||
-      (cp >= 0x2066 && cp <= 0x2069)
-      ? '�'
-      : ch;
-  }).join('');
-}
-
-function texText(value: string): string {
-  return value.replace(/[\\{}#$%&_~^<>]/g, (c) => {
-    if (c === '<') return '\\textless{}';
-    if (c === '>') return '\\textgreater{}';
-    if (c === '\\') return '\\textbackslash{}';
-    if (c === '~') return '\\textasciitilde{}';
-    if (c === '^') return '\\textasciicircum{}';
-    return '\\' + c;
-  });
 }
 
 // Retain dependent binders, variable references and unsupported syntax even when
@@ -72,18 +47,26 @@ export function renderLeanStatement(
   decl: LeanDeclaration,
   format: LeanStatementFormat = 'markdown'
 ): LeanStatement {
+  const result = renderStatementBody(decl, format);
+  if (format !== 'mathml') return result;
+  return {
+    ...result,
+    statement: mathMLDocument({ toMathML: () => '<mrow>' + result.statement + '</mrow>' }),
+  };
+}
+
+/** Produce a fragment so an enclosing proof document needs only one MathML root. */
+export function renderStatementBody(
+  decl: LeanDeclaration,
+  format: LeanStatementFormat
+): LeanStatement {
   const xml = format === 'mathml',
     tex = format === 'latex';
   const hypotheses: number[] = [];
   const notes = new Set<string>();
   const scope = new Map<number, string>();
   let remaining = 4 * 1024 * 1024;
-  function word(value: string): string {
-    const s = clean(value);
-    if (xml) return '<mtext>' + escapeMathML(s) + '</mtext>';
-    if (tex) return '\\text{' + texText(s) + '}';
-    return escapeMathML(s).replace(/[\\`*_[\]{}()#+!|~$^>-]/g, '\\$&');
-  }
+  const word = (value: string) => leanText(value, format);
   function op(s: string): string {
     if (xml) return '<mo>' + escapeMathML(s) + '</mo>';
     if (tex) return texSymbols.get(s) ?? s;
@@ -246,9 +229,11 @@ export function renderLeanStatement(
     notes.add('No defining equations available.');
   for (const equation of decl.equations ?? [])
     parts.push(word(' Equation. ') + visit(equation, true));
-  const content = parts.join('');
-  const statement = xml
-    ? mathMLDocument({ toMathML: () => '<mrow>' + content + '</mrow>' })
-    : content;
-  return { statement, hypotheses, notes: [...notes], outline: null, status: decl.status };
+  return {
+    statement: parts.join(''),
+    hypotheses,
+    notes: [...notes],
+    outline: null,
+    status: decl.status,
+  };
 }
