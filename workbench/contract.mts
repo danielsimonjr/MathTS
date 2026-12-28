@@ -22,6 +22,8 @@ export interface SaveFile {
   workbook: Workbook;
   saveAs: boolean;
   format?: DocumentFile['format'];
+  /** Explicit cell renames. A null source denotes a new cell reusing a deleted ID. */
+  cellChanges?: { from: string | null; to: string }[];
 }
 
 export type Result = Omit<CellResult, 'output'> & { output?: string; value?: unknown };

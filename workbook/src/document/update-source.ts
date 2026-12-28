@@ -5,9 +5,9 @@
 import { isDeepStrictEqual } from 'node:util';
 import { isMap, isNode, isScalar, isSeq, visit, type Document, type YAMLMap } from 'yaml';
 import type { Cell, Workbook } from '../types.js';
-import { renamedFrom } from './edit.js';
+import { hasRenameConflict, renamedFrom, wasAdded } from './cell-history.js';
 import { readYamlDocument } from './mdz.js';
-import { parseWorkbookDocument } from './parser.js';
+import { isV2Version, parseWorkbookDocument } from './parser.js';
 import { assertNoPollution } from './yaml-safe.js';
 
 function model(document: Document): Workbook {
@@ -52,6 +52,7 @@ function protectMetadata(old: object, next: object, editable: string[] = []): vo
 function fields(cell: Cell): Fields {
   return {
     ...cell.metadata,
+    ...(cell.display && { display: cell.display }),
     id: cell.id,
     [cell.type]: cell.content,
     depends_on: cell.dependsOn?.length ? cell.dependsOn : undefined,
@@ -84,7 +85,27 @@ function patch(document: Document, node: YAMLMap, old: Fields, next: Fields): vo
       continue;
     }
     const prior = node.get(key, true);
+    const previous = old[key];
+    if (
+      isMap(prior) &&
+      previous &&
+      typeof previous === 'object' &&
+      !Array.isArray(previous) &&
+      value &&
+      typeof value === 'object' &&
+      !Array.isArray(value)
+    ) {
+      patch(document, prior, previous as Fields, value as Fields);
+      continue;
+    }
     const replacement = document.createNode(value);
+    if (isScalar(prior) && isScalar(replacement) && typeof value === 'string') {
+      if (value.includes('\n')) {
+        replacement.type = prior.type === 'BLOCK_FOLDED' ? 'BLOCK_FOLDED' : 'BLOCK_LITERAL';
+      } else if (prior.type === 'QUOTE_DOUBLE' || prior.type === 'QUOTE_SINGLE') {
+        replacement.type = prior.type;
+      }
+    }
     if (isNode(prior)) {
       replacement.comment = prior.comment;
       replacement.commentBefore = prior.commentBefore;
@@ -143,18 +164,46 @@ function patchRows(document: Document, sequence: unknown, before: Cell[], after:
  *
  * @param source - Original UTF-8 workbook source from a verified document.
  * @param next - Desired workbook, including any new cached outputs.
+ * @param options - Only the text editor may explicitly upgrade a v1 workbook to v2.
  * @returns Source bytes whose reparsed workbook matches the requested model.
  * @throws If source annotations cannot be attributed safely or a value cannot round-trip.
  */
-export function updateSource(source: Buffer, next: Workbook): Buffer {
+export function updateSource(
+  source: Buffer,
+  next: Workbook,
+  options: { allowUpgrade?: boolean } = {}
+): Buffer {
   const text = new TextDecoder('utf-8', { fatal: true }).decode(source);
   const document = readYamlDocument(text);
   const before = model(document);
+  // A swap or replacement can leave an identical model. Check ownership before
+  // both the byte-preserving shortcut and the id-based patch.
+  const sourceIds = new Set(before.cells.map((cell) => cell.id));
+  if (next.cells.some((cell) => hasRenameConflict(cell, sourceIds))) {
+    throw new Error(
+      'Ambiguous cell replacement. Save each deletion or rename separately. ' +
+        'If you already saved a rename, reopen the saved file before reusing an id.'
+    );
+  }
+  const additions = new Set(next.cells.filter(wasAdded).map((cell) => cell.id));
+  if (additions.size) {
+    for (const [index, cell] of before.cells.entries()) {
+      if (additions.has(cell.id) && annotated(mapping(document.getIn(['cells', index])))) {
+        throw new Error(
+          `Ambiguous cell replacement. Save the deletion before reusing annotated cell id "${cell.id}".`
+        );
+      }
+    }
+  }
   const expected = comparable(next);
   if (isDeepStrictEqual(comparable(before), expected)) return Buffer.from(source);
   assertNoPollution(next);
-  if (before.version !== next.version)
-    throw new Error('Cannot change workbook version when saving');
+  const root = mapping(document.contents);
+  if (before.version !== next.version) {
+    if (!options.allowUpgrade || isV2Version(before.version) || !isV2Version(next.version))
+      throw new Error('Cannot change workbook version when saving');
+    patch(document, root, { version: before.version }, { version: next.version });
+  }
   protectMetadata(before.metadata, next.metadata, [
     'title',
     'author',
@@ -162,8 +211,8 @@ export function updateSource(source: Buffer, next: Workbook): Buffer {
     'tags',
     'created',
     'modified',
+    ...(isV2Version(before.version) ? ['bibliography'] : []),
   ]);
-  const root = mapping(document.contents);
   for (const key of ['metadata', 'runtime'] as const) {
     if (isDeepStrictEqual(before[key], next[key])) continue;
     if (!root.has(key)) root.set(key, document.createNode(next[key]));

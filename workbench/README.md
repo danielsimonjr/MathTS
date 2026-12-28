@@ -17,16 +17,17 @@ Workbench is a workspace package (`workbench/`) in the MathTS monorepo. It build
 
 - **`@danielsimonjr/mathts-workbook`** — `.mtsw` YAML parsing, serialization, dependency graph / cycle detection, verified MDZ archives and atomic saves (`readDocument`, `saveDocument`), reactive expression evaluation (`createExecutor`, `formatResult`), and static HTML report export.
 - **`@danielsimonjr/mathts-core`**, **`@danielsimonjr/mathts-expression`**, **`@danielsimonjr/mathts-functions`** — Unit conversions, expression parsing, and Presentation MathML generation.
-- **`@danielsimonjr/sciengjs`** — Offline local PNG rendering for equation previews.
-- **`@danielsimonjr/fourjs`** and **`@danielsimonjr/fourjs-ui`** — Command event routing, library category tabs, and keypad UI controls.
+- **`@danielsimonjr/sciengjs`** — Offline rendering of equations, dependency graphs, chemical structures and CAD diagrams.
+- **`@danielsimonjr/fourjs-core`** and **`@danielsimonjr/fourjs-ui`** — Command events, library tabs, keypad, visualization pane, export picker and backend controls.
+- **FourJS scenes and rendering** — Workbench imports `@danielsimonjr/fourjs-geometry`, `@danielsimonjr/fourjs-materials`, `@danielsimonjr/fourjs-math`, `@danielsimonjr/fourjs-scene` and `@danielsimonjr/fourjs-render` directly, alongside `@danielsimonjr/fourjs-render-webgpu`, `@danielsimonjr/fourjs-render-webgl`, `@danielsimonjr/fourjs-render-canvas` and `@danielsimonjr/fourjs-render-svg`.
 
 `@danielsimonjr/mathts-workbook` and its `mtsw` CLI operate independently for headless and terminal workflows. `@danielsimonjr/mathts-workbench` layers a desktop GUI and host bridge on top while keeping `electron` as an **optional** peer dependency so programmatic Node consumers never have to install Electron.
 
 ### Key Capabilities
 
 - **Multi-tab worksheet editor** supporting `.mtsw` v1.0 (`code`, `test`, `data`, `equation`, `markdown`, `visualization`) and `.mtsw` v2.0 (`tensor` Einstein summation, `import`, `export`) cells, explicit cell dependencies, transitive downstream invalidation (`Stale` indicators), and up to 100 steps of per-tab undo/redo history.
-- **Explicit, isolated, incremental execution** — Opening either format displays stored values without running any cells. Running a cell or whole sheet executes in a Node `worker_threads` worker with per-session incremental caching, compiled expression caching, zero-copy TypedArray transfers, selectable execution backend (`JS (f64)`, `WASM`, `WebGPU (f32)` via Settings or `MATHTS_BACKEND`), optional per-cell timing diagnostics, memory limits, and cancellation/timeout handling.
-- **Scientific tools & FourJS visualization** — Searchable **Functions**, **Constants**, and **Units** library, collapsible scientific keypad, allowlisted unit converter, and a collapsible **Visualize** pane (`Output | Graph | 3D View`) combining offline SciEngJS Graphviz dependency graph rendering with an interactive FourJS 3D viewport (`WebGPU → WebGL → Canvas2D → SVG`) and canonical `.gltf`/`.glb`/`.usda`/`.svg` scene export.
+- **Explicit, isolated, incremental execution** — Opening either format displays stored values without running any cells. Running a cell or whole sheet executes in a Node `worker_threads` worker with per-session incremental caching, compiled expression caching, zero-copy TypedArray transfers, selectable execution backend (`JS (f64)`, `WASM`, `WebGPU (f32)` via Settings), optional per-cell timing diagnostics, memory limits, and cancellation/timeout handling.
+- **Scientific tools & FourJS visualization** — Searchable **Functions**, **Constants**, and **Units** library, collapsible scientific keypad, allowlisted unit converter, and a collapsible **Visualize** pane (`Output | Graph | 3D View`) combining offline SciEngJS Graphviz dependency graph rendering with an interactive FourJS 3D viewport (`WebGPU → WebGL2 → Canvas 2D → SVG`) and `.gltf`/`.glb`/`.usda`/`.svg` scene export. **3D View** and these exports currently use a sample surface, independent of the selected cell. Even from **Graph**, SVG exports the sample scene. Choose DOT for the workbook dependency graph.
 - **Offline SciEngJS rendering pool** — Warm persistent workers with SHA-256 LRU caching and zero-copy `ArrayBuffer` transfers render MathML equations (PNG/SVG), Graphviz `.dot` diagrams, SMILES/MOL chemistry, and Manifold CAD locally without evaluating expressions or touching the network.
 - **Multi-format I/O & local file handling** — Fast in-process static exports for HTML, LaTeX (standalone & fragment), Jupyter (`.ipynb`), JSON, Graphviz DOT, and Mermaid, plus PDF, Lean 4, `.mdz` archive conversion, and structured JSON/YAML workbook import.
 - **Hardened Electron sandbox** — Renderer runs with `sandbox: true`, `contextIsolation: true`, `nodeIntegration: false`, `webSecurity: true`, strict Content-Security-Policy, a minimal `window.workbench` preload bridge, and per-frame IPC sender validation.
@@ -180,7 +181,9 @@ node workbench/dist/cli.js
 
 ### Opening and sharing MDZ workbooks
 
-New tabs default to YAML. Use the arrow beside **Save** and choose **Save as MDZ (.mdz)…** to create an archive at a new path. **Save** retains the linked format. **Save as YAML (.mtsw)…** recovers the source in a new file. Both options keep the original on disk and link the tab to the new file.
+New tabs default to v1.0 YAML. **Save** retains the linked format. Use the arrow beside **Save** and choose **Save as MDZ (.mdz)…** to create a v1.0 workbook archive or **Save as YAML (.mtsw)…** to recover the source in a new file. Both options keep the original on disk and link the tab to the new file.
+
+Existing MDZ archives use the workbook v1 profile. To enable `tensor`, `import` and `export` cells, save a v1.0 YAML copy first and choose **Upgrade workbook to .mtsw v2.0** in **Settings**. The upgrade action is hidden for MDZ tabs. Version 2.0 workbooks can only be saved as YAML.
 
 Opening an archive checks its profile, digests and static preview. Anyone can create an archive that passes these checks. Review the source before choosing **Run once** for each calculation. Reopened MDZ tests show **Not run**. Static MDZ reports flag stored values as potentially stale and leave test badges neutral.
 
@@ -251,11 +254,12 @@ The Workbook desktop workflow installs the packed packages in a clean directory 
 
 ### Environment Variables
 
-| Variable                                                       | Used by                              | Description                                                                                                                                                |
-| -------------------------------------------------------------- | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `WORKBENCH_SCREENSHOT`                                         | `smoke.mjs`                          | Optional output path (e.g., an absolute `.png` path). When set during `smoke`, captures a screenshot of the initial desktop window to that path.           |
-| `ELECTRON_RUN_AS_NODE`                                         | `host.mts` (set internally to `'1'`) | Passed to the child `process.execPath` when invoking `@danielsimonjr/mathts-workbook/dist/cli.js` during `exportHtml()`, so Electron runs the CLI as Node. |
-| `APPDATA`, `LOCALAPPDATA`, `XDG_CONFIG_HOME`, `XDG_CACHE_HOME` | `turbo.json` (`passThroughEnv`)      | Forwarded into `@danielsimonjr/mathts-workbench#test` and `#test:coverage` tasks for platform config and cache directories.                                |
+| Variable                                                       | Used by                                   | Description                                                                                                                                      |
+| -------------------------------------------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `WORKBENCH_SCREENSHOT`                                         | `smoke.mjs`                               | Optional output path (e.g., an absolute `.png` path). When set during `smoke`, captures a screenshot of the initial desktop window to that path. |
+| `ELECTRON_RUN_AS_NODE`                                         | `export-io.mts` (set internally to `'1'`) | Runs the workbook CLI under Node for PDF, Lean and supported live exports. Static HTML runs in-process.                                          |
+| `MATHTS_BACKEND`                                               | Workbook `configureBackend()`             | Default backend (`js`, `wasm` or `webgpu`) when no explicit preference is supplied.                                                              |
+| `APPDATA`, `LOCALAPPDATA`, `XDG_CONFIG_HOME`, `XDG_CACHE_HOME` | `turbo.json` (`passThroughEnv`)           | Forwarded into `@danielsimonjr/mathts-workbench#test` and `#test:coverage` tasks for platform config and cache directories.                      |
 
 ### `bunfig.toml`
 
@@ -270,20 +274,20 @@ This keeps `workbench` scripts executing under real Node.js instead of Bun's Nod
 
 ### Host, Worker, and UI Limits
 
-| Setting / Limit                | Value                                                                                                                                                             | Source                                                                                     |
-| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| Calculation and export timeout | `30_000` ms by default. The `DesktopHost` constructor accepts an override.                                                                                        | `host.mts` applies it to a calculation or the HTML export subprocess                       |
-| Max concurrent runs per host   | `2` active runs (`1` idle worker kept warm)                                                                                                                       | `host.mts`                                                                                 |
-| Calculation worker heap limit  | `maxOldGenerationSizeMb: 512`                                                                                                                                     | `host.mts` (`spawn()`)                                                                     |
-| File worker                    | One request per window, `maxOldGenerationSizeMb: 512`. Open and preparation each have a fixed 30-second limit. Writes have no timeout.                            | `documents.mts`, `document-worker.mts`                                                     |
-| Max workbook / result size     | `4 MiB` (`4 * 1024 * 1024` bytes)                                                                                                                                 | `documents.mts` (decoded source and serialized snapshots), `worker.mts` (serialized reply) |
-| Supported workbook version     | v1 YAML (`.mtsw`) or MathTS MDZ (`.mdz`)                                                                                                                          | `documents.mts` (version) and `host.mts` (file checks)                                     |
-| Equation preview source limit  | `2,048` characters, one preview at a time                                                                                                                         | `preview.mts`                                                                              |
-| Equation preview worker limit  | `30_000` ms outer timeout, `maxOldGenerationSizeMb: 384`                                                                                                          | `preview.mts`                                                                              |
-| SciEngJS render limits         | `allowNetwork: 'none'`, `scale: 2`, `maxMathChars: 32_768`, `maxSourceBytes: 65_536`, `maxMemoryMb: 192`, `timeoutMs: 12_000`; PNG ≤ `1 MiB` and ≤ `4,000,000` px | `preview-worker.mts`                                                                       |
-| Desktop window geometry        | Initial up to `1360×940` (clamped to work area), minimum `820×620`, `useContentSize: true`, `autoHideMenuBar: true`                                               | `main.mts`                                                                                 |
-| Undo history depth             | `100` frames per `Sheet`                                                                                                                                          | `model.mts`                                                                                |
-| Local renderer preferences     | `localStorage` keys `precision` (`5`, `8`, `12`, or `0` for full precision) and `angle` (`Radians` or `Degrees`)                                                  | `renderer.mts`                                                                             |
+| Setting / Limit                    | Value                                                                                                                                                             | Source                                                                                     |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Calculation and CLI export timeout | `30_000` ms by default. The `DesktopHost` constructor accepts an override.                                                                                        | `host.mts` and `export-io.mts`                                                             |
+| Max concurrent runs per host       | `2` active runs (`1` idle worker kept warm)                                                                                                                       | `host.mts`                                                                                 |
+| Calculation worker heap limit      | `maxOldGenerationSizeMb: 512`                                                                                                                                     | `host.mts` (`spawn()`)                                                                     |
+| File worker                        | One request per window, `maxOldGenerationSizeMb: 512`. Open and preparation each have a fixed 30-second limit. Writes have no timeout.                            | `documents.mts`, `document-worker.mts`                                                     |
+| Max workbook / result size         | `4 MiB` (`4 * 1024 * 1024` bytes)                                                                                                                                 | `documents.mts` (decoded source and serialized snapshots), `worker.mts` (serialized reply) |
+| Supported workbook versions        | YAML (`.mtsw`) v1.0 and v2.0, MathTS MDZ (`.mdz`) workbook v1.0 only                                                                                              | `documents.mts` and `host.mts`                                                             |
+| Equation preview source limit      | `2,048` characters, one preview at a time                                                                                                                         | `preview.mts`                                                                              |
+| Equation preview worker limit      | `30_000` ms outer timeout, `maxOldGenerationSizeMb: 384`                                                                                                          | `preview.mts`                                                                              |
+| SciEngJS render limits             | `allowNetwork: 'none'`, `scale: 2`, `maxMathChars: 32_768`, `maxSourceBytes: 65_536`, `maxMemoryMb: 192`, `timeoutMs: 12_000`; PNG ≤ `1 MiB` and ≤ `4,000,000` px | `preview-worker.mts`                                                                       |
+| Desktop window geometry            | Initial up to `1360×940` (clamped to work area), minimum `820×620`, `useContentSize: true`, `autoHideMenuBar: true`                                               | `main.mts`                                                                                 |
+| Undo history depth                 | `100` frames per `Sheet`                                                                                                                                          | `model.mts`                                                                                |
+| Local renderer preferences         | `localStorage` keys `precision` (`5`, `8`, `12` or `0` for full precision), `angle` (`Radians` or `Degrees`), `backend` and `showTiming`                          | `renderer.mts`                                                                             |
 
 ---
 
@@ -295,16 +299,34 @@ This keeps `workbench` scripts executing under real Node.js instead of Bun's Nod
 
 #### `DesktopHost`
 
-Implements `Workbench`. Owns document capability tokens, file validation, worker lifetimes, equation preview serialization, HTML export, and unit conversions for one session or window.
+Implements `Workbench`. Owns document capability tokens, file validation, worker lifetimes, scientific rendering, structured import, workbook and scene exports, backend controls and unit conversions for one session or window.
 
-Await each file operation. A concurrent request to the same file worker rejects with `Wait for the current file operation to finish.` This can also happen while an HTML export prepares or writes its temporary workbook. Calculations and equation previews use separate workers.
+Await each file operation. A concurrent request to the same file worker rejects with `Wait for the current file operation to finish.` This can also happen while a PDF or Lean export writes its temporary workbook. Calculations and equation previews use separate workers.
 
 Call `host.dispose()` when the session ends. It stops pending reads and preparation. A write already underway can finish and release its file lock. A released token stays invalid even if the write succeeds.
 
 ```ts example
+export type SaveDialogExtension =
+  | 'mtsw'
+  | 'mdz'
+  | 'html'
+  | 'tex'
+  | 'pdf'
+  | 'ipynb'
+  | 'json'
+  | 'lean'
+  | 'dot'
+  | 'mmd'
+  | 'gltf'
+  | 'glb'
+  | 'usda'
+  | 'svg';
+
+/** Native file dialog callbacks supplied by the Electron window or test harness. */
 export interface Dialogs {
   open(): Promise<string | undefined>;
-  save(name: string, extension: 'mtsw' | 'mdz' | 'html'): Promise<string | undefined>;
+  openStructured?(): Promise<string | undefined>;
+  save(name: string, extension: SaveDialogExtension): Promise<string | undefined>;
   confirmNormalize?(name: string): Promise<boolean>;
   confirmRun?(name: string): boolean;
 }
@@ -313,16 +335,26 @@ export class DesktopHost implements Workbench {
   constructor(dialogs: Dialogs, timeoutMs?: number); // default timeoutMs = 30_000
 
   get hasChanges(): boolean;
-  dirty(count: number): void;
 
+  preview(source: string): Promise<string>;
   open(): Promise<OpenFile | null>;
   save(file: SaveFile): Promise<{ token: string; name: string } | null>;
-  release(token: string): Promise<void>;
   exportHtml(workbook: Workbook, token?: string): Promise<boolean>;
-
-  run(request: Run): Promise<{ ok: boolean; cells: Result[] }>;
+  exportFormat(workbook: Workbook, format: ExportFormat, token?: string): Promise<boolean>;
+  exportScene(spec: Scene3DSpec, format: SceneExportFormat, title?: string): Promise<boolean>;
+  importStructured(): Promise<OpenFile | null>;
+  renderGraph(
+    cells: Cell[],
+    statuses?: Record<string, CellGraphStatus>,
+    format?: 'svg' | 'png'
+  ): Promise<GraphRenderReply>;
+  renderDiagram(spec: SciEngDiagramSpec, format?: 'svg' | 'png'): Promise<DiagramRenderReply>;
+  configureBackend(preference: WorkbookBackendPreference): Promise<BackendDiagnostics>;
+  backendDiagnostics(): Promise<BackendDiagnostics>;
+  run(request: Run): Promise<RunReply>;
   cancel(id: string): Promise<void>;
-  preview: (source: string) => Promise<string>;
+  release(token: string): Promise<void>;
+  dirty(count: number): void;
   convert(value: number, from: string, to: string): Promise<number>;
 
   dispose(): void;
@@ -366,10 +398,13 @@ export class Sheet {
   constructor(workbook: Workbook, name: string, token?: string);
 
   get dirty(): boolean;
+  get cellChanges(): { from: string | null; to: string }[];
   get isArchive(): boolean;
+  get isV2(): boolean;
   get canUndo(): boolean;
   get canRedo(): boolean;
 
+  upgradeToV2(): void;
   edit(id: string, content: string): void;
   endEdit(): void;
   configure(id: string, update: { id: string; type: Cell['type']; dependsOn: string[] }): void;
@@ -390,14 +425,18 @@ export class Sheet {
 }
 ```
 
+Read `sheet.isV2` to check the schema. `sheet.upgradeToV2()` is undoable and rejects MDZ tabs. For an archive, save the v1.0 source with `saveAs: true` and `format: 'mtsw'`, then call `sheet.saved` with the returned token, name and saved snapshot before upgrading.
+
 Use `sheet.stop(id)` when handling a rejected run. It returns `false` if that run is no longer active and leaves any newer run alone. To stop a calculation yourself, capture `sheet.running`, stop that request on the sheet and pass its ID to `host.cancel(id)` to terminate the worker.
 
 ### Equation Preview (`preview.mts`)
 
-Parses a MathTS expression (up to 2,048 characters) without evaluating it and renders an offline PNG data URL (`data:image/png;base64,...`) in an isolated worker thread. Only one preview can run at a time.
+Parses a MathTS expression (up to 2,048 characters) without evaluating it and renders an offline PNG data URL (`data:image/png;base64,...`) in an isolated worker thread. Only one preview can run at a time. `previewEquation` also supports sanitized inline SVG with `{ format: 'svg' }`.
 
 ```ts example
 export function preview(source: string, signal?: AbortSignal): Promise<string>;
+export function previewEquation(source: string, options?: PreviewOptions): Promise<string>;
+export function disposePreviewWorker(): Promise<void>;
 ```
 
 ### Scientific Catalog & Helpers (`catalog.mts`)
@@ -442,7 +481,19 @@ export function insertion(source: string, degrees: boolean): Insertion;
 ### Contract Types (`contract.mts`)
 
 ```ts example
-import type { CellResult, Workbook } from '@danielsimonjr/mathts-workbook';
+import type {
+  BackendDiagnostics,
+  Cell,
+  CellResult,
+  Workbook,
+  WorkbookBackendPreference,
+} from '@danielsimonjr/mathts-workbook';
+import type {
+  CellGraphStatus,
+  ExportFormat,
+  Scene3DSpec,
+  SciEngDiagramSpec,
+} from '@danielsimonjr/mathts-workbench';
 
 export interface OpenFile {
   token: string;
@@ -456,23 +507,65 @@ export interface SaveFile {
   workbook: Workbook;
   saveAs: boolean;
   format?: 'mtsw' | 'mdz';
+  cellChanges?: { from: string | null; to: string }[];
 }
 
 export type Result = Omit<CellResult, 'output'> & { output?: string; value?: unknown };
 
 export interface Run {
-  token?: string;
   id: string;
+  token?: string;
   workbook: Workbook;
   only?: string;
+  backend?: WorkbookBackendPreference;
+  parallel?: boolean;
+  incremental?: boolean;
+  sessionKey?: string;
+  cachedOutputs?: Record<string, unknown>;
 }
 
+export interface RunReply {
+  ok: boolean;
+  cells: Result[];
+  backend?: BackendDiagnostics;
+  cachedCount?: number;
+}
+
+export interface GraphRenderReply {
+  dot: string;
+  data: string;
+  mime: string;
+  nodeCount: number;
+  edgeCount: number;
+  cached: boolean;
+}
+
+export interface DiagramRenderReply {
+  data: string;
+  mime: string;
+  cached: boolean;
+}
+
+export type SceneExportFormat = 'gltf' | 'glb' | 'usda' | 'svg';
+
+/** The only operations the sandboxed window can request. */
 export interface Workbench {
-  preview: (source: string) => Promise<string>;
+  preview(source: string): Promise<string>;
   open(): Promise<OpenFile | null>;
   save(file: SaveFile): Promise<{ token: string; name: string } | null>;
   exportHtml(workbook: Workbook, token?: string): Promise<boolean>;
-  run(request: Run): Promise<{ ok: boolean; cells: Result[] }>;
+  exportFormat(workbook: Workbook, format: ExportFormat, token?: string): Promise<boolean>;
+  exportScene(spec: Scene3DSpec, format: SceneExportFormat, title?: string): Promise<boolean>;
+  importStructured(): Promise<OpenFile | null>;
+  renderGraph(
+    cells: Cell[],
+    statuses?: Record<string, CellGraphStatus>,
+    format?: 'svg' | 'png'
+  ): Promise<GraphRenderReply>;
+  renderDiagram(spec: SciEngDiagramSpec, format?: 'svg' | 'png'): Promise<DiagramRenderReply>;
+  configureBackend(preference: WorkbookBackendPreference): Promise<BackendDiagnostics>;
+  backendDiagnostics(): Promise<BackendDiagnostics>;
+  run(request: Run): Promise<RunReply>;
   cancel(id: string): Promise<void>;
   release(token: string): Promise<void>;
   dirty(count: number): void;
@@ -482,9 +575,11 @@ export interface Workbench {
 
 For file-backed tabs, construct `new Sheet(file.workbook, file.name, file.token)` with the result of `host.open()`. Pass `sheet.start(...)` directly to `host.run`, and use `host.exportHtml(sheet.snapshot(), sheet.token)`. The token identifies the open file and its format. Omitting it treats the snapshot as a new workbook and skips MDZ-specific behavior.
 
-For each MDZ run, `DesktopHost` calls `dialogs.confirmRun(name)` synchronously. If the callback is absent or declines, the run is cancelled. When converting formats, call `host.save` with `saveAs: true` and the desired `format`. After a successful save, call `sheet.saved` with the returned token, name and saved snapshot.
+For each MDZ run, `DesktopHost` calls `dialogs.confirmRun(name)` synchronously. If the callback is absent or declines, the run is cancelled. When converting formats, call `host.save` with `saveAs: true` and the desired `format`.
 
-`Result.output` holds the formatted text. `Result.value` preserves plain data, including `NaN` and both infinities. The worker copies shared rows independently so snapshots need no YAML aliases for them. Cyclic data and MathTS class instances use the formatted text instead.
+Pass `cellChanges: sheet.cellChanges` alongside `workbook: sheet.snapshot()` on both Save and Save As. The file worker applies explicit renames to the original source so a cell keeps its comments and display settings. A null `from` identifies a replacement that reuses a deleted ID. Save annotated renames individually before changing a cell’s contents. After a successful save, call `sheet.saved` with the returned token, name and the exact snapshot passed to `host.save`.
+
+`Result.output` holds the formatted text. `Result.value` preserves plain data, including `NaN` and both infinities. A `Float64Array`, `Float32Array` or `Uint8Array` returned as a cell value stays typed on the result. `Sheet.finish` stores its elements in a plain array so the YAML output is a sequence. The worker copies shared rows independently so snapshots need no YAML aliases for them. Cyclic data and MathTS class instances use the formatted text instead.
 
 ### Usage Examples
 
@@ -545,12 +640,18 @@ workbench/
 ├── main.mts              # Electron main process (window, security policy, dialogs, IPC)
 ├── preload.mts           # Sandboxed preload script exposing `window.workbench` via contextBridge
 ├── contract.mts          # Shared IPC & host types (`Workbench`, `OpenFile`, `SaveFile`, `Run`, `Result`)
-├── host.mts              # `DesktopHost` (file tokens, validation, worker pool, HTML export, units)
+├── host.mts              # `DesktopHost` (file tokens, workers, rendering, import, export, units)
 ├── documents.mts         # DocumentWorker, request types and workbook validation
 ├── document-worker.mts   # Worker thread for file reads, snapshot preparation and writes
 ├── worker.mts            # `worker_threads` workbook evaluator (createExecutor + plain IPC filtering)
 ├── preview.mts           # Worker wrapper (`preview`) managing timeout, abort, and concurrency
-├── preview-worker.mts    # `worker_threads` MathML-to-PNG renderer backed by `@danielsimonjr/sciengjs`
+├── diagram.mts              # SciEngJS pool, diagram and dependency graph renderers
+├── scieng-worker.mts        # Worker thread for scientific rendering
+├── export-io.mts            # Structured import and document exports
+├── fourjs-shell.mts         # Visualization tabs, export picker and backend controls
+├── scene3d.mts              # Scene builders, viewport and headless SVG projection
+├── scene-export.mts         # glTF, GLB, OpenUSD ASCII and SVG scene exports
+├── preview-worker.mts    # `worker_threads` MathML-to-PNG/SVG renderer backed by `@danielsimonjr/sciengjs`
 ├── model.mts             # `Sheet`, `blank`, `starter` (per-tab state, invalidation, undo/redo)
 ├── catalog.mts           # Static library (`catalog`), `unitGroups`, `keypadRows`, `validPair`, `insertion`
 ├── renderer.mts          # Browser renderer entry point (tabs, commands, shortcuts, local preferences)

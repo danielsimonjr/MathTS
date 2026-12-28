@@ -1,5 +1,5 @@
 /**
- * Interactive 2D/3D Scientific Visualization Pipeline built on @danielsimonjr/fourjs.
+ * Interactive 2D/3D Scientific Visualization Pipeline built on FourJS.
  *
  * Implements §9.2 of the MathTS Scientific Workbench Specification:
  * - Backend negotiation: WebGPU -> WebGL2 -> Canvas2D -> SVG
@@ -14,28 +14,28 @@ import {
   axesGeometry,
   gridGeometry,
   type GeometryIndexArray,
-} from '@danielsimonjr/fourjs/geometry';
-import { Material, StandardMaterial, UnlitMaterial } from '@danielsimonjr/fourjs/materials';
-import { Vector3, linearToSrgb, parseColor, srgbToLinearRGBA } from '@danielsimonjr/fourjs/math';
-import { Mesh, Renderable, type Renderer } from '@danielsimonjr/fourjs/render';
-import { Canvas2dRenderer, isCanvas2dSupported } from '@danielsimonjr/fourjs/render-canvas';
+} from '@danielsimonjr/fourjs-geometry';
+import { Material, StandardMaterial, UnlitMaterial } from '@danielsimonjr/fourjs-materials';
+import { Vector3, linearToSrgb, parseColor, srgbToLinearRGBA } from '@danielsimonjr/fourjs-math';
+import { Mesh, Renderable, type Renderer } from '@danielsimonjr/fourjs-render';
+import { Canvas2dRenderer, isCanvas2dSupported } from '@danielsimonjr/fourjs-render-canvas';
 import {
   SVG_NAMESPACE,
   SvgRenderer,
   isSvgSupported,
   isSvgSurface,
   projectScene,
-} from '@danielsimonjr/fourjs/render-svg';
+} from '@danielsimonjr/fourjs-render-svg';
 import {
   WebglRenderer,
   isWebgl2Supported,
   probeWebgl2Context,
-} from '@danielsimonjr/fourjs/render-webgl';
+} from '@danielsimonjr/fourjs-render-webgl';
 import {
   WebgpuRenderer,
   isWebgpuSupported,
   probeWebgpuAdapter,
-} from '@danielsimonjr/fourjs/render-webgpu';
+} from '@danielsimonjr/fourjs-render-webgpu';
 import {
   DirectionalLight,
   HemisphereLight,
@@ -43,7 +43,7 @@ import {
   Scene,
   createFullscreenViewport,
   resolveWorldTransforms,
-} from '@danielsimonjr/fourjs/scene';
+} from '@danielsimonjr/fourjs-scene';
 
 export type RenderBackend = 'webgpu' | 'webgl' | 'canvas' | 'svg';
 
@@ -1882,7 +1882,7 @@ export function isBuiltScientificScene(
 }
 
 /**
- * Project a FourJS scientific 3D scene to standalone SVG using @danielsimonjr/fourjs/render-svg.
+ * Project a FourJS scientific 3D scene to standalone SVG using @danielsimonjr/fourjs-render-svg.
  * Works identically in Node (headless) and browsers without requiring a GPU.
  */
 export function renderSceneToSvg(

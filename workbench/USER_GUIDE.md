@@ -1,6 +1,6 @@
 # MathTS Workbench User Guide
 
-**MathTS Workbench** (`@danielsimonjr/mathts-workbench`) is the desktop editor and runner for MathTS scientific workbooks (`.mtsw` and `.mdz`). It combines a multi-tab reactive worksheet, an isolated off-thread MathTS evaluator, local SciEngJS equation previews, a searchable function/constant/unit library, a scientific keypad, an inline unit converter, and offline static HTML export inside a sandboxed Electron window.
+**MathTS Workbench** (`@danielsimonjr/mathts-workbench`) is the desktop editor and runner for MathTS scientific workbooks (`.mtsw` and `.mdz`). It combines a multi-tab reactive worksheet, an isolated off-thread MathTS evaluator, local SciEngJS equation previews, a searchable function/constant/unit library, a scientific keypad, an inline unit converter, a dependency graph, a sample 3D viewport and offline exports inside a sandboxed Electron window.
 
 ## Contents
 
@@ -13,7 +13,7 @@
 7. [Equation Preview (SciEngJS)](#7-equation-preview-sciengjs)
 8. [Scientific Tools: Library, Keypad & Unit Converter](#8-scientific-tools-library-keypad--unit-converter)
 9. [Opening and Saving Workbooks](#9-opening-and-saving-workbooks)
-10. [Exporting Static HTML](#10-exporting-static-html)
+10. [Multi-Format Export, 3D Scenes & Structured Import](#10-multi-format-export-3d-scenes--structured-import)
 11. [Settings, Undo & Redo](#11-settings-undo--redo)
 12. [Troubleshooting & Error States](#12-troubleshooting--error-states)
 13. [Related Documentation](#13-related-documentation)
@@ -146,6 +146,7 @@ Wait for **Saved** before closing the window. Closing can interrupt a file read 
 Workbench allows opening the same `.mtsw` or `.mdz` file in more than one tab (each tab receives its own document token and records the file's SHA-256 digest at open/save time). Save conflict protection depends on whether the target path is the tab's own already-linked file:
 
 - **Save** to a linked path is allowed even when another tab has the same file open. Workbench checks that the on-disk SHA-256 digest still matches the snapshot from this tab’s last open or save. If a different tab or application has changed the file, use **Save as** to keep your edits in a new file.
+- If an MDZ cell has comments or display settings, save its new ID before changing its contents or renaming another cell. Workbench keeps those notes on the renamed cell. If you need to reuse the ID for an unrelated cell, save the deletion before creating its replacement.
 - **Saving an unlinked tab or using Save as…:** Choose an unused path. If the target path is already linked to another open tab, Workbench rejects the save with **`The target is already open in another tab.`**
 
 ---
@@ -169,7 +170,7 @@ There is no native Reload menu item (preventing accidental reloads that would by
 | **New** (`#new`)                                                | `New` / `New workbook`                                  | Always enabled                                                      | Creates a new `Untitled N` tab with one empty `code` cell (`cell1`).                                                                                                                                                                                                                                                                                                                      |
 | **Open** (`#open`)                                              | `Open` / `Open workbook`                                | Always enabled                                                      | Opens the native `.mtsw` / `.mdz` picker and loads the chosen workbook into a new tab.                                                                                                                                                                                                                                                                                                    |
 | **Save** (`#save`)                                              | `Save` / `Save workbook`                                | Always enabled (in-flight saves on the same tab are deduplicated)   | Saves to the linked workbook, or opens the **Save workbook** dialog if the tab has not been saved yet. May prompt to confirm YAML normalization (see [Section 9](#9-opening-and-saving-workbooks)).                                                                                                                                                                                       |
-| **Save options** (`#save-options`)                              | `Save options` (chevron beside **Save**)                | Always enabled                                                      | Choose **Save as YAML (.mtsw)…** or **Save as MDZ (.mdz)…** to create a copy.                                                                                                                                                                                                                                                                                                             |
+| **Save options** (`#save-options`)                              | `Save options` (chevron beside **Save**)                | Always enabled                                                      | Choose **Save as YAML (.mtsw)…** to create a copy. For v1.0 workbooks, **Save as MDZ (.mdz)…** is also available.                                                                                                                                                                                                                                                                         |
 | **Export** (`#export`) + **Export formats** (`#export-options`) | `Export` + chevron dropdown                             | Always enabled (one export at a time)                               | Clicking **Export** writes an offline static HTML5 report in-process. Clicking the chevron opens **Export & I/O formats** for HTML, LaTeX (`.tex` standalone or fragment), PDF (`.pdf`), Jupyter (`.ipynb`), JSON report (`.json`), Lean 4 (`.lean`), Graphviz (`.dot`), Mermaid (`.mmd`), 3D scenes (`.gltf`, `.glb`, `.usda`, `.svg`), and **Import structured JSON / YAML workbook…**. |
 | **Run all** (`#run-all`)                                        | `Run all` / `Run all (Ctrl or Command + Shift + Enter)` | Disabled while the active tab is running or has `0` cells           | Executes every cell in the active tab in topological dependency order.                                                                                                                                                                                                                                                                                                                    |
 | **Run cell** (`#run-cell`)                                      | `Run cell` / `Run cell (Ctrl or Command + Enter)`       | Hidden while running; disabled when no cell is selected             | Executes the selected cell and all of its transitive dependencies in order.                                                                                                                                                                                                                                                                                                               |
@@ -178,14 +179,14 @@ There is no native Reload menu item (preventing accidental reloads that would by
 
 ### Worksheet Toolbar (`#toolbar`)
 
-| Control                       | Label / Tooltip                                                   | Enabled State                                      | Behavior                                                                                                                                                                                                                                          |
-| ----------------------------- | ----------------------------------------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Workbook title** (`#title`) | Displays `metadata.title` (or tab name) / `Rename workbook`       | Always enabled                                     | Opens the **Rename workbook** dialog (`Title` field + **Cancel** / **Apply**). Updates `metadata.title`, window title, and undo history.                                                                                                          |
-| **Cell count** (`#count`)     | `<N> cell` / `<N> cells`                                          | Read-only indicator                                | Live count of cells in the active workbook.                                                                                                                                                                                                       |
-| **Visualize** (`#viz-toggle`) | `Visualize` / `Toggle dependency graph and 3D visualization pane` | Always enabled                                     | Opens or closes the docked FourJS-UI Visualization Pane with **Output**, **Graph** (live SciEngJS `@viz-js/viz` dependency graph), and **3D View** (interactive FourJS 3D viewport with orbit/pan/zoom and `.gltf`/`.glb`/`.usda`/`.svg` export). |
-| **Add cell** (`#add`)         | `Add cell`                                                        | Always enabled                                     | Opens the **Add cell** dialog with the 6 v1.0 cell types (plus `tensor`, `import`, and `export` once upgraded to `.mtsw` v2.0 in Settings).                                                                                                       |
-| **Undo** (`#undo`)            | `Undo`                                                            | Disabled when the active tab's undo stack is empty | Reverts the last worksheet edit and focuses the restored active cell.                                                                                                                                                                             |
-| **Redo** (`#redo`)            | `Redo`                                                            | Disabled when the active tab's redo stack is empty | Re-applies the last undone edit and focuses the restored active cell.                                                                                                                                                                             |
+| Control                       | Label / Tooltip                                                   | Enabled State                                      | Behavior                                                                                                                                                                                                                                             |
+| ----------------------------- | ----------------------------------------------------------------- | -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Workbook title** (`#title`) | Displays `metadata.title` (or tab name) / `Rename workbook`       | Always enabled                                     | Opens the **Rename workbook** dialog (`Title` field + **Cancel** / **Apply**). Updates `metadata.title`, window title, and undo history.                                                                                                             |
+| **Cell count** (`#count`)     | `<N> cell` / `<N> cells`                                          | Read-only indicator                                | Live count of cells in the active workbook.                                                                                                                                                                                                          |
+| **Visualize** (`#viz-toggle`) | `Visualize` / `Toggle dependency graph and 3D visualization pane` | Always enabled                                     | Opens or closes the docked FourJS-UI Visualization Pane with **Output**, **Graph** (live SciEngJS `@viz-js/viz` dependency graph), and **3D View** (interactive FourJS sample surface with orbit/pan/zoom and `.gltf`/`.glb`/`.usda`/`.svg` export). |
+| **Add cell** (`#add`)         | `Add cell`                                                        | Always enabled                                     | Opens the **Add cell** dialog with the 6 v1.0 cell types (plus `tensor`, `import`, and `export` once upgraded to `.mtsw` v2.0 in Settings).                                                                                                          |
+| **Undo** (`#undo`)            | `Undo`                                                            | Disabled when the active tab's undo stack is empty | Reverts the last worksheet edit and focuses the restored active cell.                                                                                                                                                                                |
+| **Redo** (`#redo`)            | `Redo`                                                            | Disabled when the active tab's redo stack is empty | Re-applies the last undone edit and focuses the restored active cell.                                                                                                                                                                                |
 
 ### Bottom Status Bar (`<footer>`)
 
@@ -233,7 +234,7 @@ Global workbook shortcuts are disabled while a modal dialog is open, during IME 
 
 ### Supported Cell Types
 
-Workbench supports **6 cell types** (matching `@danielsimonjr/mathts-workbook` execution and export):
+Both workbook versions support the following six cell types.
 
 | Type                | Evaluation Behavior                                                                                                              | Result Column in Editor                                                                                     | HTML Export Appearance                                                              |
 | ------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
@@ -243,6 +244,8 @@ Workbench supports **6 cell types** (matching `@danielsimonjr/mathts-workbook` e
 | **`equation`**      | Display-only MathTS formula; **not evaluated** during runs.                                                                      | **`Preview equation`** button whenever content is non-empty (renders via SciEngJS).                         | Centered native MathML (`<math>`).                                                  |
 | **`markdown`**      | Display-only Markdown prose; **not evaluated** during runs.                                                                      | `—` (muted, disabled).                                                                                      | Rendered HTML prose.                                                                |
 | **`visualization`** | Display-only YAML chart specification (`type`: `line` / `scatter` / `bar`, `title`, `x: { label, data }`, `y: { label, data }`). | `—` (muted, disabled).                                                                                      | Inline SVG chart resolved from referenced cell outputs or inline arrays.            |
+
+Version 2.0 YAML adds three cell types. **Tensor** evaluates tensor expressions, including Einstein summation. **Import** and **Export** validate descriptions of data sources and artifacts. Running these cells does not read or write files. Use the **Export** menu for file operations.
 
 > **Example `visualization` cell content:**
 >
@@ -262,6 +265,7 @@ Each row in the worksheet canvas has five columns:
    - **Row badges:**
      - `✓` (green): `test` cell
      - `∫` (violet): `equation` cell
+     - `⊗`, `↙` and `↗`: `tensor`, `import` and `export` cells in v2.0 YAML
      - `¶` (blue): `markdown` cell
      - `▥` (blue): `visualization` cell
      - `≡` (blue): `data` cell, or a `code` cell containing a `to` unit conversion (e.g., `1 KiB to B`)
@@ -275,12 +279,12 @@ Each row in the worksheet canvas has five columns:
 
 ### Creating, Selecting, Reordering & Deleting Cells
 
-- **Add a cell:** Click **Add cell** in the worksheet toolbar (or **Add your first cell** on an empty worksheet) and pick one of **Code**, **Test**, **Data**, **Equation**, **Markdown**, or **Visualization**. Workbench assigns the lowest unused `cellN` ID (`cell1`, `cell2`, …), appends the row to the bottom, selects it, and focuses its editor.
+- **Add a cell:** Click **Add cell** in the worksheet toolbar (or **Add your first cell** on an empty worksheet) and choose one of the cell types available for the workbook version. Workbench assigns the lowest unused `cellN` ID (`cell1`, `cell2`, …), appends the row to the bottom, selects it, and focuses its editor.
   - _Tip:_ Inserting from the Library, Keypad, or Converter while a worksheet has `0` cells automatically creates `cell1` (`code`) first.
 - **Select a cell:** Click anywhere on a row or focus its textarea. The active row highlights in mint green with a 5 px teal left accent bar, and the footer updates to `Active cell · <id>`.
 - **Configure, rename, reorder, or delete a cell:** Click the cell's **name/badge** button or its **`…`** button to open **Cell settings**:
   - **Cell ID:** Must start with a letter or underscore and contain only letters, digits, or underscores (`/^[A-Za-z_][A-Za-z_0-9]*$/`). Must be unique across the workbook. You cannot rename a cell while another cell lists it in `Depends on` (remove that dependency first). Renaming does **not** rewrite expression text in other cells.
-  - **Cell type:** Switch between `code`, `test`, `data`, `equation`, `markdown`, and `visualization`.
+  - **Cell type:** Choose among the six standard types or, in v2.0 YAML, `tensor`, `import` and `export`.
   - **Depends on:** Comma-separated list of upstream cell IDs (for example, `eps0, mu0`). Every listed ID must exist and cannot introduce a self-reference or cycle.
   - **Move up / Move down:** Reorders the cell by one row (**Move up** is disabled on the first row; **Move down** is disabled on the last row). _Drag-and-drop reordering is not used._
   - **Delete cell:** Removes the cell permanently (undoable via `Ctrl/⌘+Z`). Refused if another cell depends on it (`“<other>” depends on “<id>”. Remove that dependency first.`).
@@ -428,7 +432,7 @@ Located along the bottom of the main workspace (above the footer), **Convert** l
 
 Use **Open** (`Ctrl/⌘+O`) to choose a regular `.mtsw` or `.mdz` file. Workbench rejects symbolic links and directories. It checks UTF-8 source, cell IDs and dependencies, and limits decoded source to **4 MiB**.
 
-- **YAML (`.mtsw`)** is the default format. The parser defaults to version 1.0 if you omit `version`. Use `version: '1.0'` with quotes for compatibility with both formats.
+- **YAML (`.mtsw`)** is the default format. The parser defaults to version 1.0 if you omit `version`. Use `version: '1.0'` with quotes for compatibility with both formats. YAML also supports `version: '2.0'`.
 - **MDZ (`.mdz`)** stores the editable YAML and a static preview. Workbench checks the MathTS workbook v1 profile, file structure, digests and preview. A generic ZIP or a renamed YAML file will fail these checks.
 
 Opening a file does not run any cells. An MDZ tab displays **MDZ · Stored values may be stale** and suppresses stored test verdicts. Integrity checks cannot identify the author. Review the source before running it, including after conversion to YAML.
@@ -436,12 +440,14 @@ Opening a file does not run any cells. An MDZ tab displays **MDZ · Stored value
 ### Saving & Save As
 
 - **Save** (`Ctrl/⌘+S`) keeps the current format. For a new tab it suggests a YAML filename. Saving unchanged content preserves the original bytes.
-- **Save as** (`Ctrl/⌘+Shift+S`) saves a copy in the current format. To convert formats, use the arrow beside **Save** and choose **Save as MDZ (.mdz)…** or **Save as YAML (.mtsw)…**.
+- **Save as** (`Ctrl/⌘+Shift+S`) saves a copy in the current format. To convert a v1.0 workbook, use the arrow beside **Save** and choose **Save as MDZ (.mdz)…** or **Save as YAML (.mtsw)…**. Version 2.0 workbooks can only be saved as YAML.
 - Choose a new filename. After a successful save, the tab follows the new file and the original stays untouched. If saving fails, the tab retains the previous file and your edits.
 
 Workbench saves the state of the tab when you click **Save**. You can keep editing. If the **•** remains after the save, save again to include those later edits.
 
-Each window has one file worker. Opening a workbook, saving and preparing a static export all use it. If you see **`Wait for the current file operation to finish.`**, wait and retry the command. **Stop** cancels a calculation only.
+When a calculation returns a typed numeric vector, Workbench saves its elements as a YAML sequence. For example, a vector of three numbers reopens as a list such as `[1, 2, 3]`.
+
+Each window has one file worker. Opening a workbook, saving and writing temporary workbooks for PDF or Lean export use it. If you see **`Wait for the current file operation to finish.`**, wait and retry the command. **Stop** cancels a calculation only.
 
 ### Recovery and sharing
 
@@ -513,14 +519,18 @@ See [`examples/lightspeed.mtsw`](../examples/lightspeed.mtsw) in the repository 
 
 ## 10. Multi-Format Export, 3D Scenes & Structured Import
 
-Click **Export** in the top command bar for one-click **offline static HTML5 export** (rendered in-process in ~5 ms), or click the chevron (`#export-options`) beside **Export** to choose from all supported formats:
+Click **Export** in the top command bar for an offline HTML report. The chevron beside **Export** opens **Export & I/O formats**.
 
 - **Document formats:** Static HTML (`.html`), standalone LaTeX (`.tex`), LaTeX `\input` fragment (`.tex`), PDF (`.pdf` via local LaTeX), Jupyter Notebook (`.ipynb`, nbformat v4), JSON execution/status report (`.json`), and Lean 4 identity preview (`.lean`).
-- **Diagram & graph formats:** Graphviz DOT (`.dot`), Mermaid flowchart (`.mmd`), and scalable vector graphics (`.svg`).
+- **Dependency graph formats** include Graphviz DOT (`.dot`) and Mermaid (`.mmd`).
 - **3D scientific scene formats (FourJS):** Diffable glTF 2.0 JSON (`.gltf`), compact binary GLB (`.glb`), OpenUSD ASCII (`.usda`), and projected vector `.svg`.
 - **Structured import:** Choose **Import structured JSON / YAML workbook…** to open a structured `mtsw import` document directly into a new tab.
 
-### How Export Works
+### What the 3D View exports
+
+Choose **Visualize** and open **3D View** to orbit, pan or zoom around a sample surface. The surface is independent of the selected worksheet cell. SVG, glTF, GLB and USDA exports use this sample. Even on the **Graph** tab, **.svg** saves the sample surface. Choose **.dot** to save the dependency graph.
+
+### How workbook export works
 
 1. Workbench validates a snapshot of the active tab's **current in-memory state—including unsaved edits**.
 2. A native save dialog opens with the appropriate extension filter.
@@ -547,10 +557,10 @@ Click the **Settings** gear icon (`#settings`) in the top command bar to adjust:
 
 - **Result precision:** `5 significant digits` (default), `8 significant digits`, `12 significant digits`, or `Full precision`. Affects display only—underlying values and stored outputs are unchanged.
 - **Keypad angles:** `Radians` (default) or `Degrees`. Controls only the explicit angle units inserted by Keypad trigonometric buttons (`sin`, `cos`, `tan`); existing expressions retain their units.
-- **Execution backend & timing (§15.2):** Choose `JS (f64)` (default bit-identical f64), `WASM` (AssemblyScript), or `WebGPU (f32)` (opt-in f32 compute with automatic CPU fallback), toggle **Cell timing** to display per-cell evaluation duration (`ms`), and inspect live backend diagnostics. Can also be overridden at launch via `MATHTS_BACKEND=js|wasm|webgpu`.
-- **Upgrade to `.mtsw` v2.0:** Upgrades the active v1.0 tab to version `2.0`, unlocking `tensor` (Einstein summation), `import`, and `export` cell types.
+- **Execution backend & timing (§15.2)** lets you choose `JS (f64)`, `WASM` or `WebGPU (f32)`, view diagnostics and turn on **Cell timing**. The calculation backend is independent of the 3D viewport renderer.
+- **Upgrade workbook to .mtsw v2.0** enables `tensor`, `import` and `export` cells in a v1.0 YAML tab. This action is hidden for MDZ archives. First choose **Save options → Save as YAML (.mtsw)…**, then open **Settings** in the v1.0 YAML copy and upgrade it. The original MDZ file stays intact.
 
-Both preferences are mirrored in the bottom status bar dropdowns and persisted locally via `localStorage`.
+Workbench stores precision, angle, execution backend and timing preferences locally. Precision and angle are also available in the bottom status bar. The schema version belongs to the workbook.
 
 ### Undo & Redo
 
@@ -559,7 +569,7 @@ Both preferences are mirrored in the bottom status bar dropdowns and persisted l
   - Expression text edits (consecutive edits inside the same cell coalesce into a single undo step until you leave the textarea, edit another cell, rename the workbook, run, or save).
   - Adding, deleting, and reordering (**Move up** / **Move down**) cells.
   - Modifying cell settings (**Cell ID**, **Cell type**, **Depends on**).
-  - Renaming the workbook title.
+  - Renaming the workbook title or upgrading a YAML workbook to v2.0.
 - **State restored:** Each undo/redo step restores the full workbook snapshot, selected cell, stale markers, and stored results map from that point in time. Making any new edit clears the redo stack.
 - **Controls:** **Undo** (`#undo`) and **Redo** (`#redo`) buttons in the worksheet toolbar, or `Ctrl/⌘+Z`, `Ctrl/⌘+Shift+Z`, and `Ctrl/⌘+Y`.
 
@@ -581,7 +591,7 @@ Workbench surfaces errors in four places depending on context:
 | `MathTS Workbench requires Electron…` on CLI launch                                                  | Electron is not installed in the environment.                                         | Install Electron (`npm install electron` or `bun install` in the monorepo; retry `bunx install-electron` if interrupted). |
 | `Expected a .mtsw or .mdz file.`                                                                     | Wrong extension, directory or symbolic link.                                          | Open a regular `.mtsw` or `.mdz` file. Use `.html` for static reports.                                                    |
 | `File exceeds the workbench limit of 4 MiB.` / `Workbook exceeds 4 MiB.`                             | File or serialized workbook is larger than 4 MiB.                                     | Reduce embedded data/outputs or split the workbook into smaller `.mtsw` files.                                            |
-| Unsupported workbook version                                                                         | The file declares an incompatible version.                                            | Verify the schema and use `version: '1.0'` for a v1 workbook.                                                             |
+| Unsupported workbook version                                                                         | The file declares an incompatible version.                                            | Check that the schema is v1.0 or v2.0 for YAML, or v1.0 for MDZ.                                                          |
 | `Dependency cycle: a → b → a` / `Dependency “…” would create a cycle.`                               | Two or more cells form a circular `dependsOn` reference.                              | Open **Cell settings** and remove the cyclic ID from **Depends on** (or edit the `.mtsw` file before opening).            |
 | `“B” depends on “A”. Remove that dependency first.`                                                  | Attempted to rename or delete cell `A` while cell `B` lists `A` in `Depends on`.      | Open **Cell settings** for `B`, remove `A` from **Depends on**, then rename or delete `A`.                                |
 | Workbook changed on disk                                                                             | Another tab or application changed the original file.                                 | Use `Ctrl/⌘+Shift+S` to keep your edits in a new file.                                                                    |

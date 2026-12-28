@@ -494,7 +494,16 @@
         "mathts-workbench": "dist/cli.js",
       },
       "dependencies": {
-        "@danielsimonjr/fourjs": "1.0.0",
+        "@danielsimonjr/fourjs-core": "0.2.1",
+        "@danielsimonjr/fourjs-geometry": "0.5.0",
+        "@danielsimonjr/fourjs-materials": "0.2.2",
+        "@danielsimonjr/fourjs-math": "0.3.0",
+        "@danielsimonjr/fourjs-render": "0.4.0",
+        "@danielsimonjr/fourjs-render-canvas": "0.4.0",
+        "@danielsimonjr/fourjs-render-svg": "0.4.0",
+        "@danielsimonjr/fourjs-render-webgl": "0.4.0",
+        "@danielsimonjr/fourjs-render-webgpu": "0.4.0",
+        "@danielsimonjr/fourjs-scene": "0.3.0",
         "@danielsimonjr/fourjs-ui": "0.3.0",
         "@danielsimonjr/mathts-core": "^0.33.2",
         "@danielsimonjr/mathts-expression": "^0.16.1",
@@ -568,8 +577,6 @@
 
     "@blazediff/core": ["@blazediff/core@1.10.0", "", {}, "sha512-AOQff0zgR7cGsZL+4E7hVkmujoPUpm0J9xzWGWZj5wCjd3gmxESXAPfKyuzs93VdpQNFhHlBhfOjrcZ+XTERtQ=="],
 
-    "@box2d/core": ["@box2d/core@0.11.0", "", {}, "sha512-LlMYleqFpRTxBjyPvvVw2qsirjYyRyuMbrpceiJDE4vNe8Zaz4yT/4JZv1M+ZIGsUCKviyhAg1QShM77Yt0Mtg=="],
-
     "@changesets/apply-release-plan": ["@changesets/apply-release-plan@8.0.0", "", { "dependencies": { "@changesets/config": "^4.0.0", "@changesets/format": "^0.1.1", "@changesets/git": "^4.0.0", "@changesets/should-skip-package": "^1.0.0", "@changesets/types": "^7.0.0", "import-meta-resolve": "^4.2.0", "jsonc-parser": "^3.3.1", "semver": "^7.8.1" } }, "sha512-kUd2pbf1w5/AYmBMb0Tt+rkIPCjFJdT0SZMrkOjJT/WV/QbtmvkyB5jkV0oaNPheavprZk+SfUiozUti7TIL2w=="],
 
     "@changesets/assemble-release-plan": ["@changesets/assemble-release-plan@7.0.0", "", { "dependencies": { "@changesets/errors": "^1.0.0", "@changesets/get-dependents-graph": "^3.0.0", "@changesets/should-skip-package": "^1.0.0", "@changesets/types": "^7.0.0", "semver": "^7.8.1" } }, "sha512-oEW8BxdA604kGGtDSCiHr5w9Tv4UWe9I2k61IBNZzCOE1kbYaJj4v+lFQNgcEZFkUc2pV/+hASErGDvpJOZCTg=="],
@@ -604,15 +611,7 @@
 
     "@clack/prompts": ["@clack/prompts@1.7.0", "", { "dependencies": { "@clack/core": "1.4.3", "fast-string-width": "^3.0.2", "fast-wrap-ansi": "^0.2.0", "sisteransi": "^1.0.5" } }, "sha512-y7/yvZ2TPAnR9+jnc00klvNNLkJiXFFrQA/hlLCcxA9a2A4zQIOimyFQ9XfwYKiGD1fb5GY8vbKIIgO8d5Tb2A=="],
 
-    "@danielsimonjr/fourjs": ["@danielsimonjr/fourjs@1.0.0", "", { "dependencies": { "@danielsimonjr/fourjs-animation": "0.3.1", "@danielsimonjr/fourjs-assets": "0.5.0", "@danielsimonjr/fourjs-core": "0.2.1", "@danielsimonjr/fourjs-diagnostics": "0.3.0", "@danielsimonjr/fourjs-geometry": "0.5.0", "@danielsimonjr/fourjs-input": "0.3.2", "@danielsimonjr/fourjs-materials": "0.2.2", "@danielsimonjr/fourjs-math": "0.3.0", "@danielsimonjr/fourjs-motion": "0.2.2", "@danielsimonjr/fourjs-particles": "0.4.0", "@danielsimonjr/fourjs-physics": "0.3.0", "@danielsimonjr/fourjs-physics-box2d": "0.3.0", "@danielsimonjr/fourjs-physics-physjs": "0.1.3", "@danielsimonjr/fourjs-physics-rapier": "0.3.0", "@danielsimonjr/fourjs-physics-soft": "0.3.0", "@danielsimonjr/fourjs-render": "0.4.0", "@danielsimonjr/fourjs-render-canvas": "0.4.0", "@danielsimonjr/fourjs-render-svg": "0.4.0", "@danielsimonjr/fourjs-render-webgl": "0.4.0", "@danielsimonjr/fourjs-render-webgpu": "0.4.0", "@danielsimonjr/fourjs-scene": "0.3.0", "@danielsimonjr/fourjs-serialization": "0.3.0", "@danielsimonjr/fourjs-text": "1.0.0", "@danielsimonjr/fourjs-ui": "0.3.0" } }, "sha512-eZMWSxljhBedul6WsxrwDBt0L1UNHVa13poA2z1h0hn1RtszpVQt1QbGjhtieuB6NfgnI7v9TQbIn5xA5Beeyw=="],
-
-    "@danielsimonjr/fourjs-animation": ["@danielsimonjr/fourjs-animation@0.3.1", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.1", "@danielsimonjr/fourjs-math": "0.3.0", "@danielsimonjr/fourjs-motion": "0.2.2", "@danielsimonjr/fourjs-scene": "0.3.0" } }, "sha512-hoqjVDPEcjrqehIAhHUoK40txg8UynHc0L5FogX1TaFrxWVOV7kEFEVYf7UVRBXy4+P67zZEp9cTRmjgek8hzQ=="],
-
-    "@danielsimonjr/fourjs-assets": ["@danielsimonjr/fourjs-assets@0.5.0", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.1", "@danielsimonjr/fourjs-math": "0.3.0" } }, "sha512-7YuqlxXYewWis1VIxAnre74Px1kCJXRR3h0avExiZ5zhbM7Ahk5emcnVFsmTSSF6hToN50ESkM21bE5b4FRlng=="],
-
     "@danielsimonjr/fourjs-core": ["@danielsimonjr/fourjs-core@0.2.1", "", {}, "sha512-fPeMLdBkx09nBHCIMVef2j5SRvBjYDh9dXc5o4zDxv6zZFbv/oSJqjNtjeMJX1OhznteMb7yYBMRd/mEjx+f+w=="],
-
-    "@danielsimonjr/fourjs-diagnostics": ["@danielsimonjr/fourjs-diagnostics@0.3.0", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.1", "@danielsimonjr/fourjs-math": "0.3.0", "@danielsimonjr/fourjs-scene": "0.3.0" } }, "sha512-NPji1Cok+BXEIlppsBn+lMKVS230TTLpn+I6u8X58HVXgXPWhWMtTTj2KsZWZOptrBJ7Q/vOPk/5ajMb5EWszA=="],
 
     "@danielsimonjr/fourjs-geometry": ["@danielsimonjr/fourjs-geometry@0.5.0", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.1", "@danielsimonjr/fourjs-math": "0.3.0" } }, "sha512-DgkqE+0IedhLD0HyJFROnvuHzyiLYBfN8Fofcqaza9SU9GBZfmJGvudCaxAwQwvNAz0zdmTkxLQvWABBbl66iw=="],
 
@@ -621,20 +620,6 @@
     "@danielsimonjr/fourjs-materials": ["@danielsimonjr/fourjs-materials@0.2.2", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.1", "@danielsimonjr/fourjs-math": "0.3.0" } }, "sha512-Gf6ZIA3QEaPZDDUP9sDE5M2p/yAU3nND+AX8tvvg6Ez3Hiwb6iitpSJURlMhKuKcwelaYOv23Ou7yO43e98e3A=="],
 
     "@danielsimonjr/fourjs-math": ["@danielsimonjr/fourjs-math@0.3.0", "", {}, "sha512-GAklIClBF5Pva0ILU4beE63Jkbmt7exmOfRueL+J4rrWiJvNB4JJFXum28R8rqgiv8TwmRAgNglDm/XdE90ATw=="],
-
-    "@danielsimonjr/fourjs-motion": ["@danielsimonjr/fourjs-motion@0.2.2", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.1", "@danielsimonjr/fourjs-math": "0.3.0", "@danielsimonjr/fourjs-scene": "0.3.0" } }, "sha512-x8wfun772xJObhS5Wk7zdNld4XTgrUGlzWO5+yYI0cvS7TOFyKzew3Ly6Smi1T4I+8l94hLP/7ZRDVwSQeHmcg=="],
-
-    "@danielsimonjr/fourjs-particles": ["@danielsimonjr/fourjs-particles@0.4.0", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.1", "@danielsimonjr/fourjs-math": "0.3.0", "@danielsimonjr/fourjs-scene": "0.3.0" } }, "sha512-JKkCb+zEG0FSpg3AWJSDSzl4cjdal+5XSHH9aTIq6ODMcQFzhufZQQGF37aEA8gaCBcN1GkLQHJsXq4Qqms0Rw=="],
-
-    "@danielsimonjr/fourjs-physics": ["@danielsimonjr/fourjs-physics@0.3.0", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.1", "@danielsimonjr/fourjs-math": "0.3.0", "@danielsimonjr/fourjs-motion": "0.2.2", "@danielsimonjr/fourjs-scene": "0.3.0" } }, "sha512-MJq3kgfxLTt8Gy5MeJ3klidWf64jFXhNuUU7io3v0XEBCP512aL9O4hezEFTmHQ/aXIpwGbmqBuyd//CdnYRLA=="],
-
-    "@danielsimonjr/fourjs-physics-box2d": ["@danielsimonjr/fourjs-physics-box2d@0.3.0", "", { "dependencies": { "@box2d/core": "0.11.0", "@danielsimonjr/fourjs-core": "0.2.1", "@danielsimonjr/fourjs-math": "0.3.0", "@danielsimonjr/fourjs-physics": "0.3.0" } }, "sha512-OHlCBQqWEtpqRKsEiZN9t4cskpvZTbFvnvV3B3B7K01ntdjXPld6CPAohyqIs7m09oJpEYntjyyltG9i85B8Rw=="],
-
-    "@danielsimonjr/fourjs-physics-physjs": ["@danielsimonjr/fourjs-physics-physjs@0.1.3", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.1", "@danielsimonjr/fourjs-math": "0.3.0", "@danielsimonjr/fourjs-physics": "0.3.0", "@danielsimonjr/physjs": "0.5.0" } }, "sha512-29JR1sEP0OPBL3no3o6gYHorED1xETUMhHF4Ox4m0ud+KxoUVn54MhCqbl0J1ZFMwgG0J0+8fmU9XLhNU43tdA=="],
-
-    "@danielsimonjr/fourjs-physics-rapier": ["@danielsimonjr/fourjs-physics-rapier@0.3.0", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.1", "@danielsimonjr/fourjs-math": "0.3.0", "@danielsimonjr/fourjs-physics": "0.3.0", "@dimforge/rapier2d-compat": "0.21.0", "@dimforge/rapier3d-compat": "0.21.0" } }, "sha512-7skf/RmuNMaqnvFcMLo7bZiusSq96r8qH9KRjNOxShsVXVVXqwG8F28wP6c7wA++Lfqu2xS35Rv/75MF1Wx+GQ=="],
-
-    "@danielsimonjr/fourjs-physics-soft": ["@danielsimonjr/fourjs-physics-soft@0.3.0", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.1", "@danielsimonjr/fourjs-geometry": "0.5.0", "@danielsimonjr/fourjs-math": "0.3.0", "@danielsimonjr/fourjs-motion": "0.2.2", "@danielsimonjr/fourjs-scene": "0.3.0" } }, "sha512-c42VNtofSFWo70o2HEiCPZ12z/aw6jDM/Afnbvp3wk2tjrBKLEDk4RQFa0nCTAH5zbC1tbxoXMC9elQDWmJ+Nw=="],
 
     "@danielsimonjr/fourjs-render": ["@danielsimonjr/fourjs-render@0.4.0", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.1", "@danielsimonjr/fourjs-geometry": "0.5.0", "@danielsimonjr/fourjs-materials": "0.2.2", "@danielsimonjr/fourjs-math": "0.3.0", "@danielsimonjr/fourjs-scene": "0.3.0" } }, "sha512-0OZ7uIjFTpDNWaxQ49EFAnElkf272yRJdmvCm0xTfcdsnFM7ntTepYoEiMvm2Hyy+OBInUPv9YCGC7C8DF6Hjw=="],
 
@@ -647,8 +632,6 @@
     "@danielsimonjr/fourjs-render-webgpu": ["@danielsimonjr/fourjs-render-webgpu@0.4.0", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.1", "@danielsimonjr/fourjs-math": "0.3.0", "@danielsimonjr/fourjs-render": "0.4.0" } }, "sha512-R3hGtzuWpvIJy9SDq+kaGUUtXXaAasSMukHGIp8rJFq4+ZKbcUQDiB7JrcwZk1PHNsk/+c7YuroWRFWL8qI/Fw=="],
 
     "@danielsimonjr/fourjs-scene": ["@danielsimonjr/fourjs-scene@0.3.0", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.1", "@danielsimonjr/fourjs-math": "0.3.0" } }, "sha512-bopRNlNuxpEL3pi8RDutqpZga2aue6kUx7G7Ie8G6Eh/lecTIV2d1iSUWtoGo9Gw8tqy0+p3wfglorqAI1ENeg=="],
-
-    "@danielsimonjr/fourjs-serialization": ["@danielsimonjr/fourjs-serialization@0.3.0", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.1", "@danielsimonjr/fourjs-math": "0.3.0", "@danielsimonjr/fourjs-scene": "0.3.0" } }, "sha512-BEOR7VpX+XDVRDbltnM+4TwVuRwyvsD2M+q+KavpUrPVnpVMRz07XyuAf17/+71GshyJG5TkjJxhW9oZzE5uqg=="],
 
     "@danielsimonjr/fourjs-text": ["@danielsimonjr/fourjs-text@1.0.0", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.1", "@danielsimonjr/fourjs-geometry": "0.5.0", "@danielsimonjr/fourjs-math": "0.3.0" } }, "sha512-k6rIjLR2rwWdf4ZMdSEa8wG4hlOqsFqvrJ9L/JsQ6NFNMKLIv3BeE8EmbipYXhqskEgShsnw9LIDrlZWWez2ww=="],
 
@@ -720,17 +703,7 @@
 
     "@danielsimonjr/mathts-workbook": ["@danielsimonjr/mathts-workbook@workspace:workbook"],
 
-    "@danielsimonjr/mathts-workerpool": ["@danielsimonjr/mathts-workerpool@0.2.7", "", { "dependencies": { "workerpool": "npm:@danielsimonjr/workerpool@10.2.2" } }, "sha512-n/TiXbaEMmE69pat1T/5QhU/YkTmlglZygOsNlfSzihSyhqI/KV/I60xO7GaLSqfOWOAqF+eY4zQWgug56cnjw=="],
-
-    "@danielsimonjr/physjs": ["@danielsimonjr/physjs@0.5.0", "", { "dependencies": { "@danielsimonjr/mathts-functions": "^0.69.0", "@danielsimonjr/physjs-core": "^0.5.0" } }, "sha512-RZb2pXwfWSAuk0WLyoMpuZpZHYysEjAu5iy5xwNJt7LiUmdhql7X8ueCnPaQdiswsc5kijK8mIPO6gzxAyeVAg=="],
-
-    "@danielsimonjr/physjs-core": ["@danielsimonjr/physjs-core@0.5.0", "", {}, "sha512-KekXyrHKVzza8/k/WuaxZ6xHnnvZ8q4mywc29af7AzyekOMcLbruL3oJ6ZqQpwbjp7OZBuq6r8JoaQOik4q3sQ=="],
-
     "@danielsimonjr/sciengjs": ["@danielsimonjr/sciengjs@1.4.0", "", { "dependencies": { "@mathjax/mathjax-newcm-font": "4.1.3", "@mathjax/src": "4.1.3", "@resvg/resvg-wasm": "2.6.2", "@viz-js/viz": "3.32.0", "manifold-3d": "4.0.0", "occt-import-js": "0.0.23", "openchemlib": "9.26.0", "parse5": "8.1.1" } }, "sha512-jkialbmFB7aWH9iEgYezMw2/8tJqYqUoxZdfj+FU2sU9JS82r0AdsRzALzlpx/1w5l3tr5gJbAoLk98Q/3mbxQ=="],
-
-    "@dimforge/rapier2d-compat": ["@dimforge/rapier2d-compat@0.21.0", "", {}, "sha512-cMStLQZbY5D/ajAPjOwTwoYuAJAungTYB45MNFEa5B+LGaMiZfxLwjHsfpxH5B0sDa+gkmcQFJJKiHNKnlpMnA=="],
-
-    "@dimforge/rapier3d-compat": ["@dimforge/rapier3d-compat@0.21.0", "", {}, "sha512-tCl1HPGwOhn5aCQbgqWbOH+Nx/5fnr3IPAnzQuR7zIhC/raqi2yxC6LhvZqjdI2El5hQgY5RDAwDrAjAi2FdPA=="],
 
     "@electron-internal/extract-zip": ["@electron-internal/extract-zip@1.0.11", "", {}, "sha512-CJnEAEpghOV29cBCQCLUptZOwW4ttzFuSvGsRHwSbbSb03C/mo5crmt8Q3dpS1AC2L/KtYS3I1R+DSAHaUzZjA=="],
 
@@ -1020,8 +993,6 @@
 
     "balanced-match": ["balanced-match@4.0.4", "", {}, "sha512-BLrgEcRTwX2o6gGxGOCNyMvGSp35YofuYzw9h1IMTRmKqttAZZVU67bdb9Pr2vUHA8+j3i2tJfjO6C6+4myGTA=="],
 
-    "bignumber.js": ["bignumber.js@11.1.5", "", {}, "sha512-6WmzCNtUnfKpbozq+hOgWaZMMzORmYBwF1xZScyoIX3QRYWeKTtxxwDOW5tIz7C9BdjkIYHGTcelCLkXg0mndw=="],
-
     "binaryen": ["binaryen@131.0.0-nightly.20260721", "", { "bin": { "wasm-as": "bin/wasm-as", "wasm-ctor-eval": "bin/wasm-ctor-eval", "wasm-dis": "bin/wasm-dis", "wasm-merge": "bin/wasm-merge", "wasm-metadce": "bin/wasm-metadce", "wasm-opt": "bin/wasm-opt", "wasm-reduce": "bin/wasm-reduce", "wasm-shell": "bin/wasm-shell", "wasm2js": "bin/wasm2js" } }, "sha512-AAQIkhfbYXh4FBObwBrlO+5L+6Rp6OOMOjh6AdT0M+GLNLyrwKWgtW+EzmizNgx9CWDfTJPfDtKoZi62QESbtg=="],
 
     "brace-expansion": ["brace-expansion@5.1.6", "", { "dependencies": { "balanced-match": "^4.0.2" } }, "sha512-5lEFQ+l0ycwynRkc7f9Cny32Pe2tmBvE2G7qtlXR+bFo270j9N0v5pUDuJQDzbzFPwVjEEijs70FMeAnv4bsSw=="],
@@ -1280,8 +1251,6 @@
 
     "wicked-good-xpath": ["wicked-good-xpath@1.3.0", "", {}, "sha512-Gd9+TUn5nXdwj/hFsPVx5cuHHiF5Bwuc30jZ4+ronF1qHK5O7HD0sgmXWSEgwKquT3ClLoKPVbO6qGwVwLzvAw=="],
 
-    "workerpool": ["@danielsimonjr/workerpool@10.2.2", "", {}, "sha512-2ku3pC7MzMWuAbLuS5AxUE3Dh2P75gf891Hi4RPoSkGtgo6ta7XlhOra19wtCea1ci6vcBx7MiMCt6oc9V2gBQ=="],
-
     "ws": ["ws@8.23.0", "", { "peerDependencies": { "bufferutil": "^4.0.1", "utf-8-validate": ">=5.0.2" }, "optionalPeers": ["bufferutil", "utf-8-validate"] }, "sha512-wCkmX8QMOrKjgO8HW2WyDbTSGeqkocxgDzS9iR79rEAexty6/2qzilx3Ag8Tqf9ykop3irLKle0MtVn5qjVnoQ=="],
 
     "yaml": ["yaml@2.9.0", "", { "bin": "bin.mjs" }, "sha512-2AvhNX3mb8zd6Zy7INTtSpl1F15HW6Wnqj0srWlkKLcpYl/gMIMJiyuGq2KeI2YFxUPjdlB+3Lc10seMLtL4cA=="],
@@ -1293,8 +1262,6 @@
     "yuku-core": ["yuku-core@0.19.0", "", { "dependencies": { "@yuku-toolchain/types": "^0.19.0" }, "optionalDependencies": { "@yuku-core/binding-android-arm64": "0.19.0", "@yuku-core/binding-darwin-arm64": "0.19.0", "@yuku-core/binding-darwin-x64": "0.19.0", "@yuku-core/binding-freebsd-x64": "0.19.0", "@yuku-core/binding-linux-arm-gnu": "0.19.0", "@yuku-core/binding-linux-arm-musl": "0.19.0", "@yuku-core/binding-linux-arm64-gnu": "0.19.0", "@yuku-core/binding-linux-arm64-musl": "0.19.0", "@yuku-core/binding-linux-x64-gnu": "0.19.0", "@yuku-core/binding-linux-x64-musl": "0.19.0", "@yuku-core/binding-win32-arm64": "0.19.0", "@yuku-core/binding-win32-x64": "0.19.0" } }, "sha512-kYK9e1XdfirNhkipzW0wmMcSWcVF/CWnuugodfVYRCUwvoBefweL9HzB96OiKEhsx78V5WbUxbJqlizMX869Qg=="],
 
     "yuku-parser": ["yuku-parser@0.19.0", "", { "dependencies": { "@yuku-toolchain/types": "^0.19.0", "yuku-core": "0.19.0" } }, "sha512-XrBh9ZiQK5mJVRxZBAvD6LwRyAYrK3MFtH3+onyuxFL5hFD44EC3QOmIC1FjTj6H2MMwq46/NAI+NZxLZPZgxg=="],
-
-    "@danielsimonjr/physjs/@danielsimonjr/mathts-functions": ["@danielsimonjr/mathts-functions@0.69.2", "", { "dependencies": { "@danielsimonjr/mathts-core": "^0.19.0", "@danielsimonjr/mathts-expression": "^0.10.3", "@danielsimonjr/mathts-gpu": "^0.2.1", "@danielsimonjr/mathts-matrix": "^0.7.9", "@danielsimonjr/mathts-parallel": "^0.6.11", "bignumber.js": "^11.1.5", "complex.js": "^2.2.5", "decimal.js": "^10.4.3", "escape-latex": "^1.2.0", "fraction.js": "^5.2.1", "javascript-natural-sort": "^0.7.1", "seedrandom": "^3.0.5", "tiny-emitter": "^2.1.0", "typed-function": "npm:@danielsimonjr/typed-function@5.0.0-alpha.4" } }, "sha512-YcbEd6ptMzRHlRa7ePuzcnExfxm10n2Gakrn8A95B48SL3IgtRdYXt1ESyBfnr/ClHe8vyEnxAGi3w39ZJKcMQ=="],
 
     "@jridgewell/trace-mapping/@jridgewell/sourcemap-codec": ["@jridgewell/sourcemap-codec@1.5.5", "", {}, "sha512-cYQ9310grqxueWbl+WuIUIaiUaDcj7WOq5fVhEljNVgRfOUhY9fy2zTvfoqWsnebh8Sl70VScFbICvJnLKB0Og=="],
 
@@ -1311,18 +1278,6 @@
     "vite/rolldown": ["rolldown@1.2.19", "", { "dependencies": { "@oxc-project/types": "=0.156.0", "@rolldown/pluginutils": "^1.0.0" }, "optionalDependencies": { "@rolldown/binding-android-arm-eabi": "1.2.19", "@rolldown/binding-android-arm64": "1.2.19", "@rolldown/binding-darwin-arm64": "1.2.19", "@rolldown/binding-darwin-x64": "1.2.19", "@rolldown/binding-freebsd-x64": "1.2.19", "@rolldown/binding-linux-arm-gnueabihf": "1.2.19", "@rolldown/binding-linux-arm64-gnu": "1.2.19", "@rolldown/binding-linux-arm64-musl": "1.2.19", "@rolldown/binding-linux-ppc64-gnu": "1.2.19", "@rolldown/binding-linux-s390x-gnu": "1.2.19", "@rolldown/binding-linux-x64-gnu": "1.2.19", "@rolldown/binding-linux-x64-musl": "1.2.19", "@rolldown/binding-openharmony-arm64": "1.2.19", "@rolldown/binding-wasm32-wasi": "1.2.19", "@rolldown/binding-win32-arm64-msvc": "1.2.19", "@rolldown/binding-win32-x64-msvc": "1.2.19" }, "bin": { "rolldown": "./bin/cli.mjs" } }, "sha512-QIiV1J9d0pzN4jeeTH4sjPy0AZ6cAy2cG0ExeoE1+U8Rvj+hR3gYkokx0YbeUNGlZqiQJJ2utcETe0oKXwzsuA=="],
 
     "vitest/tinyexec": ["tinyexec@1.3.1", "", {}, "sha512-GCvB3aoys96IuDFBMcTB46JOR6mdMtAToqwiW8JlWhsoh1mhHi/xn9ss/Dg7N555GiJyEt2qzoG/NHCwM6h1EA=="],
-
-    "@danielsimonjr/physjs/@danielsimonjr/mathts-functions/@danielsimonjr/mathts-core": ["@danielsimonjr/mathts-core@0.19.0", "", { "dependencies": { "typed-function": "npm:@danielsimonjr/typed-function@5.0.0-alpha.4" } }, "sha512-uWiPXGi7DDiUHHWNg4MAJUPOSsgrOz9OMka4hYiTvBz7k4LNBvy4kp4x/EBQ21NUZNPCMUDAuyOZw8rmzT7yfQ=="],
-
-    "@danielsimonjr/physjs/@danielsimonjr/mathts-functions/@danielsimonjr/mathts-expression": ["@danielsimonjr/mathts-expression@0.10.3", "", { "dependencies": { "@danielsimonjr/mathts-core": "^0.19.0", "typed-function": "^4.0.0" } }, "sha512-u9BtBszdo2SXf+ao85ul/sXAobrqQRXXCfuSS4su/oV6EpH0yl/SPxgrC7e0eVX2Bq4DmOQEseSNntzT0516FA=="],
-
-    "@danielsimonjr/physjs/@danielsimonjr/mathts-functions/@danielsimonjr/mathts-gpu": ["@danielsimonjr/mathts-gpu@0.2.1", "", { "peerDependencies": { "@webgpu/types": "^0.1.72" }, "optionalPeers": ["@webgpu/types"] }, "sha512-bxfmnIeM7hhtOoq6EvidPghzpjcxgoi7SWFeVfjU+kxbO/NNbOFo4deYFfvmOjCJ8fNTi/YisxouZHWlPZmfcQ=="],
-
-    "@danielsimonjr/physjs/@danielsimonjr/mathts-functions/@danielsimonjr/mathts-matrix": ["@danielsimonjr/mathts-matrix@0.7.9", "", { "dependencies": { "@danielsimonjr/mathts-core": "^0.19.0", "@danielsimonjr/mathts-gpu": "^0.2.1", "@danielsimonjr/mathts-parallel": "^0.6.11" }, "peerDependencies": { "@webgpu/types": "^0.1.72" }, "optionalPeers": ["@webgpu/types"] }, "sha512-efX+avmgBXzdzOGLpbIL7bVs6NmbA3IMUmBMQ/SkZMypOSViBb8I3Uzz0AO5tgFSklkV7cgYKb4926ZhJu94hw=="],
-
-    "@danielsimonjr/physjs/@danielsimonjr/mathts-functions/@danielsimonjr/mathts-parallel": ["@danielsimonjr/mathts-parallel@0.6.11", "", { "dependencies": { "@danielsimonjr/mathts-core": "^0.19.0", "@danielsimonjr/mathts-workerpool": "^0.2.5" } }, "sha512-cXYwFb5AskJB1Guzsp94ZydhjM7y7cWPSPs7i7p6d+niazianXBjrpTSZps3fAQCFsjIjw+UlQ2/qIGi25+k6A=="],
-
-    "@danielsimonjr/physjs/@danielsimonjr/mathts-functions/typed-function": ["@danielsimonjr/typed-function@5.0.0-alpha.4", "", {}, "sha512-8frL4OQGbB2v9NnKf4Uc92GBQZ9p9F8HbkfJlceiTEkpgJU7DWCC1x4evdxRdsW/tKyJkEqNQX9z3dueUEea1g=="],
 
     "electron/@types/node/undici-types": ["undici-types@7.24.6", "", {}, "sha512-WRNW+sJgj5OBN4/0JpHFqtqzhpbnV0GuB+OozA9gCL7a993SmU+1JBZCzLNxYsbMfIeDL+lTsphD5jN5N+n0zg=="],
 
@@ -1357,7 +1312,5 @@
     "vite/rolldown/@rolldown/binding-win32-arm64-msvc": ["@rolldown/binding-win32-arm64-msvc@1.2.19", "", { "os": "win32", "cpu": "arm64" }, "sha512-3Q1Yg1Q7tEvBWoZf5rFvG/GKZQPgwfru+p4wBajDfJFBs0SHCpL++dfTjW9gyAKd1T7ZpIYvdaUax7Pa/IhFVQ=="],
 
     "vite/rolldown/@rolldown/binding-win32-x64-msvc": ["@rolldown/binding-win32-x64-msvc@1.2.19", "", { "os": "win32", "cpu": "x64" }, "sha512-y/sqRRc6d7hECzOFc5n3LSeqctmIp9mMjY1Kq4s14uLPd/LZ4z7i1zrW6fMtp2mPeuQIC4e6ULMcwQzMomqQag=="],
-
-    "@danielsimonjr/physjs/@danielsimonjr/mathts-functions/@danielsimonjr/mathts-expression/typed-function": ["typed-function@4.2.1", "", {}, "sha512-EGjWssW7Tsk4DGfE+5yluuljS1OGYWiI1J6e8puZz9nTMM51Oug8CD5Zo4gWMsOhq5BI+1bF+rWTm4Vbj3ivRA=="],
   }
 }

@@ -1,13 +1,21 @@
 /**
  * Expanded FourJS-UI Retained Shell Widgets (§11.2 & §11.4).
  *
- * Projects retained @danielsimonjr/fourjs/ui widget trees into the sandboxed
+ * Projects retained FourJS widget trees into the sandboxed
  * Electron DOM via @danielsimonjr/fourjs-ui's mountUI(..., { styles: false, auto: false })
  * so workbench.css controls all visual styling and native <textarea> cell editors
  * remain completely untouched.
  */
-import { Button, Label, OptionGroup, Panel, Toggle } from '@danielsimonjr/fourjs/ui';
-import { mountUI, type BrowserElement, type BrowserView } from '@danielsimonjr/fourjs-ui';
+import {
+  Button,
+  Label,
+  OptionGroup,
+  Panel,
+  Toggle,
+  mountUI,
+  type BrowserElement,
+  type BrowserView,
+} from '@danielsimonjr/fourjs-ui';
 
 // ---------------------------------------------------------------------------
 // 1. Tabbed Output & Visualization Pane (Output | Graph | 3D View)

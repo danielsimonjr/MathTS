@@ -13,8 +13,8 @@ import {
   type GlbCamera,
   type GlbMeshNode,
   type GlbSurface,
-} from '@danielsimonjr/fourjs/geometry';
-import { StandardMaterial, UnlitMaterial, type Material } from '@danielsimonjr/fourjs/materials';
+} from '@danielsimonjr/fourjs-geometry';
+import { StandardMaterial, UnlitMaterial, type Material } from '@danielsimonjr/fourjs-materials';
 import {
   buildScientificScene,
   isBuiltScientificScene,
@@ -547,7 +547,7 @@ export function selectCanonicalFormat(
         format: 'glb',
         extension: '.glb',
         mime: 'model/gltf-binary',
-        engine: '@danielsimonjr/fourjs',
+        engine: '@danielsimonjr/fourjs-geometry',
         rationale: 'Compact web/report delivery for 3D scenes uses Binary glTF 2.0 (.glb).',
       };
     case '3d-diffable':
@@ -555,7 +555,7 @@ export function selectCanonicalFormat(
         format: 'gltf',
         extension: '.gltf',
         mime: 'model/gltf+json',
-        engine: '@danielsimonjr/fourjs',
+        engine: '@danielsimonjr/fourjs-geometry',
         rationale: 'Human-readable, Git-diffable 3D scenes use JSON glTF 2.0 (.gltf).',
       };
     case '3d-production':
@@ -563,7 +563,7 @@ export function selectCanonicalFormat(
         format: 'usda',
         extension: '.usda',
         mime: 'application/vnd.usd',
-        engine: '@danielsimonjr/fourjs',
+        engine: '@danielsimonjr/fourjs-geometry',
         rationale: 'Production rendering, physics, and layered scenes use OpenUSD ASCII (.usda).',
       };
     case '3d':

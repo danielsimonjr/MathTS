@@ -13,6 +13,7 @@
  * other report consumer already uses) sidesteps that entirely.
  */
 import { isDeepStrictEqual } from 'node:util';
+import { copyCell } from '../document/cell-history.js';
 import { buildDependencyGraph, getDependentsOfMany } from '../document/graph.js';
 import { formatResult } from '../render/formatter.js';
 import type { CellResult, Workbook } from '../types.js';
@@ -101,7 +102,7 @@ export function updateWorkbookResults(workbook: Workbook, results: CellResult[])
     const output = cacheValue(result.output);
     if (cell.error === result.error && isDeepStrictEqual(cell.output, output)) return cell;
     changed.push(cell.id);
-    return { ...cell, output, error: result.error };
+    return copyCell(cell, { output, error: result.error });
   });
   if (!changed.length) return workbook;
   const stale = new Set(getDependentsOfMany(buildDependencyGraph(cells), changed));
@@ -109,7 +110,7 @@ export function updateWorkbookResults(workbook: Workbook, results: CellResult[])
     ...workbook,
     cells: cells.map((cell) =>
       stale.has(cell.id) && !byId.has(cell.id)
-        ? { ...cell, output: undefined, error: undefined }
+        ? copyCell(cell, { output: undefined, error: undefined })
         : cell
     ),
   };
