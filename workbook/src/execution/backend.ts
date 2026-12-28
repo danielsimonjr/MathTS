@@ -12,13 +12,7 @@
  * Also honors `process.env.MATHTS_BACKEND` when set to a valid preference.
  */
 
-import {
-  disableGpu,
-  enableGpu,
-  isGpuEnabled,
-  isWasmLoaded,
-  loadWasm,
-} from '@danielsimonjr/mathts-functions';
+import { getLoadedFunctions, loadFunctionsAsync } from './lazy-functions.js';
 import type { BackendDiagnostics, WorkbookBackendPreference } from '../types.js';
 
 export type { BackendDiagnostics, WorkbookBackendPreference };
@@ -85,24 +79,30 @@ const state: BackendState = {
 };
 
 function safeDisableGpu(): void {
+  const fns = getLoadedFunctions();
+  if (!fns) return;
   try {
-    disableGpu();
+    fns.disableGpu();
   } catch {
     // Never throw from backend cleanup.
   }
 }
 
 function safeIsWasmLoaded(): boolean {
+  const fns = getLoadedFunctions();
+  if (!fns) return false;
   try {
-    return isWasmLoaded();
+    return fns.isWasmLoaded();
   } catch {
     return false;
   }
 }
 
 function safeIsGpuEnabled(): boolean {
+  const fns = getLoadedFunctions();
+  if (!fns) return false;
   try {
-    return isGpuEnabled();
+    return fns.isGpuEnabled();
   } catch {
     return false;
   }
@@ -170,11 +170,12 @@ export async function configureBackend(
 
   if (requested === 'wasm') {
     safeDisableGpu();
+    const fns = await loadFunctionsAsync();
     let loaded = safeIsWasmLoaded();
     let loadError: string | undefined;
     if (!loaded) {
       try {
-        loaded = (await loadWasm()) && safeIsWasmLoaded();
+        loaded = (await fns.loadWasm()) && safeIsWasmLoaded();
       } catch (error) {
         loaded = false;
         loadError = error instanceof Error ? error.message : String(error);
@@ -201,7 +202,8 @@ export async function configureBackend(
 
   if (hasAdapter) {
     try {
-      enableGpu();
+      const fns = await loadFunctionsAsync();
+      fns.enableGpu();
       if (safeIsGpuEnabled()) {
         state.active = 'webgpu';
         state.precision = 'f32';

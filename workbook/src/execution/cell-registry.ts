@@ -9,9 +9,9 @@
  *   `export` (declarative export artifact descriptor; zero disk I/O)
  */
 
-import { compile, evaluate } from '@danielsimonjr/mathts-functions';
 import { parseYamlSafe } from '../document/yaml-safe.js';
 import type { Cell, CellExecutionContext, CellType, ICellHandler } from '../types.js';
+import { getFunctionsSync } from './lazy-functions.js';
 
 /** Compiled MathTS expression handle returned by `compile(source)`. */
 export interface CompiledExpression {
@@ -56,6 +56,7 @@ export class CompiledExpressionCache {
 }
 
 function compileSource(source: string): CompiledExpression {
+  const { compile, evaluate } = getFunctionsSync();
   if (typeof compile === 'function') {
     return compile(source) as CompiledExpression;
   }

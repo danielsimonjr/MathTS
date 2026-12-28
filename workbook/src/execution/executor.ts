@@ -21,6 +21,7 @@ import {
 import { isV2Version, SUPPORTED_CELL_TYPES } from '../document/parser.js';
 import { CellHandlerRegistry, createDefaultCellRegistry } from './cell-registry.js';
 import { configureBackend, getBackendDiagnostics, getEnvBackendOverride } from './backend.js';
+import { getLoadedFunctions, loadFunctionsAsync } from './lazy-functions.js';
 
 /**
  * Event handler type
@@ -302,6 +303,12 @@ export class WorkbookExecutor {
     const handler = this.registry.get(cell.type);
     if (!handler) {
       throw new Error(`Unsupported cell type: ${cell.type}`);
+    }
+    if (
+      !getLoadedFunctions() &&
+      (cell.type === 'code' || cell.type === 'test' || cell.type === 'tensor')
+    ) {
+      await loadFunctionsAsync();
     }
     const context: CellExecutionContext = {
       scope: this.buildScope(cell),
