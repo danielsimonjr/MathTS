@@ -107,6 +107,11 @@ function sourcePreview(workbook: Workbook): Buffer {
     const literal = cell.content
       .replace(/\r\n?/g, '\n')
       .trimEnd()
+      // MDZ content-line permits LF, printable ASCII and non-ASCII scalar values.
+      .replace(
+        /[^\n\x20-\x7e\u0080-\ud7ff\ue000-\u{10ffff}]/gu,
+        (ch) => '\\u' + ch.charCodeAt(0).toString(16).padStart(4, '0')
+      )
       .replaceAll('`', '\\u0060')
       .replaceAll('::', '\\u003a\\u003a');
     const frozen = literal.length > 0 && (cell.type === 'code' || cell.type === 'test');

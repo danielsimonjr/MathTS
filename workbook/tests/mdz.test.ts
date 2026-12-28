@@ -62,6 +62,26 @@ describe('MDZ MathTS workbook v1', () => {
     expect(readWorkbookZip(packed).preview.toString()).not.toMatch(/secret|leanWitness|cell-_a/);
     expect(extractWorkbook(packed)).toEqual(input);
   });
+  it('escapes disallowed MDZ content characters only in the preview', () => {
+    const input = Buffer.from(
+      'cells: [{id: x, code: "a\\0b\\t\\x1b\\x7f\\r\\nΔ🧮"}, {id: y, markdown: "a\\0b"}]'
+    );
+    const archive = packWorkbook(input);
+    const files = readWorkbookZip(archive);
+    const text = files.preview.toString();
+    expect(text).toContain('a\\u0000b\\u0009\\u001b\\u007f\nΔ🧮');
+    expect(text).toContain('```text\na\\u0000b\n```');
+    expect(extractWorkbook(archive)).toEqual(input);
+
+    // A matching digest does not permit a forbidden character in the projection.
+    const invalid = Buffer.from(text.replaceAll('\\u0000', '\0'));
+    const updated = Buffer.from(
+      files.manifest.toString().replace(hash(files.preview), hash(invalid))
+    );
+    expect(() => extractWorkbook(writeWorkbookZip(updated, invalid, input))).toThrow(
+      /preview disagrees/
+    );
+  });
   it('checks the workbook after both digests pass', () => {
     const different = Buffer.from('# independently edited\n');
     const edited = Buffer.from(manifest.toString().replace(hash(preview), hash(different)));
