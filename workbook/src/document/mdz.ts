@@ -135,11 +135,12 @@ function digest(bytes: Buffer): string {
 interface DocumentInfo {
   id: string;
   title: string;
+  language?: string;
   created: string;
   modified: string;
 }
 
-/** Closed shape shared by the writer and reader. Only document identity and dates can vary. */
+/** Closed shape shared by the writer and reader. Only document metadata can vary. */
 function distributionManifest(info: DocumentInfo, source: Buffer, preview: Buffer) {
   return {
     mdz_version: '2.0.0',
@@ -208,7 +209,7 @@ function verifyManifest(bytes: Buffer, source: Buffer, preview: Buffer): void {
   const manifest = parseManifest(bytes);
   if (!mapping(manifest.document) || manifest.document.profile !== PROFILE)
     throw new Error('Expected the MathTS workbook v1 profile');
-  const { id, title, created, modified } = manifest.document;
+  const { id, title, language, created, modified } = manifest.document;
   if (
     typeof id !== 'string' ||
     !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(id) ||
@@ -226,7 +227,14 @@ function verifyManifest(bytes: Buffer, source: Buffer, preview: Buffer): void {
       if (Array.isArray(assets[key]) && assets[key].length === 0) delete assets[key];
     }
   }
-  const expected = distributionManifest({ id, title, created, modified }, source, preview);
+  const info: DocumentInfo = { id, title, created, modified };
+  if (language !== undefined) {
+    // Match the BCP 47 subset of the MDZ 2.0 manifest schema.
+    if (typeof language !== 'string' || !/^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{1,8})*$/.test(language))
+      throw new Error('Invalid MDZ document language');
+    info.language = language;
+  }
+  const expected = distributionManifest(info, source, preview);
   if (!isDeepStrictEqual(manifest, expected))
     throw new Error('Invalid MDZ profile fields, permissions, size or SHA-256 digest');
 }
@@ -249,6 +257,7 @@ export function packWorkbook(source: Uint8Array): Buffer {
   const info = {
     id: randomUUID(),
     title: typeof title === 'string' && title ? title : 'MathTS workbook',
+    language: 'en', // source-v1 generates English headings and explanatory text.
     created: timestamp,
     modified: timestamp,
   };

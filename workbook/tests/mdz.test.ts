@@ -82,6 +82,21 @@ describe('MDZ MathTS workbook v1', () => {
       /preview disagrees/
     );
   });
+  it('declares the preview language and accepts v1 distributions without it', () => {
+    const generated = readWorkbookZip(packWorkbook(original));
+    const doc = JSON.parse(generated.manifest.toString());
+    expect(doc.document.language).toBe('en');
+    const read = () =>
+      extractWorkbook(writeWorkbookZip(Buffer.from(JSON.stringify(doc)), preview, original));
+    for (const language of ['en-GB', 'zh-Hant', undefined]) {
+      doc.document.language = language;
+      expect(read()).toEqual(original);
+    }
+    for (const language of ['invalid', '', 'en_US', 'en\n', null, 42]) {
+      doc.document.language = language;
+      expect(read).toThrow(/language/);
+    }
+  });
   it('checks the workbook after both digests pass', () => {
     const different = Buffer.from('# independently edited\n');
     const edited = Buffer.from(manifest.toString().replace(hash(preview), hash(different)));
