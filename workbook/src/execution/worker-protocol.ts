@@ -61,22 +61,34 @@ export interface RunWorkerData {
   typed?: boolean;
 }
 
-/** Only plain acyclic values can cross both the worker and YAML boundaries intact. */
-function plain(value: unknown, seen: WeakSet<object>): boolean {
-  if (value === null || typeof value === 'string' || typeof value === 'boolean') return true;
-  if (typeof value === 'number') return Number.isFinite(value);
-  if (typeof value !== 'object' || seen.has(value)) return false;
-  seen.add(value);
+/**
+ * Copy plain data into a tree so shared children never produce YAML aliases.
+ * Only an active ancestor is a cycle. Undefined signals an unsupported branch.
+ */
+function plainTree(value: unknown, ancestors: WeakSet<object>): unknown {
+  if (value === null || typeof value === 'string' || typeof value === 'boolean') return value;
+  // Structured clone and YAML both preserve NaN and infinities.
+  if (typeof value === 'number') return value;
+  if (typeof value !== 'object' || ancestors.has(value)) return undefined;
   const prototype: unknown = Object.getPrototypeOf(value);
-  return (
-    (Array.isArray(value) || prototype === Object.prototype || prototype === null) &&
-    Object.values(value).every((item) => plain(item, seen))
-  );
+  if (!Array.isArray(value) && prototype !== Object.prototype && prototype !== null)
+    return undefined;
+
+  ancestors.add(value);
+  const copy = Array.isArray(value)
+    ? value.map((item) => plainTree(item, ancestors))
+    : Object.fromEntries(
+        Object.entries(value).map(([key, item]) => [key, plainTree(item, ancestors)])
+      );
+  ancestors.delete(value);
+  return Object.values(copy).includes(undefined) ? undefined : copy;
 }
 
 /** Preserve data, numbers and booleans. Use display text for engine instances. */
 export function cacheValue(value: unknown): unknown {
-  return value === undefined || plain(value, new WeakSet()) ? value : formatResult(value);
+  if (value === undefined) return undefined;
+  const tree = plainTree(value, new WeakSet());
+  return tree === undefined ? formatResult(value) : tree;
 }
 
 /** Apply fresh results to a copy and invalidate downstream caches when values change. */

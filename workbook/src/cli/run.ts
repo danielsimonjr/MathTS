@@ -5,7 +5,7 @@ import { parseWorkbook } from '../document/parser.js';
 import { createExecutor } from '../execution/executor.js';
 import { formatResult } from '../render/formatter.js';
 import { type CellResult, type RunResult } from '../types.js';
-import { runWorkbookForCli } from '../timeout-runner.js';
+import { runWorkbookForCli, runWorkbookWithTimeout } from '../timeout-runner.js';
 import { type CommandResult } from './types.js';
 import { jsonEnvelope, readFile, bullets, errMessage } from './helpers.js';
 
@@ -29,9 +29,9 @@ function failureSummary(cells: CellResult[]): string {
 }
 
 /**
- * Cell results in --json shape. `output` is the raw value (same convention as
- * `describe`, so the GUI sees one type for the field); `null` when absent. The
- * envelope's cycle/BigInt-safe replacer keeps even exotic live values safe.
+ * Cell results in --json shape. In-process runs use raw values and --timeout
+ * runs use formatted worker strings, including with --write. An absent output
+ * is null. The envelope's replacer handles cycles and BigInt.
  */
 function jsonCells(cells: CellResult[]): unknown[] {
   return cells.map((c) => ({
@@ -143,6 +143,7 @@ export async function runCommand(args: string[]): Promise<CommandResult> {
   const timeoutStr = values.timeout?.[0];
   const verbose = values.verbose;
   let report: RunResult;
+  let writeCells: CellResult[] | undefined;
   const events: string[] = [];
 
   if (timeoutStr !== undefined) {
@@ -156,7 +157,11 @@ export async function runCommand(args: string[]): Promise<CommandResult> {
       ]);
     }
     try {
-      report = await runWorkbookForCli(read.content, { timeoutMs });
+      if (values.write) {
+        ({ report, writeCells } = await runWorkbookForCli(read.content, { timeoutMs }));
+      } else {
+        report = await runWorkbookWithTimeout(read.content, { timeoutMs });
+      }
     } catch (error) {
       return fail([error instanceof Error ? error.message : String(error)], { cells: [] });
     }
@@ -173,7 +178,7 @@ export async function runCommand(args: string[]): Promise<CommandResult> {
 
   if (values.write) {
     try {
-      saveDocument(file, updateWorkbookResults(parsed.workbook!, report.cells), read);
+      saveDocument(file, updateWorkbookResults(parsed.workbook!, writeCells ?? report.cells), read);
     } catch (error) {
       return fail([`Failed to write '${file}': ${errMessage(error)}`], {
         cells: jsonCells(report.cells),

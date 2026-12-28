@@ -4,6 +4,7 @@
 
 import {
   closeSync,
+  fchmodSync,
   lstatSync,
   openSync,
   readSync,
@@ -93,10 +94,16 @@ export function writeBytesAtomic(
   const rename = options.rename ?? renameSync;
   const sleep = options.sleepMs ?? sleepSync;
   const tmp = `${file}.${process.pid}.${counter++}.tmp`;
+  const previous = lstatSync(file, { throwIfNoEntry: false });
   const fd = openSync(tmp, 'wx', 0o600);
   try {
     try {
       writeFileSync(fd, content);
+      // New files stay private. A replacement keeps the original's ordinary
+      // permission bits, even when the writer's umask would strip group access.
+      if (process.platform !== 'win32' && previous?.isFile()) {
+        fchmodSync(fd, previous.mode & 0o777);
+      }
     } finally {
       closeSync(fd);
     }

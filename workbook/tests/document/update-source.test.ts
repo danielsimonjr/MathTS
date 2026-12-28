@@ -86,6 +86,30 @@ describe('MDZ source updates', () => {
     expect(Object.is(raw.cells[1].output, -0)).toBe(true);
   });
 
+  it('keeps explicit rename history across moves, repeated renames and an intermediate save', () => {
+    const first = renameCell(readSource(example), 'n', 'k');
+    const saved = updateSource(example, first);
+    const moved = moveCell(first, 'k', { after: 'answer' });
+    const second = renameCell(moved, 'k', 'newName');
+    for (const source of [example, saved]) {
+      const edited = updateSource(source, second);
+      expect(readSource(edited)).toStrictEqual(second);
+      expect(edited.toString()).toContain('id: newName # stable variable');
+      expect(readYamlDocument(edited.toString()).toJS().cells[1]).toMatchObject({
+        id: 'newName',
+        language: 'mathts',
+        format: 'scientific',
+      });
+    }
+  });
+
+  it('does not infer a rename from a cloned snapshot, even with matching dependency edits', () => {
+    const renamed = renameCell(readSource(example), 'n', 'k');
+    expect(() => updateSource(example, structuredClone(renamed))).toThrow(
+      /Ambiguous cell replacement/
+    );
+  });
+
   it('adds, changes type and deletes cells while preserving typed caches', () => {
     const empty = Buffer.from('cells: []');
     const added = addCell(readSource(empty), { id: 'a', type: 'code', content: '5' });
@@ -111,6 +135,26 @@ describe('MDZ source updates', () => {
     const source = Buffer.from('cells: [{id: a, code: 1}, {id: b, code: 2}]');
     const next = readSource(Buffer.from('cells: [{id: c, test: true}]'));
     expect(readSource(updateSource(source, next))).toStrictEqual(next);
+  });
+
+  it.each([' # private note', '\n    language: mathts', '\n    format: scientific'])(
+    'refuses to attach an old annotation to an identical replacement (%s)',
+    (annotation) => {
+      const source = Buffer.from('cells:\n  - id: a\n    code: "2"' + annotation + '\n');
+      const removed = removeCell(readSource(source), 'a');
+      const replacement = addCell(removed.workbook, { id: 'b', type: 'code', content: '2' });
+      expect(() => updateSource(source, replacement)).toThrow(/Ambiguous cell replacement/);
+    }
+  );
+
+  it('does not transfer annotations when a replacement briefly reuses the deleted id', () => {
+    const source = Buffer.from('cells:\n  - id: a # private\n    code: "2"\n');
+    const removed = removeCell(readSource(source), 'a');
+    const added = addCell(removed.workbook, { id: 'fresh', type: 'code', content: '2' });
+    const reused = renameCell(added, 'fresh', 'a');
+    expect(() => updateSource(source, renameCell(reused, 'a', 'b'))).toThrow(
+      /Ambiguous cell replacement/
+    );
   });
 
   it('refuses changes that would lose custom fields', () => {

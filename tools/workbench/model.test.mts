@@ -4,6 +4,19 @@ import { parseWorkbook, serializeWorkbook } from '@danielsimonjr/mathts-workbook
 import { DesktopHost } from './host.mjs';
 import { Sheet, blank, starter } from './model.mjs';
 
+test('a cancelled request cannot take over the status of a stopped or newer run', () => {
+  const sheet = new Sheet(starter(), 'Series');
+  sheet.start('old');
+  sheet.stop();
+  assert.equal(sheet.stop('old'), false);
+  sheet.start('next');
+  assert.equal(sheet.stop('old'), false);
+  assert.equal(sheet.running, 'next');
+  // Declining the confirmation for the active run still reports its own cancellation.
+  assert.equal(sheet.stop('next'), true);
+  assert.equal(sheet.running, undefined);
+});
+
 test('MDZ cached assertions never mark a test as passed on open', () => {
   const sheet = new Sheet(starter(), 'Shared.MDZ', 'archive');
   assert.equal(sheet.results.has('check'), false);

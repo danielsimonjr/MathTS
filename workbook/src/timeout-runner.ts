@@ -23,7 +23,7 @@ import type {
   WorkerMessage,
   WorkerSuccessMessage,
 } from './execution/worker-protocol.js';
-import type { RunResult } from './types.js';
+import type { CellResult } from './types.js';
 
 export type {
   SerializedCellResult,
@@ -65,16 +65,16 @@ export function runWorkbookWithTimeout(
   return runWorker(source, options, false).then(({ report }) => report);
 }
 
-/** The CLI persists plain typed values while the public worker API stays string-formatted. */
+/** Keep the formatted CLI report separate from the typed outputs used by --write. */
 export async function runWorkbookForCli(
   source: string,
   options: RunWorkbookWithTimeoutOptions
-): Promise<RunResult> {
+): Promise<{ report: SerializedRunResult; writeCells: CellResult[] }> {
   const { report, values } = await runWorker(source, options, true);
   if (!values || values.length !== report.cells.length) throw new Error('Worker result mismatch');
   return {
-    ok: report.ok,
-    cells: report.cells.map((cell, index) => ({ ...cell, output: values[index] })),
+    report,
+    writeCells: report.cells.map((cell, index) => ({ ...cell, output: values[index] })),
   };
 }
 

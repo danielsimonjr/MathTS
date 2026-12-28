@@ -254,7 +254,7 @@ async function run(sheet: Sheet, only?: string) {
         'Completed · ' + reply.cells.length + (reply.cells.length === 1 ? ' cell' : ' cells')
       );
   } catch (error) {
-    if (sheet.running === id) sheet.stop();
+    if (!sheet.stop(id)) return;
     if (current === sheet) {
       if (explain(error).includes('Run cancelled')) message('Run cancelled');
       else report(error);
