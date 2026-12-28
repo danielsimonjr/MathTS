@@ -4,10 +4,10 @@ Desktop scientific workbook editor, runner, and headless Node API for MathTS (`.
 
 `@danielsimonjr/mathts-workbench` provides an Electron desktop application for authoring, running, inspecting, and exporting local `.mtsw` scientific workbooks, alongside a pure-Node programmatic API that can be imported without Electron.
 
-- **[GUI User Guide](./USER_GUIDE.md)** — Walkthrough of the desktop interface, cells, scientific tools, keyboard shortcuts, and export workflow.
-- **[Architecture Specification](../docs/Architecture/Workbook/MATHTS_WORKBENCH_SPECIFICATION.md)** — Architecture specification covering `.mtsw`/`.mdz` formats, FourJS UI/rendering, SciEngJS integration, and desktop runtime.
-- **[Design Notes](./DESIGN.md)** — UI layout, safety boundaries, and implementation plan ([tracking issue #3172](https://github.com/danielsimonjr/MathTS/issues/3172)).
-- **[Workbook Library & CLI](../workbook/README.md)** — Independent headless `@danielsimonjr/mathts-workbook` runtime and `mtsw` CLI.
+- **[GUI User Guide](https://github.com/danielsimonjr/MathTS/blob/main/workbench/USER_GUIDE.md)** — Walkthrough of the desktop interface, cells, scientific tools, keyboard shortcuts, and export workflow.
+- **[Architecture Specification](https://github.com/danielsimonjr/MathTS/blob/main/docs/Architecture/Workbook/MATHTS_WORKBENCH_SPECIFICATION.md)** — Architecture specification covering `.mtsw`/`.mdz` formats, FourJS UI/rendering, SciEngJS integration, and desktop runtime.
+- **[Design Notes](https://github.com/danielsimonjr/MathTS/blob/main/workbench/DESIGN.md)** — UI layout, safety boundaries, and implementation plan ([tracking issue #3172](https://github.com/danielsimonjr/MathTS/issues/3172)).
+- **[Workbook Library & CLI](https://github.com/danielsimonjr/MathTS/blob/main/workbook/README.md)** — Independent headless `@danielsimonjr/mathts-workbook` runtime and `mtsw` CLI.
 
 ---
 
@@ -43,7 +43,7 @@ Workbench is a workspace package (`workbench/`) in the MathTS monorepo. It build
 
 - **Windows & macOS**: Requires a standard desktop session supported by Electron. Launching the app or running `smoke` opens a native window.
 - **Linux**: Desktop sessions require GTK 3, NSS, and the standard Electron runtime libraries, running as an ordinary user with Chromium sandbox support.
-  - **Headless / CI**: On Linux (`process.platform === 'linux'`), `smoke.mjs` automatically launches Electron with `--ozone-platform=headless` and `--screen-info={1360x940}`. No `xvfb-run` wrapper is required (see [`.github/workflows/workbench.yml`](../.github/workflows/workbench.yml)).
+  - **Headless / CI**: On Linux (`process.platform === 'linux'`), `smoke.mjs` automatically launches Electron with `--ozone-platform=headless` and `--screen-info={1360x940}`. No `xvfb-run` wrapper is required (see [`.github/workflows/workbench.yml`](https://github.com/danielsimonjr/MathTS/blob/main/.github/workflows/workbench.yml)).
 - **Interrupted Electron download**: The first workspace install downloads the pinned Electron binary. If the download is interrupted, retry with `bunx install-electron`.
 
 ---
@@ -172,7 +172,7 @@ node workbench/dist/cli.js
 
 - `cli.mts` locates the installed `electron` executable via `require('electron')` and spawns `electron dist/main.mjs ...process.argv.slice(2)` with inherited stdio. If `electron` is not installed, it prints an error message and exits with status `1`.
 - `main.mts` does **not** define custom flags (such as `--help` or `--version`) or open positional `.mtsw` file paths from `process.argv`. Any extra arguments passed to `mathts-workbench` are forwarded directly to the Electron/Chromium executable (for example, `--user-data-dir=/tmp/workbench-profile` or `--ozone-platform=headless` on Linux).
-- The desktop window always launches with the built-in **Getting started** starter workbook (with cached outputs). Open local `.mtsw` files (such as [`examples/lightspeed.mtsw`](../examples/lightspeed.mtsw)) via **Open** (`Ctrl/⌘ + O`).
+- The desktop window always launches with the built-in **Getting started** starter workbook (with cached outputs). Open local `.mtsw` files (such as [`examples/lightspeed.mtsw`](https://github.com/danielsimonjr/MathTS/blob/main/examples/lightspeed.mtsw)) via **Open** (`Ctrl/⌘ + O`).
 
 ### Quick Keyboard Shortcuts
 
@@ -185,7 +185,7 @@ node workbench/dist/cli.js
 | `Ctrl/⌘ + Z, Shift + Z, Y` | Undo or redo a worksheet edit                               |
 | `Escape`                   | Dismiss a dialog or library drawer, or stop the current run |
 
-See the [GUI User Guide](./USER_GUIDE.md) for the full desktop walkthrough.
+See the [GUI User Guide](https://github.com/danielsimonjr/MathTS/blob/main/workbench/USER_GUIDE.md) for the full desktop walkthrough.
 
 ---
 
