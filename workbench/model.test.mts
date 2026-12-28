@@ -83,6 +83,48 @@ test('worker snapshots keep non-finite numbers and expand shared rows without YA
   assert.equal(loop.output, '["[Circular]"]');
 });
 
+test('partial runs distinguish null and non-finite values in saved and dependent cells', () => {
+  for (const [before, value] of [
+    [null, Infinity],
+    [Infinity, -Infinity],
+    [-Infinity, NaN],
+    [{ rows: [NaN] }, { rows: [null] }],
+  ]) {
+    const source = blank();
+    source.cells[0].output = before;
+    source.cells.push({ id: 'next', type: 'code', content: 'cell1', dependsOn: ['cell1'] });
+    const sheet = new Sheet(source, 'Data');
+    if (typeof before === 'number')
+      assert.equal(sheet.results.get('cell1')?.output, String(before));
+    sheet.start('changed', 'cell1');
+    assert.ok(
+      sheet.finish('changed', {
+        ok: true,
+        cells: [{ id: 'cell1', type: 'code', status: 'success', value }],
+      })
+    );
+    assert.equal(sheet.dirty, true);
+    assert.deepEqual(sheet.stale, new Set(['next']));
+    assert.deepEqual(sheet.snapshot().cells[0].output, value);
+    sheet.saved('file', 'Data.mtsw', sheet.snapshot());
+    assert.equal(sheet.dirty, false);
+  }
+});
+
+test('repeating a nested NaN result keeps the saved sheet and its dependents current', () => {
+  const source = starter();
+  source.cells[0].output = [{ value: NaN }];
+  const sheet = new Sheet(source, 'Data');
+  sheet.start('same', 'n');
+  sheet.finish('same', {
+    ok: true,
+    cells: [{ id: 'n', type: 'code', status: 'success', value: [{ value: NaN }] }],
+  });
+  assert.equal(sheet.dirty, false);
+  assert.equal(sheet.stale.size, 0);
+  assert.equal(sheet.results.get('sum')?.value, 55);
+});
+
 test('the starter, selected run, and failing assertion round-trip through the real engine', async (t) => {
   const host = new DesktopHost({ open: async () => undefined, save: async () => undefined });
   t.after(() => host.dispose());

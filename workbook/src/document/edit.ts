@@ -9,6 +9,7 @@
  */
 
 import type { Workbook, Cell, CellType } from '../types.js';
+import { copyCell, markAdded, recordRename } from './cell-history.js';
 import { isValidIdentifier, SUPPORTED_CELL_TYPES } from './parser.js';
 import { buildDependencyGraph, detectCycles, getDependentsOfMany } from './graph.js';
 
@@ -33,36 +34,17 @@ export interface RemoveResult {
   changedCells: string[];
 }
 
-// Keep rename intent local to the edit operations. A serialized snapshot (including
-// an IPC round trip) cannot claim another cell's source annotations.
-const renameHistory = new WeakMap<Cell, readonly string[]>();
-
-/**
- * Check whether a cell can retain annotations from its original source row.
- * @param cell - The edited cell.
- * @param sourceId - The id in the source being updated.
- * @returns Whether an explicit rename led from the source id to the current id.
- */
-export function renamedFrom(cell: Cell, sourceId: string): boolean {
-  const ids = renameHistory.get(cell);
-  return ids?.at(-1) === cell.id && ids.includes(sourceId);
-}
-
 function cloneWorkbook(wb: Workbook): Workbook {
   return {
     ...wb,
     metadata: { ...wb.metadata },
     runtime: { ...wb.runtime },
-    cells: wb.cells.map((c) => {
-      const copy = {
-        ...c,
+    cells: wb.cells.map((c) =>
+      copyCell(c, {
         ...(c.dependsOn ? { dependsOn: [...c.dependsOn] } : {}),
         ...(c.metadata ? { metadata: { ...c.metadata } } : {}),
-      };
-      const ids = renameHistory.get(c);
-      if (ids) renameHistory.set(copy, ids);
-      return copy;
-    }),
+      })
+    ),
   };
 }
 
@@ -167,8 +149,7 @@ export function addCell(
 
   const next = cloneWorkbook(wb);
   const cell: Cell = { id: spec.id, type: spec.type, content: spec.content ?? '' };
-  // An empty history means this cell has no source row, even if renamed later.
-  renameHistory.set(cell, []);
+  markAdded(cell);
   const deps = spec.dependsOn ? validateDeps(next, spec.dependsOn, spec.id) : undefined;
   if (deps && deps.length > 0) cell.dependsOn = deps;
 
@@ -307,8 +288,7 @@ export function renameCell(wb: Workbook, oldId: string, newId: string): Workbook
     throw new Error(`Duplicate cell id '${newId}'`);
   }
 
-  const ids = renameHistory.get(cell) ?? [oldId];
-  if (ids.at(-1) === oldId) renameHistory.set(cell, [...ids, newId]);
+  recordRename(cell, newId);
   cell.id = newId;
   // A dependent references its dependency by id as a variable in its content,
   // so renaming must rewrite BOTH the depends_on edge AND those by-id references

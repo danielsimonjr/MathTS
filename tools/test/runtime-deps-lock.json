@@ -287,7 +287,7 @@
   },
   "workbench/package.json": {
     "dependencies": {
-      "@danielsimonjr/fourjs": "1.0.0",
+      "@danielsimonjr/fourjs-core": "0.2.1",
       "@danielsimonjr/fourjs-ui": "0.3.0",
       "@danielsimonjr/mathts-core": "^0.33.2",
       "@danielsimonjr/mathts-expression": "^0.16.1",

@@ -156,6 +156,7 @@ export class DesktopHost implements Workbench {
       path,
       snapshot,
       original: current,
+      cellChanges: file.cellChanges,
       createOnly,
     });
     // Closing a tab or window during a committed write must never restore a released token.
