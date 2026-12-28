@@ -7,6 +7,50 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- [MathTS Workbench](https://github.com/danielsimonjr/MathTS/tree/main/tools/workbench) provides a desktop editor for local scientific workbooks. Run a cell with its dependencies, check assertions, insert functions and unit conversions, preview equations through SciEngJS, and export static HTML. The desktop dependencies stay separate from the workbook library ([#3172](https://github.com/danielsimonjr/MathTS/issues/3172)).
+
+### Changed
+
+- Moved the MathTS Workbench from `tools/workbench` to the root workspace package `@danielsimonjr/mathts-workbench` in `workbench/`.
+- The dependency graph now follows Workbench’s `.mts` modules and worker entry points. Installed-package tests exercise the document worker by saving and reopening an MDZ workbook.
+
+### Fixed
+
+- Workbench loads local MathTS packages correctly on Windows. Saving keeps keyboard focus, file shortcuts work in inputs, and closing a window cancels the active equation preview even after a second request. Workbook dialogs also handle reserved filenames and window closure safely.
+- Workbench processes workbook files in a dedicated worker. A late cancellation no longer replaces the status of a newer run.
+- Workbook saves retain existing permissions, protect annotations and preserve non-finite numbers and shared data. Timed CLI runs keep their formatted JSON response.
+- Saving a renamed MDZ cell preserves its comments and display settings after a rerun. Workbench distinguishes non-finite values from null when tracking unsaved results and invalidating dependent cells.
+
+### Added
+
+- [MathTS workbooks](https://github.com/danielsimonjr/MathTS/issues/3168) now support opt-in MDZ documents in the CLI, library, JSON-RPC sessions and desktop editor. Review an offline preview, edit the authoritative source, run it with explicit consent and recover the original bytes. New workbooks still default to YAML. Saves check for concurrent changes. Use `mtsw pack --redact` to share a copy without stored results or metadata after reviewing its cell content.
+
+### Added
+
+- **MDZ workbook transfer (#3168)** adds an offline preview and lossless YAML recovery with `mtsw pack`, `mtsw export --format mdz`, `mtsw extract` and the corresponding byte APIs. Transfers check the workbook graph, archive, hashes and preview without running cells or overwriting a destination.
+
+### Fixed
+
+- `importFactory` now accepts core's `typed` dispatcher in strict TypeScript. The reference example registers a constant and reads it back from the math namespace (#3170).
+
+### Changed
+
+- Documentation and tooling pull requests now check formatting on changed files and run the tests that read them. Prose and standalone checks can skip the workspace build. CI avoids scheduling unused coverage, benchmark and Node 24 workers while preserving the required checks.
+
+### Fixed
+
+- **consumer-typecheck-no-node tarball gate (#3176):** the gate matched every `@danielsimonjr/mathts-*` name against the registry requirement. The retired `@danielsimonjr/mathts-workerpool@0.2.7` failed the check, although no workspace package was wrong. A third-party dependency tree of the desktop workbench had pulled that retired package; the tree has since dropped the umbrella dependency behind the pull. The worker pool lives in `@danielsimonjr/mathts-parallel`, so the retired package is not a workspace package. The gate now decides by workspace membership. Every workspace package, packed or private, must still resolve from its local `file:` tarball. A registry package that only shares the name prefix is ignored, because any third-party update can pull a retired name again. The gate moved to `tools/test/consumer-env.mjs` as `mathtsTarballProblems`, with a unit test wired into CI.
+
+### Documented
+
+- The [MathTS reference](https://danielsimonjr.com/MathTS/) now opens each definition with its usage and a brief explanation. Examples pair inputs with their results where known. Shared instances, aliases and re-exports link to one reference with the exact import names. Old URLs redirect directly to the current page.
+
+### Documented
+
+- The [export reference](docs/reference/exports/) now groups functions, constants, classes and other exports under one directory per package. Links in the API index, guides, offline viewer and MathTS site use the new paths. Previously published reference URLs redirect to their new pages.
+
 ### Changed
 
 - **Breaking change for `mathts-parallel/worker` users.** The parallel package now exposes all pools and helpers at `@danielsimonjr/mathts-parallel`. Node and browser workers ship as internal scripts. Remove `/worker?url` imports and let the pool load its worker automatically, or use the root export `resolveDefaultWorkerScript()`.
