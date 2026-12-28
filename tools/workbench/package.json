@@ -1,0 +1,24 @@
+{
+  "name": "mathts-workbench",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "tsc -p tsconfig.json",
+    "start": "npm run build && electron dist/main.mjs",
+    "test": "npm run check && npm run build && node --test dist/*.test.mjs",
+    "smoke": "npm run build && node smoke.mjs"
+  },
+  "dependencies": {
+    "@danielsimonjr/fourjs": "1.0.0",
+    "@danielsimonjr/fourjs-ui": "0.3.0",
+    "@danielsimonjr/sciengjs": "1.4.0",
+    "lucide": "^0.577.0"
+  },
+  "devDependencies": {
+    "electron": "45.8.2"
+  }
+}

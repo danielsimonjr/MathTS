@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>MathTS Workbench</title>
+    <link rel="stylesheet" href="workbench.css" />
+    <link rel="stylesheet" href="library.css" />
+    <script type="module" src="renderer.js"></script>
+  </head>
+  <body>
+    <header id="commands">
+      <div class="brand">
+        <b aria-hidden="true">Σ</b><strong>MathTS</strong> <span>Workbench</span>
+      </div>
+      <button
+        id="library-toggle"
+        title="Toggle library"
+        aria-label="Toggle library"
+        aria-controls="library"
+        aria-expanded="true"
+        data-icon="BookOpen"
+      ></button>
+      <button id="new" title="New workbook" data-icon="File"><span>New</span></button>
+      <button id="open" title="Open workbook" data-icon="FolderOpen"><span>Open</span></button>
+      <div class="split">
+        <button id="save" title="Save workbook" data-icon="Save"><span>Save</span></button>
+        <button
+          id="save-options"
+          data-icon="ChevronDown"
+          aria-label="Save options"
+          title="Save options"
+        ></button>
+      </div>
+      <button
+        id="export"
+        data-icon="ExternalLink"
+        title="Export static HTML with available results"
+      >
+        <span>Export</span>
+      </button>
+      <div class="spacer"></div>
+      <button
+        id="run-all"
+        class="primary"
+        data-icon="Play"
+        title="Run all (Ctrl or Command + Shift + Enter)"
+      >
+        Run all
+      </button>
+      <button
+        id="run-cell"
+        class="outline"
+        data-icon="Play"
+        title="Run cell (Ctrl or Command + Enter)"
+      >
+        Run cell
+      </button>
+      <button id="stop" class="danger" data-icon="Square" hidden>Stop</button>
+      <button id="settings" data-icon="Settings" aria-label="Settings" title="Settings"></button>
+    </header>
+    <div class="workspace">
+      <aside id="library" aria-label="Library"></aside>
+      <main>
+        <nav aria-label="Open workbooks" id="tabs"></nav>
+        <section id="toolbar" aria-label="Worksheet commands">
+          <h1><button id="title" title="Rename workbook"></button></h1>
+          <span id="count"></span>
+          <div class="spacer"></div>
+          <button class="outline" id="add" data-icon="Plus">Add cell</button>
+          <button id="undo" title="Undo" aria-label="Undo" data-icon="Undo2"></button>
+          <button id="redo" title="Redo" aria-label="Redo" data-icon="Redo2"></button>
+        </section>
+        <section class="sheet" aria-label="Worksheet">
+          <div class="columns" aria-hidden="true">
+            <span>#</span><span>Cell</span><span>Expression</span><span>Result</span>
+          </div>
+          <div id="rows"></div>
+        </section>
+        <div id="keypad"></div>
+        <div id="convert"></div>
+      </main>
+    </div>
+    <footer>
+      <span id="state" role="status"></span><span id="selection"></span>
+      <div class="spacer"></div>
+      <label><select id="precision" aria-label="Result precision"></select></label>
+      <label
+        ><select id="angle" aria-label="Keypad angle units" title="Applies to keypad trigonometry">
+          <option>Radians</option>
+          <option>Degrees</option>
+        </select></label
+      >
+    </footer>
+    <dialog id="modal" aria-labelledby="heading">
+      <div class="dialog-head">
+        <h2 id="heading"></h2>
+        <button id="dismiss" aria-label="Close dialog" data-icon="X"></button>
+      </div>
+      <form id="fields" method="dialog"></form>
+    </dialog>
+  </body>
+</html>

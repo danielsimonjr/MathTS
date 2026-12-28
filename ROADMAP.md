@@ -98,9 +98,11 @@ _(B-4 SVD skips, B-8 AssignmentNode FIXME, B-9 `@ts-nocheck` were verified resol
 
 ### Electron GUI
 
-The eventual desktop app — **pure presentation over the CLI/serve contract**
-(`electron-vite-react` base): every GUI operation maps to a CLI/JSON-RPC operation, so the
-runtime stays headless and independently testable. On hold pending workbook release-readiness.
+[MathTS Workbench](tools/workbench/README.md) is a development desktop application for
+local `.mtsw` files ([#3172](https://github.com/danielsimonjr/MathTS/issues/3172)).
+It uses FourJS controls and on-demand SciEngJS equation previews. A sandboxed window
+calls the workbook library through a small host bridge and exports via the CLI.
+The runtime stays independently testable. Signed installers and automatic updates remain future work.
 
 ### Workbook release-readiness
 

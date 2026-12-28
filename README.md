@@ -368,9 +368,13 @@ When WebGPU is unavailable, the GPU tier falls back to **WebGL2**
 
 The monorepo package manager is **Bun** (see `docs/roadmap/BUN_MIGRATION.md`).
 Published packages run on Node >= 22.12 and in browsers — Bun is for install, scripts,
-and CI. Development needs Bun only: every `bun run` script (vitest and AssemblyScript
-included) runs on Bun. Node is needed only to reproduce the CI Node test matrix
+and CI. The library build and tests use Bun, including vitest and AssemblyScript.
+Node is also used to reproduce the CI Node test matrix
 (`node tools/test/run-vitest-node.mjs`, `node tools/test/smoke-dist-node.mjs`).
+
+To edit and run local `.mtsw` files in an Electron window, see
+[MathTS Workbench](tools/workbench/README.md). Its separate npm install includes
+the FourJS scientific controls and SciEngJS equation preview.
 
 ```bash
 # Install Bun once: https://bun.sh  (engines.bun >=1.4.2; packageManager pins bun@1.4.2)
