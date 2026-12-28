@@ -97,6 +97,9 @@
       "runner": "bun",
       "floor": 57
     },
+    "workbench": {
+      "runner": "script"
+    },
     "compat": {
       "runner": "bun",
       "floor": 95

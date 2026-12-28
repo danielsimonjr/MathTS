@@ -284,5 +284,21 @@
       "@resvg/resvg-wasm": "^2.6.2"
     },
     "optionalDependencies": {}
+  },
+  "workbench/package.json": {
+    "dependencies": {
+      "@danielsimonjr/fourjs": "1.0.0",
+      "@danielsimonjr/fourjs-ui": "0.3.0",
+      "@danielsimonjr/mathts-core": "^0.33.2",
+      "@danielsimonjr/mathts-expression": "^0.16.1",
+      "@danielsimonjr/mathts-functions": "^0.94.1",
+      "@danielsimonjr/mathts-workbook": "^0.7.1",
+      "@danielsimonjr/sciengjs": "1.4.0",
+      "lucide": "^0.577.0"
+    },
+    "peerDependencies": {
+      "electron": "^45.8.2"
+    },
+    "optionalDependencies": {}
   }
 }

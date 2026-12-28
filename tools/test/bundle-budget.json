@@ -94,7 +94,9 @@
     "knots/package.json": 2560,
     "knots/dist/index.js": 40960,
     "fusion/package.json": 2560,
-    "fusion/dist/index.js": 40960
+    "fusion/dist/index.js": 40960,
+    "workbench/dist/index.js": 31232,
+    "workbench/package.json": 2304
   },
   "entries": {
     "typed-function/dist/index.js": {
@@ -333,6 +335,10 @@
     },
     "fusion/dist/index.js": {
       "export": "checkModularData",
+      "treeShake": true
+    },
+    "workbench/dist/index.js": {
+      "export": "DesktopHost",
       "treeShake": true
     }
   },

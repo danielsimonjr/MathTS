@@ -98,7 +98,7 @@ _(B-4 SVD skips, B-8 AssignmentNode FIXME, B-9 `@ts-nocheck` were verified resol
 
 ### Electron GUI
 
-[MathTS Workbench](tools/workbench/README.md) is a development desktop application for
+[MathTS Workbench](workbench/README.md) is a desktop application workspace package for
 local `.mtsw` files ([#3172](https://github.com/danielsimonjr/MathTS/issues/3172)).
 It uses FourJS controls and on-demand SciEngJS equation previews. A sandboxed window
 calls the workbook library through a small host bridge and exports via the CLI.

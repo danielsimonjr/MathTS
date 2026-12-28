@@ -3,7 +3,7 @@ name: Workbook desktop
 on:
   pull_request:
     paths:
-      - 'tools/workbench/**'
+      - 'workbench/**'
       - 'workbook/**'
       - 'examples/lightspeed.mtsw'
       - '.github/workflows/workbench.yml'
@@ -33,7 +33,5 @@ jobs:
           node-version: 24
           package-manager-cache: false
       - run: bun install --frozen-lockfile
-      - run: bun run build
-      - run: npm ci --prefix tools/workbench --ignore-scripts --no-audit --no-fund
-      - run: npm test --prefix tools/workbench
-      - run: npm run smoke --prefix tools/workbench
+      - run: bunx turbo run build typecheck test --filter=@danielsimonjr/mathts-workbench
+      - run: bun run --filter @danielsimonjr/mathts-workbench smoke
