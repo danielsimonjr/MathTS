@@ -873,6 +873,8 @@
   "weakMixingAngle": "Dimensionless squared sine of the weak mixing angle in the on-shell convention.",
   "wienDisplacement": "Product of a blackbody’s peak emission wavelength and absolute temperature, in metre kelvins.",
   "workbook/VERSION": "Version of the workbook engine reported by the command line, server and capabilities API.",
+  "workbook/extractWorkbook": "Check an MDZ workbook archive and recover the original YAML bytes without evaluating cells. Matching digests do not authenticate the author.",
+  "workbook/packWorkbook": "Package the original YAML bytes and a static Markdown preview in an unsigned MDZ archive. Review comments and cached results before sharing.",
   "workbook/topologicalSort": "Order workbook cell IDs for execution so that dependencies precede the cells that use them.",
   "yobi": "The binary prefix multiplier for yobi, equal to 2⁸⁰.",
   "yocto": "The SI prefix multiplier for yocto, equal to 10⁻²⁴.",

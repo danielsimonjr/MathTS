@@ -9,7 +9,7 @@
 > whose members are listed individually. Each export links to its reference
 > page under `docs/reference/exports`.
 
-Totals: **13,380** entries across 31 indexed surfaces. Excluded: 546 `create*` DI factories, 24 namespace aggregates, 1 `default` re-exports.
+Totals: **13,382** entries across 31 indexed surfaces. Excluded: 546 `create*` DI factories, 24 namespace aggregates, 1 `default` re-exports.
 
 ## @danielsimonjr/mathts-core
 
@@ -9096,23 +9096,25 @@ Root exports: 83. Excluded here: 49 `create*` DI factories, 0 namespace aggregat
 
 `.mtsw` reactive notebook runtime + `mtsw` CLI
 
-Root exports: 28. Excluded here: 0 `create*` DI factories, 0 namespace aggregates, 0 `default` re-exports.
+Root exports: 30. Excluded here: 0 `create*` DI factories, 0 namespace aggregates, 0 `default` re-exports.
 
 ### (root) (2)
 
 - [`runWorkbookWithTimeout`](<../reference/exports/workbook/(root)/r/runWorkbookWithTimeout.md>) · function · `(source: string, options: RunWorkbookWithTimeoutOptions): Promise<SerializedRunResult>`
 - [`WorkbookTimeoutError`](../reference/exports/workbook/WorkbookTimeoutError.md) · class · `new WorkbookTimeoutError(timeoutMs: number)`
 
-### document (19)
+### document (21)
 
 - [`addCell`](../reference/exports/workbook/document/a-t/addCell.md) · function · `(wb: Workbook, spec: { id: string; type: CellType; content?: string; dependsOn?: string[]; }, position?: CellPosition): Workbook`
 - [`buildDependencyGraph`](../reference/exports/workbook/document/a-t/buildDependencyGraph.md) · function · `(cells: Cell[]): DependencyGraph`
 - [`detectCellType`](../reference/exports/workbook/document/a-t/detectCellType.md) · function · `(cell: Record<string, unknown>): CellType`
 - [`detectCycles`](../reference/exports/workbook/document/a-t/detectCycles.md) · function · `(graph: DependencyGraph): string[][]`
 - [`editCell`](../reference/exports/workbook/document/a-t/editCell.md) · function · `(wb: Workbook, id: string, changes: { content?: string; type?: CellType; dependsOn?: string[]; }): Workbook`
+- [`extractWorkbook`](../reference/exports/workbook/extractWorkbook.md) · function · `extractWorkbook(archive: Uint8Array): Buffer`
 - [`getAncestors`](../reference/exports/workbook/document/a-t/getAncestors.md) · function · `(graph: DependencyGraph, id: string): string[]`
 - [`getDependents`](../reference/exports/workbook/document/a-t/getDependents.md) · function · `(graph: DependencyGraph, cellId: string): string[]`
 - [`moveCell`](../reference/exports/workbook/document/a-t/moveCell.md) · function · `(wb: Workbook, id: string, position: CellPosition): Workbook`
+- [`packWorkbook`](../reference/exports/workbook/packWorkbook.md) · function · `packWorkbook(source: Uint8Array): Buffer`
 - [`parseWorkbook`](../reference/exports/workbook/document/a-t/parseWorkbook.md) · function · `(content: string): ParseResult`
 - [`removeCell`](../reference/exports/workbook/document/a-t/removeCell.md) · function · `(wb: Workbook, id: string, options?: { force?: boolean; }): RemoveResult`
 - [`renameCell`](../reference/exports/workbook/document/a-t/renameCell.md) · function · `(wb: Workbook, oldId: string, newId: string): Workbook`
