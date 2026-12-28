@@ -60,6 +60,29 @@ test('Save as MDZ hides cached verdicts throughout history while retaining live 
   assert.equal(sheet.results.has('other'), false);
 });
 
+test('worker snapshots keep non-finite numbers and expand shared rows without YAML aliases', async (t) => {
+  const host = new DesktopHost({
+    open: async () => undefined,
+    save: async () => undefined,
+  });
+  t.after(() => host.dispose());
+  const source = starter();
+  source.cells = [
+    { id: 'numbers', type: 'data', content: '[.inf, -.inf, .nan]' },
+    { id: 'rows', type: 'data', content: '[&row {values: [1, 2]}, *row]' },
+    { id: 'loop', type: 'data', content: '&loop [*loop]' },
+  ];
+  const sheet = new Sheet(source, 'Data');
+  const reply = await host.run(sheet.start('data'));
+  assert.ok(reply.ok && sheet.finish('data', reply));
+  const [numbers, rows, loop] = sheet.snapshot().cells;
+  assert.deepEqual(numbers.output, [Infinity, -Infinity, NaN]);
+  assert.deepEqual(rows.output, [{ values: [1, 2] }, { values: [1, 2] }]);
+  assert.ok(Array.isArray(rows.output));
+  assert.notEqual(rows.output[0], rows.output[1]);
+  assert.equal(loop.output, '["[Circular]"]');
+});
+
 test('the starter, selected run, and failing assertion round-trip through the real engine', async (t) => {
   const host = new DesktopHost({ open: async () => undefined, save: async () => undefined });
   t.after(() => host.dispose());
