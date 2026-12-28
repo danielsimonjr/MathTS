@@ -7,12 +7,15 @@ import { errMessage } from './helpers.js';
 /** Map a workbook (+ optional run results) to the generic render document. */
 export function buildRenderDoc(
   workbook: Workbook,
-  byId: Map<string, CellResult> | null
+  byId: Map<string, CellResult> | null,
+  staticArchive = false
 ): RenderDoc {
   // Resolve a chart data reference: a cell id -> that cell's output, or an inline array.
   const lookup = (ref: unknown): unknown => {
     if (typeof ref !== 'string') return ref;
-    return byId?.get(ref)?.output ?? workbook.cells.find((c) => c.id === ref)?.output;
+    if (!byId) return workbook.cells.find((c) => c.id === ref)?.output;
+    const result = byId.get(ref);
+    return result?.status === 'success' || result?.status === 'pass' ? result.output : undefined;
   };
 
   const cells = workbook.cells.map((c): RenderCell => {
@@ -51,7 +54,12 @@ export function buildRenderDoc(
           }
         }
         if (unresolved.length > 0) {
-          rc.note = `chart data did not resolve: ${unresolved.join(', ')}${byId ? '' : ' (try without --no-run)'}`;
+          // A partial series would show axes for data that could not be calculated.
+          if (byId) delete rc.chart;
+          const hint = staticArchive
+            ? ' (inspect the source before using --run --trust)'
+            : ' (try without --no-run)';
+          rc.note = `chart data did not resolve: ${unresolved.join(', ')}${byId ? '' : hint}`;
         }
       } catch (error) {
         rc.chart = { spec: {}, x: [], y: [] }; // "no data" placeholder
@@ -66,6 +74,8 @@ export function buildRenderDoc(
     const error = r ? r.error : c.error;
 
     if (c.type === 'test') {
+      // Stored assertions in a distribution cannot attest that a test passed.
+      if (staticArchive) return rc;
       if (status === 'error') rc.error = error ?? 'error';
       else if (status !== undefined) rc.passed = status === 'pass';
       else if (typeof output === 'boolean') rc.passed = output;
@@ -80,6 +90,12 @@ export function buildRenderDoc(
     return rc;
   });
 
+  if (staticArchive) {
+    cells.unshift({
+      type: 'markdown',
+      content: 'Static MDZ preview. Stored values may be stale. No cells or tests were run.',
+    });
+  }
   return {
     title: workbook.metadata.title,
     author: workbook.metadata.author,

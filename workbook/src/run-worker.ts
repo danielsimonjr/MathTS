@@ -20,6 +20,7 @@ import { parentPort, workerData } from 'node:worker_threads';
 import { parseWorkbook } from './document/parser.js';
 import { createExecutor } from './execution/executor.js';
 import { formatResult } from './render/formatter.js';
+import { cacheValue } from './execution/worker-protocol.js';
 import type {
   RunWorkerData,
   WorkerMessage,
@@ -35,7 +36,7 @@ async function main(): Promise<void> {
 
   let message: WorkerMessage;
   try {
-    const { source } = workerData as RunWorkerData;
+    const { source, typed } = workerData as RunWorkerData;
     const parsed = parseWorkbook(source);
     if (!parsed.success || !parsed.workbook) {
       message = {
@@ -52,6 +53,7 @@ async function main(): Promise<void> {
         error: c.error,
       }));
       message = { ok: true, report: { ok: report.ok, cells } };
+      if (typed) message.values = report.cells.map((cell) => cacheValue(cell.output));
     }
   } catch (error) {
     message = { ok: false, error: error instanceof Error ? error.message : String(error) };

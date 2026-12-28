@@ -350,11 +350,12 @@
       ]
     },
     "c-s": {
-      "reason": "First-letter bucket folders for reference categories: `docs/reference/exports/statistics/spatial-statistics/c-s`, `docs/reference/exports/trigonometry/trig-dispatch/c-s` and `docs/reference/exports/plot/three/c-s` bucket the same letter range of different categories (#3020 waves 6 and 7).",
+      "reason": "The reference generator uses the same first-letter range for spatial statistics, trigonometry dispatch, 3D plots and workbook execution (#3020, #3168).",
       "paths": [
         "docs/reference/exports/statistics/spatial-statistics/c-s",
         "docs/reference/exports/trigonometry/trig-dispatch/c-s",
-        "docs/reference/exports/plot/three/c-s"
+        "docs/reference/exports/plot/three/c-s",
+        "docs/reference/exports/workbook/execution/c-s"
       ]
     },
     "c-t": {

@@ -13,7 +13,7 @@ import { SCHEMA_VERSION } from '@danielsimonjr/mathts-workbook';
 ## Details
 
 ```text
-SCHEMA_VERSION: { readonly major: 1; readonly minor: 0; }
+SCHEMA_VERSION: { readonly major: 1; readonly minor: 1; }
 ```
 
 ## Examples

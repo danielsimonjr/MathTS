@@ -1,19 +1,13 @@
-import { createHash } from 'node:crypto';
-import { writeFileAtomic } from '../execution/fs-atomic.js';
-import { parseWorkbook, serializeWorkbook } from '../document/parser.js';
+import { parseArgs } from 'node:util';
+import { saveDocument } from '../execution/document-file.js';
+import { updateWorkbookResults } from '../execution/worker-protocol.js';
+import { parseWorkbook } from '../document/parser.js';
 import { createExecutor } from '../execution/executor.js';
 import { formatResult } from '../render/formatter.js';
-import { type CellResult, type Workbook, type RunResult } from '../types.js';
-import { runWorkbookWithTimeout } from '../timeout-runner.js';
+import { type CellResult, type RunResult } from '../types.js';
+import { runWorkbookForCli } from '../timeout-runner.js';
 import { type CommandResult } from './types.js';
-import {
-  jsonEnvelope,
-  firstPositional,
-  flagValue,
-  readFile,
-  bullets,
-  errMessage,
-} from './helpers.js';
+import { jsonEnvelope, readFile, bullets, errMessage } from './helpers.js';
 
 function statusMark(status: CellResult['status']): string {
   return status === 'success' || status === 'pass' ? '✓' : '✗';
@@ -32,16 +26,6 @@ function failureSummary(cells: CellResult[]): string {
   const failures = cells.filter((c) => c.status === 'error' || c.status === 'fail');
   if (failures.length === 0) return '';
   return `${failures.length} cell(s) failed:\n${bullets(failures.map((c) => `${c.id}: ${c.error ?? '(failed)'}`))}`;
-}
-
-/** Write a run's results back onto the workbook cells (for `run --write`). */
-function applyResults(workbook: Workbook, results: CellResult[]): void {
-  for (const result of results) {
-    const cell = workbook.cells.find((c) => c.id === result.id);
-    if (!cell) continue;
-    cell.output = result.output;
-    cell.error = result.error;
-  }
 }
 
 /**
@@ -86,29 +70,54 @@ export async function runCommand(args: string[]): Promise<CommandResult> {
       ? { stdout: jsonEnvelope('run', false, data, problems), stderr: '', exitCode: 1 }
       : { stdout: '', stderr: problems.join('\n'), exitCode: 1 };
 
-  const file = firstPositional(args);
-  if (!file) {
-    return json
-      ? fail(['Usage: mtsw run <file> [-c <id>] [-v] [--json] [--write]'])
-      : {
-          stdout: '',
-          stderr: 'Usage: mtsw run <file> [-c <id>] [-v] [--json] [--write]',
-          exitCode: 1,
-        };
+  // Parse the whole request before opening a document. Missing or ambiguous
+  // options must never downgrade a bounded or selected run to a full execution.
+  let options;
+  try {
+    options = parseArgs({
+      args,
+      allowPositionals: true,
+      options: {
+        cell: { type: 'string', short: 'c', multiple: true },
+        timeout: { type: 'string', multiple: true },
+        'expect-hash': { type: 'string', multiple: true },
+        verbose: { type: 'boolean', short: 'v' },
+        trust: { type: 'boolean' },
+        write: { type: 'boolean' },
+        json: { type: 'boolean' },
+      },
+    });
+  } catch (error) {
+    return fail([errMessage(error)]);
+  }
+  const { values, positionals } = options;
+  if (
+    positionals.length !== 1 ||
+    [values.cell, values.timeout, values['expect-hash']].some(
+      (items) => items && items.length !== 1
+    )
+  ) {
+    return fail([
+      'Usage: mtsw run <file> [-c <id>] [-v] [--json] [--write] [--trust] [--timeout <ms>] [--expect-hash <sha256>]',
+    ]);
   }
 
+  const file = positionals[0];
   const read = readFile(file);
-  if (read.error) return fail([read.error]);
+  if ('error' in read) return fail([read.error]);
+  if (read.format === 'mdz' && !values.trust) {
+    return fail(['Inspect this MDZ workbook first. Use --trust only to run reviewed source.']);
+  }
 
-  const expectHash = flagValue(args, '--expect-hash');
+  const expectHash = values['expect-hash']?.[0];
   if (expectHash !== undefined) {
-    const actual = createHash('sha256').update(read.content!, 'utf8').digest('hex');
+    const actual = read.sha256;
     if (actual.toLowerCase() !== expectHash.toLowerCase()) {
       return fail([`--expect-hash mismatch: file SHA-256 is ${actual}, expected ${expectHash}`]);
     }
   }
 
-  const parsed = parseWorkbook(read.content!);
+  const parsed = parseWorkbook(read.content);
   if (!parsed.success) {
     const problems = parsed.errors ?? [];
     return json
@@ -120,7 +129,7 @@ export async function runCommand(args: string[]): Promise<CommandResult> {
         };
   }
 
-  const cellId = flagValue(args, '-c') ?? flagValue(args, '--cell');
+  const cellId = values.cell?.[0];
   if (cellId !== undefined && !parsed.workbook!.cells.some((c) => c.id === cellId)) {
     return json
       ? fail([`No such cell: '${cellId}'`], { cells: [] })
@@ -131,8 +140,8 @@ export async function runCommand(args: string[]): Promise<CommandResult> {
         };
   }
 
-  const timeoutStr = flagValue(args, '--timeout');
-  const verbose = args.includes('-v') || args.includes('--verbose');
+  const timeoutStr = values.timeout?.[0];
+  const verbose = values.verbose;
   let report: RunResult;
   const events: string[] = [];
 
@@ -147,7 +156,7 @@ export async function runCommand(args: string[]): Promise<CommandResult> {
       ]);
     }
     try {
-      report = await runWorkbookWithTimeout(read.content!, { timeoutMs });
+      report = await runWorkbookForCli(read.content, { timeoutMs });
     } catch (error) {
       return fail([error instanceof Error ? error.message : String(error)], { cells: [] });
     }
@@ -162,10 +171,9 @@ export async function runCommand(args: string[]): Promise<CommandResult> {
   const problems = report.ok ? [] : failureList(report.cells);
   const humanFailures = report.ok ? '' : failureSummary(report.cells);
 
-  if (args.includes('--write')) {
-    applyResults(parsed.workbook!, report.cells);
+  if (values.write) {
     try {
-      writeFileAtomic(file, serializeWorkbook(parsed.workbook!));
+      saveDocument(file, updateWorkbookResults(parsed.workbook!, report.cells), read);
     } catch (error) {
       return fail([`Failed to write '${file}': ${errMessage(error)}`], {
         cells: jsonCells(report.cells),

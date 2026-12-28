@@ -79752,6 +79752,9 @@
       "DependencyNode": {
         "kind": "type"
       },
+      "DocumentFile": {
+        "kind": "type"
+      },
       "ExecutionMode": {
         "kind": "type"
       },
@@ -79818,6 +79821,9 @@
       "buildDependencyGraph": {
         "kind": "function"
       },
+      "createDocument": {
+        "kind": "function"
+      },
       "createExecutor": {
         "kind": "function"
       },
@@ -79857,6 +79863,9 @@
       "parseWorkbook": {
         "kind": "function"
       },
+      "readDocument": {
+        "kind": "function"
+      },
       "removeCell": {
         "kind": "function"
       },
@@ -79864,6 +79873,9 @@
         "kind": "function"
       },
       "runWorkbookWithTimeout": {
+        "kind": "function"
+      },
+      "saveDocument": {
         "kind": "function"
       },
       "serializeWorkbook": {

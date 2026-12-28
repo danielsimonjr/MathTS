@@ -286,7 +286,7 @@ override is merged over the defaults per op (set an op to `undefined` to send it
 | `@danielsimonjr/mathts-lean`           | [Private Lean preview](./docs/api/lean.md), arithmetic term generation and local toolchain support                                                                |
 | `@danielsimonjr/mathts-parallel`       | ComputePool; 40+ parallel ops; Int32Array bitwise dispatch                                                                                                        |
 | `@danielsimonjr/mathts-expression`     | Expression parser, compiler, sandboxed evaluator (15 node classes + `Node` base)                                                                                  |
-| `@danielsimonjr/mathts-workbook`       | `.mtsw` reactive YAML notebook runtime, CLI and [lossless MDZ transfer](workbook/README.md#mdz-workbook-transfer)                                                 |
+| `@danielsimonjr/mathts-workbook`       | `.mtsw` YAML and [`.mdz` notebook preview](workbook/README.md#native-mdz-preview), reactive runtime and CLI                                                       |
 | `@danielsimonjr/mathts-compat`         | mathjs API compatibility shim (`create(all)`)                                                                                                                     |
 | `@danielsimonjr/mathts-wasm`           | AssemblyScript WASM kernels — the sole WASM backend (functions + matrix)                                                                                          |
 | `@danielsimonjr/mathts-plot`           | 2D/3D plotting; SVG/TikZ + PNG/PDF render bridge; workbook chart adapter                                                                                          |
@@ -372,7 +372,7 @@ and CI. The library build and tests use Bun, including vitest and AssemblyScript
 Node is also used to reproduce the CI Node test matrix
 (`node tools/test/run-vitest-node.mjs`, `node tools/test/smoke-dist-node.mjs`).
 
-To edit and run local `.mtsw` files in an Electron window, see
+To edit and run local `.mtsw` or `.mdz` files in an Electron window, see
 [MathTS Workbench](tools/workbench/README.md). Its separate npm install includes
 the FourJS scientific controls and SciEngJS equation preview.
 

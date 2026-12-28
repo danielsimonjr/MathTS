@@ -1,4 +1,4 @@
-import type { Workbook, CellResult } from '@danielsimonjr/mathts-workbook';
+import type { Workbook, CellResult, DocumentFile } from '@danielsimonjr/mathts-workbook';
 
 export interface OpenFile {
   token: string;
@@ -11,11 +11,13 @@ export interface SaveFile {
   name: string;
   workbook: Workbook;
   saveAs: boolean;
+  format?: DocumentFile['format'];
 }
 
 export type Result = Omit<CellResult, 'output'> & { output?: string; value?: unknown };
 export interface Run {
   id: string;
+  token?: string;
   workbook: Workbook;
   only?: string;
 }
@@ -25,7 +27,7 @@ export interface Workbench {
   preview(source: string): Promise<string>;
   open(): Promise<OpenFile | null>;
   save(file: SaveFile): Promise<{ token: string; name: string } | null>;
-  exportHtml(workbook: Workbook): Promise<boolean>;
+  exportHtml(workbook: Workbook, token?: string): Promise<boolean>;
   run(request: Run): Promise<{ ok: boolean; cells: Result[] }>;
   cancel(id: string): Promise<void>;
   release(token: string): Promise<void>;

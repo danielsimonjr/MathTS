@@ -1,6 +1,6 @@
 import { execFile } from 'node:child_process';
-import { createHash, randomUUID } from 'node:crypto';
-import { lstatSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { randomUUID } from 'node:crypto';
+import { lstatSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,8 +12,10 @@ import {
   buildDependencyGraph,
   detectCycles,
   parseWorkbook,
+  readDocument,
+  saveDocument,
   serializeWorkbook,
-  Session,
+  type DocumentFile,
   type Workbook,
 } from '@danielsimonjr/mathts-workbook';
 import { validPair } from './catalog.mjs';
@@ -23,22 +25,13 @@ import { preview } from './preview.mjs';
 
 interface Dialogs {
   open(): Promise<string | undefined>;
-  save(name: string, extension: 'mtsw' | 'html'): Promise<string | undefined>;
+  save(name: string, extension: DocumentFile['format'] | 'html'): Promise<string | undefined>;
   confirmNormalize?(name: string): Promise<boolean>;
-}
-
-interface OpenDocument {
-  path: string;
-  digest: string;
-  needsConfirmation: boolean;
+  confirmRun?(name: string): boolean;
 }
 
 const sizeLimit = 4 * 1024 * 1024;
 const windowsReserved = /^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i;
-
-function digest(bytes: Uint8Array | string): string {
-  return createHash('sha256').update(bytes).digest('hex');
-}
 
 function canonicalPath(path: string): string {
   const full = resolve(path);
@@ -59,13 +52,16 @@ export function suggestedName(name: string | undefined, fallback = 'Workbook'): 
   return cleaned;
 }
 
-function checkPath(path: string, extension: string) {
-  if (extname(path).toLowerCase() !== extension)
-    throw new Error('Expected a ' + extension + ' file.');
+function checkPath(path: string, ...allowed: string[]) {
+  const extension = extname(path).toLowerCase();
+  if (!allowed.includes(extension))
+    throw new Error('Expected a ' + allowed.join(' or ') + ' file.');
   const info = lstatSync(path, { throwIfNoEntry: false });
   if (info && !info.isFile())
     throw new Error('Choose a regular file, not a directory or symbolic link.');
-  if (info && info.size > sizeLimit) throw new Error('File exceeds the workbench limit of 4 MiB.');
+  // The document reader bounds the archive separately from its decoded source.
+  if (extension !== '.mdz' && info && info.size > sizeLimit)
+    throw new Error('File exceeds the workbench limit of 4 MiB.');
   return info;
 }
 
@@ -87,7 +83,7 @@ function validated(source: string): Workbook {
 
 /** Owns file capabilities and worker lifetimes for one sandboxed window. */
 export class DesktopHost implements Workbench {
-  private readonly documents = new Map<string, OpenDocument>();
+  private readonly documents = new Map<string, DocumentFile>();
   private readonly runs = new Map<string, () => void>();
   private idle?: Worker;
   private exporting?: AbortController;
@@ -125,13 +121,11 @@ export class DesktopHost implements Workbench {
     const rawPath = await this.dialogs.open();
     if (!rawPath || this.disposed) return null;
     const path = resolve(rawPath);
-    checkPath(path, '.mtsw');
-    const bytes = readFileSync(path);
-    const workbook = validated(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
+    checkPath(path, '.mtsw', '.mdz');
+    const file = readDocument(path);
+    const workbook = validated(file.content);
     const token = randomUUID();
-    // The public document model omits comments and may not represent every extension field.
-    const needsConfirmation = !bytes.equals(Buffer.from(serializeWorkbook(workbook)));
-    this.documents.set(token, { path, digest: digest(bytes), needsConfirmation });
+    this.documents.set(token, file);
     return { name: basename(path), token, workbook };
   }
 
@@ -140,40 +134,43 @@ export class DesktopHost implements Workbench {
     if (!file || typeof file !== 'object' || typeof file.name !== 'string') {
       throw new Error('Invalid save request.');
     }
-    const { token, name, workbook, saveAs } = file;
+    const { token, name, workbook, saveAs, format } = file;
     const current = token ? this.documents.get(token) : undefined;
     if (token !== undefined && !current) throw new Error('This document is no longer open.');
     const snapshot = validated(serializeWorkbook(workbook));
-    const suggested = suggestedName(name);
-    const rawPath = current && !saveAs ? current.path : await this.dialogs.save(suggested, 'mtsw');
-    if (!rawPath || this.disposed) return null;
-    const path = resolve(rawPath);
+    const extension = saveAs && format ? format : (current?.format ?? 'mtsw');
+    if (extension !== 'mdz' && extension !== 'mtsw')
+      throw new Error('Unsupported workbook format.');
+    const suggested = suggestedName(name.trim().replace(/\.(mdz|mtsw)$/i, ''));
+    const selection =
+      current && !saveAs ? current.path : await this.dialogs.save(suggested, extension);
+    if (!selection || this.disposed) return null;
+    const path = resolve(selection);
     const sameTarget = current !== undefined && samePath(current.path, path);
-    if (sameTarget && current.needsConfirmation) {
-      if (!(await this.dialogs.confirmNormalize?.(basename(path))) || this.disposed) return null;
+    if (saveAs && sameTarget) throw new Error('Choose a new destination for Save As.');
+    // Legacy YAML edits may normalize comments and unknown fields. Unchanged saves
+    // and MDZ edits use the original source tree.
+    if (sameTarget && current.format === 'mtsw') {
+      const before = serializeWorkbook(validated(current.content));
+      if (before !== serializeWorkbook(snapshot) && !current.bytes.equals(Buffer.from(before))) {
+        if (!(await this.dialogs.confirmNormalize?.(basename(path))) || this.disposed) return null;
+      }
     }
     // Recheck both ownership and disk contents after the last dialog.
     if (token && this.documents.get(token) !== current)
       throw new Error('The document changed while saving.');
-    const info = checkPath(path, '.mtsw');
-    if (sameTarget) {
-      if (!info || digest(readFileSync(path)) !== current.digest) {
-        throw new Error('This file changed outside Workbench. Use Save As to keep your edits.');
+    const info = checkPath(path, '.' + extension);
+    const createOnly = !sameTarget;
+    if (createOnly) {
+      if ([...this.documents.values()].some((entry) => samePath(entry.path, path))) {
+        throw new Error('The target is already open in another tab.');
       }
-    } else if ([...this.documents.values()].some((entry) => samePath(entry.path, path))) {
-      throw new Error('The target is already open in another tab.');
+      if (info) throw new Error('Choose a new destination for Save As.');
     }
-    // Reuse the public atomic writer. A failed save leaves the old token valid.
-    const session = new Session();
-    session.workbook = snapshot;
-    session.save(path);
+    const saved = saveDocument(path, snapshot, current, { createOnly });
     const next = !token || saveAs ? randomUUID() : token;
     if (token) this.documents.delete(token);
-    this.documents.set(next, {
-      path,
-      digest: digest(serializeWorkbook(snapshot)),
-      needsConfirmation: false,
-    });
+    this.documents.set(next, saved);
     return { token: next, name: basename(path) };
   }
 
@@ -181,9 +178,11 @@ export class DesktopHost implements Workbench {
     this.documents.delete(token);
   }
 
-  async exportHtml(workbook: Workbook): Promise<boolean> {
+  async exportHtml(workbook: Workbook, token?: string): Promise<boolean> {
     if (this.disposed) return false;
     if (this.exporting) throw new Error('An export is already running.');
+    const file = token !== undefined ? this.documents.get(token) : undefined;
+    if (token !== undefined && !file) throw new Error('This document is no longer open.');
     const snapshot = validated(serializeWorkbook(workbook));
     const controller = new AbortController();
     this.exporting = controller;
@@ -196,8 +195,10 @@ export class DesktopHost implements Workbench {
       const path = resolve(rawPath);
       checkPath(path, '.html');
       dir = mkdtempSync(join(tmpdir(), 'mathts-export-'));
-      const source = join(dir, 'snapshot.mtsw');
-      writeFileSync(source, serializeWorkbook(snapshot), { flag: 'wx', mode: 0o600 });
+      // Retain the input format so static archive exports keep their trust warning
+      // and never treat a stored boolean as evidence that a test passed.
+      const source = join(dir, 'snapshot.' + (file?.format ?? 'mtsw'));
+      saveDocument(source, snapshot, undefined, { createOnly: true });
       const manifest = import.meta.resolve('@danielsimonjr/mathts-workbook/package.json');
       const cli = fileURLToPath(new URL('dist/cli.js', manifest));
       await promisify(execFile)(
@@ -234,7 +235,7 @@ export class DesktopHost implements Workbench {
   async run(request: Run): ReturnType<Workbench['run']> {
     if (this.disposed) throw new Error('Workbench window is closing.');
     if (!request || typeof request !== 'object') throw new Error('Invalid run request.');
-    const { id, workbook, only } = request;
+    const { id, token, workbook, only } = request;
     if (typeof id !== 'string' || !id || id.length > 128 || this.runs.has(id)) {
       throw new Error('Invalid or duplicate run ID.');
     }
@@ -242,6 +243,13 @@ export class DesktopHost implements Workbench {
     const snapshot = validated(serializeWorkbook(workbook));
     if (only !== undefined && !snapshot.cells.some((c) => c.id === only)) {
       throw new Error('No such cell in this workbook.');
+    }
+    if (token !== undefined) {
+      const file = this.documents.get(token);
+      if (!file) throw new Error('This document is no longer open.');
+      if (file.format === 'mdz' && !this.dialogs.confirmRun?.(basename(file.path))) {
+        throw new Error('Run cancelled.');
+      }
     }
     const worker = this.idle ?? this.spawn();
     this.idle = undefined;
