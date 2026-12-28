@@ -1,56 +1,538 @@
-# MathTS Workbench
+# @danielsimonjr/mathts-workbench
 
-Edit and run local `.mtsw` scientific workbooks in a desktop window. Workbench is a workspace package (`@danielsimonjr/mathts-workbench`) in this checkout. The [workbook library](../workbook/README.md) and CLI work independently.
+Desktop scientific workbook editor, runner, and headless Node API for MathTS (`.mtsw` format).
 
-## Launch from a checkout
+`@danielsimonjr/mathts-workbench` provides an Electron desktop application for authoring, running, inspecting, and exporting local `.mtsw` scientific workbooks, alongside a pure-Node programmatic API that can be imported without Electron.
 
-Use the Bun version pinned in the root `package.json`, Node.js 22.12 or newer (CI uses 24), and a desktop supported by Electron. Run these commands at the repository root.
+- **[GUI User Guide](./USER_GUIDE.md)** — Walkthrough of the desktop interface, cells, scientific tools, keyboard shortcuts, and export workflow.
+- **[Architecture Specification](../docs/Architecture/Workbook/MATHTS_WORKBENCH_SPECIFICATION.md)** — Architecture specification covering `.mtsw`/`.mdz` formats, FourJS UI/rendering, SciEngJS integration, and desktop runtime.
+- **[Design Notes](./DESIGN.md)** — UI layout, safety boundaries, and implementation plan ([tracking issue #3172](https://github.com/danielsimonjr/MathTS/issues/3172)).
+- **[Workbook Library & CLI](../workbook/README.md)** — Independent headless `@danielsimonjr/mathts-workbook` runtime and `mtsw` CLI.
+
+---
+
+## Overview
+
+Workbench is a workspace package (`workbench/`) in the MathTS monorepo. It builds on top of the core MathTS libraries:
+
+- **`@danielsimonjr/mathts-workbook`** — `.mtsw` YAML parsing, serialization, dependency graph / cycle detection, `Session` atomic saves, reactive expression evaluation (`createExecutor`, `formatResult`), and static HTML report export.
+- **`@danielsimonjr/mathts-core`**, **`@danielsimonjr/mathts-expression`**, **`@danielsimonjr/mathts-functions`** — Unit conversions, expression parsing, and Presentation MathML generation.
+- **`@danielsimonjr/sciengjs`** — Offline local PNG rendering for equation previews.
+- **`@danielsimonjr/fourjs`** and **`@danielsimonjr/fourjs-ui`** — Command event routing, library category tabs, and keypad UI controls.
+
+`@danielsimonjr/mathts-workbook` and its `mtsw` CLI operate independently for headless and terminal workflows. `@danielsimonjr/mathts-workbench` layers a desktop GUI and host bridge on top while keeping `electron` as an **optional** peer dependency so programmatic Node consumers never have to install Electron.
+
+### Key Capabilities
+
+- **Multi-tab worksheet editor** supporting `code`, `test`, `data`, `equation`, `markdown`, and `visualization` cells, explicit cell dependencies, transitive downstream invalidation (`Stale` indicators), and up to 100 steps of per-tab undo/redo history.
+- **Explicit, isolated execution** — Opening a `.mtsw` file displays stored outputs without running any code. Running a cell or whole sheet executes in a Node `worker_threads` worker with a fresh MathTS executor scope, memory limits, and cancellation/timeout handling.
+- **Scientific tools** — Searchable **Functions**, **Constants**, and **Units** library, collapsible scientific keypad with local Radians/Degrees angle insertion and result display precision settings, and an allowlisted unit converter (including decimal SI prefixes like `kB` and binary IEC prefixes like `KiB`).
+- **Offline equation previews** — Parses MathTS expressions into MathML and renders local PNG previews via SciEngJS in a dedicated worker without evaluating the expression.
+- **Safe local file handling** — Enforces UTF-8 version `1.0` `.mtsw` regular files up to 4 MiB, detects external modifications on disk via SHA-256 before overwriting, prompts before normalizing YAML that differs from disk bytes, and exports static HTML reports from the current snapshot without executing cells.
+- **Hardened Electron sandbox** — Renderer runs with `sandbox: true`, `contextIsolation: true`, `nodeIntegration: false`, `webSecurity: true`, strict Content-Security-Policy, a minimal `window.workbench` preload bridge, and per-frame IPC sender validation.
+
+---
+
+## Prerequisites
+
+- **Node.js** `>=22.12` (CI runs Node 24).
+- **Bun** `>=1.4.2` (the monorepo pins `bun@1.4.2` in the root `package.json`) — required when developing inside the MathTS monorepo checkout.
+- **Electron** `^45.8.2` (pinned to `45.8.2` in `devDependencies`) — required only for launching the desktop window or running the Playwright smoke suite; optional for programmatic Node API usage.
+
+### Operating System Notes
+
+- **Windows & macOS**: Requires a standard desktop session supported by Electron. Launching the app or running `smoke` opens a native window.
+- **Linux**: Desktop sessions require GTK 3, NSS, and the standard Electron runtime libraries, running as an ordinary user with Chromium sandbox support.
+  - **Headless / CI**: On Linux (`process.platform === 'linux'`), `smoke.mjs` automatically launches Electron with `--ozone-platform=headless` and `--screen-info={1360x940}`. No `xvfb-run` wrapper is required (see [`.github/workflows/workbench.yml`](../.github/workflows/workbench.yml)).
+- **Interrupted Electron download**: The first workspace install downloads the pinned Electron binary. If the download is interrupted, retry with `bunx install-electron`.
+
+---
+
+## Installation
+
+### Monorepo Checkout
+
+Run from the repository root:
+
+```sh
+bun install --frozen-lockfile
+bunx turbo run build --filter=@danielsimonjr/mathts-workbench
+```
+
+To build the entire monorepo (including all packages and WASM):
 
 ```sh
 bun install --frozen-lockfile
 bun run build
+```
+
+### Standalone / Package Installation
+
+Install `@danielsimonjr/mathts-workbench` with `electron` to use the desktop application and `mathts-workbench` CLI:
+
+```sh
+npm install @danielsimonjr/mathts-workbench electron
+# or with Bun:
+bun add @danielsimonjr/mathts-workbench electron
+# or globally for the CLI:
+npm install -g @danielsimonjr/mathts-workbench electron
+```
+
+To use only the programmatic Node API (without the desktop GUI), omit `electron`:
+
+```sh
+npm install @danielsimonjr/mathts-workbench
+```
+
+---
+
+## Building
+
+### Via Turborepo (Repository Root)
+
+Builds upstream workspace dependencies (`^build`) before compiling `workbench`:
+
+```sh
+# Standard build (with sourcemaps)
+bunx turbo run build --filter=@danielsimonjr/mathts-workbench
+
+# Minified production build
+bunx turbo run build:prod --filter=@danielsimonjr/mathts-workbench
+```
+
+### Direct Build Script (`workbench/`)
+
+From inside `workbench/`:
+
+```sh
+node build.mjs           # same as `bun run build`
+node build.mjs --minify  # same as `bun run build:prod`
+```
+
+To remove build artifacts:
+
+```sh
+bun run --filter @danielsimonjr/mathts-workbench clean
+```
+
+### Build Outputs (`dist/`)
+
+`build.mjs` runs `esbuild` and then invokes `tsc -p tsconfig.dts.json` to emit TypeScript declarations. It produces:
+
+| Artifact(s)                                                                                                            | Source                          | Format / Target                                                                                   |
+| ---------------------------------------------------------------------------------------------------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `dist/index.js` (+ `.map`)                                                                                             | `index.mts`                     | ESM, Node 22, external packages — programmatic Node API (`exports["."].import`)                   |
+| `dist/cli.js` (+ `.map`)                                                                                               | `cli.mts`                       | ESM, Node 22, external packages, `#!/usr/bin/env node` banner (`bin.mathts-workbench`)            |
+| `dist/main.mjs` (+ `.map`)                                                                                             | `main.mts`                      | ESM, Node 22, external packages — Electron main process                                           |
+| `dist/worker.mjs` (+ `.map`)                                                                                           | `worker.mts`                    | ESM, Node 22, external packages — calculation `worker_threads` entry                              |
+| `dist/preview-worker.mjs` (+ `.map`)                                                                                   | `preview-worker.mts`            | ESM, Node 22, external packages — SciEngJS equation preview worker                                |
+| `dist/*.test.mjs` (+ `.map`)                                                                                           | `*.test.mts`                    | ESM, Node 22 — compiled unit test files (excluded from published package)                         |
+| `dist/preload.cjs` (+ `.map`)                                                                                          | `preload.mts`                   | CJS, Node 22 — Electron sandboxed preload bridge                                                  |
+| `dist/renderer.js` (+ `.map`)                                                                                          | `renderer.mts`                  | ESM, Chrome 130, bundled — browser renderer script                                                |
+| `dist/index.html`, `dist/workbench.css`, `dist/library.css`                                                            | Copied from `workbench/`        | Static renderer shell and stylesheets                                                             |
+| `dist/index.d.ts`, `dist/host.d.ts`, `dist/model.d.ts`, `dist/preview.d.ts`, `dist/catalog.d.ts`, `dist/contract.d.ts` | Emitted via `tsconfig.dts.json` | `.d.mts` outputs normalized to `.d.ts` with `./*.js` specifiers for NodeNext & bundler resolution |
+
+Type declaration generation runs automatically as part of `node build.mjs` (there is no separate `build:types` script).
+
+### Typechecking & Linting
+
+```sh
+bunx turbo run typecheck --filter=@danielsimonjr/mathts-workbench
+bun run --filter @danielsimonjr/mathts-workbench lint
+bun run --filter @danielsimonjr/mathts-workbench lint:fix
+```
+
+`typecheck` runs `tsc -p tsconfig.json` with `strict: true` across all `*.mts` files.
+
+---
+
+## Running / Launching
+
+### From a Monorepo Checkout
+
+Ensure workspace dependencies are built first, then run the `start` script (`bun run build && electron dist/main.mjs`):
+
+```sh
 bun run --filter @danielsimonjr/mathts-workbench start
 ```
 
-The first launch downloads the pinned Electron binary. A Linux desktop needs GTK 3, NSS and the other standard Electron runtime libraries. If the download is interrupted, retry `bunx install-electron`. If imports under `dist/` are missing, run the root build again. Use the desktop session of an ordinary user with Chromium sandbox support.
+### Via the `mathts-workbench` CLI
 
-## Try a calculation
+The package exposes a `mathts-workbench` binary pointing to `dist/cli.js`:
 
-1. The **Getting started** tab opens with stored examples. Change `n` from `10` to `11`. The answers for `sum`, `root` and `check` become stale.
-2. Select the `sum` expression and press **Run cell**. Its answer is now `66`. Running the whole sheet also recomputes `root` and fails the assertion `sum == 55`. Change the test to `sum == 66` and run it again.
-3. Click a cell name or its **…** button to inspect its ID, type and dependencies. Enter the IDs used in an expression under **Depends on**. Remove references before renaming or deleting a dependency. **Add cell** creates a new row. The title above the sheet is editable.
-4. Choose **Preview equation** in the settings of a code, equation or test cell. SciEngJS renders a local PNG from the MathTS expression without evaluating the cell. Equation rows also offer this action directly. Select a numeric result for its full value and a copy button.
-5. Open [the speed-of-light example](../examples/lightspeed.mtsw) for a larger document with equations, data, a visualization and tests. Select **Run all** before **Export** to include fresh results. Export writes a static HTML report from the current snapshot, including unsaved edits, without running any cells.
+```sh
+npx mathts-workbench
+# or with Bun:
+bunx mathts-workbench
+# or from a built checkout:
+node workbench/dist/cli.js
+```
 
-## Scientific tools
+**CLI behavior and arguments (`cli.mts` & `main.mts`):**
 
-- Select part of an expression, search **Functions**, **Constants** or **Units**, and choose **Insert**. Enter in search focuses the insertion button. The library inserts the displayed example and selects its first argument where applicable. On compact windows the book button opens the library.
-- Click the keypad heading to collapse it. Keypad angle mode inserts explicit units in trigonometric functions. Precision affects the display of numeric results. Both settings are local to the app.
-- **Convert** previews compatible units. Try `1 kB` and `1 KiB` with `B` as the target. The results are 1,000 and 1,024 respectively. Enter in the value field focuses **Insert**, which places the editable conversion in the selected expression.
+- `cli.mts` locates the installed `electron` executable via `require('electron')` and spawns `electron dist/main.mjs ...process.argv.slice(2)` with inherited stdio. If `electron` is not installed, it prints an error message and exits with status `1`.
+- `main.mts` does **not** define custom flags (such as `--help` or `--version`) or open positional `.mtsw` file paths from `process.argv`. Any extra arguments passed to `mathts-workbench` are forwarded directly to the Electron/Chromium executable (for example, `--user-data-dir=/tmp/workbench-profile` or `--ozone-platform=headless` on Linux).
+- The desktop window always launches with the built-in **Getting started** starter workbook (with cached outputs). Open local `.mtsw` files (such as [`examples/lightspeed.mtsw`](../examples/lightspeed.mtsw)) via **Open** (`Ctrl/⌘ + O`).
+
+### Quick Keyboard Shortcuts
 
 | Shortcut                   | Action                                                      |
 | -------------------------- | ----------------------------------------------------------- |
-| Ctrl/⌘ + N, O, S or W      | New, open, save or close tab                                |
-| Ctrl/⌘ + Shift + S         | Save as                                                     |
-| Ctrl/⌘ + Enter             | Run selected cell and prerequisites                         |
-| Ctrl/⌘ + Shift + Enter     | Run all                                                     |
-| Ctrl/⌘ + Z, Shift + Z or Y | Undo or redo a worksheet edit                               |
-| Escape                     | Dismiss a dialog or library drawer, or stop the current run |
+| `Ctrl/⌘ + N, O, S, W`      | New, open, save, or close tab                               |
+| `Ctrl/⌘ + Shift + S`       | Save as                                                     |
+| `Ctrl/⌘ + Enter`           | Run selected cell and its prerequisites                     |
+| `Ctrl/⌘ + Shift + Enter`   | Run all cells                                               |
+| `Ctrl/⌘ + Z, Shift + Z, Y` | Undo or redo a worksheet edit                               |
+| `Escape`                   | Dismiss a dialog or library drawer, or stop the current run |
 
-## Files and limits
+See the [GUI User Guide](./USER_GUIDE.md) for the full desktop walkthrough.
 
-- Open version 1.0 UTF-8 `.mtsw` files up to 4 MiB. Opening displays stored outputs. Run only workbooks you trust. A worker limits execution time to 30 seconds. Each run uses a fresh MathTS executor.
-- A dot marks unsaved changes, including changed results. **Save as** is under the arrow beside Save. The workbook serializer normalizes YAML. Use a new file to preserve comments, custom fields and original formatting. Workbench checks for changes on disk before overwriting the open file.
-- Explicit dependencies determine execution order and invalidation. Stored results include plain values and display text for special objects such as units. Recompute before relying on an old result. The editor supports code, test, data, Markdown, equation and visualization source. View the static report for the formatted document.
-- Previews accept a MathTS expression up to 2,048 characters. Rendering is offline, one at a time. A failed preview leaves the source intact. This tool does not import WiseCalc files, install system updates or sync workbooks.
+---
 
-## Verify
+## Testing & Smoke Tests
+
+### Typecheck and Unit Tests
 
 ```sh
 bunx turbo run typecheck test --filter=@danielsimonjr/mathts-workbench
+```
+
+Both `test` and `test:coverage` in `workbench/package.json` execute `node run-tests.mjs`. `run-tests.mjs` discovers all compiled `dist/*.test.mjs` files (build first) and runs them via Node's built-in test runner (`node --test`):
+
+| Test file          | Coverage                                                                                                                                                                  |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `host.test.mts`    | `DesktopHost` file open/save, YAML normalization prompts, disk conflict detection, worker execution, timeout/cancellation, HTML export, unit conversions, `suggestedName` |
+| `model.test.mts`   | `Sheet`, `blank`, `starter`, dependency invalidation, partial/full reruns, stale results, undo/redo, tab isolation                                                        |
+| `library.test.mts` | `catalog`, `unitGroups`, `validPair`, `conversionValue`, `keypadRows`, `insertion`, and evaluation of every offered library example against the real executor             |
+| `preview.test.mts` | `preview` validation, concurrency guard, non-evaluating MathML-to-PNG rendering, and external workspace resolution checks                                                 |
+
+To run a single compiled test file directly after building:
+
+```sh
+node --test workbench/dist/model.test.mjs
+```
+
+### Electron Smoke Test
+
+```sh
 bun run --filter @danielsimonjr/mathts-workbench smoke
 ```
 
-The first command typechecks and tests the model, host, library, real execution and rendering. The second drives Electron with Playwright in a disposable profile. Linux uses headless Chromium; Windows and macOS launch a native window. The test substitutes file choices and a close prompt, exercises the real bridge and reads the saved workbook and HTML. Set `WORKBENCH_SCREENSHOT` to an absolute PNG path for an initial-window capture.
+The `smoke` script runs `bun run build && node smoke.mjs`. It launches the built Electron app (`dist/main.mjs`) through Playwright (`_electron`) with a disposable temporary `--user-data-dir` profile:
 
-See the [design and implementation plan](DESIGN.md) and [tracking issue](https://github.com/danielsimonjr/MathTS/issues/3172).
+- Stubs only native OS dialogs (`showOpenDialog`, `showSaveDialog`, `showMessageBoxSync`) while exercising the real preload bridge, workers, filesystem I/O, and HTML export.
+- Verifies Electron `webPreferences` (`sandbox: true`, `nodeIntegration: false`, `contextIsolation: true`, `webSecurity: true`) and renderer isolation (`window.require`, `window.process`, `window.open`).
+- Tests equation preview PNG decoding, editing and stale invalidation, single-cell and full runs, `Ctrl+S` save and disk verification, static HTML export, library search/insertion, keypad entry, unit conversion, Markdown cell execution, undo/redo, tab/window close prompts, and compact layout (`820×620`).
+
+---
+
+## Configuration
+
+### Environment Variables
+
+| Variable                                                       | Used by                              | Description                                                                                                                                                |
+| -------------------------------------------------------------- | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `WORKBENCH_SCREENSHOT`                                         | `smoke.mjs`                          | Optional output path (e.g., an absolute `.png` path). When set during `smoke`, captures a screenshot of the initial desktop window to that path.           |
+| `ELECTRON_RUN_AS_NODE`                                         | `host.mts` (set internally to `'1'`) | Passed to the child `process.execPath` when invoking `@danielsimonjr/mathts-workbook/dist/cli.js` during `exportHtml()`, so Electron runs the CLI as Node. |
+| `APPDATA`, `LOCALAPPDATA`, `XDG_CONFIG_HOME`, `XDG_CACHE_HOME` | `turbo.json` (`passThroughEnv`)      | Forwarded into `@danielsimonjr/mathts-workbench#test` and `#test:coverage` tasks for platform config and cache directories.                                |
+
+### `bunfig.toml`
+
+`workbench/bunfig.toml` configures:
+
+```toml
+[run]
+bun = false
+```
+
+This keeps `workbench` scripts executing under real Node.js instead of Bun's Node compatibility layer. The unit tests depend on `node:test` and `node:worker_threads` (including `resourceLimits` and `ELECTRON_RUN_AS_NODE=1`), and `smoke.mjs` launches Electron via Playwright.
+
+### Host, Worker, and UI Limits
+
+| Setting / Limit               | Value                                                                                                                                                             | Source                                                                |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| Default execution timeout     | `30_000` ms (30 s; configurable via `DesktopHost` constructor)                                                                                                    | `host.mts` (`timeoutMs` applies to `run()` and `exportHtml()`)        |
+| Max concurrent runs per host  | `2` active runs (`1` idle worker kept warm)                                                                                                                       | `host.mts`                                                            |
+| Calculation worker heap limit | `maxOldGenerationSizeMb: 512`                                                                                                                                     | `host.mts` (`spawn()`)                                                |
+| Max workbook / result size    | `4 MiB` (`4 * 1024 * 1024` bytes)                                                                                                                                 | `host.mts` (input files & snapshots), `worker.mts` (serialized reply) |
+| Supported workbook version    | Version `1.0` UTF-8 `.mtsw` regular files                                                                                                                         | `host.mts` (directories and symlinks rejected)                        |
+| Equation preview source limit | `2,048` characters, one preview at a time                                                                                                                         | `preview.mts`                                                         |
+| Equation preview worker limit | `30_000` ms outer timeout, `maxOldGenerationSizeMb: 384`                                                                                                          | `preview.mts`                                                         |
+| SciEngJS render limits        | `allowNetwork: 'none'`, `scale: 2`, `maxMathChars: 32_768`, `maxSourceBytes: 65_536`, `maxMemoryMb: 192`, `timeoutMs: 12_000`; PNG ≤ `1 MiB` and ≤ `4,000,000` px | `preview-worker.mts`                                                  |
+| Desktop window geometry       | Initial up to `1360×940` (clamped to work area), minimum `820×620`, `useContentSize: true`, `autoHideMenuBar: true`                                               | `main.mts`                                                            |
+| Undo history depth            | `100` frames per `Sheet`                                                                                                                                          | `model.mts`                                                           |
+| Local renderer preferences    | `localStorage` keys `precision` (`5`, `8`, `12`, or `0` for full precision) and `angle` (`Radians` or `Degrees`)                                                  | `renderer.mts`                                                        |
+
+---
+
+## Programmatic Node API
+
+`@danielsimonjr/mathts-workbench` exports a pure-Node API from `index.mts` (`./dist/index.js`, types `./dist/index.d.ts`). Importing it does **not** load Electron.
+
+### Host & File Capabilities (`host.mts`)
+
+#### `DesktopHost`
+
+Implements `Workbench`. Owns document capability tokens, file validation, worker lifetimes, equation preview serialization, HTML export, and unit conversions for one session or window.
+
+```ts
+export interface Dialogs {
+  open(): Promise<string | undefined>;
+  save(name: string, extension: 'mtsw' | 'html'): Promise<string | undefined>;
+  confirmNormalize?(name: string): Promise<boolean>;
+}
+
+export class DesktopHost implements Workbench {
+  constructor(dialogs: Dialogs, timeoutMs?: number); // default timeoutMs = 30_000
+
+  get hasChanges(): boolean;
+  dirty(count: number): void;
+
+  open(): Promise<OpenFile | null>;
+  save(file: SaveFile): Promise<{ token: string; name: string } | null>;
+  release(token: string): Promise<void>;
+  exportHtml(workbook: Workbook): Promise<boolean>;
+
+  run(request: Run): Promise<{ ok: boolean; cells: Result[] }>;
+  cancel(id: string): Promise<void>;
+  preview(source: string): Promise<string>;
+  convert(value: number, from: string, to: string): Promise<number>;
+
+  dispose(): void;
+}
+```
+
+#### `suggestedName`
+
+Sanitizes a suggested base filename across POSIX and Windows rules (strips unsafe characters and trailing dots/spaces, caps at 128 characters, avoids Windows reserved device names like `CON`/`NUL`/`COM1`).
+
+```ts
+export function suggestedName(name: string | undefined, fallback?: string): string;
+// default fallback = 'Workbook'
+```
+
+### Document Model (`model.mts`)
+
+#### `blank()` & `starter()`
+
+Create default version `1.0` reactive MathTS workbooks:
+
+```ts
+export function blank(): Workbook; // 1 empty code cell ('cell1')
+export function starter(): Workbook; // 'Getting started' workbook with 6 pre-cached cells
+```
+
+#### `Sheet`
+
+Per-tab headless document state with immutable undo/redo frames (max 100), transitive downstream invalidation, and asynchronous run reconciliation.
+
+```ts
+export class Sheet {
+  workbook: Workbook;
+  name: string;
+  token?: string;
+  selected: string;
+  results: Map<string, Result>;
+  stale: Set<string>;
+  running?: string;
+
+  constructor(workbook: Workbook, name: string, token?: string);
+
+  get dirty(): boolean;
+  get canUndo(): boolean;
+  get canRedo(): boolean;
+
+  edit(id: string, content: string): void;
+  endEdit(): void;
+  configure(id: string, update: { id: string; type: Cell['type']; dependsOn: string[] }): void;
+  add(type: Cell['type']): string;
+  move(id: string, delta: -1 | 1): void;
+  remove(id: string): void;
+  rename(title: string): void;
+
+  undo(): void;
+  redo(): void;
+
+  snapshot(): Workbook;
+  saved(token: string, name: string, source: Workbook): void;
+
+  start(requestId: string, only?: string): Run;
+  stop(): void;
+  finish(requestId: string, reply: { ok: boolean; cells: Result[] }): boolean;
+}
+```
+
+### Equation Preview (`preview.mts`)
+
+Parses a MathTS expression (up to 2,048 characters) without evaluating it and renders an offline PNG data URL (`data:image/png;base64,...`) in an isolated worker thread. Only one preview can run at a time.
+
+```ts
+export function preview(source: string, signal?: AbortSignal): Promise<string>;
+```
+
+### Scientific Catalog & Helpers (`catalog.mts`)
+
+```ts
+export interface UnitGroup {
+  name: string;
+  units: Readonly<Record<string, string>>;
+}
+
+export interface Entry {
+  title: string;
+  description: string;
+  source: string;
+  answer?: string;
+}
+
+export type Insertion = [source: string, start?: number, end?: number];
+
+/** 15 compatible unit dimension groups (Information, Length, Mass, Time, Temperature, ...). */
+export const unitGroups: readonly UnitGroup[];
+
+/** Static categorized examples for Functions, Constants, and Units. */
+export const catalog: Record<
+  'Functions' | 'Constants' | 'Units',
+  { name: string; entries: Entry[] }[]
+>;
+
+/** Four rows of [label, mathTsSource] pairs for the scientific keypad. */
+export const keypadRows: [label: string, source: string][][];
+
+/** Case-sensitive allowlist check confirming two unit symbols belong to the same UnitGroup. */
+export function validPair(from: string, to: string): boolean;
+
+/** Parses a finite signed decimal or scientific-notation string; returns undefined otherwise. */
+export function conversionValue(text: string): number | undefined;
+
+/** Computes inserted text and [start, end] selection range for the first argument (or value). */
+export function insertion(source: string, degrees: boolean): Insertion;
+```
+
+### Contract Types (`contract.mts`)
+
+```ts
+import type { CellResult, Workbook } from '@danielsimonjr/mathts-workbook';
+
+export interface OpenFile {
+  token: string;
+  name: string;
+  workbook: Workbook;
+}
+
+export interface SaveFile {
+  token?: string;
+  name: string;
+  workbook: Workbook;
+  saveAs: boolean;
+}
+
+export type Result = Omit<CellResult, 'output'> & { output?: string; value?: unknown };
+
+export interface Run {
+  id: string;
+  workbook: Workbook;
+  only?: string;
+}
+
+export interface Workbench {
+  preview(source: string): Promise<string>;
+  open(): Promise<OpenFile | null>;
+  save(file: SaveFile): Promise<{ token: string; name: string } | null>;
+  exportHtml(workbook: Workbook): Promise<boolean>;
+  run(request: Run): Promise<{ ok: boolean; cells: Result[] }>;
+  cancel(id: string): Promise<void>;
+  release(token: string): Promise<void>;
+  dirty(count: number): void;
+  convert(value: number, from: string, to: string): Promise<number>;
+}
+```
+
+### Usage Examples
+
+#### Headless editing and execution with `Sheet` and `DesktopHost`
+
+```ts
+import { DesktopHost, Sheet, starter } from '@danielsimonjr/mathts-workbench';
+
+const host = new DesktopHost({
+  open: async () => undefined,
+  save: async () => undefined,
+});
+
+try {
+  const sheet = new Sheet(starter(), 'Getting started');
+  sheet.edit('n', '11'); // Marks n, sum, root, and check stale
+
+  const request = sheet.start('run-1', 'sum'); // Run `sum` and its dependency `n`
+  const reply = await host.run(request);
+  sheet.finish('run-1', reply);
+
+  console.log(sheet.results.get('sum')?.output); // "66"
+  console.log(await host.convert(1, 'KiB', 'B')); // 1024
+} finally {
+  host.dispose();
+}
+```
+
+#### Rendering an offline equation PNG preview
+
+```ts
+import { preview } from '@danielsimonjr/mathts-workbench';
+
+const controller = new AbortController();
+const dataUrl = await preview('sqrt(a^2 + b^2)', controller.signal);
+// dataUrl starts with "data:image/png;base64,"
+```
+
+#### Validating unit pairs and building keypad insertions
+
+```ts
+import { conversionValue, insertion, validPair } from '@danielsimonjr/mathts-workbench';
+
+validPair('KiB', 'B'); // true
+validPair('m', 'kg'); // false
+conversionValue('2.5e3'); // 2500
+insertion('sin(pi / 2)', true); // ['sin(30 deg)', 4, 6]
+```
+
+---
+
+## Project Structure
+
+```text
+workbench/
+├── index.mts             # Public pure-Node API entry point
+├── cli.mts               # `mathts-workbench` CLI launcher spawning Electron on dist/main.mjs
+├── main.mts              # Electron main process (window, security policy, dialogs, IPC)
+├── preload.mts           # Sandboxed preload script exposing `window.workbench` via contextBridge
+├── contract.mts          # Shared IPC & host types (`Workbench`, `OpenFile`, `SaveFile`, `Run`, `Result`)
+├── host.mts              # `DesktopHost` (file tokens, validation, worker pool, HTML export, units)
+├── worker.mts            # `worker_threads` workbook evaluator (createExecutor + plain IPC filtering)
+├── preview.mts           # Worker wrapper (`preview`) managing timeout, abort, and concurrency
+├── preview-worker.mts    # `worker_threads` MathML-to-PNG renderer backed by `@danielsimonjr/sciengjs`
+├── model.mts             # `Sheet`, `blank`, `starter` (per-tab state, invalidation, undo/redo)
+├── catalog.mts           # Static library (`catalog`), `unitGroups`, `keypadRows`, `validPair`, `insertion`
+├── renderer.mts          # Browser renderer entry point (tabs, commands, shortcuts, local preferences)
+├── worksheet.mts         # Worksheet rows, syntax highlighting, cell settings & result/preview dialogs
+├── library.mts           # Scientific library sidebar, collapsible FourJS UI keypad, unit converter
+├── controls.mts          # Shared DOM helpers, Lucide icon factory, error cleanup, native modal dialog
+├── index.html            # Trusted HTML shell with strict Content-Security-Policy
+├── workbench.css         # Core application layout, worksheet grid, typography, and dialog styles
+├── library.css           # Library drawer, keypad, and converter strip styles
+├── build.mjs             # esbuild + `tsc` build script producing `dist/` bundles, assets, and `.d.ts`
+├── run-tests.mjs         # Runs compiled `dist/*.test.mjs` suites under `node --test`
+├── smoke.mjs             # Playwright end-to-end Electron smoke suite
+├── host.test.mts         # Unit tests for `DesktopHost` and `suggestedName`
+├── model.test.mts        # Unit tests for `Sheet`, `blank`, `starter`, and run reconciliation
+├── library.test.mts      # Unit tests for `catalog`, conversions, keypad rows, and `insertion`
+├── preview.test.mts      # Unit tests for `preview` and external workspace bundle resolution
+├── package.json          # Package metadata, scripts, exports, `mathts-workbench` bin, dependencies
+├── tsconfig.json         # Strict TypeScript typechecking config for `*.mts`
+├── tsconfig.dts.json     # Declaration emit config for the public Node API
+├── bunfig.toml           # Keeps package scripts on real Node (`bun = false`)
+├── README.md             # Developer and user README (this file)
+├── USER_GUIDE.md         # Comprehensive desktop GUI user guide
+├── DESIGN.md             # Architecture, layout, and safety design notes
+└── LICENSE               # MIT license
+```
