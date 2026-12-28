@@ -1,15 +1,29 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { fileURLToPath } from 'node:url';
 import { preview } from './preview.mjs';
 
 test('built bundles keep local MathTS workspace builds external on every platform', () => {
   const main = readFileSync(new URL('./main.mjs', import.meta.url), 'utf8');
   const worker = readFileSync(new URL('./preview-worker.mjs', import.meta.url), 'utf8');
-  assert.match(main, /["']\.\.\/\.\.\/\.\.\/core\/dist\/index\.js["']/);
-  assert.match(worker, /["']\.\.\/\.\.\/\.\.\/expression\/dist\/index\.js["']/);
-  assert.match(worker, /["']\.\.\/\.\.\/\.\.\/functions\/dist\/index\.js["']/);
+  assert.match(main, /["']@danielsimonjr\/mathts-core["']/);
+  assert.match(worker, /["']@danielsimonjr\/mathts-expression["']/);
+  assert.match(worker, /["']@danielsimonjr\/mathts-functions["']/);
   assert.ok(worker.length < 20_000, `preview-worker.mjs unexpectedly bundled (${worker.length} B)`);
+
+  for (const pkg of [
+    '@danielsimonjr/mathts-core',
+    '@danielsimonjr/mathts-expression',
+    '@danielsimonjr/mathts-functions',
+    '@danielsimonjr/mathts-workbook',
+  ]) {
+    const resolved = fileURLToPath(import.meta.resolve(pkg)).replaceAll('\\', '/');
+    assert.ok(
+      !resolved.includes('/node_modules/@danielsimonjr/physjs/'),
+      `${pkg} unexpectedly resolved to nested physjs copy: ${resolved}`
+    );
+  }
 });
 
 test('preview rejects empty and oversized inputs before creating a worker', async () => {

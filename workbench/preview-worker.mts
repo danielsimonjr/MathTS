@@ -1,8 +1,7 @@
 import { parentPort, workerData } from 'node:worker_threads';
 import { render } from '@danielsimonjr/sciengjs';
-// Resolve these from this checkout, independent of the versions installed by FourJS.
-import { mathMLDocument } from '../../expression/dist/index.js';
-import { parse } from '../../functions/dist/index.js';
+import { mathMLDocument } from '@danielsimonjr/mathts-expression';
+import { parse } from '@danielsimonjr/mathts-functions';
 
 if (!parentPort) throw new Error('Run equation preview in a worker.');
 

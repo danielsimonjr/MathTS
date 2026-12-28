@@ -1,0 +1,90 @@
+{
+  "name": "@danielsimonjr/mathts-workbench",
+  "version": "0.1.0",
+  "description": "Desktop scientific workbook editor and runner for MathTS (.mtsw format)",
+  "author": "Daniel Simon Jr.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "mathts-workbench": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "!dist/*.test.*",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "build:prod": "node build.mjs --minify",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "oxlint .",
+    "lint:fix": "oxlint --fix .",
+    "clean": "rm -rf dist",
+    "start": "bun run build && electron dist/main.mjs",
+    "test": "node run-tests.mjs",
+    "test:coverage": "node run-tests.mjs",
+    "smoke": "bun run build && node smoke.mjs"
+  },
+  "dependencies": {
+    "@danielsimonjr/fourjs": "1.0.0",
+    "@danielsimonjr/fourjs-ui": "0.3.0",
+    "@danielsimonjr/mathts-core": "^0.33.2",
+    "@danielsimonjr/mathts-expression": "^0.16.1",
+    "@danielsimonjr/mathts-functions": "^0.94.1",
+    "@danielsimonjr/mathts-workbook": "^0.7.1",
+    "@danielsimonjr/sciengjs": "1.4.0",
+    "lucide": "^0.577.0"
+  },
+  "peerDependencies": {
+    "electron": "^45.8.2"
+  },
+  "peerDependenciesMeta": {
+    "electron": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^26.4.0",
+    "electron": "45.8.2",
+    "esbuild": "^0.28.1",
+    "playwright": "^1.62.1",
+    "typescript": "^7.0.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/danielsimonjr/MathTS.git",
+    "directory": "workbench"
+  },
+  "keywords": [
+    "mathts",
+    "workbench",
+    "workbook",
+    "electron",
+    "desktop",
+    "scientific-computing",
+    "mtsw"
+  ],
+  "homepage": "https://github.com/danielsimonjr/MathTS#readme",
+  "bugs": {
+    "url": "https://github.com/danielsimonjr/MathTS/issues"
+  },
+  "sideEffects": true,
+  "engines": {
+    "node": ">=22.12"
+  }
+}

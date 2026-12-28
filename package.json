@@ -39,7 +39,8 @@
     "assembly",
     "compat",
     "gpu",
-    "plot"
+    "plot",
+    "workbench"
   ],
   "engines": {
     "bun": ">=1.4.2"

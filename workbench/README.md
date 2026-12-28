@@ -1,19 +1,18 @@
 # MathTS Workbench
 
-Edit and run local `.mtsw` scientific workbooks in a desktop window. Workbench is a development tool in this checkout. The [workbook library](../../workbook/README.md) and CLI work independently.
+Edit and run local `.mtsw` scientific workbooks in a desktop window. Workbench is a workspace package (`@danielsimonjr/mathts-workbench`) in this checkout. The [workbook library](../workbook/README.md) and CLI work independently.
 
 ## Launch from a checkout
 
-Use the Bun version pinned in the root `package.json`, Node.js 22.12 or newer (CI uses 24), npm, and a desktop supported by Electron. Run these commands at the repository root.
+Use the Bun version pinned in the root `package.json`, Node.js 22.12 or newer (CI uses 24), and a desktop supported by Electron. Run these commands at the repository root.
 
 ```sh
 bun install --frozen-lockfile
 bun run build
-npm ci --prefix tools/workbench --ignore-scripts
-npm start --prefix tools/workbench
+bun run --filter @danielsimonjr/mathts-workbench start
 ```
 
-The first launch downloads the pinned Electron binary. A Linux desktop needs GTK 3, NSS and the other standard Electron runtime libraries. If the download is interrupted, retry `npm exec --prefix tools/workbench -- install-electron`. If imports under `dist/` are missing, run the root build again. Use the desktop session of an ordinary user with Chromium sandbox support.
+The first launch downloads the pinned Electron binary. A Linux desktop needs GTK 3, NSS and the other standard Electron runtime libraries. If the download is interrupted, retry `bunx install-electron`. If imports under `dist/` are missing, run the root build again. Use the desktop session of an ordinary user with Chromium sandbox support.
 
 ## Try a calculation
 
@@ -21,7 +20,7 @@ The first launch downloads the pinned Electron binary. A Linux desktop needs GTK
 2. Select the `sum` expression and press **Run cell**. Its answer is now `66`. Running the whole sheet also recomputes `root` and fails the assertion `sum == 55`. Change the test to `sum == 66` and run it again.
 3. Click a cell name or its **…** button to inspect its ID, type and dependencies. Enter the IDs used in an expression under **Depends on**. Remove references before renaming or deleting a dependency. **Add cell** creates a new row. The title above the sheet is editable.
 4. Choose **Preview equation** in the settings of a code, equation or test cell. SciEngJS renders a local PNG from the MathTS expression without evaluating the cell. Equation rows also offer this action directly. Select a numeric result for its full value and a copy button.
-5. Open [the speed-of-light example](../../examples/lightspeed.mtsw) for a larger document with equations, data, a visualization and tests. Select **Run all** before **Export** to include fresh results. Export writes a static HTML report from the current snapshot, including unsaved edits, without running any cells.
+5. Open [the speed-of-light example](../examples/lightspeed.mtsw) for a larger document with equations, data, a visualization and tests. Select **Run all** before **Export** to include fresh results. Export writes a static HTML report from the current snapshot, including unsaved edits, without running any cells.
 
 ## Scientific tools
 
@@ -48,8 +47,8 @@ The first launch downloads the pinned Electron binary. A Linux desktop needs GTK
 ## Verify
 
 ```sh
-npm test --prefix tools/workbench
-npm run smoke --prefix tools/workbench
+bunx turbo run typecheck test --filter=@danielsimonjr/mathts-workbench
+bun run --filter @danielsimonjr/mathts-workbench smoke
 ```
 
 The first command typechecks and tests the model, host, library, real execution and rendering. The second drives Electron with Playwright in a disposable profile. Linux uses headless Chromium; Windows and macOS launch a native window. The test substitutes file choices and a close prompt, exercises the real bridge and reads the saved workbook and HTML. Set `WORKBENCH_SCREENSHOT` to an absolute PNG path for an initial-window capture.
