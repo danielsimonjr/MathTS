@@ -6,7 +6,7 @@
  * on a `major` mismatch. Additive fields bump `minor`; breaking changes bump
  * `major`.
  */
-export const SCHEMA_VERSION = { major: 1, minor: 0 } as const;
+export const SCHEMA_VERSION = { major: 1, minor: 1 } as const;
 
 /** Package/engine version reported by `--version`, `capabilities`, and serve. */
 // Injected at build time by tsdown's `define` (see tsdown.config.ts) from this

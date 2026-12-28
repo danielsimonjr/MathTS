@@ -171,6 +171,15 @@ describe('edit ops — review hardening', () => {
     expect(editCell(wb, 'a', { content: '99' }).cells[0].output).toBeUndefined();
   });
 
+  it('retains stored values when a client submits the same source', () => {
+    const wb = makeWb([
+      { ...cell('a', [], '7'), output: 7 },
+      { ...cell('b', ['a'], 'a + 1'), output: 8 },
+    ]);
+    expect(editCell(wb, 'a', { type: 'code', content: '7', dependsOn: [] })).toEqual(wb);
+    expect(editCell(wb, 'b', { dependsOn: ['a'] })).toEqual(wb);
+  });
+
   it("clears detached dependents' cached output on force-remove", () => {
     const wb = makeWb([cell('a'), { ...cell('b', ['a']), output: 7 }]);
     const out = removeCell(wb, 'a', { force: true });
@@ -180,6 +189,26 @@ describe('edit ops — review hardening', () => {
   it('rename preserves cached outputs (pure relabel)', () => {
     const wb = makeWb([{ ...cell('a'), output: 42 }]);
     expect(renameCell(wb, 'a', 'alpha').cells[0].output).toBe(42);
+  });
+
+  it('invalidates stale transitive results without mutating unrelated cells or the original', () => {
+    const wb = makeWb([
+      { ...cell('a'), output: 7 },
+      { ...cell('b', ['a'], 'a + 1'), output: 8 },
+      { ...cell('c', ['b']), error: 'old diagnostic' },
+      { ...cell('d'), output: false },
+    ]);
+    for (const updated of [
+      editCell(wb, 'a', { content: '11' }),
+      renameCell(wb, 'a', 'alpha'),
+      removeCell(wb, 'a', { force: true }).workbook,
+    ]) {
+      expect(updated.cells.find((c) => c.id === 'b')?.output).toBeUndefined();
+      expect(updated.cells.find((c) => c.id === 'c')?.error).toBeUndefined();
+      expect(updated.cells.find((c) => c.id === 'd')?.output).toBe(false);
+    }
+    expect(wb.cells[1].output).toBe(8);
+    expect(wb.cells[2].error).toBe('old diagnostic');
   });
 });
 

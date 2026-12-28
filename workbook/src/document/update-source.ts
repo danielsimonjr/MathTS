@@ -1,0 +1,210 @@
+/**
+ * Edit the verified source tree. Reconstructing the document from Workbook
+ * would discard comments and fields outside the execution model.
+ */
+import { isDeepStrictEqual } from 'node:util';
+import { isMap, isNode, isScalar, isSeq, visit, type Document, type YAMLMap } from 'yaml';
+import type { Cell, Workbook } from '../types.js';
+import { readYamlDocument } from './mdz.js';
+import { parseWorkbookDocument } from './parser.js';
+import { assertNoPollution } from './yaml-safe.js';
+
+function model(document: Document): Workbook {
+  const parsed = parseWorkbookDocument(document.toJS({ maxAliasCount: 0 }));
+  if (!parsed.workbook || parsed.warnings?.length)
+    throw new Error(parsed.errors?.[0] ?? parsed.warnings?.[0] ?? 'Invalid workbook');
+  return parsed.workbook;
+}
+
+function mapping(node: unknown): YAMLMap {
+  if (!isMap(node)) throw new Error('Cannot update a non-mapping YAML field without losing data');
+  return node;
+}
+
+// Explicit undefined (e.g. stripOutputs) and an empty dependency list
+// have the same semantics as an omitted field in a workbook.
+function comparable(workbook: Workbook) {
+  return {
+    ...workbook,
+    cells: workbook.cells.map((cell) => ({
+      ...cell,
+      dependsOn: cell.dependsOn ?? [],
+      metadata: cell.metadata ?? {},
+      output: cell.output,
+      error: cell.error,
+    })),
+  };
+}
+
+type Fields = Record<string, unknown>;
+
+function protectMetadata(old: object, next: object, editable: string[] = []): void {
+  for (const key of Object.keys(old)) {
+    if (!Object.hasOwn(next, key) && !editable.includes(key)) {
+      throw new Error(
+        'Refusing to drop custom metadata "' + key + '". Extract the source to edit it.'
+      );
+    }
+  }
+}
+
+function fields(cell: Cell): Fields {
+  return {
+    ...cell.metadata,
+    id: cell.id,
+    [cell.type]: cell.content,
+    depends_on: cell.dependsOn?.length ? cell.dependsOn : undefined,
+    output: cell.output,
+    error: cell.error,
+  };
+}
+
+/** An unmatched row can only be rebuilt if it has no hidden annotations. */
+function annotated(node: YAMLMap): boolean {
+  if (node.has('language') || node.has('format')) return true;
+  let found = false;
+  visit(node, (_key, child) => {
+    if (isNode(child) && (child.comment || child.commentBefore)) {
+      found = true;
+      return visit.BREAK;
+    }
+    return undefined;
+  });
+  return found;
+}
+
+/** Only touch values the model changed. In particular, keep structured data cells structured. */
+function patch(document: Document, node: YAMLMap, old: Fields, next: Fields): void {
+  for (const key of new Set([...Object.keys(old), ...Object.keys(next)])) {
+    const value = Object.hasOwn(next, key) ? next[key] : undefined;
+    if (isDeepStrictEqual(old[key], value)) continue;
+    if (value === undefined) {
+      node.delete(key);
+      continue;
+    }
+    const prior = node.get(key, true);
+    const replacement = document.createNode(value);
+    if (isNode(prior)) {
+      replacement.comment = prior.comment;
+      replacement.commentBefore = prior.commentBefore;
+      replacement.spaceBefore = prior.spaceBefore;
+    }
+    node.set(key, replacement);
+  }
+}
+
+function patchRows(document: Document, sequence: unknown, before: Cell[], after: Cell[]): void {
+  if (!isSeq(sequence)) throw new Error('Expected a cells list');
+  const rows = new Map(
+    before.map((cell, i) => [cell.id, { cell, node: mapping(sequence.items[i]) }])
+  );
+  const ids = new Set(after.map((c) => c.id));
+  const removed = before.filter((c) => !ids.has(c.id));
+  const added = after.filter((c) => !rows.has(c.id));
+  if (removed.length && added.length) {
+    // A snapshot carries no rename history. Never guess which new row owns
+    // the annotations of two or more missing IDs.
+    const from = removed[0];
+    const to = added[0];
+    if (
+      removed.length === 1 &&
+      added.length === 1 &&
+      from.type === to.type &&
+      from.content === to.content &&
+      isDeepStrictEqual(from.metadata, to.metadata)
+    ) {
+      rows.set(to.id, rows.get(from.id)!);
+    } else if (removed.some((cell) => cell.metadata || annotated(rows.get(cell.id)!.node))) {
+      throw new Error('Ambiguous cell replacement. Save each rename separately from other edits.');
+    }
+  }
+  sequence.items = after.map((cell) => {
+    const row = rows.get(cell.id);
+    if (!row) return document.createNode(fields(cell));
+    const { node, cell: old } = row;
+    protectMetadata(old.metadata ?? {}, cell.metadata ?? {});
+    if (old.type !== cell.type) {
+      const pair = node.items.find((item) => isScalar(item.key) && item.key.value === old.type);
+      if (!pair || !isScalar(pair.key)) throw new Error('Missing cell type in YAML source');
+      pair.key.value = cell.type;
+    }
+    patch(document, node, fields({ ...old, type: cell.type }), fields(cell));
+    return node;
+  });
+}
+
+/**
+ * Apply edits to a verified workbook source, keeping the original bytes on a no-op.
+ * The caller validates profile-specific graph and chart constraints before publishing.
+ *
+ * @param source - Original UTF-8 workbook source from a verified document.
+ * @param next - Desired workbook, including any new cached outputs.
+ * @returns Source bytes whose reparsed workbook matches the requested model.
+ * @throws If source annotations cannot be attributed safely or a value cannot round-trip.
+ */
+export function updateSource(source: Buffer, next: Workbook): Buffer {
+  const text = new TextDecoder('utf-8', { fatal: true }).decode(source);
+  const document = readYamlDocument(text);
+  const before = model(document);
+  const expected = comparable(next);
+  if (isDeepStrictEqual(comparable(before), expected)) return Buffer.from(source);
+  assertNoPollution(next);
+  if (before.version !== next.version)
+    throw new Error('Cannot change workbook version when saving');
+  protectMetadata(before.metadata, next.metadata, [
+    'title',
+    'author',
+    'description',
+    'tags',
+    'created',
+    'modified',
+  ]);
+  const root = mapping(document.contents);
+  for (const key of ['metadata', 'runtime'] as const) {
+    if (isDeepStrictEqual(before[key], next[key])) continue;
+    if (!root.has(key)) root.set(key, document.createNode(next[key]));
+    else patch(document, mapping(root.get(key, true)), { ...before[key] }, { ...next[key] });
+  }
+  patchRows(document, root.get('cells'), before.cells, next.cells);
+
+  let edited = stringifySource(document);
+  if (text.includes('\r\n')) edited = edited.replaceAll('\n', '\r\n');
+  if (!text.endsWith('\n') && edited.endsWith('\n')) edited = edited.replace(/\r?\n$/, '');
+  const bytes = Buffer.from(edited);
+  const verified = readYamlDocument(bytes.toString('utf8'));
+  if (
+    !isDeepStrictEqual(comparable(model(verified)), expected) ||
+    !isDeepStrictEqual(verified.toJS({ maxAliasCount: 0 }), document.toJS({ maxAliasCount: 0 }))
+  ) {
+    throw new Error(
+      'Cannot save this edit without changing workbook values. Extract the source for review.'
+    );
+  }
+  return source.subarray(0, 3).equals(Buffer.from('\ufeff'))
+    ? Buffer.concat([source.subarray(0, 3), bytes])
+    : bytes;
+}
+
+/**
+ * Preserve original numeric tokens even when JavaScript rounded their values.
+ * Edits replace nodes via createNode, so new values have no source and use the
+ * usual YAML formatter. Clone the tags locally because schemas share defaults.
+ *
+ * @param document - A verified YAML tree edited by replacement.
+ * @returns The updated workbook source with unmodified numbers intact.
+ */
+export function stringifySource(document: Document): string {
+  document.schema.tags = document.schema.tags.map((tag) => {
+    const stringify = tag.stringify;
+    if (
+      !stringify ||
+      (tag.tag !== 'tag:yaml.org,2002:int' && tag.tag !== 'tag:yaml.org,2002:float')
+    )
+      return tag;
+    return {
+      ...tag,
+      stringify: (node, ...args) => node.source ?? stringify(node, ...args),
+    };
+  });
+  return document.toString({ lineWidth: 0 });
+}

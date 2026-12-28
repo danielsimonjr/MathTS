@@ -33,9 +33,9 @@ export function graphCommand(args: string[]): CommandResult {
   }
 
   const read = readFile(file);
-  if (read.error) return { stdout: '', stderr: read.error, exitCode: 1 };
+  if ('error' in read) return { stdout: '', stderr: read.error, exitCode: 1 };
 
-  const parsed = parseWorkbook(read.content!);
+  const parsed = parseWorkbook(read.content);
   if (!parsed.success) {
     return { stdout: '', stderr: `Parse errors:\n${bullets(parsed.errors ?? [])}`, exitCode: 1 };
   }

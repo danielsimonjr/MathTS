@@ -41,6 +41,10 @@ true square
 workbook: Workbook | null
 path: string | null
 dirty: boolean
+// The format of the last successful open or save.
+get format(): DocumentFile['format'] | null
+// Digest of the last saved file, including the entire archive for MDZ.
+get sha256(): string | null
 // Load a workbook file into the session. Refuses to discard unsaved edits.
 open(path: string, options?: { force?: boolean; }): void
 addCell(spec: { id: string; type: CellType; content?: string; dependsOn?: string[]; }, position?: edit.CellPosition): void
@@ -49,11 +53,10 @@ removeCell(id: string, options?: { force?: boolean; }): string[]
 moveCell(id: string, position: edit.CellPosition): void
 renameCell(oldId: string, newId: string): void
 setMetadata(changes: { title?: string; author?: string; description?: string; tags?: string[]; }): void
-run(only?: string): Promise<{ result: RunResult; events: WorkbookEventLite[]; }>
+run(only?: string, options?: { trust?: boolean; }): Promise<{ result: RunResult; events: WorkbookEventLite[]; }>
 // The set of cells awaiting (re-)execution.
 staleIds(): string[]
-// Serialize the current workbook and write it atomically.
-save(path?: string): string
+save(path?: string, options?: { includeOutputs?: boolean; }): string
 ```
 
 ## Reference

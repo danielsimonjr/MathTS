@@ -1,5 +1,5 @@
-import { writeFileAtomic } from '../execution/fs-atomic.js';
-import { parseWorkbook, serializeWorkbook } from '../document/parser.js';
+import { saveDocument } from '../execution/document-file.js';
+import { parseWorkbook } from '../document/parser.js';
 import { setMetadata } from '../document/edit.js';
 import { type Workbook } from '../types.js';
 import { type CommandResult } from './types.js';
@@ -29,8 +29,8 @@ export function metaCommand(args: string[]): CommandResult {
   if (!file) return fail([`Usage: mtsw meta ${verb} <file> ...`]);
 
   const read = readFile(file);
-  if (read.error) return fail([read.error]);
-  const parsed = parseWorkbook(read.content!);
+  if ('error' in read) return fail([read.error]);
+  const parsed = parseWorkbook(read.content);
   if (!parsed.success) return fail(parsed.errors ?? ['Parse error']);
   const wb = parsed.workbook!;
 
@@ -67,7 +67,7 @@ export function metaCommand(args: string[]): CommandResult {
     return fail([errMessage(error)]);
   }
   try {
-    writeFileAtomic(file, serializeWorkbook(next));
+    saveDocument(file, next, read);
   } catch (error) {
     return fail([`Failed to write '${file}': ${errMessage(error)}`]);
   }

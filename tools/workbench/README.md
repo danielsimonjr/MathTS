@@ -1,6 +1,6 @@
 # MathTS Workbench
 
-Edit and run local `.mtsw` scientific workbooks in a desktop window. Workbench is a development tool in this checkout. The [workbook library](../../workbook/README.md) and CLI work independently.
+Edit and run local `.mtsw` and MathTS `.mdz` scientific workbooks in a desktop window. Workbench is a development tool in this checkout. The [workbook library](../../workbook/README.md) and CLI work independently.
 
 ## Launch from a checkout
 
@@ -40,8 +40,10 @@ The first launch downloads the pinned Electron binary. A Linux desktop needs GTK
 
 ## Files and limits
 
-- Open version 1.0 UTF-8 `.mtsw` files up to 4 MiB. Opening displays stored outputs. Run only workbooks you trust. A worker limits execution time to 30 seconds. Each run uses a fresh MathTS executor.
-- A dot marks unsaved changes, including changed results. **Save as** is under the arrow beside Save. The workbook serializer normalizes YAML. Use a new file to preserve comments, custom fields and original formatting. Workbench checks for changes on disk before overwriting the open file.
+- Open version 1.0 UTF-8 `.mtsw` files or verified MathTS workbook v1 `.mdz` archives. Workbench limits the decoded source to 4 MiB. Opening shows stored outputs without evaluating any cells. Run only workbooks you trust. A worker limits execution time to 30 seconds. Each run uses a fresh MathTS executor.
+- A dot marks unsaved changes, including changed results. **Save** keeps the current format and checks for external edits before replacing an open file. Unchanged workbooks retain their original bytes. Edits to legacy YAML may normalize formatting or remove comments. Workbench asks before rewriting a noncanonical original.
+- New workbooks default to YAML. To try MDZ, open the arrow beside **Save**, choose **Save as MDZ (.mdz)** and pick a new file. The tab switches to the archive and the original stays untouched. Use **Save as YAML (.mtsw)** to recover the editable source in a new file. Review the whole source before sharing, including comments, metadata and cached outputs.
+- For MDZ, each **Run cell** or **Run all** asks for confirmation. Choose **Run once** only after reviewing the source. The archive integrity checks cannot identify the author. Tests show **Not run** after reopening an archive, even if the source contains stored results. Static HTML exports carry a warning and leave test badges neutral. A malformed package must be repaired or replaced before Workbench can open it.
 - Explicit dependencies determine execution order and invalidation. Stored results include plain values and display text for special objects such as units. Recompute before relying on an old result. The editor supports code, test, data, Markdown, equation and visualization source. View the static report for the formatted document.
 - Previews accept a MathTS expression up to 2,048 characters. Rendering is offline, one at a time. A failed preview leaves the source intact. This tool does not import WiseCalc files, install system updates or sync workbooks.
 
@@ -52,6 +54,6 @@ npm test --prefix tools/workbench
 npm run smoke --prefix tools/workbench
 ```
 
-The first command typechecks and tests the model, host, library, real execution and rendering. The second drives Electron with Playwright in a disposable profile. Linux uses headless Chromium. The test substitutes file choices and a close prompt, exercises the real bridge and reads the saved workbook and HTML. Set `WORKBENCH_SCREENSHOT` to an absolute PNG path for an initial-window capture.
+The first command typechecks and tests the model, host, library, real execution and rendering. The second drives Electron with Playwright in a disposable profile. Linux uses headless Chromium. The test substitutes native file choices and confirmation prompts, exercises the real bridge, verifies both cancellation and consent for MDZ runs, and reopens edited workbooks. Set `WORKBENCH_SCREENSHOT` to an absolute PNG path for an initial-window capture.
 
 See the [design and implementation plan](DESIGN.md) and [tracking issue](https://github.com/danielsimonjr/MathTS/issues/3172).

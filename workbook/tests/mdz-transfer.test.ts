@@ -201,7 +201,7 @@ describe('MDZ workbook transfer', () => {
     }
     const session = new Session();
     session.open(input);
-    expect(() => session.save(protectedPath)).toThrow(/mtsw pack/);
+    expect(() => session.save(protectedPath)).toThrow(/already exists|EEXIST/i);
     expect(session.path).toBe(input);
     expect(readFileSync(protectedPath)).toEqual(original);
   });

@@ -1,4 +1,4 @@
-import { writeFileAtomic } from '../execution/fs-atomic.js';
+import { saveDocument } from '../execution/document-file.js';
 import { parseWorkbook, serializeWorkbook, stripOutputs } from '../document/parser.js';
 import { type CommandResult } from './types.js';
 import { firstPositional, readFile, bullets, errMessage } from './helpers.js';
@@ -18,23 +18,23 @@ export function stripCommand(args: string[]): CommandResult {
   }
 
   const read = readFile(file);
-  if (read.error) return { stdout: '', stderr: read.error, exitCode: 1 };
+  if ('error' in read) return { stdout: '', stderr: read.error, exitCode: 1 };
 
-  const parsed = parseWorkbook(read.content!);
+  const parsed = parseWorkbook(read.content);
   if (!parsed.success) {
     return { stdout: '', stderr: `Parse errors:\n${bullets(parsed.errors ?? [])}`, exitCode: 1 };
   }
 
-  const yaml = serializeWorkbook(stripOutputs(parsed.workbook!));
+  const clean = stripOutputs(parsed.workbook!);
 
   if (args.includes('-w') || args.includes('--write')) {
     try {
-      writeFileAtomic(file, yaml);
+      saveDocument(file, clean, read);
     } catch (error) {
       return { stdout: '', stderr: `Failed to write '${file}': ${errMessage(error)}`, exitCode: 1 };
     }
     return { stdout: '', stderr: `Stripped outputs -> ${file}`, exitCode: 0 };
   }
 
-  return { stdout: yaml, stderr: '', exitCode: 0 };
+  return { stdout: serializeWorkbook(clean), stderr: '', exitCode: 0 };
 }

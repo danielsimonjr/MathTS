@@ -190,7 +190,7 @@ const EXPECTED_PER_CATEGORY = {
   'matrix/operations': 313,
   'workbook/(root)': 1,
   'workbook/document': 18, // includes packWorkbook and extractWorkbook, topologicalSort is paged by functions/typed
-  'workbook/execution': 2,
+  'workbook/execution': 5,
   'workbook/render': 3,
   'statistics/statistical-models': 169,
   'statistics/stochastic-processes': 103,

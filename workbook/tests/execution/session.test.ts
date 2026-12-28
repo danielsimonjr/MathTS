@@ -2,6 +2,8 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { mkdtempSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { createHash } from 'node:crypto';
+import { extractWorkbook, packWorkbook } from '../../src/document/mdz.js';
 import { Session } from '../../src/execution/session.js';
 
 let dir: string;
@@ -39,6 +41,95 @@ const FORK = [
 ].join('\n');
 
 describe('Session', () => {
+  it('preserves the original bytes on unchanged saves and converts only to a new destination', () => {
+    const source = Buffer.from('\uFEFF# preserve this comment\r\n' + FORK.replaceAll('\n', '\r\n'));
+    const path = join(dir, 'unedited.mdz');
+    const archive = packWorkbook(source);
+    writeFileSync(path, archive);
+    const session = new Session();
+    session.open(path);
+    expect(session.format).toBe('mdz');
+    expect(session.sha256).toBe(createHash('sha256').update(archive).digest('hex'));
+    expect(session.save()).toBe(path);
+    expect(readFileSync(path)).toEqual(archive);
+    const yaml = join(dir, 'recovered.mtsw');
+    session.save(yaml);
+    expect(session.format).toBe('mtsw');
+    expect(readFileSync(yaml)).toEqual(source);
+    expect(() => session.save(path)).toThrow(/exists/i);
+    expect(session.path).toBe(yaml);
+    const copy = join(dir, 'copy.mdz');
+    session.save(copy);
+    expect(extractWorkbook(readFileSync(copy))).toEqual(source);
+  });
+
+  it('requires consent each run and persists only requested typed outputs', async () => {
+    const path = join(dir, 'consent.mdz');
+    const source = FORK.replace('id: a', 'id: a\n    output: 99');
+    writeFileSync(path, packWorkbook(Buffer.from(source)));
+    const session = new Session();
+    session.open(path);
+    expect(session.staleIds()).toEqual(['a', 'b', 'c']);
+    await expect(session.run('b')).rejects.toThrow(/trust/);
+    await expect(session.run('missing', { trust: true })).rejects.toThrow(/Unknown cell/);
+    const run = await session.run('b', { trust: true });
+    expect(executed(run.events)).toEqual(['a', 'b']);
+    expect(run.result.cells[1].output).toBe(11);
+    await expect(session.run()).rejects.toThrow(/trust/);
+    session.save();
+    expect(extractWorkbook(readFileSync(path)).toString()).toBe(source);
+    session.save(undefined, { includeOutputs: true });
+    session.open(path);
+    expect(session.workbook?.cells[0].output).toBe(10);
+    expect(session.workbook?.cells[1].output).toBe(11);
+    expect(session.staleIds()).toEqual(['a', 'b', 'c']);
+    session.editCell('a', { content: '40' });
+    session.save();
+    session.open(path);
+    expect(session.workbook?.cells[1].output).toBeUndefined();
+    expect((await session.run('b', { trust: true })).result.cells[1].output).toBe(41);
+  });
+
+  it('leaves the original selection and edits intact on a corrupt open or concurrent save', () => {
+    for (const format of ['mtsw', 'mdz']) {
+      const path = join(dir, 'shared.' + format);
+      writeFileSync(path, format === 'mdz' ? packWorkbook(Buffer.from(FORK)) : FORK);
+      const first = new Session();
+      const second = new Session();
+      first.open(path);
+      second.open(path);
+      const hash = second.sha256;
+      first.editCell('a', { content: '11' });
+      first.save();
+      const updated = readFileSync(path);
+      second.editCell('a', { content: '12' });
+      expect(() => second.save()).toThrow();
+      expect(readFileSync(path)).toEqual(updated);
+      const broken = join(dir, 'broken.mdz');
+      writeFileSync(broken, 'bad');
+      expect(() => second.open(broken, { force: true })).toThrow();
+      expect(second.path).toBe(path);
+      expect(second.sha256).toBe(hash);
+      expect(second.dirty).toBe(true);
+      expect(second.workbook?.cells[0].content).toBe('12');
+      const recovery = join(dir, 'recovery.' + format);
+      second.save(recovery);
+      second.open(recovery);
+      expect(second.workbook?.cells[0].content).toBe('12');
+      expect(readFileSync(path)).toEqual(updated);
+    }
+  });
+
+  it('does not let a late result populate the cache of another workbook', async () => {
+    const session = new Session();
+    session.open(fixture(FORK));
+    const pending = session.run();
+    session.open(fixture(FORK.replace('10', '15')));
+    await expect(pending).rejects.toThrow(/changed during execution/);
+    expect(session.staleIds()).toEqual(['a', 'b', 'c']);
+    expect((await session.run()).result.cells[1].output).toBe(16);
+  });
+
   it('opens a workbook and marks every cell stale', () => {
     const s = new Session();
     s.open(fixture(FORK));

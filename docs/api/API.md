@@ -9,7 +9,7 @@
 > whose members are listed individually. Each export links to its reference
 > page under `docs/reference/exports`.
 
-Totals: **13,382** entries across 31 indexed surfaces. Excluded: 546 `create*` DI factories, 24 namespace aggregates, 1 `default` re-exports.
+Totals: **13,385** entries across 31 indexed surfaces. Excluded: 546 `create*` DI factories, 24 namespace aggregates, 1 `default` re-exports.
 
 ## @danielsimonjr/mathts-core
 
@@ -9096,7 +9096,7 @@ Root exports: 83. Excluded here: 49 `create*` DI factories, 0 namespace aggregat
 
 `.mtsw` reactive notebook runtime + `mtsw` CLI
 
-Root exports: 30. Excluded here: 0 `create*` DI factories, 0 namespace aggregates, 0 `default` re-exports.
+Root exports: 33. Excluded here: 0 `create*` DI factories, 0 namespace aggregates, 0 `default` re-exports.
 
 ### (root) (2)
 
@@ -9127,10 +9127,13 @@ Root exports: 30. Excluded here: 0 `create*` DI factories, 0 namespace aggregate
 - [`topologicalSort`](../reference/exports/workbook/topologicalSort.md) · function · `topologicalSort(nodes: Map<string, DependencyNode>): string[]`
 - [`VERSION`](../reference/exports/workbook/VERSION.md) · constant
 
-### execution (4)
+### execution (7)
 
-- [`createExecutor`](../reference/exports/workbook/execution/c-h/createExecutor.md) · function · `(workbook: Workbook): WorkbookExecutor`
-- [`handleRequest`](../reference/exports/workbook/execution/c-h/handleRequest.md) · function · `(session: Session, request: JsonRpcRequest): Promise<HandleResult>`
+- [`createDocument`](../reference/exports/workbook/execution/c-s/createDocument.md) · function · `(path: string, source: string, overwrite?: boolean): DocumentFile`
+- [`createExecutor`](../reference/exports/workbook/execution/c-s/createExecutor.md) · function · `(workbook: Workbook): WorkbookExecutor`
+- [`handleRequest`](../reference/exports/workbook/execution/c-s/handleRequest.md) · function · `(session: Session, request: JsonRpcRequest): Promise<HandleResult>`
+- [`readDocument`](../reference/exports/workbook/execution/c-s/readDocument.md) · function · `(path: string): DocumentFile`
+- [`saveDocument`](../reference/exports/workbook/execution/c-s/saveDocument.md) · function · `(path: string, workbook: Workbook, original?: DocumentFile, options?: { createOnly?: boolean; }): DocumentFile`
 - [`Session`](../reference/exports/workbook/Session.md) · class · `new Session()`
 - [`WorkbookExecutor`](../reference/exports/workbook/WorkbookExecutor.md) · class · `new WorkbookExecutor(workbook: Workbook)`
 

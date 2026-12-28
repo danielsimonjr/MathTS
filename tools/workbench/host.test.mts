@@ -4,7 +4,12 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test, { type TestContext } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { serializeWorkbook, type Workbook } from '@danielsimonjr/mathts-workbook';
+import {
+  extractWorkbook,
+  packWorkbook,
+  serializeWorkbook,
+  type Workbook,
+} from '@danielsimonjr/mathts-workbook';
 import { DesktopHost } from './host.mjs';
 
 function series(): Workbook {
@@ -25,6 +30,7 @@ function setup(t: TestContext, timeout?: number) {
   const dialog = {
     path: undefined as string | undefined,
     confirmNormalize: undefined as ((name: string) => Promise<boolean>) | undefined,
+    confirmRun: undefined as ((name: string) => boolean) | undefined,
     async open() {
       return this.path;
     },
@@ -70,7 +76,7 @@ test('the lightspeed example opens and a version 1 empty workbook can round-trip
   assert.deepEqual((await host.open())?.workbook.cells, []);
 });
 
-test('overwriting noncanonical YAML requires consent once and checks disk changes after the dialog', async (t) => {
+test('editing noncanonical YAML requires consent once and checks disk changes after the dialog', async (t) => {
   const { host, dir, dialog } = setup(t);
   const file = (dialog.path = join(dir, 'notes.mtsw'));
   const original = '# important notes\nextension: custom\n' + serializeWorkbook(series());
@@ -78,6 +84,9 @@ test('overwriting noncanonical YAML requires consent once and checks disk change
   const opened = await host.open();
   assert.ok(opened);
   const request = { ...opened, saveAs: false };
+  assert.ok(await host.save(request));
+  assert.equal(readFileSync(file, 'utf8'), original);
+  request.workbook.metadata.title = 'Edited';
   assert.equal(await host.save(request), null);
   let prompts = 0;
   dialog.confirmNormalize = async (name) => {
@@ -85,7 +94,9 @@ test('overwriting noncanonical YAML requires consent once and checks disk change
     prompts++;
     return prompts > 1;
   };
-  assert.equal(await host.save({ ...request, saveAs: true }), null);
+  await assert.rejects(host.save({ ...request, saveAs: true }), /new destination/);
+  assert.equal(prompts, 0);
+  assert.equal(await host.save(request), null);
   assert.equal(readFileSync(file, 'utf8'), original);
   assert.ok(await host.save(request));
   assert.ok(await host.save(request));
@@ -95,11 +106,12 @@ test('overwriting noncanonical YAML requires consent once and checks disk change
   writeFileSync(file, original);
   const changed = await host.open();
   assert.ok(changed);
+  changed.workbook.metadata.title = 'Edited while another writer saves';
   dialog.confirmNormalize = async () => {
     writeFileSync(file, 'external edit');
     return true;
   };
-  await assert.rejects(host.save({ ...changed, saveAs: false }), /changed outside/);
+  await assert.rejects(host.save({ ...changed, saveAs: false }), /changed on disk/);
   assert.equal(readFileSync(file, 'utf8'), 'external edit');
 });
 
@@ -124,7 +136,7 @@ test('open and save preserve unevaluated content, stored outputs and path owners
   await assert.rejects(host.save({ ...request, token: file }), /no longer open/);
   await assert.rejects(host.save({ ...request, token: undefined }), /another tab/);
   writeFileSync(file, 'external edits');
-  await assert.rejects(host.save(request), /changed outside/);
+  await assert.rejects(host.save(request), /changed on disk/);
   dialog.path = join(dir, 'copy.mtsw');
   const saved = await host.save({ ...request, saveAs: true });
   assert.ok(saved);
@@ -157,6 +169,70 @@ test('validation runs on both files and snapshots before writing or running them
     host.run({ id: 'missing', workbook: series(), only: 'other' }),
     /No such cell/
   );
+});
+
+test('MDZ source stays inert until consent, with byte-preserving saves and authenticated handles', async (t) => {
+  const { host, dir, dialog } = setup(t);
+  const file = (dialog.path = join(dir, 'example.mdz'));
+  const workbook = series();
+  workbook.cells[0].output = 999;
+  const source = Buffer.from('# lab notebook\ncustom: keep\n' + serializeWorkbook(workbook));
+  const archive = packWorkbook(source);
+  writeFileSync(file, archive);
+  const opened = await host.open();
+  assert.ok(opened);
+  assert.equal(opened.workbook.cells[0].output, 999);
+  const request = { ...opened, saveAs: false };
+  assert.ok(await host.save(request));
+  assert.deepEqual(readFileSync(file), archive);
+  await assert.rejects(host.run({ ...opened, id: 'denied' }), /cancelled/);
+  let prompts = 0;
+  dialog.confirmRun = (name) => {
+    assert.equal(name, 'example.mdz');
+    return ++prompts === 1;
+  };
+  const report = await host.run({ ...opened, id: 'accepted', only: 'total' });
+  assert.equal(report.cells.at(-1)?.value, 55);
+  await assert.rejects(host.run({ ...opened, id: 'denied-again' }), /cancelled/);
+  assert.equal(prompts, 2);
+  opened.workbook.metadata.title = 'Revised';
+  assert.ok(await host.save(request));
+  const updated = extractWorkbook(readFileSync(file));
+  assert.match(updated.toString(), /# lab notebook/);
+  assert.match(updated.toString(), /custom: keep/);
+  assert.equal((await host.open())?.workbook.metadata.title, 'Revised');
+
+  dialog.path = join(dir, 'source.mtsw');
+  const saved = await host.save({ ...request, saveAs: true, format: 'mtsw' });
+  assert.ok(saved);
+  assert.deepEqual(readFileSync(dialog.path), updated);
+  await assert.rejects(host.run({ ...opened, id: 'stale' }), /no longer open/);
+  const rerun = await host.run({ ...opened, id: 'yaml', token: saved.token });
+  assert.ok(rerun.ok);
+  assert.equal(prompts, 2);
+});
+
+test('save as MDZ refuses existing paths, corruption and conflicting edits', async (t) => {
+  const { host, dir, dialog } = setup(t);
+  const file = (dialog.path = join(dir, 'new.mdz'));
+  const request = { workbook: series(), name: 'Copy', saveAs: true, format: 'mdz' as const };
+  const saved = await host.save(request);
+  assert.ok(saved);
+  const archive = readFileSync(file);
+  assert.equal(extractWorkbook(archive).toString(), serializeWorkbook(request.workbook));
+  request.workbook.metadata.title = 'Save As must not overwrite this document';
+  await assert.rejects(host.save({ ...request, token: saved.token }), /new destination/);
+  assert.deepEqual(readFileSync(file), archive);
+  writeFileSync(file, 'broken');
+  await assert.rejects(host.open());
+  await assert.rejects(
+    host.save({ ...request, token: saved.token, saveAs: false }),
+    /changed on disk/
+  );
+  await assert.rejects(host.save(request), /already open/);
+  await host.release(saved.token);
+  await assert.rejects(host.save(request), /new destination/);
+  assert.equal(readFileSync(file, 'utf8'), 'broken');
 });
 
 test('worker runs only the requested closure and distinguishes false tests from errors', async (t) => {
@@ -216,4 +292,24 @@ test('HTML export uses cached values, escapes text and never evaluates source', 
   const html = readFileSync(dialog.path, 'utf8');
   assert.match(html, /cached result/);
   assert.doesNotMatch(html, /56088|<script>bad/);
+});
+
+test('MDZ HTML export retains the static warning and neutral test state', async (t) => {
+  const { host, dir, dialog } = setup(t);
+  const workbook = series();
+  workbook.cells[0].content = 'unknownFunction()';
+  workbook.cells[0].output = 17;
+  workbook.cells[2].output = true;
+  dialog.path = join(dir, 'untrusted.mdz');
+  writeFileSync(dialog.path, packWorkbook(Buffer.from(serializeWorkbook(workbook))));
+  const opened = await host.open();
+  assert.ok(opened);
+  dialog.path = join(dir, 'untrusted.html');
+  assert.ok(await host.exportHtml(opened.workbook, opened.token));
+  const html = readFileSync(dialog.path, 'utf8');
+  assert.match(html, /Stored values may be stale/);
+  assert.match(html, /cell-test nrun/);
+  assert.doesNotMatch(html, /cell-test pass/);
+  await host.release(opened.token);
+  await assert.rejects(host.exportHtml(opened.workbook, opened.token), /no longer open/);
 });

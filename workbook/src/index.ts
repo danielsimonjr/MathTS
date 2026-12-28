@@ -29,6 +29,8 @@ export {
 
 // Offline MDZ workbook distribution
 export { packWorkbook, extractWorkbook } from './document/mdz.js';
+export { readDocument, saveDocument, createDocument } from './execution/document-file.js';
+export type { DocumentFile } from './execution/document-file.js';
 
 // Dependency graph
 export {

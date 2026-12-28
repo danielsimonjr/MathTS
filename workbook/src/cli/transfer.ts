@@ -1,64 +1,44 @@
-import { createHash, randomUUID } from 'node:crypto';
-import fs, {
-  closeSync,
-  constants,
-  fstatSync,
-  linkSync,
-  openSync,
-  readSync,
-  writeFileSync,
-} from 'node:fs';
-import { dirname, extname, join } from 'node:path';
+import { createHash } from 'node:crypto';
+import { extname } from 'node:path';
 import { parseArgs } from 'node:util';
-import { extractWorkbook, packWorkbook } from '../document/mdz.js';
+import { Document, isNode, visit } from 'yaml';
+import { readBounded, createExclusive } from '../execution/file-bytes.js';
+import { extractWorkbook, packWorkbook, readSourceDocument } from '../document/mdz.js';
+import { stringifySource } from '../document/update-source.js';
 import { MAX_ARCHIVE_BYTES, MAX_SOURCE_BYTES } from '../document/mdz-zip.js';
 import { errMessage, jsonEnvelope } from './helpers.js';
 import type { CommandResult } from './types.js';
 
-/** Read from one descriptor, limiting allocation even if the file grows during the read. */
-function readBounded(path: string, limit: number): Buffer {
-  const fd = openSync(path, constants.O_RDONLY | constants.O_NONBLOCK);
-  try {
-    const stat = fstatSync(fd);
-    if (!stat.isFile()) throw new Error('Expected a regular input file');
-    if (stat.size > limit) throw new Error(`Input exceeds the ${limit} byte limit`);
-    const bytes = Buffer.alloc(stat.size);
-    let offset = 0;
-    while (offset < bytes.length) {
-      const count = readSync(fd, bytes, offset, bytes.length - offset, null);
-      if (!count) throw new Error('Input truncated during read');
-      offset += count;
+// Strip unlisted fields rather than trying to identify private metadata by key.
+// Cell content (including code, Markdown and data) is still visible to every reader.
+function redactedSource(source: Buffer): Buffer {
+  const { workbook, document: raw } = readSourceDocument(source);
+  // Retain structured data and original numeric tokens. Reconstructing cell
+  // content from the execution model could round unquoted identifiers.
+  const clean = new Document({
+    version: workbook.version,
+    metadata: {},
+    runtime: {
+      ...workbook.runtime,
+      timeout:
+        workbook.runtime.timeout === undefined
+          ? undefined
+          : raw.getIn(['runtime', 'timeout'], true),
+    },
+    cells: workbook.cells.map(({ id, type, dependsOn }, index) => ({
+      id,
+      [type]: raw.getIn(['cells', index, type], true),
+      depends_on: dependsOn,
+    })),
+  });
+  visit(clean, (_key, node) => {
+    if (isNode(node)) {
+      delete node.comment;
+      delete node.commentBefore;
+      if ('anchor' in node) delete node.anchor;
     }
-    if (readSync(fd, Buffer.alloc(1), 0, 1, null)) throw new Error('Input grew during read');
-    return bytes;
-  } finally {
-    closeSync(fd);
-  }
-}
-
-/** Publish only a completed file. Linking fails if the destination exists, even a dangling symlink. */
-function createExclusive(path: string, bytes: Buffer): void {
-  const tmp = join(dirname(path), `.mtsw-${randomUUID()}.tmp`);
-  const fd = openSync(tmp, 'wx', 0o600);
-  try {
-    try {
-      writeFileSync(fd, bytes);
-    } finally {
-      closeSync(fd);
-    }
-    linkSync(tmp, path);
-  } catch (error) {
-    if (error instanceof Error && 'code' in error && error.code === 'EEXIST') {
-      throw new Error(`Destination already exists: ${path}`, { cause: error });
-    }
-    throw error;
-  } finally {
-    try {
-      fs.unlinkSync(tmp);
-    } catch {
-      // Cleanup cannot undo a published file or replace the primary write error.
-    }
-  }
+  });
+  return Buffer.from(stringifySource(clean));
 }
 
 /**
@@ -77,7 +57,7 @@ export function transferCommand(
   const pack = command !== 'extract';
   const [from, to] = pack ? ['.mtsw', '.mdz'] : ['.mdz', '.mtsw'];
   const verb = command === 'export' ? 'export --format mdz' : command;
-  const usage = `Usage: mtsw ${verb} <input${from}> -o <new${to}> [--json]`;
+  const usage = `Usage: mtsw ${verb} <input${from}> -o <new${to}>${command === 'pack' ? ' [--redact]' : ''} [--json]`;
   try {
     const { values, positionals } = parseArgs({
       args,
@@ -86,6 +66,7 @@ export function transferCommand(
         output: { type: 'string', short: 'o', multiple: true },
         format: { type: 'string', short: 'f', multiple: true },
         'no-run': { type: 'boolean' },
+        redact: { type: 'boolean' },
         json: { type: 'boolean' },
       },
     });
@@ -94,6 +75,7 @@ export function transferCommand(
     } else if (values.format || values['no-run']) {
       throw new Error(usage);
     }
+    if (values.redact && command !== 'pack') throw new Error(usage);
     if (positionals.length !== 1 || values.output?.length !== 1) throw new Error(usage);
     const input = positionals[0];
     const path = values.output[0];
@@ -101,13 +83,19 @@ export function transferCommand(
       throw new Error(usage);
     }
 
-    const source = readBounded(input, pack ? MAX_SOURCE_BYTES : MAX_ARCHIVE_BYTES);
+    const raw = readBounded(input, pack ? MAX_SOURCE_BYTES : MAX_ARCHIVE_BYTES);
+    const source = values.redact ? redactedSource(raw) : raw;
     const output = pack ? packWorkbook(source) : extractWorkbook(source);
     const sourceSha256 = createHash('sha256')
       .update(pack ? source : output)
       .digest('hex');
     createExclusive(path, output);
-    const data = { path, bytes: output.length, sourceSha256 };
+    const data = {
+      path,
+      bytes: output.length,
+      sourceSha256,
+      ...(values.redact ? { redacted: true } : {}),
+    };
     return {
       stdout: json ? jsonEnvelope(command, true, data) : `Created ${path} (${data.bytes} bytes)`,
       stderr: '',

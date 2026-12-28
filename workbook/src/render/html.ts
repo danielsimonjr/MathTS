@@ -88,6 +88,15 @@ function renderEquation(content: string, parse?: (expr: string) => unknown): str
   return `<figure class="cell cell-eq">${math}</figure>`;
 }
 
+function chartImage({ spec, x, y }: RenderChart, id?: string): string {
+  const title = typeof spec.title === 'string' && spec.title.trim();
+  const kind =
+    spec.type === 'bar' ? 'Bar chart' : spec.type === 'scatter' ? 'Scatter plot' : 'Line chart';
+  const label = title || id?.trim() || kind;
+  // The plot SVG has role="img". A callback keeps $& and $' in user labels literal.
+  return renderChart(spec, x, y, 'svg').replace(/^<svg\b/, () => `<svg aria-label="${esc(label)}"`);
+}
+
 function renderCell(cell: RenderCell, parse?: (expr: string) => unknown): string {
   const cap = cell.id ? `<figcaption>${esc(cell.id)}</figcaption>` : '';
   switch (cell.type) {
@@ -130,7 +139,8 @@ function renderCell(cell: RenderCell, parse?: (expr: string) => unknown): string
     case 'chart': {
       // Note is a <p>, not a second <figcaption> (a <figure> permits only one).
       const note = cell.note ? `<p class="note">⚠ ${esc(cell.note)}</p>` : '';
-      return `<figure class="cell cell-chart">${cap}${cell.chart ? renderChart(cell.chart.spec, cell.chart.x, cell.chart.y, 'svg') : '<p class="note">no chart</p>'}${note}</figure>`;
+      const image = cell.chart ? chartImage(cell.chart, cell.id) : '<p class="note">no chart</p>';
+      return `<figure class="cell cell-chart">${cap}${image}${note}</figure>`;
     }
     default:
       return `<figure class="cell"><pre><code>${esc(cell.content)}</code></pre></figure>`;
