@@ -36,13 +36,21 @@
           title="Save options"
         ></button>
       </div>
-      <button
-        id="export"
-        data-icon="ExternalLink"
-        title="Export static HTML with available results"
-      >
-        <span>Export</span>
-      </button>
+      <div class="split">
+        <button
+          id="export"
+          data-icon="ExternalLink"
+          title="Export static HTML with available results"
+        >
+          <span>Export</span>
+        </button>
+        <button
+          id="export-options"
+          data-icon="ChevronDown"
+          aria-label="Export formats"
+          title="Export as HTML, LaTeX, PDF, Jupyter, JSON, Lean, DOT, Mermaid, or 3D"
+        ></button>
+      </div>
       <div class="spacer"></div>
       <button
         id="run-all"
@@ -71,6 +79,16 @@
           <h1><button id="title" title="Rename workbook"></button></h1>
           <span id="count"></span>
           <div class="spacer"></div>
+          <button
+            class="outline"
+            id="viz-toggle"
+            data-icon="GitFork"
+            title="Toggle dependency graph and 3D visualization pane"
+            aria-expanded="false"
+            aria-controls="viz-drawer"
+          >
+            Visualize
+          </button>
           <button class="outline" id="add" data-icon="Plus">Add cell</button>
           <button id="undo" title="Undo" aria-label="Undo" data-icon="Undo2"></button>
           <button id="redo" title="Redo" aria-label="Redo" data-icon="Redo2"></button>
@@ -81,6 +99,7 @@
           </div>
           <div id="rows"></div>
         </section>
+        <section id="viz-drawer" aria-label="Visualization pane" hidden></section>
         <div id="keypad"></div>
         <div id="convert"></div>
       </main>

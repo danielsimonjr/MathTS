@@ -1,4 +1,5 @@
 import { EventEmitter } from '@danielsimonjr/fourjs/core';
+import type { WorkbookBackendPreference } from '@danielsimonjr/mathts-workbook';
 import {
   BookOpen,
   ChevronDown,
@@ -8,6 +9,7 @@ import {
   File,
   FileText,
   FolderOpen,
+  GitFork,
   Play,
   Plus,
   Redo2,
@@ -18,9 +20,20 @@ import {
   X,
 } from 'lucide';
 import { action, dialog, el, explain, field, getControl, icon, modal } from './controls.mjs';
+import type { CellGraphStatus } from './diagram.mjs';
+import type { ExportFormat } from './export-io.mjs';
+import {
+  CANONICAL_EXPORT_FORMATS,
+  mountBackendControls,
+  mountExportPicker,
+  mountVisualizationPane,
+  type ExecutionBackend,
+  type VisualizationPaneHandle,
+} from './fourjs-shell.mjs';
 import { WorksheetView } from './worksheet.mjs';
 import { blank, Sheet, starter } from './model.mjs';
 import { mountTools } from './library.mjs';
+import { mountSceneViewport, type Scene3DSpec, type SceneViewportHandle } from './scene3d.mjs';
 
 const host = window.workbench;
 const commands = new EventEmitter<{ command: string }>();
@@ -30,6 +43,7 @@ const icons = {
   ExternalLink,
   File,
   FolderOpen,
+  GitFork,
   Play,
   Plus,
   Redo2,
@@ -58,6 +72,13 @@ for (const control of [precision, angle]) {
     view.results();
   };
 }
+
+let activeBackend: WorkbookBackendPreference = (() => {
+  const saved = localStorage.getItem('backend');
+  return saved === 'wasm' || saved === 'webgpu' ? saved : 'js';
+})();
+let showTiming = localStorage.getItem('showTiming') === '1';
+
 const drawer = getControl('library');
 const compact = matchMedia('(max-width:1020px)');
 function reveal(show: boolean) {
@@ -78,6 +99,178 @@ const sheets = [current];
 const saving = new Set<Sheet>();
 let view: WorksheetView;
 let serial = 0;
+
+// Docked FourJS-UI Visualization & Dependency Graph Pane (mounted lazily on first toggle).
+const vizDrawer = getControl('viz-drawer');
+let vizPane: VisualizationPaneHandle | null = null;
+let sceneViewport: SceneViewportHandle | null = null;
+let activeSceneSpec: Scene3DSpec | null = null;
+
+function defaultDemoScene(): Scene3DSpec {
+  const n = 25;
+  const x = Array.from({ length: n }, (_, i) => -3 + (6 * i) / (n - 1));
+  const y = Array.from({ length: n }, (_, i) => -3 + (6 * i) / (n - 1));
+  const z = y.map((yv) =>
+    x.map((xv) => {
+      const r = Math.hypot(xv, yv);
+      return r < 1e-6 ? 1 : Math.sin(r * 2) / (r * 1.4);
+    })
+  );
+  return {
+    kind: 'surface',
+    title: current.workbook.metadata.title || current.name,
+    x,
+    y,
+    z,
+    colormap: 'viridis',
+    axes: true,
+    grid: true,
+  };
+}
+
+function buildGraphStatuses(sheet: Sheet): Record<string, CellGraphStatus> {
+  const statuses: Record<string, CellGraphStatus> = {};
+  for (const cell of sheet.workbook.cells) {
+    if (sheet.stale.has(cell.id)) {
+      statuses[cell.id] = 'stale';
+      continue;
+    }
+    const r = sheet.results.get(cell.id);
+    if (!r) {
+      statuses[cell.id] = 'idle';
+    } else if (r.status === 'error') {
+      statuses[cell.id] = 'error';
+    } else if (r.status === 'pass') {
+      statuses[cell.id] = 'pass';
+    } else if (r.status === 'fail') {
+      statuses[cell.id] = 'fail';
+    } else {
+      statuses[cell.id] = 'ok';
+    }
+  }
+  return statuses;
+}
+
+function toDataUrl(data: string, mime: string): string {
+  if (data.startsWith('data:')) return data;
+  if (mime === 'image/svg+xml') {
+    const bytes = new TextEncoder().encode(data);
+    let binary = '';
+    for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+    return 'data:image/svg+xml;base64,' + btoa(binary);
+  }
+  return data;
+}
+
+async function refreshVisualizationPane() {
+  if (!vizPane || vizDrawer.hidden) return;
+  const tab = vizPane.getActiveTab();
+  if (tab === 'Graph') {
+    vizPane.setAvailableExports(['dot', 'svg']);
+    vizPane.graphHost.replaceChildren(
+      el('p', 'Rendering dependency graph via SciEngJS…', 'viz-meta')
+    );
+    try {
+      const reply = await host.renderGraph(
+        current.workbook.cells,
+        buildGraphStatuses(current),
+        'svg'
+      );
+      if (vizDrawer.hidden || vizPane.getActiveTab() !== 'Graph') return;
+      const meta = el(
+        'p',
+        `${reply.nodeCount} cells · ${reply.edgeCount} edges${reply.cached ? ' · cached' : ''}`,
+        'viz-meta'
+      );
+      const img = el('img');
+      img.alt = 'Workbook dependency graph';
+      img.src = toDataUrl(reply.data, reply.mime);
+      vizPane.graphHost.replaceChildren(meta, img);
+      vizPane.setBackendBadge('SciEngJS DOT');
+    } catch (error) {
+      vizPane.graphHost.replaceChildren(el('p', explain(error), 'error'));
+    }
+    return;
+  }
+
+  if (tab === '3D View') {
+    vizPane.setAvailableExports(['svg', 'gltf', 'glb', 'usda']);
+    const spec = activeSceneSpec ?? defaultDemoScene();
+    activeSceneSpec = spec;
+    sceneViewport?.dispose();
+    sceneViewport = null;
+    try {
+      const mounted = await mountSceneViewport(vizPane.scene3dHost, spec, {
+        width: Math.max(360, vizPane.scene3dHost.clientWidth || 560),
+        height: 256,
+      });
+      if (vizDrawer.hidden || vizPane.getActiveTab() !== '3D View') {
+        mounted.dispose();
+        return;
+      }
+      sceneViewport = mounted;
+      vizPane.setBackendBadge('FourJS ' + mounted.backend.toUpperCase());
+    } catch (error) {
+      vizPane.scene3dHost.replaceChildren(el('p', explain(error), 'error'));
+    }
+    return;
+  }
+
+  // Output tab: inspect currently selected cell output or equation preview
+  vizPane.setAvailableExports(['svg', 'dot']);
+  const cell = current.workbook.cells.find((c) => c.id === current.selected);
+  if (!cell) {
+    vizPane.outputHost.replaceChildren(el('p', 'Select a cell to inspect its output.', 'viz-meta'));
+    return;
+  }
+  const r = current.results.get(cell.id);
+  const timing = r?.durationMs !== undefined ? ` · ${r.durationMs.toFixed(2)} ms` : '';
+  const summary = el(
+    'p',
+    `${cell.id} (${cell.type})${r?.backend ? ' · ' + r.backend : ''}${timing}`,
+    'viz-meta'
+  );
+  const content = el('pre', r?.error ?? r?.output ?? cell.content ?? '—');
+  vizPane.outputHost.replaceChildren(summary, content);
+}
+
+function ensureVizPane() {
+  if (vizPane) return vizPane;
+  vizPane = mountVisualizationPane(vizDrawer, {
+    initialTab: 'Graph',
+    initialBackendBadge: 'SciEngJS',
+    onTabChange() {
+      void refreshVisualizationPane();
+    },
+    onExport(fmt) {
+      if (fmt === 'dot') {
+        void exportWithFormat('dot');
+      } else {
+        const spec = activeSceneSpec ?? defaultDemoScene();
+        activeSceneSpec = spec;
+        void host
+          .exportScene(spec, fmt, current.workbook.metadata.title || current.name)
+          .then((ok) => message(ok ? `Exported ${fmt.toUpperCase()} scene` : 'Export cancelled'))
+          .catch(report);
+      }
+    },
+  });
+  return vizPane;
+}
+
+function toggleVizPane(tab?: 'Output' | 'Graph' | '3D View') {
+  const show = tab ? true : vizDrawer.hidden;
+  vizDrawer.hidden = !show;
+  getControl('viz-toggle').setAttribute('aria-expanded', String(show));
+  if (show) {
+    const pane = ensureVizPane();
+    if (tab) pane.setActiveTab(tab);
+    void refreshVisualizationPane();
+  } else {
+    sceneViewport?.dispose();
+    sceneViewport = null;
+  }
+}
 
 function message(text: string, error = false) {
   const state = getControl('state');
@@ -134,8 +327,9 @@ function renderTabs() {
 function show(sheet: Sheet, focus = false) {
   current = sheet;
   renderTabs();
-  view = new WorksheetView(sheet, update);
+  view = new WorksheetView(sheet, update, () => showTiming);
   view.draw(focus);
+  if (!vizDrawer.hidden) void refreshVisualizationPane();
   message(
     sheet.running
       ? 'Running…'
@@ -179,6 +373,48 @@ async function save(sheet: Sheet, saveAs = false, format?: 'mdz' | 'mtsw') {
   } finally {
     saving.delete(sheet);
   }
+}
+
+async function exportWithFormat(format: ExportFormat) {
+  const snapshot = current.snapshot();
+  message(`Exporting ${format.toUpperCase()}…`);
+  const exported = await host.exportFormat(snapshot, format, current.token);
+  message(exported ? `Exported ${format.toUpperCase()}` : 'Export cancelled');
+}
+
+function openExportOptions() {
+  const pickerHost = el('div', '', 'export-picker');
+  const picker = mountExportPicker(pickerHost, CANONICAL_EXPORT_FORMATS, (option) => {
+    modal.close();
+    picker.dispose();
+    if (
+      option.id === 'gltf' ||
+      option.id === 'glb' ||
+      option.id === 'usda' ||
+      option.id === 'svg'
+    ) {
+      const spec = activeSceneSpec ?? defaultDemoScene();
+      activeSceneSpec = spec;
+      void host
+        .exportScene(spec, option.id, current.workbook.metadata.title || current.name)
+        .then((ok) => message(ok ? `Exported ${option.id.toUpperCase()}` : 'Export cancelled'))
+        .catch(report);
+      return;
+    }
+    const format: ExportFormat = option.id === 'mmd' ? 'mermaid' : option.id;
+    void exportWithFormat(format).catch(report);
+  });
+  const importBtn = action(
+    'Import structured JSON / YAML workbook…',
+    () => {
+      modal.close();
+      picker.dispose();
+      commands.emit('command', 'import-structured');
+    },
+    'outline'
+  );
+  dialog('Export & I/O formats', [pickerHost, importBtn]);
+  modal.addEventListener('close', () => picker.dispose(), { once: true });
 }
 
 function stop(sheet: Sheet) {
@@ -238,7 +474,12 @@ function closeTab(sheet: Sheet) {
 async function run(sheet: Sheet, only?: string) {
   if (sheet.running || !sheet.workbook.cells.length) return;
   const id = crypto.randomUUID();
-  const request = sheet.start(id, only);
+  const request = {
+    ...sheet.start(id, only),
+    backend: activeBackend,
+    incremental: true,
+    sessionKey: sheet.token ?? sheet.name,
+  };
   update();
   message('Running ' + (only ?? 'all cells') + '…');
   try {
@@ -247,6 +488,7 @@ async function run(sheet: Sheet, only?: string) {
     const applied = sheet.finish(id, reply);
     if (current !== sheet) return;
     view.results();
+    if (!vizDrawer.hidden) void refreshVisualizationPane();
     if (!applied) message('Edited during run · Run again for current results');
     else if (!reply.ok) message('Check failed tests and cell errors', true);
     else
@@ -271,26 +513,67 @@ function settings() {
   units.removeAttribute('id');
   units.value = angle.value;
   digits.value = precision.value;
-  dialog(
-    'Settings',
-    [
-      field('Result precision', digits),
-      field('Keypad angles', units),
-      el(
-        'p',
-        'Precision changes the display only. The keypad inserts explicit angle units. Existing expressions keep their units.'
-      ),
-      el(
-        'p',
-        'Use Ctrl or ⌘ with Enter to run a cell. Add Shift to run all. Escape stops a calculation. Use Ctrl or ⌘ with Shift and S to save a copy.'
-      ),
-    ],
-    () => {
-      precision.value = digits.value;
-      angle.value = units.value;
-      for (const control of [precision, angle]) control.dispatchEvent(new Event('change'));
+
+  const backendHost = el('div', '', 'backend-controls');
+  let pendingBackend: ExecutionBackend = activeBackend;
+  let pendingTiming = showTiming;
+  const backendHandle = mountBackendControls(
+    backendHost,
+    { backend: activeBackend, showTiming },
+    (next) => {
+      pendingBackend = next.backend;
+      pendingTiming = next.showTiming;
     }
   );
+  void host
+    .backendDiagnostics()
+    .then((diag) => {
+      backendHandle.setDiagnostics(
+        `Active: ${diag.active.toUpperCase()} (${diag.precision})${diag.fallbackReason ? ' · ' + diag.fallbackReason : ''}`
+      );
+    })
+    .catch(() => {});
+
+  const parts: HTMLElement[] = [
+    field('Result precision', digits),
+    field('Keypad angles', units),
+    field('Execution backend & timing (§15.2)', backendHost),
+    el(
+      'p',
+      'Precision changes the display only. The keypad inserts explicit angle units. Existing expressions keep their units.'
+    ),
+    el(
+      'p',
+      'Use Ctrl or ⌘ with Enter to run a cell. Add Shift to run all. Escape stops a calculation. Use Ctrl or ⌘ with Shift and S to save a copy.'
+    ),
+  ];
+
+  if (current.workbook.version !== '2.0') {
+    parts.push(
+      action(
+        'Upgrade workbook to .mtsw v2.0 (enables tensor, import, export cells)',
+        () => {
+          current.upgradeToV2();
+          modal.close();
+          view.draw();
+          message('Upgraded workbook to .mtsw v2.0');
+        },
+        'outline'
+      )
+    );
+  }
+
+  dialog('Settings', parts, () => {
+    precision.value = digits.value;
+    angle.value = units.value;
+    activeBackend = pendingBackend;
+    showTiming = pendingTiming;
+    localStorage.setItem('backend', activeBackend);
+    localStorage.setItem('showTiming', showTiming ? '1' : '0');
+    void host.configureBackend(activeBackend).catch(report);
+    for (const control of [precision, angle]) control.dispatchEvent(new Event('change'));
+  });
+  modal.addEventListener('close', () => backendHandle.dispose(), { once: true });
 }
 
 function report(error: unknown) {
@@ -313,6 +596,14 @@ async function command(id: string) {
       const next = new Sheet(file.workbook, file.name, file.token);
       sheets.push(next);
       return show(next);
+    }
+    case 'import-structured': {
+      const file = await host.importStructured();
+      if (!file) return;
+      const next = new Sheet(file.workbook, file.name);
+      sheets.push(next);
+      show(next);
+      return message('Imported ' + file.name);
     }
     case 'save':
     case 'save-as':
@@ -346,6 +637,10 @@ async function command(id: string) {
         (await host.exportHtml(snapshot, current.token)) ? 'Exported HTML' : 'Export cancelled'
       );
     }
+    case 'export-options':
+      return openExportOptions();
+    case 'viz-toggle':
+      return toggleVizPane();
     case 'close':
       return closeTab(current);
     case 'run-all':

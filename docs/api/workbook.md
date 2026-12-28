@@ -264,12 +264,17 @@ if (success && workbook) {
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-workbook` (33 exports).
+> `@danielsimonjr/mathts-workbook` (63 exports).
 
-### Functions (29)
+### Functions (46)
 
 `addCell`
 `buildDependencyGraph`
+`buildRenderDoc`
+`clearExpressionCache`
+`compileExpressionCached`
+`configureBackend`
+`createDefaultCellRegistry`
 `createDocument`
 `createExecutor`
 `detectCellType`
@@ -278,33 +283,58 @@ if (success && workbook) {
 `extractWorkbook`
 `formatResult`
 `getAncestors`
+`getBackendDiagnostics`
 `getDependents`
+`getEnvBackendOverride`
+`getExpressionCacheSize`
 `handleRequest`
+`isV2Version`
 `mathMLToSVG`
 `moveCell`
 `packWorkbook`
 `parseWorkbook`
+`parseWorkbookBackendPreference`
+`parseWorkbookDocument`
 `readDocument`
 `removeCell`
 `renameCell`
+`resetBackendState`
 `runWorkbookWithTimeout`
 `saveDocument`
 `serializeWorkbook`
 `setMetadata`
 `stripOutputs`
 `toDOT`
+`toHTML`
+`toIpynb`
 `toMermaid`
 `topologicalSort`
 `toTeX`
+`updateWorkbookCst`
+`validateChartSpecs`
+`validateWorkbookObject`
 `WorkbookTimeoutError`
 
-### Constants & values (2)
+### Constants & values (13)
 
+`codeCellHandler`
+`dataCellHandler`
+`equationCellHandler`
+`exportCellHandler`
+`importCellHandler`
+`markdownCellHandler`
 `SCHEMA_VERSION`
+`SUPPORTED_CELL_TYPES`
+`tensorCellHandler`
+`testCellHandler`
+`V2_SUPPORTED_CELL_TYPES`
 `VERSION`
+`visualizationCellHandler`
 
-### Classes & types (2)
+### Classes & types (4)
 
+`CellHandlerRegistry`
+`CompiledExpressionCache`
 `Session`
 `WorkbookExecutor`
 

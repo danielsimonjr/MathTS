@@ -7,5 +7,16 @@
     "outDir": "./dist",
     "rootDir": "."
   },
-  "files": ["index.mts", "host.mts", "model.mts", "preview.mts", "catalog.mts", "contract.mts"]
+  "files": [
+    "index.mts",
+    "host.mts",
+    "model.mts",
+    "preview.mts",
+    "diagram.mts",
+    "export-io.mts",
+    "scene3d.mts",
+    "scene-export.mts",
+    "catalog.mts",
+    "contract.mts"
+  ]
 }

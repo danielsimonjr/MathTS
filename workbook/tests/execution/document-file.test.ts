@@ -111,6 +111,8 @@ describe('native workbook file API', () => {
     expect(readFileSync(archive, 'utf8')).toBe(sample);
     expect(() => createDocument(archive + '. ', sample)).toThrow(/Ambiguous/);
     writeFileSync(yaml, 'version: "2.0"\ncells: []');
+    expect(readDocument(yaml).content).toContain('2.0');
+    writeFileSync(yaml, 'version: "3.0"\ncells: []');
     expect(() => readDocument(yaml)).toThrow(/version/);
     writeFileSync(yaml, Buffer.from([0xff, 0xfe, 0xff]));
     expect(() => readDocument(yaml)).toThrow();

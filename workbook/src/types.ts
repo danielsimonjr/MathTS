@@ -6,12 +6,69 @@
  * Supported cell types
  */
 export type CellType =
-  'markdown' | 'code' | 'tensor' | 'equation' | 'visualization' | 'data' | 'test' | 'export';
+  | 'markdown'
+  | 'code'
+  | 'tensor'
+  | 'equation'
+  | 'visualization'
+  | 'data'
+  | 'test'
+  | 'export'
+  | 'import';
 
 /**
  * Execution modes
  */
 export type ExecutionMode = 'reactive' | 'sequential' | 'manual';
+
+/**
+ * Preferred computation backend for workbook execution.
+ */
+export type WorkbookBackendPreference = 'js' | 'wasm' | 'webgpu';
+
+/**
+ * Runtime diagnostics for the active computation backend.
+ */
+export interface BackendDiagnostics {
+  requested: WorkbookBackendPreference;
+  active: WorkbookBackendPreference;
+  envOverride?: WorkbookBackendPreference;
+  wasmAvailable: boolean;
+  webgpuAvailable: boolean;
+  precision: 'f64' | 'f32';
+  fallbackReason?: string;
+  precisionNotice?: string;
+}
+
+/**
+ * Optional bibliography entry stored in workbook metadata (v2.0).
+ */
+export interface BibliographyEntry {
+  id: string;
+  type: string;
+  title?: string;
+  author?: string;
+  year?: number | string;
+  bibtex?: string;
+  csl?: Record<string, unknown>;
+  doi?: string;
+  url?: string;
+}
+
+/**
+ * Per-cell presentation and display preferences (v2.0).
+ */
+export interface CellDisplayMetadata {
+  collapsed?: boolean;
+  hideCode?: boolean;
+  hideOutput?: boolean;
+  precision?: number;
+  format?: string;
+  width?: string | number;
+  height?: string | number;
+  label?: string;
+  [key: string]: unknown;
+}
 
 /**
  * Workbook metadata
@@ -23,6 +80,7 @@ export interface WorkbookMetadata {
   tags?: string[];
   created?: string;
   modified?: string;
+  bibliography?: BibliographyEntry[];
 }
 
 /**
@@ -32,6 +90,9 @@ export interface RuntimeConfig {
   engine: 'mathts' | 'custom';
   execution: ExecutionMode;
   timeout?: number;
+  backend?: WorkbookBackendPreference;
+  parallel?: boolean;
+  coordinates?: string[];
 }
 
 /**
@@ -44,6 +105,7 @@ export interface Cell {
   dependsOn?: string[];
   output?: unknown;
   error?: string;
+  display?: CellDisplayMetadata;
   metadata?: Record<string, unknown>;
 }
 
@@ -87,6 +149,8 @@ export interface CellResult {
   status: 'success' | 'error' | 'pass' | 'fail';
   output?: unknown;
   error?: string;
+  durationMs?: number;
+  backend?: WorkbookBackendPreference;
 }
 
 /**
@@ -95,6 +159,36 @@ export interface CellResult {
 export interface RunResult {
   cells: CellResult[];
   ok: boolean;
+}
+
+/**
+ * Context passed to cell handlers during execution.
+ */
+export interface CellExecutionContext {
+  scope: Record<string, unknown>;
+  workbook: Workbook;
+  backend: WorkbookBackendPreference;
+  signal?: AbortSignal;
+  importResolver?: (spec: {
+    from: string;
+    symbols?: string[];
+    cell: Cell;
+  }) => Promise<unknown> | unknown;
+}
+
+/**
+ * Pluggable cell execution handler interface.
+ */
+export interface ICellHandler<TCompiled = unknown, TOutput = unknown> {
+  readonly type: CellType;
+  parse?(content: string, cell: Cell): unknown;
+  compile?(content: string, cell: Cell): TCompiled;
+  execute(
+    cell: Cell,
+    context: CellExecutionContext,
+    compiled?: TCompiled
+  ): Promise<TOutput> | TOutput;
+  serialize?(cell: Cell): Record<string, unknown>;
 }
 
 /**

@@ -1,8 +1,25 @@
 import { fileURLToPath } from 'node:url';
 import { app, BrowserWindow, dialog, Menu, screen, type IpcMainInvokeEvent } from 'electron';
-import { DesktopHost } from './host.mjs';
+import { DesktopHost, type SaveDialogExtension } from './host.mjs';
 
 const page = new URL('./index.html', import.meta.url).href;
+
+const SAVE_DIALOG_LABELS: Record<SaveDialogExtension, { title: string; filter: string }> = {
+  mtsw: { title: 'Save workbook', filter: 'MathTS workbook' },
+  mdz: { title: 'Save workbook', filter: 'MathTS MDZ archive' },
+  html: { title: 'Export HTML', filter: 'HTML' },
+  tex: { title: 'Export LaTeX', filter: 'LaTeX document' },
+  pdf: { title: 'Export PDF', filter: 'PDF document' },
+  ipynb: { title: 'Export Jupyter Notebook', filter: 'Jupyter Notebook' },
+  json: { title: 'Export JSON Report', filter: 'JSON' },
+  lean: { title: 'Export Lean 4 Source', filter: 'Lean 4' },
+  dot: { title: 'Export Graphviz DOT', filter: 'Graphviz DOT' },
+  mmd: { title: 'Export Mermaid Diagram', filter: 'Mermaid' },
+  gltf: { title: 'Export glTF 3D Scene', filter: 'glTF 2.0 JSON' },
+  glb: { title: 'Export GLB 3D Scene', filter: 'GLB Binary 3D' },
+  usda: { title: 'Export USD ASCII Scene', filter: 'USD ASCII' },
+  svg: { title: 'Export SVG Vector', filter: 'SVG Image' },
+};
 
 function createWindow(): void {
   const area = screen.getPrimaryDisplay().workAreaSize;
@@ -74,14 +91,26 @@ function createWindow(): void {
       });
       return result.canceled ? undefined : result.filePaths[0];
     },
+    async openStructured() {
+      if (win.isDestroyed()) return undefined;
+      const result = await dialog.showOpenDialog(win, {
+        title: 'Import structured workbook',
+        properties: ['openFile'],
+        filters: [{ name: 'JSON or YAML workbook', extensions: ['json', 'yaml', 'yml', 'mtsw'] }],
+      });
+      return result.canceled ? undefined : result.filePaths[0];
+    },
     async save(name, extension) {
       if (win.isDestroyed()) return undefined;
-      const html = extension === 'html';
+      const meta = SAVE_DIALOG_LABELS[extension] ?? {
+        title: 'Save file',
+        filter: extension.toUpperCase(),
+      };
       const result = await dialog.showSaveDialog(win, {
-        title: html ? 'Export HTML' : 'Save workbook',
+        title: meta.title,
         defaultPath: name.toLowerCase().endsWith('.' + extension) ? name : name + '.' + extension,
         properties: ['showOverwriteConfirmation'],
-        filters: [{ name: html ? 'HTML' : 'MathTS workbook', extensions: [extension] }],
+        filters: [{ name: meta.filter, extensions: [extension] }],
       });
       return result.canceled ? undefined : result.filePath;
     },
@@ -115,9 +144,16 @@ function createWindow(): void {
     });
   }
   handle('open', host.open.bind(host));
+  handle('importStructured', host.importStructured.bind(host));
   handle('preview', host.preview.bind(host));
+  handle('renderGraph', host.renderGraph.bind(host));
+  handle('renderDiagram', host.renderDiagram.bind(host));
+  handle('configureBackend', host.configureBackend.bind(host));
+  handle('backendDiagnostics', host.backendDiagnostics.bind(host));
   handle('save', host.save.bind(host));
   handle('exportHtml', host.exportHtml.bind(host));
+  handle('exportFormat', host.exportFormat.bind(host));
+  handle('exportScene', host.exportScene.bind(host));
   handle('run', host.run.bind(host));
   handle('cancel', host.cancel.bind(host));
   handle('release', host.release.bind(host));

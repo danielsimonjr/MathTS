@@ -79734,8 +79734,23 @@
   },
   "@danielsimonjr/mathts-workbook": {
     ".": {
+      "BackendDiagnostics": {
+        "kind": "type"
+      },
+      "BibliographyEntry": {
+        "kind": "type"
+      },
       "Cell": {
         "kind": "type"
+      },
+      "CellDisplayMetadata": {
+        "kind": "type"
+      },
+      "CellExecutionContext": {
+        "kind": "type"
+      },
+      "CellHandlerRegistry": {
+        "kind": "function"
       },
       "CellPosition": {
         "kind": "type"
@@ -79745,6 +79760,12 @@
       },
       "CellType": {
         "kind": "type"
+      },
+      "CompiledExpression": {
+        "kind": "type"
+      },
+      "CompiledExpressionCache": {
+        "kind": "function"
       },
       "DependencyGraph": {
         "kind": "type"
@@ -79756,6 +79777,15 @@
         "kind": "type"
       },
       "ExecutionMode": {
+        "kind": "type"
+      },
+      "ExportDescriptor": {
+        "kind": "type"
+      },
+      "ICellHandler": {
+        "kind": "type"
+      },
+      "ImportDescriptor": {
         "kind": "type"
       },
       "MathSvgOptions": {
@@ -79773,6 +79803,9 @@
       "RenderDoc": {
         "kind": "type"
       },
+      "RunReportOptions": {
+        "kind": "type"
+      },
       "RunResult": {
         "kind": "type"
       },
@@ -79783,6 +79816,9 @@
         "kind": "type"
       },
       "SCHEMA_VERSION": {
+        "kind": "object"
+      },
+      "SUPPORTED_CELL_TYPES": {
         "kind": "object"
       },
       "SerializedCellResult": {
@@ -79797,10 +79833,16 @@
       "ToTexOptions": {
         "kind": "type"
       },
+      "V2_SUPPORTED_CELL_TYPES": {
+        "kind": "object"
+      },
       "VERSION": {
         "kind": "string"
       },
       "Workbook": {
+        "kind": "type"
+      },
+      "WorkbookBackendPreference": {
         "kind": "type"
       },
       "WorkbookEvent": {
@@ -79808,6 +79850,9 @@
       },
       "WorkbookExecutor": {
         "kind": "function"
+      },
+      "WorkbookExecutorOptions": {
+        "kind": "type"
       },
       "WorkbookMetadata": {
         "kind": "type"
@@ -79821,11 +79866,32 @@
       "buildDependencyGraph": {
         "kind": "function"
       },
+      "buildRenderDoc": {
+        "kind": "function"
+      },
+      "clearExpressionCache": {
+        "kind": "function"
+      },
+      "codeCellHandler": {
+        "kind": "object"
+      },
+      "compileExpressionCached": {
+        "kind": "function"
+      },
+      "configureBackend": {
+        "kind": "function"
+      },
+      "createDefaultCellRegistry": {
+        "kind": "function"
+      },
       "createDocument": {
         "kind": "function"
       },
       "createExecutor": {
         "kind": "function"
+      },
+      "dataCellHandler": {
+        "kind": "object"
       },
       "detectCellType": {
         "kind": "function"
@@ -79836,6 +79902,12 @@
       "editCell": {
         "kind": "function"
       },
+      "equationCellHandler": {
+        "kind": "object"
+      },
+      "exportCellHandler": {
+        "kind": "object"
+      },
       "extractWorkbook": {
         "kind": "function"
       },
@@ -79845,11 +79917,29 @@
       "getAncestors": {
         "kind": "function"
       },
+      "getBackendDiagnostics": {
+        "kind": "function"
+      },
       "getDependents": {
+        "kind": "function"
+      },
+      "getEnvBackendOverride": {
+        "kind": "function"
+      },
+      "getExpressionCacheSize": {
         "kind": "function"
       },
       "handleRequest": {
         "kind": "function"
+      },
+      "importCellHandler": {
+        "kind": "object"
+      },
+      "isV2Version": {
+        "kind": "function"
+      },
+      "markdownCellHandler": {
+        "kind": "object"
       },
       "mathMLToSVG": {
         "kind": "function"
@@ -79863,6 +79953,12 @@
       "parseWorkbook": {
         "kind": "function"
       },
+      "parseWorkbookBackendPreference": {
+        "kind": "function"
+      },
+      "parseWorkbookDocument": {
+        "kind": "function"
+      },
       "readDocument": {
         "kind": "function"
       },
@@ -79870,6 +79966,9 @@
         "kind": "function"
       },
       "renameCell": {
+        "kind": "function"
+      },
+      "resetBackendState": {
         "kind": "function"
       },
       "runWorkbookWithTimeout": {
@@ -79887,7 +79986,19 @@
       "stripOutputs": {
         "kind": "function"
       },
+      "tensorCellHandler": {
+        "kind": "object"
+      },
+      "testCellHandler": {
+        "kind": "object"
+      },
       "toDOT": {
+        "kind": "function"
+      },
+      "toHTML": {
+        "kind": "function"
+      },
+      "toIpynb": {
         "kind": "function"
       },
       "toMermaid": {
@@ -79898,6 +80009,18 @@
       },
       "topologicalSort": {
         "kind": "function"
+      },
+      "updateWorkbookCst": {
+        "kind": "function"
+      },
+      "validateChartSpecs": {
+        "kind": "function"
+      },
+      "validateWorkbookObject": {
+        "kind": "function"
+      },
+      "visualizationCellHandler": {
+        "kind": "object"
       }
     }
   },
@@ -86230,19 +86353,109 @@
   },
   "@danielsimonjr/mathts-workbench": {
     ".": {
+      "ArtifactType": {
+        "kind": "type"
+      },
+      "BuiltScientificScene": {
+        "kind": "type"
+      },
+      "CameraSpec": {
+        "kind": "type"
+      },
+      "CameraState": {
+        "kind": "type"
+      },
+      "CanonicalFormatSelection": {
+        "kind": "type"
+      },
+      "CellGraphStatus": {
+        "kind": "type"
+      },
+      "Curve3DSceneSpec": {
+        "kind": "type"
+      },
+      "DependencyGraphOptions": {
+        "kind": "type"
+      },
+      "DependencyGraphOutput": {
+        "kind": "type"
+      },
       "DesktopHost": {
         "kind": "function"
+      },
+      "DiagramRenderReply": {
+        "kind": "type"
       },
       "Dialogs": {
         "kind": "type"
       },
+      "EXPORT_FORMATS": {
+        "kind": "object"
+      },
       "Entry": {
+        "kind": "type"
+      },
+      "ExportFormat": {
+        "kind": "type"
+      },
+      "ExportFormatInfo": {
+        "kind": "type"
+      },
+      "ExportWorkbookOptions": {
+        "kind": "type"
+      },
+      "ExportWorkbookResult": {
+        "kind": "type"
+      },
+      "GLTF_GENERATOR": {
+        "kind": "string"
+      },
+      "GraphRankDir": {
+        "kind": "type"
+      },
+      "GraphRenderReply": {
+        "kind": "type"
+      },
+      "InMemoryExportFormat": {
+        "kind": "type"
+      },
+      "InMemoryExportOptions": {
+        "kind": "type"
+      },
+      "InlineEquationOptions": {
         "kind": "type"
       },
       "Insertion": {
         "kind": "type"
       },
+      "MountViewportOptions": {
+        "kind": "type"
+      },
+      "NegotiateBackendOptions": {
+        "kind": "type"
+      },
+      "NegotiatedBackend": {
+        "kind": "type"
+      },
       "OpenFile": {
+        "kind": "type"
+      },
+      "ParametricSceneSpec": {
+        "kind": "type"
+      },
+      "PreviewCacheStats": {
+        "kind": "type"
+      },
+      "PreviewFormat": {
+        "kind": "type"
+      },
+      "PreviewOptions": {
+        "kind": "type"
+      },
+      "RenderBackend": {
+        "kind": "type"
+      },
+      "RenderSvgOptions": {
         "kind": "type"
       },
       "Result": {
@@ -86251,13 +86464,94 @@
       "Run": {
         "kind": "type"
       },
+      "RunReply": {
+        "kind": "type"
+      },
+      "SaveDialogExtension": {
+        "kind": "type"
+      },
       "SaveFile": {
+        "kind": "type"
+      },
+      "Scene3DBaseSpec": {
+        "kind": "type"
+      },
+      "Scene3DSpec": {
+        "kind": "type"
+      },
+      "SceneBounds": {
+        "kind": "type"
+      },
+      "SceneBuildStats": {
+        "kind": "type"
+      },
+      "SceneExportFormat": {
+        "kind": "type"
+      },
+      "SceneExportInput": {
+        "kind": "type"
+      },
+      "SceneMeshKind": {
+        "kind": "type"
+      },
+      "SceneMeshRecord": {
+        "kind": "type"
+      },
+      "SceneViewportHandle": {
+        "kind": "type"
+      },
+      "SciEngDiagramOptions": {
+        "kind": "type"
+      },
+      "SciEngDiagramSpec": {
+        "kind": "type"
+      },
+      "SciEngDiagramType": {
+        "kind": "type"
+      },
+      "SciEngPoolOptions": {
+        "kind": "type"
+      },
+      "SciEngPoolStats": {
+        "kind": "type"
+      },
+      "SciEngRenderOutput": {
+        "kind": "type"
+      },
+      "SciEngRenderPool": {
+        "kind": "function"
+      },
+      "ScientificColormap": {
         "kind": "type"
       },
       "Sheet": {
         "kind": "function"
       },
+      "SpacetimeSceneSpec": {
+        "kind": "type"
+      },
+      "SpacetimeWorldline": {
+        "kind": "type"
+      },
+      "SurfaceSceneSpec": {
+        "kind": "type"
+      },
+      "TargetWorkflow": {
+        "kind": "type"
+      },
+      "TensorGlyphSceneSpec": {
+        "kind": "type"
+      },
       "UnitGroup": {
+        "kind": "type"
+      },
+      "ValidatedPngInfo": {
+        "kind": "type"
+      },
+      "Vec3Tuple": {
+        "kind": "type"
+      },
+      "VectorFieldSceneSpec": {
         "kind": "type"
       },
       "Workbench": {
@@ -86266,19 +86560,94 @@
       "blank": {
         "kind": "function"
       },
+      "buildDependencyGraphDot": {
+        "kind": "function"
+      },
+      "buildScientificScene": {
+        "kind": "function"
+      },
       "catalog": {
         "kind": "object"
       },
+      "clearPreviewCache": {
+        "kind": "function"
+      },
       "conversionValue": {
+        "kind": "function"
+      },
+      "disposePreviewWorker": {
+        "kind": "function"
+      },
+      "disposeSciEngPool": {
+        "kind": "function"
+      },
+      "exportSceneGlb": {
+        "kind": "function"
+      },
+      "exportSceneGltf": {
+        "kind": "function"
+      },
+      "exportSceneSvg": {
+        "kind": "function"
+      },
+      "exportSceneUsda": {
+        "kind": "function"
+      },
+      "exportWorkbookInMemory": {
+        "kind": "function"
+      },
+      "exportWorkbookToFormat": {
+        "kind": "function"
+      },
+      "getDefaultSciEngPool": {
+        "kind": "function"
+      },
+      "importStructuredWorkbook": {
         "kind": "function"
       },
       "insertion": {
         "kind": "function"
       },
+      "isBuiltScientificScene": {
+        "kind": "function"
+      },
+      "isExportFormat": {
+        "kind": "function"
+      },
       "keypadRows": {
         "kind": "object"
       },
+      "mountSceneViewport": {
+        "kind": "function"
+      },
+      "negotiateBackend": {
+        "kind": "function"
+      },
       "preview": {
+        "kind": "function"
+      },
+      "previewCacheStats": {
+        "kind": "function"
+      },
+      "previewEquation": {
+        "kind": "function"
+      },
+      "renderDependencyGraph": {
+        "kind": "function"
+      },
+      "renderInlineEquation": {
+        "kind": "function"
+      },
+      "renderSceneToSvg": {
+        "kind": "function"
+      },
+      "renderSciEngDiagram": {
+        "kind": "function"
+      },
+      "sanitizeSvg": {
+        "kind": "function"
+      },
+      "selectCanonicalFormat": {
         "kind": "function"
       },
       "starter": {
@@ -86291,6 +86660,12 @@
         "kind": "object"
       },
       "validPair": {
+        "kind": "function"
+      },
+      "validatePng": {
+        "kind": "function"
+      },
+      "writeColormapRgba": {
         "kind": "function"
       }
     }

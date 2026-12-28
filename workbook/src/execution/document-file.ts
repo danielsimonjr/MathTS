@@ -54,8 +54,8 @@ function snapshot(path: string, bytes: Buffer): DocumentFile {
   if (!mdz) {
     if (content.includes('\0')) throw new Error('Unexpected binary data in a text workbook');
     const version = parseWorkbook(content).workbook?.version;
-    if (version && version !== '1.0' && version !== '1') {
-      throw new Error('Unsupported workbook version. Expected version 1.0.');
+    if (version && version !== '1.0' && version !== '1' && version !== '2.0' && version !== '2') {
+      throw new Error('Unsupported workbook version. Expected version 1.0 or 2.0.');
     }
   }
   const sha256 = hash(bytes);

@@ -9,23 +9,36 @@ export type {
   Cell,
   CellType,
   ExecutionMode,
+  WorkbookBackendPreference,
+  BackendDiagnostics,
+  BibliographyEntry,
+  CellDisplayMetadata,
   WorkbookMetadata,
   RuntimeConfig,
   ParseResult,
   WorkbookEvent,
   CellResult,
   RunResult,
+  CellExecutionContext,
+  ICellHandler,
   DependencyNode,
   DependencyGraph,
 } from './types.js';
 
-// Parser
+// Parser, validation & CST-preserving updater
 export {
   parseWorkbook,
+  parseWorkbookDocument,
+  validateWorkbookObject,
   serializeWorkbook,
   stripOutputs,
   detectCellType,
+  isV2Version,
+  SUPPORTED_CELL_TYPES,
+  V2_SUPPORTED_CELL_TYPES,
 } from './document/parser.js';
+export { validateChartSpecs } from './document/charts.js';
+export { updateWorkbookCst } from './document/cst-update.js';
 
 // Offline MDZ workbook distribution
 export { packWorkbook, extractWorkbook } from './document/mdz.js';
@@ -43,16 +56,49 @@ export {
   toDOT,
 } from './document/graph.js';
 
-// Executor
+// Executor, pluggable cell registry & backend controls
 export { WorkbookExecutor, createExecutor } from './execution/executor.js';
+export type { WorkbookExecutorOptions, RunReportOptions } from './execution/executor.js';
+export {
+  CellHandlerRegistry,
+  createDefaultCellRegistry,
+  CompiledExpressionCache,
+  compileExpressionCached,
+  clearExpressionCache,
+  getExpressionCacheSize,
+  codeCellHandler,
+  testCellHandler,
+  dataCellHandler,
+  markdownCellHandler,
+  equationCellHandler,
+  visualizationCellHandler,
+  tensorCellHandler,
+  importCellHandler,
+  exportCellHandler,
+} from './execution/cell-registry.js';
+export type {
+  CompiledExpression,
+  ImportDescriptor,
+  ExportDescriptor,
+} from './execution/cell-registry.js';
+export {
+  configureBackend,
+  getBackendDiagnostics,
+  getEnvBackendOverride,
+  parseWorkbookBackendPreference,
+  resetBackendState,
+} from './execution/backend.js';
 
 // Result formatting
 export { formatResult } from './render/formatter.js';
 
-// Document export (TeX; HTML helpers stay CLI-internal)
+// Document export (HTML, TeX, Jupyter, render doc builder)
 export { toTeX } from './render/tex.js';
 export type { ToTexOptions } from './render/tex.js';
+export { toHTML } from './render/html.js';
 export type { RenderDoc, RenderCell } from './render/html.js';
+export { toIpynb } from './render/ipynb.js';
+export { buildRenderDoc } from './cli/render.js';
 
 // Cell mutation (pure, immutable)
 export {

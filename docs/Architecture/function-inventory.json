@@ -2,22 +2,22 @@
   "schemaVersion": 1,
   "note": "One record per (name, sourceFile, canonicalName) on any user surface. signatures holds at most 8 rendered call/constructor signatures (each capped at 240 chars); a constant has none. sourceFile is null when the checker cannot tie a name to a declaration (the kind then comes from runtime typeof). surfaces.packageRoot is true when a public entry point that docs/api/README.md lists exports the name. Classification: function = a callable whose surface name is its own declaration name; alias = a re-export of a differently named declaration; helper = a class, constant or unresolved name.",
   "summary": {
-    "records": 9136,
+    "records": 9165,
     "surfaces": {
       "functionsExport": 7006,
       "expressionScope": 1441,
       "compatAll": 402,
-      "packageRoot": 8381
+      "packageRoot": 8410
     },
     "byClassification": {
-      "function": 7659,
+      "function": 7675,
       "alias": 461,
-      "helper": 1016
+      "helper": 1029
     },
     "byKind": {
-      "function": 7907,
-      "class": 335,
-      "constant": 771,
+      "function": 7923,
+      "class": 337,
+      "constant": 782,
       "type-guard": 123
     },
     "byPackage": {
@@ -46,7 +46,7 @@
       "topology": 35,
       "trigonometry": 66,
       "typed-function": 44,
-      "workbook": 33
+      "workbook": 62
     },
     "byPackageAndCategory": [
       {
@@ -1641,30 +1641,40 @@
       },
       {
         "package": "workbook",
-        "category": "document",
-        "total": 21,
+        "category": "cli",
+        "total": 1,
         "byClassification": {
-          "function": 19,
+          "function": 1,
           "alias": 0,
-          "helper": 2
+          "helper": 0
+        }
+      },
+      {
+        "package": "workbook",
+        "category": "document",
+        "total": 28,
+        "byClassification": {
+          "function": 24,
+          "alias": 0,
+          "helper": 4
         }
       },
       {
         "package": "workbook",
         "category": "execution",
-        "total": 7,
+        "total": 26,
         "byClassification": {
-          "function": 5,
+          "function": 13,
           "alias": 0,
-          "helper": 2
+          "helper": 13
         }
       },
       {
         "package": "workbook",
         "category": "render",
-        "total": 3,
+        "total": 5,
         "byClassification": {
-          "function": 3,
+          "function": 5,
           "alias": 0,
           "helper": 0
         }
@@ -10495,6 +10505,25 @@
       "classification": "function"
     },
     {
+      "name": "CellHandlerRegistry",
+      "package": "workbook",
+      "category": "execution",
+      "sourceFile": "workbook/src/execution/cell-registry.ts",
+      "kind": "class",
+      "canonicalName": "CellHandlerRegistry",
+      "aliasOf": null,
+      "signatures": [
+        "new (): CellHandlerRegistry"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "helper"
+    },
+    {
       "name": "CensoredData",
       "package": "statistics",
       "category": "survival-analysis",
@@ -10954,6 +10983,25 @@
         "packageRoot": true
       },
       "classification": "function"
+    },
+    {
+      "name": "CompiledExpressionCache",
+      "package": "workbook",
+      "category": "execution",
+      "sourceFile": "workbook/src/execution/cell-registry.ts",
+      "kind": "class",
+      "canonicalName": "CompiledExpressionCache",
+      "aliasOf": null,
+      "signatures": [
+        "new (maxEntries?: number)"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "helper"
     },
     {
       "name": "Complex",
@@ -28138,6 +28186,23 @@
       "classification": "helper"
     },
     {
+      "name": "SUPPORTED_CELL_TYPES",
+      "package": "workbook",
+      "category": "document",
+      "sourceFile": "workbook/src/document/parser.ts",
+      "kind": "constant",
+      "canonicalName": "SUPPORTED_CELL_TYPES",
+      "aliasOf": null,
+      "signatures": [],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "helper"
+    },
+    {
       "name": "ScalarBuildError",
       "package": "expression",
       "category": "scalar-tree",
@@ -32301,6 +32366,23 @@
       "classification": "function"
     },
     {
+      "name": "V2_SUPPORTED_CELL_TYPES",
+      "package": "workbook",
+      "category": "document",
+      "sourceFile": "workbook/src/document/parser.ts",
+      "kind": "constant",
+      "canonicalName": "V2_SUPPORTED_CELL_TYPES",
+      "aliasOf": null,
+      "signatures": [],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "helper"
+    },
+    {
       "name": "VERSION",
       "package": "core",
       "category": "(root)",
@@ -33397,7 +33479,7 @@
       "canonicalName": "WorkbookExecutor",
       "aliasOf": null,
       "signatures": [
-        "new (workbook: Workbook)"
+        "new (workbook: Workbook, options?: WorkbookExecutorOptions)"
       ],
       "surfaces": {
         "functionsExport": false,
@@ -46871,6 +46953,25 @@
       "classification": "function"
     },
     {
+      "name": "buildRenderDoc",
+      "package": "workbook",
+      "category": "cli",
+      "sourceFile": "workbook/src/cli/render.ts",
+      "kind": "function",
+      "canonicalName": "buildRenderDoc",
+      "aliasOf": null,
+      "signatures": [
+        "(workbook: Workbook, byId: Map<string, CellResult> | null, staticArchive?: boolean): RenderDoc"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "buildSignature",
       "package": "typed-function",
       "category": "(root)",
@@ -52447,6 +52548,25 @@
       "classification": "function"
     },
     {
+      "name": "clearExpressionCache",
+      "package": "workbook",
+      "category": "execution",
+      "sourceFile": "workbook/src/execution/cell-registry.ts",
+      "kind": "function",
+      "canonicalName": "clearExpressionCache",
+      "aliasOf": null,
+      "signatures": [
+        "(): void"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "clearFeatureCache",
       "package": "matrix",
       "category": "backends",
@@ -52867,6 +52987,23 @@
         "packageRoot": true
       },
       "classification": "function"
+    },
+    {
+      "name": "codeCellHandler",
+      "package": "workbook",
+      "category": "execution",
+      "sourceFile": "workbook/src/execution/cell-registry.ts",
+      "kind": "constant",
+      "canonicalName": "codeCellHandler",
+      "aliasOf": null,
+      "signatures": [],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "helper"
     },
     {
       "name": "coefCI",
@@ -54026,6 +54163,25 @@
       "signatures": [
         "(expr: string, options?: EvaluateOptions): CallableCompiledExpression",
         "(parseFn: (expr: string) => MathNode, mathScopeIn: Record<string, unknown>, expr: string, options?: EvaluateOptions): CompiledExpression"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "compileExpressionCached",
+      "package": "workbook",
+      "category": "execution",
+      "sourceFile": "workbook/src/execution/cell-registry.ts",
+      "kind": "function",
+      "canonicalName": "compileExpressionCached",
+      "aliasOf": null,
+      "signatures": [
+        "(source: string): CompiledExpression"
       ],
       "surfaces": {
         "functionsExport": false,
@@ -56681,6 +56837,25 @@
       ],
       "surfaces": {
         "functionsExport": true,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "configureBackend",
+      "package": "workbook",
+      "category": "execution",
+      "sourceFile": "workbook/src/execution/backend.ts",
+      "kind": "function",
+      "canonicalName": "configureBackend",
+      "aliasOf": null,
+      "signatures": [
+        "(preference?: BackendPreference): Promise<BackendDiagnostics>"
+      ],
+      "surfaces": {
+        "functionsExport": false,
         "expressionScope": false,
         "compatAll": false,
         "packageRoot": true
@@ -60446,7 +60621,7 @@
       "canonicalName": "createExecutor",
       "aliasOf": null,
       "signatures": [
-        "(workbook: Workbook): WorkbookExecutor"
+        "(workbook: Workbook, options?: WorkbookExecutorOptions): WorkbookExecutor"
       ],
       "surfaces": {
         "functionsExport": false,
@@ -64048,6 +64223,23 @@
         "packageRoot": true
       },
       "classification": "function"
+    },
+    {
+      "name": "dataCellHandler",
+      "package": "workbook",
+      "category": "execution",
+      "sourceFile": "workbook/src/execution/cell-registry.ts",
+      "kind": "constant",
+      "canonicalName": "dataCellHandler",
+      "aliasOf": null,
+      "signatures": [],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "helper"
     },
     {
       "name": "dataDist",
@@ -72911,6 +73103,23 @@
       "classification": "function"
     },
     {
+      "name": "equationCellHandler",
+      "package": "workbook",
+      "category": "execution",
+      "sourceFile": "workbook/src/execution/cell-registry.ts",
+      "kind": "constant",
+      "canonicalName": "equationCellHandler",
+      "aliasOf": null,
+      "signatures": [],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "helper"
+    },
+    {
       "name": "equationsToMatrix",
       "package": "cas",
       "category": "domain",
@@ -75316,6 +75525,23 @@
         "packageRoot": true
       },
       "classification": "function"
+    },
+    {
+      "name": "exportCellHandler",
+      "package": "workbook",
+      "category": "execution",
+      "sourceFile": "workbook/src/execution/cell-registry.ts",
+      "kind": "constant",
+      "canonicalName": "exportCellHandler",
+      "aliasOf": null,
+      "signatures": [],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "helper"
     },
     {
       "name": "exprHead",
@@ -86869,6 +87095,25 @@
       "classification": "function"
     },
     {
+      "name": "getBackendDiagnostics",
+      "package": "workbook",
+      "category": "execution",
+      "sourceFile": "workbook/src/execution/backend.ts",
+      "kind": "function",
+      "canonicalName": "getBackendDiagnostics",
+      "aliasOf": null,
+      "signatures": [
+        "(): BackendDiagnostics"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "getCachedFeatures",
       "package": "matrix",
       "category": "backends",
@@ -86945,6 +87190,25 @@
       "classification": "function"
     },
     {
+      "name": "getEnvBackendOverride",
+      "package": "workbook",
+      "category": "execution",
+      "sourceFile": "workbook/src/execution/backend.ts",
+      "kind": "function",
+      "canonicalName": "getEnvBackendOverride",
+      "aliasOf": null,
+      "signatures": [
+        "(): BackendPreference | undefined"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "getExchangeRates",
       "package": "core",
       "category": "types",
@@ -86958,6 +87222,25 @@
       "surfaces": {
         "functionsExport": true,
         "expressionScope": true,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "getExpressionCacheSize",
+      "package": "workbook",
+      "category": "execution",
+      "sourceFile": "workbook/src/execution/cell-registry.ts",
+      "kind": "function",
+      "canonicalName": "getExpressionCacheSize",
+      "aliasOf": null,
+      "signatures": [
+        "(): number"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
         "compatAll": false,
         "packageRoot": true
       },
@@ -98117,6 +98400,23 @@
       "classification": "function"
     },
     {
+      "name": "importCellHandler",
+      "package": "workbook",
+      "category": "execution",
+      "sourceFile": "workbook/src/execution/cell-registry.ts",
+      "kind": "constant",
+      "canonicalName": "importCellHandler",
+      "aliasOf": null,
+      "signatures": [],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "helper"
+    },
+    {
       "name": "importFactory",
       "package": "core",
       "category": "factory-substrate",
@@ -106113,6 +106413,25 @@
       ],
       "surfaces": {
         "functionsExport": true,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "isV2Version",
+      "package": "workbook",
+      "category": "document",
+      "sourceFile": "workbook/src/document/parser.ts",
+      "kind": "function",
+      "canonicalName": "isV2Version",
+      "aliasOf": null,
+      "signatures": [
+        "(version: string | number | undefined): boolean"
+      ],
+      "surfaces": {
+        "functionsExport": false,
         "expressionScope": false,
         "compatAll": false,
         "packageRoot": true
@@ -119805,6 +120124,23 @@
         "packageRoot": true
       },
       "classification": "function"
+    },
+    {
+      "name": "markdownCellHandler",
+      "package": "workbook",
+      "category": "execution",
+      "sourceFile": "workbook/src/execution/cell-registry.ts",
+      "kind": "constant",
+      "canonicalName": "markdownCellHandler",
+      "aliasOf": null,
+      "signatures": [],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "helper"
     },
     {
       "name": "mask",
@@ -137935,6 +138271,25 @@
       "classification": "function"
     },
     {
+      "name": "parseBackendPreference",
+      "package": "workbook",
+      "category": "execution",
+      "sourceFile": "workbook/src/execution/backend.ts",
+      "kind": "function",
+      "canonicalName": "parseBackendPreference",
+      "aliasOf": null,
+      "signatures": [
+        "(raw: unknown): BackendPreference | undefined"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "parseClockTime",
       "package": "functions",
       "category": "support",
@@ -138075,6 +138430,25 @@
       "aliasOf": null,
       "signatures": [
         "(content: string): ParseResult"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "parseWorkbookDocument",
+      "package": "workbook",
+      "category": "document",
+      "sourceFile": "workbook/src/document/parser.ts",
+      "kind": "function",
+      "canonicalName": "parseWorkbookDocument",
+      "aliasOf": null,
+      "signatures": [
+        "(doc: unknown): ParseResult"
       ],
       "surfaces": {
         "functionsExport": false,
@@ -152155,6 +152529,25 @@
       "surfaces": {
         "functionsExport": true,
         "expressionScope": true,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "resetBackendState",
+      "package": "workbook",
+      "category": "execution",
+      "sourceFile": "workbook/src/execution/backend.ts",
+      "kind": "function",
+      "canonicalName": "resetBackendState",
+      "aliasOf": null,
+      "signatures": [
+        "(): void"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
         "compatAll": false,
         "packageRoot": true
       },
@@ -171564,6 +171957,23 @@
       "classification": "function"
     },
     {
+      "name": "tensorCellHandler",
+      "package": "workbook",
+      "category": "execution",
+      "sourceFile": "workbook/src/execution/cell-registry.ts",
+      "kind": "constant",
+      "canonicalName": "tensorCellHandler",
+      "aliasOf": null,
+      "signatures": [],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "helper"
+    },
+    {
       "name": "tensorCholesky",
       "package": "tensor",
       "category": "operations",
@@ -172153,6 +172563,23 @@
         "packageRoot": true
       },
       "classification": "function"
+    },
+    {
+      "name": "testCellHandler",
+      "package": "workbook",
+      "category": "execution",
+      "sourceFile": "workbook/src/execution/cell-registry.ts",
+      "kind": "constant",
+      "canonicalName": "testCellHandler",
+      "aliasOf": null,
+      "signatures": [],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "helper"
     },
     {
       "name": "testDeviance",
@@ -173153,6 +173580,25 @@
       "classification": "function"
     },
     {
+      "name": "toHTML",
+      "package": "workbook",
+      "category": "render",
+      "sourceFile": "workbook/src/render/html.ts",
+      "kind": "function",
+      "canonicalName": "toHTML",
+      "aliasOf": null,
+      "signatures": [
+        "(doc: RenderDoc, options?: ToHtmlOptions): string"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "toInt32Data",
       "package": "parallel",
       "category": "workerpool",
@@ -173162,6 +173608,25 @@
       "aliasOf": null,
       "signatures": [
         "(op: string, x: unknown): Int32Array"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "toIpynb",
+      "package": "workbook",
+      "category": "render",
+      "sourceFile": "workbook/src/render/ipynb.ts",
+      "kind": "function",
+      "canonicalName": "toIpynb",
+      "aliasOf": null,
+      "signatures": [
+        "(doc: RenderDoc): string"
       ],
       "surfaces": {
         "functionsExport": false,
@@ -177964,6 +178429,25 @@
       "classification": "function"
     },
     {
+      "name": "updateWorkbookCst",
+      "package": "workbook",
+      "category": "document",
+      "sourceFile": "workbook/src/document/cst-update.ts",
+      "kind": "function",
+      "canonicalName": "updateWorkbookCst",
+      "aliasOf": null,
+      "signatures": [
+        "(originalYaml: string, next: Workbook): string"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "upfirdn",
       "package": "signal",
       "category": "signal",
@@ -178185,6 +178669,25 @@
       "classification": "function"
     },
     {
+      "name": "validateChartSpecs",
+      "package": "workbook",
+      "category": "document",
+      "sourceFile": "workbook/src/document/charts.ts",
+      "kind": "function",
+      "canonicalName": "validateChartSpecs",
+      "aliasOf": null,
+      "signatures": [
+        "(workbook: Workbook, parseChart?: typeof parseYamlSafe): string[]"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "validateClosureSource",
       "package": "functions",
       "category": "typed",
@@ -178198,6 +178701,25 @@
       "surfaces": {
         "functionsExport": true,
         "expressionScope": true,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "validateWorkbookObject",
+      "package": "workbook",
+      "category": "document",
+      "sourceFile": "workbook/src/document/parser.ts",
+      "kind": "function",
+      "canonicalName": "validateWorkbookObject",
+      "aliasOf": null,
+      "signatures": [
+        "(input: unknown): ParseResult"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
         "compatAll": false,
         "packageRoot": true
       },
@@ -180009,6 +180531,23 @@
         "packageRoot": true
       },
       "classification": "function"
+    },
+    {
+      "name": "visualizationCellHandler",
+      "package": "workbook",
+      "category": "execution",
+      "sourceFile": "workbook/src/execution/cell-registry.ts",
+      "kind": "constant",
+      "canonicalName": "visualizationCellHandler",
+      "aliasOf": null,
+      "signatures": [],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "helper"
     },
     {
       "name": "viteDepsWorkerFallback",

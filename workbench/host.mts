@@ -1,27 +1,73 @@
-import { execFile } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
-import { lstatSync, mkdtempSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { basename, extname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { promisify } from 'node:util';
+import { lstatSync, readFileSync, writeFileSync } from 'node:fs';
+import { basename, extname, resolve } from 'node:path';
 import { Worker } from 'node:worker_threads';
 import { Unit } from '@danielsimonjr/mathts-core';
 import {
-  serializeWorkbook,
+  configureBackend,
+  getBackendDiagnostics,
+  type BackendDiagnostics,
+  type WorkbookBackendPreference,
+  type Cell,
   type DocumentFile,
   type Workbook,
 } from '@danielsimonjr/mathts-workbook';
-import { DocumentWorker, type Snapshot, sizeLimit, validated } from './documents.mjs';
+import { DocumentWorker, type Snapshot, sizeLimit, validatedWorkbook } from './documents.mjs';
 import { validPair } from './catalog.mjs';
-import type { OpenFile, Run, SaveFile, Workbench } from './contract.mjs';
+import type {
+  DiagramRenderReply,
+  GraphRenderReply,
+  OpenFile,
+  Run,
+  RunReply,
+  SaveFile,
+  SceneExportFormat,
+  Workbench,
+} from './contract.mjs';
+import {
+  disposeSciEngPool,
+  renderDependencyGraph,
+  renderSciEngDiagram,
+  type CellGraphStatus,
+  type SciEngDiagramSpec,
+} from './diagram.mjs';
+import {
+  EXPORT_FORMATS,
+  exportWorkbookToFormat,
+  importStructuredWorkbook,
+  isExportFormat,
+  type ExportFormat,
+} from './export-io.mjs';
+import { disposePreviewWorker, preview } from './preview.mjs';
+import type { Scene3DSpec } from './scene3d.mjs';
+import {
+  exportSceneGlb,
+  exportSceneGltf,
+  exportSceneSvg,
+  exportSceneUsda,
+} from './scene-export.mjs';
 import type { WorkerReply } from './worker.mjs';
-import { preview } from './preview.mjs';
+
+export type SaveDialogExtension =
+  | DocumentFile['format']
+  | 'html'
+  | 'tex'
+  | 'pdf'
+  | 'ipynb'
+  | 'json'
+  | 'lean'
+  | 'dot'
+  | 'mmd'
+  | 'gltf'
+  | 'glb'
+  | 'usda'
+  | 'svg';
 
 /** Native file dialog callbacks supplied by the Electron window or test harness. */
 export interface Dialogs {
   open(): Promise<string | undefined>;
-  save(name: string, extension: DocumentFile['format'] | 'html'): Promise<string | undefined>;
+  openStructured?(): Promise<string | undefined>;
+  save(name: string, extension: SaveDialogExtension): Promise<string | undefined>;
   confirmNormalize?(name: string): Promise<boolean>;
   confirmRun?(name: string): boolean;
 }
@@ -68,6 +114,7 @@ export class DesktopHost implements Workbench {
   private idle?: Worker;
   private exporting?: AbortController;
   private previewing?: AbortController;
+  private preferredBackend?: WorkbookBackendPreference;
   private dirtyCount = 0;
   private disposed = false;
 
@@ -96,6 +143,49 @@ export class DesktopHost implements Workbench {
     }
   }
 
+  async renderGraph(
+    cells: Cell[],
+    statuses?: Record<string, CellGraphStatus>,
+    format: 'svg' | 'png' = 'svg'
+  ): Promise<GraphRenderReply> {
+    if (this.disposed) throw new Error('Workbench window is closing.');
+    if (!Array.isArray(cells)) throw new Error('Invalid workbook cells.');
+    const result = await renderDependencyGraph(cells, { statusById: statuses, format });
+    return {
+      dot: result.dot,
+      data: result.data,
+      mime: result.mime,
+      nodeCount: result.nodeCount,
+      edgeCount: result.edgeCount,
+      cached: result.cached,
+    };
+  }
+
+  async renderDiagram(
+    spec: SciEngDiagramSpec,
+    format: 'svg' | 'png' = 'svg'
+  ): Promise<DiagramRenderReply> {
+    if (this.disposed) throw new Error('Workbench window is closing.');
+    if (!spec || typeof spec !== 'object') throw new Error('Invalid diagram specification.');
+    const result = await renderSciEngDiagram({ ...spec, format });
+    return {
+      data: result.data,
+      mime: result.mime,
+      cached: result.cached,
+    };
+  }
+
+  async configureBackend(preference: WorkbookBackendPreference): Promise<BackendDiagnostics> {
+    if (this.disposed) throw new Error('Workbench window is closing.');
+    this.preferredBackend = preference;
+    return configureBackend(preference);
+  }
+
+  async backendDiagnostics(): Promise<BackendDiagnostics> {
+    if (this.disposed) throw new Error('Workbench window is closing.');
+    return getBackendDiagnostics();
+  }
+
   async open(): Promise<OpenFile | null> {
     if (this.disposed) return null;
     const rawPath = await this.dialogs.open();
@@ -108,6 +198,20 @@ export class DesktopHost implements Workbench {
     const token = randomUUID();
     this.documents.set(token, file);
     return { name: basename(path), token, workbook };
+  }
+
+  async importStructured(): Promise<OpenFile | null> {
+    if (this.disposed) return null;
+    const rawPath = await (this.dialogs.openStructured
+      ? this.dialogs.openStructured()
+      : this.dialogs.open());
+    if (!rawPath || this.disposed) return null;
+    const path = resolve(rawPath);
+    checkPath(path, '.json', '.yaml', '.yml', '.mtsw');
+    const source = readFileSync(path, 'utf8');
+    const workbook = importStructuredWorkbook(source);
+    const stem = basename(path, extname(path));
+    return { name: stem + '.mtsw', token: '', workbook };
   }
 
   async save(file: SaveFile) {
@@ -171,46 +275,82 @@ export class DesktopHost implements Workbench {
   }
 
   async exportHtml(workbook: Workbook, token?: string): Promise<boolean> {
+    return this.exportFormat(workbook, 'html', token);
+  }
+
+  async exportFormat(workbook: Workbook, format: ExportFormat, token?: string): Promise<boolean> {
     if (this.disposed) return false;
     if (this.exporting) throw new Error('An export is already running.');
+    if (typeof format !== 'string' || !isExportFormat(format)) {
+      throw new Error('Unsupported export format.');
+    }
     const file = token !== undefined ? this.documents.get(token) : undefined;
     if (token !== undefined && !file) throw new Error('This document is no longer open.');
     const controller = new AbortController();
     this.exporting = controller;
-    let dir: string | undefined;
     try {
-      const prepared = await this.files.request({ kind: 'prepare', workbook });
-      if (!prepared || this.disposed) return false;
-      const { snapshot } = prepared;
+      const snapshot = validatedWorkbook(workbook);
+      if (this.disposed) return false;
       const title =
         typeof snapshot.metadata.title === 'string' ? snapshot.metadata.title : undefined;
-      const rawPath = await this.dialogs.save(suggestedName(title) + '.html', 'html');
+      const ext = EXPORT_FORMATS[format].extension as SaveDialogExtension;
+      const rawPath = await this.dialogs.save(suggestedName(title) + '.' + ext, ext);
       if (!rawPath || this.disposed) return false;
       const path = resolve(rawPath);
-      checkPath(path, '.html');
-      dir = mkdtempSync(join(tmpdir(), 'mathts-export-'));
-      // Retain the input format so static archive exports keep their trust warning
-      // and never treat a stored boolean as evidence that a test passed.
-      const source = join(dir, 'snapshot.' + (file?.format ?? 'mtsw'));
-      await this.files.request({ kind: 'write', path: source, snapshot, createOnly: true });
-      if (this.disposed) return false;
-      const manifest = import.meta.resolve('@danielsimonjr/mathts-workbook/package.json');
-      const cli = fileURLToPath(new URL('dist/cli.js', manifest));
-      await promisify(execFile)(
-        process.execPath,
-        [cli, 'export', source, '--format', 'html', '--no-run', '-o', path],
-        {
-          env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' },
-          signal: controller.signal,
-          timeout: this.timeoutMs,
-          killSignal: 'SIGKILL',
-          windowsHide: true,
-        }
-      );
+      checkPath(path, '.' + ext);
+      await exportWorkbookToFormat({
+        workbook: snapshot,
+        format,
+        outputPath: path,
+        sourceFormat: file?.format ?? 'mtsw',
+        runBeforeExport: false,
+        timeoutMs: this.timeoutMs,
+        signal: controller.signal,
+        writeSnapshot: async (snapPath, snapWb) => {
+          await this.files.request({
+            kind: 'write',
+            path: snapPath,
+            snapshot: snapWb,
+            createOnly: true,
+          });
+        },
+      });
       return true;
     } finally {
       this.exporting = undefined;
-      if (dir) rmSync(dir, { recursive: true, force: true });
+    }
+  }
+
+  async exportScene(
+    spec: Scene3DSpec,
+    format: SceneExportFormat,
+    title?: string
+  ): Promise<boolean> {
+    if (this.disposed) return false;
+    if (this.exporting) throw new Error('An export is already running.');
+    if (!['gltf', 'glb', 'usda', 'svg'].includes(format)) {
+      throw new Error('Unsupported 3D scene export format.');
+    }
+    const controller = new AbortController();
+    this.exporting = controller;
+    try {
+      const rawPath = await this.dialogs.save(suggestedName(title, 'Scene') + '.' + format, format);
+      if (!rawPath || this.disposed) return false;
+      const path = resolve(rawPath);
+      checkPath(path, '.' + format);
+      if (format === 'glb') {
+        const bytes = exportSceneGlb(spec);
+        writeFileSync(path, bytes);
+      } else if (format === 'gltf') {
+        writeFileSync(path, exportSceneGltf(spec), 'utf8');
+      } else if (format === 'usda') {
+        writeFileSync(path, exportSceneUsda(spec), 'utf8');
+      } else {
+        writeFileSync(path, exportSceneSvg(spec), 'utf8');
+      }
+      return true;
+    } finally {
+      this.exporting = undefined;
     }
   }
 
@@ -227,15 +367,16 @@ export class DesktopHost implements Workbench {
     return worker;
   }
 
-  async run(request: Run): ReturnType<Workbench['run']> {
+  async run(request: Run): Promise<RunReply> {
     if (this.disposed) throw new Error('Workbench window is closing.');
     if (!request || typeof request !== 'object') throw new Error('Invalid run request.');
-    const { id, token, workbook, only } = request;
+    const { id, token, workbook, only, backend, parallel, incremental, sessionKey, cachedOutputs } =
+      request;
     if (typeof id !== 'string' || !id || id.length > 128 || this.runs.has(id)) {
       throw new Error('Invalid or duplicate run ID.');
     }
     if (this.runs.size >= 2) throw new Error('Wait for a running calculation to finish.');
-    const snapshot = validated(serializeWorkbook(workbook));
+    const snapshot = validatedWorkbook(workbook);
     if (only !== undefined && !snapshot.cells.some((c) => c.id === only)) {
       throw new Error('No such cell in this workbook.');
     }
@@ -248,6 +389,7 @@ export class DesktopHost implements Workbench {
     }
     const worker = this.idle ?? this.spawn();
     this.idle = undefined;
+    const effectiveBackend = backend ?? this.preferredBackend;
     return new Promise((resolveRun, rejectRun) => {
       const finish = (reply: WorkerReply) => {
         if (!this.runs.delete(id)) return;
@@ -267,7 +409,16 @@ export class DesktopHost implements Workbench {
       worker.once('message', finish);
       worker.once('error', stopped);
       worker.once('exit', stopped);
-      worker.postMessage({ id, workbook: snapshot, only });
+      worker.postMessage({
+        id,
+        workbook: snapshot,
+        only,
+        backend: effectiveBackend,
+        parallel,
+        incremental,
+        sessionKey,
+        cachedOutputs,
+      });
     });
   }
 
@@ -294,6 +445,8 @@ export class DesktopHost implements Workbench {
     }
     this.exporting?.abort();
     this.previewing?.abort();
+    void disposePreviewWorker();
+    void disposeSciEngPool();
     this.files.close();
     this.documents.clear();
   }

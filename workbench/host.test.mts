@@ -35,7 +35,7 @@ function setup(t: TestContext, timeout?: number) {
     async open() {
       return this.path;
     },
-    async save(_name: string, _extension: 'mtsw' | 'mdz' | 'html') {
+    async save(_name: string, _extension: string) {
       return this.path;
     },
   };
@@ -207,7 +207,7 @@ test('validation runs on both files and snapshots before writing or running them
   await assert.rejects(host.open());
   writeFileSync(dialog.path, 'project: {calibration: [1, 2, 3]}');
   await assert.rejects(host.open(), /no cells/);
-  writeFileSync(dialog.path, 'version: "2.0"\ncells: []');
+  writeFileSync(dialog.path, 'version: "3.0"\ncells: []');
   await assert.rejects(host.open(), /Unsupported workbook version/);
   writeFileSync(dialog.path, 'invalid');
   const workbook = series();
@@ -430,4 +430,96 @@ test('dispose blocks post-dispose writes, cancels pending saves, and rejects mal
   assert.equal(await host.exportHtml(series()), false);
   await assert.rejects(host.run({ id: 'after', workbook: series() }), /closing/i);
   await assert.rejects(host.preview('1 + 1'), /closing/i);
+});
+
+test('v3.0 host supports v2.0 workbooks, multi-format export, structured import, graph rendering, 3D scene export, and backends', async (t) => {
+  const { host, dir, dialog } = setup(t);
+
+  // 1. Open and execute a v2.0 workbook with a tensor cell
+  const v2Path = join(dir, 'v2.mtsw');
+  writeFileSync(
+    v2Path,
+    [
+      'version: "2.0"',
+      'metadata:',
+      '  title: "Tensor Demo"',
+      'cells:',
+      '  - id: A',
+      '    data: "[[1, 2], [3, 4]]"',
+      '  - id: tr',
+      '    tensor: "t := A_{ii}"',
+      '    depends_on: [A]',
+      '',
+    ].join('\n')
+  );
+  dialog.path = v2Path;
+  const openedV2 = await host.open();
+  assert.ok(openedV2);
+  assert.equal(openedV2.workbook.version, '2.0');
+  const v2Run = await host.run({
+    id: 'v2-run',
+    workbook: openedV2.workbook,
+    incremental: true,
+    sessionKey: 'v2-session',
+  });
+  assert.equal(v2Run.ok, true);
+  assert.equal(v2Run.cells.find((c) => c.id === 'tr')?.value, 5);
+
+  // 2. Multi-format exports (tex, dot, ipynb, json)
+  dialog.path = join(dir, 'out.tex');
+  assert.equal(await host.exportFormat(series(), 'tex'), true);
+  assert.match(readFileSync(dialog.path, 'utf8'), /\\documentclass/);
+
+  dialog.path = join(dir, 'out.dot');
+  assert.equal(await host.exportFormat(series(), 'dot'), true);
+  assert.match(readFileSync(dialog.path, 'utf8'), /digraph deps/);
+
+  dialog.path = join(dir, 'out.ipynb');
+  assert.equal(await host.exportFormat(series(), 'ipynb'), true);
+  assert.equal(JSON.parse(readFileSync(dialog.path, 'utf8')).nbformat, 4);
+
+  // 3. Structured JSON import
+  const jsonPath = join(dir, 'structured.json');
+  writeFileSync(
+    jsonPath,
+    JSON.stringify({
+      version: '1.0',
+      metadata: { title: 'Imported' },
+      cells: [{ id: 'x', type: 'code', content: '6 * 7' }],
+    })
+  );
+  dialog.path = jsonPath;
+  const imported = await host.importStructured();
+  assert.ok(imported);
+  assert.equal(imported.workbook.metadata.title, 'Imported');
+  assert.equal(imported.workbook.cells[0]?.id, 'x');
+
+  // 4. Live dependency graph rendering via SciEngJS
+  const graph = await host.renderGraph(series().cells);
+  assert.equal(graph.mime, 'image/svg+xml');
+  assert.equal(graph.nodeCount, 3);
+  assert.match(graph.data, /<svg/);
+
+  // 5. 3D scene export (.gltf, .glb, .usda, .svg)
+  const spec = {
+    kind: 'surface' as const,
+    x: [-1, 0, 1],
+    y: [-1, 0, 1],
+    z: [
+      [0, 1, 0],
+      [1, 2, 1],
+      [0, 1, 0],
+    ],
+  };
+  for (const fmt of ['gltf', 'glb', 'usda', 'svg'] as const) {
+    dialog.path = join(dir, `surface.${fmt}`);
+    assert.equal(await host.exportScene(spec, fmt, 'Surface'), true);
+    assert.ok(readFileSync(dialog.path).length > 32);
+  }
+
+  // 6. Backend controls and diagnostics
+  const diag = await host.configureBackend('js');
+  assert.equal(diag.active, 'js');
+  assert.equal(diag.precision, 'f64');
+  assert.equal((await host.backendDiagnostics()).active, 'js');
 });

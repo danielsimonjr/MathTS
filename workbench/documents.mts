@@ -3,11 +3,24 @@ import {
   buildDependencyGraph,
   detectCycles,
   parseWorkbook,
+  validateWorkbookObject,
   type DocumentFile,
   type Workbook,
 } from '@danielsimonjr/mathts-workbook';
 
 export const sizeLimit = 4 * 1024 * 1024;
+
+// YAML decodes unquoted 1.0 / 2.0 as the numbers 1 / 2.
+const SUPPORTED_VERSIONS = new Set(['1.0', '1', '2.0', '2']);
+
+function assertVersionAndAcyclic(workbook: Workbook): Workbook {
+  if (!SUPPORTED_VERSIONS.has(workbook.version)) {
+    throw new Error('Unsupported workbook version. Workbench reads versions 1.0 and 2.0.');
+  }
+  const [cycle] = detectCycles(buildDependencyGraph(workbook.cells));
+  if (cycle) throw new Error('Dependency cycle: ' + cycle.join(' → '));
+  return workbook;
+}
 
 // Both disk input and renderer snapshots go through the same hardened parser.
 export function validated(source: string): Workbook {
@@ -16,13 +29,20 @@ export function validated(source: string): Workbook {
   if (!workbook) throw new Error(errors?.join('\n') || 'Invalid workbook.');
   // The parser also accepts arbitrary mappings without a cells key. Allow an explicit empty list.
   if (warnings?.length) throw new Error(warnings.join('\n'));
-  // YAML decodes an unquoted 1.0 as the number 1.
-  if (workbook.version !== '1.0' && workbook.version !== '1') {
-    throw new Error('Unsupported workbook version. Workbench reads version 1.0.');
-  }
-  const [cycle] = detectCycles(buildDependencyGraph(workbook.cells));
-  if (cycle) throw new Error('Dependency cycle: ' + cycle.join(' → '));
-  return workbook;
+  return assertVersionAndAcyclic(workbook);
+}
+
+/**
+ * Fast direct structural validation for an in-memory `Workbook` object without
+ * serializing to YAML and re-parsing. Eliminates the YAML round-trip tax on
+ * `DesktopHost.run()` while enforcing the exact same version, identifier,
+ * cell-type, dependency-reference, prototype-pollution, and cycle checks.
+ */
+export function validatedWorkbook(input: Workbook): Workbook {
+  const { workbook, errors, warnings } = validateWorkbookObject(input);
+  if (!workbook) throw new Error(errors?.join('\n') || 'Invalid workbook.');
+  if (warnings?.length) throw new Error(warnings.join('\n'));
+  return assertVersionAndAcyclic(workbook);
 }
 
 // Node clones Buffers into Uint8Arrays when sending them between threads. Keep
