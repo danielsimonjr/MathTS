@@ -23,8 +23,8 @@ import {
   SVG_NAMESPACE,
   SvgRenderer,
   isSvgSupported,
+  isSvgSurface,
   projectScene,
-  type SvgSurface,
 } from '@danielsimonjr/fourjs/render-svg';
 import {
   WebglRenderer,
@@ -2066,7 +2066,10 @@ export async function mountSceneViewport(
       svgEl.style.display = 'block';
       svgEl.style.width = '100%';
       svgEl.style.height = '100%';
-      const svgRenderer = new SvgRenderer(svgEl as unknown as SvgSurface);
+      if (!isSvgSurface(svgEl)) {
+        throw new Error('SVG surface is unavailable in this environment.');
+      }
+      const svgRenderer = new SvgRenderer(svgEl);
       await svgRenderer.initialize({ canvas: svgEl });
       svgRenderer.resize(width, height, 1);
       renderer = svgRenderer;

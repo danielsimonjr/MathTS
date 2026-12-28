@@ -25,6 +25,7 @@ export type { BackendDiagnostics, WorkbookBackendPreference };
 
 const VALID_BACKENDS: readonly WorkbookBackendPreference[] = ['js', 'wasm', 'webgpu'];
 
+/** Parse a raw string into a valid {@link WorkbookBackendPreference}, or `undefined`. */
 export function parseWorkbookBackendPreference(
   raw: unknown
 ): WorkbookBackendPreference | undefined {
@@ -43,6 +44,7 @@ function readRawEnvBackend(): string | undefined {
   return value.trim();
 }
 
+/** Return the validated `MATHTS_BACKEND` environment override, if set. */
 export function getEnvBackendOverride(): WorkbookBackendPreference | undefined {
   return parseWorkbookBackendPreference(readRawEnvBackend());
 }

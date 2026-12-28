@@ -163,7 +163,18 @@ function validateMetadata(raw: unknown, errors: string[]): WorkbookMetadata {
         if (item.csl !== undefined && !isPlainObject(item.csl)) {
           errors.push(`Metadata bibliography[${i}]: "csl" must be a mapping`);
         }
-        entries.push(item as unknown as BibliographyEntry);
+        const entry: BibliographyEntry = {
+          id: typeof item.id === 'string' ? item.id : '',
+          type: typeof item.type === 'string' ? item.type : '',
+        };
+        if (typeof item.title === 'string') entry.title = item.title;
+        if (typeof item.author === 'string') entry.author = item.author;
+        if (typeof item.year === 'number' || typeof item.year === 'string') entry.year = item.year;
+        if (typeof item.bibtex === 'string') entry.bibtex = item.bibtex;
+        if (isPlainObject(item.csl)) entry.csl = item.csl;
+        if (typeof item.doi === 'string') entry.doi = item.doi;
+        if (typeof item.url === 'string') entry.url = item.url;
+        entries.push(entry);
       }
       metadata.bibliography = entries;
     }

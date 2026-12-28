@@ -187,8 +187,8 @@ export function mountVisualizationPane(
         if (entry) {
           element.setAttribute('data-export-format', entry.format);
           element.setAttribute('title', entry.title);
-          if ('textContent' in element) {
-            (element as unknown as HTMLElement).textContent = entry.label;
+          if (element instanceof HTMLElement) {
+            element.textContent = entry.label;
           }
         }
       }
@@ -575,8 +575,8 @@ export function mountBackendControls(
     decorate(widget, element) {
       if (widget === timingToggle) {
         element.setAttribute('data-control', 'timing-overlay');
-        if ('textContent' in element) {
-          (element as unknown as HTMLElement).textContent = 'Cell timing';
+        if (element instanceof HTMLElement) {
+          element.textContent = 'Cell timing';
         }
       } else if (widget === diagnosticsLabel) {
         element.setAttribute('data-control', 'backend-diagnostics');

@@ -98,8 +98,18 @@ function unwrapTensorInput(raw: unknown): unknown {
   if (raw === null || raw === undefined) return raw;
   if (typeof raw === 'number') return raw;
   if (Array.isArray(raw)) return raw;
-  if (ArrayBuffer.isView(raw) && !(raw instanceof DataView)) {
-    return Array.from(raw as unknown as ArrayLike<number>);
+  if (
+    raw instanceof Float64Array ||
+    raw instanceof Float32Array ||
+    raw instanceof Int32Array ||
+    raw instanceof Uint32Array ||
+    raw instanceof Int16Array ||
+    raw instanceof Uint16Array ||
+    raw instanceof Int8Array ||
+    raw instanceof Uint8Array ||
+    raw instanceof Uint8ClampedArray
+  ) {
+    return Array.from(raw);
   }
   if (typeof raw === 'object') {
     const obj = raw as Record<string, unknown>;
@@ -784,22 +794,28 @@ function assertSafeLocalRelativePath(pathStr: string, label: string): void {
 /*  Built-in Handlers                                                         */
 /* -------------------------------------------------------------------------- */
 
+/** Built-in handler for MathTS `code` cells. */
 export const codeCellHandler: ICellHandler<CompiledExpression, unknown> = {
   type: 'code',
+  /** Compile a code cell expression through the bounded AST cache. */
   compile(content: string): CompiledExpression {
     return compileExpressionCached(content);
   },
+  /** Evaluate a code cell in its direct dependency scope. */
   execute(cell: Cell, context: CellExecutionContext, compiled?: CompiledExpression): unknown {
     const expr = compiled ?? compileExpressionCached(cell.content);
     return expr.evaluate(context.scope);
   },
 };
 
+/** Built-in handler for boolean assertion `test` cells. */
 export const testCellHandler: ICellHandler<CompiledExpression, boolean> = {
   type: 'test',
+  /** Compile a test assertion expression through the bounded AST cache. */
   compile(content: string): CompiledExpression {
     return compileExpressionCached(content);
   },
+  /** Evaluate a test cell and enforce a boolean result. */
   execute(cell: Cell, context: CellExecutionContext, compiled?: CompiledExpression): boolean {
     const expr = compiled ?? compileExpressionCached(cell.content);
     const result = expr.evaluate(context.scope);
@@ -810,44 +826,56 @@ export const testCellHandler: ICellHandler<CompiledExpression, boolean> = {
   },
 };
 
+/** Built-in handler for structured YAML `data` cells. */
 export const dataCellHandler: ICellHandler<unknown, unknown> = {
   type: 'data',
+  /** Parse a data cell's YAML content using the hardened parser. */
   parse(content: string): unknown {
     return parseYamlSafe(content);
   },
+  /** Return the parsed structured data value for downstream cells. */
   execute(cell: Cell): unknown {
     return parseYamlSafe(cell.content);
   },
 };
 
+/** Built-in pass-through handler for `markdown` cells. */
 export const markdownCellHandler: ICellHandler<string, string> = {
   type: 'markdown',
+  /** Return markdown cell source verbatim without evaluation. */
   execute(cell: Cell): string {
     return cell.content;
   },
 };
 
+/** Built-in pass-through handler for display-only `equation` cells. */
 export const equationCellHandler: ICellHandler<string, string> = {
   type: 'equation',
+  /** Return equation cell source verbatim without evaluation. */
   execute(cell: Cell): string {
     return cell.content;
   },
 };
 
+/** Built-in pass-through handler for `visualization` cells. */
 export const visualizationCellHandler: ICellHandler<string, string> = {
   type: 'visualization',
+  /** Return visualization specification verbatim without evaluation. */
   execute(cell: Cell): string {
     return cell.content;
   },
 };
 
+/** Built-in handler for v2.0 Einstein-summation `tensor` cells. */
 export const tensorCellHandler: ICellHandler<unknown, unknown> = {
   type: 'tensor',
+  /** Evaluate Einstein-notation contractions or structured tensor definitions. */
   execute(cell: Cell, context: CellExecutionContext): unknown {
     return executeTensorContent(cell.content, context);
   },
 };
 
+/** Structured result returned by evaluating a v2.0 `import` cell. */
 export interface ImportDescriptor {
   from: string;
   symbols: string[];
@@ -855,8 +883,10 @@ export interface ImportDescriptor {
   exports?: unknown;
 }
 
+/** Built-in handler for v2.0 declarative `import` cells. */
 export const importCellHandler: ICellHandler<unknown, ImportDescriptor> = {
   type: 'import',
+  /** Validate a local relative import spec and optionally resolve via context callback. */
   async execute(cell: Cell, context: CellExecutionContext): Promise<ImportDescriptor> {
     const trimmed = cell.content.trim();
     if (!trimmed) {
@@ -901,6 +931,7 @@ export const importCellHandler: ICellHandler<unknown, ImportDescriptor> = {
   },
 };
 
+/** Structured artifact descriptor returned by evaluating a v2.0 `export` cell. */
 export interface ExportDescriptor {
   format: string;
   target: string;
@@ -909,8 +940,10 @@ export interface ExportDescriptor {
   options?: Record<string, unknown>;
 }
 
+/** Built-in handler for v2.0 declarative `export` cells. */
 export const exportCellHandler: ICellHandler<unknown, ExportDescriptor> = {
   type: 'export',
+  /** Validate an export specification without writing to disk during evaluation. */
   execute(cell: Cell, context: CellExecutionContext): ExportDescriptor {
     const trimmed = cell.content.trim();
     if (!trimmed) {
@@ -967,6 +1000,7 @@ export const exportCellHandler: ICellHandler<unknown, ExportDescriptor> = {
 /*  CellHandlerRegistry                                                       */
 /* -------------------------------------------------------------------------- */
 
+/** Registry mapping workbook cell types to pluggable execution handlers. */
 export class CellHandlerRegistry {
   private readonly handlers = new Map<CellType, ICellHandler>();
 
