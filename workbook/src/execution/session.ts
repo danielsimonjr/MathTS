@@ -7,12 +7,13 @@
  * not persisted until `save`.
  */
 
-import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import type { Workbook, Cell, DependencyGraph, CellResult, RunResult, CellType } from '../types.js';
-import { parseWorkbook, serializeWorkbook } from '../document/parser.js';
+import { parseWorkbook } from '../document/parser.js';
 import { WorkbookExecutor } from './executor.js';
 import { buildDependencyGraph, getAncestors, getDependentsOfMany } from '../document/graph.js';
-import { writeFileAtomic } from './fs-atomic.js';
+import { readDocument, saveDocument, type DocumentFile } from './document-file.js';
+import { updateWorkbookResults } from './worker-protocol.js';
 import * as edit from '../document/edit.js';
 
 /** Canonical, output-independent form of a cell (for stale-diffing). Metadata
@@ -37,8 +38,19 @@ export class Session {
   workbook: Workbook | null = null;
   path: string | null = null;
   dirty = false;
+  private file?: DocumentFile;
   private cache = new Map<string, CellResult>();
   private stale = new Set<string>();
+
+  /** The format of the last successful open or save. */
+  get format(): DocumentFile['format'] | null {
+    return this.file?.format ?? null;
+  }
+
+  /** Digest of the last saved file, including the entire archive for MDZ. */
+  get sha256(): string | null {
+    return this.file?.sha256 ?? null;
+  }
 
   private require(): Workbook {
     if (!this.workbook) throw new Error('No workbook open');
@@ -64,12 +76,13 @@ export class Session {
     if (this.dirty && !options?.force) {
       throw new Error('Workbook has unsaved changes (open with force to discard)');
     }
-    const content = readFileSync(path, 'utf-8');
-    const parsed = parseWorkbook(content);
+    const file = readDocument(path);
+    const parsed = parseWorkbook(file.content);
     if (!parsed.success) {
       throw new Error(`Parse errors: ${(parsed.errors ?? []).join('; ')}`);
     }
     this.workbook = parsed.workbook!;
+    this.file = file;
     this.path = path;
     this.cache.clear();
     this.stale = new Set(this.workbook.cells.map((c) => c.id));
@@ -140,10 +153,19 @@ export class Session {
    * Incremental run: execute only stale cells in the target set (`only` + its
    * ancestors, or the whole workbook), reusing cached outputs for the rest.
    * Returns the merged report over the target plus the streamed events.
+   * Each MDZ run requires explicit consent. Stored outputs and integrity checks
+   * never authorize a calculation.
    */
-  async run(only?: string): Promise<{ result: RunResult; events: WorkbookEventLite[] }> {
+  async run(
+    only?: string,
+    options?: { trust?: boolean }
+  ): Promise<{ result: RunResult; events: WorkbookEventLite[] }> {
     const wb = this.require();
+    if (this.format === 'mdz' && options?.trust !== true) {
+      throw new Error('Review the MDZ workbook source before running it with trust: true.');
+    }
     const graph = this.graphFor(wb);
+    if (only !== undefined && !graph.nodes.has(only)) throw new Error(`Unknown cell: ${only}`);
     const target = only ? new Set(getAncestors(graph, only)) : new Set(wb.cells.map((c) => c.id));
     const toRun = new Set([...this.stale].filter((id) => target.has(id)));
 
@@ -162,6 +184,8 @@ export class Session {
     executor.on((e) => events.push({ type: e.type, cellId: e.cellId, error: e.error }));
 
     const report = await executor.runReport({ only, runIds: toRun });
+    // The public API can open a different document or edit this one while awaiting evaluation.
+    if (this.workbook !== wb) throw new Error('Workbook changed during execution. Run again.');
 
     // Cycle (or other up-front refusal): pass through without caching.
     if (!report.ok && report.cells.some((c) => c.id === '(workbook)')) {
@@ -188,12 +212,21 @@ export class Session {
     return [...this.stale];
   }
 
-  /** Serialize the current workbook and write it atomically. */
-  save(path?: string): string {
+  /**
+   * Save atomically in the current format, or convert to a new destination by
+   * extension. A conflicting write leaves this session unchanged. Set
+   * `includeOutputs` to persist the current run cache alongside the source.
+   */
+  save(path?: string, options?: { includeOutputs?: boolean }): string {
     const wb = this.require();
     const target = path ?? this.path;
     if (!target) throw new Error('No path to save to');
-    writeFileAtomic(target, serializeWorkbook(wb));
+    const snapshot =
+      options?.includeOutputs === true ? updateWorkbookResults(wb, [...this.cache.values()]) : wb;
+    const createOnly = !this.file || resolve(this.file.path) !== resolve(target);
+    const saved = saveDocument(target, snapshot, this.file, { createOnly });
+    this.file = saved;
+    this.workbook = snapshot;
     this.path = target;
     this.dirty = false;
     return target;

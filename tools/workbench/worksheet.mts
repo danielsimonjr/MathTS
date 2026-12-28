@@ -184,6 +184,8 @@ export class Worksheet {
       if (this.sheet.stale.has(id)) {
         text = 'Stale';
         style = 'pending';
+      } else if (type === 'test' && !r) {
+        text = 'Not run';
       } else if (r?.status === 'error') {
         text = 'Error · ' + full;
         style = 'bad';

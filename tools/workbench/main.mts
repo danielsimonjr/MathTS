@@ -38,6 +38,19 @@ function createWindow(): void {
   );
 
   const host = new DesktopHost({
+    confirmRun(name) {
+      return (
+        dialog.showMessageBoxSync(win, {
+          type: 'warning',
+          message: 'Run cells in ' + name + '?',
+          detail:
+            'Review the source first. The archive checks verify its contents, but cannot identify its author. Only run code you trust.',
+          buttons: ['Cancel', 'Run once'],
+          defaultId: 0,
+          cancelId: 0,
+        }) === 1
+      );
+    },
     async confirmNormalize(name) {
       const choice = await dialog.showMessageBox(win, {
         type: 'warning',
@@ -54,7 +67,7 @@ function createWindow(): void {
       const result = await dialog.showOpenDialog(win, {
         title: 'Open workbook',
         properties: ['openFile'],
-        filters: [{ name: 'MathTS workbook', extensions: ['mtsw'] }],
+        filters: [{ name: 'MathTS workbook', extensions: ['mtsw', 'mdz'] }],
       });
       return result.canceled ? undefined : result.filePaths[0];
     },

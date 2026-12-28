@@ -18,7 +18,12 @@
  * default for every existing caller.
  */
 import { Worker } from 'node:worker_threads';
-import type { SerializedRunResult, WorkerMessage } from './execution/worker-protocol.js';
+import type {
+  SerializedRunResult,
+  WorkerMessage,
+  WorkerSuccessMessage,
+} from './execution/worker-protocol.js';
+import type { RunResult } from './types.js';
 
 export type {
   SerializedCellResult,
@@ -57,6 +62,27 @@ export function runWorkbookWithTimeout(
   source: string,
   options: RunWorkbookWithTimeoutOptions
 ): Promise<SerializedRunResult> {
+  return runWorker(source, options, false).then(({ report }) => report);
+}
+
+/** The CLI persists plain typed values while the public worker API stays string-formatted. */
+export async function runWorkbookForCli(
+  source: string,
+  options: RunWorkbookWithTimeoutOptions
+): Promise<RunResult> {
+  const { report, values } = await runWorker(source, options, true);
+  if (!values || values.length !== report.cells.length) throw new Error('Worker result mismatch');
+  return {
+    ok: report.ok,
+    cells: report.cells.map((cell, index) => ({ ...cell, output: values[index] })),
+  };
+}
+
+function runWorker(
+  source: string,
+  options: RunWorkbookWithTimeoutOptions,
+  typed: boolean
+): Promise<WorkerSuccessMessage> {
   const timeoutMs = options?.timeoutMs;
   if (!Number.isInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 2_147_483_647) {
     return Promise.reject(
@@ -65,8 +91,8 @@ export function runWorkbookWithTimeout(
   }
   const workerUrl = new URL('./run-worker.js', import.meta.url);
 
-  return new Promise<SerializedRunResult>((resolve, reject) => {
-    const worker = new Worker(workerUrl, { workerData: { source } });
+  return new Promise<WorkerSuccessMessage>((resolve, reject) => {
+    const worker = new Worker(workerUrl, { workerData: { source, typed } });
     let settled = false;
 
     // `finish` closes over `timer`, declared just below. Safe because `finish`
@@ -89,7 +115,7 @@ export function runWorkbookWithTimeout(
 
     worker.once('message', (msg: WorkerMessage) => {
       finish(() => {
-        if (msg.ok) resolve(msg.report);
+        if (msg.ok) resolve(msg);
         else reject(new Error(msg.error));
       });
     });

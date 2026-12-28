@@ -3,6 +3,7 @@ import { mkdtempSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Session } from '../../src/execution/session.js';
+import { packWorkbook } from '../../src/document/mdz.js';
 import { handleRequest } from '../../src/execution/rpc.js';
 
 let dir: string;
@@ -35,6 +36,52 @@ type RunRes = { ok: boolean; cells: Array<{ id: string; output?: unknown }> };
 type DocRes = { cells: Array<{ id: string }>; path?: string };
 
 describe('handleRequest (JSON-RPC router)', () => {
+  it('distinguishes archived files, requires literal trust, and reports the saved digest', async () => {
+    const path = join(dir, 'rpc.mdz');
+    writeFileSync(path, packWorkbook(Buffer.from(WB)));
+    const s = new Session();
+    const opened = await call(s, 'open', { path });
+    expect(opened.events).toEqual([]);
+    expect(opened.response.result).toMatchObject({
+      path,
+      format: 'mdz',
+      sha256: s.sha256,
+      dirty: false,
+    });
+    const hash = s.sha256;
+    for (const method of ['describe', 'validate', 'graph']) {
+      const inspected = await call(s, method);
+      expect(inspected.response.error).toBeUndefined();
+      expect(inspected.events).toEqual([]);
+    }
+    for (const trust of [undefined, false, 'true', 1]) {
+      const denied = await call(s, 'run', { trust });
+      expect(denied.response.error?.message).toMatch(/trust/);
+      expect(denied.events).toEqual([]);
+    }
+    const edited = await call(s, 'cell/edit', { id: 'a', content: '30' });
+    expect(edited.response.result).toMatchObject({ format: 'mdz', sha256: hash, dirty: true });
+    const approved = await call(s, 'run', { only: 'b', trust: true });
+    expect((approved.response.result as RunRes).cells[1].output).toBe(31);
+    const saved = await call(s, 'save', { includeOutputs: true });
+    expect(saved.response.result).toMatchObject({
+      path,
+      format: 'mdz',
+      sha256: s.sha256,
+      dirty: false,
+    });
+    expect(s.sha256).not.toBe(hash);
+    await call(s, 'open', { path });
+    expect(s.workbook?.cells[1].output).toBe(31);
+    const yaml = join(dir, 'rpc.mtsw');
+    const recovered = await call(s, 'save', { path: yaml });
+    expect(recovered.response.result).toMatchObject({
+      path: yaml,
+      format: 'mtsw',
+      sha256: s.sha256,
+    });
+  });
+
   it('open returns the describe doc + path and echoes the id', async () => {
     const s = new Session();
     const r = await call(s, 'open', { path: fixture(WB) });
@@ -78,6 +125,21 @@ describe('handleRequest (JSON-RPC router)', () => {
     const dup = await call(s, 'cell/add', { id: 'a', type: 'code', content: '1' }); // duplicate id
     expect(dup.response.error?.code).toBe(-32603);
     expect(dup.response.error?.message).toMatch(/[Dd]uplicate/);
+  });
+
+  it('refuses malformed selectors instead of running all or saving in place', async () => {
+    const session = new Session();
+    const path = fixture(WB);
+    session.open(path);
+    session.editCell('a', { content: '100' });
+    for (const value of [false, 99, '', '  ', null]) {
+      const run = await call(session, 'run', { only: value });
+      expect(run.response.error?.code).toBe(-32602);
+      expect(run.events).toEqual([]);
+      expect((await call(session, 'save', { path: value })).response.error?.code).toBe(-32602);
+    }
+    expect(session.dirty).toBe(true);
+    expect(readFileSync(path, 'utf8')).toBe(WB);
   });
 
   it('save persists edits; shutdown signals stop', async () => {

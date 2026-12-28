@@ -21,7 +21,7 @@ mtsw - MathTS Workbook CLI
 
 Usage:
   mtsw run <file> [-c <id>] [-v] [--json] [--write] [--timeout <ms>]
-                 [--expect-hash <sha256>]
+                 [--expect-hash <sha256>] [--trust]
                                             Execute a workbook (or one cell + its
                                             deps with -c/--cell). -v: events,
                                             --json: machine output, --write: persist
@@ -31,17 +31,21 @@ Usage:
                                             exceeds the budget — a runaway cell can't
                                             hang the process. Incompatible with -c/-v.
                                             --expect-hash refuses to run unless the
-                                            file's SHA-256 matches (optimistic lock).
+                                            file's raw SHA-256 matches (optimistic lock).
+                                            Review MDZ source before using --trust.
   mtsw describe <file> [--json]             Structured document model (cells, graph)
+  mtsw describe <file.mdz> --preview [--json]
+                                            Show the verified static Markdown preview
   mtsw validate <file> [--json]             Validate structure (ids, deps, cycles)
   mtsw graph <file> [-f mermaid|dot]        Print the dependency graph
   mtsw strip <file> [-w|--write]            Strip outputs (stdout, or -w to rewrite)
-  mtsw new <name> [-t basic|empty|chart] [--empty] [-o <path>] [--force]
-                                            Scaffold a new workbook (-o for any path)
-  mtsw import [<file>] [-o out.mtsw] [--json]
-                                            Build a .mtsw from a JSON/YAML doc
-                                            ({metadata,cells:[{id,type,content,dependsOn}]};
-                                            file or stdin; stdout if no -o)
+  mtsw new <name> [-t basic|empty|chart] [--empty] [-o <path>] [--force] [--json]
+                  [--format mtsw|mdz]        Scaffold YAML by default. Use a .mdz name
+                                            or --format mdz to create an archive.
+  mtsw import [<file>] [-o out.mtsw|out.mdz] [--json]
+                                            Create a workbook from an MDZ file or a
+                                            structured JSON/YAML document (file or
+                                            stdin). Print YAML if -o is absent.
   mtsw capabilities [--json]                Engine version + feature flags
   mtsw templates [--json]                   List scaffold templates
   mtsw cell <verb> <file> ...               Edit cells (atomic, in-place):
@@ -55,15 +59,18 @@ Usage:
   mtsw functions [--json]                    List functions/constants cells can call
   mtsw meta get <file> [--json]             Show workbook metadata
   mtsw meta set <file> [--title s] [--author s] [--description s] [--tags a,b]
-  mtsw pack <file.mtsw> -o out.mdz [--json]
+  mtsw pack <file.mtsw> -o out.mdz [--json] [--redact]
                                             Archive original YAML, including cached
                                             outputs. Check for secrets before sharing.
+                                            --redact omits comments, metadata and
+                                            caches. Cell content remains visible.
   mtsw extract <file.mdz> -o out.mtsw [--json]
                                             Verify and recover exact workbook bytes.
                                             Neither command runs cells or overwrites.
   mtsw export <file> --format mdz -o out.mdz
                                             Equivalent to pack (always static).
-  mtsw export <file> [--format html|tex|json|pdf|ipynb|lean] [--fragment] [-o out] [--no-run]
+  mtsw export <file> [--format html|tex|json|pdf|ipynb|lean] [--fragment] [-o out]
+                     [--no-run | --run --trust]
                                             Render to a self-contained HTML or LaTeX
                                             document (MathML/TikZ equations + charts,
                                             no external deps), a Jupyter notebook
@@ -72,11 +79,14 @@ Usage:
                                             run report as JSON. --fragment (tex only)
                                             omits the preamble for \\input; --no-run is
                                             incompatible with --format json.
+                                            MDZ exports are static by default. To
+                                            execute reviewed MDZ source, including
+                                            for JSON, supply --run --trust.
                                             Lean (preview) always skips execution,
                                             including without --no-run.
-  mtsw prove <file> [--json]                 Preview: check standalone identities
+  mtsw prove <file> [--json] [--trust]       Preview: check standalone identities
                                             with the isolated Lean comparator.
-  mtsw serve [<file>]                        JSON-RPC over stdio (persistent session
+  mtsw serve                                JSON-RPC over stdio (persistent session
                                             w/ streaming events + incremental run)
 
 Options:
@@ -87,8 +97,11 @@ Notes:
   --json output is a single envelope on stdout: { schemaVersion, command, ok,
   data, problems }. The envelope is emitted even on failure; exit code mirrors
   'ok' (GUI clients should read 'ok', not the exit code).
-  Writes (run --write, strip -w, new) are atomic but drop YAML comments / key
-  order. Dependency scope is direct-only (non-transitive); cell ids must be
+  Inspect .mtsw and .mdz files using describe --json. Its sha256 covers all
+  file bytes. Opening an MDZ workbook never runs cells. For execution, --trust
+  applies only to that invocation. Saves preserve the source format. YAML
+  serialization can normalize formatting. Dependency scope is direct-only
+  (non-transitive). Cell ids must be
   valid identifiers ([A-Za-z_][A-Za-z0-9_]*).
 `.trimStart();
 

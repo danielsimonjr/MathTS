@@ -34,6 +34,7 @@ export function capabilitiesCommand(args: string[]): CommandResult {
     `supported cells: ${data.cellTypes.supported.join(', ')}`,
     `deferred cells: ${data.cellTypes.deferred.join(', ')}`,
     `commands: ${data.commands.join(', ')}`,
+    `workbooks: ${data.formats.supported.join(', ')} (default ${data.formats.default}, execution requires --trust for ${data.formats.requiresTrust.join(', ')})`,
   ];
   return renderInfoCommand(args, 'capabilities', data, lines);
 }

@@ -8,7 +8,7 @@
  * Rebuild before running this file: `npx turbo build --filter=@danielsimonjr/mathts-workbook`.
  */
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
-import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
@@ -16,6 +16,8 @@ import {
   WorkbookTimeoutError,
   createExecutor,
   parseWorkbook,
+  packWorkbook,
+  extractWorkbook,
 } from '../dist/index.js';
 import { dispatch } from '../dist/cli.js';
 
@@ -126,6 +128,31 @@ describe('runWorkbookWithTimeout — normal (fast) run', () => {
 });
 
 describe('mtsw run --timeout (CLI wiring)', () => {
+  it('persists typed data and tests across the worker boundary in both formats', async () => {
+    const source =
+      FAST_WORKBOOK + '  - data: "[1, 2]"\n    id: xs\n  - code: "1 KiB to B"\n    id: storage\n';
+    const yaml = fixture(source);
+    const mdz = yaml + '.mdz';
+    writeFileSync(mdz, packWorkbook(Buffer.from(source)));
+    const run = await dispatch(['run', mdz, '--trust', '--timeout', '20000', '--json', '--write']);
+    expect(run.exitCode).toBe(0);
+    const direct = await dispatch(['run', yaml, '--write']);
+    expect(direct.exitCode).toBe(0);
+    const stored = (text: string) => parseWorkbook(text).workbook!.cells.map((cell) => cell.output);
+    const values = stored(extractWorkbook(readFileSync(mdz)).toString());
+    expect(values).toEqual(stored(readFileSync(yaml, 'utf-8')));
+    expect(values).toEqual(['# Hi', 5, true, [1, 2], '1024 B']);
+  }, 25_000);
+
+  it('leaves an MDZ file untouched on timeout even when --write is supplied', async () => {
+    const mdz = join(dir, 'slow.mdz');
+    const bytes = packWorkbook(Buffer.from(SLOW_WORKBOOK));
+    writeFileSync(mdz, bytes);
+    const result = await dispatch(['run', mdz, '--trust', '--timeout', '100', '--write']);
+    expect(result.stderr).toMatch(/exceeded 100ms/);
+    expect(readFileSync(mdz)).toEqual(bytes);
+  });
+
   it('runs a fast workbook to completion through the worker path with exit 0', async () => {
     const r = await dispatch(['run', fixture(FAST_WORKBOOK), '--timeout', '10000']);
     expect(r.exitCode).toBe(0);

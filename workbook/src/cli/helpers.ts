@@ -1,5 +1,4 @@
-import { readFileSync } from 'node:fs';
-import { isMdzPath } from '../execution/fs-atomic.js';
+import { readDocument, type DocumentFile } from '../execution/document-file.js';
 import { SCHEMA_VERSION } from '../document/contract.js';
 
 /**
@@ -50,6 +49,8 @@ const VALUE_FLAGS = new Set([
   '-c',
   '--cell',
   '--timeout',
+  '--expect-hash',
+  '--type',
   '--id',
   '--content',
   '--content-file',
@@ -88,11 +89,21 @@ export function flagValue(args: string[], flag: string): string | undefined {
   return i >= 0 ? args[i + 1] : undefined;
 }
 
-/** Read a UTF-8 file or return a diagnostic for the command. */
-export function readFile(file: string): { content?: string; error?: string } {
-  if (isMdzPath(file)) return { error: 'Use mtsw extract to recover an MDZ workbook first' };
+/** Count only standalone flags. A filename or a cell ID cannot confer execution consent. */
+export function hasCliFlag(args: string[], flag: string): boolean {
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i];
+    if (arg === '--') break;
+    if (VALUE_FLAGS.has(arg)) i++;
+    else if (arg === flag) return true;
+  }
+  return false;
+}
+
+/** Verify an input file once and retain its identity for conditional write-back. */
+export function readFile(file: string): DocumentFile | { error: string } {
   try {
-    return { content: readFileSync(file, 'utf-8') };
+    return readDocument(file);
   } catch (error) {
     return {
       error: `Cannot read file '${file}': ${error instanceof Error ? error.message : String(error)}`,

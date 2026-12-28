@@ -1,5 +1,5 @@
 import { leanCommand } from './lean.js';
-import { isMdzPath, writeFileAtomic } from '../execution/fs-atomic.js';
+import { assertTextTarget, writeFileAtomic } from '../execution/fs-atomic.js';
 import { transferCommand } from './transfer.js';
 import { parseWorkbook } from '../document/parser.js';
 import { createExecutor } from '../execution/executor.js';
@@ -11,14 +11,22 @@ import { toTeX } from '../render/tex.js';
 import { toPDF } from '../render/pdf.js';
 import { toIpynb } from '../render/ipynb.js';
 import { type CommandResult } from './types.js';
-import { jsonEnvelope, firstPositional, flagValue, readFile, errMessage } from './helpers.js';
+import {
+  jsonEnvelope,
+  firstPositional,
+  flagValue,
+  hasCliFlag,
+  readFile,
+  errMessage,
+} from './helpers.js';
 import { buildRenderDoc } from './render.js';
 
 /**
  * Export a workbook as HTML, TeX, JSON, PDF, ipynb, Lean or MDZ (`mtsw export`).
  *
- * Lean and MDZ exports are static. Other formats run the workbook first unless
- * `--no-run` is given. A whole-run failure (for example, a dependency cycle)
+ * Lean and MDZ outputs are static. Other formats run a YAML workbook unless
+ * `--no-run` is given. MDZ inputs require both `--run` and `--trust` to run cells.
+ * A whole-run failure (for example, a dependency cycle)
  * stops the export with exit code 1. JSON requires a run. PDF and MDZ require
  * an explicit output path. Other formats default to standard output.
  *
@@ -57,7 +65,13 @@ export async function exportCommand(args: string[]): Promise<CommandResult> {
   }
   if (formats.includes('mdz')) return transferCommand('export', args);
   const outPath = flagValue(args, '-o') ?? flagValue(args, '--output');
-  if (outPath && isMdzPath(outPath)) return fail(['Use --format mdz to create an MDZ archive']);
+  if (outPath) {
+    try {
+      assertTextTarget(outPath);
+    } catch (error) {
+      return fail([errMessage(error)]);
+    }
+  }
   const format = formats[0] ?? 'html';
   if (format === 'lean') return leanCommand(args, 'export');
   if (
@@ -77,14 +91,21 @@ export async function exportCommand(args: string[]): Promise<CommandResult> {
     ]);
 
   const read = readFile(file);
-  if (read.error) return fail([read.error]);
-  const parsed = parseWorkbook(read.content!);
+  if ('error' in read) return fail([read.error]);
+  const parsed = parseWorkbook(read.content);
   if (!parsed.success) return fail(parsed.errors ?? ['Parse error']);
   const workbook = parsed.workbook!;
+  const requested = hasCliFlag(args, '--run');
+  const noRun = hasCliFlag(args, '--no-run');
+  const mdz = read.format === 'mdz';
+  if (requested && noRun) return fail(['Choose either --run or --no-run']);
+  if (mdz && requested && !hasCliFlag(args, '--trust')) {
+    return fail(['Use --run --trust only after reviewing the MDZ workbook.']);
+  }
 
   let byId: Map<string, CellResult> | null = null;
   let report: RunResult | null = null;
-  if (!args.includes('--no-run')) {
+  if (mdz ? requested : !noRun) {
     report = await createExecutor(workbook).runReport();
     // A whole-run failure (e.g. a dependency cycle) surfaces as a synthetic
     // '(workbook)' result that maps to no real cell — fail loudly rather than
@@ -99,7 +120,11 @@ export async function exportCommand(args: string[]): Promise<CommandResult> {
     // json export IS the run report — there's nothing meaningful to emit
     // with --no-run.
     if (!report) {
-      return fail(['--format json requires running the notebook (remove --no-run)']);
+      return fail([
+        mdz
+          ? '--format json requires --run --trust for MDZ workbooks'
+          : '--format json requires running the notebook (remove --no-run)',
+      ]);
     }
     const payload = {
       ok: report.ok,
@@ -138,10 +163,11 @@ export async function exportCommand(args: string[]): Promise<CommandResult> {
     return { stdout: jsonStr, stderr: '', exitCode: 0 };
   }
 
+  const document = buildRenderDoc(workbook, byId, mdz && !report);
   if (format === 'pdf') {
     if (!outPath) return fail(['--format pdf requires an output path: -o <file.pdf>']);
     try {
-      await toPDF(buildRenderDoc(workbook, byId), outPath, { parse });
+      await toPDF(document, outPath, { parse });
     } catch (error) {
       return fail([`PDF export failed: ${errMessage(error)}`]);
     }
@@ -153,10 +179,10 @@ export async function exportCommand(args: string[]): Promise<CommandResult> {
   const fragment = args.includes('--fragment');
   const rendered =
     format === 'tex'
-      ? toTeX(buildRenderDoc(workbook, byId), { parse, fragment })
+      ? toTeX(document, { parse, fragment })
       : format === 'ipynb'
-        ? toIpynb(buildRenderDoc(workbook, byId))
-        : toHTML(buildRenderDoc(workbook, byId), { parse });
+        ? toIpynb(document)
+        : toHTML(document, { parse });
   const bytes = Buffer.byteLength(rendered, 'utf-8');
 
   if (outPath) {

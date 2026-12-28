@@ -1,0 +1,51 @@
+# saveDocument
+
+<!-- BEGIN GENERATED (tools/function-pages/generate-function-pages.mjs) -->
+
+**Package:** [`@danielsimonjr/mathts-workbook`](https://www.npmjs.com/package/@danielsimonjr/mathts-workbook)
+
+**Source:** [`workbook/src/execution/document-file.ts`](https://github.com/danielsimonjr/MathTS/blob/main/workbook/src/execution/document-file.ts)
+
+**Surfaces:** package root
+
+**Usage**
+
+```ts
+saveDocument(path: string, workbook: Workbook, original?: DocumentFile, options?: { createOnly?: boolean; }): DocumentFile
+```
+
+**See Also:** [`createDocument`](createDocument.md) · [`readDocument`](readDocument.md)
+<!-- END GENERATED -->
+
+Write an edited workbook to disk and return the new snapshot.
+
+## Details
+
+Pass the snapshot returned by `readDocument` or the last successful save for
+an in-place update. A changed file causes the write to fail. Reopen the file
+to reconcile the changes or use a fresh path to preserve both versions.
+
+Unchanged documents retain their bytes. An edited MDZ archive keeps its
+document ID and gets a new preview. To convert formats, supply the original
+snapshot and a new path ending in `.mdz` or `.mtsw`. Use
+`{ createOnly: true }` to require a new destination even for the original path.
+
+## Examples
+
+Change the expression in the file from [`createDocument`](createDocument.md).
+Check the document ID and inspect the new preview without evaluating the cell.
+
+```ts
+const file = readDocument('area.mdz');
+const model = parseWorkbook(file.content).workbook;
+if (!model) throw new Error('Invalid workbook');
+const edited = editCell(model, 'area', { content: '7 * 8' });
+const saved = saveDocument(file.path, edited, file);
+saved.documentId === file.documentId; // => true
+saved.preview?.includes('7 * 8'); // => true
+```
+
+## See Also
+
+Use [`readDocument`](readDocument.md) to open the saved file, or
+[`packWorkbook`](../../document/a-t/packWorkbook.md) to package YAML in memory.
