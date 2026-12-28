@@ -34,12 +34,24 @@ export async function exportCommand(args: string[]): Promise<CommandResult> {
       : { stdout: '', stderr: problems.join('\n'), exitCode: 1 };
 
   // Resolve static requests before any default HTML execution, including mixed flags.
-  const formats = args.flatMap((a, i) => {
-    if (a === '--format' || a === '-f') return [args[i + 1]];
-    if (a.startsWith('--format=')) return [a.slice(9)];
-    if (a.startsWith('-f')) return [a.slice(2).replace(/^=/, '')];
-    return [];
-  });
+  const formats: string[] = [];
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i];
+    if (arg === '-o' || arg === '--output') {
+      // An output name such as -final.html is a value, not a -f shorthand.
+      const path = args[++i];
+      if (!path || path === '-f' || path === '--format' || path.startsWith('--format='))
+        return fail(['Missing export output path']);
+    } else if (arg === '--format' || arg === '-f') {
+      const format = args[++i];
+      if (!format) return fail(['Missing export format']);
+      formats.push(format);
+    } else if (arg.startsWith('--format=')) {
+      formats.push(arg.slice(9));
+    } else if (arg.startsWith('-f')) {
+      formats.push(arg.slice(2).replace(/^=/, ''));
+    }
+  }
   if (formats.length > 1 && (formats.includes('lean') || formats.includes('mdz'))) {
     return fail(['Conflicting export formats']);
   }

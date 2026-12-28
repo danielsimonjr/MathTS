@@ -86,6 +86,20 @@ describe('MDZ workbook transfer', () => {
     }
   });
 
+  it('consumes output names beginning with -f before scanning export formats', async () => {
+    const relative = mkdtempSync('-final-');
+    try {
+      for (const flag of ['-o', '--output']) {
+        const name = join(relative, flag + '.html');
+        const result = await dispatch(['export', input, flag, name, '--no-run']);
+        expect(result.exitCode).toBe(0);
+        expect(readFileSync(name, 'utf8')).toMatch(/<html/i);
+      }
+    } finally {
+      rmSync(relative, { recursive: true, force: true });
+    }
+  });
+
   it('rejects ambiguous arguments, execution flags, implicit paths and wrong extensions', async () => {
     for (const args of [
       ['pack', input],
@@ -97,6 +111,8 @@ describe('MDZ workbook transfer', () => {
       ['pack', input, '-o', recovered],
       ['extract', input, '-o', archive],
       ['export', input, '--format', 'mdz'],
+      ['export', input, '-o', '--format', 'mdz'],
+      ['export', input, '--format'],
       ['export', input, '--format=html', '-f', 'mdz', '-o', archive],
       ['export', input, '--format=mdz', '--format', 'json', '-o', archive],
       ['export', input, '--format=mdz', '--fragment', '-o', archive],
