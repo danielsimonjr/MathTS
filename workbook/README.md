@@ -184,14 +184,17 @@ and `data.sourceSha256` (lowercase hex over the original YAML). Check
 stages a private sibling file and creates a hard link to publish the result
 without replacing a file or symlink. Choose a filesystem supporting hard links.
 
-```ts
-import { readFileSync } from 'node:fs';
+This Node.js example verifies that packing preserves the original comment and
+line endings. For an existing workbook, pass the bytes from `readFileSync`.
+
+```ts node
+import assert from 'node:assert/strict';
 import { packWorkbook, extractWorkbook } from '@danielsimonjr/mathts-workbook';
 
-const original = readFileSync('example.mtsw');
+const original = Buffer.from('# Keep this comment\r\ncells: [{ id: total, code: "6 * 7" }]\r\n');
 const archive = packWorkbook(original);
 const recovered = extractWorkbook(archive);
-console.log(original.equals(recovered)); // true
+assert.deepEqual(recovered, original);
 ```
 
 Both APIs accept a `Uint8Array`, return a new `Buffer` and throw on invalid
