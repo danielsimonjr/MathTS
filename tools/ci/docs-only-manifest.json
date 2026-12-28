@@ -1,5 +1,5 @@
 {
-  "note": "Documentation-only CI runs this subset from the Test (22.x) job after bun run build, plus the nodeTest and commands entries. docs:deps writes package-export-surfaces.json (not committed) before docs:functions:check, which fails closed when that file is missing. excludedConsumers are md-reading tests that run only on full CI (see reason).",
+  "note": "Test (22.x) selects checks from this manifest for known docs and tooling inputs. Unknown changes keep the entire list. docs:deps writes package-export-surfaces.json before docs:functions:check, which fails when that file is missing.",
   "vitest": [
     "tests/docs/readme-fences.test.ts",
     "tests/docs/async-samples.test.ts",
@@ -8,6 +8,7 @@
     "tests/integration/packaging-and-examples/dogfood-g27-packaging.test.ts",
     "functions/tests/docs-and-generation/docs-reference-completeness.test.ts",
     "functions/tests/docs-and-generation/docs-sync.test.ts",
+    "functions/tests/public-api/return-class-doc-2005.test.ts",
     "functions/tests/algebra/symbolic/docs-partial-derivative-example.test.ts",
     "functions/tests/gpu-kernels/deterministic.test.ts",
     "evaluator/tests/dogfood-796.test.ts",
@@ -54,10 +55,6 @@
     {
       "file": "tools/test/packed-consumer.test.mjs",
       "reason": "Full CI consumer-typecheck; packed README fence execution."
-    },
-    {
-      "file": "tools/test/site-generators.test.mjs",
-      "reason": "Generator unit tests use fixture markdown under a temp dir."
     },
     {
       "file": "tools/test/check-changelog-fragment.test.mjs",

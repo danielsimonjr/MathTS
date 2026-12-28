@@ -2,6 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   candidateTestFiles,
+  docsPlan,
+  formatTargets,
   nonMjsToolTests,
   oxlintTargets,
   readChangedFiles,
@@ -10,9 +12,11 @@ import {
   toolTestArgs,
   toolsTestFallback,
   toolsLintTargets,
+  vitestGroups,
 } from '../ci/run-docs-only-tests.mjs';
 
 import { repoRoot } from './workspaces.mjs';
+import { hasAsyncSample } from './async-exports.mjs';
 
 const repoPrefix = repoRoot.replaceAll('\\', '/').replace(/\/$/, '');
 const existsPaths = new Set([
@@ -183,7 +187,8 @@ test('a failed git diff is the fallback; an empty diff is an empty list', async 
   const spawnGit = (args) => {
     calls.push(args);
     if (calls.length === 1) return { error: new Error('bad sha'), status: 128, stdout: '' };
-    return { status: 0, stdout: 'docs/a.md\n' };
+    assert.ok(args.includes('-z'));
+    return { status: 0, stdout: 'docs/a.md\0docs/with a space.md\0docs/a\nb.md\0' };
   };
   assert.equal(
     await readChangedFiles({ BASE_SHA: 'a'.repeat(40), HEAD_SHA: 'b'.repeat(40) }, spawnGit),
@@ -191,7 +196,7 @@ test('a failed git diff is the fallback; an empty diff is an empty list', async 
   );
   assert.deepEqual(
     await readChangedFiles({ BASE_SHA: 'a'.repeat(40), HEAD_SHA: 'b'.repeat(40) }, spawnGit),
-    ['docs/a.md']
+    ['docs/a.md', 'docs/with a space.md', 'docs/a\nb.md']
   );
   assert.deepEqual(
     await readChangedFiles({ BASE_SHA: 'a'.repeat(40), HEAD_SHA: 'b'.repeat(40) }, () => ({
@@ -200,4 +205,96 @@ test('a failed git diff is the fallback; an empty diff is an empty list', async 
     })),
     []
   );
+});
+
+test('the fast format check matches the root extensions and skips removed paths', () => {
+  const paths = ['ts', 'tsx', 'js', 'jsx', 'json', 'md'].map((ext) => 'tools/a b.' + ext);
+  assert.deepEqual(
+    formatTargets(
+      [...paths, ...paths, 'docs/deleted.md', 'tools/c.mjs', 'docs/a.html'],
+      (path) => !path.endsWith('deleted.md')
+    ),
+    paths
+  );
+});
+
+test('the build decision uses the same fence parser and languages as the sample check', () => {
+  for (const lang of ['ts', 'tsx', 'typescript', 'js', 'javascript', 'mjs', 'TypeScript']) {
+    assert.ok(hasAsyncSample('```' + lang + ' node\nx()\n```'), lang);
+  }
+  assert.equal(hasAsyncSample('```bash\nbun run build\n```'), false);
+  assert.equal(docsPlan(['docs/advanced.md']).buildRequired, true);
+  assert.equal(docsPlan(['docs/example.mermaid']).buildRequired, false);
+});
+
+test('known tools retain their tests, CLI commands and build requirements', () => {
+  const layout = 'tools/test/check-layout.test.mjs';
+  const plan = docsPlan(['tools/test/layout-allowlist.json', layout]);
+  assert.deepEqual(plan.nodeTest, [layout]);
+  assert.deepEqual(plan.commands, ['node tools/test/check-layout.mjs']);
+  assert.equal(plan.buildRequired, false);
+  const site = 'tools/test/site-generators.test.mjs';
+  assert.deepEqual(docsPlan([site]).nodeTest, [site]);
+  assert.equal(docsPlan([site]).buildRequired, true);
+  assert.equal(docsPlan(['tools/test/new.test.mjs']).buildRequired, true);
+});
+
+test('the standalone CLIs and benchmark harnesses keep their own source tests', () => {
+  for (const [tool, suite] of [
+    ['chunking-for-files/chunking-for-files.ts', 'chunking-for-files'],
+    ['compress-for-context/package.json', 'compress-for-context'],
+    ['benchmark/ab/gate.mjs', 'ab-harness'],
+    ['benchmark/scalar-search/bench.ts', 'scalar-search-harness'],
+    ['benchmark/wasm/gen-benchmark-results.mjs', 'gen-benchmark-results'],
+    ['test/check-coverage-floors.mjs', 'check-coverage-floors'],
+  ]) {
+    const plan = docsPlan(['tools/' + tool]);
+    assert.deepEqual(plan.nodeTest, [`tools/test/${suite}.test.mjs`]);
+    assert.equal(plan.buildRequired, false);
+  }
+  assert.equal(docsPlan(['tools/benchmark/ab/unknown.json']).buildRequired, true);
+});
+
+test('Workbench skips unrelated tool tests only when its desktop workflow covers them', () => {
+  const diff = ['tools/workbench/host.test.mts', 'tools/workbench/renderer.mts'];
+  assert.equal(selectToolTests(diff, exists, fakeToolsTestScan, false).length, 2);
+  assert.deepEqual(selectToolTests(diff, exists, fakeToolsTestScan, true), []);
+  const test = 'tools/workbench/new.test.mjs';
+  assert.deepEqual(selectToolTests([...diff, test], exists, fakeToolsTestScan, true), [test]);
+  const other = 'tools/test/unrecognized.json';
+  assert.equal(selectToolTests([...diff, other], exists, fakeToolsTestScan, true).length, 2);
+  assert.equal(docsPlan(Array(301).fill(diff[0])).buildRequired, true);
+});
+
+test('empty and unreadable diffs keep the build and each fallback test exactly once', () => {
+  for (const input of [null, []]) {
+    const plan = docsPlan(input);
+    assert.equal(plan.buildRequired, true);
+    assert.ok(plan.commands.includes('bun run docs:deps'));
+    assert.ok(plan.nodeTest.includes('tools/test/kernels-alloc.test.mjs'));
+    assert.ok(plan.nodeTest.includes('tools/test/check-code-docs.test.mjs'));
+    assert.equal(new Set(plan.nodeTest).size, plan.nodeTest.length);
+  }
+});
+
+test('renamed tool tests keep the remaining suite and skip only the deleted path', () => {
+  const removed = 'tools/test/removed.test.mjs';
+  const replacement = 'tools/test/workflow-policy.test.mjs';
+  const plan = docsPlan([removed, replacement, 'tools/test/layout-allowlist.json']);
+  assert.ok(plan.nodeTest.includes(replacement));
+  assert.ok(plan.nodeTest.includes('tools/test/check-code-docs.test.mjs'));
+  assert.ok(!plan.nodeTest.includes(removed));
+  assert.ok(plan.commands.includes('node tools/test/check-layout.mjs'));
+  assert.ok(plan.commands.includes('bun run docs:deps'));
+});
+
+test('Vitest groups share a config but never leak a name filter to another suite', () => {
+  const root = ['tests/docs/async-samples.test.ts', 'tests/docs/readme-fences.test.ts'];
+  const file = 'functions/tests/docs-and-generation/docs-sync.test.ts';
+  const groups = vitestGroups([...root, file, { file, testNamePattern: 'selected' }]);
+  assert.equal(groups.length, 3);
+  assert.deepEqual(groups[0].args.slice(-2), root);
+  assert.notEqual(groups[1].cwd, groups[0].cwd);
+  assert.ok(!groups[1].args.includes('-t'));
+  assert.deepEqual(groups[2].args.slice(-3), ['-t', 'selected', file.slice('functions/'.length)]);
 });

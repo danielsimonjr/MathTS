@@ -18,7 +18,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
 import { isNonCodeChange, isToolsTrackPath } from '../ci/classify-pr-changes.mjs';
@@ -196,3 +198,35 @@ test('events that are not pull_request and unreadable diffs stay on the full sui
     assert.equal(fullSuite(changes, { event }).full, true, event);
   }
 });
+
+test(
+  'a release pull request never takes the docs shortcut',
+  { skip: process.platform === 'win32' },
+  (t) => {
+    const dir = mkdtempSync(join(tmpdir(), 'release-classifier-'));
+    t.after(() => rmSync(dir, { recursive: true, force: true }));
+    const output = join(dir, 'output');
+    const classify = parse(action).runs.steps.find((step) => step.id === 'classify');
+    assert.equal(classify.env.HEAD_REF, '${{ github.head_ref }}');
+    assert.equal(classify.env.RELEASE_BRANCH, '${{ inputs.release-branch }}');
+    const result = spawnSync(
+      'bash',
+      ['-eo', 'pipefail', '-c', 'git() { echo docs/guide.md; }\n' + classify.run],
+      {
+        encoding: 'utf8',
+        env: {
+          ...process.env,
+          EVENT_NAME: 'pull_request',
+          HEAD_REF: 'custom-release',
+          RELEASE_BRANCH: 'custom-release',
+          GITHUB_OUTPUT: output,
+        },
+      }
+    );
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(
+      readFileSync(output, 'utf8'),
+      'docs_only=false\nnon_code=false\ndocs_gates=false\n'
+    );
+  }
+);
