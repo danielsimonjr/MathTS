@@ -6,14 +6,17 @@ import { createHash } from 'node:crypto';
 import { closeSync, lstatSync, openSync, unlinkSync } from 'node:fs';
 import { basename, relative, resolve } from 'node:path';
 import {
-  encodeDistribution,
-  packWorkbook,
+  encodeDistributionDetailed,
   readSource,
+  validateSourceModel,
   verifyDistribution,
+  type DocumentInfo,
+  type VerifiedDistribution,
 } from '../document/mdz.js';
 import { MAX_ARCHIVE_BYTES, MAX_SOURCE_BYTES } from '../document/mdz-zip.js';
 import { parseWorkbook, serializeWorkbook, validateWorkbookObject } from '../document/parser.js';
-import { updateSource } from '../document/update-source.js';
+import { updateSourceDetailed } from '../document/update-source.js';
+import type { Document } from 'yaml';
 import type { ParseResult, Workbook } from '../types.js';
 import { createExclusive, readBounded } from './file-bytes.js';
 import { hasZipHeader, isMdzPath, writeBytesAtomic } from './fs-atomic.js';
@@ -22,6 +25,44 @@ const SUPPORTED_VERSIONS = new Set(['1.0', '1', '2.0', '2']);
 const MAX_CANONICAL_CACHE = 16;
 const PARSED_RESULT_SYMBOL = Symbol.for('mathts.workbook.parsedResult');
 const canonicalYamlCache = new Map<string, string>();
+
+interface CachedVerifiedMdz {
+  sourceSha256: string;
+  info: DocumentInfo;
+  preview: Buffer;
+  workbook: Workbook;
+  /** One-shot unmutated YAML AST consumed at most once by an in-place edit. */
+  document?: Document;
+}
+
+const verifiedMdzCache = new Map<string, CachedVerifiedMdz>();
+
+function getCachedVerifiedMdz(
+  bytesSha256: string,
+  sourceSha256: string
+): CachedVerifiedMdz | undefined {
+  const hit = verifiedMdzCache.get(bytesSha256);
+  if (hit !== undefined && hit.sourceSha256 === sourceSha256) {
+    verifiedMdzCache.delete(bytesSha256);
+    verifiedMdzCache.set(bytesSha256, hit);
+    return hit;
+  }
+  return undefined;
+}
+
+function setCachedVerifiedMdz(bytesSha256: string, entry: CachedVerifiedMdz): void {
+  const existing = verifiedMdzCache.get(bytesSha256);
+  if (existing !== undefined) {
+    if (entry.document === undefined && existing.document !== undefined) {
+      entry = { ...entry, document: existing.document };
+    }
+    verifiedMdzCache.delete(bytesSha256);
+  } else if (verifiedMdzCache.size >= MAX_CANONICAL_CACHE) {
+    const oldest = verifiedMdzCache.keys().next().value;
+    if (oldest !== undefined) verifiedMdzCache.delete(oldest);
+  }
+  verifiedMdzCache.set(bytesSha256, entry);
+}
 
 function getCachedCanonical(sourceSha256: string): string | undefined {
   const hit = canonicalYamlCache.get(sourceSha256);
@@ -72,12 +113,17 @@ function fileFormat(path: string): DocumentFile['format'] {
   return 'mdz';
 }
 
-function snapshot(path: string, bytes: Buffer, prevalidated = false): DocumentFile {
+function snapshot(
+  path: string,
+  bytes: Buffer,
+  prevalidated = false,
+  preverifiedMdz?: VerifiedDistribution
+): DocumentFile {
   const format = fileFormat(path);
   if (format === 'mtsw' && hasZipHeader(bytes)) {
     throw new Error('This is a ZIP archive. Use a .mdz filename for a MathTS workbook.');
   }
-  const mdz = format === 'mdz' ? verifyDistribution(bytes) : undefined;
+  const mdz = format === 'mdz' ? (preverifiedMdz ?? verifyDistribution(bytes)) : undefined;
   const source = mdz?.source ?? bytes;
   const content = new TextDecoder('utf-8', { fatal: true }).decode(source);
   let parsedResult: ParseResult | undefined;
@@ -91,6 +137,16 @@ function snapshot(path: string, bytes: Buffer, prevalidated = false): DocumentFi
     parsedResult = { success: true, workbook: mdz.workbook };
   }
   const sha256 = hash(bytes);
+  const sourceSha256 = mdz ? hash(source) : sha256;
+  if (mdz) {
+    setCachedVerifiedMdz(sha256, {
+      sourceSha256,
+      info: mdz.info,
+      preview: mdz.preview,
+      workbook: mdz.workbook,
+      document: mdz.document,
+    });
+  }
   const doc: DocumentFile = {
     path: resolve(path),
     format,
@@ -98,7 +154,7 @@ function snapshot(path: string, bytes: Buffer, prevalidated = false): DocumentFi
     source,
     content,
     sha256,
-    sourceSha256: mdz ? hash(source) : sha256,
+    sourceSha256,
     ...(mdz ? { documentId: mdz.info.id, preview: mdz.preview.toString('utf8') } : {}),
   };
   if (parsedResult !== undefined) {
@@ -163,10 +219,11 @@ function publish(
   path: string,
   bytes: Buffer,
   previous?: DocumentFile,
-  prevalidated = false
+  prevalidated = false,
+  preverifiedMdz?: VerifiedDistribution
 ): DocumentFile {
   if (bytes.length > MAX_ARCHIVE_BYTES) throw new Error('Document exceeds 32 MiB');
-  const written = snapshot(path, bytes, prevalidated);
+  const written = snapshot(path, bytes, prevalidated, preverifiedMdz);
   if (previous) replace(previous, bytes);
   else createExclusive(path, bytes);
   return written;
@@ -187,7 +244,11 @@ export function createDocument(path: string, source: string, overwrite = false):
   const bytes = Buffer.from(source);
   const previous =
     overwrite && lstatSync(path, { throwIfNoEntry: false }) ? readDocument(path) : undefined;
-  return publish(path, fileFormat(path) === 'mdz' ? packWorkbook(bytes) : bytes, previous, true);
+  if (fileFormat(path) === 'mdz') {
+    const encoded = encodeDistributionDetailed(bytes);
+    return publish(path, encoded.bytes, previous, true, encoded);
+  }
+  return publish(path, bytes, previous, true);
 }
 
 /**
@@ -209,21 +270,69 @@ export function saveDocument(
   const format = fileFormat(path);
   // Node's native relative() resolves both paths and folds case on Windows.
   const same = original && relative(original.path, path) === '';
+  const originalBytesHash = original ? hash(original.bytes) : undefined;
+  const originalSourceHash = original ? hash(original.source) : undefined;
   if (
     original &&
-    (hash(original.bytes) !== original.sha256 || hash(original.source) !== original.sourceSha256)
+    (originalBytesHash !== original.sha256 || originalSourceHash !== original.sourceSha256)
   ) {
     throw new Error('Document snapshot was modified. Reopen the file.');
   }
-  const prior = original?.format === 'mdz' ? verifyDistribution(original.bytes) : undefined;
+  let prior: VerifiedDistribution | undefined;
+  let takePriorDocument: (() => Document | undefined) | undefined;
+  if (original?.format === 'mdz') {
+    const cached = getCachedVerifiedMdz(originalBytesHash!, originalSourceHash!);
+    if (cached) {
+      prior = {
+        source: original.source,
+        info: cached.info,
+        preview: cached.preview,
+        workbook: cached.workbook,
+      };
+      takePriorDocument = () => {
+        const doc = cached.document;
+        cached.document = undefined;
+        return doc;
+      };
+    } else {
+      prior = verifyDistribution(original.bytes);
+      takePriorDocument = () => {
+        const doc = prior?.document;
+        if (prior) prior.document = undefined;
+        return doc;
+      };
+    }
+  }
   let source: Buffer;
   let canonicalForWritten: string | undefined;
   let prevalidated = false;
+  let validatedForMdz: { raw: unknown; workbook: Workbook; document?: Document } | undefined;
+  let sourceUnchanged = false;
   if (original && (prior || format === 'mdz')) {
     if (original.source.length > MAX_SOURCE_BYTES) throw new Error('Workbook exceeds 8 MiB');
     if (!prior) readSource(original.source);
-    source = updateSource(prior?.source ?? original.source, workbook);
-    if (format === 'mtsw') readSource(source);
+    const updated = updateSourceDetailed(
+      prior?.source ?? original.source,
+      workbook,
+      prior ? { workbook: prior.workbook, takeDocument: takePriorDocument } : undefined
+    );
+    source = updated.source;
+    sourceUnchanged = updated.unchanged;
+    if (updated.raw !== undefined) {
+      validatedForMdz = {
+        raw: updated.raw,
+        workbook: updated.workbook,
+        document: updated.document,
+      };
+    }
+    if (format === 'mtsw') {
+      if (validatedForMdz) {
+        validateSourceModel(validatedForMdz.raw, validatedForMdz.workbook);
+      } else if (!sourceUnchanged || !prior) {
+        readSource(source);
+      }
+      prevalidated = true;
+    }
   } else {
     const validated = validateWorkbookObject(workbook);
     if (!validated.workbook || validated.warnings?.length) {
@@ -250,17 +359,24 @@ export function saveDocument(
       source = prevCanonical === serialized ? original.source : Buffer.from(serialized);
     }
   }
-  const bytes =
-    format === 'mtsw'
-      ? source
-      : original && prior && source.equals(prior.source)
-        ? original.bytes
-        : encodeDistribution(source, prior?.info);
+  let bytes: Buffer;
+  let preverifiedMdz: VerifiedDistribution | undefined;
+  if (format === 'mtsw') {
+    bytes = source;
+  } else if (original && prior && (sourceUnchanged || source.equals(prior.source))) {
+    bytes = original.bytes;
+    preverifiedMdz = prior;
+  } else {
+    const encoded = encodeDistributionDetailed(source, prior?.info, validatedForMdz);
+    bytes = encoded.bytes;
+    preverifiedMdz = encoded;
+  }
   const written = publish(
     path,
     bytes,
     same && !options.createOnly ? original : undefined,
-    prevalidated
+    prevalidated,
+    preverifiedMdz
   );
   if (canonicalForWritten !== undefined) {
     setCachedCanonical(written.sourceSha256, canonicalForWritten);

@@ -6,12 +6,12 @@ import { isDeepStrictEqual } from 'node:util';
 import { isMap, isNode, isScalar, isSeq, visit, type Document, type YAMLMap } from 'yaml';
 import type { Cell, Workbook } from '../types.js';
 import { renamedFrom } from './edit.js';
-import { readYamlDocument } from './mdz.js';
+import { decodeYaml } from './mdz.js';
 import { parseWorkbookDocument } from './parser.js';
 import { assertNoPollution } from './yaml-safe.js';
 
-function model(document: Document): Workbook {
-  const parsed = parseWorkbookDocument(document.toJS({ maxAliasCount: 0 }));
+function modelFromRaw(raw: unknown): Workbook {
+  const parsed = parseWorkbookDocument(raw);
   if (!parsed.workbook || parsed.warnings?.length)
     throw new Error(parsed.errors?.[0] ?? parsed.warnings?.[0] ?? 'Invalid workbook');
   return parsed.workbook;
@@ -137,21 +137,61 @@ function patchRows(document: Document, sequence: unknown, before: Cell[], after:
   });
 }
 
+/** Result of {@link updateSourceDetailed}, carrying the verified model to avoid redundant reparsing. */
+export interface UpdateSourceResult {
+  source: Buffer;
+  raw?: unknown;
+  workbook: Workbook;
+  document?: Document;
+  unchanged: boolean;
+}
+
+/** Optional already-verified prior state for {@link updateSourceDetailed}. */
+export interface UpdateSourcePrior {
+  workbook: Workbook;
+  /** One-shot accessor that transfers ownership of an unmutated YAML Document AST. */
+  takeDocument?: () => Document | undefined;
+}
+
 /**
- * Apply edits to a verified workbook source, keeping the original bytes on a no-op.
- * The caller validates profile-specific graph and chart constraints before publishing.
+ * Apply edits to a verified workbook source, returning the edited bytes alongside
+ * the round-trip verified raw YAML object, parsed workbook model, and fresh AST.
  *
  * @param source - Original UTF-8 workbook source from a verified document.
  * @param next - Desired workbook, including any new cached outputs.
- * @returns Source bytes whose reparsed workbook matches the requested model.
- * @throws If source annotations cannot be attributed safely or a value cannot round-trip.
+ * @param prior - Optional already-parsed workbook and one-shot AST matching `source`.
+ * @returns Edited source bytes and verified model.
  */
-export function updateSource(source: Buffer, next: Workbook): Buffer {
-  const text = new TextDecoder('utf-8', { fatal: true }).decode(source);
-  const document = readYamlDocument(text);
-  const before = model(document);
+export function updateSourceDetailed(
+  source: Buffer,
+  next: Workbook,
+  prior?: UpdateSourcePrior
+): UpdateSourceResult {
   const expected = comparable(next);
-  if (isDeepStrictEqual(comparable(before), expected)) return Buffer.from(source);
+  if (prior && isDeepStrictEqual(comparable(prior.workbook), expected)) {
+    return { source: Buffer.from(source), workbook: prior.workbook, unchanged: true };
+  }
+  const text = new TextDecoder('utf-8', { fatal: true }).decode(source);
+  const cachedDoc = prior?.takeDocument?.();
+  let document: Document;
+  let before: Workbook;
+  if (cachedDoc && prior) {
+    document = cachedDoc;
+    before = prior.workbook;
+  } else {
+    const decoded = decodeYaml(text);
+    document = decoded.document;
+    before = modelFromRaw(decoded.value);
+    if (isDeepStrictEqual(comparable(before), expected)) {
+      return {
+        source: Buffer.from(source),
+        raw: decoded.value,
+        workbook: before,
+        document,
+        unchanged: true,
+      };
+    }
+  }
   assertNoPollution(next);
   if (before.version !== next.version)
     throw new Error('Cannot change workbook version when saving');
@@ -175,18 +215,39 @@ export function updateSource(source: Buffer, next: Workbook): Buffer {
   if (text.includes('\r\n')) edited = edited.replaceAll('\n', '\r\n');
   if (!text.endsWith('\n') && edited.endsWith('\n')) edited = edited.replace(/\r?\n$/, '');
   const bytes = Buffer.from(edited);
-  const verified = readYamlDocument(bytes.toString('utf8'));
+  const { document: verifiedDoc, value: verifiedRaw } = decodeYaml(edited);
+  const verifiedWorkbook = modelFromRaw(verifiedRaw);
   if (
-    !isDeepStrictEqual(comparable(model(verified)), expected) ||
-    !isDeepStrictEqual(verified.toJS({ maxAliasCount: 0 }), document.toJS({ maxAliasCount: 0 }))
+    !isDeepStrictEqual(comparable(verifiedWorkbook), expected) ||
+    !isDeepStrictEqual(verifiedRaw, document.toJS({ maxAliasCount: 0 }))
   ) {
     throw new Error(
       'Cannot save this edit without changing workbook values. Extract the source for review.'
     );
   }
-  return source.subarray(0, 3).equals(Buffer.from('\ufeff'))
+  const finalBytes = source.subarray(0, 3).equals(Buffer.from('\ufeff'))
     ? Buffer.concat([source.subarray(0, 3), bytes])
     : bytes;
+  return {
+    source: finalBytes,
+    raw: verifiedRaw,
+    workbook: verifiedWorkbook,
+    document: verifiedDoc,
+    unchanged: false,
+  };
+}
+
+/**
+ * Apply edits to a verified workbook source, keeping the original bytes on a no-op.
+ * The caller validates profile-specific graph and chart constraints before publishing.
+ *
+ * @param source - Original UTF-8 workbook source from a verified document.
+ * @param next - Desired workbook, including any new cached outputs.
+ * @returns Source bytes whose reparsed workbook matches the requested model.
+ * @throws If source annotations cannot be attributed safely or a value cannot round-trip.
+ */
+export function updateSource(source: Buffer, next: Workbook): Buffer {
+  return updateSourceDetailed(source, next).source;
 }
 
 /**
