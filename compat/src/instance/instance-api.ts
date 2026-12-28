@@ -565,12 +565,7 @@ export function wireCompatInstanceApi(
     });
   }
   const noopLoad = (): unknown => undefined;
-  const internalImport = importFactory(
-    instanceTyped as never,
-    noopLoad as never,
-    mathNs,
-    importedFactories
-  );
+  const internalImport = importFactory(instanceTyped, noopLoad, mathNs, importedFactories);
 
   let evaluator: InstanceEvaluator;
   /** Wired `evaluate` that `import` must not replace (#1549 safe-policy opt-in). */
