@@ -73,12 +73,17 @@ try {
   await page.getByRole('button', { name: 'Edit sum', exact: true }).click();
   await modal.getByRole('button', { name: 'Preview equation' }).click();
   const image = modal.locator('img.equation');
-  await image.waitFor();
+  const previewOutcome = modal.locator('img.equation, p.error');
+  await previewOutcome.first().waitFor();
+  if (await modal.locator('p.error').isVisible()) {
+    assert.fail('Equation preview failed: ' + (await modal.locator('p.error').textContent()));
+  }
   await image.evaluate((element) => element.decode());
   assert.match(await image.getAttribute('src'), /^data:image\/png;base64,/);
   await page.keyboard.press('Escape');
 
   await editor('n').fill('11');
+  assert.match(await page.title(), /•.*MathTS Workbench$/);
   await result('sum', /Stale/);
   await result('root', /Stale/);
   await result('check', /Stale/);
@@ -89,12 +94,23 @@ try {
   await click('#run-all');
   await result('check', /Failed/);
 
-  await click('#save');
+  // Ctrl+S while editing preserves active textarea focus.
+  await editor('sum').focus();
+  await page.keyboard.press('Control+s');
   await state(/saved/i);
+  assert.equal(
+    await page.evaluate(() => document.activeElement?.closest('.row')?.getAttribute('data-id')),
+    'sum'
+  );
   assert.match(await readFile(file, 'utf8'), /output: 66/);
+
   await click('#export');
   await state(/exported/i);
   assert.match(await readFile(html, 'utf8'), /66/);
+  // File shortcuts such as Ctrl+S still work when focus is inside the library search box.
+  await page.getByRole('searchbox').focus();
+  await page.keyboard.press('Control+s');
+  await state(/saved/i);
   await click('#tabs .tab.current .close');
   await click('#open');
   await result('sum', /^66$/);
@@ -105,6 +121,9 @@ try {
   await input.fill('1 + ');
   await input.press('End');
   await page.getByRole('searchbox').fill('abs(x)');
+  await page.keyboard.press('Enter');
+  assert.equal(await page.evaluate(() => document.activeElement?.id), 'library-insert');
+  assert.equal(await input.inputValue(), '1 + ');
   await click('#library-insert');
   assert.equal(await input.inputValue(), '1 + abs(-12)');
   // Library insertion selects the first argument for replacement by the keypad.
@@ -112,6 +131,26 @@ try {
   assert.equal(await input.inputValue(), '1 + abs(7)');
   await input.press('Control+Enter');
   await result('cell1', /^8$/);
+
+  // Enter in converter input focuses Insert; Markdown cells stay clean after Run all;
+  // Ctrl+Z / Ctrl+Shift+Z undo and redo worksheet mutations.
+  await page.locator('#convert-value').focus();
+  await page.keyboard.press('Enter');
+  assert.equal(await page.evaluate(() => document.activeElement?.id), 'convert-insert');
+  await click('#add');
+  await modal.getByRole('button', { name: 'Markdown', exact: true }).click();
+  await editor('cell2').fill('# Heading note');
+  await click('#run-all');
+  await state(/Completed · 2 cells/);
+  assert.equal(await row('cell2').locator('.result').textContent(), '—');
+  assert.equal(await row('cell2').locator('.result').isDisabled(), true);
+  await page.keyboard.press('Control+z');
+  await page.keyboard.press('Control+z');
+  assert.equal(await page.locator('#rows .row').count(), 1);
+  await page.keyboard.press('Control+Shift+Z');
+  assert.equal(await page.locator('#rows .row').count(), 2);
+  await page.keyboard.press('Control+z');
+  assert.equal(await page.locator('#rows .row').count(), 1);
 
   // Closing the native window and closing a single tab use separate prompts.
   const buttons = await app.evaluate(({ BrowserWindow, dialog }) => {

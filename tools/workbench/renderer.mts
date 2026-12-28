@@ -88,10 +88,12 @@ function message(text: string, error = false) {
 
 function update() {
   const { cells, metadata } = current.workbook;
+  const title = metadata.title || current.name;
   get('selection').textContent = current.selected
     ? 'Active cell  ·  ' + current.selected
     : 'No selection';
-  get('title').textContent = metadata.title || current.name;
+  get('title').textContent = title;
+  document.title = title + (current.dirty ? ' • ' : ' — ') + 'MathTS Workbench';
   get('count').textContent = cells.length + (cells.length === 1 ? ' cell' : ' cells');
   get<HTMLButtonElement>('undo').disabled = !current.canUndo;
   get<HTMLButtonElement>('redo').disabled = !current.canRedo;
@@ -109,8 +111,7 @@ function update() {
   host.dirty(changes);
 }
 
-function show(sheet: Sheet, focus = false) {
-  current = sheet;
+function renderTabs() {
   const tabs = get('tabs');
   tabs.replaceChildren();
   for (const s of sheets) {
@@ -128,6 +129,11 @@ function show(sheet: Sheet, focus = false) {
   add.id = 'new-tab';
   tabs.append(add);
   tabs.querySelector('.current')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+
+function show(sheet: Sheet, focus = false) {
+  current = sheet;
+  renderTabs();
   view = new Worksheet(sheet, update);
   view.draw(focus);
   message(sheet.running ? 'Running…' : sheet.results.size ? 'Ready · Stored results' : 'Ready');
@@ -151,7 +157,8 @@ async function save(sheet: Sheet, saveAs = false) {
       return false;
     }
     sheet.saved(file.token, file.name, workbook);
-    show(current);
+    renderTabs();
+    update();
     message('Saved ' + file.name);
     return !sheet.dirty;
   } finally {
@@ -357,9 +364,10 @@ window.addEventListener('keydown', (event) => {
     return;
   }
   if (!(event.ctrlKey || event.metaKey) || event.altKey) return;
+  const key = event.key.toLowerCase();
   if (
     (event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement) &&
-    event.key !== 'Enter'
+    (key === 'z' || key === 'y')
   )
     return;
   const shortcuts: Record<string, string> = {
@@ -371,7 +379,6 @@ window.addEventListener('keydown', (event) => {
     y: 'redo',
     enter: event.shiftKey ? 'run-all' : 'run-cell',
   };
-  const key = event.key.toLowerCase();
   if (!Object.hasOwn(shortcuts, key)) return;
   event.preventDefault();
   commands.emit('command', shortcuts[key]);

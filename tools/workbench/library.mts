@@ -158,7 +158,10 @@ function library(host: HTMLElement, actions: Actions) {
   });
   input.oninput = renderList;
   input.onkeydown = (event) => {
-    if (event.key === 'Enter' && !event.isComposing && !preview.hidden) insert.focus();
+    if (event.key === 'Enter' && !event.isComposing && !preview.hidden) {
+      event.preventDefault();
+      insert.focus();
+    }
   };
   // The library inserts the literal example in its preview. Angle mode applies to keypad templates.
   insert.onclick = () => actions.insert(...insertion(selected.source, false));
@@ -299,6 +302,12 @@ function converter(host: HTMLElement, actions: Actions) {
 
   from.onchange = () => targets(to.value);
   to.onchange = amount.oninput = () => void convert();
+  amount.onkeydown = (event) => {
+    if (event.key === 'Enter' && !event.isComposing && !insert.disabled) {
+      event.preventDefault();
+      insert.focus();
+    }
+  };
   swap.onclick = () => {
     const previous = from.value;
     from.value = to.value;

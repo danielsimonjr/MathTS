@@ -213,7 +213,10 @@ export class Sheet {
       JSON.stringify(cell.dependsOn ?? []) === JSON.stringify(deps)
     )
       return;
-    this.#replace(id, { ...cell, ...update, dependsOn: deps });
+    const { dependsOn: _dependsOn, ...rest } = cell;
+    const updated: Cell = { ...rest, id: update.id, type: update.type };
+    if (deps.length) updated.dependsOn = deps;
+    this.#replace(id, updated);
   }
 
   add(type: Cell['type']): string {
@@ -245,11 +248,12 @@ export class Sheet {
   }
 
   rename(title: string) {
-    if (title !== this.workbook.metadata.title) {
-      this.#change(this.workbook.cells, this.selected, this.stale, undefined, {
-        ...this.workbook.metadata,
-        title,
-      });
+    const next = title || undefined;
+    if (next !== this.workbook.metadata.title) {
+      const metadata = { ...this.workbook.metadata };
+      if (next === undefined) delete metadata.title;
+      else metadata.title = next;
+      this.#change(this.workbook.cells, this.selected, this.stale, undefined, metadata);
     }
   }
 

@@ -27,16 +27,16 @@ The first launch downloads the pinned Electron binary. A Linux desktop needs GTK
 
 - Select part of an expression, search **Functions**, **Constants** or **Units**, and choose **Insert**. Enter in search focuses the insertion button. The library inserts the displayed example and selects its first argument where applicable. On compact windows the book button opens the library.
 - Click the keypad heading to collapse it. Keypad angle mode inserts explicit units in trigonometric functions. Precision affects the display of numeric results. Both settings are local to the app.
-- **Convert** previews compatible units. Try `1 kB` and `1 KiB` with `B` as the target. The results are 1,000 and 1,024 respectively. **Insert** places the editable conversion in the selected expression.
+- **Convert** previews compatible units. Try `1 kB` and `1 KiB` with `B` as the target. The results are 1,000 and 1,024 respectively. Enter in the value field focuses **Insert**, which places the editable conversion in the selected expression.
 
-| Shortcut                | Action                                                      |
-| ----------------------- | ----------------------------------------------------------- |
-| Ctrl/⌘ + N, O, S or W   | New, open, save or close tab                                |
-| Ctrl/⌘ + Shift + S      | Save as                                                     |
-| Ctrl/⌘ + Enter          | Run selected cell and prerequisites                         |
-| Ctrl/⌘ + Shift + Enter  | Run all                                                     |
-| Ctrl/⌘ + Z or Shift + Z | Undo or redo a worksheet edit                               |
-| Escape                  | Dismiss a dialog or library drawer, or stop the current run |
+| Shortcut                   | Action                                                      |
+| -------------------------- | ----------------------------------------------------------- |
+| Ctrl/⌘ + N, O, S or W      | New, open, save or close tab                                |
+| Ctrl/⌘ + Shift + S         | Save as                                                     |
+| Ctrl/⌘ + Enter             | Run selected cell and prerequisites                         |
+| Ctrl/⌘ + Shift + Enter     | Run all                                                     |
+| Ctrl/⌘ + Z, Shift + Z or Y | Undo or redo a worksheet edit                               |
+| Escape                     | Dismiss a dialog or library drawer, or stop the current run |
 
 ## Files and limits
 
@@ -52,6 +52,6 @@ npm test --prefix tools/workbench
 npm run smoke --prefix tools/workbench
 ```
 
-The first command typechecks and tests the model, host, library, real execution and rendering. The second drives Electron with Playwright in a disposable profile. Linux uses headless Chromium. The test substitutes file choices and a close prompt, exercises the real bridge and reads the saved workbook and HTML. Set `WORKBENCH_SCREENSHOT` to an absolute PNG path for an initial-window capture.
+The first command typechecks and tests the model, host, library, real execution and rendering. The second drives Electron with Playwright in a disposable profile. Linux uses headless Chromium; Windows and macOS launch a native window. The test substitutes file choices and a close prompt, exercises the real bridge and reads the saved workbook and HTML. Set `WORKBENCH_SCREENSHOT` to an absolute PNG path for an initial-window capture.
 
 See the [design and implementation plan](DESIGN.md) and [tracking issue](https://github.com/danielsimonjr/MathTS/issues/3172).

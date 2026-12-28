@@ -201,3 +201,25 @@ test('edited, cancelled, and superseded requests cannot overwrite newer results'
   assert.equal(sheet.results.has('n'), false);
   assert.equal(sheet.workbook.cells[0].content, '11');
 });
+
+test('clearing dependsOn and title keeps canonical workbook shape', () => {
+  const sheet = new Sheet(blank(), 'Untitled');
+  sheet.rename('');
+  assert.equal(sheet.dirty, false);
+  assert.equal('title' in sheet.snapshot().metadata, false);
+
+  sheet.rename('Mechanics');
+  assert.equal(sheet.snapshot().metadata.title, 'Mechanics');
+  sheet.rename('');
+  assert.equal('title' in sheet.snapshot().metadata, false);
+  assert.equal(sheet.dirty, false);
+
+  const b = sheet.add('code');
+  sheet.configure(b, { id: b, type: 'code', dependsOn: ['cell1'] });
+  assert.deepEqual(sheet.snapshot().cells[1].dependsOn, ['cell1']);
+  sheet.configure(b, { id: b, type: 'code', dependsOn: [] });
+  assert.equal('dependsOn' in sheet.snapshot().cells[1], false);
+  const parsed = parseWorkbook(serializeWorkbook(sheet.snapshot()));
+  assert.ok(parsed.workbook);
+  assert.deepEqual(parsed.workbook, sheet.snapshot());
+});
