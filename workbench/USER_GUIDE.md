@@ -118,10 +118,10 @@ Each open workbook lives in its own tab in the **Tab Strip** (`#tabs`) with inde
 
 ### Tab Indicators (Unsaved Changes & Running State)
 
-| Indicator                                            | Meaning                                                                                                                                                                                                                                                                              |
-| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **`•`** after tab name (e.g., `lightspeed.mtsw •`)   | The tab has unsaved changes relative to its initial or last-saved snapshot. **Running cells and producing new or changed results also marks the tab dirty**, because results are persisted in `.mtsw` files. Undoing all edits back to the saved state clears the dot automatically. |
-| **`…`** after tab name (e.g., `lightspeed.mtsw • …`) | A calculation is currently executing in the background for this tab.                                                                                                                                                                                                                 |
+| Indicator                                            | Meaning                                                                                                                                                                                                                                                                           |
+| ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **`•`** after tab name (e.g., `lightspeed.mtsw •`)   | The tab has unsaved changes relative to its initial or last-saved snapshot. **Running cells and producing new or changed results also marks the tab dirty**, because both workbook formats store results. Undoing all edits back to the saved state clears the dot automatically. |
+| **`…`** after tab name (e.g., `lightspeed.mtsw • …`) | A calculation is currently executing in the background for this tab.                                                                                                                                                                                                              |
 
 You can switch to another tab while a calculation is running; the background run continues to completion, stores its results in that tab, and clears the `…` indicator when done.
 
@@ -138,6 +138,8 @@ You can switch to another tab while a calculation is running; the background run
   > **Discard unsaved changes in this window?**
   > _Choose Cancel to return to your workbooks and save your changes._
   > Buttons: **Cancel** (default) | **Discard changes**.
+
+Wait for **Saved** before closing the window. Closing can interrupt a file read or the preparation of a save. Once a write has begun, it can finish even after the window closes.
 
 ### Duplicate-File Handling
 
@@ -304,6 +306,7 @@ For an MDZ workbook, **Run cell** and **Run all** ask for confirmation every tim
   - If any cell errors or any `test` cell fails, the status bar highlights in red: **`Check failed tests and cell errors`**.
 - **Run cell** (`Ctrl+Enter` / `⌘+Enter`, or the teal **Run** key on the Scientific Keypad): Evaluates the currently selected cell **along with all of its transitive prerequisite cells** in dependency order.
 - **Stop** (red **Stop** button replacing **Run cell** during execution, or press `Escape` when no dialog or compact library drawer is open): Immediately cancels the active run, terminates the worker thread, and sets the status bar to **`Stopped`**.
+- If you decline **Run once** for an MDZ workbook, the status reads **`Run cancelled`**. A late reply from an earlier run cannot replace **`Stopped`** or change the status of a newer run.
 
 > Workbench exposes **Run all**, **Run cell**, and **Stop**—there is no separate "Run Stale" or "Run From Here" command.
 
@@ -331,7 +334,7 @@ Calculations never run on the UI thread:
 - **Timeout:** Each run is capped at **30 seconds** (`The calculation timed out.`).
 - **Concurrency:** At most **2 runs** can execute simultaneously across tabs in one window (`Wait for a running calculation to finish.`).
 - **Payload limit:** Serialized run results cannot exceed **4 MiB** (`Results exceed 4 MiB. Run a smaller selection.`).
-- **Value serialization:** Plain JSON-safe values (finite numbers, strings, booleans, `null`, plain objects/arrays) retain their typed `value` so **Result precision** can reformat numbers live. Rich MathTS instances (units, complex numbers, fractions, BigNumbers, matrices) are converted to their formatted display text (`formatResult`).
+- **Stored results** retain numbers (including `NaN`, `Infinity` and `-Infinity`), strings, Booleans, `null`, plain objects and arrays. If two rows reference the same data, Workbench saves separate copies. It stores cyclic results and special MathTS objects such as units or fractions as display text.
 
 ---
 
@@ -435,6 +438,10 @@ Opening a file does not run any cells. An MDZ tab displays **MDZ · Stored value
 - **Save as** (`Ctrl/⌘+Shift+S`) saves a copy in the current format. To convert formats, use the arrow beside **Save** and choose **Save as MDZ (.mdz)…** or **Save as YAML (.mtsw)…**.
 - Choose a new filename. After a successful save, the tab follows the new file and the original stays untouched. If saving fails, the tab retains the previous file and your edits.
 
+Workbench saves the state of the tab when you click **Save**. You can keep editing. If the **•** remains after the save, save again to include those later edits.
+
+Each window has one file worker. Opening a workbook, saving and preparing a static export all use it. If you see **`Wait for the current file operation to finish.`**, wait and retry the command. **Stop** cancels a calculation only.
+
 ### Recovery and sharing
 
 Use **Save as YAML (.mtsw)…** to recover the current editable source, including unsaved edits. To recover the exact bytes stored on disk, use the [workbook CLI](../workbook/README.md) and choose a fresh output path. These commands inspect and extract the archive without running any cells.
@@ -511,7 +518,7 @@ Click **Export** in the top command bar to generate a single, **offline, self-co
 
 1. Workbench takes a snapshot of the active tab's **current in-memory state—including unsaved edits**.
 2. A native **Export HTML** save dialog opens, suggesting `<sanitized-title>.html`.
-3. Workbench invokes the `@danielsimonjr/mathts-workbook` CLI exporter with `--format html --no-run` in a temporary directory (30-second timeout; temp files are cleaned up automatically).
+3. The file worker writes a temporary snapshot in the current format. Workbench runs the workbook CLI with `--format html --no-run`, allows 30 seconds for the exporter and removes the temporary files afterward.
 4. **Export never runs cells.** Run a reviewed workbook first to refresh values and chart series. For MDZ, every desktop report warns about stored values and leaves test badges neutral, even after a run in the editor.
 
 ### What Is Included in the Exported HTML
@@ -572,6 +579,8 @@ Workbench surfaces errors in four places depending on context:
 | Workbook changed on disk                                                                             | Another tab or application changed the original file.                                 | Use `Ctrl/⌘+Shift+S` to keep your edits in a new file.                                                                    |
 | `The target is already open in another tab.`                                                         | Another tab holds the selected destination.                                           | Choose an unused file name.                                                                                               |
 | `The operation failed. Check the selected file and permissions.`                                     | Native filesystem or child-process error (raw paths are scrubbed for sandbox safety). | Verify the target directory exists, is writable, and is not locked by another process.                                    |
+| `The file operation timed out.`                                                                      | Opening a file or preparing a snapshot took more than 30 seconds.                     | Retry the command. If it keeps timing out, reduce large data cells or cached results.                                     |
+| `Wait for the current file operation to finish.`                                                     | An open, save or export is using the file worker.                                     | Let it finish, then retry. The command is not queued.                                                                     |
 | `The calculation timed out.` / `The calculation worker stopped.`                                     | A run exceeded the **30-second** limit or exhausted the **512 MiB** worker heap.      | Simplify the expression or reduce input size; the terminated worker respawns automatically on your next run.              |
 | `Wait for a running calculation to finish.`                                                          | Two tabs are already running calculations simultaneously.                             | Wait for one run to finish, or switch to a running tab and click **Stop** (`Escape`).                                     |
 | `Results exceed 4 MiB. Run a smaller selection.`                                                     | Combined formatted outputs from a run exceed the 4 MiB IPC payload cap.               | Reduce large array/matrix outputs or use **Run cell** on a smaller selection.                                             |

@@ -103,7 +103,8 @@ flowchart TD
     Guard --> Host
   end
 
-  subgraph Workers["Isolated Execution & Rendering Processes"]
+  subgraph Workers["Worker threads and export subprocess"]
+    FileWorker["Document worker (document-worker.mts, 512 MiB, one request per window)"]
     CalcWorker["Calculation Worker (worker.mts: worker_threads, 512 MB, 30 s, createExecutor)"]
     PrevWorker["Equation Preview Worker (preview-worker.mts: 384 MB, @danielsimonjr/sciengjs render)"]
     ExportProc["Static HTML Export Subprocess (ELECTRON_RUN_AS_NODE=1, mtsw export --format html --no-run)"]
@@ -111,6 +112,7 @@ flowchart TD
 
   Renderer -->|"IPC invoke/send"| Bridge
   Bridge --> Guard
+  Host --> FileWorker
   Host --> CalcWorker
   Host --> PrevWorker
   Host --> ExportProc
@@ -310,13 +312,15 @@ The workbench package lives at **`workbench/`** (replacing legacy pre-workspace 
 | `workbench/main.mts`                         | `dist/main.mjs`                         | Electron Main            | Window creation, security lockdown, native dialogs, IPC routing                                                |
 | `workbench/preload.mts`                      | `dist/preload.cjs`                      | Electron Preload (CJS)   | Context-isolated `window.workbench` bridge                                                                     |
 | `workbench/host.mts`                         | Bundled into `index.js` & `main.mjs`    | Node / Electron Main     | `DesktopHost`: file handles, validation, worker lifecycle, HTML export, unit conversion                        |
+| `workbench/documents.mts`                    | Bundled into host and document worker   | Node / Electron Main     | `DocumentWorker`, request types and shared snapshot validation                                                 |
+| `workbench/document-worker.mts`              | `dist/document-worker.mjs`              | Node `worker_threads`    | Read and validate documents, prepare snapshots and write YAML or MDZ files                                     |
 | `workbench/worker.mts`                       | `dist/worker.mjs`                       | Node `worker_threads`    | Isolated workbook execution via `createExecutor().runReport()`                                                 |
 | `workbench/preview.mts`                      | Bundled into `index.js` & `main.mjs`    | Node / Electron Main     | Single-slot `AbortSignal`-aware equation preview worker coordinator                                            |
 | `workbench/preview-worker.mts`               | `dist/preview-worker.mjs`               | Node `worker_threads`    | Offline MathTS → MathML → `@danielsimonjr/sciengjs` PNG renderer                                               |
 | `workbench/renderer.mts`                     | `dist/renderer.js`                      | Browser (Chrome 130 ESM) | Top-level desktop UI controller, FourJS `EventEmitter` command bus, keyboard shortcuts                         |
-| `workbench/worksheet.mts`                    | Bundled into `renderer.js`              | Browser                  | Active-tab worksheet DOM, syntax-highlight overlay, cell settings & preview modals                             |
+| `workbench/worksheet.mts`                    | Bundled into `renderer.js`              | Browser                  | `WorksheetView` manages the active worksheet DOM, highlighting, cell settings and previews                     |
 | `workbench/library.mts`                      | Bundled into `renderer.js`              | Browser                  | FourJS-UI (`mountUI`) library category tabs, searchable catalog, scientific keypad, unit converter             |
-| `workbench/controls.mts`                     | Bundled into `renderer.js`              | Browser                  | Safe text-only DOM builders, Lucide icon wrapper, native `<dialog>` helper                                     |
+| `workbench/controls.mts`                     | Bundled into `renderer.js`              | Browser                  | `getControl`, text-only DOM builders, Lucide icons and native `<dialog>` helper                                |
 | `workbench/catalog.mts`                      | Bundled into `index.js` & `renderer.js` | Node & Browser           | Static catalog (Functions, Constants, Units), keypad layout, `insertion()`, `validPair()`, `conversionValue()` |
 | `workbench/model.mts`                        | Bundled into `index.js` & `renderer.js` | Node & Browser           | Immutable per-tab `Sheet` model, undo/redo, invalidation, `blank()`, `starter()`                               |
 | `workbench/contract.mts`                     | Declarations (`dist/contract.d.ts`)     | Shared Types             | `Workbench`, `OpenFile`, `SaveFile`, `Run`, `Result`                                                           |
@@ -356,6 +360,7 @@ Each open tab in `@danielsimonjr/mathts-workbench` is managed by an instance of 
 - **Transitive Invalidation**: Editing cell content or configuration computes transitive `dependents(cells, [id])`, marks affected cells stale, and strips cached `output`/`error` from affected cells so stale values are never misread as current.
 - **Dependency Safety**: `configure()` validates identifier syntax (`^[A-Za-z_][A-Za-z_0-9]*$`), rejects duplicate IDs, rejects missing dependencies, rejects cycles, and blocks renaming or deleting a cell while another cell lists it in `dependsOn`.
 - **In-Flight Run Reconciliation**: `start(requestId, only)` captures a `structuredClone` snapshot and sets `#acceptReply = true`. Any edit, undo, redo, or cancellation clears `#acceptReply` so delayed replies from superseded runs are safely discarded by `finish()`. On accepted partial reruns, any downstream dependents whose upstream output changed are automatically marked stale.
+- **Cancellation** — `Sheet.stop(requestId)` returns `false` for a stopped or superseded request. This prevents a delayed error from overwriting a newer status. To stop the active calculation the renderer clears the sheet’s pending run and calls `DesktopHost.cancel(id)`. Declining an MDZ run reports `Run cancelled`.
 - **Zero-Execution Starter**: `starter()` returns a 6-cell workbook (`n`, `sum`, `root`, `angle`, `storage`, `check`) with pre-populated `output` values so initial launch never triggers evaluation.
 
 ---
@@ -375,13 +380,17 @@ Each open tab in `@danielsimonjr/mathts-workbench` is managed by an instance of 
    - Exposes only the 9 methods of `window.workbench`: `open`, `save`, `exportHtml`, `run`, `cancel`, `release`, `preview`, `convert`, and `dirty`. No raw `ipcRenderer`, `fs`, `child_process`, or file paths enter the renderer.
    - Every IPC handler verifies `trusted(event)` (matching `event.sender`, `event.senderFrame === mainFrame`, and exact local page URL) and sanitizes OS errors containing filesystem paths.
 3. **Opaque Document Tokens & Disk Conflict Checks** (`workbench/host.mts`):
-   - Each token identifies a `DocumentFile` snapshot in the host, including format, original bytes and the whole-file SHA-256 digest. Windows path comparisons ignore case. Opening the same path twice creates separate tokens.
+   - Each token identifies a host-side `Snapshot` with the format, original bytes and whole-file SHA-256 digest. Only the token, name and workbook pass to the renderer on open. Windows path comparisons ignore case. Opening the same path twice creates separate tokens.
    - `DesktopHost.save()` rechecks token ownership after dialogs. For an in-place save, `saveDocument` compares the current disk digest with the original before replacing the file. A change in another tab or application can invalidate the snapshot. A duplicate tab alone does not block an in-place save. The other-tab target check applies only when choosing a new destination.
    - Save As requires an unused destination and returns a new token. The original remains on disk. Pass the active token to `run` and `exportHtml` to retain the archive consent and static-report rules.
-4. **Isolated Calculation Worker** (`workbench/worker.mts` + `DesktopHost.run()`):
+4. **Document worker** (`workbench/documents.mts` and `workbench/document-worker.mts`)
+   - Each window can run one file worker request at a time. The host rejects overlapping requests. A save uses separate preparation and write requests, so a native dialog does not occupy the worker. The renderer suppresses repeated saves of the same tab and keeps later edits marked as unsaved.
+   - The worker reads and verifies files, validates serialized snapshots, checks whether an in-place YAML edit would normalize the source and calls `saveDocument` for approved writes. Calculations and equation previews use independent workers.
+   - The worker has a 512 MiB V8 old-generation limit. Open and preparation each time out after 30 seconds. Closing the host cancels these requests. A write in progress has no timeout and can finish cleanup on close. The host checks the token again after the write so a released token stays invalid.
+5. **Isolated Calculation Worker** (`workbench/worker.mts` + `DesktopHost.run()`):
    - Runs in Node `worker_threads` with `maxOldGenerationSizeMb: 512`, a default 30-second timeout, a maximum of 2 concurrent runs per window, and a 4 MiB serialized response cap.
-   - Reuses an idle worker process for loaded modules, but instantiates a fresh `createExecutor(workbook)` per run so evaluation scopes never leak across tabs or runs.
-   - Only plain JSON-safe primitives/arrays/objects are returned in `result.value`; class instances (`Unit`, `Complex`, `Fraction`, `Matrix`, etc.) carry their `formatResult()` display string in `result.output`.
+   - Reuses an idle worker thread for loaded modules, but instantiates a fresh `createExecutor(workbook)` per run so evaluation scopes never leak across tabs or runs.
+   - `result.output` contains formatted text. `result.value` preserves numbers (including infinities and `NaN`), strings, Booleans, `null`, arrays and plain objects. The worker copies repeated references independently to avoid YAML aliases. Cyclic values and class instances use the formatted text.
 
 ---
 
@@ -468,7 +477,7 @@ Key invariants verified by `workbench/preview.test.mts` and `workbench/smoke.mjs
   - `allowNetwork: 'none'` prevents external font or asset fetches.
   - Worker heap capped at 384 MiB (`maxOldGenerationSizeMb: 384`), SciEngJS internal limit `192` MiB / `12,000` ms, outer worker watchdog `30,000` ms.
   - Output checked for `mime === 'image/png'`, exact 8-byte PNG signature (`89504e470d0a1a0a`), byte length `<= 1 MiB`, and decoded IHDR pixel area (`width * height <= 4,000,000`).
-- **Preview lifetime** — Closing the preview dialog discards late results. The single preview slot remains occupied until the worker finishes or times out. A caller can cancel through `AbortSignal`, and closing the window calls `DesktopHost.dispose()` to stop active work.
+- **Preview lifetime** — Closing the preview dialog discards late results. The single preview slot remains occupied until the worker finishes or times out. A caller can cancel through `AbortSignal`, and closing the window calls `DesktopHost.dispose()` to abort an active preview.
 - **Accessible Presentation**: Rendered as a native `<img class="equation">` with the original MathTS expression as `alt` text; a failed preview leaves the cell source untouched.
 
 ---
@@ -574,12 +583,12 @@ The legacy December 2025 specification proposed Three.js (`three`) for 3D visual
 
 When a user clicks **Export** in `@danielsimonjr/mathts-workbench`:
 
-1. The renderer sends `current.snapshot()` and `current.token` to `DesktopHost.exportHtml()`, including unsaved edits. The host stages `snapshot.mtsw` or `snapshot.mdz` in the current format so the CLI applies the correct MDZ rules.
-2. `DesktopHost.exportHtml()` validates the serialized workbook, opens a native save dialog filtered to `.html`, writes the snapshot to a private temporary directory (`mode: 0o600`), and spawns `@danielsimonjr/mathts-workbook`'s `dist/cli.js` with:
+1. The renderer sends `current.snapshot()` and `current.token` to `DesktopHost.exportHtml()`, including unsaved edits. The document worker prepares and validates the snapshot.
+2. The host opens a native save dialog filtered to `.html`. The document worker writes `snapshot.mtsw` or `snapshot.mdz` in a private temporary directory, preserving the current format. The host then runs the workbook CLI (`dist/cli.js`).
    ```text
    export <snapshot> --format html --no-run -o <target.html>
    ```
-   under `ELECTRON_RUN_AS_NODE=1` with abort and timeout guards (`SIGKILL`, `windowsHide: true`).
+   The subprocess runs with `ELECTRON_RUN_AS_NODE=1` and `windowsHide: true`. The host aborts it on close or terminates it on timeout.
 3. `--no-run` keeps the export static. For MDZ the report carries a warning and leaves test badges neutral, even when cached values are available.
 4. `toHTML()` emits one offline HTML document with escaped content, native MathML and inline SVG plots. Desktop YAML exports use a cached Boolean for a pass or fail badge. A test with only a stored error gets a neutral `○`. The amber `⚠` badge requires an error from a live CLI export run.
 
@@ -828,17 +837,18 @@ Exported from `workbook/src/index.ts` (`@danielsimonjr/mathts-workbook`):
 
 ## 13. Verification & Test Architecture (**Shipped**)
 
-`@danielsimonjr/mathts-workbench` is verified across two complementary test tiers (see also [Workbench README § Testing & Smoke Tests](../../../workbench/README.md#testing--smoke-tests)):
+The Workbook desktop workflow checks three parts of `@danielsimonjr/mathts-workbench`. See [Workbench testing and smoke tests](../../../workbench/README.md#testing--smoke-tests).
 
 1. **Unit & Integration Suite (`bunx turbo run typecheck test --filter=@danielsimonjr/mathts-workbench`)** — runs `workbench/run-tests.mjs` against compiled `dist/*.test.mjs`:
-   - `model.test.mts`: Tab state, undo/redo coalescing, transitive invalidation, cycle/missing-ID guards, delayed/superseded run reply rejection, tab isolation.
-   - `host.test.mts`: Open/save dialogs, YAML normalization consent, SHA-256 disk-change conflict detection, worker cancellation/timeouts, HTML export subprocess, unit conversion errors.
+   - `model.test.mts` covers tab state, undo and redo, dependency validation, cancellation races, stored verdicts and typed results.
+   - `host.test.mts` covers overlapping file requests, timeouts, released tokens, disk conflicts, YAML normalization, run cancellation, HTML export and unit conversion.
    - `library.test.mts`: Evaluates every catalog entry and keypad template against the real `@danielsimonjr/mathts-workbook` executor; verifies SI/IEC unit conversions and allowlist rejection (`validPair`, `conversionValue`).
    - `preview.test.mts`: Verifies local workspace externals in built bundles, rejects empty/oversized/HTML inputs, verifies real `@danielsimonjr/sciengjs` PNG output magic bytes/bounds, single-slot concurrency, and `AbortSignal` cancellation.
 2. **End-to-End Desktop Smoke Suite (`bun run --filter @danielsimonjr/mathts-workbench smoke`)** — drives the built Electron binary via Playwright (`workbench/smoke.mjs`) in a disposable user-data directory:
    - Asserts `BrowserWindow` security flags (`sandbox: true`, `nodeIntegration: false`, `contextIsolation: true`, `webSecurity: true`) and absence of privileged globals in the renderer.
    - Exercises real SciEngJS equation preview modal, live editing, stale invalidation, single-cell and full-sheet runs, failed test assertions, `Ctrl+S` focus preservation, YAML and MDZ saves, MDZ consent and cancellation, and static HTML export.
    - Supports `WORKBENCH_SCREENSHOT=/abs/path.png` for deterministic window captures.
+3. **Installed packages** — `workbench/installed-workbook.mjs` and `workbench/installed-workbench.mjs` run against packed installations on Linux, macOS and Windows. The Workbench check creates and edits an MDZ archive through `DesktopHost`, reopens it and verifies the title and document ID.
 
 ---
 

@@ -28,7 +28,7 @@ Workbench is a workspace package (`workbench/`) in the MathTS monorepo. It build
 - **Explicit, isolated execution** — Opening either format displays stored values without running any cells. Running a cell or whole sheet executes in a Node `worker_threads` worker with a fresh MathTS executor scope, memory limits, and cancellation/timeout handling.
 - **Scientific tools** — Searchable **Functions**, **Constants**, and **Units** library, collapsible scientific keypad with local Radians/Degrees angle insertion and result display precision settings, and an allowlisted unit converter (including decimal SI prefixes like `kB` and binary IEC prefixes like `KiB`).
 - **Offline equation previews** — Parses MathTS expressions into MathML and renders local PNG previews via SciEngJS in a dedicated worker without evaluating the expression.
-- **Local file handling** — Workbench limits decoded YAML to 4 MiB, checks for changes on disk before saving and prompts before normalizing an edited YAML original. HTML export includes unsaved edits without executing cells.
+- **Local file handling** — A dedicated worker reads workbooks, prepares snapshots and writes files. Workbench limits decoded YAML to 4 MiB, checks for changes on disk before saving and prompts before normalizing an edited YAML original. HTML export includes unsaved edits without executing cells.
 - **Hardened Electron sandbox** — Renderer runs with `sandbox: true`, `contextIsolation: true`, `nodeIntegration: false`, `webSecurity: true`, strict Content-Security-Policy, a minimal `window.workbench` preload bridge, and per-frame IPC sender validation.
 
 ---
@@ -84,6 +84,8 @@ To use only the programmatic Node API (without the desktop GUI), omit `electron`
 npm install @danielsimonjr/mathts-workbench
 ```
 
+For TypeScript projects, install `@types/node` as a development dependency. With TypeScript 7, include `"types": ["node"]` in `compilerOptions` so declarations using `Buffer` resolve.
+
 ---
 
 ## Building
@@ -119,18 +121,19 @@ bun run --filter @danielsimonjr/mathts-workbench clean
 
 `build.mjs` runs `esbuild` and then invokes `tsc -p tsconfig.dts.json` to emit TypeScript declarations. It produces:
 
-| Artifact(s)                                                                                                            | Source                          | Format / Target                                                                                   |
-| ---------------------------------------------------------------------------------------------------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `dist/index.js` (+ `.map`)                                                                                             | `index.mts`                     | ESM, Node 22, external packages — programmatic Node API (`exports["."].import`)                   |
-| `dist/cli.js` (+ `.map`)                                                                                               | `cli.mts`                       | ESM, Node 22, external packages, `#!/usr/bin/env node` banner (`bin.mathts-workbench`)            |
-| `dist/main.mjs` (+ `.map`)                                                                                             | `main.mts`                      | ESM, Node 22, external packages — Electron main process                                           |
-| `dist/worker.mjs` (+ `.map`)                                                                                           | `worker.mts`                    | ESM, Node 22, external packages — calculation `worker_threads` entry                              |
-| `dist/preview-worker.mjs` (+ `.map`)                                                                                   | `preview-worker.mts`            | ESM, Node 22, external packages — SciEngJS equation preview worker                                |
-| `dist/*.test.mjs` (+ `.map`)                                                                                           | `*.test.mts`                    | ESM, Node 22 — compiled unit test files (excluded from published package)                         |
-| `dist/preload.cjs` (+ `.map`)                                                                                          | `preload.mts`                   | CJS, Node 22 — Electron sandboxed preload bridge                                                  |
-| `dist/renderer.js` (+ `.map`)                                                                                          | `renderer.mts`                  | ESM, Chrome 130, bundled — browser renderer script                                                |
-| `dist/index.html`, `dist/workbench.css`, `dist/library.css`                                                            | Copied from `workbench/`        | Static renderer shell and stylesheets                                                             |
-| `dist/index.d.ts`, `dist/host.d.ts`, `dist/model.d.ts`, `dist/preview.d.ts`, `dist/catalog.d.ts`, `dist/contract.d.ts` | Emitted via `tsconfig.dts.json` | `.d.mts` outputs normalized to `.d.ts` with `./*.js` specifiers for NodeNext & bundler resolution |
+| Artifact(s)                                                 | Source                          | Format / Target                                                                                                        |
+| ----------------------------------------------------------- | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `dist/index.js` (+ `.map`)                                  | `index.mts`                     | ESM, Node 22, external packages — programmatic Node API (`exports["."].import`)                                        |
+| `dist/cli.js` (+ `.map`)                                    | `cli.mts`                       | ESM, Node 22, external packages, `#!/usr/bin/env node` banner (`bin.mathts-workbench`)                                 |
+| `dist/main.mjs` (+ `.map`)                                  | `main.mts`                      | ESM, Node 22, external packages — Electron main process                                                                |
+| `dist/document-worker.mjs` (+ `.map`)                       | `document-worker.mts`           | ESM, Node 22, external packages — workbook I/O, snapshot validation and archive processing                             |
+| `dist/worker.mjs` (+ `.map`)                                | `worker.mts`                    | ESM, Node 22, external packages — calculation `worker_threads` entry                                                   |
+| `dist/preview-worker.mjs` (+ `.map`)                        | `preview-worker.mts`            | ESM, Node 22, external packages — SciEngJS equation preview worker                                                     |
+| `dist/*.test.mjs` (+ `.map`)                                | `*.test.mts`                    | ESM, Node 22 — compiled unit test files (excluded from published package)                                              |
+| `dist/preload.cjs` (+ `.map`)                               | `preload.mts`                   | CJS, Node 22 — Electron sandboxed preload bridge                                                                       |
+| `dist/renderer.js` (+ `.map`)                               | `renderer.mts`                  | ESM, Chrome 130, bundled — browser renderer script                                                                     |
+| `dist/index.html`, `dist/workbench.css`, `dist/library.css` | Copied from `workbench/`        | Static renderer shell and stylesheets                                                                                  |
+| `dist/*.d.ts`                                               | Emitted via `tsconfig.dts.json` | Type declarations with `./*.js` specifiers for NodeNext and bundler resolution. `dist/index.d.ts` is the public entry. |
 
 Type declaration generation runs automatically as part of `node build.mjs` (there is no separate `build:types` script).
 
@@ -207,12 +210,12 @@ bunx turbo run typecheck test --filter=@danielsimonjr/mathts-workbench
 
 Both `test` and `test:coverage` in `workbench/package.json` execute `node run-tests.mjs`. `run-tests.mjs` discovers all compiled `dist/*.test.mjs` files (build first) and runs them via Node's built-in test runner (`node --test`):
 
-| Test file          | Coverage                                                                                                                                                                  |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `host.test.mts`    | `DesktopHost` file open/save, YAML normalization prompts, disk conflict detection, worker execution, timeout/cancellation, HTML export, unit conversions, `suggestedName` |
-| `model.test.mts`   | `Sheet`, `blank`, `starter`, dependency invalidation, partial/full reruns, stale results, undo/redo, tab isolation                                                        |
-| `library.test.mts` | `catalog`, `unitGroups`, `validPair`, `conversionValue`, `keypadRows`, `insertion`, and evaluation of every offered library example against the real executor             |
-| `preview.test.mts` | `preview` validation, concurrency guard, non-evaluating MathML-to-PNG rendering, and external workspace resolution checks                                                 |
+| Test file          | Coverage                                                                                                                                                      |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `host.test.mts`    | File worker concurrency and timeouts, token release, disk conflicts, YAML normalization, calculation cancellation, HTML export, conversions and filenames     |
+| `model.test.mts`   | Tab state, stale and cancelled runs, typed outputs, MDZ test verdicts, undo and redo                                                                          |
+| `library.test.mts` | `catalog`, `unitGroups`, `validPair`, `conversionValue`, `keypadRows`, `insertion`, and evaluation of every offered library example against the real executor |
+| `preview.test.mts` | `preview` validation, concurrency guard, non-evaluating MathML-to-PNG rendering, and external workspace resolution checks                                     |
 
 To run a single compiled test file directly after building:
 
@@ -231,6 +234,10 @@ The `smoke` script runs `bun run build && node smoke.mjs`. It launches the built
 - Stubs only native OS dialogs (`showOpenDialog`, `showSaveDialog`, `showMessageBoxSync`) while exercising the real preload bridge, workers, filesystem I/O, and HTML export.
 - Verifies Electron `webPreferences` (`sandbox: true`, `nodeIntegration: false`, `contextIsolation: true`, `webSecurity: true`) and renderer isolation (`window.require`, `window.process`, `window.open`).
 - Tests equation preview PNG decoding, editing and stale invalidation, single-cell and full runs, `Ctrl+S` save and disk verification, static HTML export, library search/insertion, keypad entry, unit conversion, Markdown cell execution, undo/redo, tab/window close prompts, and compact layout (`820×620`).
+
+### Installed package tests
+
+The Workbook desktop workflow installs the packed packages in a clean directory on Linux, macOS and Windows. `installed-workbook.mjs` exercises the workbook API, CLI and sessions. `installed-workbench.mjs` uses `DesktopHost` without Electron to create, reopen and edit an MDZ archive. It checks that the shipped document worker saves the edit and keeps the document ID.
 
 ---
 
@@ -257,19 +264,20 @@ This keeps `workbench` scripts executing under real Node.js instead of Bun's Nod
 
 ### Host, Worker, and UI Limits
 
-| Setting / Limit               | Value                                                                                                                                                             | Source                                                                   |
-| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| Default execution timeout     | `30_000` ms (30 s; configurable via `DesktopHost` constructor)                                                                                                    | `host.mts` (`timeoutMs` applies to `run()` and `exportHtml()`)           |
-| Max concurrent runs per host  | `2` active runs (`1` idle worker kept warm)                                                                                                                       | `host.mts`                                                               |
-| Calculation worker heap limit | `maxOldGenerationSizeMb: 512`                                                                                                                                     | `host.mts` (`spawn()`)                                                   |
-| Max workbook / result size    | `4 MiB` (`4 * 1024 * 1024` bytes)                                                                                                                                 | `host.mts` (decoded source & snapshots), `worker.mts` (serialized reply) |
-| Supported workbook version    | v1 YAML (`.mtsw`) or MathTS MDZ (`.mdz`)                                                                                                                          | `host.mts` (directories and symlinks rejected)                           |
-| Equation preview source limit | `2,048` characters, one preview at a time                                                                                                                         | `preview.mts`                                                            |
-| Equation preview worker limit | `30_000` ms outer timeout, `maxOldGenerationSizeMb: 384`                                                                                                          | `preview.mts`                                                            |
-| SciEngJS render limits        | `allowNetwork: 'none'`, `scale: 2`, `maxMathChars: 32_768`, `maxSourceBytes: 65_536`, `maxMemoryMb: 192`, `timeoutMs: 12_000`; PNG ≤ `1 MiB` and ≤ `4,000,000` px | `preview-worker.mts`                                                     |
-| Desktop window geometry       | Initial up to `1360×940` (clamped to work area), minimum `820×620`, `useContentSize: true`, `autoHideMenuBar: true`                                               | `main.mts`                                                               |
-| Undo history depth            | `100` frames per `Sheet`                                                                                                                                          | `model.mts`                                                              |
-| Local renderer preferences    | `localStorage` keys `precision` (`5`, `8`, `12`, or `0` for full precision) and `angle` (`Radians` or `Degrees`)                                                  | `renderer.mts`                                                           |
+| Setting / Limit                | Value                                                                                                                                                             | Source                                                                                     |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Calculation and export timeout | `30_000` ms by default. The `DesktopHost` constructor accepts an override.                                                                                        | `host.mts` applies it to a calculation or the HTML export subprocess                       |
+| Max concurrent runs per host   | `2` active runs (`1` idle worker kept warm)                                                                                                                       | `host.mts`                                                                                 |
+| Calculation worker heap limit  | `maxOldGenerationSizeMb: 512`                                                                                                                                     | `host.mts` (`spawn()`)                                                                     |
+| File worker                    | One request per window, `maxOldGenerationSizeMb: 512`. Open and preparation each have a fixed 30-second limit. Writes have no timeout.                            | `documents.mts`, `document-worker.mts`                                                     |
+| Max workbook / result size     | `4 MiB` (`4 * 1024 * 1024` bytes)                                                                                                                                 | `documents.mts` (decoded source and serialized snapshots), `worker.mts` (serialized reply) |
+| Supported workbook version     | v1 YAML (`.mtsw`) or MathTS MDZ (`.mdz`)                                                                                                                          | `documents.mts` (version) and `host.mts` (file checks)                                     |
+| Equation preview source limit  | `2,048` characters, one preview at a time                                                                                                                         | `preview.mts`                                                                              |
+| Equation preview worker limit  | `30_000` ms outer timeout, `maxOldGenerationSizeMb: 384`                                                                                                          | `preview.mts`                                                                              |
+| SciEngJS render limits         | `allowNetwork: 'none'`, `scale: 2`, `maxMathChars: 32_768`, `maxSourceBytes: 65_536`, `maxMemoryMb: 192`, `timeoutMs: 12_000`; PNG ≤ `1 MiB` and ≤ `4,000,000` px | `preview-worker.mts`                                                                       |
+| Desktop window geometry        | Initial up to `1360×940` (clamped to work area), minimum `820×620`, `useContentSize: true`, `autoHideMenuBar: true`                                               | `main.mts`                                                                                 |
+| Undo history depth             | `100` frames per `Sheet`                                                                                                                                          | `model.mts`                                                                                |
+| Local renderer preferences     | `localStorage` keys `precision` (`5`, `8`, `12`, or `0` for full precision) and `angle` (`Radians` or `Degrees`)                                                  | `renderer.mts`                                                                             |
 
 ---
 
@@ -282,6 +290,10 @@ This keeps `workbench` scripts executing under real Node.js instead of Bun's Nod
 #### `DesktopHost`
 
 Implements `Workbench`. Owns document capability tokens, file validation, worker lifetimes, equation preview serialization, HTML export, and unit conversions for one session or window.
+
+Await each file operation. A concurrent request to the same file worker rejects with `Wait for the current file operation to finish.` This can also happen while an HTML export prepares or writes its temporary workbook. Calculations and equation previews use separate workers.
+
+Call `host.dispose()` when the session ends. It stops pending reads and preparation. A write already underway can finish and release its file lock. A released token stays invalid even if the write succeeds.
 
 ```ts example
 export interface Dialogs {
@@ -367,10 +379,12 @@ export class Sheet {
   saved(token: string, name: string, source: Workbook): void;
 
   start(requestId: string, only?: string): Run;
-  stop(): void;
+  stop(requestId?: string): boolean;
   finish(requestId: string, reply: { ok: boolean; cells: Result[] }): boolean;
 }
 ```
+
+Use `sheet.stop(id)` when handling a rejected run. It returns `false` if that run is no longer active and leaves any newer run alone. To stop a calculation yourself, capture `sheet.running`, stop that request on the sheet and pass its ID to `host.cancel(id)` to terminate the worker.
 
 ### Equation Preview (`preview.mts`)
 
@@ -464,6 +478,8 @@ For file-backed tabs, construct `new Sheet(file.workbook, file.name, file.token)
 
 For each MDZ run, `DesktopHost` calls `dialogs.confirmRun(name)` synchronously. If the callback is absent or declines, the run is cancelled. When converting formats, call `host.save` with `saveAs: true` and the desired `format`. After a successful save, call `sheet.saved` with the returned token, name and saved snapshot.
 
+`Result.output` holds the formatted text. `Result.value` preserves plain data, including `NaN` and both infinities. The worker copies shared rows independently so snapshots need no YAML aliases for them. Cyclic data and MathTS class instances use the formatted text instead.
+
 ### Usage Examples
 
 #### Headless editing and execution with `Sheet` and `DesktopHost`
@@ -524,21 +540,25 @@ workbench/
 ├── preload.mts           # Sandboxed preload script exposing `window.workbench` via contextBridge
 ├── contract.mts          # Shared IPC & host types (`Workbench`, `OpenFile`, `SaveFile`, `Run`, `Result`)
 ├── host.mts              # `DesktopHost` (file tokens, validation, worker pool, HTML export, units)
+├── documents.mts         # DocumentWorker, request types and workbook validation
+├── document-worker.mts   # Worker thread for file reads, snapshot preparation and writes
 ├── worker.mts            # `worker_threads` workbook evaluator (createExecutor + plain IPC filtering)
 ├── preview.mts           # Worker wrapper (`preview`) managing timeout, abort, and concurrency
 ├── preview-worker.mts    # `worker_threads` MathML-to-PNG renderer backed by `@danielsimonjr/sciengjs`
 ├── model.mts             # `Sheet`, `blank`, `starter` (per-tab state, invalidation, undo/redo)
 ├── catalog.mts           # Static library (`catalog`), `unitGroups`, `keypadRows`, `validPair`, `insertion`
 ├── renderer.mts          # Browser renderer entry point (tabs, commands, shortcuts, local preferences)
-├── worksheet.mts         # Worksheet rows, syntax highlighting, cell settings & result/preview dialogs
+├── worksheet.mts         # WorksheetView, syntax highlighting, cell settings & result/preview dialogs
 ├── library.mts           # Scientific library sidebar, collapsible FourJS UI keypad, unit converter
-├── controls.mts          # Shared DOM helpers, Lucide icon factory, error cleanup, native modal dialog
+├── controls.mts          # getControl, shared DOM helpers, icons, error cleanup & native dialog
 ├── index.html            # Trusted HTML shell with strict Content-Security-Policy
 ├── workbench.css         # Core application layout, worksheet grid, typography, and dialog styles
 ├── library.css           # Library drawer, keypad, and converter strip styles
 ├── build.mjs             # esbuild + `tsc` build script producing `dist/` bundles, assets, and `.d.ts`
 ├── run-tests.mjs         # Runs compiled `dist/*.test.mjs` suites under `node --test`
 ├── smoke.mjs             # Playwright end-to-end Electron smoke suite
+├── installed-workbook.mjs  # Installed Workbook API, CLI and session checks
+├── installed-workbench.mjs # Installed Workbench document worker check
 ├── host.test.mts         # Unit tests for `DesktopHost` and `suggestedName`
 ├── model.test.mts        # Unit tests for `Sheet`, `blank`, `starter`, and run reconciliation
 ├── library.test.mts      # Unit tests for `catalog`, conversions, keypad rows, and `insertion`
