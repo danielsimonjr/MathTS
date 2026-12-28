@@ -702,6 +702,7 @@ bashTest('the deploy steps accept the output of the real generators', () => {
       ['statistics/distribution-api/b-i/ccdf', 'statistics/distribution/b-i/ccdf'],
       ['trigonometry/trig-dispatch/a/acos', 'trigonometry/trig-dispatch/a/acos'],
       ['trigonometry/trig-dispatch/index', 'trigonometry/trig-dispatch/index'],
+      ['workbook/document/a-t/parseWorkbook', 'workbook/document/a-v/parseWorkbook'],
     ]) {
       assert.equal(
         redirects.get(`reference/functions/${from}.html`),
