@@ -1,12 +1,11 @@
 import { createHash, randomUUID } from 'node:crypto';
-import {
+import fs, {
   closeSync,
   constants,
   fstatSync,
   linkSync,
   openSync,
   readSync,
-  unlinkSync,
   writeFileSync,
 } from 'node:fs';
 import { dirname, extname, join } from 'node:path';
@@ -54,7 +53,11 @@ function createExclusive(path: string, bytes: Buffer): void {
     }
     throw error;
   } finally {
-    unlinkSync(tmp);
+    try {
+      fs.unlinkSync(tmp);
+    } catch {
+      // Cleanup cannot undo a published file or replace the primary write error.
+    }
   }
 }
 

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createHash } from 'node:crypto';
-import {
+import fs, {
   existsSync,
   lstatSync,
   mkdtempSync,
@@ -147,6 +147,23 @@ describe('MDZ workbook transfer', () => {
       expect(existsSync(target)).toBe(false);
     }
     expect(readdirSync(dir).filter((name) => name.endsWith('.tmp'))).toEqual([]);
+  });
+
+  it('preserves the publication result when removing a staging link fails', async () => {
+    const cleanup = vi.spyOn(fs, 'unlinkSync').mockImplementation(() => {
+      throw new Error('staging link is busy');
+    });
+    try {
+      expect((await dispatch(['pack', input, '-o', archive])).exitCode).toBe(0);
+      const previous = readFileSync(archive);
+      const repeat = await dispatch(['pack', input, '-o', archive]);
+      expect(repeat.exitCode).toBe(1);
+      expect(repeat.stderr).toMatch(/already exists/);
+      expect(readFileSync(archive)).toEqual(previous);
+      expect(cleanup).toHaveBeenCalledTimes(2);
+    } finally {
+      cleanup.mockRestore();
+    }
   });
 
   it('keeps text exports, session saves and CLI writeback away from archive paths', async () => {

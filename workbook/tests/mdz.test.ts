@@ -97,6 +97,12 @@ describe('MDZ MathTS workbook v1', () => {
       expect(read).toThrow(/language/);
     }
   });
+  it('uses the source-v1 YAML serialization for a negative zero scalar', () => {
+    const input = Buffer.from('cells: [{ id: n, data: -0 }]');
+    const archive = packWorkbook(input);
+    expect(readWorkbookZip(archive).preview.toString()).toContain('```yaml\n-0\n```');
+    expect(extractWorkbook(archive)).toEqual(input);
+  });
   it('checks the workbook after both digests pass', () => {
     const different = Buffer.from('# independently edited\n');
     const edited = Buffer.from(manifest.toString().replace(hash(preview), hash(different)));
