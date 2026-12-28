@@ -1,7 +1,22 @@
 import { parentPort } from 'node:worker_threads';
 import { render, type InputType, type OutputFormat } from '@danielsimonjr/sciengjs';
-import { mathMLDocument } from '@danielsimonjr/mathts-expression';
-import { parse } from '@danielsimonjr/mathts-functions';
+
+type ExpressionParseModule = Pick<
+  typeof import('@danielsimonjr/mathts-expression'),
+  'mathMLDocument' | 'parse'
+>;
+
+let exprModulePromise: Promise<ExpressionParseModule> | undefined;
+
+function loadExpressionParser(): Promise<ExpressionParseModule> {
+  if (!exprModulePromise) {
+    exprModulePromise = import('@danielsimonjr/mathts-expression').then((mod) => ({
+      mathMLDocument: mod.mathMLDocument,
+      parse: mod.parse,
+    }));
+  }
+  return exprModulePromise;
+}
 
 export type SciEngWorkerKind = 'equation' | 'mathml' | 'graphviz' | 'chemistry' | 'cad';
 export type SciEngOutputFormat = 'svg' | 'png' | 'json';
@@ -151,13 +166,13 @@ function checkTextSource(source: unknown, maxBytes: number, label: string): stri
   return source;
 }
 
-function resolveRenderParams(request: SciEngWorkerRequest): {
+async function resolveRenderParams(request: SciEngWorkerRequest): Promise<{
   type: InputType;
   source: string | Uint8Array;
   format: SciEngOutputFormat;
   options?: Record<string, unknown>;
   maxSourceBytes: number;
-} {
+}> {
   const format = request.format;
   if (format !== 'svg' && format !== 'png' && format !== 'json') {
     throw new Error(`Unsupported SciEngJS output format: ${String(format)}`);
@@ -177,6 +192,7 @@ function resolveRenderParams(request: SciEngWorkerRequest): {
         throw new Error('Enter a MathTS expression of up to 2,048 characters to preview.');
       }
       // Parse-only conversion: never evaluate expressions or accept raw HTML/SVG markup.
+      const { mathMLDocument, parse } = await loadExpressionParser();
       const mathml = mathMLDocument(parse(request.source));
       return {
         type: 'mathml',
@@ -287,7 +303,7 @@ port.on('message', async (request: SciEngWorkerRequest) => {
     if (!request || typeof request !== 'object') {
       throw new Error('Invalid SciEngJS worker request.');
     }
-    const resolved = resolveRenderParams(request);
+    const resolved = await resolveRenderParams(request);
     const result = await render(
       {
         type: resolved.type,

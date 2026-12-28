@@ -8,8 +8,9 @@ test('built bundles keep local MathTS workspace builds external on every platfor
   const main = readFileSync(new URL('./main.mjs', import.meta.url), 'utf8');
   const worker = readFileSync(new URL('./preview-worker.mjs', import.meta.url), 'utf8');
   assert.match(main, /["']@danielsimonjr\/mathts-core["']/);
+  assert.match(main, /["']@danielsimonjr\/mathts-functions["']/);
   assert.match(worker, /["']@danielsimonjr\/mathts-expression["']/);
-  assert.match(worker, /["']@danielsimonjr\/mathts-functions["']/);
+  assert.doesNotMatch(worker, /["']@danielsimonjr\/mathts-functions["']/);
   assert.ok(worker.length < 20_000, `preview-worker.mjs unexpectedly bundled (${worker.length} B)`);
 
   for (const pkg of [
