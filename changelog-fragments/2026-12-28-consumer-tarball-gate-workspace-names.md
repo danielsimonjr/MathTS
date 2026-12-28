@@ -1,0 +1,3 @@
+### Fixed
+
+- **consumer-typecheck-no-node tarball gate (#3176):** the gate matched every `@danielsimonjr/mathts-*` name against the registry requirement. The retired `@danielsimonjr/mathts-workerpool@0.2.7` failed the check, although no workspace package was wrong. A third-party dependency tree of the desktop workbench pulls that retired package. The worker pool moved into `@danielsimonjr/mathts-parallel`, so the retired package is no longer a workspace package. The gate now decides by workspace membership. Every workspace package, packed or private, must still resolve from its local `file:` tarball. A registry package that only shares the name prefix is ignored. The gate moved to `tools/test/consumer-env.mjs` as `mathtsTarballProblems`, with a unit test wired into CI.

@@ -380,6 +380,10 @@ jobs:
         if: steps.changes.outputs.non_code != 'true'
         run: node --test tools/test/npm-install-args.test.mjs
 
+      - name: Consumer tarball gate tests
+        if: steps.changes.outputs.non_code != 'true'
+        run: node --test tools/test/consumer-tarball-gate.test.mjs
+
       - name: A/B harness tests
         if: steps.changes.outputs.non_code != 'true'
         run: node --test tools/test/ab-harness.test.mjs

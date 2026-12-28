@@ -13,20 +13,21 @@
  *
  * Run it with `node` (never `bun run`): `[run] bun = true` would put it on Bun.
  */
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   entrySpecifiers,
   installInto,
   installedVersion,
   makeScratch,
+  mathtsTarballProblems,
   packWorkspace,
   publicPackages,
   readEntryPolicy,
   run,
   runTsc,
 } from './consumer-env.mjs';
-import { MATHTS_WORKSPACE_PREFIX, repoRoot } from './workspaces.mjs';
+import { repoRoot } from './workspaces.mjs';
 
 const skipBuild = process.argv.includes('--skip-build');
 const keep = process.argv.includes('--keep');
@@ -39,32 +40,15 @@ const work = makeScratch('mathts-no-node-', { keep });
 const consumer = join(work, 'consumer');
 
 /**
- * Fails when any `@danielsimonjr/mathts-*` dependency would have come from the npm registry.
+ * The gate fails when a workspace package is missing from the consumer lockfile or does not
+ * come from a `file:` tarball. The gate owns workspace packages only. A retired registry
+ * package that shares the `@danielsimonjr/mathts-` name prefix (pulled by a third-party
+ * dependency) is not a workspace package.
  * @param {string} consumerDir temporary consumer project root (holds `package-lock.json`)
  * @param {Set<string>} packedNames workspace package names installed as local tarballs
  */
 function assertMathtsInstalledFromTarballs(consumerDir, packedNames) {
-  const lock = JSON.parse(readFileSync(join(consumerDir, 'package-lock.json'), 'utf8'));
-  const problems = [];
-  /** @type {Map<string, string>} */
-  const installed = new Map();
-  for (const [pkgPath, meta] of Object.entries(lock.packages ?? {})) {
-    if (pkgPath === '' || meta === undefined) continue;
-    const scoped = /^node_modules\/(@danielsimonjr\/mathts-[^/]+)$/.exec(pkgPath);
-    const name = typeof meta.name === 'string' ? meta.name : scoped?.[1];
-    if (!name?.startsWith(MATHTS_WORKSPACE_PREFIX)) continue;
-    installed.set(name, meta.resolved ?? '');
-  }
-  for (const name of packedNames) {
-    const resolved = installed.get(name);
-    if (resolved === undefined) problems.push(`${name}: not present in package-lock after install`);
-    else if (!resolved.startsWith('file:'))
-      problems.push(`${name}: expected file: tarball (got ${resolved})`);
-  }
-  for (const [name, resolved] of installed) {
-    if (!resolved.startsWith('file:'))
-      problems.push(`${name}: resolved from registry (${resolved})`);
-  }
+  const problems = mathtsTarballProblems(consumerDir, packedNames);
   if (problems.length > 0) {
     throw new Error(
       `consumer-typecheck-no-node: workspace packages must come from tarballs:\n${problems.join('\n')}`
