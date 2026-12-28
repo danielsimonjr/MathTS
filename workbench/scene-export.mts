@@ -8,13 +8,9 @@
  * - Standalone Vector SVG (.svg, image/svg+xml) via FourJS CPU scene projection
  * - Canonical format decision tree (§14)
  */
-import {
-  exportMeshHierarchyGlb,
-  type GlbCamera,
-  type GlbMeshNode,
-  type GlbSurface,
-} from '@danielsimonjr/fourjs/geometry';
-import { StandardMaterial, UnlitMaterial, type Material } from '@danielsimonjr/fourjs/materials';
+import type { GlbCamera, GlbMeshNode, GlbSurface } from '@danielsimonjr/fourjs/geometry';
+import type { Material } from '@danielsimonjr/fourjs/materials';
+import { fourGeometry, fourMaterials } from './fourjs-loader.mjs';
 import {
   buildScientificScene,
   isBuiltScientificScene,
@@ -128,6 +124,7 @@ function clamp01(v: number): number {
 }
 
 function materialToGlbSurface(material: Material): GlbSurface {
+  const { StandardMaterial, UnlitMaterial } = fourMaterials();
   if (material instanceof StandardMaterial) {
     return {
       color: [
@@ -241,6 +238,7 @@ function buildGlbHierarchy(built: BuiltScientificScene): UnpackedGlb {
   });
   rootIndices.push(camIndex);
 
+  const { exportMeshHierarchyGlb } = fourGeometry();
   const rawGlb = exportMeshHierarchyGlb(
     nodes,
     [{ name: built.spec.title ?? `mathts_${built.spec.kind}`, nodes: rootIndices }],

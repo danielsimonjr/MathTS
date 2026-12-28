@@ -9,41 +9,22 @@
  * - Interactive browser viewport with orbit/pan/zoom camera controls
  * - Headless SVG vector rendering via FourJS scene projection
  */
+import type { BufferGeometry, GeometryIndexArray } from '@danielsimonjr/fourjs/geometry';
+import type { Material } from '@danielsimonjr/fourjs/materials';
+import type { Renderable, Renderer } from '@danielsimonjr/fourjs/render';
+import type { PerspectiveCamera, Scene } from '@danielsimonjr/fourjs/scene';
 import {
-  BufferGeometry,
-  axesGeometry,
-  gridGeometry,
-  type GeometryIndexArray,
-} from '@danielsimonjr/fourjs/geometry';
-import { Material, StandardMaterial, UnlitMaterial } from '@danielsimonjr/fourjs/materials';
-import { Vector3, linearToSrgb, parseColor, srgbToLinearRGBA } from '@danielsimonjr/fourjs/math';
-import { Mesh, Renderable, type Renderer } from '@danielsimonjr/fourjs/render';
-import { Canvas2dRenderer, isCanvas2dSupported } from '@danielsimonjr/fourjs/render-canvas';
-import {
-  SVG_NAMESPACE,
-  SvgRenderer,
-  isSvgSupported,
-  isSvgSurface,
-  projectScene,
-} from '@danielsimonjr/fourjs/render-svg';
-import {
-  WebglRenderer,
-  isWebgl2Supported,
-  probeWebgl2Context,
-} from '@danielsimonjr/fourjs/render-webgl';
-import {
-  WebgpuRenderer,
-  isWebgpuSupported,
-  probeWebgpuAdapter,
-} from '@danielsimonjr/fourjs/render-webgpu';
-import {
-  DirectionalLight,
-  HemisphereLight,
-  PerspectiveCamera,
-  Scene,
-  createFullscreenViewport,
-  resolveWorldTransforms,
-} from '@danielsimonjr/fourjs/scene';
+  fourGeometry,
+  fourMaterials,
+  fourMath,
+  fourRender,
+  fourRenderCanvasAsync,
+  fourRenderSvg,
+  fourRenderSvgAsync,
+  fourRenderWebglAsync,
+  fourRenderWebgpuAsync,
+  fourScene,
+} from './fourjs-loader.mjs';
 
 export type RenderBackend = 'webgpu' | 'webgl' | 'canvas' | 'svg';
 
@@ -233,25 +214,38 @@ const BACKEND_PRIORITY: readonly RenderBackend[] = ['webgpu', 'webgl', 'canvas',
 
 async function probeBackend(backend: RenderBackend): Promise<boolean> {
   switch (backend) {
-    case 'webgpu':
-      if (!isWebgpuSupported()) return false;
+    case 'webgpu': {
+      if (typeof navigator === 'undefined' || !('gpu' in navigator)) return false;
       try {
+        const { isWebgpuSupported, probeWebgpuAdapter } = await fourRenderWebgpuAsync();
+        if (!isWebgpuSupported()) return false;
         return await probeWebgpuAdapter();
       } catch {
         return false;
       }
-    case 'webgl':
-      if (!isWebgl2Supported()) return false;
+    }
+    case 'webgl': {
+      if (typeof document === 'undefined') return false;
       try {
+        const { isWebgl2Supported, probeWebgl2Context } = await fourRenderWebglAsync();
+        if (!isWebgl2Supported()) return false;
         return probeWebgl2Context();
       } catch {
         return false;
       }
-    case 'canvas':
-      return isCanvas2dSupported();
+    }
+    case 'canvas': {
+      if (typeof document === 'undefined') return false;
+      try {
+        const { isCanvas2dSupported } = await fourRenderCanvasAsync();
+        return isCanvas2dSupported();
+      } catch {
+        return false;
+      }
+    }
     case 'svg':
       // SVG projection always works (DOM SVG or headless vector serializer).
-      return isSvgSupported() || true;
+      return true;
   }
 }
 
@@ -404,6 +398,7 @@ function resolveColorRgba(
   if (typeof input === 'string') {
     const out: [number, number, number, number] = [0, 0, 0, 1];
     try {
+      const { parseColor, srgbToLinearRGBA } = fourMath();
       srgbToLinearRGBA(parseColor(input), out);
       return [clamp01(out[0]), clamp01(out[1]), clamp01(out[2]), clamp01(out[3])];
     } catch {
@@ -535,6 +530,7 @@ function buildGridWireframeGeometry(
     }
   }
 
+  const { BufferGeometry } = fourGeometry();
   return new BufferGeometry({
     positions: linePos,
     colors: lineCol,
@@ -694,6 +690,9 @@ function buildSurfaceMeshes(spec: SurfaceSceneSpec): SceneMeshRecord[] {
     }
   }
 
+  const { BufferGeometry } = fourGeometry();
+  const { StandardMaterial, UnlitMaterial } = fourMaterials();
+  const { Mesh, Renderable } = fourRender();
   const normals = computeUnitVertexNormals(positions, indices);
   const geometry = new BufferGeometry({
     positions,
@@ -795,6 +794,9 @@ function buildParametricMeshes(spec: ParametricSceneSpec): SceneMeshRecord[] {
     }
   }
 
+  const { BufferGeometry } = fourGeometry();
+  const { StandardMaterial, UnlitMaterial } = fourMaterials();
+  const { Mesh, Renderable } = fourRender();
   const normals = computeUnitVertexNormals(positions, indices);
   const geometry = new BufferGeometry({
     positions,
@@ -895,6 +897,9 @@ function buildCurveGeometry(
       }
     }
 
+    const { BufferGeometry } = fourGeometry();
+    const { UnlitMaterial } = fourMaterials();
+    const { Renderable } = fourRender();
     const geometry = new BufferGeometry({ positions, colors, mode: 'lines' });
     const material = new UnlitMaterial({ color: [1, 1, 1, 1], vertexColors: true });
     const mesh = new Renderable<Material>(geometry, material);
@@ -1050,6 +1055,9 @@ function buildCurveGeometry(
     }
   }
 
+  const { BufferGeometry } = fourGeometry();
+  const { StandardMaterial } = fourMaterials();
+  const { Mesh } = fourRender();
   const geometry = new BufferGeometry({
     positions,
     normals,
@@ -1271,6 +1279,9 @@ function buildVectorFieldMeshes(spec: VectorFieldSceneSpec): SceneMeshRecord[] {
     }
   }
 
+  const { BufferGeometry } = fourGeometry();
+  const { StandardMaterial } = fourMaterials();
+  const { Mesh } = fourRender();
   const normals = computeUnitVertexNormals(positions, indices);
   const geometry = new BufferGeometry({
     positions,
@@ -1552,6 +1563,9 @@ function buildTensorGlyphMeshes(spec: TensorGlyphSceneSpec): SceneMeshRecord[] {
     }
   }
 
+  const { BufferGeometry } = fourGeometry();
+  const { StandardMaterial, UnlitMaterial } = fourMaterials();
+  const { Mesh, Renderable } = fourRender();
   const geometry = new BufferGeometry({
     positions,
     normals,
@@ -1680,6 +1694,9 @@ function buildSpacetimeMeshes(spec: SpacetimeSceneSpec): SceneMeshRecord[] {
       }
     });
 
+    const { BufferGeometry } = fourGeometry();
+    const { StandardMaterial } = fourMaterials();
+    const { Mesh } = fourRender();
     const geometry = new BufferGeometry({
       positions,
       normals,
@@ -1779,6 +1796,12 @@ function computeSceneBounds(meshes: readonly SceneMeshRecord[]): SceneBounds {
  */
 export function buildScientificScene(spec: Scene3DSpec): BuiltScientificScene {
   const t0 = performance.now();
+  const { axesGeometry, gridGeometry } = fourGeometry();
+  const { UnlitMaterial } = fourMaterials();
+  const { Vector3 } = fourMath();
+  const { Renderable } = fourRender();
+  const { DirectionalLight, HemisphereLight, PerspectiveCamera, Scene, resolveWorldTransforms } =
+    fourScene();
   const scene = new Scene();
   scene.name = spec.title ?? `mathts_${spec.kind}`;
   scene.ambientLight[0] = 0.3;
@@ -1964,6 +1987,7 @@ let linearToHexLut: readonly string[] | undefined;
 
 function getLinearToHexLut(): readonly string[] {
   if (linearToHexLut) return linearToHexLut;
+  const { linearToSrgb } = fourMath();
   const table = new Array<string>(LINEAR_TO_HEX_STEPS + 1);
   for (let i = 0; i <= LINEAR_TO_HEX_STEPS; i++) {
     const s = Math.round(clamp01(linearToSrgb(i / LINEAR_TO_HEX_STEPS)) * 255);
@@ -2016,6 +2040,8 @@ export function renderSceneToSvg(
   const height = Math.max(64, Math.round(options.height ?? 480));
 
   try {
+    const { createFullscreenViewport, resolveWorldTransforms } = fourScene();
+    const { SVG_NAMESPACE, projectScene } = fourRenderSvg();
     built.camera.aspect = width / height;
     built.camera.updateProjectionMatrix();
     built.camera.updateViewMatrix();
@@ -2212,6 +2238,7 @@ export async function mountSceneViewport(
 
   for (const candidate of candidates) {
     if (candidate === 'svg') {
+      const { SVG_NAMESPACE, SvgRenderer, isSvgSurface } = await fourRenderSvgAsync();
       const svgEl = doc.createElementNS(SVG_NAMESPACE, 'svg');
       svgEl.setAttribute('width', String(width));
       svgEl.setAttribute('height', String(height));
@@ -2240,10 +2267,13 @@ export async function mountSceneViewport(
     try {
       let instance: Renderer;
       if (candidate === 'webgpu') {
+        const { WebgpuRenderer } = await fourRenderWebgpuAsync();
         instance = new WebgpuRenderer();
       } else if (candidate === 'webgl') {
+        const { WebglRenderer } = await fourRenderWebglAsync();
         instance = new WebglRenderer();
       } else {
+        const { Canvas2dRenderer } = await fourRenderCanvasAsync();
         instance = new Canvas2dRenderer({ canvas });
       }
       await instance.initialize({ canvas, antialias: true });
@@ -2278,6 +2308,8 @@ export async function mountSceneViewport(
   container.replaceChildren(wrapper);
 
   // Spherical orbit camera state
+  const { Vector3 } = fourMath();
+  const { createFullscreenViewport, resolveWorldTransforms } = fourScene();
   const targetVec = new Vector3(built.target[0], built.target[1], built.target[2]);
   const initialTarget = targetVec.clone();
   const initialOffset = built.camera.position.clone().sub(targetVec);

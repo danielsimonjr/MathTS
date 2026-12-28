@@ -11,11 +11,12 @@ import {
   unlinkSync,
   writeFileSync,
 } from 'node:fs';
+import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
-import { parse } from '@danielsimonjr/mathts-functions';
+import { parse as parseExpression } from '@danielsimonjr/mathts-expression';
 import {
   buildDependencyGraph,
   buildRenderDoc,
@@ -38,6 +39,17 @@ import {
 import { sizeLimit, validated, validatedWorkbook } from './documents.mjs';
 
 const execFileAsync = promisify(execFile);
+
+let cachedTexParse: ((expr: string) => unknown) | undefined;
+
+function getTexParse(): (expr: string) => unknown {
+  if (!cachedTexParse) {
+    const req = createRequire(import.meta.url);
+    const mod = req('@danielsimonjr/mathts-functions') as { parse: (expr: string) => unknown };
+    cachedTexParse = mod.parse;
+  }
+  return cachedTexParse;
+}
 
 /** All export formats supported by the Workbench multi-format I/O engine (§10.4). */
 export type ExportFormat =
@@ -376,13 +388,23 @@ function renderValidatedInMemory(
     case 'mermaid':
       return toMermaid(buildDependencyGraph(snapshot.cells));
     case 'html':
-      return toHTML(buildRenderDoc(snapshot, null, staticArchive), { parse });
+      return toHTML(buildRenderDoc(snapshot, null, staticArchive), { parse: parseExpression });
     case 'ipynb':
       return toIpynb(buildRenderDoc(snapshot, null, staticArchive));
-    case 'tex':
-      return toTeX(buildRenderDoc(snapshot, null, staticArchive), { parse, fragment: false });
-    case 'tex-fragment':
-      return toTeX(buildRenderDoc(snapshot, null, staticArchive), { parse, fragment: true });
+    case 'tex': {
+      const hasEq = snapshot.cells.some((c) => c.type === 'equation');
+      return toTeX(buildRenderDoc(snapshot, null, staticArchive), {
+        parse: hasEq ? getTexParse() : undefined,
+        fragment: false,
+      });
+    }
+    case 'tex-fragment': {
+      const hasEq = snapshot.cells.some((c) => c.type === 'equation');
+      return toTeX(buildRenderDoc(snapshot, null, staticArchive), {
+        parse: hasEq ? getTexParse() : undefined,
+        fragment: true,
+      });
+    }
     case 'json':
       return buildStaticJsonReport(snapshot, staticArchive);
   }
