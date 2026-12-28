@@ -128,6 +128,8 @@ console.log(session.dirty, session.staleIds().join(', '));</code></pre></div><di
 <section><details><summary><h2 id="members">Public members</h2></summary><ul><li><code>workbook: Workbook | null</code></li>
 <li><code>path: string | null</code></li>
 <li><code>dirty: boolean</code></li>
+<li><code>get format(): DocumentFile['format'] | null</code><p>The format of the last successful open or save.</p></li>
+<li><code>get sha256(): string | null</code><p>Digest of the last saved file, including the entire archive for MDZ.</p></li>
 <li><code>open(path: string, options?: { force?: boolean; }): void</code><p>Load a workbook file into the session. Refuses to discard unsaved edits.</p></li>
 <li><code>addCell(spec: { id: string; type: CellType; content?: string; dependsOn?: string[]; }, position?: edit.CellPosition): void</code></li>
 <li><code>editCell(id: string, changes: { content?: string; type?: CellType; dependsOn?: string[]; }): void</code></li>
@@ -135,9 +137,9 @@ console.log(session.dirty, session.staleIds().join(', '));</code></pre></div><di
 <li><code>moveCell(id: string, position: edit.CellPosition): void</code></li>
 <li><code>renameCell(oldId: string, newId: string): void</code></li>
 <li><code>setMetadata(changes: { title?: string; author?: string; description?: string; tags?: string[]; }): void</code></li>
-<li><code>run(only?: string): Promise&lt;{ result: RunResult; events: WorkbookEventLite[]; }&gt;</code></li>
+<li><code>run(only?: string, options?: { trust?: boolean; }): Promise&lt;{ result: RunResult; events: WorkbookEventLite[]; }&gt;</code></li>
 <li><code>staleIds(): string[]</code><p>The set of cells awaiting (re-)execution.</p></li>
-<li><code>save(path?: string): string</code><p>Serialize the current workbook and write it atomically.</p></li></ul></details></section>
+<li><code>save(path?: string, options?: { includeOutputs?: boolean; }): string</code></li></ul></details></section>
 <section><h2 id="reference">Reference</h2><ul><li><a href="../../../API.html">Public API index</a></li>
 <li><a href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/workbook.md">@danielsimonjr/mathts-workbook package guide</a></li>
 <li>Source <a href="https://github.com/danielsimonjr/mathts/blob/main/workbook/src/execution/session.ts"><code>workbook/src/execution/session.ts</code></a></li>

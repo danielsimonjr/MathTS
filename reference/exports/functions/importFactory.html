@@ -116,14 +116,14 @@ th { background: var(--highlight); }
 <div class="usage"><code class="call">importFactory(typed, load, math, importedFactories, instantiateFactory?, includeFactoryContext?)</code><p>Creates an import function that adds functions, values and factories to a math instance.</p></div>
 <section><h2 id="import">Import</h2><pre><code>import { importFactory } from '@danielsimonjr/mathts-functions';</code></pre></section>
 <section><h2 id="usage">Usage</h2><pre><code>importFactory(typed, load, math, importedFactories, instantiateFactory?, includeFactoryContext?)</code></pre></section>
-<section><h2 id="examples">Examples</h2><p>Register a numeric constant in a new JavaScript namespace. The current TypeScript declaration expects a dispatcher with an additional signatures property.</p><div class="example"><div class="cell input"><span class="prompt">In[1]:=</span><pre><code>import { typed } from '@danielsimonjr/mathts-core';
-const math = {
+<section><h2 id="examples">Examples</h2><p>Register a constant in a local math namespace and read it by name.</p><div class="example"><div class="cell input"><span class="prompt">In[1]:=</span><pre><code>import { typed } from '@danielsimonjr/mathts-core';
+const math: Parameters&lt;typeof importFactory&gt;[2] &amp; { dozen?: number } = {
   expression: { transform: {}, mathWithTransform: {} },
   emit() {}
 };
 const register = importFactory(typed, factory =&gt; factory.fn, math, {});
 register({ dozen: 12 });
-console.log(Reflect.get(math, 'dozen'));</code></pre></div><div class="cell output"><span class="prompt">Out[1]=</span><pre><code>12</code></pre></div></div></section>
+console.log(math.dozen);</code></pre></div><div class="cell output"><span class="prompt">Out[1]=</span><pre><code>12</code></pre></div></div></section>
 <section><h2 id="reference">Reference</h2><ul><li><a href="../../../API.html">Public API index</a></li>
 <li><a href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/functions.md">@danielsimonjr/mathts-functions package guide</a></li>
 <li>Source <a href="https://github.com/danielsimonjr/mathts/blob/main/core/src/factory-substrate/runtime/import.ts"><code>core/src/factory-substrate/runtime/import.ts</code></a></li>

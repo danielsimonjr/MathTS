@@ -60,7 +60,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
 <div class="container">
 <header>
   <div class="breadcrumb"><a href="../index.html">MathTS Reference</a> &rsaquo; @danielsimonjr/mathts-workbook</div>
-  <h1><span>@danielsimonjr/mathts-workbook</span> (28)</h1>
+  <h1><span>@danielsimonjr/mathts-workbook</span> (33)</h1>
   <p><a href="../API.html">Public API index</a> · <a href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/workbook.md">Package guide</a></p>
   <p class="cat-desc">`.mtsw` reactive notebook runtime + `mtsw` CLI</p>
 </header>
@@ -83,7 +83,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
     <div class="example">new WorkbookTimeoutError(timeoutMs: number)</div>
   </div>
 </div>
-<h2 class="cat-heading" id="cat-document">document <span class="cat-count">19</span></h2>
+<h2 class="cat-heading" id="cat-document">document <span class="cat-count">21</span></h2>
 <div class="func-card" id="addCell" data-name="addcell">
   <div class="func-name"><a href="../reference/exports/workbook/document/a-t/addCell.html">addCell</a></div>
   <div class="func-desc">Add a cell to a workbook and return a new workbook.</div>
@@ -124,6 +124,14 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
     <div class="example">editCell(wb, id, changes)</div>
   </div>
 </div>
+<div class="func-card" id="extractWorkbook" data-name="extractworkbook">
+  <div class="func-name"><a href="../reference/exports/workbook/document/a-t/extractWorkbook.html">extractWorkbook</a></div>
+  <div class="func-desc">Recover the original MathTS YAML bytes from an MDZ workbook without running cells.</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">extractWorkbook(archive)</div>
+  </div>
+</div>
 <div class="func-card" id="getAncestors" data-name="getancestors">
   <div class="func-name"><a href="../reference/exports/workbook/document/a-t/getAncestors.html">getAncestors</a></div>
   <div class="func-desc">Return the ancestor closure of a cell: the cell and everything it depends on.</div>
@@ -146,6 +154,14 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">moveCell(wb, id, position)</div>
+  </div>
+</div>
+<div class="func-card" id="packWorkbook" data-name="packworkbook">
+  <div class="func-name"><a href="../reference/exports/workbook/document/a-t/packWorkbook.html">packWorkbook</a></div>
+  <div class="func-desc">Package the original UTF-8 YAML bytes and a static Markdown preview in an MDZ workbook.</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">packWorkbook(source)</div>
   </div>
 </div>
 <div class="func-card" id="parseWorkbook" data-name="parseworkbook">
@@ -233,12 +249,20 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Version of the workbook engine reported by the command line, server and capabilities API.</div>
   <div class="func-section">
     <div class="func-section-title">Value</div>
-    <div class="example">VERSION  // &quot;0.7.1&quot;</div>
+    <div class="example">VERSION  // &quot;0.8.0&quot;</div>
   </div>
 </div>
-<h2 class="cat-heading" id="cat-execution">execution <span class="cat-count">4</span></h2>
+<h2 class="cat-heading" id="cat-execution">execution <span class="cat-count">7</span></h2>
+<div class="func-card" id="createDocument" data-name="createdocument">
+  <div class="func-name"><a href="../reference/exports/workbook/execution/c-s/createDocument.html">createDocument</a></div>
+  <div class="func-desc">Create a local workbook from YAML without evaluating any cells.</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">createDocument(path, source, overwrite?)</div>
+  </div>
+</div>
 <div class="func-card" id="createExecutor" data-name="createexecutor">
-  <div class="func-name"><a href="../reference/exports/workbook/execution/c-h/createExecutor.html">createExecutor</a></div>
+  <div class="func-name"><a href="../reference/exports/workbook/execution/c-s/createExecutor.html">createExecutor</a></div>
   <div class="func-desc">Create a <code>WorkbookExecutor</code> for a workbook.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
@@ -246,11 +270,27 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   </div>
 </div>
 <div class="func-card" id="handleRequest" data-name="handlerequest">
-  <div class="func-name"><a href="../reference/exports/workbook/execution/c-h/handleRequest.html">handleRequest</a></div>
+  <div class="func-name"><a href="../reference/exports/workbook/execution/c-s/handleRequest.html">handleRequest</a></div>
   <div class="func-desc">Route one JSON-RPC 2.0 request to a workbook session.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">handleRequest(session, request)</div>
+  </div>
+</div>
+<div class="func-card" id="readDocument" data-name="readdocument">
+  <div class="func-name"><a href="../reference/exports/workbook/execution/c-s/readDocument.html">readDocument</a></div>
+  <div class="func-desc">Open a local workbook and return its source and disk snapshot without running cells.</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">readDocument(path)</div>
+  </div>
+</div>
+<div class="func-card" id="saveDocument" data-name="savedocument">
+  <div class="func-name"><a href="../reference/exports/workbook/execution/c-s/saveDocument.html">saveDocument</a></div>
+  <div class="func-desc">Write an edited workbook to disk and return the new snapshot.</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">saveDocument(path, workbook, original?, options?)</div>
   </div>
 </div>
 <div class="func-card" id="Session" data-name="session">
@@ -296,7 +336,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
 </div>
 
 <footer>
-  <p>Generated 2026-12-27 from <a href="../API.html">the MathTS API index</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-workbook">npm</a></p>
+  <p>Generated 2026-12-28 from <a href="../API.html">the MathTS API index</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-workbook">npm</a></p>
 </footer>
 </div>
 <script>

@@ -53,7 +53,7 @@ h1 span { color: var(--accent); }
 <div class="container">
 <header>
   <h1><span>MathTS</span> Public API</h1>
-  <p class="subtitle">13,380 entries across 31 indexed surfaces. Excluded: 546 <code>create*</code> DI factories, 24 namespace aggregates, 1 <code>default</code> re-exports. The maintainer copy is the <a href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/API.md">generated API.md</a> in the repository.</p>
+  <p class="subtitle">13,385 entries across 31 indexed surfaces. Excluded: 546 <code>create*</code> DI factories, 24 namespace aggregates, 1 <code>default</code> re-exports. The maintainer copy is the <a href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/API.md">generated API.md</a> in the repository.</p>
   <p class="nav"><a href="index.html">Function reference</a></p>
 </header>
 <input type="text" class="search-box" id="search" placeholder="Search exports... (e.g. DenseMatrix, fft, quartiles)" oninput="filterRows()">
@@ -63,7 +63,7 @@ h1 span { color: var(--accent); }
     <p class="pkg-meta"><a href="functions/core.html">Browse descriptions</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-core">npm</a> · <a href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/core.md">docs page</a> · runtime root namespace · excluded: 0 create* DI, 0 namespace aggregates, 0 default</p>
         <h3>(root) <span class="cat-count">1</span></h3>
         <div class="cat-rows">
-          <div class="entry-row" data-name="version"><a href="reference/exports/core/VERSION.html" class="entry-name"><code>VERSION</code></a><span class="kind kind-constant">constant</span><span class="sig">VERSION  // &quot;0.33.2&quot;</span></div>
+          <div class="entry-row" data-name="version"><a href="reference/exports/core/VERSION.html" class="entry-name"><code>VERSION</code></a><span class="kind kind-constant">constant</span><span class="sig">VERSION  // &quot;0.33.3&quot;</span></div>
         </div>
 
         <h3>collections <span class="cat-count">2</span></h3>
@@ -9222,7 +9222,7 @@ h1 span { color: var(--accent); }
         </div>
   </section>
   <section class="pkg" id="pkg--danielsimonjr-mathts-workbook">
-    <h2>@danielsimonjr/mathts-workbook <span class="pkg-count">28</span></h2>
+    <h2>@danielsimonjr/mathts-workbook <span class="pkg-count">33</span></h2>
     <p class="pkg-desc">`.mtsw` reactive notebook runtime + `mtsw` CLI</p>
     <p class="pkg-meta"><a href="functions/workbook.html">Browse descriptions</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-workbook">npm</a> · <a href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/workbook.md">docs page</a> · runtime root namespace · excluded: 0 create* DI, 0 namespace aggregates, 0 default</p>
         <h3>(root) <span class="cat-count">2</span></h3>
@@ -9231,16 +9231,18 @@ h1 span { color: var(--accent); }
           <div class="entry-row" data-name="workbooktimeouterror"><a href="reference/exports/workbook/WorkbookTimeoutError.html" class="entry-name"><code>WorkbookTimeoutError</code></a><span class="kind kind-class">class</span><span class="sig">new WorkbookTimeoutError(timeoutMs: number)</span></div>
         </div>
 
-        <h3>document <span class="cat-count">19</span></h3>
+        <h3>document <span class="cat-count">21</span></h3>
         <div class="cat-rows">
           <div class="entry-row" data-name="addcell"><a href="reference/exports/workbook/document/a-t/addCell.html" class="entry-name"><code>addCell</code></a><span class="kind kind-function">function</span><span class="sig">(wb: Workbook, spec: { id: string; type: CellType; content?: string; dependsOn?: string[]; }, position?: CellPosition): Workbook</span></div>
           <div class="entry-row" data-name="builddependencygraph"><a href="reference/exports/workbook/document/a-t/buildDependencyGraph.html" class="entry-name"><code>buildDependencyGraph</code></a><span class="kind kind-function">function</span><span class="sig">(cells: Cell[]): DependencyGraph</span></div>
           <div class="entry-row" data-name="detectcelltype"><a href="reference/exports/workbook/document/a-t/detectCellType.html" class="entry-name"><code>detectCellType</code></a><span class="kind kind-function">function</span><span class="sig">(cell: Record&lt;string, unknown&gt;): CellType</span></div>
           <div class="entry-row" data-name="detectcycles"><a href="reference/exports/workbook/document/a-t/detectCycles.html" class="entry-name"><code>detectCycles</code></a><span class="kind kind-function">function</span><span class="sig">(graph: DependencyGraph): string[][]</span></div>
           <div class="entry-row" data-name="editcell"><a href="reference/exports/workbook/document/a-t/editCell.html" class="entry-name"><code>editCell</code></a><span class="kind kind-function">function</span><span class="sig">(wb: Workbook, id: string, changes: { content?: string; type?: CellType; dependsOn?: string[]; }): Workbook</span></div>
+          <div class="entry-row" data-name="extractworkbook"><a href="reference/exports/workbook/document/a-t/extractWorkbook.html" class="entry-name"><code>extractWorkbook</code></a><span class="kind kind-function">function</span><span class="sig">(archive: Uint8Array): Buffer</span></div>
           <div class="entry-row" data-name="getancestors"><a href="reference/exports/workbook/document/a-t/getAncestors.html" class="entry-name"><code>getAncestors</code></a><span class="kind kind-function">function</span><span class="sig">(graph: DependencyGraph, id: string): string[]</span></div>
           <div class="entry-row" data-name="getdependents"><a href="reference/exports/workbook/document/a-t/getDependents.html" class="entry-name"><code>getDependents</code></a><span class="kind kind-function">function</span><span class="sig">(graph: DependencyGraph, cellId: string): string[]</span></div>
           <div class="entry-row" data-name="movecell"><a href="reference/exports/workbook/document/a-t/moveCell.html" class="entry-name"><code>moveCell</code></a><span class="kind kind-function">function</span><span class="sig">(wb: Workbook, id: string, position: CellPosition): Workbook</span></div>
+          <div class="entry-row" data-name="packworkbook"><a href="reference/exports/workbook/document/a-t/packWorkbook.html" class="entry-name"><code>packWorkbook</code></a><span class="kind kind-function">function</span><span class="sig">(source: Uint8Array): Buffer</span></div>
           <div class="entry-row" data-name="parseworkbook"><a href="reference/exports/workbook/document/a-t/parseWorkbook.html" class="entry-name"><code>parseWorkbook</code></a><span class="kind kind-function">function</span><span class="sig">(content: string): ParseResult</span></div>
           <div class="entry-row" data-name="removecell"><a href="reference/exports/workbook/document/a-t/removeCell.html" class="entry-name"><code>removeCell</code></a><span class="kind kind-function">function</span><span class="sig">(wb: Workbook, id: string, options?: { force?: boolean; }): RemoveResult</span></div>
           <div class="entry-row" data-name="renamecell"><a href="reference/exports/workbook/document/a-t/renameCell.html" class="entry-name"><code>renameCell</code></a><span class="kind kind-function">function</span><span class="sig">(wb: Workbook, oldId: string, newId: string): Workbook</span></div>
@@ -9251,13 +9253,16 @@ h1 span { color: var(--accent); }
           <div class="entry-row" data-name="todot"><a href="reference/exports/workbook/document/a-t/toDOT.html" class="entry-name"><code>toDOT</code></a><span class="kind kind-function">function</span><span class="sig">(graph: DependencyGraph): string</span></div>
           <div class="entry-row" data-name="tomermaid"><a href="reference/exports/workbook/document/a-t/toMermaid.html" class="entry-name"><code>toMermaid</code></a><span class="kind kind-function">function</span><span class="sig">(graph: DependencyGraph): string</span></div>
           <div class="entry-row" data-name="topologicalsort"><a href="reference/exports/workbook/topologicalSort.html" class="entry-name"><code>topologicalSort</code></a><span class="kind kind-function">function</span><span class="sig">topologicalSort(nodes: Map&lt;string, DependencyNode&gt;): string[]</span></div>
-          <div class="entry-row" data-name="version"><a href="reference/exports/workbook/VERSION.html" class="entry-name"><code>VERSION</code></a><span class="kind kind-constant">constant</span><span class="sig">VERSION  // &quot;0.7.1&quot;</span></div>
+          <div class="entry-row" data-name="version"><a href="reference/exports/workbook/VERSION.html" class="entry-name"><code>VERSION</code></a><span class="kind kind-constant">constant</span><span class="sig">VERSION  // &quot;0.8.0&quot;</span></div>
         </div>
 
-        <h3>execution <span class="cat-count">4</span></h3>
+        <h3>execution <span class="cat-count">7</span></h3>
         <div class="cat-rows">
-          <div class="entry-row" data-name="createexecutor"><a href="reference/exports/workbook/execution/c-h/createExecutor.html" class="entry-name"><code>createExecutor</code></a><span class="kind kind-function">function</span><span class="sig">(workbook: Workbook): WorkbookExecutor</span></div>
-          <div class="entry-row" data-name="handlerequest"><a href="reference/exports/workbook/execution/c-h/handleRequest.html" class="entry-name"><code>handleRequest</code></a><span class="kind kind-function">function</span><span class="sig">(session: Session, request: JsonRpcRequest): Promise&lt;HandleResult&gt;</span></div>
+          <div class="entry-row" data-name="createdocument"><a href="reference/exports/workbook/execution/c-s/createDocument.html" class="entry-name"><code>createDocument</code></a><span class="kind kind-function">function</span><span class="sig">(path: string, source: string, overwrite?: boolean): DocumentFile</span></div>
+          <div class="entry-row" data-name="createexecutor"><a href="reference/exports/workbook/execution/c-s/createExecutor.html" class="entry-name"><code>createExecutor</code></a><span class="kind kind-function">function</span><span class="sig">(workbook: Workbook): WorkbookExecutor</span></div>
+          <div class="entry-row" data-name="handlerequest"><a href="reference/exports/workbook/execution/c-s/handleRequest.html" class="entry-name"><code>handleRequest</code></a><span class="kind kind-function">function</span><span class="sig">(session: Session, request: JsonRpcRequest): Promise&lt;HandleResult&gt;</span></div>
+          <div class="entry-row" data-name="readdocument"><a href="reference/exports/workbook/execution/c-s/readDocument.html" class="entry-name"><code>readDocument</code></a><span class="kind kind-function">function</span><span class="sig">(path: string): DocumentFile</span></div>
+          <div class="entry-row" data-name="savedocument"><a href="reference/exports/workbook/execution/c-s/saveDocument.html" class="entry-name"><code>saveDocument</code></a><span class="kind kind-function">function</span><span class="sig">(path: string, workbook: Workbook, original?: DocumentFile, options?: { createOnly?: boolean; }): DocumentFile</span></div>
           <div class="entry-row" data-name="session"><a href="reference/exports/workbook/Session.html" class="entry-name"><code>Session</code></a><span class="kind kind-class">class</span><span class="sig">new Session()</span></div>
           <div class="entry-row" data-name="workbookexecutor"><a href="reference/exports/workbook/WorkbookExecutor.html" class="entry-name"><code>WorkbookExecutor</code></a><span class="kind kind-class">class</span><span class="sig">new WorkbookExecutor(workbook: Workbook)</span></div>
         </div>
@@ -10054,7 +10059,7 @@ h1 span { color: var(--accent); }
           <div class="entry-row" data-name="combinations"><a href="reference/exports/compat/combinations.html" class="entry-name"><code>combinations</code></a><span class="kind kind-alias">alias</span><span class="sig">combinations(n, k)</span></div>
           <div class="entry-row" data-name="combinationswithrep"><a href="reference/exports/compat/combinationsWithRep.html" class="entry-name"><code>combinationsWithRep</code></a><span class="kind kind-alias">alias</span><span class="sig">combinationsWithRep(n, k)</span></div>
           <div class="entry-row" data-name="comparetext"><a href="reference/exports/compat/compareText.html" class="entry-name"><code>compareText</code></a><span class="kind kind-alias">alias</span><span class="sig">compareText(x, y)</span></div>
-          <div class="entry-row" data-name="compatversion"><a href="reference/exports/compat/compatVersion.html" class="entry-name"><code>compatVersion</code></a><span class="kind kind-constant">constant</span><span class="sig">compatVersion  // &quot;0.8.6&quot;</span></div>
+          <div class="entry-row" data-name="compatversion"><a href="reference/exports/compat/compatVersion.html" class="entry-name"><code>compatVersion</code></a><span class="kind kind-constant">constant</span><span class="sig">compatVersion  // &quot;0.8.7&quot;</span></div>
           <div class="entry-row" data-name="complex"><a href="reference/exports/compat/Complex.html" class="entry-name"><code>Complex</code></a><span class="kind kind-alias">alias</span><span class="sig">Complex(value?: unknown, imaginary?: number): CompatComplexValue</span></div>
           <div class="entry-row" data-name="equaltext"><a href="reference/exports/compat/equalText.html" class="entry-name"><code>equalText</code></a><span class="kind kind-alias">alias</span><span class="sig">equalText(x, y)</span></div>
           <div class="entry-row" data-name="factory"><a href="reference/exports/compat/factory.html" class="entry-name"><code>factory</code></a><span class="kind kind-alias">alias</span><span class="sig">factory(name, dependencies, create, meta?)</span></div>
