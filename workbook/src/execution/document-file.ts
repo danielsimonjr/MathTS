@@ -5,7 +5,6 @@
 import { createHash } from 'node:crypto';
 import { closeSync, lstatSync, openSync, unlinkSync } from 'node:fs';
 import { basename, relative, resolve } from 'node:path';
-import { isDeepStrictEqual } from 'node:util';
 import {
   encodeDistribution,
   packWorkbook,
@@ -13,11 +12,40 @@ import {
   verifyDistribution,
 } from '../document/mdz.js';
 import { MAX_ARCHIVE_BYTES, MAX_SOURCE_BYTES } from '../document/mdz-zip.js';
-import { parseWorkbook, serializeWorkbook } from '../document/parser.js';
+import { parseWorkbook, serializeWorkbook, validateWorkbookObject } from '../document/parser.js';
 import { updateSource } from '../document/update-source.js';
 import type { Workbook } from '../types.js';
 import { createExclusive, readBounded } from './file-bytes.js';
 import { hasZipHeader, isMdzPath, writeBytesAtomic } from './fs-atomic.js';
+
+const SUPPORTED_VERSIONS = new Set(['1.0', '1', '2.0', '2']);
+const MAX_CANONICAL_CACHE = 16;
+const canonicalYamlCache = new Map<string, string>();
+
+function getCachedCanonical(sourceSha256: string): string | undefined {
+  const hit = canonicalYamlCache.get(sourceSha256);
+  if (hit !== undefined) {
+    canonicalYamlCache.delete(sourceSha256);
+    canonicalYamlCache.set(sourceSha256, hit);
+  }
+  return hit;
+}
+
+function setCachedCanonical(sourceSha256: string, canonicalYaml: string): void {
+  if (canonicalYamlCache.has(sourceSha256)) {
+    canonicalYamlCache.delete(sourceSha256);
+  } else if (canonicalYamlCache.size >= MAX_CANONICAL_CACHE) {
+    const oldest = canonicalYamlCache.keys().next().value;
+    if (oldest !== undefined) canonicalYamlCache.delete(oldest);
+  }
+  canonicalYamlCache.set(sourceSha256, canonicalYaml);
+}
+
+function assertSupportedVersion(version: string | undefined): void {
+  if (version && !SUPPORTED_VERSIONS.has(version)) {
+    throw new Error('Unsupported workbook version. Expected version 1.0 or 2.0.');
+  }
+}
 
 /** Snapshot for an optimistic save. sha256 identifies the complete file, including the MDZ envelope. */
 export interface DocumentFile {
@@ -43,7 +71,7 @@ function fileFormat(path: string): DocumentFile['format'] {
   return 'mdz';
 }
 
-function snapshot(path: string, bytes: Buffer): DocumentFile {
+function snapshot(path: string, bytes: Buffer, prevalidated = false): DocumentFile {
   const format = fileFormat(path);
   if (format === 'mtsw' && hasZipHeader(bytes)) {
     throw new Error('This is a ZIP archive. Use a .mdz filename for a MathTS workbook.');
@@ -53,9 +81,8 @@ function snapshot(path: string, bytes: Buffer): DocumentFile {
   const content = new TextDecoder('utf-8', { fatal: true }).decode(source);
   if (!mdz) {
     if (content.includes('\0')) throw new Error('Unexpected binary data in a text workbook');
-    const version = parseWorkbook(content).workbook?.version;
-    if (version && version !== '1.0' && version !== '1' && version !== '2.0' && version !== '2') {
-      throw new Error('Unsupported workbook version. Expected version 1.0 or 2.0.');
+    if (!prevalidated) {
+      assertSupportedVersion(parseWorkbook(content).workbook?.version);
     }
   }
   const sha256 = hash(bytes);
@@ -119,9 +146,14 @@ function replace(previous: DocumentFile, bytes: Buffer): void {
   }
 }
 
-function publish(path: string, bytes: Buffer, previous?: DocumentFile): DocumentFile {
+function publish(
+  path: string,
+  bytes: Buffer,
+  previous?: DocumentFile,
+  prevalidated = false
+): DocumentFile {
   if (bytes.length > MAX_ARCHIVE_BYTES) throw new Error('Document exceeds 32 MiB');
-  const written = snapshot(path, bytes);
+  const written = snapshot(path, bytes, prevalidated);
   if (previous) replace(previous, bytes);
   else createExclusive(path, bytes);
   return written;
@@ -138,10 +170,11 @@ export function createDocument(path: string, source: string, overwrite = false):
   const parsed = parseWorkbook(source);
   if (!parsed.workbook || parsed.warnings?.length)
     throw new Error(parsed.errors?.[0] ?? 'Expected workbook cells');
+  assertSupportedVersion(parsed.workbook.version);
   const bytes = Buffer.from(source);
   const previous =
     overwrite && lstatSync(path, { throwIfNoEntry: false }) ? readDocument(path) : undefined;
-  return publish(path, fileFormat(path) === 'mdz' ? packWorkbook(bytes) : bytes, previous);
+  return publish(path, fileFormat(path) === 'mdz' ? packWorkbook(bytes) : bytes, previous, true);
 }
 
 /**
@@ -171,27 +204,38 @@ export function saveDocument(
   }
   const prior = original?.format === 'mdz' ? verifyDistribution(original.bytes) : undefined;
   let source: Buffer;
+  let canonicalForWritten: string | undefined;
+  let prevalidated = false;
   if (original && (prior || format === 'mdz')) {
     if (original.source.length > MAX_SOURCE_BYTES) throw new Error('Workbook exceeds 8 MiB');
     if (!prior) readSource(original.source);
     source = updateSource(prior?.source ?? original.source, workbook);
     if (format === 'mtsw') readSource(source);
   } else {
-    const previous = original && parseWorkbook(original.content).workbook;
-    if (original && isDeepStrictEqual(previous, workbook)) {
+    const validated = validateWorkbookObject(workbook);
+    if (!validated.workbook || validated.warnings?.length) {
+      throw new Error(validated.errors?.[0] ?? 'Expected workbook cells');
+    }
+    assertSupportedVersion(validated.workbook.version);
+    const serialized = serializeWorkbook(validated.workbook);
+    canonicalForWritten = serialized;
+    prevalidated = true;
+
+    if (!original) {
+      source = Buffer.from(serialized);
+    } else if (original.content === serialized) {
       source = original.source;
     } else {
-      // Workbench validates a serialized model. An empty depends_on list, for
-      // example, disappears in that round trip without changing the workbook.
-      const serialized = serializeWorkbook(workbook);
-      source =
-        original && previous && serializeWorkbook(previous) === serialized
-          ? original.source
-          : Buffer.from(serialized);
+      let prevCanonical = getCachedCanonical(original.sourceSha256);
+      if (prevCanonical === undefined) {
+        const previous = parseWorkbook(original.content).workbook;
+        if (previous) {
+          prevCanonical = serializeWorkbook(previous);
+          setCachedCanonical(original.sourceSha256, prevCanonical);
+        }
+      }
+      source = prevCanonical === serialized ? original.source : Buffer.from(serialized);
     }
-    const parsed = parseWorkbook(source.toString('utf8'));
-    if (!parsed.workbook || parsed.warnings?.length)
-      throw new Error(parsed.errors?.[0] ?? 'Expected workbook cells');
   }
   const bytes =
     format === 'mtsw'
@@ -199,5 +243,14 @@ export function saveDocument(
       : original && prior && source.equals(prior.source)
         ? original.bytes
         : encodeDistribution(source, prior?.info);
-  return publish(path, bytes, same && !options.createOnly ? original : undefined);
+  const written = publish(
+    path,
+    bytes,
+    same && !options.createOnly ? original : undefined,
+    prevalidated
+  );
+  if (canonicalForWritten !== undefined) {
+    setCachedCanonical(written.sourceSha256, canonicalForWritten);
+  }
+  return written;
 }
