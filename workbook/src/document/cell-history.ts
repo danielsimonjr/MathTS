@@ -43,6 +43,21 @@ export function renamedFrom(cell: Cell, sourceId: string): boolean {
 }
 
 /**
+ * Detect a rename whose destination and an earlier id both identify source rows.
+ * @param cell - The cell being saved.
+ * @param sourceIds - Ids still present in the verified source being patched.
+ * @returns Whether reusing the destination row would confuse two cell identities.
+ */
+export function hasRenameConflict(cell: Cell, sourceIds: ReadonlySet<string>): boolean {
+  const ids = history.get(cell);
+  return (
+    ids?.at(-1) === cell.id &&
+    sourceIds.has(cell.id) &&
+    ids.some((id) => id !== cell.id && sourceIds.has(id))
+  );
+}
+
+/**
  * Copy a cell without losing its identity when editing or updating cached results.
  * @param cell - The original cell.
  * @param changes - Fields to replace in the copy.

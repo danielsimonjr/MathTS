@@ -5,7 +5,7 @@
 import { isDeepStrictEqual } from 'node:util';
 import { isMap, isNode, isScalar, isSeq, visit, type Document, type YAMLMap } from 'yaml';
 import type { Cell, Workbook } from '../types.js';
-import { renamedFrom, wasAdded } from './cell-history.js';
+import { hasRenameConflict, renamedFrom, wasAdded } from './cell-history.js';
 import { readYamlDocument } from './mdz.js';
 import { parseWorkbookDocument } from './parser.js';
 import { assertNoPollution } from './yaml-safe.js';
@@ -150,8 +150,15 @@ export function updateSource(source: Buffer, next: Workbook): Buffer {
   const text = new TextDecoder('utf-8', { fatal: true }).decode(source);
   const document = readYamlDocument(text);
   const before = model(document);
-  // A deletion followed by an addition can leave an identical model. Check
-  // ownership before both the byte-preserving shortcut and the id-based patch.
+  // A swap or replacement can leave an identical model. Check ownership before
+  // both the byte-preserving shortcut and the id-based patch.
+  const sourceIds = new Set(before.cells.map((cell) => cell.id));
+  if (next.cells.some((cell) => hasRenameConflict(cell, sourceIds))) {
+    throw new Error(
+      'Ambiguous cell replacement. Save each deletion or rename separately. ' +
+        'If you already saved a rename, reopen the saved file before reusing an id.'
+    );
+  }
   const additions = new Set(next.cells.filter(wasAdded).map((cell) => cell.id));
   if (additions.size) {
     for (const [index, cell] of before.cells.entries()) {

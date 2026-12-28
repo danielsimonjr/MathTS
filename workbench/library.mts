@@ -1,6 +1,5 @@
 /** Scientific tools projected into the sandboxed workbench window. */
-import { Button, OptionGroup, Panel } from '@danielsimonjr/fourjs/ui';
-import { mountUI } from '@danielsimonjr/fourjs-ui';
+import { Button, OptionGroup, Panel, mountUI } from '@danielsimonjr/fourjs-ui';
 import {
   ArrowRight,
   ArrowRightLeft,

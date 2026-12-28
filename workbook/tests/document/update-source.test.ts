@@ -110,6 +110,38 @@ describe('MDZ source updates', () => {
     );
   });
 
+  it('rejects renaming a surviving cell onto an annotated deleted row', () => {
+    const source = Buffer.from(
+      'cells:\n  - id: a # first\n    code: "1"\n  - id: b # second\n    code: "2"\n'
+    );
+    const removed = removeCell(readSource(source), 'a').workbook;
+    const renamed = renameCell(removed, 'b', 'a');
+    expect(() => updateSource(source, renamed)).toThrow(/Ambiguous cell replacement/);
+
+    const deleted = updateSource(source, removed);
+    const saved = updateSource(deleted, renamed);
+    expect(saved.toString()).toContain('id: a # second');
+    expect(saved.toString()).not.toContain('# first');
+    expect(updateSource(saved, renamed)).toEqual(saved);
+    const later = renameCell(renamed, 'a', 'c');
+    const again = updateSource(saved, later);
+    expect(again.toString()).toContain('id: c # second');
+    expect(updateSource(again, later)).toEqual(again);
+  });
+
+  it('rejects swapped row identities before the identical-model shortcut', () => {
+    const source = Buffer.from(
+      'cells:\n  - id: a # first\n    code: "1"\n  - id: b # second\n    code: "1"\n'
+    );
+    const moved = renameCell(readSource(source), 'a', 'tmp');
+    const swapped = renameCell(renameCell(moved, 'b', 'a'), 'tmp', 'b');
+    expect(() => updateSource(source, swapped)).toThrow(/Ambiguous cell replacement/);
+    const ordered = moveCell(swapped, 'a', { before: 'b' });
+    expect(ordered).toStrictEqual(readSource(source));
+    expect(() => updateSource(source, ordered)).toThrow(/Ambiguous cell replacement/);
+    expect(updateSource(source, renameCell(moved, 'tmp', 'a'))).toEqual(source);
+  });
+
   it('adds, changes type and deletes cells while preserving typed caches', () => {
     const empty = Buffer.from('cells: []');
     const added = addCell(readSource(empty), { id: 'a', type: 'code', content: '5' });

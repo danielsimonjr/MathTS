@@ -1,4 +1,4 @@
-import { EventEmitter } from '@danielsimonjr/fourjs/core';
+import { EventEmitter } from '@danielsimonjr/fourjs-core';
 import {
   BookOpen,
   ChevronDown,

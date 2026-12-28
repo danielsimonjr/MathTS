@@ -18,7 +18,7 @@ Workbench is a workspace package (`workbench/`) in the MathTS monorepo. It build
 - **`@danielsimonjr/mathts-workbook`** — `.mtsw` YAML parsing, serialization, dependency graph / cycle detection, verified MDZ archives and atomic saves (`readDocument`, `saveDocument`), reactive expression evaluation (`createExecutor`, `formatResult`), and static HTML report export.
 - **`@danielsimonjr/mathts-core`**, **`@danielsimonjr/mathts-expression`**, **`@danielsimonjr/mathts-functions`** — Unit conversions, expression parsing, and Presentation MathML generation.
 - **`@danielsimonjr/sciengjs`** — Offline local PNG rendering for equation previews.
-- **`@danielsimonjr/fourjs`** and **`@danielsimonjr/fourjs-ui`** — Command event routing, library category tabs, and keypad UI controls.
+- **`@danielsimonjr/fourjs-core`** and **`@danielsimonjr/fourjs-ui`** — Command event routing, library category tabs, and keypad UI controls.
 
 `@danielsimonjr/mathts-workbook` and its `mtsw` CLI operate independently for headless and terminal workflows. `@danielsimonjr/mathts-workbench` layers a desktop GUI and host bridge on top while keeping `electron` as an **optional** peer dependency so programmatic Node consumers never have to install Electron.
 
