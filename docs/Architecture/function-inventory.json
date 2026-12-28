@@ -98087,7 +98087,7 @@
       "canonicalName": "publicImportFactory",
       "aliasOf": "publicImportFactory",
       "signatures": [
-        "(typed: TypedFunction, _load: (factory: FactoryFunction) => unknown, math: MathNamespace, importedFactories: Record<string, FactoryFunction>, instantiateFactory?: (resolve: () => unknown, factory?: FactoryFunction) => unknown, includeFac..."
+        "(typed: ImportDispatcher, _load: (factory: FactoryFunction) => unknown, math: MathNamespace, importedFactories: Record<string, FactoryFunction>, instantiateFactory?: (resolve: () => unknown, factory?: FactoryFunction) => unknown, include..."
       ],
       "surfaces": {
         "functionsExport": true,
