@@ -79830,6 +79830,9 @@
       "editCell": {
         "kind": "function"
       },
+      "extractWorkbook": {
+        "kind": "function"
+      },
       "formatResult": {
         "kind": "function"
       },
@@ -79846,6 +79849,9 @@
         "kind": "function"
       },
       "moveCell": {
+        "kind": "function"
+      },
+      "packWorkbook": {
         "kind": "function"
       },
       "parseWorkbook": {

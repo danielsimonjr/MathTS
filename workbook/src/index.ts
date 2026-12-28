@@ -27,6 +27,9 @@ export {
   detectCellType,
 } from './document/parser.js';
 
+// Offline MDZ workbook distribution
+export { packWorkbook, extractWorkbook } from './document/mdz.js';
+
 // Dependency graph
 export {
   buildDependencyGraph,

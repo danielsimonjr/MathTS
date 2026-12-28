@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { isMdzPath } from '../execution/fs-atomic.js';
 import { SCHEMA_VERSION } from '../document/contract.js';
 
 /**
@@ -89,6 +90,7 @@ export function flagValue(args: string[], flag: string): string | undefined {
 
 /** Read a UTF-8 file or return a diagnostic for the command. */
 export function readFile(file: string): { content?: string; error?: string } {
+  if (isMdzPath(file)) return { error: 'Use mtsw extract to recover an MDZ workbook first' };
   try {
     return { content: readFileSync(file, 'utf-8') };
   } catch (error) {

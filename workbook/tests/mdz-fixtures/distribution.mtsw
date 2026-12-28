@@ -1,0 +1,28 @@
+# This comment and the original line endings survive packing.
+version: "1.0"
+metadata:
+  title: "Square numbers — MathTS"
+runtime: { engine: mathts, execution: reactive }
+cells:
+  - id: intro
+    markdown: |
+      The square of each value is shown in the chart.
+      ```text
+      ::include[target=example]
+      ```
+  - id: _x
+    data: "[1, 2, 3]"
+  - id: squares
+    code: "_x .^ 2"
+    depends_on: [_x]
+    output: [1, 4, 9]
+  - id: formula
+    equation: "y = x^2"
+  - id: check
+    test: "2^2 == 4"
+  - id: chart
+    visualization: |
+      type: line
+      x: {data: _x}
+      y: {data: squares}
+    depends_on: [_x, squares]

@@ -286,7 +286,7 @@ override is merged over the defaults per op (set an op to `undefined` to send it
 | `@danielsimonjr/mathts-lean`           | [Private Lean preview](./docs/api/lean.md), arithmetic term generation and local toolchain support                                                                |
 | `@danielsimonjr/mathts-parallel`       | ComputePool; 40+ parallel ops; Int32Array bitwise dispatch                                                                                                        |
 | `@danielsimonjr/mathts-expression`     | Expression parser, compiler, sandboxed evaluator (15 node classes + `Node` base)                                                                                  |
-| `@danielsimonjr/mathts-workbook`       | `.mtsw` reactive YAML notebook runtime + CLI                                                                                                                      |
+| `@danielsimonjr/mathts-workbook`       | `.mtsw` reactive YAML notebook runtime, CLI and [lossless MDZ transfer](workbook/README.md#mdz-workbook-transfer)                                                 |
 | `@danielsimonjr/mathts-compat`         | mathjs API compatibility shim (`create(all)`)                                                                                                                     |
 | `@danielsimonjr/mathts-wasm`           | AssemblyScript WASM kernels — the sole WASM backend (functions + matrix)                                                                                          |
 | `@danielsimonjr/mathts-plot`           | 2D/3D plotting; SVG/TikZ + PNG/PDF render bridge; workbook chart adapter                                                                                          |

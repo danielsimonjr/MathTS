@@ -4,3 +4,6 @@
 # `prettier --check` then failed on every text file. Stored blobs are LF
 # and stay LF; this rule changes only the working-tree checkout.
 * text=auto eol=lf
+
+# The MDZ distribution reference is a ZIP with byte-exact digests.
+*.mdz binary

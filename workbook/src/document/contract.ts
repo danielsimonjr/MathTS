@@ -43,4 +43,6 @@ export const COMMAND_NAMES = [
   'meta',
   'import',
   'export',
+  'pack',
+  'extract',
 ] as const;

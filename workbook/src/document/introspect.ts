@@ -69,6 +69,7 @@ export function capabilitiesInfo(): {
       functions: true,
       import: true,
       export: true,
+      mdzTransfer: true,
     },
   };
 }

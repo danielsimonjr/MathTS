@@ -14,6 +14,7 @@ import { stripCommand } from './strip.js';
 import { newCommand } from './new.js';
 import { importCommand } from './import.js';
 import { cellCommand } from './cell.js';
+import { transferCommand } from './transfer.js';
 
 const HELP = `
 mtsw - MathTS Workbook CLI
@@ -54,6 +55,14 @@ Usage:
   mtsw functions [--json]                    List functions/constants cells can call
   mtsw meta get <file> [--json]             Show workbook metadata
   mtsw meta set <file> [--title s] [--author s] [--description s] [--tags a,b]
+  mtsw pack <file.mtsw> -o out.mdz [--json]
+                                            Archive original YAML, including cached
+                                            outputs. Check for secrets before sharing.
+  mtsw extract <file.mdz> -o out.mtsw [--json]
+                                            Verify and recover exact workbook bytes.
+                                            Neither command runs cells or overwrites.
+  mtsw export <file> --format mdz -o out.mdz
+                                            Equivalent to pack (always static).
   mtsw export <file> [--format html|tex|json|pdf|ipynb|lean] [--fragment] [-o out] [--no-run]
                                             Render to a self-contained HTML or LaTeX
                                             document (MathML/TikZ equations + charts,
@@ -121,6 +130,9 @@ export async function dispatch(argv: string[]): Promise<CommandResult> {
         return metaCommand(rest);
       case 'import':
         return importCommand(rest);
+      case 'pack':
+      case 'extract':
+        return transferCommand(command, rest);
       case 'export':
         return exportCommand(rest);
       case 'prove':

@@ -2,20 +2,20 @@
   "schemaVersion": 1,
   "note": "One record per (name, sourceFile, canonicalName) on any user surface. signatures holds at most 8 rendered call/constructor signatures (each capped at 240 chars); a constant has none. sourceFile is null when the checker cannot tie a name to a declaration (the kind then comes from runtime typeof). surfaces.packageRoot is true when a public entry point that docs/api/README.md lists exports the name. Classification: function = a callable whose surface name is its own declaration name; alias = a re-export of a differently named declaration; helper = a class, constant or unresolved name.",
   "summary": {
-    "records": 9131,
+    "records": 9133,
     "surfaces": {
       "functionsExport": 7006,
       "expressionScope": 1441,
       "compatAll": 402,
-      "packageRoot": 8376
+      "packageRoot": 8378
     },
     "byClassification": {
-      "function": 7654,
+      "function": 7656,
       "alias": 461,
       "helper": 1016
     },
     "byKind": {
-      "function": 7902,
+      "function": 7904,
       "class": 335,
       "constant": 771,
       "type-guard": 123
@@ -46,7 +46,7 @@
       "topology": 35,
       "trigonometry": 66,
       "typed-function": 44,
-      "workbook": 28
+      "workbook": 30
     },
     "byPackageAndCategory": [
       {
@@ -1642,9 +1642,9 @@
       {
         "package": "workbook",
         "category": "document",
-        "total": 19,
+        "total": 21,
         "byClassification": {
-          "function": 17,
+          "function": 19,
           "alias": 0,
           "helper": 2
         }
@@ -75508,6 +75508,25 @@
       "classification": "function"
     },
     {
+      "name": "extractWorkbook",
+      "package": "workbook",
+      "category": "document",
+      "sourceFile": "workbook/src/document/mdz.ts",
+      "kind": "function",
+      "canonicalName": "extractWorkbook",
+      "aliasOf": null,
+      "signatures": [
+        "(archive: Uint8Array): Buffer"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "extrema",
       "package": "core",
       "category": "numeric",
@@ -134682,6 +134701,25 @@
       "surfaces": {
         "functionsExport": true,
         "expressionScope": true,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "packWorkbook",
+      "package": "workbook",
+      "category": "document",
+      "sourceFile": "workbook/src/document/mdz.ts",
+      "kind": "function",
+      "canonicalName": "packWorkbook",
+      "aliasOf": null,
+      "signatures": [
+        "(source: Uint8Array): Buffer"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
         "compatAll": false,
         "packageRoot": true
       },

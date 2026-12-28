@@ -117,7 +117,7 @@ runtime assembles full HTML with `toHTML` / `toCSS` / `markdownToHtml` / `render
 (workbook modules used by the CLI — not on the workbook package entry except
 `mathMLToSVG`). Equation cells contain MathTS expression syntax (e.g.
 `c = 1 / sqrt(eps0 * mu0)`), not raw LaTeX; they are display-only and rendered via
-`toMathML`. By default `export` runs the workbook first (use `--no-run` for cached
+`toMathML`. For rendered formats, `export` runs the workbook first (use `--no-run` for cached
 outputs); a whole-run failure such as a dependency cycle fails loudly rather than
 emitting a misleading document.
 
@@ -160,6 +160,61 @@ cells). Stateful editing and incremental re-execution live in `mtsw serve` (see
 above); one-shot commands use this envelope only.
 
 **Saving / round-trip.** `serializeWorkbook` (and the write commands above) round-trips a workbook through the parser: structure is preserved exactly, and persisted `output` values round-trip best-effort (plain numbers/strings/arrays/objects exactly; exotic types to their plain shape). All writes are **atomic** (temp file + rename). Note that any write path is parse→serialize and therefore **drops YAML comments and re-orders keys** — a CST-preserving in-place rewrite is a future enhancement.
+
+## MDZ workbook transfer
+
+Share a workbook as one `.mdz` file that includes an offline Markdown preview
+and the exact original YAML. The current commands still create and edit
+`.mtsw` files. [The MDZ adoption plan](https://github.com/danielsimonjr/MathTS/issues/3168)
+tracks the remaining work to make MDZ the default for new workbooks.
+
+```sh
+mtsw pack example.mtsw -o example.mdz
+mtsw extract example.mdz -o recovered.mtsw
+cmp example.mtsw recovered.mtsw
+
+# Alternative static export with the same format and checks
+mtsw export example.mtsw --format mdz -o second-copy.mdz --json
+```
+
+Use a **new** destination with the indicated suffix. `--output` and `-o` are
+equivalent. Successful `--json` reports include `data.path`, `data.bytes`
+and `data.sourceSha256` (lowercase hex over the original YAML). Check
+`features.mdzTransfer` in `mtsw capabilities --json` for support. The CLI
+stages a private sibling file and creates a hard link to publish the result
+without replacing a file or symlink. Choose a filesystem supporting hard links.
+
+```ts
+import { readFileSync } from 'node:fs';
+import { packWorkbook, extractWorkbook } from '@danielsimonjr/mathts-workbook';
+
+const original = readFileSync('example.mtsw');
+const archive = packWorkbook(original);
+const recovered = extractWorkbook(archive);
+console.log(original.equals(recovered)); // true
+```
+
+Both APIs accept a `Uint8Array`, return a new `Buffer` and throw on invalid
+input. See the [MDZ Format landing page](https://danielsimonjr.com/mdz-format/) and the [MathTS workbook v1 profile](https://github.com/danielsimonjr/mdz/blob/master/spec/profiles/mathts-workbook-v1.md)
+for MDZ 2.0.0. The authoritative member is `assets/data/workbook.mtsw`.
+The other two members are `manifest.json` and the derived `document.md`.
+A generic MDZ reader can display the source preview. To edit a workbook,
+extract it, edit the recovered YAML and pack a new archive.
+
+**Review the original YAML before sharing.** The source includes comments,
+metadata, errors and cached outputs even though the preview omits results.
+These unsigned packages detect mismatches but do not authenticate authors.
+Transfer never runs cells, resolves remote resources or starts a kernel.
+Inspect recovered source before running it separately.
+
+The v1 profile accepts an explicit `version: "1.0"` or the v1 default and
+requires a `cells` list. It rejects legacy design-draft headers, unsupported
+cell types, invalid graphs, bad chart references, ambiguous YAML and aliases.
+Inputs must fit the archive limits of 8 MiB source, 16 MiB preview, 64 KiB
+manifest and 32 MiB ZIP. Use this profile with its three ordered members.
+A generic ZIP with a YAML attachment cannot be extracted as a workbook.
+Extraction checks the envelope, manifest binding, permissions, both SHA-256
+digests and the regenerated preview before writing any source.
 
 ## Programmatic API
 

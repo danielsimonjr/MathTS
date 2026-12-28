@@ -242,9 +242,9 @@ if (success && workbook) {
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-workbook` (28 exports).
+> `@danielsimonjr/mathts-workbook` (30 exports).
 
-### Functions (24)
+### Functions (26)
 
 `addCell`
 `buildDependencyGraph`
@@ -252,12 +252,14 @@ if (success && workbook) {
 `detectCellType`
 `detectCycles`
 `editCell`
+`extractWorkbook`
 `formatResult`
 `getAncestors`
 `getDependents`
 `handleRequest`
 `mathMLToSVG`
 `moveCell`
+`packWorkbook`
 `parseWorkbook`
 `removeCell`
 `renameCell`
