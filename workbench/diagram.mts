@@ -40,6 +40,8 @@ export interface SciEngDiagramSpec {
 export interface SciEngPoolOptions {
   /** Maximum cached render payloads retained in the LRU cache (default `128`). */
   maxCacheEntries?: number;
+  /** Maximum concurrent in-flight SciEngJS render jobs (default `4`, clamped to `1`–`16`). */
+  maxConcurrency?: number;
   /** Per-request timeout in milliseconds (default `30_000`). */
   timeoutMs?: number;
   /** Worker V8 old-generation heap cap in MiB (default `384`). */
@@ -209,6 +211,14 @@ export function validatePng(bytes: Uint8Array): ValidatedPngInfo {
   return { width, height, byteLength: bytes.byteLength };
 }
 
+interface Waiter {
+  cachedOnResolve: boolean;
+  signal?: AbortSignal;
+  resolve: (value: SciEngRenderOutput) => void;
+  reject: (error: Error) => void;
+  onAbort?: () => void;
+}
+
 interface QueuedJob {
   request: Omit<SciEngWorkerRequest, 'id'>;
   cacheKey: string;
@@ -216,6 +226,14 @@ interface QueuedJob {
   resolve: (value: SciEngRenderOutput) => void;
   reject: (error: Error) => void;
   onQueuedAbort?: () => void;
+}
+
+interface InFlightJob {
+  id: number;
+  cacheKey: string;
+  waiters: Waiter[];
+  timer: ReturnType<typeof setTimeout>;
+  settled: boolean;
 }
 
 type CachedEntry = Omit<SciEngRenderOutput, 'cached'>;
@@ -242,19 +260,21 @@ function computeCacheKey(request: Omit<SciEngWorkerRequest, 'id'>): string {
 
 /**
  * Persistent warm worker pool for offline SciEngJS rendering with `unref()` idle semantics,
- * SHA-256 bounded LRU caching, `AbortSignal` cancellation, and telemetry.
+ * bounded concurrent dispatch, in-flight request coalescing, SHA-256 LRU caching,
+ * `AbortSignal` cancellation, and telemetry.
  */
 export class SciEngRenderPool {
   private readonly maxCacheEntries: number;
+  private readonly maxConcurrency: number;
   private readonly timeoutMs: number;
   private readonly maxOldGenerationSizeMb: number;
   private readonly workerUrl: URL;
   private readonly cache = new Map<string, CachedEntry>();
   private readonly queue: QueuedJob[] = [];
+  private readonly inFlight = new Map<number, InFlightJob>();
+  private readonly inFlightByKey = new Map<string, InFlightJob>();
 
   private worker?: Worker;
-  private active = false;
-  private activeAbort?: () => void;
   private disposed = false;
   private nextId = 1;
 
@@ -267,6 +287,7 @@ export class SciEngRenderPool {
 
   constructor(options?: SciEngPoolOptions) {
     this.maxCacheEntries = Math.max(1, Math.floor(options?.maxCacheEntries ?? 128));
+    this.maxConcurrency = Math.min(16, Math.max(1, Math.floor(options?.maxConcurrency ?? 4)));
     this.timeoutMs = Math.max(1_000, Math.floor(options?.timeoutMs ?? 30_000));
     this.maxOldGenerationSizeMb = Math.max(64, Math.floor(options?.maxOldGenerationSizeMb ?? 384));
     this.workerUrl = options?.workerUrl ?? new URL('./scieng-worker.mjs', import.meta.url);
@@ -312,6 +333,14 @@ export class SciEngRenderPool {
       return Promise.resolve({ ...cached, cached: true });
     }
 
+    // Coalesce duplicate concurrent requests for the same uncached key.
+    const existing = this.inFlightByKey.get(key);
+    if (existing && !existing.settled) {
+      return new Promise<SciEngRenderOutput>((resolve, reject) => {
+        this.attachWaiter(existing, { cachedOnResolve: true, signal, resolve, reject });
+      });
+    }
+
     this.misses++;
     return new Promise<SciEngRenderOutput>((resolve, reject) => {
       const job: QueuedJob = { request, cacheKey: key, signal, resolve, reject };
@@ -328,20 +357,23 @@ export class SciEngRenderPool {
         signal.addEventListener('abort', onQueuedAbort, { once: true });
       }
       this.queue.push(job);
-      void this.drain();
+      this.drain();
     });
   }
 
   /** Reject pending work and terminate the underlying worker cleanly. */
   async dispose(): Promise<void> {
     this.disposed = true;
+    const disposedErr = new Error('SciEngJS render pool has been disposed.');
     while (this.queue.length > 0) {
       const job = this.queue.shift();
       if (!job) continue;
       if (job.onQueuedAbort) job.signal?.removeEventListener('abort', job.onQueuedAbort);
-      job.reject(new Error('SciEngJS render pool has been disposed.'));
+      job.reject(disposedErr);
     }
-    this.activeAbort?.();
+    for (const active of [...this.inFlight.values()]) {
+      this.failInFlightJob(active, disposedErr, false);
+    }
     const worker = this.worker;
     this.worker = undefined;
     if (worker) {
@@ -371,169 +403,260 @@ export class SciEngRenderPool {
     this.cache.set(key, entry);
   }
 
+  private attachWaiter(active: InFlightJob, waiter: Waiter): void {
+    if (waiter.signal) {
+      const onAbort = () => {
+        if (active.settled) return;
+        const idx = active.waiters.indexOf(waiter);
+        if (idx === -1) return;
+        active.waiters.splice(idx, 1);
+        this.aborts++;
+        waiter.reject(new Error('SciEngJS render cancelled.'));
+        if (active.waiters.length === 0) {
+          this.cancelInFlightJob(active);
+        }
+      };
+      waiter.onAbort = onAbort;
+      waiter.signal.addEventListener('abort', onAbort, { once: true });
+    }
+    active.waiters.push(waiter);
+  }
+
+  private clearWaiterListeners(active: InFlightJob): void {
+    for (const w of active.waiters) {
+      if (w.onAbort) {
+        w.signal?.removeEventListener('abort', w.onAbort);
+        w.onAbort = undefined;
+      }
+    }
+  }
+
+  private cancelInFlightJob(active: InFlightJob): void {
+    if (active.settled) return;
+    active.settled = true;
+    clearTimeout(active.timer);
+    this.clearWaiterListeners(active);
+    this.inFlight.delete(active.id);
+    if (this.inFlightByKey.get(active.cacheKey) === active) {
+      this.inFlightByKey.delete(active.cacheKey);
+    }
+    this.errors++;
+    if (this.inFlight.size === 0) {
+      // No other jobs share this worker: terminate to immediately halt runaway work.
+      this.terminateWorkerAndDrain();
+    } else {
+      this.drain();
+    }
+  }
+
+  private resolveInFlightJob(active: InFlightJob, entry: CachedEntry): void {
+    if (active.settled) return;
+    active.settled = true;
+    clearTimeout(active.timer);
+    this.clearWaiterListeners(active);
+    this.inFlight.delete(active.id);
+    if (this.inFlightByKey.get(active.cacheKey) === active) {
+      this.inFlightByKey.delete(active.cacheKey);
+    }
+
+    this.renders++;
+    this.setCached(active.cacheKey, entry);
+    for (const w of active.waiters) {
+      if (w.cachedOnResolve) this.hits++;
+      w.resolve({ ...entry, cached: w.cachedOnResolve });
+    }
+    active.waiters.length = 0;
+
+    if (this.inFlight.size === 0 && this.queue.length === 0) {
+      this.worker?.unref();
+    } else {
+      this.drain();
+    }
+  }
+
+  private failInFlightJob(active: InFlightJob, error: Error, countError = true): void {
+    if (active.settled) return;
+    active.settled = true;
+    clearTimeout(active.timer);
+    this.clearWaiterListeners(active);
+    this.inFlight.delete(active.id);
+    if (this.inFlightByKey.get(active.cacheKey) === active) {
+      this.inFlightByKey.delete(active.cacheKey);
+    }
+    if (countError) this.errors++;
+    const waiters = active.waiters.splice(0);
+    for (const w of waiters) {
+      w.reject(error);
+    }
+    if (this.inFlight.size === 0 && this.queue.length === 0) {
+      this.worker?.unref();
+    }
+  }
+
+  private failAllInFlightOnWorker(worker: Worker, error: Error): void {
+    const isCurrent = this.worker === worker;
+    if (isCurrent) this.worker = undefined;
+    for (const active of [...this.inFlight.values()]) {
+      this.failInFlightJob(active, error, true);
+    }
+    void worker.terminate().catch(() => {});
+    if (!this.disposed && this.queue.length > 0) {
+      this.drain();
+    }
+  }
+
+  private terminateWorkerAndDrain(): void {
+    const worker = this.worker;
+    this.worker = undefined;
+    if (worker) {
+      void worker.terminate().catch(() => {});
+    }
+    if (!this.disposed && this.queue.length > 0) {
+      this.drain();
+    }
+  }
+
   private acquireWorker(): Worker {
     if (this.worker) return this.worker;
     const worker = new Worker(this.workerUrl, {
       resourceLimits: { maxOldGenerationSizeMb: this.maxOldGenerationSizeMb },
     });
     this.workerSpawns++;
-    const detach = () => {
-      if (this.worker === worker) this.worker = undefined;
-    };
-    worker.on('exit', detach);
-    worker.on('error', detach);
+
+    worker.on('message', (raw: unknown) => {
+      if (this.worker !== worker) return;
+      if (!raw || typeof raw !== 'object') {
+        this.failAllInFlightOnWorker(
+          worker,
+          new Error('SciEngJS worker returned an invalid message.')
+        );
+        return;
+      }
+      const msg = raw as SciEngWorkerReply;
+      const active = this.inFlight.get(msg.id);
+      if (!active) return; // Late reply for a cancelled or timed-out job.
+      if (!msg.ok) {
+        this.failInFlightJob(active, new Error(msg.error || 'SciEngJS render failed.'), true);
+        this.drain();
+        return;
+      }
+      if (!(msg.bytes instanceof Uint8Array)) {
+        this.failAllInFlightOnWorker(worker, new Error('SciEngJS worker returned invalid bytes.'));
+        return;
+      }
+      try {
+        const payload = decodeAndValidateReply(msg);
+        this.resolveInFlightJob(active, payload);
+      } catch (err) {
+        this.failInFlightJob(active, err instanceof Error ? err : new Error(String(err)), true);
+        this.drain();
+      }
+    });
+
+    worker.on('error', (err: Error) => {
+      if (this.worker === worker) {
+        this.failAllInFlightOnWorker(worker, err);
+      }
+    });
+
+    worker.on('exit', () => {
+      if (this.worker === worker) {
+        this.failAllInFlightOnWorker(worker, new Error('SciEngJS worker stopped unexpectedly.'));
+      }
+    });
+
+    worker.on('messageerror', () => {
+      if (this.worker === worker) {
+        this.failAllInFlightOnWorker(
+          worker,
+          new Error('SciEngJS worker sent an unreadable message.')
+        );
+      }
+    });
+
     this.worker = worker;
     return worker;
   }
 
-  private async drain(): Promise<void> {
-    if (this.active || this.disposed) return;
-    const job = this.queue.shift();
-    if (!job) {
-      this.worker?.unref();
-      return;
-    }
+  private drain(): void {
+    if (this.disposed) return;
 
-    if (job.onQueuedAbort) {
-      job.signal?.removeEventListener('abort', job.onQueuedAbort);
-      job.onQueuedAbort = undefined;
-    }
+    while (!this.disposed && this.inFlight.size < this.maxConcurrency && this.queue.length > 0) {
+      const job = this.queue.shift();
+      if (!job) break;
 
-    if (job.signal?.aborted) {
-      this.aborts++;
-      job.reject(new Error('SciEngJS render cancelled.'));
-      void this.drain();
-      return;
-    }
+      if (job.onQueuedAbort) {
+        job.signal?.removeEventListener('abort', job.onQueuedAbort);
+        job.onQueuedAbort = undefined;
+      }
 
-    // Re-check cache in case an earlier queued request populated the same key.
-    const cached = this.getCached(job.cacheKey);
-    if (cached !== undefined) {
-      this.hits++;
-      job.resolve({ ...cached, cached: true });
-      void this.drain();
-      return;
-    }
+      if (job.signal?.aborted) {
+        this.aborts++;
+        job.reject(new Error('SciEngJS render cancelled.'));
+        continue;
+      }
 
-    this.active = true;
-    const worker = this.acquireWorker();
-    worker.ref();
+      // Re-check cache in case an earlier concurrent request populated the same key.
+      const cached = this.getCached(job.cacheKey);
+      if (cached !== undefined) {
+        this.hits++;
+        job.resolve({ ...cached, cached: true });
+        continue;
+      }
 
-    const requestId = this.nextId++;
-    let terminateWorker = false;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    let onAbort: (() => void) | undefined;
+      // Coalesce with any already in-flight render of the exact same key.
+      const existing = this.inFlightByKey.get(job.cacheKey);
+      if (existing && !existing.settled) {
+        this.attachWaiter(existing, {
+          cachedOnResolve: true,
+          signal: job.signal,
+          resolve: job.resolve,
+          reject: job.reject,
+        });
+        continue;
+      }
 
-    try {
-      const entry = await new Promise<CachedEntry>((resolve, reject) => {
-        let settled = false;
-        const cleanup = () => {
-          clearTimeout(timer);
-          if (onAbort) job.signal?.removeEventListener('abort', onAbort);
-          this.activeAbort = undefined;
-          worker.off('message', onMessage);
-          worker.off('error', onError);
-          worker.off('exit', onExit);
-          worker.off('messageerror', onMessageError);
-        };
-        const done = (finish: () => void) => {
-          if (settled) return;
-          settled = true;
-          cleanup();
-          finish();
-        };
+      const worker = this.acquireWorker();
+      worker.ref();
 
-        const onMessage = (raw: unknown) => {
-          if (!raw || typeof raw !== 'object') {
-            terminateWorker = true;
-            done(() => reject(new Error('SciEngJS worker returned an invalid message.')));
-            return;
+      const requestId = this.nextId++;
+      const active: InFlightJob = {
+        id: requestId,
+        cacheKey: job.cacheKey,
+        waiters: [],
+        settled: false,
+        timer: setTimeout(() => {
+          this.failInFlightJob(active, new Error('SciEngJS render timed out.'), true);
+          if (this.inFlight.size === 0) {
+            this.terminateWorkerAndDrain();
+          } else {
+            this.drain();
           }
-          const msg = raw as SciEngWorkerReply;
-          if (msg.id !== requestId) return;
-          if (!msg.ok) {
-            done(() => reject(new Error(msg.error || 'SciEngJS render failed.')));
-            return;
-          }
-          if (!(msg.bytes instanceof Uint8Array)) {
-            terminateWorker = true;
-            done(() => reject(new Error('SciEngJS worker returned invalid bytes.')));
-            return;
-          }
-          try {
-            const payload = decodeAndValidateReply(msg);
-            done(() => resolve(payload));
-          } catch (err) {
-            done(() => reject(err instanceof Error ? err : new Error(String(err))));
-          }
-        };
+        }, this.timeoutMs),
+      };
 
-        const onError = (err: Error) => {
-          terminateWorker = true;
-          done(() => reject(err));
-        };
-        const onExit = () => {
-          terminateWorker = true;
-          done(() => reject(new Error('SciEngJS worker stopped unexpectedly.')));
-        };
-        const onMessageError = () => {
-          terminateWorker = true;
-          done(() => reject(new Error('SciEngJS worker sent an unreadable message.')));
-        };
-
-        timer = setTimeout(() => {
-          terminateWorker = true;
-          done(() => reject(new Error('SciEngJS render timed out.')));
-        }, this.timeoutMs);
-
-        onAbort = () => {
-          terminateWorker = true;
-          this.aborts++;
-          done(() => reject(new Error('SciEngJS render cancelled.')));
-        };
-        this.activeAbort = () => {
-          terminateWorker = true;
-          done(() => reject(new Error('SciEngJS render pool has been disposed.')));
-        };
-        job.signal?.addEventListener('abort', onAbort, { once: true });
-
-        worker.on('message', onMessage);
-        worker.once('error', onError);
-        worker.once('exit', onExit);
-        worker.once('messageerror', onMessageError);
-
-        const message: SciEngWorkerRequest = { ...job.request, id: requestId };
-        try {
-          worker.postMessage(message);
-        } catch (err) {
-          terminateWorker = true;
-          done(() => reject(err instanceof Error ? err : new Error(String(err))));
-        }
+      this.inFlight.set(requestId, active);
+      this.inFlightByKey.set(job.cacheKey, active);
+      this.attachWaiter(active, {
+        cachedOnResolve: false,
+        signal: job.signal,
+        resolve: job.resolve,
+        reject: job.reject,
       });
 
-      this.renders++;
-      this.setCached(job.cacheKey, entry);
-      job.resolve({ ...entry, cached: false });
-    } catch (err) {
-      this.errors++;
-      job.reject(err instanceof Error ? err : new Error(String(err)));
-    } finally {
-      clearTimeout(timer);
-      if (onAbort) job.signal?.removeEventListener('abort', onAbort);
-      this.activeAbort = undefined;
+      const message: SciEngWorkerRequest = { ...job.request, id: requestId };
       try {
-        if (terminateWorker || this.disposed) {
-          if (this.worker === worker) this.worker = undefined;
-          await worker.terminate();
-        } else if (this.queue.length === 0) {
-          worker.unref();
+        worker.postMessage(message);
+      } catch (err) {
+        this.failInFlightJob(active, err instanceof Error ? err : new Error(String(err)), true);
+        if (this.inFlight.size === 0) {
+          this.terminateWorkerAndDrain();
         }
-      } finally {
-        this.active = false;
       }
-      if (!this.disposed && this.queue.length > 0) {
-        void this.drain();
-      }
+    }
+
+    if (this.inFlight.size === 0 && this.queue.length === 0) {
+      this.worker?.unref();
     }
   }
 }
@@ -649,7 +772,6 @@ export function buildDependencyGraphDot(
   }
 
   const graph = buildDependencyGraph(cells);
-  const baseDot = toDOT(graph);
 
   let edgeCount = 0;
   for (const node of graph.nodes.values()) {
@@ -663,7 +785,7 @@ export function buildDependencyGraphDot(
   }
 
   if (!annotate && rankdir === undefined) {
-    return { dot: baseDot, nodeCount: graph.nodes.size, edgeCount };
+    return { dot: toDOT(graph), nodeCount: graph.nodes.size, edgeCount };
   }
 
   const lines: string[] = [

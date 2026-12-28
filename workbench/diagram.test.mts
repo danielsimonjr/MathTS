@@ -336,6 +336,50 @@ test('SciEngRenderPool honors AbortSignal, recovers cleanly, and disposes withou
   await assert.rejects(renderInlineEquation('1 + 1', { pool }), /disposed/i);
 });
 
+test('SciEngRenderPool runs concurrent renders in parallel, coalesces duplicates, and isolates aborts', async () => {
+  const pool = new SciEngRenderPool({ maxCacheEntries: 32, maxConcurrency: 4 });
+  try {
+    // Coalesce 3 concurrent identical uncached renders into a single SciEngJS render.
+    const dupResults = await Promise.all([
+      renderSciEngDiagram(
+        { type: 'dot', source: 'digraph Coalesce { a -> b; }', format: 'svg' },
+        { pool }
+      ),
+      renderSciEngDiagram(
+        { type: 'dot', source: 'digraph Coalesce { a -> b; }', format: 'svg' },
+        { pool }
+      ),
+      renderSciEngDiagram(
+        { type: 'dot', source: 'digraph Coalesce { a -> b; }', format: 'svg' },
+        { pool }
+      ),
+    ]);
+    assert.equal(dupResults[0].data, dupResults[1].data);
+    assert.equal(dupResults[0].data, dupResults[2].data);
+    assert.equal(pool.stats().renders, 1);
+    assert.equal(pool.stats().hits, 2);
+    assert.equal(pool.stats().workerSpawns, 1);
+
+    // Aborting one concurrent job does not disrupt a sibling in-flight job.
+    const abortOne = new AbortController();
+    const cancelled = renderSciEngDiagram(
+      { type: 'dot', source: 'digraph CancelMe { x -> y; }', format: 'svg' },
+      { pool, signal: abortOne.signal }
+    );
+    const sibling = renderSciEngDiagram(
+      { type: 'dot', source: 'digraph KeepMe { p -> q; }', format: 'svg' },
+      { pool }
+    );
+    abortOne.abort();
+    await assert.rejects(cancelled, /cancelled/i);
+    const siblingOut = await sibling;
+    assert.match(siblingOut.data, /<svg[\s>]/);
+    assert.equal(pool.stats().workerSpawns, 1);
+  } finally {
+    await pool.dispose();
+  }
+});
+
 test('previewEquation supports SVG/PNG, reuses warm worker, and caches repeat equations', async () => {
   clearPreviewCache();
   try {
