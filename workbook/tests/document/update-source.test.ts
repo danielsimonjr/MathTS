@@ -152,10 +152,32 @@ describe('MDZ source updates', () => {
     const removed = removeCell(readSource(source), 'a');
     const added = addCell(removed.workbook, { id: 'fresh', type: 'code', content: '2' });
     const reused = renameCell(added, 'fresh', 'a');
+    expect(() => updateSource(source, reused)).toThrow(/Ambiguous cell replacement/);
     expect(() => updateSource(source, renameCell(reused, 'a', 'b'))).toThrow(
       /Ambiguous cell replacement/
     );
   });
+
+  it.each([' # private note', '\n    language: mathts', '\n    format: scientific'])(
+    'refuses to reuse an annotated id, even if the new cell has identical content (%s)',
+    (annotation) => {
+      const source = Buffer.from('cells:\n  - id: a\n    code: "2"' + annotation + '\n');
+      const removed = removeCell(readSource(source), 'a');
+      for (const content of ['2', '3']) {
+        const added = addCell(removed.workbook, { id: 'a', type: 'code', content });
+        expect(() => updateSource(source, added)).toThrow(/Ambiguous cell replacement/);
+        expect(() => updateSource(source, stripOutputs(added))).toThrow(
+          /Ambiguous cell replacement/
+        );
+      }
+      const deleted = updateSource(source, removed.workbook);
+      const added = addCell(removed.workbook, { id: 'a', type: 'code', content: '3' });
+      const saved = updateSource(deleted, added);
+      expect(readSource(saved)).toStrictEqual(added);
+      expect(saved.toString()).not.toMatch(/private note|language:|format:/);
+      expect(updateSource(saved, added)).toEqual(saved);
+    }
+  );
 
   it('refuses changes that would lose custom fields', () => {
     const next = readSource(example);

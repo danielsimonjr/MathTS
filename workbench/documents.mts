@@ -1,4 +1,5 @@
 import { Worker } from 'node:worker_threads';
+import type { SaveFile } from './contract.mjs';
 import {
   buildDependencyGraph,
   detectCycles,
@@ -35,7 +36,14 @@ export type Snapshot = Omit<DocumentFile, 'bytes' | 'source'> & {
 export type DocumentRequest =
   | { kind: 'open'; path: string }
   | { kind: 'prepare'; workbook: Workbook; original?: Snapshot }
-  | { kind: 'write'; path: string; snapshot: Workbook; original?: Snapshot; createOnly: boolean };
+  | {
+      kind: 'write';
+      path: string;
+      snapshot: Workbook;
+      original?: Snapshot;
+      createOnly: boolean;
+      cellChanges?: SaveFile['cellChanges'];
+    };
 
 interface Results {
   open: { file: Snapshot; workbook: Workbook };

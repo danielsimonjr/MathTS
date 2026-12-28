@@ -146,6 +146,7 @@ Wait for **Saved** before closing the window. Closing can interrupt a file read 
 Workbench allows opening the same `.mtsw` or `.mdz` file in more than one tab (each tab receives its own document token and records the file's SHA-256 digest at open/save time). Save conflict protection depends on whether the target path is the tab's own already-linked file:
 
 - **Save** to a linked path is allowed even when another tab has the same file open. Workbench checks that the on-disk SHA-256 digest still matches the snapshot from this tab’s last open or save. If a different tab or application has changed the file, use **Save as** to keep your edits in a new file.
+- If an MDZ cell has comments or display settings, save its new ID before changing its contents or renaming another cell. Workbench keeps those notes on the renamed cell. If you need to reuse the ID for an unrelated cell, save the deletion before creating its replacement.
 - **Saving an unlinked tab or using Save as…:** Choose an unused path. If the target path is already linked to another open tab, Workbench rejects the save with **`The target is already open in another tab.`**
 
 ---

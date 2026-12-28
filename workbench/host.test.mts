@@ -12,6 +12,7 @@ import {
 } from '@danielsimonjr/mathts-workbook';
 import { DesktopHost, suggestedName } from './host.mjs';
 import { DocumentWorker } from './documents.mjs';
+import { Sheet } from './model.mjs';
 
 function series(): Workbook {
   return {
@@ -262,6 +263,90 @@ test('MDZ source stays inert until consent, with byte-preserving saves and authe
   const rerun = await host.run({ ...opened, id: 'yaml', token: saved.token });
   assert.ok(rerun.ok);
   assert.equal(prompts, 2);
+});
+
+test('Save and Save As replay a tab rename on the annotated host source', async (t) => {
+  const { host, dir, dialog } = setup(t);
+  const file = (dialog.path = join(dir, 'named.mdz'));
+  const source =
+    'cells:\n  - id: a # lab note\n    code: "2"\n    language: mathts\n    format: scientific\n';
+  const original = packWorkbook(Buffer.from(source));
+  writeFileSync(file, original);
+  const opened = await host.open();
+  assert.ok(opened);
+  const sheet = new Sheet(opened.workbook, opened.name, opened.token);
+  const rename = (from: string, id: string) =>
+    sheet.configure(from, { id, type: 'code', dependsOn: [] });
+  rename('a', 'b');
+  sheet.undo();
+  assert.deepEqual(sheet.cellChanges, []);
+  sheet.redo();
+  sheet.start('run');
+  sheet.finish('run', {
+    ok: true,
+    cells: [{ id: 'b', type: 'code', status: 'success', value: 2 }],
+  });
+  const workbook = sheet.snapshot();
+  const request = { ...opened, workbook, saveAs: false };
+  await assert.rejects(host.save(request), /Ambiguous cell replacement/);
+  await assert.rejects(
+    host.save({ ...request, cellChanges: [{ from: 'missing', to: 'b' }] }),
+    /Invalid cell changes/
+  );
+  assert.deepEqual(readFileSync(file), original);
+  const pending = host.save({ ...request, cellChanges: sheet.cellChanges });
+  rename('b', 'c');
+  const saved = await pending;
+  assert.ok(saved);
+  sheet.saved(saved.token, saved.name, workbook);
+  assert.ok(sheet.dirty);
+  assert.deepEqual(sheet.cellChanges, [{ from: 'b', to: 'c' }]);
+  const first = extractWorkbook(readFileSync(file)).toString();
+  assert.match(first, /id: b # lab note/);
+  assert.match(first, /output: 2/);
+  dialog.path = join(dir, 'copy.mdz');
+  const copy = sheet.snapshot();
+  const second = await host.save({
+    ...saved,
+    workbook: copy,
+    cellChanges: sheet.cellChanges,
+    saveAs: true,
+  });
+  assert.ok(second);
+  sheet.saved(second.token, second.name, copy);
+  assert.equal(sheet.dirty, false);
+  assert.deepEqual(sheet.cellChanges, []);
+  const text = extractWorkbook(readFileSync(dialog.path)).toString();
+  assert.match(text, /id: c # lab note/);
+  assert.match(text, /language: mathts/);
+  assert.match(text, /format: scientific/);
+  assert.equal(extractWorkbook(readFileSync(file)).toString(), first);
+  sheet.undo();
+  assert.deepEqual(sheet.cellChanges, [{ from: 'c', to: 'b' }]);
+});
+
+test('a new row reusing the old ID cannot inherit a hidden note', async (t) => {
+  const { host, dir, dialog } = setup(t);
+  const file = (dialog.path = join(dir, 'replace.mdz'));
+  const original = packWorkbook(Buffer.from('cells:\n  - id: cell1 # private\n    code: "1"\n'));
+  writeFileSync(file, original);
+  const opened = await host.open();
+  assert.ok(opened);
+  const sheet = new Sheet(opened.workbook, opened.name, opened.token);
+  sheet.remove('cell1');
+  sheet.edit(sheet.add('code'), '1');
+  assert.ok(sheet.dirty);
+  assert.deepEqual(sheet.cellChanges, [{ from: null, to: 'cell1' }]);
+  await assert.rejects(
+    host.save({
+      ...opened,
+      workbook: sheet.snapshot(),
+      cellChanges: sheet.cellChanges,
+      saveAs: false,
+    }),
+    /Ambiguous cell replacement/
+  );
+  assert.deepEqual(readFileSync(file), original);
 });
 
 test('save as MDZ refuses existing paths, corruption and conflicting edits', async (t) => {

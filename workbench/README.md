@@ -360,6 +360,7 @@ export class Sheet {
   constructor(workbook: Workbook, name: string, token?: string);
 
   get dirty(): boolean;
+  get cellChanges(): { from: string | null; to: string }[];
   get isArchive(): boolean;
   get canUndo(): boolean;
   get canRedo(): boolean;
@@ -450,6 +451,7 @@ export interface SaveFile {
   workbook: Workbook;
   saveAs: boolean;
   format?: 'mtsw' | 'mdz';
+  cellChanges?: { from: string | null; to: string }[];
 }
 
 export type Result = Omit<CellResult, 'output'> & { output?: string; value?: unknown };
@@ -476,7 +478,9 @@ export interface Workbench {
 
 For file-backed tabs, construct `new Sheet(file.workbook, file.name, file.token)` with the result of `host.open()`. Pass `sheet.start(...)` directly to `host.run`, and use `host.exportHtml(sheet.snapshot(), sheet.token)`. The token identifies the open file and its format. Omitting it treats the snapshot as a new workbook and skips MDZ-specific behavior.
 
-For each MDZ run, `DesktopHost` calls `dialogs.confirmRun(name)` synchronously. If the callback is absent or declines, the run is cancelled. When converting formats, call `host.save` with `saveAs: true` and the desired `format`. After a successful save, call `sheet.saved` with the returned token, name and saved snapshot.
+For each MDZ run, `DesktopHost` calls `dialogs.confirmRun(name)` synchronously. If the callback is absent or declines, the run is cancelled. When converting formats, call `host.save` with `saveAs: true` and the desired `format`.
+
+Pass `cellChanges: sheet.cellChanges` alongside `workbook: sheet.snapshot()` on both Save and Save As. The file worker applies explicit renames to the original source so a cell keeps its comments and display settings. A null `from` identifies a replacement that reuses a deleted ID. Save annotated renames individually before changing a cell’s contents. After a successful save, call `sheet.saved` with the returned token, name and the exact snapshot passed to `host.save`.
 
 `Result.output` holds the formatted text. `Result.value` preserves plain data, including `NaN` and both infinities. The worker copies shared rows independently so snapshots need no YAML aliases for them. Cyclic data and MathTS class instances use the formatted text instead.
 

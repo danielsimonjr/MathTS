@@ -160,6 +160,7 @@ async function save(sheet: Sheet, saveAs = false, format?: 'mdz' | 'mtsw') {
     const workbook = sheet.snapshot();
     const file = await host.save({
       workbook,
+      cellChanges: sheet.cellChanges,
       name: sheet.name,
       token: sheet.token,
       saveAs,
