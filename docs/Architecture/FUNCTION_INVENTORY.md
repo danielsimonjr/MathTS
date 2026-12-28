@@ -16,24 +16,24 @@ Classification: **function** = a callable whose surface name is its own declarat
 | functionsExport | 7006 |
 | expressionScope | 1441 |
 | compatAll | 402 |
-| packageRoot | 8381 |
-| **records** | **9136** |
+| packageRoot | 8411 |
+| **records** | **9166** |
 
 ## Counts by classification
 
 | Classification | Records |
 | --- | ---: |
-| function | 7659 |
+| function | 7676 |
 | alias | 461 |
-| helper | 1016 |
+| helper | 1029 |
 
 ## Counts by kind
 
 | Kind | Records |
 | --- | ---: |
-| function | 7907 |
-| class | 335 |
-| constant | 771 |
+| function | 7924 |
+| class | 337 |
+| constant | 782 |
 | type-guard | 123 |
 
 ## Counts by package and category
@@ -199,9 +199,10 @@ Classification: **function** = a callable whose surface name is its own declarat
 | trigonometry | trig-factories | 19 | 0 | 0 | 19 |
 | typed-function | (root) | 40 | 0 | 4 | 44 |
 | workbook | (root) | 1 | 0 | 1 | 2 |
-| workbook | document | 19 | 0 | 2 | 21 |
-| workbook | execution | 5 | 0 | 2 | 7 |
-| workbook | render | 3 | 0 | 0 | 3 |
+| workbook | cli | 1 | 0 | 0 | 1 |
+| workbook | document | 24 | 0 | 4 | 28 |
+| workbook | execution | 14 | 0 | 13 | 27 |
+| workbook | render | 5 | 0 | 0 | 5 |
 
 ## Alias table
 

@@ -3,13 +3,31 @@ import { Ellipsis } from 'lucide';
 import { action, dialog, el, explain, field, getControl, modal } from './controls.mjs';
 import type { Sheet } from './model.mjs';
 
-const types = ['code', 'test', 'data', 'equation', 'markdown', 'visualization'] as const;
+const v1Types = ['code', 'test', 'data', 'equation', 'markdown', 'visualization'] as const;
+const v2Types = [
+  'code',
+  'test',
+  'data',
+  'equation',
+  'markdown',
+  'visualization',
+  'tensor',
+  'import',
+  'export',
+] as const;
+
+function availableTypes(sheet: Sheet): readonly Cell['type'][] {
+  return sheet.workbook.version === '2.0' || sheet.workbook.version === '2' ? v2Types : v1Types;
+}
 
 function symbol(cell: Cell) {
   if (cell.type === 'test') return el('i', '✓', 'symbol green');
   if (cell.type === 'equation') return el('i', '∫', 'symbol violet');
   if (cell.type === 'markdown') return el('i', '¶', 'symbol');
   if (cell.type === 'visualization') return el('i', '▥', 'symbol');
+  if (cell.type === 'tensor') return el('i', '⊗', 'symbol violet');
+  if (cell.type === 'import') return el('i', '↙', 'symbol');
+  if (cell.type === 'export') return el('i', '↗', 'symbol');
   if (cell.type === 'data' || /\bto\b/.test(cell.content)) return el('i', '≡', 'symbol');
   if (/^sqrt\(/.test(cell.content)) return el('i', '√', 'symbol violet');
   if (/^(?:sin|cos|tan)\(/.test(cell.content)) return el('i', '∿', 'symbol');
@@ -53,11 +71,14 @@ function preview(source: string) {
     });
 }
 
-function viewResult(id: string, value: string) {
+function viewResult(id: string, value: string, durationMs?: number) {
   const message = el('p');
   message.role = 'status';
-  dialog(id + ' · Result', [
-    el('pre', value),
+  const parts: HTMLElement[] = [el('pre', value)];
+  if (durationMs !== undefined) {
+    parts.push(el('p', `Evaluated in ${durationMs.toFixed(2)} ms`));
+  }
+  parts.push(
     message,
     action(
       'Copy result',
@@ -70,15 +91,17 @@ function viewResult(id: string, value: string) {
         }
       },
       'outline'
-    ),
-  ]);
+    )
+  );
+  dialog(id + ' · Result', parts);
 }
 
 function configure(sheet: Sheet, cell: Cell, refresh: () => void) {
   const name = el('input');
   name.value = cell.id;
   const type = el('select');
-  for (const kind of new Set([...types, cell.type])) type.add(new Option(kind, kind));
+  for (const kind of new Set([...availableTypes(sheet), cell.type]))
+    type.add(new Option(kind, kind));
   type.value = cell.type;
   const deps = el('input');
   deps.value = cell.dependsOn?.join(', ') ?? '';
@@ -142,13 +165,14 @@ export class WorksheetView {
   >();
   constructor(
     private sheet: Sheet,
-    private update: () => void
+    private update: () => void,
+    private showTiming: () => boolean = () => false
   ) {}
 
   add() {
     dialog(
       'Add cell',
-      types.map((kind) =>
+      availableTypes(this.sheet).map((kind) =>
         action(
           kind[0].toUpperCase() + kind.slice(1),
           () => {
@@ -179,6 +203,7 @@ export class WorksheetView {
 
   results() {
     const digits = Number(getControl<HTMLSelectElement>('precision').value);
+    const timingEnabled = this.showTiming();
     for (const { id, content, type } of this.sheet.workbook.cells) {
       const button = this.entries.get(id)!.result;
       const r = this.sheet.results.get(id);
@@ -207,10 +232,14 @@ export class WorksheetView {
         text = String(Number(r.value.toPrecision(digits)));
       const formula = type === 'equation' && !!content.trim();
       if (formula && !r?.error) text = 'Preview equation';
+      if (timingEnabled && !displayOnly && !formula && r?.durationMs !== undefined) {
+        text += ` (${r.durationMs.toFixed(1)} ms)`;
+      }
       button.textContent = text;
       button.className = 'result ' + style;
       button.disabled = !formula && (full === undefined || (displayOnly && !r?.error));
-      button.onclick = () => (formula ? preview(content) : viewResult(id, full ?? text));
+      button.onclick = () =>
+        formula ? preview(content) : viewResult(id, full ?? text, r?.durationMs);
       if (!button.disabled)
         button.title = formula ? 'Preview equation' : 'Inspect or copy the full result';
       else button.removeAttribute('title');

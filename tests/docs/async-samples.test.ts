@@ -154,6 +154,19 @@ describe('#900 — the scanner accepts a call that is awaited, returned or chain
     expect(flagged('const pageRank = (g) => 1;\npageRank(g);')).toEqual([]);
   });
 
+  it('distinguishes method signatures from calls to the same name in one sample', () => {
+    const code = [
+      'interface Graph { pageRank(g: Graph): Promise<number[]>; }',
+      'declare class Ranker { pageRank(g: Graph): Promise<number[]>; }',
+      'const ranks = ready ? pageRank(g) : [];',
+      'ranker.pageRank(g);',
+    ].join('\n');
+    expect(flagged(code)).toEqual([
+      'pageRank: const ranks = ready ? pageRank(g) : [];',
+      'pageRank: ranker.pageRank(g);',
+    ]);
+  });
+
   it('ignores a method of another object that shares the name, and prose fences', () => {
     expect(flagged('this.pageRank(g);')).toEqual([]);
     expect(flagged('obj.make().pageRank(g);')).toEqual([]);

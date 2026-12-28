@@ -30,6 +30,29 @@ const globalProblem = `const problem = createOptimProblem('fmincon', {
   x0: [0], lb: [-2], ub: [2]
 });`;
 
+// Give each handler a real v2 workbook and call the public handler directly.
+// An explicit scope keeps the calculation independent of ambient state.
+function cellExample(handler, caption, content, output, scope = '{}', display = 'result') {
+  const yaml = JSON.stringify({
+    version: '2.0',
+    cells: [{ id: 'sample', [handler.replace(/CellHandler$/, '')]: content }],
+  });
+  return example(
+    caption,
+    `import { parseWorkbook } from '@danielsimonjr/mathts-workbook';
+
+const { workbook } = parseWorkbook('${yaml}');
+if (!workbook) throw new Error('Invalid workbook');
+const result = await ${handler}.execute(workbook.cells[0], {
+  workbook,
+  backend: 'js',
+  scope: ${scope}
+});
+console.log(${display});`,
+    output
+  );
+}
+
 export const numericExamples = {
   'autograd/DualTensor': example(
     'Trace a unit perturbation through the square function.',
@@ -944,6 +967,110 @@ console.log(isVector(vector));`,
 const error = new TypeConversionError('string', 'number', cause);
 console.log(error.message);`,
     'Cannot convert from string to number: Expected a decimal numeral'
+  ),
+  'workbook/CellHandlerRegistry': example(
+    'Register just the handlers allowed by a text preview.',
+    `import { markdownCellHandler, equationCellHandler } from '@danielsimonjr/mathts-workbook';
+
+const registry = new CellHandlerRegistry();
+registry.register(markdownCellHandler).register(equationCellHandler);
+console.log(registry.has('equation'), registry.has('code'));`,
+    'true false'
+  ),
+  'workbook/CompiledExpressionCache': example(
+    'Evaluate the same expression with different values of x.',
+    `const cache = new CompiledExpressionCache(8);
+const square = cache.get('x ^ 2');
+console.log(square.evaluate({ x: 3 }), square.evaluate({ x: 5 }), cache.size);`,
+    '9 25 1'
+  ),
+  'workbook/SUPPORTED_CELL_TYPES': example(
+    'Check whether a version 1 workbook can contain a tensor cell.',
+    "console.log(SUPPORTED_CELL_TYPES.includes('tensor'));",
+    'false'
+  ),
+  'workbook/V2_SUPPORTED_CELL_TYPES': example(
+    'List the cell types added in version 2.',
+    `import { SUPPORTED_CELL_TYPES } from '@danielsimonjr/mathts-workbook';
+
+const added = V2_SUPPORTED_CELL_TYPES.filter(type => !SUPPORTED_CELL_TYPES.includes(type));
+console.log(added.join(', '));`,
+    'tensor, export, import'
+  ),
+  'workbook/buildRenderDoc': example(
+    'Read a stored output for display without executing the code cell.',
+    `import { parseWorkbook } from '@danielsimonjr/mathts-workbook';
+
+const { workbook } = parseWorkbook('cells: [{ id: area, code: "6 * 7", output: 42 }]');
+if (!workbook) throw new Error('Invalid workbook');
+const doc = buildRenderDoc(workbook, null);
+console.log(doc.cells[0].id, doc.cells[0].output);`,
+    'area 42'
+  ),
+  'workbook/codeCellHandler': cellExample(
+    'codeCellHandler',
+    'Calculate an area from values supplied by the caller.',
+    'width * height',
+    '42',
+    '{ width: 6, height: 7 }'
+  ),
+  'workbook/dataCellHandler': cellExample(
+    'dataCellHandler',
+    'Read a YAML sequence as an array of measured values.',
+    '[12, 14, 19]',
+    '[12,14,19]',
+    '{}',
+    'JSON.stringify(result)'
+  ),
+  'workbook/equationCellHandler': cellExample(
+    'equationCellHandler',
+    'Pass an equation to a renderer as source text.',
+    'a^2 + b^2 = c^2',
+    'a^2 + b^2 = c^2'
+  ),
+  'workbook/exportCellHandler': cellExample(
+    'exportCellHandler',
+    'Check the output target without writing a file.',
+    { format: 'json', target: 'reports/data.json' },
+    'true reports/data.json',
+    '{}',
+    'result.ready, result.target'
+  ),
+  'workbook/importCellHandler': cellExample(
+    'importCellHandler',
+    'Inspect the request without supplying an import resolver.',
+    { from: './constants.mtsw', symbols: ['G'] },
+    'G false',
+    '{}',
+    'result.symbols[0], result.resolved'
+  ),
+  'workbook/markdownCellHandler': cellExample(
+    'markdownCellHandler',
+    'Keep the heading markup for later display.',
+    '## Results',
+    '## Results'
+  ),
+  'workbook/tensorCellHandler': cellExample(
+    'tensorCellHandler',
+    'Sum the diagonal of a matrix using a repeated index.',
+    'trace := A_{ii}',
+    '5',
+    '{ A: [[1, 2], [3, 4]] }'
+  ),
+  'workbook/testCellHandler': cellExample(
+    'testCellHandler',
+    'Check a calculated value against a tolerance.',
+    'abs(total - 42) < 0.01',
+    'true',
+    '{ total: 42.001 }'
+  ),
+  'workbook/visualizationCellHandler': cellExample(
+    'visualizationCellHandler',
+    'Forward a line chart specification to the rendering step.',
+    { type: 'line', x: { data: [0, 1] }, y: { data: [2, 4] } },
+    'true',
+    '{}',
+    'result === workbook.cells[0].content'
   ),
   'workbook/SCHEMA_VERSION': example(
     'Check that a client understands the major version of the JSON envelope.',

@@ -23,8 +23,9 @@ Change the content, type or dependencies of a cell and return a new workbook.
 
 - `editCell(wb, id, changes)` returns a new workbook; the input workbook does not change.
 - `changes` carries the fields to change: `content`, `type`, or `dependsOn`. An absent field keeps its value.
-- `type` must be a supported cell type (`code`, `markdown`, `data`, `test`, `equation`, or `visualization`). `dependsOn` must name existing cells and cannot name the cell itself; an empty list removes the dependency list.
-- A change to `content` or `type` discards the cached `output` and `error` of the cell, because they are stale after it. A change to `dependsOn` alone keeps the cached values.
+- Version 1.0 accepts `code`, `markdown`, `data`, `test`, `equation` and `visualization` for `type`. Version 2.0 also accepts `tensor`, `import` and `export`.
+- `dependsOn` must name existing cells and cannot name the cell itself. An empty list removes the dependency list.
+- Changing the content, type or dependency list clears cached `output` and `error` values for the edited cell and all its direct and indirect dependents.
 - The call throws when the cell does not exist, when the type or dependencies are invalid, or when a dependency change introduces a new dependency cycle.
 
 ## Examples
@@ -48,7 +49,17 @@ wb.cells[0].type; // => 'test'
 
 ### Scope
 
-A change to the dependencies clears them in one edit:
+Replace a code cell with a tensor cell in version 2.0. The edit drops the old answer.
+
+```ts
+const wb = parseWorkbook('version: "2.0"\ncells: [{ id: a, code: "1", output: 1 }]').workbook;
+const changed = editCell(wb, 'a', { type: 'tensor', content: 'values: [2, 3]' });
+changed.cells[0].type; // => 'tensor'
+changed.cells[0].output; // => undefined
+wb.cells[0].output; // => 1
+```
+
+Clear the dependency list in one edit.
 
 ```ts
 let wb = parseWorkbook(

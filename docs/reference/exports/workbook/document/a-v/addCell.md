@@ -22,7 +22,7 @@ Add a cell to a workbook and return a new workbook.
 ## Details
 
 - `addCell(wb, spec, position?)` returns a new workbook; the input workbook does not change.
-- `spec.id` must be a valid identifier (`[A-Za-z_][A-Za-z0-9_]*`) and must not be in use. `spec.type` must be a supported type (`code`, `markdown`, `data`, `test`, `equation`, or `visualization`).
+- `spec.id` must be a unique identifier (`[A-Za-z_][A-Za-z0-9_]*`). Version 1.0 accepts `code`, `markdown`, `data`, `test`, `equation` and `visualization` for `spec.type`. Version 2.0 also accepts `tensor`, `import` and `export`.
 - `spec.dependsOn` names existing cells and cannot name the new cell itself. An empty `dependsOn` or an absent one stores no dependency list.
 - `position` places the cell: `{ at: index }`, `{ before: id }`, or `{ after: id }`. The first set field wins. Without a position the cell goes at the end.
 - The call throws when the id, type, dependencies, or position is invalid, or when the change introduces a dependency cycle. A workbook that already has a cycle stays editable.
@@ -43,6 +43,17 @@ wb.cells[0].id; // => 'b'
 ```
 
 ### Scope
+
+Add a matrix and a tensor cell that computes its trace in version 2.0.
+
+```ts
+let wb = parseWorkbook('version: "2.0"\ncells: []').workbook;
+wb = addCell(wb, { id: 'A', type: 'tensor', content: 'values: [[1, 2], [3, 4]]' });
+wb = addCell(wb, { id: 'tr', type: 'tensor', content: 'trace := A_{ii}', dependsOn: ['A'] });
+const executor = createExecutor(wb);
+await executor.runAll();
+executor.getOutput('tr'); // => 5
+```
 
 The input workbook does not change:
 

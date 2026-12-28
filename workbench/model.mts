@@ -72,6 +72,15 @@ function withoutOutput(cell: Cell, original = cell): Cell {
 
 function persistedValue(result: Result): unknown {
   if (result.status === 'pass' || result.status === 'fail') return result.status === 'pass';
+  // Typed arrays transfer efficiently between workers, but YAML represents
+  // their indexed properties as a map. Save the values as a sequence.
+  if (
+    result.value instanceof Float64Array ||
+    result.value instanceof Float32Array ||
+    result.value instanceof Uint8Array
+  ) {
+    return Array.from(result.value);
+  }
   return result.value === undefined ? result.output : result.value;
 }
 
@@ -91,8 +100,25 @@ function sameValue(left: unknown, right: unknown): boolean {
   );
 }
 
-function assertType(type: Cell['type']) {
-  if (!['code', 'markdown', 'data', 'test', 'equation', 'visualization'].includes(type)) {
+const V1_CELL_TYPES: readonly Cell['type'][] = [
+  'code',
+  'markdown',
+  'data',
+  'test',
+  'equation',
+  'visualization',
+];
+const V2_CELL_TYPES: readonly Cell['type'][] = [...V1_CELL_TYPES, 'tensor', 'export', 'import'];
+
+function isV2Version(version: string | undefined): boolean {
+  if (!version) return false;
+  const trimmed = version.trim();
+  return trimmed === '2' || /^2\.\d+(?:\.\d+)?$/.test(trimmed);
+}
+
+function assertType(type: Cell['type'], version: string) {
+  const allowed = isV2Version(version) ? V2_CELL_TYPES : V1_CELL_TYPES;
+  if (!allowed.includes(type)) {
     throw new Error(`The workbook engine does not support ${type} cells.`);
   }
 }
@@ -146,6 +172,9 @@ export class Sheet {
   }
   get isArchive() {
     return this.name.toLowerCase().endsWith('.mdz');
+  }
+  get isV2() {
+    return isV2Version(this.workbook.version);
   }
   get canUndo() {
     return this.#past.length > 0;
@@ -211,7 +240,8 @@ export class Sheet {
     selected: string,
     stale = this.stale,
     typing?: string,
-    metadata = this.workbook.metadata
+    metadata = this.workbook.metadata,
+    version = this.workbook.version
   ) {
     if (!typing || typing !== this.#typing) {
       this.#past.push(this.#frame());
@@ -219,7 +249,7 @@ export class Sheet {
     }
     this.#future.length = 0;
     this.#restore({
-      workbook: { ...this.workbook, cells, metadata },
+      workbook: { ...this.workbook, version, cells, metadata },
       selected,
       stale,
       results: this.#retain(cells, stale),
@@ -238,6 +268,21 @@ export class Sheet {
     this.#change(cells, cell.id, stale, typing);
   }
 
+  /** Upgrade this sheet's schema version to `'2.0'` (undoable) to enable v2.0 cell types. */
+  upgradeToV2() {
+    if (this.isArchive)
+      throw new Error('Save a YAML (.mtsw) copy before upgrading this MDZ workbook.');
+    if (this.isV2) return;
+    this.#change(
+      this.workbook.cells,
+      this.selected,
+      this.stale,
+      undefined,
+      this.workbook.metadata,
+      '2.0'
+    );
+  }
+
   edit(id: string, content: string) {
     const cell = this.#cell(id);
     if (content !== cell.content) this.#replace(id, { ...cell, content }, id);
@@ -254,7 +299,7 @@ export class Sheet {
 
   configure(id: string, update: { id: string; type: Cell['type']; dependsOn: string[] }) {
     const cell = this.#cell(id);
-    assertType(update.type);
+    assertType(update.type, this.workbook.version);
     if (!/^[A-Za-z_][A-Za-z_0-9]*$/.test(update.id)) {
       throw new Error(
         'Start the ID with a letter or underscore, then use letters, digits or underscores.'
@@ -285,7 +330,7 @@ export class Sheet {
   }
 
   add(type: Cell['type']): string {
-    assertType(type);
+    assertType(type, this.workbook.version);
     const ids = new Set(this.workbook.cells.map((c) => c.id));
     let n = 1;
     while (ids.has('cell' + n)) n++;
@@ -401,7 +446,10 @@ export class Sheet {
       return next;
     });
     const results = this.#retain(cells, stale);
-    for (const r of reply.cells) results.set(r.id, r);
+    for (const r of reply.cells) {
+      // Preserve per-cell timing (`durationMs`) and active `backend` metadata on Result.
+      results.set(r.id, r);
+    }
     this.#restore({
       workbook: { ...this.workbook, cells },
       selected: this.selected,

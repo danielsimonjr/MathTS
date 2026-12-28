@@ -288,6 +288,15 @@
   "workbench/package.json": {
     "dependencies": {
       "@danielsimonjr/fourjs-core": "0.2.1",
+      "@danielsimonjr/fourjs-geometry": "0.5.0",
+      "@danielsimonjr/fourjs-materials": "0.2.2",
+      "@danielsimonjr/fourjs-math": "0.3.0",
+      "@danielsimonjr/fourjs-render": "0.4.0",
+      "@danielsimonjr/fourjs-render-canvas": "0.4.0",
+      "@danielsimonjr/fourjs-render-svg": "0.4.0",
+      "@danielsimonjr/fourjs-render-webgl": "0.4.0",
+      "@danielsimonjr/fourjs-render-webgpu": "0.4.0",
+      "@danielsimonjr/fourjs-scene": "0.3.0",
       "@danielsimonjr/fourjs-ui": "0.3.0",
       "@danielsimonjr/mathts-core": "^0.33.2",
       "@danielsimonjr/mathts-expression": "^0.16.1",

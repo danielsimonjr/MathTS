@@ -17,6 +17,36 @@ test('a cancelled request cannot take over the status of a stopped or newer run'
   assert.equal(sheet.running, undefined);
 });
 
+test('upgrade an MDZ sheet only after saving a version 1 YAML copy', () => {
+  const sheet = new Sheet(blank(), 'shared.mdz', 'mdz');
+  assert.throws(() => sheet.upgradeToV2(), /YAML/);
+  assert.equal(sheet.dirty, false);
+  sheet.saved('copy', 'copy.mtsw', sheet.snapshot());
+  sheet.upgradeToV2();
+  assert.equal(sheet.isV2, true);
+  sheet.undo();
+  assert.equal(sheet.dirty, false);
+});
+
+test('transferable numeric vectors remain sequences on YAML round trips', () => {
+  const sheet = new Sheet(blank(), 'science.mtsw');
+  sheet.upgradeToV2();
+  sheet.start('vector');
+  sheet.finish('vector', {
+    ok: true,
+    cells: [
+      { id: 'cell1', type: 'code', status: 'success', value: new Float64Array([2, NaN, Infinity]) },
+    ],
+  });
+  const snapshot = sheet.snapshot();
+  assert.deepEqual(snapshot.cells[0].output, [2, NaN, Infinity]);
+  assert.deepEqual(parseWorkbook(serializeWorkbook(snapshot)).workbook?.cells[0].output, [
+    2,
+    NaN,
+    Infinity,
+  ]);
+});
+
 test('MDZ cached assertions never mark a test as passed on open', () => {
   const sheet = new Sheet(starter(), 'Shared.MDZ', 'archive');
   assert.equal(sheet.results.has('check'), false);

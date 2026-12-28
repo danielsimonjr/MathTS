@@ -1,12 +1,102 @@
 /**
  * Programmatic Node API for MathTS Workbench.
  *
- * Exposes the headless document model, desktop host bridge, equation preview
- * worker wrapper, and scientific catalog without requiring Electron at import time.
+ * Exposes the headless document model, desktop host bridge, SciEngJS equation &
+ * diagram renderers, FourJS 3D scene builders & exporters, multi-format I/O
+ * engine, and scientific catalog without requiring Electron at import time.
  */
-export { DesktopHost, suggestedName, type Dialogs } from './host.mjs';
+export { DesktopHost, suggestedName, type Dialogs, type SaveDialogExtension } from './host.mjs';
 export { Sheet, blank, starter } from './model.mjs';
-export { preview } from './preview.mjs';
+export {
+  preview,
+  previewEquation,
+  disposePreviewWorker,
+  clearPreviewCache,
+  previewCacheStats,
+  type PreviewFormat,
+  type PreviewOptions,
+  type PreviewCacheStats,
+} from './preview.mjs';
+export {
+  SciEngRenderPool,
+  getDefaultSciEngPool,
+  disposeSciEngPool,
+  renderInlineEquation,
+  renderDependencyGraph,
+  buildDependencyGraphDot,
+  renderSciEngDiagram,
+  sanitizeSvg,
+  validatePng,
+  type SciEngDiagramType,
+  type SciEngDiagramSpec,
+  type SciEngDiagramOptions,
+  type SciEngPoolOptions,
+  type SciEngPoolStats,
+  type SciEngRenderOutput,
+  type InlineEquationOptions,
+  type CellGraphStatus,
+  type GraphRankDir,
+  type DependencyGraphOptions,
+  type DependencyGraphOutput,
+  type ValidatedPngInfo,
+} from './diagram.mjs';
+export {
+  EXPORT_FORMATS,
+  exportWorkbookToFormat,
+  exportWorkbookInMemory,
+  importStructuredWorkbook,
+  isExportFormat,
+  type ExportFormat,
+  type InMemoryExportFormat,
+  type ExportFormatInfo,
+  type ExportWorkbookOptions,
+  type InMemoryExportOptions,
+  type ExportWorkbookResult,
+} from './export-io.mjs';
+export {
+  negotiateBackend,
+  buildScientificScene,
+  renderSceneToSvg,
+  mountSceneViewport,
+  writeColormapRgba,
+  isBuiltScientificScene,
+  type RenderBackend,
+  type ScientificColormap,
+  type Vec3Tuple,
+  type NegotiateBackendOptions,
+  type NegotiatedBackend,
+  type CameraSpec,
+  type Scene3DBaseSpec,
+  type Scene3DSpec,
+  type SurfaceSceneSpec,
+  type ParametricSceneSpec,
+  type Curve3DSceneSpec,
+  type VectorFieldSceneSpec,
+  type TensorGlyphSceneSpec,
+  type SpacetimeSceneSpec,
+  type SpacetimeWorldline,
+  type SceneBounds,
+  type SceneBuildStats,
+  type SceneMeshKind,
+  type SceneMeshRecord,
+  type BuiltScientificScene,
+  type RenderSvgOptions,
+  type CameraState,
+  type MountViewportOptions,
+  type SceneViewportHandle,
+} from './scene3d.mjs';
+export {
+  exportSceneGltf,
+  exportSceneGlb,
+  exportSceneUsda,
+  exportSceneSvg,
+  selectCanonicalFormat,
+  GLTF_GENERATOR,
+  type SceneExportInput,
+  type ArtifactType,
+  type TargetWorkflow,
+  type CanonicalFormatSelection,
+} from './scene-export.mjs';
 export {
   catalog,
   conversionValue,
@@ -18,4 +108,14 @@ export {
   type Insertion,
   type UnitGroup,
 } from './catalog.mjs';
-export type { OpenFile, Result, Run, SaveFile, Workbench } from './contract.mjs';
+export type {
+  DiagramRenderReply,
+  GraphRenderReply,
+  OpenFile,
+  Result,
+  Run,
+  RunReply,
+  SaveFile,
+  SceneExportFormat,
+  Workbench,
+} from './contract.mjs';

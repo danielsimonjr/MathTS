@@ -43,6 +43,7 @@ await Promise.all([
       resolve(root, 'worker.mts'),
       resolve(root, 'document-worker.mts'),
       resolve(root, 'preview-worker.mts'),
+      resolve(root, 'scieng-worker.mts'),
       ...tests,
     ],
     outdir,

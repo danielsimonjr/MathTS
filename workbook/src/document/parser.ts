@@ -13,6 +13,9 @@ import type {
   Cell,
   RuntimeConfig,
   WorkbookMetadata,
+  WorkbookBackendPreference,
+  BibliographyEntry,
+  CellDisplayMetadata,
 } from '../types.js';
 
 /**
@@ -28,10 +31,18 @@ const CELL_TYPE_KEYS: CellType[] = [
   'data',
   'test',
   'export',
+  'import',
 ];
 
 /** Non-type cell keys that are handled explicitly and excluded from metadata. */
 const RESERVED_CELL_KEYS = ['id', 'depends_on', 'language', 'format', 'output', 'error'];
+
+// Existing v1 workbooks may carry custom fields named import and display.
+// Only v2 assigns them structural meaning.
+function isReservedCellKey(key: string, v2: boolean): boolean {
+  if (key === 'display' || key === 'import') return v2;
+  return RESERVED_CELL_KEYS.includes(key) || (CELL_TYPE_KEYS as string[]).includes(key);
+}
 
 /** Valid MathTS identifier — required for cell ids so by-id dependency refs work. */
 const IDENTIFIER_RE = /^[A-Za-z_][A-Za-z0-9_]*$/;
@@ -41,7 +52,7 @@ export function isValidIdentifier(id: string): boolean {
   return typeof id === 'string' && IDENTIFIER_RE.test(id);
 }
 
-/** Cell types the runtime can execute today (the rest are reserved/deferred). */
+/** Cell types supported in `.mtsw` v1.0 (tensor, export, import are reserved in v1.0). */
 export const SUPPORTED_CELL_TYPES: CellType[] = [
   'code',
   'markdown',
@@ -51,7 +62,25 @@ export const SUPPORTED_CELL_TYPES: CellType[] = [
   'visualization',
 ];
 
+/** Cell types supported in `.mtsw` v2.0. */
+export const V2_SUPPORTED_CELL_TYPES: CellType[] = [
+  ...SUPPORTED_CELL_TYPES,
+  'tensor',
+  'export',
+  'import',
+];
+
 const EXECUTION_MODES = ['reactive', 'sequential', 'manual'];
+const BACKEND_PREFERENCES: readonly WorkbookBackendPreference[] = ['js', 'wasm', 'webgpu'];
+
+/**
+ * Return true when `version` denotes a `.mtsw` v2.x workbook (e.g. `'2.0'`, `'2'`, `'2.1'`).
+ */
+export function isV2Version(version: string | number | undefined): boolean {
+  if (version === undefined || version === null) return false;
+  const trimmed = String(version).trim();
+  return trimmed === '2' || /^2\.\d+(?:\.\d+)?$/.test(trimmed);
+}
 
 /**
  * Detect cell type from YAML keys (first match by precedence).
@@ -77,7 +106,7 @@ function toContent(raw: unknown): string {
   return stringifyYaml(raw).trim();
 }
 
-function normalizeRuntime(raw: unknown): RuntimeConfig {
+function normalizeRuntime(raw: unknown, errors: string[], v2: boolean): RuntimeConfig {
   const rt = isPlainObject(raw) ? raw : {};
   const runtime: RuntimeConfig = {
     engine: rt.engine === 'custom' ? 'custom' : 'mathts',
@@ -87,14 +116,86 @@ function normalizeRuntime(raw: unknown): RuntimeConfig {
         : 'reactive',
   };
   if (typeof rt.timeout === 'number') runtime.timeout = rt.timeout;
+  if (!v2) return runtime;
+  if (rt.backend !== undefined) {
+    if (
+      typeof rt.backend === 'string' &&
+      (BACKEND_PREFERENCES as readonly string[]).includes(rt.backend)
+    ) {
+      runtime.backend = rt.backend as WorkbookBackendPreference;
+    } else {
+      errors.push(
+        `Runtime "backend" must be one of ${BACKEND_PREFERENCES.join(', ')}, got "${String(rt.backend)}"`
+      );
+    }
+  }
+  if (rt.parallel !== undefined) {
+    if (typeof rt.parallel === 'boolean') {
+      runtime.parallel = rt.parallel;
+    } else {
+      errors.push('Runtime "parallel" must be a boolean');
+    }
+  }
+  if (rt.coordinates !== undefined) {
+    if (
+      Array.isArray(rt.coordinates) &&
+      rt.coordinates.every((c) => typeof c === 'string' && c.trim().length > 0)
+    ) {
+      runtime.coordinates = [...rt.coordinates];
+    } else {
+      errors.push('Runtime "coordinates" must be a list of non-empty coordinate names');
+    }
+  }
   return runtime;
+}
+
+function validateMetadata(raw: unknown, errors: string[], v2: boolean): WorkbookMetadata {
+  if (!isPlainObject(raw)) return {};
+  const metadata = { ...raw } as WorkbookMetadata;
+  if (v2 && raw.bibliography !== undefined) {
+    if (!Array.isArray(raw.bibliography)) {
+      errors.push('Metadata "bibliography" must be a list of entries');
+    } else {
+      const entries: BibliographyEntry[] = [];
+      for (let i = 0; i < raw.bibliography.length; i++) {
+        const item = raw.bibliography[i];
+        if (!isPlainObject(item)) {
+          errors.push(`Metadata bibliography[${i}]: must be a mapping`);
+          continue;
+        }
+        if (typeof item.id !== 'string' || item.id.trim().length === 0) {
+          errors.push(`Metadata bibliography[${i}]: missing non-empty "id"`);
+        }
+        if (typeof item.type !== 'string' || item.type.trim().length === 0) {
+          errors.push(`Metadata bibliography[${i}]: missing non-empty "type"`);
+        }
+        if (item.csl !== undefined && !isPlainObject(item.csl)) {
+          errors.push(`Metadata bibliography[${i}]: "csl" must be a mapping`);
+        }
+        const entry: BibliographyEntry = {
+          id: typeof item.id === 'string' ? item.id : '',
+          type: typeof item.type === 'string' ? item.type : '',
+        };
+        if (typeof item.title === 'string') entry.title = item.title;
+        if (typeof item.author === 'string') entry.author = item.author;
+        if (typeof item.year === 'number' || typeof item.year === 'string') entry.year = item.year;
+        if (typeof item.bibtex === 'string') entry.bibtex = item.bibtex;
+        if (isPlainObject(item.csl)) entry.csl = item.csl;
+        if (typeof item.doi === 'string') entry.doi = item.doi;
+        if (typeof item.url === 'string') entry.url = item.url;
+        entries.push(entry);
+      }
+      metadata.bibliography = entries;
+    }
+  }
+  return metadata;
 }
 
 /**
  * Map and validate a single raw cell. Pushes any problems into `errors` and
  * returns a best-effort `Cell` (so downstream dependency checks still have ids).
  */
-function mapCell(raw: unknown, index: number, errors: string[]): Cell {
+function mapCell(raw: unknown, index: number, errors: string[], v2: boolean): Cell {
   if (!isPlainObject(raw)) {
     errors.push(`Cell at index ${index}: must be a mapping`);
     return { id: `#${index}`, type: 'code', content: '' };
@@ -112,9 +213,13 @@ function mapCell(raw: unknown, index: number, errors: string[]): Cell {
     id = rawId;
   }
 
-  const presentTypeKeys = CELL_TYPE_KEYS.filter((k) =>
-    Object.prototype.hasOwnProperty.call(raw, k)
+  const allowedTypes = v2 ? V2_SUPPORTED_CELL_TYPES : SUPPORTED_CELL_TYPES;
+  const presentTypeKeys = CELL_TYPE_KEYS.filter(
+    (k) => (v2 || k !== 'import') && Object.hasOwn(raw, k)
   );
+  // An import on its own is an unsupported v2 cell, not a v1 annotation.
+  if (!v2 && !presentTypeKeys.length && Object.hasOwn(raw, 'import'))
+    presentTypeKeys.push('import');
   if (presentTypeKeys.length === 0) {
     errors.push(
       `Cell "${id}": no recognized type key (expected one of ${CELL_TYPE_KEYS.join(', ')})`
@@ -125,13 +230,12 @@ function mapCell(raw: unknown, index: number, errors: string[]): Cell {
   const type: CellType = presentTypeKeys[0] ?? 'code';
   const content = presentTypeKeys[0] ? toContent(raw[presentTypeKeys[0]]) : '';
 
-  // Reserved-but-not-yet-supported types (e.g. `tensor`, `export`) are valid
-  // keys but have no executor — reject them at parse time with a clear message
-  // rather than letting them throw "Unsupported cell type" mid-run.
-  if (presentTypeKeys[0] && !SUPPORTED_CELL_TYPES.includes(type)) {
+  // Reject cell types not supported by the workbook's schema version at parse
+  // time with a clear message rather than failing mid-run.
+  if (presentTypeKeys[0] && !allowedTypes.includes(type)) {
     errors.push(
       `Cell "${id}": type '${type}' is reserved but not yet supported ` +
-        `(supported: ${SUPPORTED_CELL_TYPES.join(', ')})`
+        `(supported: ${allowedTypes.join(', ')})`
     );
   }
 
@@ -144,14 +248,24 @@ function mapCell(raw: unknown, index: number, errors: string[]): Cell {
     }
   }
 
+  let display: CellDisplayMetadata | undefined;
+  if (v2 && raw.display !== undefined) {
+    if (!isPlainObject(raw.display)) {
+      errors.push(`Cell "${id}": display must be a mapping`);
+    } else {
+      display = { ...raw.display } as CellDisplayMetadata;
+    }
+  }
+
   const metadata: Record<string, unknown> = {};
   for (const key of Object.keys(raw)) {
-    if (RESERVED_CELL_KEYS.includes(key) || (CELL_TYPE_KEYS as string[]).includes(key)) continue;
+    if (isReservedCellKey(key, v2)) continue;
     metadata[key] = raw[key];
   }
 
   const cell: Cell = { id, type, content };
   if (dependsOn) cell.dependsOn = dependsOn;
+  if (display) cell.display = display;
   if (Object.keys(metadata).length > 0) cell.metadata = metadata;
   if (raw.output !== undefined) cell.output = raw.output;
   if (raw.error !== undefined) cell.error = String(raw.error);
@@ -189,11 +303,13 @@ export function parseWorkbookDocument(doc: unknown): ParseResult {
     errors.push(`Disallowed key "${key}" (prototype pollution)`);
   }
 
-  const metadata = isPlainObject(doc.metadata) ? (doc.metadata as Workbook['metadata']) : {};
+  const version = doc.version != null ? String(doc.version) : '1.0';
+  const v2 = isV2Version(version);
+  const metadata = validateMetadata(doc.metadata, errors, v2);
   const workbook: Workbook = {
-    version: doc.version != null ? String(doc.version) : '1.0',
+    version,
     metadata,
-    runtime: normalizeRuntime(doc.runtime),
+    runtime: normalizeRuntime(doc.runtime, errors, v2),
     cells: [],
   };
 
@@ -204,7 +320,7 @@ export function parseWorkbookDocument(doc: unknown): ParseResult {
   } else {
     const idSet = new Set<string>();
     const cells = doc.cells.map((raw, i) => {
-      const cell = mapCell(raw, i, errors);
+      const cell = mapCell(raw, i, errors, v2);
       if (IDENTIFIER_RE.test(cell.id)) {
         if (idSet.has(cell.id)) {
           errors.push(`Duplicate cell id: "${cell.id}"`);
@@ -235,16 +351,156 @@ export function parseWorkbookDocument(doc: unknown): ParseResult {
   };
 }
 
+/**
+ * Directly validate an in-memory `Workbook` object without serializing to YAML
+ * and re-parsing. Applies the same structural, identifier, version, type,
+ * dependency-reference, metadata, runtime, and prototype-pollution rules as
+ * {@link parseWorkbookDocument}.
+ */
+export function validateWorkbookObject(input: unknown): ParseResult {
+  const errors: string[] = [];
+  const warnings: string[] = [];
+
+  if (!isPlainObject(input)) {
+    return { success: false, errors: ['Workbook must be an object'] };
+  }
+
+  for (const key of findPollutionKeys(input)) {
+    errors.push(`Disallowed key "${key}" (prototype pollution)`);
+  }
+
+  const version = input.version != null ? String(input.version) : '1.0';
+  const v2 = isV2Version(version);
+  const allowedTypes = v2 ? V2_SUPPORTED_CELL_TYPES : SUPPORTED_CELL_TYPES;
+  const metadata = validateMetadata(input.metadata, errors, v2);
+  const runtime = normalizeRuntime(input.runtime, errors, v2);
+
+  const cells: Cell[] = [];
+  if (input.cells === undefined) {
+    warnings.push('Workbook has no cells');
+  } else if (!Array.isArray(input.cells)) {
+    errors.push('Workbook "cells" must be a list');
+  } else {
+    const idSet = new Set<string>();
+    for (let index = 0; index < input.cells.length; index++) {
+      const raw = input.cells[index];
+      if (!isPlainObject(raw)) {
+        errors.push(`Cell at index ${index}: must be an object`);
+        continue;
+      }
+
+      const rawId = raw.id;
+      let id: string;
+      if (rawId === undefined || rawId === null) {
+        errors.push(`Cell at index ${index}: missing "id"`);
+        id = `#${index}`;
+      } else if (typeof rawId !== 'string' || !IDENTIFIER_RE.test(rawId)) {
+        errors.push(
+          `Cell "${String(rawId)}": id must be a valid identifier ([A-Za-z_][A-Za-z0-9_]*)`
+        );
+        id = String(rawId);
+      } else {
+        id = rawId;
+        if (idSet.has(id)) {
+          errors.push(`Duplicate cell id: "${id}"`);
+        } else {
+          idSet.add(id);
+        }
+      }
+
+      const rawType = raw.type;
+      if (typeof rawType !== 'string' || !(CELL_TYPE_KEYS as string[]).includes(rawType)) {
+        errors.push(
+          `Cell "${id}": no recognized type key (expected one of ${CELL_TYPE_KEYS.join(', ')})`
+        );
+      } else if (!allowedTypes.includes(rawType as CellType)) {
+        errors.push(
+          `Cell "${id}": type '${rawType}' is reserved but not yet supported ` +
+            `(supported: ${allowedTypes.join(', ')})`
+        );
+      }
+      const type = (typeof rawType === 'string' ? rawType : 'code') as CellType;
+
+      let content: string;
+      if (raw.content === undefined || raw.content === null) {
+        content = '';
+      } else if (typeof raw.content === 'string') {
+        content = raw.content;
+      } else {
+        content = String(raw.content);
+      }
+
+      let dependsOn: string[] | undefined;
+      if (raw.dependsOn !== undefined) {
+        if (!Array.isArray(raw.dependsOn)) {
+          errors.push(`Cell "${id}": dependsOn must be a list`);
+        } else if (raw.dependsOn.length > 0) {
+          dependsOn = raw.dependsOn.map((d) => String(d));
+        }
+      }
+
+      let display: CellDisplayMetadata | undefined;
+      if (v2 && raw.display !== undefined) {
+        if (!isPlainObject(raw.display)) {
+          errors.push(`Cell "${id}": display must be a mapping`);
+        } else if (Object.keys(raw.display).length > 0) {
+          display = { ...raw.display } as CellDisplayMetadata;
+        }
+      }
+
+      let cellMetadata: Record<string, unknown> | undefined;
+      if (raw.metadata !== undefined) {
+        if (!isPlainObject(raw.metadata)) {
+          errors.push(`Cell "${id}": metadata must be a mapping`);
+        } else {
+          const safeMeta: Record<string, unknown> = {};
+          for (const [k, v] of Object.entries(raw.metadata)) {
+            if (isReservedCellKey(k, v2)) continue;
+            safeMeta[k] = v;
+          }
+          if (Object.keys(safeMeta).length > 0) cellMetadata = safeMeta;
+        }
+      }
+
+      const cell: Cell = { id, type, content };
+      if (dependsOn) cell.dependsOn = dependsOn;
+      if (display) cell.display = display;
+      if (cellMetadata) cell.metadata = cellMetadata;
+      if (raw.output !== undefined) cell.output = raw.output;
+      if (raw.error !== undefined) cell.error = String(raw.error);
+      cells.push(cell);
+    }
+
+    for (const cell of cells) {
+      for (const dep of cell.dependsOn ?? []) {
+        if (!idSet.has(dep)) {
+          errors.push(`Cell "${cell.id}": depends_on references unknown cell "${dep}"`);
+        }
+      }
+    }
+  }
+
+  const workbook: Workbook = { version, metadata, runtime, cells };
+  const success = errors.length === 0;
+  return {
+    success,
+    workbook: success ? workbook : undefined,
+    errors: errors.length > 0 ? errors : undefined,
+    warnings: warnings.length > 0 ? warnings : undefined,
+  };
+}
+
 /** Serialize one cell to its YAML mapping shape (round-trips through mapCell). */
-function serializeCell(cell: Cell): Record<string, unknown> {
+function serializeCell(cell: Cell, v2: boolean): Record<string, unknown> {
   // Structural keys come from the cell fields, never from metadata.
   const out: Record<string, unknown> = { [cell.type]: cell.content, id: cell.id };
   if (cell.dependsOn && cell.dependsOn.length > 0) out.depends_on = cell.dependsOn;
+  if (v2 && cell.display && Object.keys(cell.display).length > 0) out.display = cell.display;
 
   if (cell.metadata) {
     for (const [key, value] of Object.entries(cell.metadata)) {
       // Never let metadata clobber a structural/type key (would brick re-parse).
-      if ((CELL_TYPE_KEYS as string[]).includes(key) || RESERVED_CELL_KEYS.includes(key)) continue;
+      if (isReservedCellKey(key, v2)) continue;
       out[key] = value;
     }
   }
@@ -258,7 +514,7 @@ function serializeCell(cell: Cell): Record<string, unknown> {
  * Serialize a workbook to YAML that round-trips through {@link parseWorkbook}.
  *
  * Structural fidelity (version/metadata/runtime/cells: id/type/content/dependsOn/
- * metadata) is exact. Persisted `output` values are best-effort: plain
+ * display/metadata) is exact. Persisted `output` values are best-effort: plain
  * primitives/arrays/objects round-trip exactly (the YAML serializer quotes
  * scalars that would otherwise re-type); exotic class instances serialize to
  * their plain shape. Throws only on a structurally invalid workbook.
@@ -278,12 +534,18 @@ function workbookMapping(workbook: Workbook) {
     execution: workbook.runtime?.execution ?? 'reactive',
   };
   if (workbook.runtime?.timeout !== undefined) runtime.timeout = workbook.runtime.timeout;
+  if (workbook.runtime?.backend !== undefined) runtime.backend = workbook.runtime.backend;
+  if (workbook.runtime?.parallel !== undefined) runtime.parallel = workbook.runtime.parallel;
+  if (workbook.runtime?.coordinates !== undefined) {
+    runtime.coordinates = workbook.runtime.coordinates;
+  }
 
+  const v2 = isV2Version(workbook.version);
   return {
     version: String(workbook.version ?? '1.0'),
     metadata: workbook.metadata ?? {},
     runtime,
-    cells: workbook.cells.map(serializeCell),
+    cells: workbook.cells.map((cell) => serializeCell(cell, v2)),
   };
 }
 
@@ -350,6 +612,7 @@ export function importWorkbook(input: string): ParseResult {
     const dependsOn = depsRaw?.map((d) => String(d));
     const cell: Cell = { id, type: type as CellType, content };
     if (dependsOn && dependsOn.length > 0) cell.dependsOn = dependsOn;
+    if (isPlainObject(c.display)) cell.display = c.display as CellDisplayMetadata;
     cells.push(cell);
   });
   if (errors.length > 0) return { success: false, errors };

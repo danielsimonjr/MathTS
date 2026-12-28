@@ -495,6 +495,15 @@
       },
       "dependencies": {
         "@danielsimonjr/fourjs-core": "0.2.1",
+        "@danielsimonjr/fourjs-geometry": "0.5.0",
+        "@danielsimonjr/fourjs-materials": "0.2.2",
+        "@danielsimonjr/fourjs-math": "0.3.0",
+        "@danielsimonjr/fourjs-render": "0.4.0",
+        "@danielsimonjr/fourjs-render-canvas": "0.4.0",
+        "@danielsimonjr/fourjs-render-svg": "0.4.0",
+        "@danielsimonjr/fourjs-render-webgl": "0.4.0",
+        "@danielsimonjr/fourjs-render-webgpu": "0.4.0",
+        "@danielsimonjr/fourjs-scene": "0.3.0",
         "@danielsimonjr/fourjs-ui": "0.3.0",
         "@danielsimonjr/mathts-core": "^0.33.3",
         "@danielsimonjr/mathts-expression": "^0.16.1",
@@ -608,7 +617,19 @@
 
     "@danielsimonjr/fourjs-input": ["@danielsimonjr/fourjs-input@0.3.2", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.1", "@danielsimonjr/fourjs-geometry": "0.5.0", "@danielsimonjr/fourjs-math": "0.3.0", "@danielsimonjr/fourjs-scene": "0.3.0" } }, "sha512-ZtfX7o1XOVMiOMTZPOTKuqcDf+AXj68YqdVC+MuJZl/6z8d1WqI5GbvHSVrkyfYxNodlISMUwWEYFNllOKKweA=="],
 
+    "@danielsimonjr/fourjs-materials": ["@danielsimonjr/fourjs-materials@0.2.2", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.1", "@danielsimonjr/fourjs-math": "0.3.0" } }, "sha512-Gf6ZIA3QEaPZDDUP9sDE5M2p/yAU3nND+AX8tvvg6Ez3Hiwb6iitpSJURlMhKuKcwelaYOv23Ou7yO43e98e3A=="],
+
     "@danielsimonjr/fourjs-math": ["@danielsimonjr/fourjs-math@0.3.0", "", {}, "sha512-GAklIClBF5Pva0ILU4beE63Jkbmt7exmOfRueL+J4rrWiJvNB4JJFXum28R8rqgiv8TwmRAgNglDm/XdE90ATw=="],
+
+    "@danielsimonjr/fourjs-render": ["@danielsimonjr/fourjs-render@0.4.0", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.1", "@danielsimonjr/fourjs-geometry": "0.5.0", "@danielsimonjr/fourjs-materials": "0.2.2", "@danielsimonjr/fourjs-math": "0.3.0", "@danielsimonjr/fourjs-scene": "0.3.0" } }, "sha512-0OZ7uIjFTpDNWaxQ49EFAnElkf272yRJdmvCm0xTfcdsnFM7ntTepYoEiMvm2Hyy+OBInUPv9YCGC7C8DF6Hjw=="],
+
+    "@danielsimonjr/fourjs-render-canvas": ["@danielsimonjr/fourjs-render-canvas@0.4.0", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.1", "@danielsimonjr/fourjs-math": "0.3.0", "@danielsimonjr/fourjs-render": "0.4.0" } }, "sha512-aa1WrM0ZPSlQBYrp2AD1RWKN4f28WLR2deI2A7bToptOd3pkKm13x/lPuuA61ckLyZdtHbxLYAhxUBRNZ1WglA=="],
+
+    "@danielsimonjr/fourjs-render-svg": ["@danielsimonjr/fourjs-render-svg@0.4.0", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.1", "@danielsimonjr/fourjs-math": "0.3.0", "@danielsimonjr/fourjs-render": "0.4.0" } }, "sha512-Q4K2ari+unnA2VOLrsEneAiv8v2nXKuxkWNxcPcnVzhhp2jckpf4IQhcw8Ge267TNM+yqwF+ZRQ0M8XjkaO2YQ=="],
+
+    "@danielsimonjr/fourjs-render-webgl": ["@danielsimonjr/fourjs-render-webgl@0.4.0", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.1", "@danielsimonjr/fourjs-math": "0.3.0", "@danielsimonjr/fourjs-render": "0.4.0" } }, "sha512-bzwN1YWvf4iUiXVeE9leRYJwzDmiRaF4f7yn+AHyrJqKB291svPON0r8dUfE26uRNwJaDys1gCAPIK+kI2DQ4Q=="],
+
+    "@danielsimonjr/fourjs-render-webgpu": ["@danielsimonjr/fourjs-render-webgpu@0.4.0", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.1", "@danielsimonjr/fourjs-math": "0.3.0", "@danielsimonjr/fourjs-render": "0.4.0" } }, "sha512-R3hGtzuWpvIJy9SDq+kaGUUtXXaAasSMukHGIp8rJFq4+ZKbcUQDiB7JrcwZk1PHNsk/+c7YuroWRFWL8qI/Fw=="],
 
     "@danielsimonjr/fourjs-scene": ["@danielsimonjr/fourjs-scene@0.3.0", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.1", "@danielsimonjr/fourjs-math": "0.3.0" } }, "sha512-bopRNlNuxpEL3pi8RDutqpZga2aue6kUx7G7Ie8G6Eh/lecTIV2d1iSUWtoGo9Gw8tqy0+p3wfglorqAI1ENeg=="],
 

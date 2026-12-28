@@ -10,6 +10,7 @@ import { _electron as electron } from 'playwright';
 const temp = await mkdtemp(join(tmpdir(), 'mathts-workbench-'));
 const file = join(temp, 'Series.mtsw');
 const html = join(temp, 'Series.html');
+const dot = join(temp, 'Series.dot');
 const archive = join(temp, 'Series.mdz');
 let app;
 try {
@@ -28,22 +29,24 @@ try {
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   const settings = await app.evaluate(
-    ({ BrowserWindow, dialog }, { file, html, archive }) => {
+    ({ BrowserWindow, dialog }, { file, html, dot, archive }) => {
       dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [file] });
       dialog.showSaveDialog = async (_win, options) => ({
         canceled: false,
         filePath: options.defaultPath.endsWith('.html')
           ? html
-          : options.defaultPath.endsWith('.mdz')
-            ? archive
-            : file,
+          : options.defaultPath.endsWith('.dot')
+            ? dot
+            : options.defaultPath.endsWith('.mdz')
+              ? archive
+              : file,
       });
       const { webContents } = BrowserWindow.getAllWindows()[0];
       const { sandbox, nodeIntegration, contextIsolation, webSecurity } =
         webContents.getLastWebPreferences();
       return { sandbox, nodeIntegration, contextIsolation, webSecurity };
     },
-    { file, html, archive }
+    { file, html, dot, archive }
   );
   assert.deepEqual(settings, {
     sandbox: true,
@@ -212,6 +215,26 @@ try {
   await click('#tabs .tab.current .close');
   await modal.getByRole('button', { name: /discard/i }).click();
   await result('sum', /^55$/);
+
+  // v3.0.0 UI flows: Visualization Pane (SciEngJS Graphviz + FourJS 3D), Export picker, Backend controls
+  await click('#viz-toggle');
+  await page.locator('#viz-drawer img[alt="Workbook dependency graph"]').waitFor();
+  await page.locator('#viz-drawer [role="tab"]').filter({ hasText: '3D View' }).click();
+  await page
+    .locator('#viz-drawer [data-viz-badge]')
+    .filter({ hasText: /FourJS/ })
+    .waitFor();
+  await click('#viz-toggle');
+
+  await click('#export-options');
+  await modal.locator('[data-format="dot"]').click();
+  await state(/Exported DOT/i);
+  assert.match(await readFile(dot, 'utf8'), /digraph deps/);
+
+  await click('#settings');
+  await modal.locator('[data-backend-option="js"]').waitFor();
+  await modal.locator('[data-control="timing-overlay"]').waitFor();
+  await page.keyboard.press('Escape');
 
   await app.evaluate(({ BrowserWindow }) =>
     BrowserWindow.getAllWindows()[0].setContentSize(820, 620)

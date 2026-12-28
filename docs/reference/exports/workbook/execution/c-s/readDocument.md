@@ -21,6 +21,8 @@ Open a local workbook and return its source and disk snapshot without running ce
 
 ## Details
 
+Text workbooks (`.mtsw`) can use version 1.0 or 2.0. The MDZ profile accepts
+only version 1.0 source, including workbooks that omit the version field.
 For a `.mdz` file, this checks the MathTS profile, digests, graph and generated
 preview. An invalid archive produces an error. A valid digest alone cannot
 authenticate an author or confirm cached answers.
@@ -49,5 +51,5 @@ fs.rmSync(dir, { recursive: true });
 ## See Also
 
 Pass the snapshot to [`saveDocument`](saveDocument.md) to detect concurrent
-edits. Use [`extractWorkbook`](../../document/a-t/extractWorkbook.md) to recover
+edits. Use [`extractWorkbook`](../../document/a-v/extractWorkbook.md) to recover
 the original source directly from archive bytes.

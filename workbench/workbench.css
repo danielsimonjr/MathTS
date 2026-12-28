@@ -635,3 +635,127 @@ button.result.pending:disabled {
   max-width: 100%;
   margin: 10px 0 18px;
 }
+#viz-drawer {
+  flex-shrink: 0;
+  border-top: 1px solid #c9d4de;
+  background: #f8fafc;
+  max-height: 360px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.viz-pane {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+}
+.viz-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 14px;
+  background: #edf1f5;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.viz-tabs [role='tablist'],
+.viz-toolbar [role='toolbar'] {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.viz-tabs [role='tab'] {
+  padding: 5px 12px;
+  font-size: 13px;
+  border-radius: 5px;
+  color: var(--muted);
+}
+.viz-tabs [aria-selected='true'] {
+  background: white;
+  color: var(--teal);
+  border-color: #c5d1db;
+  font-weight: 650;
+}
+.viz-toolbar [data-viz-badge] {
+  font: 600 12px var(--mono);
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--mint);
+  color: var(--teal);
+}
+.viz-toolbar button {
+  padding: 4px 8px;
+  min-height: 28px;
+  font-size: 12px;
+  border-color: var(--line);
+  background: white;
+}
+.viz-body {
+  flex: 1;
+  min-height: 200px;
+  overflow: auto;
+  padding: 10px 14px;
+  background: white;
+}
+.viz-tabpanel {
+  width: 100%;
+  min-height: 190px;
+}
+.viz-panel-graph img,
+.viz-panel-output img {
+  display: block;
+  max-width: 100%;
+  margin: 0 auto;
+}
+.viz-panel-3d {
+  position: relative;
+  height: 260px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #0f172a;
+}
+.viz-meta {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.export-picker [role='group'] {
+  display: grid;
+  gap: 6px;
+  max-height: 55vh;
+  overflow: auto;
+}
+.export-picker button {
+  justify-content: flex-start;
+  border-color: var(--line);
+  font-size: 14px;
+}
+.backend-controls [role='group'] {
+  display: grid;
+  gap: 10px;
+}
+.backend-controls [role='radiogroup'] {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.backend-controls [role='radio'],
+.backend-controls [role='switch'] {
+  border-color: var(--line);
+  font-size: 13px;
+  padding: 5px 10px;
+}
+.backend-controls [aria-checked='true'] {
+  background: var(--mint);
+  border-color: var(--teal);
+  color: var(--teal);
+  font-weight: 650;
+}
+.backend-controls [data-control='backend-diagnostics'] {
+  font-size: 12px;
+  color: var(--muted);
+  display: block;
+}

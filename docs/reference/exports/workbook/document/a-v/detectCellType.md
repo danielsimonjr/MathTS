@@ -14,16 +14,16 @@
 detectCellType(cell: Record<string, unknown>): CellType
 ```
 
-**See Also:** [`parseWorkbook`](parseWorkbook.md) · [`serializeWorkbook`](serializeWorkbook.md) · [`stripOutputs`](stripOutputs.md)
+**See Also:** [`isV2Version`](isV2Version.md) · [`parseWorkbook`](parseWorkbook.md) · [`parseWorkbookDocument`](parseWorkbookDocument.md) · [`serializeWorkbook`](serializeWorkbook.md) · [`stripOutputs`](stripOutputs.md) · [`validateWorkbookObject`](validateWorkbookObject.md)
 <!-- END GENERATED -->
 
 Detect the type of a cell from its YAML mapping and return the type key.
 
 ## Details
 
-- `detectCellType(cell)` returns the first recognized type key of the mapping, in detection-precedence order: `markdown`, `code`, `tensor`, `equation`, `visualization`, `data`, `test`, `export`.
+- `detectCellType(cell)` returns the first key it finds in this order — `markdown`, `code`, `tensor`, `equation`, `visualization`, `data`, `test`, `export`, `import`.
 - A mapping with no recognized type key gives `'code'`.
-- The parser uses the same precedence rule and rejects a cell that carries more than one type key; `detectCellType` alone returns the first one. A mapping with none returns the `'code'` default.
+- Detection takes no workbook version. Use `parseWorkbook` to check that a cell has exactly one type key supported by its version. In version 1.0, `import` alongside a supported type counts as metadata. Version 2.0 treats it as a type key.
 
 ## Examples
 
@@ -32,6 +32,7 @@ Detect the type of a cell from its YAML mapping and return the type key.
 ```ts
 detectCellType({ id: 'a', code: '1 + 1' }); // => 'code'
 detectCellType({ id: 'b', markdown: '# Title' }); // => 'markdown'
+detectCellType({ id: 'lib', import: './constants.mtsw' }); // => 'import'
 ```
 
 ### Scope

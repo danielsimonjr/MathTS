@@ -3351,7 +3351,7 @@ await terminatePool();
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
 > `@danielsimonjr/mathts-functions` (7006 exports).
-> Inventory: 9136 records: 7659 function, 461 alias, 1016 helper.
+> Inventory: 9166 records: 7676 function, 461 alias, 1029 helper.
 
 ### Domain guides
 
