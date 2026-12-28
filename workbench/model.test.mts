@@ -4,6 +4,49 @@ import { parseWorkbook, serializeWorkbook } from '@danielsimonjr/mathts-workbook
 import { DesktopHost } from './host.mjs';
 import { Sheet, blank, starter } from './model.mjs';
 
+test('MDZ cached assertions never mark a test as passed on open', () => {
+  const sheet = new Sheet(starter(), 'Shared.MDZ', 'archive');
+  assert.equal(sheet.results.has('check'), false);
+  assert.equal(sheet.results.get('sum')?.value, 55);
+  assert.deepEqual(sheet.snapshot(), starter());
+  assert.equal(sheet.start('verified').token, 'archive');
+  sheet.finish('verified', {
+    ok: true,
+    cells: [{ id: 'check', type: 'test', status: 'pass', value: true }],
+  });
+  assert.equal(sheet.results.get('check')?.status, 'pass');
+});
+
+test('Save as MDZ hides cached verdicts throughout history while retaining live results', () => {
+  const source = starter();
+  source.cells.push({ id: 'other', type: 'test', content: '1 == 2', output: false });
+  const sheet = new Sheet(source, 'Sample.mtsw');
+  sheet.rename('Before');
+  sheet.rename('After');
+  sheet.undo();
+  assert.equal(sheet.results.get('check')?.status, 'pass');
+  assert.equal(sheet.results.get('other')?.status, 'fail');
+  sheet.start('run', 'check');
+  sheet.finish('run', {
+    ok: true,
+    cells: [{ id: 'check', type: 'test', status: 'pass', value: true }],
+  });
+  const snapshot = sheet.snapshot();
+  sheet.saved('archive', 'Sample.MDZ', snapshot);
+  assert.equal(sheet.results.get('check')?.status, 'pass');
+  assert.equal(sheet.results.has('other'), false);
+  assert.equal(sheet.results.get('sum')?.value, 55);
+  assert.deepEqual(sheet.snapshot(), snapshot);
+  sheet.undo();
+  assert.equal(sheet.results.has('check'), false);
+  assert.equal(sheet.results.has('other'), false);
+  sheet.redo();
+  assert.equal(sheet.results.get('check')?.status, 'pass');
+  sheet.redo();
+  assert.equal(sheet.results.has('check'), false);
+  assert.equal(sheet.results.has('other'), false);
+});
+
 test('the starter, selected run, and failing assertion round-trip through the real engine', async (t) => {
   const host = new DesktopHost({ open: async () => undefined, save: async () => undefined });
   t.after(() => host.dispose());

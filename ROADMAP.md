@@ -99,15 +99,18 @@ _(B-4 SVD skips, B-8 AssignmentNode FIXME, B-9 `@ts-nocheck` were verified resol
 ### Electron GUI
 
 [MathTS Workbench](workbench/README.md) is a desktop application workspace package for
-local `.mtsw` files ([#3172](https://github.com/danielsimonjr/MathTS/issues/3172)).
+local `.mtsw` and `.mdz` files ([#3172](https://github.com/danielsimonjr/MathTS/issues/3172)).
 It uses FourJS controls and on-demand SciEngJS equation previews. A sandboxed window
 calls the workbook library through a small host bridge and exports via the CLI.
 The runtime stays independently testable. Signed installers and automatic updates remain future work.
 
 ### Workbook release-readiness
 
-`@danielsimonjr/mathts-workbook` publishes to npm (currently **0.4.13**; `.changeset/config.json`
-`ignore` is empty). Further hardening focuses on the CLI/serve contract for external consumers.
+[The workbook runtime](workbook/README.md#native-mdz-preview) supports an opt-in MDZ
+preview across the CLI, Node library, sessions and desktop app. New workbooks default
+to YAML while [#3168](https://github.com/danielsimonjr/MathTS/issues/3168) tracks
+installed-package testing, platform and accessibility checks, and user feedback on
+editing, sharing and recovery. Review that evidence before any default change.
 
 ## Explicitly out of scope (documented non-decisions)
 

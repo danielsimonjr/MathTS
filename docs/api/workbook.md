@@ -1,6 +1,6 @@
 # @danielsimonjr/mathts-workbook API Reference
 
-Headless runtime + CLI for `.mtsw` reactive YAML notebooks. Code and test cells
+Headless runtime and CLI for reactive YAML notebooks (`.mtsw`) and verified MathTS archives (`.mdz`). Code and test cells
 are evaluated as **MathTS expressions** (via the `evaluate` of
 `@danielsimonjr/mathts-functions`, which runs on the expression evaluator) — **not**
 TypeScript or JavaScript.
@@ -47,6 +47,24 @@ import { parseWorkbook, WorkbookExecutor, createExecutor } from '@danielsimonjr/
 | `RenderDoc`        | `{ title?, author?, cells: RenderCell[] }` — input to `toTeX`                                                                          |
 | `RenderCell`       | Discriminated union of rendered cell bodies (markdown, equation, code, …)                                                              |
 | `ToTexOptions`     | `{ parse?, fragment? }` — optional expression parser and fragment-only body                                                            |
+
+## Local documents
+
+Use `createDocument(path, source)` for a new workbook. A `.mdz` filename opts into
+the MathTS workbook profile. A `.mtsw` filename selects YAML. Creation refuses an
+existing destination unless you explicitly request replacement.
+
+`readDocument(path)` returns a `DocumentFile` snapshot with raw bytes, decoded
+YAML (`content`), source bytes, file and source hashes, and, for MDZ, a verified
+static preview and document ID. Inspect the source before running a shared workbook.
+A verified digest establishes integrity. Stored results can still be stale.
+
+Use `parseWorkbook(file.content)` to obtain the model, apply edits and call
+`saveDocument(file.path, edited, file)`. Keep the returned snapshot for the next
+edit. A competing write causes the save to fail. Reopen the latest version or
+save to a fresh path. For byte-preserving transfer between formats, see
+[`packWorkbook`](../reference/exports/workbook/document/a-t/packWorkbook.md) and
+[`extractWorkbook`](../reference/exports/workbook/document/a-t/extractWorkbook.md).
 
 ## Parser
 
@@ -156,11 +174,15 @@ class Session // fields: workbook: Workbook | null, path: string | null, dirty: 
 | ------------------------- | -------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
 | `open`                    | `(path, options?: {force?}) => void`                                                                                 | Refuses to discard unsaved edits unless `force` |
 | `addCell` … `setMetadata` | (same parameters as the pure ops; each returns `void`, except `removeCell`, which returns `string[]` of changed ids) | Applied in place with stale-set recomputation   |
-| `run`                     | `(only?: string) => Promise<{result: RunResult, events: WorkbookEventLite[]}>`                                       | Incremental — runs only stale cells + ancestors |
+| `run`                     | `(only?: string, options?: {trust?: boolean}) => Promise<{result: RunResult, events: WorkbookEventLite[]}>`          | Incremental — runs only stale cells + ancestors |
 | `staleIds`                | `() => string[]`                                                                                                     | Current stale-cell ids                          |
-| `save`                    | `(path?: string) => string`                                                                                          | Serialize + write atomically                    |
+| `save`                    | `(path?: string, options?: {includeOutputs?: boolean}) => string`                                                    | Serialize + write atomically                    |
 
 `WorkbookEventLite = {type: string, cellId?: string, error?: string}`.
+
+Each MDZ run requires `{ trust: true }` after source review. Use
+`{ includeOutputs: true }` to persist current results. The JSON-RPC methods
+take the same options in `params`. Opening or saving a file runs no cells.
 
 ## JSON-RPC Router
 
@@ -205,7 +227,7 @@ export them (`workbook/src/index.ts`; `package.json` exports only `.`).
 | Handler               | Signature                                    | Command                                                      |
 | --------------------- | -------------------------------------------- | ------------------------------------------------------------ |
 | `runCommand`          | `(args) => Promise<CommandResult>`           | `run` — run a workbook                                       |
-| `validateCommand`     | `(args) => CommandResult`                    | `validate` — validate a `.mtsw`                              |
+| `validateCommand`     | `(args) => CommandResult`                    | `validate` — validate a `.mtsw` or `.mdz`                    |
 | `graphCommand`        | `(args) => CommandResult`                    | `graph` — text adjacency (default); `-f mermaid` or `-f dot` |
 | `describeCommand`     | `(args) => CommandResult`                    | `describe`                                                   |
 | `capabilitiesCommand` | `(args) => CommandResult`                    | `capabilities`                                               |
@@ -242,12 +264,13 @@ if (success && workbook) {
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-workbook` (30 exports).
+> `@danielsimonjr/mathts-workbook` (33 exports).
 
-### Functions (26)
+### Functions (29)
 
 `addCell`
 `buildDependencyGraph`
+`createDocument`
 `createExecutor`
 `detectCellType`
 `detectCycles`
@@ -261,9 +284,11 @@ if (success && workbook) {
 `moveCell`
 `packWorkbook`
 `parseWorkbook`
+`readDocument`
 `removeCell`
 `renameCell`
 `runWorkbookWithTimeout`
+`saveDocument`
 `serializeWorkbook`
 `setMetadata`
 `stripOutputs`

@@ -10,6 +10,7 @@ import { _electron as electron } from 'playwright';
 const temp = await mkdtemp(join(tmpdir(), 'mathts-workbench-'));
 const file = join(temp, 'Series.mtsw');
 const html = join(temp, 'Series.html');
+const archive = join(temp, 'Series.mdz');
 let app;
 try {
   app = await electron.launch({
@@ -27,18 +28,22 @@ try {
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   const settings = await app.evaluate(
-    ({ BrowserWindow, dialog }, { file, html }) => {
+    ({ BrowserWindow, dialog }, { file, html, archive }) => {
       dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [file] });
       dialog.showSaveDialog = async (_win, options) => ({
         canceled: false,
-        filePath: options.defaultPath.endsWith('.html') ? html : file,
+        filePath: options.defaultPath.endsWith('.html')
+          ? html
+          : options.defaultPath.endsWith('.mdz')
+            ? archive
+            : file,
       });
       const { webContents } = BrowserWindow.getAllWindows()[0];
       const { sandbox, nodeIntegration, contextIsolation, webSecurity } =
         webContents.getLastWebPreferences();
       return { sandbox, nodeIntegration, contextIsolation, webSecurity };
     },
-    { file, html }
+    { file, html, archive }
   );
   assert.deepEqual(settings, {
     sandbox: true,
@@ -116,6 +121,42 @@ try {
   await result('sum', /^66$/);
   assert.equal(await editor('n').inputValue(), '11');
 
+  await click('#save-options');
+  await modal.getByRole('button', { name: /Save as MDZ/ }).click();
+  await state(/Saved Series\.mdz/);
+  assert.equal((await readFile(archive)).subarray(0, 2).toString(), 'PK');
+  await result('check', /Not run/);
+  await click('#tabs .tab.current .close');
+  await app.evaluate(({ dialog }, path) => {
+    dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [path] });
+    dialog.showMessageBoxSync = (_win, options) => (options.buttons.includes('Run once') ? 0 : 1);
+  }, archive);
+  await click('#open');
+  await result('sum', /^66$/);
+  await editor('n').fill('10');
+  await click('#run-all');
+  await state(/Run cancelled/);
+  await result('sum', /Stale/);
+  await app.evaluate(({ dialog }) => {
+    dialog.showMessageBoxSync = (_win, options) => (options.buttons.includes('Run once') ? 1 : 0);
+  });
+  await click('#run-all');
+  await result('sum', /^55$/);
+  await result('check', /Passed/);
+  await click('#save');
+  await state(/Saved Series\.mdz/);
+  await click('#tabs .tab.current .close');
+  await click('#open');
+  await result('sum', /^55$/);
+  await result('check', /Not run/);
+  assert.equal(await editor('n').inputValue(), '10');
+  assert.match(await readFile(file, 'utf8'), /output: 66/);
+  await click('#export');
+  await state(/exported/i);
+  const report = await readFile(html, 'utf8');
+  assert.match(report, /Stored values may be stale/);
+  assert.doesNotMatch(report, /cell-test pass/);
+
   await click('#new');
   const input = editor('cell1');
   await input.fill('1 + ');
@@ -170,7 +211,7 @@ try {
   assert.equal(await input.inputValue(), '1 + abs(7)');
   await click('#tabs .tab.current .close');
   await modal.getByRole('button', { name: /discard/i }).click();
-  await result('sum', /^66$/);
+  await result('sum', /^55$/);
 
   await app.evaluate(({ BrowserWindow }) =>
     BrowserWindow.getAllWindows()[0].setContentSize(820, 620)

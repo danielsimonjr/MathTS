@@ -44,6 +44,7 @@ export function capabilitiesInfo(): {
   name: string;
   version: string;
   schemaVersion: typeof SCHEMA_VERSION;
+  formats: { supported: string[]; default: string; requiresTrust: string[] };
   cellTypes: { supported: string[]; deferred: string[] };
   cellSchemas: Record<string, string>;
   commands: string[];
@@ -53,6 +54,7 @@ export function capabilitiesInfo(): {
     name: 'mtsw',
     version: VERSION,
     schemaVersion: SCHEMA_VERSION,
+    formats: { supported: ['mtsw', 'mdz'], default: 'mtsw', requiresTrust: ['mdz'] },
     cellTypes: {
       supported: [...SUPPORTED_CELL_TYPES],
       deferred: ['tensor', 'export'],
@@ -70,6 +72,8 @@ export function capabilitiesInfo(): {
       import: true,
       export: true,
       mdzTransfer: true,
+      mdzRead: true,
+      mdzWrite: true,
     },
   };
 }

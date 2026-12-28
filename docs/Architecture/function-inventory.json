@@ -2,20 +2,20 @@
   "schemaVersion": 1,
   "note": "One record per (name, sourceFile, canonicalName) on any user surface. signatures holds at most 8 rendered call/constructor signatures (each capped at 240 chars); a constant has none. sourceFile is null when the checker cannot tie a name to a declaration (the kind then comes from runtime typeof). surfaces.packageRoot is true when a public entry point that docs/api/README.md lists exports the name. Classification: function = a callable whose surface name is its own declaration name; alias = a re-export of a differently named declaration; helper = a class, constant or unresolved name.",
   "summary": {
-    "records": 9133,
+    "records": 9136,
     "surfaces": {
       "functionsExport": 7006,
       "expressionScope": 1441,
       "compatAll": 402,
-      "packageRoot": 8378
+      "packageRoot": 8381
     },
     "byClassification": {
-      "function": 7656,
+      "function": 7659,
       "alias": 461,
       "helper": 1016
     },
     "byKind": {
-      "function": 7904,
+      "function": 7907,
       "class": 335,
       "constant": 771,
       "type-guard": 123
@@ -46,7 +46,7 @@
       "topology": 35,
       "trigonometry": 66,
       "typed-function": 44,
-      "workbook": 30
+      "workbook": 33
     },
     "byPackageAndCategory": [
       {
@@ -1652,9 +1652,9 @@
       {
         "package": "workbook",
         "category": "execution",
-        "total": 4,
+        "total": 7,
         "byClassification": {
-          "function": 2,
+          "function": 5,
           "alias": 0,
           "helper": 2
         }
@@ -60357,6 +60357,25 @@
         "expressionScope": true,
         "compatAll": false,
         "packageRoot": false
+      },
+      "classification": "function"
+    },
+    {
+      "name": "createDocument",
+      "package": "workbook",
+      "category": "execution",
+      "sourceFile": "workbook/src/execution/document-file.ts",
+      "kind": "function",
+      "canonicalName": "createDocument",
+      "aliasOf": null,
+      "signatures": [
+        "(path: string, source: string, overwrite?: boolean): DocumentFile"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
       },
       "classification": "function"
     },
@@ -149796,6 +149815,25 @@
       "classification": "function"
     },
     {
+      "name": "readDocument",
+      "package": "workbook",
+      "category": "execution",
+      "sourceFile": "workbook/src/execution/document-file.ts",
+      "kind": "function",
+      "canonicalName": "readDocument",
+      "aliasOf": null,
+      "signatures": [
+        "(path: string): DocumentFile"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "readList",
       "package": "functions",
       "category": "typed",
@@ -156234,6 +156272,25 @@
       "surfaces": {
         "functionsExport": true,
         "expressionScope": true,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "saveDocument",
+      "package": "workbook",
+      "category": "execution",
+      "sourceFile": "workbook/src/execution/document-file.ts",
+      "kind": "function",
+      "canonicalName": "saveDocument",
+      "aliasOf": null,
+      "signatures": [
+        "(path: string, workbook: Workbook, original?: DocumentFile, options?: { createOnly?: boolean; }): DocumentFile"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
         "compatAll": false,
         "packageRoot": true
       },
