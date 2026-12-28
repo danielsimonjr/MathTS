@@ -395,6 +395,10 @@ h1 {
   color: transparent;
   caret-color: var(--ink);
 }
+.editor textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.75;
+}
 .editor textarea:focus {
   background: white;
   color: var(--ink);

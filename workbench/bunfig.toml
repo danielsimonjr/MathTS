@@ -1,0 +1,4 @@
+[run]
+# Keep workbench scripts on real Node: unit tests use node:test + worker_threads
+# (with resourceLimits and ELECTRON_RUN_AS_NODE=1), and smoke launches Electron via Playwright.
+bun = false

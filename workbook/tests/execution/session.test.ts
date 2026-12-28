@@ -120,6 +120,48 @@ describe('Session', () => {
     }
   });
 
+  it.each([true, false])(
+    'retains renamed MDZ annotations when saving fresh or invalidated downstream output (full run: %s)',
+    async (full) => {
+      const path = join(dir, 'renamed-' + full + '.mdz');
+      const source = Buffer.from(
+        'cells:\n  - {id: a, code: "2", output: 0}\n' +
+          '  - id: b # private note\n    code: a + 1\n    depends_on: [a]\n' +
+          '    language: mathts\n    format: scientific\n    output: 99\n'
+      );
+      writeFileSync(path, packWorkbook(source));
+      const session = new Session();
+      session.open(path);
+      session.renameCell('b', 'answer');
+      const { result } = await session.run(full ? undefined : 'a', { trust: true });
+      expect(result.ok).toBe(true);
+      session.save(undefined, { includeOutputs: true });
+      const text = extractWorkbook(readFileSync(path)).toString();
+      expect(text).toContain('id: answer # private note');
+      expect(text).toContain('language: mathts');
+      expect(text).toContain('format: scientific');
+      session.open(path);
+      expect(session.workbook!.cells[0].output).toBe(2);
+      expect(session.workbook!.cells[1].output).toBe(full ? 3 : undefined);
+    }
+  );
+
+  it('leaves the MDZ file intact if a new cell reuses an annotated id before saving results', async () => {
+    const path = join(dir, 'replaced.mdz');
+    const archive = packWorkbook(Buffer.from('cells:\n  - id: a # private note\n    code: "1"\n'));
+    writeFileSync(path, archive);
+    const session = new Session();
+    session.open(path);
+    session.removeCell('a');
+    session.addCell({ id: 'a', type: 'code', content: '42' });
+    await session.run(undefined, { trust: true });
+    expect(() => session.save(undefined, { includeOutputs: true })).toThrow(
+      /Ambiguous cell replacement/
+    );
+    expect(session.dirty).toBe(true);
+    expect(readFileSync(path)).toEqual(archive);
+  });
+
   it('does not let a late result populate the cache of another workbook', async () => {
     const session = new Session();
     session.open(fixture(FORK));

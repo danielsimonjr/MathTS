@@ -1,7 +1,8 @@
 {
   "$comment": "Tests NOT RUN (skipped + todo) per suite in `bun run test`, enforced by tools/test/check-skip-budget.mjs. A change in either direction fails CI: regenerate with `node tools/test/check-skip-budget.mjs <log> --update` and explain the change in the commit.",
   "unsummarized": {
-    "@danielsimonjr/mathts-wasm": "AssemblyScript tests run as plain Node scripts (assembly/tests/*.mjs) that print their own PASS/FAIL lines and exit non-zero on failure; there is no skip mechanism to budget."
+    "@danielsimonjr/mathts-wasm": "AssemblyScript tests run as plain Node scripts (assembly/tests/*.mjs) that print their own PASS/FAIL lines and exit non-zero on failure; there is no skip mechanism to budget.",
+    "@danielsimonjr/mathts-workbench": "Workbench unit tests run via node --test through run-tests.mjs; any failing test exits non-zero."
   },
   "suites": {
     "(root vitest)": 0,

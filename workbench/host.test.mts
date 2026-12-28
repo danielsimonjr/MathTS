@@ -10,7 +10,9 @@ import {
   serializeWorkbook,
   type Workbook,
 } from '@danielsimonjr/mathts-workbook';
-import { DesktopHost } from './host.mjs';
+import { DesktopHost, suggestedName } from './host.mjs';
+import { DocumentWorker } from './documents.mjs';
+import { Sheet } from './model.mjs';
 
 function series(): Workbook {
   return {
@@ -34,7 +36,7 @@ function setup(t: TestContext, timeout?: number) {
     async open() {
       return this.path;
     },
-    async save() {
+    async save(_name: string, _extension: 'mtsw' | 'mdz' | 'html') {
       return this.path;
     },
   };
@@ -45,6 +47,57 @@ function setup(t: TestContext, timeout?: number) {
   });
   return { host, dir, dialog };
 }
+
+test('a rejected second preview leaves the active worker cancellable on dispose', async (t) => {
+  const { host } = setup(t);
+  const active = host.preview('1 + 1');
+  await assert.rejects(host.preview('2 + 2'), /current equation preview/);
+  host.dispose();
+  await assert.rejects(active, /preview cancelled/);
+});
+
+test('file processing yields to the host, bounds concurrent work and closes cleanly', async (t) => {
+  const { host, dir, dialog } = setup(t);
+  const path = (dialog.path = join(dir, 'series.mdz'));
+  writeFileSync(path, packWorkbook(Buffer.from(serializeWorkbook(series()))));
+  let yielded = false;
+  setImmediate(() => {
+    yielded = true;
+  });
+  const opened = await host.open();
+  assert.ok(opened);
+  assert.ok(yielded, 'a host event must be able to run while opening');
+  assert.deepEqual(Object.keys(opened).sort(), ['name', 'token', 'workbook']);
+  opened.workbook.metadata.title = 'Background write';
+  const saving = host.save({ ...opened, saveAs: false });
+  await assert.rejects(host.save({ ...opened, saveAs: false }), /current file operation/);
+  assert.ok(await saving);
+  assert.equal((await host.open())?.workbook.metadata.title, 'Background write');
+  host.dispose();
+  assert.equal(await host.open(), null);
+});
+
+test('a timed-out document worker never writes a partial result', async (t) => {
+  const worker = new DocumentWorker(1);
+  t.after(() => worker.close());
+  await assert.rejects(worker.request({ kind: 'prepare', workbook: series() }), /timed out/);
+  worker.close();
+  await assert.rejects(worker.request({ kind: 'prepare', workbook: series() }), /closing/);
+});
+
+test('releasing a token while a save is being prepared keeps the disk copy intact', async (t) => {
+  const { host, dir, dialog } = setup(t);
+  const file = (dialog.path = join(dir, 'cancel.mtsw'));
+  const source = serializeWorkbook(series());
+  writeFileSync(file, source);
+  const opened = await host.open();
+  assert.ok(opened);
+  opened.workbook.metadata.title = 'Cancelled change';
+  const saving = host.save({ ...opened, saveAs: false });
+  await host.release(opened.token);
+  await assert.rejects(saving, /changed while saving/);
+  assert.equal(readFileSync(file, 'utf8'), source);
+});
 
 test('cancelled dialogs and invalid dirty updates leave the document alone', async (t) => {
   const { host } = setup(t);
@@ -212,6 +265,90 @@ test('MDZ source stays inert until consent, with byte-preserving saves and authe
   assert.equal(prompts, 2);
 });
 
+test('Save and Save As replay a tab rename on the annotated host source', async (t) => {
+  const { host, dir, dialog } = setup(t);
+  const file = (dialog.path = join(dir, 'named.mdz'));
+  const source =
+    'cells:\n  - id: a # lab note\n    code: "2"\n    language: mathts\n    format: scientific\n';
+  const original = packWorkbook(Buffer.from(source));
+  writeFileSync(file, original);
+  const opened = await host.open();
+  assert.ok(opened);
+  const sheet = new Sheet(opened.workbook, opened.name, opened.token);
+  const rename = (from: string, id: string) =>
+    sheet.configure(from, { id, type: 'code', dependsOn: [] });
+  rename('a', 'b');
+  sheet.undo();
+  assert.deepEqual(sheet.cellChanges, []);
+  sheet.redo();
+  sheet.start('run');
+  sheet.finish('run', {
+    ok: true,
+    cells: [{ id: 'b', type: 'code', status: 'success', value: 2 }],
+  });
+  const workbook = sheet.snapshot();
+  const request = { ...opened, workbook, saveAs: false };
+  await assert.rejects(host.save(request), /Ambiguous cell replacement/);
+  await assert.rejects(
+    host.save({ ...request, cellChanges: [{ from: 'missing', to: 'b' }] }),
+    /Invalid cell changes/
+  );
+  assert.deepEqual(readFileSync(file), original);
+  const pending = host.save({ ...request, cellChanges: sheet.cellChanges });
+  rename('b', 'c');
+  const saved = await pending;
+  assert.ok(saved);
+  sheet.saved(saved.token, saved.name, workbook);
+  assert.ok(sheet.dirty);
+  assert.deepEqual(sheet.cellChanges, [{ from: 'b', to: 'c' }]);
+  const first = extractWorkbook(readFileSync(file)).toString();
+  assert.match(first, /id: b # lab note/);
+  assert.match(first, /output: 2/);
+  dialog.path = join(dir, 'copy.mdz');
+  const copy = sheet.snapshot();
+  const second = await host.save({
+    ...saved,
+    workbook: copy,
+    cellChanges: sheet.cellChanges,
+    saveAs: true,
+  });
+  assert.ok(second);
+  sheet.saved(second.token, second.name, copy);
+  assert.equal(sheet.dirty, false);
+  assert.deepEqual(sheet.cellChanges, []);
+  const text = extractWorkbook(readFileSync(dialog.path)).toString();
+  assert.match(text, /id: c # lab note/);
+  assert.match(text, /language: mathts/);
+  assert.match(text, /format: scientific/);
+  assert.equal(extractWorkbook(readFileSync(file)).toString(), first);
+  sheet.undo();
+  assert.deepEqual(sheet.cellChanges, [{ from: 'c', to: 'b' }]);
+});
+
+test('a new row reusing the old ID cannot inherit a hidden note', async (t) => {
+  const { host, dir, dialog } = setup(t);
+  const file = (dialog.path = join(dir, 'replace.mdz'));
+  const original = packWorkbook(Buffer.from('cells:\n  - id: cell1 # private\n    code: "1"\n'));
+  writeFileSync(file, original);
+  const opened = await host.open();
+  assert.ok(opened);
+  const sheet = new Sheet(opened.workbook, opened.name, opened.token);
+  sheet.remove('cell1');
+  sheet.edit(sheet.add('code'), '1');
+  assert.ok(sheet.dirty);
+  assert.deepEqual(sheet.cellChanges, [{ from: null, to: 'cell1' }]);
+  await assert.rejects(
+    host.save({
+      ...opened,
+      workbook: sheet.snapshot(),
+      cellChanges: sheet.cellChanges,
+      saveAs: false,
+    }),
+    /Ambiguous cell replacement/
+  );
+  assert.deepEqual(readFileSync(file), original);
+});
+
 test('save as MDZ refuses existing paths, corruption and conflicting edits', async (t) => {
   const { host, dir, dialog } = setup(t);
   const file = (dialog.path = join(dir, 'new.mdz'));
@@ -282,14 +419,19 @@ test('the unit bridge respects case, compatible dimensions and finite inputs', a
 
 test('HTML export uses cached values, escapes text and never evaluates source', async (t) => {
   const { host, dir, dialog } = setup(t);
-  dialog.path = join(dir, 'report with spaces.html');
+  let requestedName = '';
+  dialog.save = async (name) => {
+    requestedName = name;
+    return join(dir, 'report with spaces.html');
+  };
   const workbook = series();
   workbook.cells = [
     { id: 'intro', type: 'markdown', content: '<script>bad()</script>' },
     { id: 'num', type: 'code', content: '123 * 456', output: 'cached result' },
   ];
   assert.equal(await host.exportHtml(workbook), true);
-  const html = readFileSync(dialog.path, 'utf8');
+  assert.equal(requestedName, 'Series.html');
+  const html = readFileSync(join(dir, 'report with spaces.html'), 'utf8');
   assert.match(html, /cached result/);
   assert.doesNotMatch(html, /56088|<script>bad/);
 });
@@ -312,4 +454,65 @@ test('MDZ HTML export retains the static warning and neutral test state', async 
   assert.doesNotMatch(html, /cell-test pass/);
   await host.release(opened.token);
   await assert.rejects(host.exportHtml(opened.workbook, opened.token), /no longer open/);
+});
+
+test('suggestedName sanitizes unsafe, empty, trailing-dot and Windows reserved names', () => {
+  assert.equal(suggestedName('Speed of Light'), 'Speed of Light');
+  assert.equal(suggestedName('  '), 'Workbook');
+  assert.equal(suggestedName('...'), 'Workbook');
+  assert.equal(suggestedName('CON'), 'Workbook');
+  assert.equal(suggestedName('nul.mtsw'), 'Workbook');
+  assert.equal(suggestedName('com1'), 'Workbook');
+  assert.equal(suggestedName('../dir/report:v1... '), 'report_v1');
+});
+
+test('path conflict detection normalizes paths and respects Windows case-insensitivity', async (t) => {
+  const { host, dir, dialog } = setup(t);
+  const file = join(dir, 'CaseCheck.mtsw');
+  writeFileSync(file, serializeWorkbook(series()));
+  dialog.path = file;
+  const opened = await host.open();
+  assert.ok(opened);
+
+  // Save As from an untitled tab targeting the same path via a non-canonical relative segment.
+  dialog.path = join(dir, '.', process.platform === 'win32' ? 'casecheck.mtsw' : 'CaseCheck.mtsw');
+  await assert.rejects(
+    host.save({ workbook: series(), name: 'Other', saveAs: true }),
+    /already open in another tab/
+  );
+});
+
+test('disposing during validation cancels the save before a dialog opens', async (t) => {
+  const { host, dialog } = setup(t);
+  dialog.save = async () => assert.fail('the save dialog must stay closed');
+  const saving = host.save({ workbook: series(), name: 'Closing', saveAs: true });
+  host.dispose();
+  assert.equal(await saving, null);
+});
+
+test('dispose blocks post-dispose writes, cancels pending saves, and rejects malformed payloads', async (t) => {
+  const { host, dir, dialog } = setup(t);
+  await assert.rejects(host.save(null as never), /Invalid save request/);
+  await assert.rejects(host.run(null as never), /Invalid run request/);
+
+  const target = join(dir, 'after-close.mtsw');
+  let opened!: () => void;
+  const showing = new Promise<void>((resolve) => {
+    opened = resolve;
+  });
+  let releaseDialog!: (path: string) => void;
+  dialog.save = () =>
+    new Promise<string>((resolve) => {
+      releaseDialog = resolve;
+      opened();
+    });
+  const pendingSave = host.save({ workbook: series(), name: 'Closing', saveAs: true });
+  await showing;
+  host.dispose();
+  releaseDialog(target);
+  assert.equal(await pendingSave, null);
+  assert.equal(await host.open(), null);
+  assert.equal(await host.exportHtml(series()), false);
+  await assert.rejects(host.run({ id: 'after', workbook: series() }), /closing/i);
+  await assert.rejects(host.preview('1 + 1'), /closing/i);
 });

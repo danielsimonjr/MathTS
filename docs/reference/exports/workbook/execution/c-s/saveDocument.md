@@ -32,17 +32,23 @@ snapshot and a new path ending in `.mdz` or `.mtsw`. Use
 
 ## Examples
 
-Change the expression in the file from [`createDocument`](createDocument.md).
-Check the document ID and inspect the new preview without evaluating the cell.
+Change the expression in a temporary workbook. Check the document ID and
+inspect the new preview without evaluating the cell.
 
 ```ts
-const file = readDocument('area.mdz');
+const fs = await import('node:fs');
+const { tmpdir } = await import('node:os');
+const { join } = await import('node:path');
+const dir = fs.mkdtempSync(join(tmpdir(), 'mathts-'));
+const path = join(dir, 'area.mdz');
+const file = createDocument(path, 'cells: [{ id: area, code: "6 * 7" }]');
 const model = parseWorkbook(file.content).workbook;
 if (!model) throw new Error('Invalid workbook');
 const edited = editCell(model, 'area', { content: '7 * 8' });
 const saved = saveDocument(file.path, edited, file);
 saved.documentId === file.documentId; // => true
 saved.preview?.includes('7 * 8'); // => true
+fs.rmSync(dir, { recursive: true });
 ```
 
 ## See Also

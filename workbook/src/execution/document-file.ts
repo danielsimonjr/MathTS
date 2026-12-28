@@ -4,7 +4,7 @@
  */
 import { createHash } from 'node:crypto';
 import { closeSync, lstatSync, openSync, unlinkSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { basename, relative, resolve } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import {
   encodeDistribution,
@@ -92,9 +92,11 @@ function replace(previous: DocumentFile, bytes: Buffer): void {
     fd = openSync(lock, 'wx', 0o600);
   } catch (error) {
     if (error instanceof Error && 'code' in error && error.code === 'EEXIST') {
-      throw new Error('Workbook is locked by another writer. Retry or save to a new file.', {
-        cause: error,
-      });
+      throw new Error(
+        `Workbook is locked. Save to a new file or retry when the writer finishes. ` +
+          `If a save was interrupted, remove the sibling file "${basename(lock)}" only after confirming no writer is active.`,
+        { cause: error }
+      );
     }
     throw error;
   }
@@ -159,7 +161,8 @@ export function saveDocument(
   options: { createOnly?: boolean } = {}
 ): DocumentFile {
   const format = fileFormat(path);
-  const same = original?.path === resolve(path);
+  // Node's native relative() resolves both paths and folds case on Windows.
+  const same = original && relative(original.path, path) === '';
   if (
     original &&
     (hash(original.bytes) !== original.sha256 || hash(original.source) !== original.sourceSha256)
@@ -175,10 +178,17 @@ export function saveDocument(
     if (format === 'mtsw') readSource(source);
   } else {
     const previous = original && parseWorkbook(original.content).workbook;
-    source =
-      original && isDeepStrictEqual(previous, workbook)
-        ? original.source
-        : Buffer.from(serializeWorkbook(workbook));
+    if (original && isDeepStrictEqual(previous, workbook)) {
+      source = original.source;
+    } else {
+      // Workbench validates a serialized model. An empty depends_on list, for
+      // example, disappears in that round trip without changing the workbook.
+      const serialized = serializeWorkbook(workbook);
+      source =
+        original && previous && serializeWorkbook(previous) === serialized
+          ? original.source
+          : Buffer.from(serialized);
+    }
     const parsed = parseWorkbook(source.toString('utf8'));
     if (!parsed.workbook || parsed.warnings?.length)
       throw new Error(parsed.errors?.[0] ?? 'Expected workbook cells');

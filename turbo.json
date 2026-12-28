@@ -114,6 +114,16 @@
     "@danielsimonjr/mathts-statistics#test:coverage": {
       "dependsOn": ["^build", "build", "@danielsimonjr/mathts-functions#build"],
       "outputs": ["coverage/**"]
+    },
+    "@danielsimonjr/mathts-workbench#test": {
+      "dependsOn": ["^build", "build"],
+      "passThroughEnv": ["APPDATA", "LOCALAPPDATA", "XDG_CONFIG_HOME", "XDG_CACHE_HOME"],
+      "outputs": []
+    },
+    "@danielsimonjr/mathts-workbench#test:coverage": {
+      "dependsOn": ["^build", "build"],
+      "passThroughEnv": ["APPDATA", "LOCALAPPDATA", "XDG_CONFIG_HOME", "XDG_CACHE_HOME"],
+      "outputs": []
     }
   }
 }

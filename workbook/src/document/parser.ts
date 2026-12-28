@@ -3,6 +3,7 @@
  */
 
 import { stringify as stringifyYaml } from 'yaml';
+import { copyCell } from './cell-history.js';
 import { parseYamlHardened, findPollutionKeys } from './yaml-safe.js';
 import { buildDependencyGraph, detectCycles } from './graph.js';
 import type {
@@ -292,11 +293,7 @@ function workbookMapping(workbook: Workbook) {
 export function stripOutputs(workbook: Workbook): Workbook {
   return {
     ...workbook,
-    cells: workbook.cells.map((cell) => ({
-      ...cell,
-      output: undefined,
-      error: undefined,
-    })),
+    cells: workbook.cells.map((cell) => copyCell(cell, { output: undefined, error: undefined })),
   };
 }
 

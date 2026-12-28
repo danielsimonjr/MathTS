@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createExecutor, formatResult } from '@danielsimonjr/mathts-workbook';
-import { Unit } from '../../core/dist/index.js';
+import { Unit } from '@danielsimonjr/mathts-core';
 import {
   catalog,
   conversionValue,

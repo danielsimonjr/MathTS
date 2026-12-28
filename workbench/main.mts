@@ -39,6 +39,7 @@ function createWindow(): void {
 
   const host = new DesktopHost({
     confirmRun(name) {
+      if (win.isDestroyed()) return false;
       return (
         dialog.showMessageBoxSync(win, {
           type: 'warning',
@@ -52,6 +53,7 @@ function createWindow(): void {
       );
     },
     async confirmNormalize(name) {
+      if (win.isDestroyed()) return false;
       const choice = await dialog.showMessageBox(win, {
         type: 'warning',
         message: 'Rewrite ' + name + ' as normalized YAML?',
@@ -64,6 +66,7 @@ function createWindow(): void {
       return choice.response === 1;
     },
     async open() {
+      if (win.isDestroyed()) return undefined;
       const result = await dialog.showOpenDialog(win, {
         title: 'Open workbook',
         properties: ['openFile'],
@@ -72,6 +75,7 @@ function createWindow(): void {
       return result.canceled ? undefined : result.filePaths[0];
     },
     async save(name, extension) {
+      if (win.isDestroyed()) return undefined;
       const html = extension === 'html';
       const result = await dialog.showSaveDialog(win, {
         title: html ? 'Export HTML' : 'Save workbook',
@@ -87,6 +91,7 @@ function createWindow(): void {
   function trusted(event: Pick<IpcMainInvokeEvent, 'sender' | 'senderFrame'>): boolean {
     return (
       event.sender === contents &&
+      event.senderFrame !== null &&
       event.senderFrame === contents.mainFrame &&
       event.senderFrame.url === page
     );
@@ -110,7 +115,7 @@ function createWindow(): void {
     });
   }
   handle('open', host.open.bind(host));
-  handle('preview', host.preview);
+  handle('preview', host.preview.bind(host));
   handle('save', host.save.bind(host));
   handle('exportHtml', host.exportHtml.bind(host));
   handle('run', host.run.bind(host));

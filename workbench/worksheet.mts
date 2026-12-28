@@ -1,6 +1,6 @@
 import type { Cell } from '@danielsimonjr/mathts-workbook';
 import { Ellipsis } from 'lucide';
-import { action, dialog, el, explain, field, get, modal } from './controls.mjs';
+import { action, dialog, el, explain, field, getControl, modal } from './controls.mjs';
 import type { Sheet } from './model.mjs';
 
 const types = ['code', 'test', 'data', 'equation', 'markdown', 'visualization'] as const;
@@ -39,6 +39,7 @@ function preview(source: string) {
   void window.workbench
     .preview(source)
     .then((url) => {
+      if (!state.isConnected) return;
       const image = el('img');
       image.className = 'equation';
       image.alt = source;
@@ -46,6 +47,7 @@ function preview(source: string) {
       state.replaceWith(image);
     })
     .catch((error) => {
+      if (!state.isConnected) return;
       state.textContent = explain(error);
       state.className = 'error';
     });
@@ -133,7 +135,7 @@ function configure(sheet: Sheet, cell: Cell, refresh: () => void) {
 }
 
 /** Own only the active tab's DOM. Preserve the live textarea and its selection while typing. */
-export class Worksheet {
+export class WorksheetView {
   private entries = new Map<
     string,
     { row: HTMLElement; input: HTMLTextAreaElement; result: HTMLButtonElement }
@@ -165,7 +167,9 @@ export class Worksheet {
       this.sheet.add('code');
       this.draw();
     }
-    const input = this.entries.get(this.sheet.selected)!.input;
+    const entry = this.entries.get(this.sheet.selected) ?? this.entries.values().next().value;
+    if (!entry) return;
+    const { input } = entry;
     const at = input.selectionStart;
     input.setRangeText(source, at, input.selectionEnd, 'end');
     input.dispatchEvent(new Event('input'));
@@ -174,14 +178,18 @@ export class Worksheet {
   }
 
   results() {
-    const digits = Number(get<HTMLSelectElement>('precision').value);
+    const digits = Number(getControl<HTMLSelectElement>('precision').value);
     for (const { id, content, type } of this.sheet.workbook.cells) {
       const button = this.entries.get(id)!.result;
       const r = this.sheet.results.get(id);
+      const displayOnly = type === 'markdown' || type === 'visualization';
       const full = r?.error ?? (typeof r?.value === 'number' ? String(r.value) : r?.output);
       let text = full ?? '—';
       let style = full === undefined ? 'pending' : '';
-      if (this.sheet.stale.has(id)) {
+      if (displayOnly && !r?.error) {
+        text = '—';
+        style = 'pending';
+      } else if (this.sheet.stale.has(id)) {
         text = 'Stale';
         style = 'pending';
       } else if (type === 'test' && !r) {
@@ -195,13 +203,13 @@ export class Worksheet {
       } else if (r?.status === 'fail') {
         text = 'Failed';
         style = 'bad';
-      } else if (digits && typeof r?.value === 'number')
+      } else if (digits && typeof r?.value === 'number' && Number.isFinite(r.value))
         text = String(Number(r.value.toPrecision(digits)));
       const formula = type === 'equation' && !!content.trim();
       if (formula && !r?.error) text = 'Preview equation';
       button.textContent = text;
       button.className = 'result ' + style;
-      button.disabled = !formula && full === undefined;
+      button.disabled = !formula && (full === undefined || (displayOnly && !r?.error));
       button.onclick = () => (formula ? preview(content) : viewResult(id, full ?? text));
       if (!button.disabled)
         button.title = formula ? 'Preview equation' : 'Inspect or copy the full result';
@@ -210,7 +218,7 @@ export class Worksheet {
   }
 
   draw(focus = false) {
-    const rows = get('rows');
+    const rows = getControl('rows');
     rows.replaceChildren();
     this.entries.clear();
     if (!this.sheet.workbook.cells.length)
@@ -231,7 +239,8 @@ export class Worksheet {
       row.onclick = select;
       const settings = () => {
         select();
-        configure(this.sheet, this.sheet.workbook.cells[index], () => this.draw(true));
+        const target = this.sheet.workbook.cells.find((c) => c.id === id);
+        if (target) configure(this.sheet, target, () => this.draw(true));
       };
       const name = action('Edit ' + id, settings, 'name');
       name.title = id + ' · ' + cell.type;
@@ -263,6 +272,7 @@ export class Worksheet {
       };
       editor.append(pre, input);
       const result = el('button');
+      result.type = 'button';
       this.entries.set(id, { row, input, result });
       row.append(
         el('span', String(index + 1), 'number'),

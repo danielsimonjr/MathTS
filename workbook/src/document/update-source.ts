@@ -5,6 +5,7 @@
 import { isDeepStrictEqual } from 'node:util';
 import { isMap, isNode, isScalar, isSeq, visit, type Document, type YAMLMap } from 'yaml';
 import type { Cell, Workbook } from '../types.js';
+import { hasRenameConflict, renamedFrom, wasAdded } from './cell-history.js';
 import { readYamlDocument } from './mdz.js';
 import { parseWorkbookDocument } from './parser.js';
 import { assertNoPollution } from './yaml-safe.js';
@@ -102,20 +103,23 @@ function patchRows(document: Document, sequence: unknown, before: Cell[], after:
   const removed = before.filter((c) => !ids.has(c.id));
   const added = after.filter((c) => !rows.has(c.id));
   if (removed.length && added.length) {
-    // A snapshot carries no rename history. Never guess which new row owns
-    // the annotations of two or more missing IDs.
+    // Equal content alone cannot distinguish a rename from deleting a private
+    // note and adding another cell. Only an explicit edit can transfer ownership.
     const from = removed[0];
     const to = added[0];
     if (
       removed.length === 1 &&
       added.length === 1 &&
+      renamedFrom(to, from.id) &&
       from.type === to.type &&
       from.content === to.content &&
       isDeepStrictEqual(from.metadata, to.metadata)
     ) {
       rows.set(to.id, rows.get(from.id)!);
     } else if (removed.some((cell) => cell.metadata || annotated(rows.get(cell.id)!.node))) {
-      throw new Error('Ambiguous cell replacement. Save each rename separately from other edits.');
+      throw new Error(
+        'Ambiguous cell replacement. Save each rename separately or extract the source to edit it.'
+      );
     }
   }
   sequence.items = after.map((cell) => {
@@ -146,6 +150,25 @@ export function updateSource(source: Buffer, next: Workbook): Buffer {
   const text = new TextDecoder('utf-8', { fatal: true }).decode(source);
   const document = readYamlDocument(text);
   const before = model(document);
+  // A swap or replacement can leave an identical model. Check ownership before
+  // both the byte-preserving shortcut and the id-based patch.
+  const sourceIds = new Set(before.cells.map((cell) => cell.id));
+  if (next.cells.some((cell) => hasRenameConflict(cell, sourceIds))) {
+    throw new Error(
+      'Ambiguous cell replacement. Save each deletion or rename separately. ' +
+        'If you already saved a rename, reopen the saved file before reusing an id.'
+    );
+  }
+  const additions = new Set(next.cells.filter(wasAdded).map((cell) => cell.id));
+  if (additions.size) {
+    for (const [index, cell] of before.cells.entries()) {
+      if (additions.has(cell.id) && annotated(mapping(document.getIn(['cells', index])))) {
+        throw new Error(
+          `Ambiguous cell replacement. Save the deletion before reusing annotated cell id "${cell.id}".`
+        );
+      }
+    }
+  }
   const expected = comparable(next);
   if (isDeepStrictEqual(comparable(before), expected)) return Buffer.from(source);
   assertNoPollution(next);

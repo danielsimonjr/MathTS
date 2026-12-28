@@ -20,11 +20,17 @@ import {
 //   b uses node:fs                      (node file reachable from index → LEAK)
 //   node-only uses node:child_process, imported by NOBODY (only via subpath)
 const entries = [
-  ['plot/src/index.ts', { internalDependencies: [{ file: './a.js' }, { file: './b.js' }], nodeDependencies: [] }],
+  [
+    'plot/src/index.ts',
+    { internalDependencies: [{ file: './a.js' }, { file: './b.js' }], nodeDependencies: [] },
+  ],
   ['plot/src/a.ts', { internalDependencies: [{ file: './c.js' }], nodeDependencies: [] }],
   ['plot/src/b.ts', { internalDependencies: [], nodeDependencies: [{ module: 'fs' }] }],
   ['plot/src/c.ts', { internalDependencies: [], nodeDependencies: [] }],
-  ['plot/src/node-only.ts', { internalDependencies: [], nodeDependencies: [{ module: 'child_process' }] }],
+  [
+    'plot/src/node-only.ts',
+    { internalDependencies: [], nodeDependencies: [{ module: 'child_process' }] },
+  ],
 ];
 const allFiles = new Set(entries.map(([f]) => f));
 
@@ -37,7 +43,10 @@ test('resolveSpec maps ./x.js relative import to the sibling .ts file', () => {
 
 test('buildForward + invert produce correct reverse edges', () => {
   const forward = buildForward(entries, allFiles);
-  assert.deepEqual([...forward.get('plot/src/index.ts')].sort(), ['plot/src/a.ts', 'plot/src/b.ts']);
+  assert.deepEqual([...forward.get('plot/src/index.ts')].sort(), [
+    'plot/src/a.ts',
+    'plot/src/b.ts',
+  ]);
   const rev = invert(forward);
   assert.deepEqual(rev['plot/src/a.ts'], ['plot/src/index.ts']);
   assert.deepEqual(rev['plot/src/c.ts'], ['plot/src/a.ts']);
@@ -66,6 +75,28 @@ test('findLeaks flags node: files reachable from . but not subpath-only ones', (
   const { direct } = computeTaint(forward, entries);
   const leaks = findLeaks('plot', forward, direct);
   assert.deepEqual(leaks, ['plot/src/b.ts']); // b leaks; node-only.ts does not (unreachable from .)
+});
+
+test('flat ESM workspaces resolve reverse edges and node: leaks from index.mts', () => {
+  const graph = {
+    entryPoints: [
+      { file: 'workbench/index.mts', type: 'main' },
+      { file: 'viewer/index.mts', type: 'main' },
+    ],
+  };
+  assert.deepEqual(browserSafePackages(graph), ['viewer']);
+  const entries = [
+    [
+      'viewer/index.mts',
+      { internalDependencies: [{ file: './host.mjs' }, { file: './preload.mjs' }] },
+    ],
+    ['viewer/host.mts', { nodeDependencies: [{ module: 'worker_threads' }] }],
+    ['viewer/preload.mts', { externalDependencies: [{ package: 'electron' }] }],
+  ];
+  const forward = buildForward(entries, new Set(entries.map(([file]) => file)));
+  const { direct } = computeTaint(forward, entries);
+  assert.deepEqual(invert(forward)['viewer/host.mts'], ['viewer/index.mts']);
+  assert.deepEqual(findLeaks('viewer', forward, direct), ['viewer/host.mts', 'viewer/preload.mts']);
 });
 
 test('browserSafePackages = main entries minus Node runtimes (workbook)', () => {
@@ -97,7 +128,13 @@ test('a missing dependency-graph.json stops every command with the docs:deps ins
   mkdirSync(dir, { recursive: true });
   copyFileSync(new URL('./query-dependency-graph.mjs', import.meta.url), script);
   try {
-    for (const args of [[], ['--emit'], ['dependents', 'a.ts'], ['cycles'], ['--check-browser-safety']]) {
+    for (const args of [
+      [],
+      ['--emit'],
+      ['dependents', 'a.ts'],
+      ['cycles'],
+      ['--check-browser-safety'],
+    ]) {
       const r = spawnSync(process.execPath, [script, ...args], { encoding: 'utf8' });
       const out = `${r.stdout}
 ${r.stderr}`;

@@ -16,9 +16,9 @@
  * It dynamically discovers the project structure from the filesystem.
  *
  * Reachability model. A file is "reachable" if a path of imports leads to it
- * from a seeded ROOT. Roots are each package's `src/index.ts` plus every build
+ * from a seeded ROOT. Roots are each package's `src/index.ts` or `index.mts` plus every build
  * entry the tool can discover: `exports` subpath targets, `bin` targets, extra
- * `tsdown src/*.ts` entries and secondary `tsc -p <cfg>` includes parsed from the
+ * esbuild and tsdown entries and secondary `tsc -p <cfg>` includes parsed from the
  * package scripts. Edges are followed through four import forms — `import … from`,
  * bare side-effect `import '…'`, inline `import('…')` type expressions, and
  * npm-scoped workspace imports. Files reachable from none of these are DORMANT,
@@ -39,6 +39,7 @@ import {
 import { stringify as yamlStringify } from 'yaml';
 import { basename, dirname, join, relative, resolve } from 'path';
 import { fileURLToPath } from 'url';
+import ts from 'typescript-parser';
 import { buildFunctionInventory, renderFunctionInventoryMarkdown } from './function-inventory.ts';
 
 /**
@@ -188,6 +189,7 @@ interface WorkspacePackage {
   name: string; // npm name, e.g., "@danielsimonjr/mathts-core"
   directory: string; // relative dir, e.g., "core"
   srcDir: string; // relative src dir, e.g., "core/src"
+  mainEntry: string;
   // Source files of package.json `exports` subpath entries other than "." —
   // e.g. core's `"./internal"` → "core/src/internal.ts". These are PUBLIC roots
   // exactly like src/index.ts; without them every symbol reachable only through
@@ -248,7 +250,7 @@ Options:
 Monorepo Support:
   When run from a monorepo root with workspaces in package.json,
   automatically scans all workspace packages and builds a unified graph.
-  By default, only files reachable from each package src/index.ts are
+  By default, only files reachable from a package or build entry are
   included. Use --all to include dormant code too.
 
 Examples:
@@ -294,6 +296,68 @@ let workspaceMap: Map<string, WorkspacePackage> = new Map();
  */
 /** Bundlers whose config file lists build entries (`<bundler>.config.ts`). */
 const BUNDLERS = ['tsdown', 'tsup'] as const;
+
+const TEST_FILE = /\.(?:test|spec)\.m?ts$/;
+const DECLARATION = /\.d\.m?ts$/;
+
+/** Map a package entry to its TypeScript source, including flat ESM packages. */
+function packageEntry(rootDir: string, pkgDir: string, stem: string): string {
+  const conventional = join(pkgDir, 'src', stem + '.ts');
+  const flat = join(pkgDir, stem + '.mts');
+  const file =
+    !existsSync(join(rootDir, conventional)) && existsSync(join(rootDir, flat))
+      ? flat
+      : conventional;
+  return file.replaceAll('\\', '/');
+}
+
+/**
+ * Read the literal entry points of esbuild calls in a package's build.mjs.
+ * Skip computed entries (including the spread of test files), unrelated strings
+ * and comments. Do not execute the build or turn a typecheck glob into roots.
+ */
+function esbuildEntries(path: string): string[] {
+  const code = ts.createSourceFile(path, readFileSync(path, 'utf8'), ts.ScriptTarget.Latest);
+  const entries: string[] = [];
+  function visit(node: ts.Node): void {
+    if (
+      ts.isCallExpression(node) &&
+      ts.isIdentifier(node.expression) &&
+      node.expression.text === 'build'
+    ) {
+      const options = node.arguments[0];
+      if (options && ts.isObjectLiteralExpression(options)) {
+        for (const prop of options.properties) {
+          if (
+            !ts.isPropertyAssignment(prop) ||
+            prop.name.getText(code) !== 'entryPoints' ||
+            !ts.isArrayLiteralExpression(prop.initializer)
+          )
+            continue;
+          for (const item of prop.initializer.elements) {
+            const value =
+              ts.isCallExpression(item) &&
+              item.expression.getText(code) === 'resolve' &&
+              item.arguments.length === 2 &&
+              item.arguments[0].getText(code) === 'root'
+                ? item.arguments[1]
+                : item;
+            if (
+              ts.isStringLiteralLike(value) &&
+              /^(?:\.\/)?[\w.-]+\.mts$/.test(value.text) &&
+              !TEST_FILE.test(value.text) &&
+              !DECLARATION.test(value.text)
+            )
+              entries.push(value.text);
+          }
+        }
+      }
+    }
+    ts.forEachChild(node, visit);
+  }
+  visit(code);
+  return entries;
+}
 
 /**
  * Bundler entry points declared in a package's config-driven
@@ -355,7 +419,7 @@ export function exportsSubpathEntries(
     for (const key of Object.keys(pkg.exports)) {
       if (key === '.' || !key.startsWith('./')) continue;
       const name = key.slice(2); // "./internal" → "internal"
-      addIfExists(join(pkgDir, 'src', `${name}.ts`));
+      addIfExists(packageEntry(rootDir, pkgDir, name));
     }
   }
   // `bin` entries (e.g. workbook's mtsw CLI → "./dist/cli.js" → src/cli.ts) are build
@@ -364,7 +428,11 @@ export function exportsSubpathEntries(
   const binValues = typeof pkg.bin === 'string' ? [pkg.bin] : pkg.bin ? Object.values(pkg.bin) : [];
   for (const bin of binValues) {
     const m = /(?:\.\/)?dist\/(.+)\.[cm]?js$/.exec(bin);
-    if (m) addIfExists(join(pkgDir, 'src', `${m[1]}.ts`));
+    if (m) addIfExists(packageEntry(rootDir, pkgDir, m[1]));
+  }
+  const buildFile = join(rootDir, pkgDir, 'build.mjs');
+  if (/\bnode\s+(?:\.\/)?build\.mjs\b/.test(pkg.scripts?.build ?? '') && existsSync(buildFile)) {
+    for (const file of esbuildEntries(buildFile)) addIfExists(join(pkgDir, file));
   }
   // Bundler entry points declared in the `build`/`dev` scripts — e.g.
   // `tsdown src/index.ts src/worker.ts` or `... src/cli.ts`. Each additional
@@ -512,6 +580,7 @@ function detectWorkspaces(rootDir: string): Map<string, WorkspacePackage> {
                 workspaces.set(pkg.name, {
                   name: pkg.name,
                   directory: pkgDir.replace(/\\/g, '/'),
+                  mainEntry: packageEntry(rootDir, pkgDir, 'index'),
                   srcDir: srcDir.replace(/\\/g, '/'),
                   extraEntries: exportsSubpathEntries(rootDir, pkgDir, pkg),
                 });
@@ -532,6 +601,7 @@ function detectWorkspaces(rootDir: string): Map<string, WorkspacePackage> {
               workspaces.set(pkg.name, {
                 name: pkg.name,
                 directory: pattern.replace(/\\/g, '/'),
+                mainEntry: packageEntry(rootDir, pattern, 'index'),
                 srcDir: srcDir.replace(/\\/g, '/'),
                 extraEntries: exportsSubpathEntries(rootDir, pattern, pkg),
               });
@@ -549,9 +619,21 @@ function detectWorkspaces(rootDir: string): Map<string, WorkspacePackage> {
   return workspaces;
 }
 
-/**
- * Recursively get all TypeScript files in a directory
- */
+/** Root-level ESM sources only. Never descend into dist, tests or config directories. */
+function rootModules(dir: string, tests: boolean): string[] {
+  return readDirEntriesSorted(dir)
+    .filter(
+      ({ name }) =>
+        name.endsWith('.mts') &&
+        !DECLARATION.test(name) &&
+        TEST_FILE.test(name) === tests &&
+        !/\.config(?:\.[\w-]+)?\.mts$/.test(name)
+    )
+    .filter((entry) => entry.isFile())
+    .map(({ name }) => join(dir, name));
+}
+
+/** Recursively get all TypeScript files in a directory. */
 function getAllTsFiles(dir: string, files: string[] = []): string[] {
   if (!existsSync(dir)) {
     return files;
@@ -623,7 +705,7 @@ function getAllTestFiles(dir: string, files: string[] = []): string[] {
 
     if (stat.isDirectory()) {
       getAllTestFiles(fullPath, files);
-    } else if (entry.endsWith('.test.ts') || entry.endsWith('.spec.ts')) {
+    } else if (TEST_FILE.test(entry)) {
       files.push(fullPath);
     }
   }
@@ -979,7 +1061,7 @@ function parseFile(filePath: string): ParsedFile {
 
   const result: ParsedFile = {
     path: relativePath,
-    name: basename(filePath, '.ts'),
+    name: basename(filePath).replace(/\.m?ts$/, ''),
     externalDependencies: [],
     nodeDependencies: [],
     internalDependencies: [],
@@ -1316,7 +1398,7 @@ function parseFile(filePath: string): ParsedFile {
  * Generate a meaningful fallback description from file metadata
  */
 function generateFallbackDescription(file: ParsedFile): string {
-  const fileName = basename(file.path, '.ts');
+  const fileName = basename(file.path).replace(/\.m?ts$/, '');
 
   // For index files, describe what they re-export
   if (fileName === 'index') {
@@ -1481,7 +1563,7 @@ function buildDependencyMatrix(files: ParsedFile[]): DependencyMatrix {
   const importers = new Map<string, Set<string>>();
   for (const { path } of files) {
     importers.set(path, new Set());
-    for (const key of [path, path.replace('.ts', '')]) {
+    for (const key of [path, path.replace(/\.m?ts$/, '')]) {
       const paths = targets.get(key) ?? new Set<string>();
       paths.add(path);
       targets.set(key, paths);
@@ -1513,11 +1595,11 @@ function resolvePath(fromPath: string, relativePath: string): string {
   const dir = dirname(fromPath);
   let resolved = join(dir, relativePath);
 
-  // Remove .js extension if present
-  resolved = resolved.replace(/\.js$/, '');
+  // NodeNext imports name the emitted module. Map it back to its source.
+  resolved = resolved.replace(/\.mjs$/, '.mts').replace(/\.js$/, '');
 
   // Add .ts extension if not present
-  if (!resolved.endsWith('.ts')) {
+  if (!/\.m?ts$/.test(resolved)) {
     resolved = resolved + '.ts';
   }
 
@@ -1579,7 +1661,9 @@ function findReachableFiles(entryPoints: string[], allFiles: ParsedFile[]): Set<
 function workspaceEntryPath(packageName: string, subpath?: string): string | undefined {
   const ws = workspaceMap.get(packageName);
   if (!ws) return undefined;
-  return `${ws.srcDir}/${subpath ?? 'index'}.ts`;
+  if (!subpath) return ws.mainEntry;
+  const flat = `${ws.directory}/${subpath}.mts`;
+  return ws.extraEntries.includes(flat) ? flat : `${ws.srcDir}/${subpath}.ts`;
 }
 
 /**
@@ -1742,6 +1826,7 @@ function computePublicSurface(files: ParsedFile[]): PublicSurface {
   // re-exports (`export * from './number.js'`) is false-flagged as unused.
   const extraEntryPaths = new Set<string>();
   for (const ws of workspaceMap.values()) {
+    extraEntryPaths.add(ws.mainEntry);
     for (const entry of ws.extraEntries) extraEntryPaths.add(entry);
   }
   // Config-referenced roots (bundler alias / entry targets, e.g. the browser
@@ -2044,7 +2129,9 @@ function generateJSON(
       totalExports: stats.totalExports,
     },
     entryPoints: files
-      .filter((f) => f.path.endsWith('src/index.ts'))
+      .filter(
+        (f) => f.path === (f.packageName ? workspaceEntryPath(f.packageName) : 'src/index.ts')
+      )
       .map((f) => ({
         file: f.path,
         type: 'main',
@@ -2085,7 +2172,7 @@ function generateMermaidDiagram(modules: ModuleMap, files: ParsedFile[]): string
     const moduleFiles = Object.keys(modules[moduleName]);
     for (const filePath of moduleFiles.slice(0, 10)) {
       // Limit to 10 files per module
-      const name = basename(filePath, '.ts');
+      const name = basename(filePath).replace(/\.m?ts$/, '');
       const nodeId = `N${nodeCounter++}`;
       nodeIds.set(filePath, nodeId);
       lines.push(`        ${nodeId}[${name}]`);
@@ -2578,9 +2665,11 @@ function generateTestCoverageMarkdown(coverage: TestCoverageAnalysis): string {
       for (const file of files.sort()) {
         // Tests mirror src (tools/test/check-layout.mjs): <pkg>/src/<path>/<name>.ts is tested by
         // <pkg>/tests/<path>/<name>.test.ts.
-        const expected = file.includes('/src/')
-          ? file.replace('/src/', '/tests/').replace(/\.ts$/, '.test.ts')
-          : `tests/${file.replace(/\.ts$/, '.test.ts')}`;
+        const expected = file.endsWith('.mts')
+          ? file.replace(/\.mts$/, '.test.mts')
+          : file.includes('/src/')
+            ? file.replace('/src/', '/tests/').replace(/\.ts$/, '.test.ts')
+            : `tests/${file.replace(/\.ts$/, '.test.ts')}`;
         lines.push(`- \`${file}\` → Expected test: \`${expected}\``);
       }
       lines.push('');
@@ -4424,7 +4513,7 @@ interface FileInventory {
   files: FileInventoryRow[];
 }
 
-/** MAXIMAL repo walk — every `.ts` (except `.d.ts`) under `rootDir`, skipping
+/** MAXIMAL repo walk — every non-declaration `.ts` or `.mts` under `rootDir`, skipping
  *  `node_modules`, `dist`, and any dot-directory (`.git`/`.remember`/`.changeset`
  *  — tooling/transients, matching the git-tracked set). Repo-relative, sorted.
  *  This is the GATE's authoritative ground truth; it walks from the repo root and
@@ -4436,7 +4525,7 @@ function walkRepoTsFiles(rootDir: string): string[] {
       if (e.name === 'node_modules' || e.name === 'dist' || e.name.startsWith('.')) continue;
       const p = join(dir, e.name);
       if (e.isDirectory()) walk(p);
-      else if (e.name.endsWith('.ts') && !e.name.endsWith('.d.ts')) {
+      else if (/\.m?ts$/.test(e.name) && !DECLARATION.test(e.name)) {
         out.push(relative(rootDir, p).replace(/\\/g, '/'));
       }
     }
@@ -4459,7 +4548,7 @@ function collectCensusFiles(rootDir: string, workspaces: Map<string, WorkspacePa
       if (e.name === 'node_modules' || e.name === 'dist' || e.name.startsWith('.')) continue;
       const p = join(dir, e.name);
       if (e.isDirectory()) walk(p);
-      else if (e.name.endsWith('.ts') && !e.name.endsWith('.d.ts')) {
+      else if (/\.m?ts$/.test(e.name) && !DECLARATION.test(e.name)) {
         set.add(relative(rootDir, p).replace(/\\/g, '/'));
       }
     }
@@ -4468,7 +4557,7 @@ function collectCensusFiles(rootDir: string, workspaces: Map<string, WorkspacePa
   for (const d of ['tests', 'tools', 'examples', 'docs']) walk(join(rootDir, d));
   // Root-level `.ts` files (vitest.config.ts, vitest.config.browser.ts, …).
   for (const e of readDirEntriesSorted(rootDir)) {
-    if (e.isFile() && e.name.endsWith('.ts') && !e.name.endsWith('.d.ts')) {
+    if (e.isFile() && /\.m?ts$/.test(e.name) && !DECLARATION.test(e.name)) {
       set.add(e.name);
     }
   }
@@ -4482,7 +4571,8 @@ function classifyArea(rel: string): FileArea {
   if (/(^|\/)tools\//.test(rel)) return 'tools';
   // `*.config.ts` and its variants (`vitest.config.browser.ts`, `*.config.bench.ts`).
   if (/\.config(\.[\w-]+)?\.[cm]?ts$/.test(rel)) return 'config';
-  if (/\.(test|spec)\.ts$/.test(rel) || /(^|\/)tests\//.test(rel)) return 'tests';
+  if (TEST_FILE.test(rel) || /(^|\/)tests\//.test(rel)) return 'tests';
+  if (/(^|\/)scripts\//.test(rel) && !/(^|\/)src\//.test(rel)) return 'tools';
   if (/^examples\//.test(rel)) return 'examples';
   if (/^docs\//.test(rel)) return 'docs';
   return 'src';
@@ -4581,18 +4671,15 @@ function buildFileInventory(
 }
 
 const FILE_DISPOSITION_LEGEND: Array<[FileDisposition, string]> = [
-  ['reachable', 'A `src/` file in the module graph, reachable from a root.'],
+  ['reachable', 'A source file imported directly or indirectly from a build entry.'],
   [
     'build-entry',
     'A detected build/subpath/`bin`/worker/`tsdown.config` root (index, internal, cli, render-file, run-worker, …).',
   ],
-  ['test-only', 'A `src/` file not reachable from src roots but imported by a test.'],
-  [
-    'orphan',
-    'A `src/` file reachable from nothing — a delete/wire candidate (hard-fails the gate).',
-  ],
-  ['test', 'A test source file (under a `tests/` dir, or a `*.test.ts`/`*.spec.ts`).'],
-  ['tool', 'A file under `tools/` — agent-only meta-tooling (CDG/QDG/benchmarks).'],
+  ['test-only', 'A source file reachable only from tests.'],
+  ['orphan', 'A source file unreachable from every build and test entry. This fails the census.'],
+  ['test', 'A file in `tests/` or a colocated test or spec file.'],
+  ['tool', 'A file under `tools/` or a package script.'],
   ['config', 'A build/test config source (`*.config.ts`: vitest/tsdown, per-package or root).'],
   ['example', 'An `examples/` or `docs/` reference/illustration source.'],
 ];
@@ -4604,19 +4691,14 @@ function generateFileInventoryMarkdown(inv: FileInventory): string {
   lines.push(`**Generated**: ${inv.generated} (by tools/create-dependency-graph)`);
   lines.push('');
   lines.push(
-    'Every tracked `.ts` file in the repo — package `src/` and `tests/`, the repo-root ' +
-      'cross-package `tests/`, `tools/`, build/test `*.config.ts`, `examples/`, and `docs/` ' +
-      'reference sources — tagged with a disposition. A completeness census: no `.ts` may be ' +
-      'silently missing. The self-check gate (`verifyFileCensus`) does a MAXIMAL, ' +
-      'location-agnostic repo walk (broader than this census’s enumerated discovery) and ' +
-      'HARD-FAILS `bun run docs:deps` if any `.ts` on disk is unaccounted, or if any `orphan` exists.'
+    'The inventory classifies `.ts` and `.mts` files in each workspace and the shared repository directories. ' +
+      'An independent walk of the entire repository checks for missing files. ' +
+      '`bun run docs:deps` fails on a missing file, a stale entry or an orphan.'
   );
   lines.push('');
   lines.push(
-    '**Excluded by design (not source):** `node_modules/`, `dist/`, `*.d.ts` ambient ' +
-      'declarations, and dot-directories (`.git/`, `.remember/`, `.changeset/`, …). The ' +
-      'walk set equals the git-tracked `.ts` files, so there is no silent allowlist — every ' +
-      'tracked `.ts` appears below with an explicit disposition.'
+    'Both walks exclude `node_modules/`, `dist/`, dot-directories and declaration files ' +
+      '(`*.d.ts` and `*.d.mts`).'
   );
   lines.push('');
   lines.push(`**Total files**: ${inv.totalFiles}`);
@@ -4776,13 +4858,16 @@ async function main(): Promise<void> {
   // Get all TypeScript files
   let tsFiles: string[];
   if (isMonorepo) {
-    // Scan each workspace package's src/ directory
+    // Scan conventional src trees and flat ESM workspaces.
     tsFiles = [];
     for (const [, ws] of workspaceMap) {
       const srcDir = join(ROOT_DIR, ws.srcDir);
-      const pkgFiles = getAllTsFiles(srcDir);
+      const pkgFiles = [
+        ...getAllTsFiles(srcDir),
+        ...rootModules(join(ROOT_DIR, ws.directory), false),
+      ];
       tsFiles.push(...pkgFiles);
-      console.log(`  ${ws.directory}/src: ${pkgFiles.length} files`);
+      console.log(`  ${ws.directory}: ${pkgFiles.length} files`);
     }
   } else {
     tsFiles = getAllTsFiles(SRC_DIR);
@@ -4812,7 +4897,7 @@ async function main(): Promise<void> {
     // roots that nothing imports but that are just as alive as the index.
     const entryPoints: string[] = [];
     for (const [, ws] of workspaceMap) {
-      const candidates = [`${ws.srcDir}/index.ts`.replace(/\\/g, '/'), ...ws.extraEntries];
+      const candidates = [ws.mainEntry, ...ws.extraEntries];
       for (const entryPath of candidates) {
         const found = parsedFiles.find((f) => f.path === entryPath);
         // Dedupe: a config-driven `tsdown.config.ts` entry list re-lists index.ts
@@ -4876,6 +4961,7 @@ async function main(): Promise<void> {
       const srcDir = join(ROOT_DIR, ws.srcDir);
       testFilePaths.push(...getAllTestFiles(testDir));
       testFilePaths.push(...getAllTestFiles(srcDir));
+      testFilePaths.push(...rootModules(join(ROOT_DIR, ws.directory), true));
     }
     const rootTestDir = join(ROOT_DIR, 'tests');
     testFilePaths.push(...getAllTestFiles(rootTestDir));
@@ -5111,9 +5197,7 @@ async function main(): Promise<void> {
         [...parsedFiles, ...parsedTestFiles]
       )
     : new Set<string>();
-  const dormantAll = dormantSet
-    ? [...dormantSet].filter((f) => /(^|\/)src\//.test(f) && !f.endsWith('.d.ts')).sort()
-    : [];
+  const dormantAll = dormantSet ? [...dormantSet].filter((f) => !DECLARATION.test(f)).sort() : [];
   const orphaned = dormantAll.filter((f) => !testReachable.has(f));
   const testOnly = dormantAll.filter((f) => testReachable.has(f));
 

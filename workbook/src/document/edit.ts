@@ -9,6 +9,7 @@
  */
 
 import type { Workbook, Cell, CellType } from '../types.js';
+import { copyCell, markAdded, recordRename } from './cell-history.js';
 import { isValidIdentifier, SUPPORTED_CELL_TYPES } from './parser.js';
 import { buildDependencyGraph, detectCycles, getDependentsOfMany } from './graph.js';
 
@@ -38,11 +39,12 @@ function cloneWorkbook(wb: Workbook): Workbook {
     ...wb,
     metadata: { ...wb.metadata },
     runtime: { ...wb.runtime },
-    cells: wb.cells.map((c) => ({
-      ...c,
-      ...(c.dependsOn ? { dependsOn: [...c.dependsOn] } : {}),
-      ...(c.metadata ? { metadata: { ...c.metadata } } : {}),
-    })),
+    cells: wb.cells.map((c) =>
+      copyCell(c, {
+        ...(c.dependsOn ? { dependsOn: [...c.dependsOn] } : {}),
+        ...(c.metadata ? { metadata: { ...c.metadata } } : {}),
+      })
+    ),
   };
 }
 
@@ -147,6 +149,7 @@ export function addCell(
 
   const next = cloneWorkbook(wb);
   const cell: Cell = { id: spec.id, type: spec.type, content: spec.content ?? '' };
+  markAdded(cell);
   const deps = spec.dependsOn ? validateDeps(next, spec.dependsOn, spec.id) : undefined;
   if (deps && deps.length > 0) cell.dependsOn = deps;
 
@@ -285,6 +288,7 @@ export function renameCell(wb: Workbook, oldId: string, newId: string): Workbook
     throw new Error(`Duplicate cell id '${newId}'`);
   }
 
+  recordRename(cell, newId);
   cell.id = newId;
   // A dependent references its dependency by id as a variable in its content,
   // so renaming must rewrite BOTH the depends_on edge AND those by-id references

@@ -18,6 +18,7 @@ import {
   parseWorkbook,
   packWorkbook,
   extractWorkbook,
+  Session,
 } from '../dist/index.js';
 import { dispatch } from '../dist/cli.js';
 
@@ -128,6 +129,20 @@ describe('runWorkbookWithTimeout — normal (fast) run', () => {
 });
 
 describe('mtsw run --timeout (CLI wiring)', () => {
+  it('keeps formatted worker outputs in --json and raw values for in-process runs', async () => {
+    const path = fixture(FAST_WORKBOOK + '  - data: "[1, 2]"\n    id: xs\n');
+    const timed = await dispatch(['run', path, '--timeout', '20000', '--json']);
+    const direct = await dispatch(['run', path, '--json']);
+    expect(JSON.parse(timed.stdout)).toMatchObject({
+      ok: true,
+      data: { cells: [{}, { output: '5' }, { output: 'true' }, { output: '[1,2]' }] },
+    });
+    expect(JSON.parse(direct.stdout)).toMatchObject({
+      ok: true,
+      data: { cells: [{}, { output: 5 }, { output: true }, { output: [1, 2] }] },
+    });
+  }, 25_000);
+
   it('persists typed data and tests across the worker boundary in both formats', async () => {
     const source =
       FAST_WORKBOOK + '  - data: "[1, 2]"\n    id: xs\n  - code: "1 KiB to B"\n    id: storage\n';
@@ -136,12 +151,59 @@ describe('mtsw run --timeout (CLI wiring)', () => {
     writeFileSync(mdz, packWorkbook(Buffer.from(source)));
     const run = await dispatch(['run', mdz, '--trust', '--timeout', '20000', '--json', '--write']);
     expect(run.exitCode).toBe(0);
+    expect(JSON.parse(run.stdout).data).toMatchObject({
+      written: mdz,
+      cells: [{}, { output: '5' }, { output: 'true' }, { output: '[1,2]' }, { output: '1024 B' }],
+    });
     const direct = await dispatch(['run', yaml, '--write']);
     expect(direct.exitCode).toBe(0);
     const stored = (text: string) => parseWorkbook(text).workbook!.cells.map((cell) => cell.output);
     const values = stored(extractWorkbook(readFileSync(mdz)).toString());
     expect(values).toEqual(stored(readFileSync(yaml, 'utf-8')));
     expect(values).toEqual(['# Hi', 5, true, [1, 2], '1024 B']);
+  }, 25_000);
+
+  it('preserves non-finite numbers and shared rows, formatting only genuine cycles', async () => {
+    // The anchors are part of the nested data-cell payload. The outer MDZ
+    // document must store each row independently without any YAML aliases.
+    const source = `
+cells:
+  - data: ".inf"
+    id: infinity
+  - data: "[1, .nan, -.inf]"
+    id: numbers
+  - data: "[&row {values: [1, 2]}, *row]"
+    id: rows
+  - data: "&loop [*loop]"
+    id: loop
+`;
+    const yaml = fixture(source);
+    const mdz = yaml + '.mdz';
+    const archive = packWorkbook(Buffer.from(source));
+    writeFileSync(mdz, archive);
+    const run = await dispatch(['run', mdz, '--trust', '--timeout', '20000', '--write']);
+    expect(run.exitCode).toBe(0);
+    expect((await dispatch(['run', yaml, '--write'])).exitCode).toBe(0);
+
+    const sessionPath = yaml + '.session.mdz';
+    writeFileSync(sessionPath, archive);
+    const session = new Session();
+    session.open(sessionPath);
+    await session.run(undefined, { trust: true });
+    session.save(undefined, { includeOutputs: true });
+
+    for (const text of [
+      readFileSync(yaml, 'utf-8'),
+      extractWorkbook(readFileSync(mdz)).toString(),
+      extractWorkbook(readFileSync(sessionPath)).toString(),
+    ]) {
+      expect(parseWorkbook(text).workbook!.cells.map((cell) => cell.output)).toEqual([
+        Infinity,
+        [1, NaN, -Infinity],
+        [{ values: [1, 2] }, { values: [1, 2] }],
+        '["[Circular]"]',
+      ]);
+    }
   }, 25_000);
 
   it('leaves an MDZ file untouched on timeout even when --write is supplied', async () => {

@@ -22,6 +22,11 @@ import { MATHTS_WORKSPACE_PREFIX, workspaceDirs } from './workspaces.mjs';
 /** Fence languages that hold code. */
 const CODE_LANGS = new Set(['ts', 'typescript', 'js', 'javascript', 'mjs', 'tsx']);
 
+/** Whether this document has any sample the async export check would inspect. */
+export function hasAsyncSample(markdown) {
+  return extractFences(markdown).some((fence) => CODE_LANGS.has(fence.lang));
+}
+
 // ---------------------------------------------------------------------------
 // Deriving the async exports from the built packages
 // ---------------------------------------------------------------------------

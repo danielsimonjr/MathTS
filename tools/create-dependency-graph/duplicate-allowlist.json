@@ -2,6 +2,11 @@
   "note": "Entries here are legitimately-independent own-definitions that detectDuplicateSymbols would otherwise flag as TRUE_DUPLICATE. Matched by (name, file) \u2014 `names` supports a trailing '*' wildcard or exact literal '*' for match-all; `filesGlob` supports a trailing '/**' prefix match or an exact repo-relative file path. A duplicate name is only fully explained away (tag ALLOWLISTED) when ALL of its non-alias-delegation, non-dispatch-variant definers match an entry here.",
   "entries": [
     {
+      "names": ["blank"],
+      "filesGlob": ["workbench/model.mts", "functions/src/typed/wolfram-lists/pattern-matching.ts"],
+      "reason": "#3177 Workbench blank() creates an empty workbook. The pattern matcher uses blank() to construct a wildcard with an optional name or predicate."
+    },
+    {
       "names": ["round", "ceil", "floor"],
       "filesGlob": [
         "compat/src/factories/shims.ts",

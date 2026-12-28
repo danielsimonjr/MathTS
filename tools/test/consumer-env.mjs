@@ -11,7 +11,12 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } f
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { repoRoot, workspaceDirs } from './workspaces.mjs';
+import {
+  MATHTS_WORKSPACE_PREFIX,
+  repoRoot,
+  workspaceDirs,
+  workspacePackageDirsByName,
+} from './workspaces.mjs';
 
 /** npm and npx are .cmd files on Windows; a .cmd file runs only through a shell. */
 export const shell = process.platform === 'win32';
@@ -212,6 +217,51 @@ export function installedVersion(name) {
  */
 export function tscDiagnostics(output) {
   return output.split(/\r?\n(?=\S)/).filter((d) => /error TS\d+/.test(d));
+}
+
+/**
+ * Problems with the workspace packages of a consumer `package-lock.json`.
+ *
+ * A consumer that takes a workspace package from the npm registry typechecks the published
+ * code instead of this tree, so the gate fails on that consumer. The gate owns WORKSPACE
+ * packages, and workspace MEMBERSHIP decides which packages the gate owns — not the
+ * `@danielsimonjr/mathts-` name prefix. A registry package that only shares the prefix is not a
+ * workspace package and is not a problem. The retired `@danielsimonjr/mathts-workerpool` is the
+ * live case. The worker pool lives in `@danielsimonjr/mathts-parallel` now, while a
+ * third-party dependency still pulls the old package. Each package gets at most one problem
+ * line. `packedNames` comes first, then the remaining workspace names. A private workspace
+ * package can enter the tree as a dependency.
+ *
+ * @param {string} consumerDir temporary consumer project root (holds `package-lock.json`)
+ * @param {Set<string>} packedNames workspace package names installed as local tarballs
+ * @returns {string[]} one line per problem (empty when the install is sound)
+ */
+export function mathtsTarballProblems(consumerDir, packedNames) {
+  const workspaceNames = new Set(workspacePackageDirsByName().keys());
+  const lock = JSON.parse(readFileSync(join(consumerDir, 'package-lock.json'), 'utf8'));
+  const problems = [];
+  /** @type {Map<string, string>} */
+  const installed = new Map();
+  for (const [pkgPath, meta] of Object.entries(lock.packages ?? {})) {
+    if (pkgPath === '' || meta === undefined) continue;
+    const scoped = /^node_modules\/(@danielsimonjr\/mathts-[^/]+)$/.exec(pkgPath);
+    const name = typeof meta.name === 'string' ? meta.name : scoped?.[1];
+    if (!name?.startsWith(MATHTS_WORKSPACE_PREFIX)) continue;
+    if (!workspaceNames.has(name)) continue; // a retired or third-party name, not ours
+    installed.set(name, meta.resolved ?? '');
+  }
+  for (const name of packedNames) {
+    const resolved = installed.get(name);
+    if (resolved === undefined) problems.push(`${name}: not present in package-lock after install`);
+    else if (!resolved.startsWith('file:'))
+      problems.push(`${name}: expected file: tarball (got ${resolved})`);
+  }
+  for (const [name, resolved] of installed) {
+    if (packedNames.has(name)) continue; // loop above already reported it
+    if (!resolved.startsWith('file:'))
+      problems.push(`${name}: resolved from registry (${resolved})`);
+  }
+  return problems;
 }
 
 /**
