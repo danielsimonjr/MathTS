@@ -31,13 +31,19 @@ for YAML diagnostics and the editable model.
 
 ## Examples
 
-Inspect the workbook created in [`createDocument`](createDocument.md) and
-read the expression behind the first cell.
+Open a freshly created workbook and read the expression behind its first cell.
 
 ```ts
-const file = readDocument('area.mdz');
+const fs = await import('node:fs');
+const { tmpdir } = await import('node:os');
+const { join } = await import('node:path');
+const dir = fs.mkdtempSync(join(tmpdir(), 'mathts-'));
+const path = join(dir, 'area.mdz');
+createDocument(path, 'cells: [{ id: area, code: "6 * 7" }]');
+const file = readDocument(path);
 const result = parseWorkbook(file.content);
 result.workbook?.cells[0]?.content; // => '6 * 7'
+fs.rmSync(dir, { recursive: true });
 ```
 
 ## See Also

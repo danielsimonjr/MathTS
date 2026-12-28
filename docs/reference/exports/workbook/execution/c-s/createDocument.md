@@ -32,12 +32,18 @@ detect another editor's changes, read the file and use `saveDocument` instead.
 
 ## Examples
 
-In a fresh directory, package a calculation and inspect its source.
+Create a calculation in a temporary directory and inspect the preview.
 
 ```ts
-const file = createDocument('area.mdz', 'cells: [{ id: area, code: "6 * 7" }]');
+const fs = await import('node:fs');
+const { tmpdir } = await import('node:os');
+const { join } = await import('node:path');
+const dir = fs.mkdtempSync(join(tmpdir(), 'mathts-'));
+const path = join(dir, 'area.mdz');
+const file = createDocument(path, 'cells: [{ id: area, code: "6 * 7" }]');
 file.format; // => 'mdz'
 file.preview?.includes('6 * 7'); // => true
+fs.rmSync(dir, { recursive: true });
 ```
 
 ## See Also
