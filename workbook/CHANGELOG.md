@@ -1,5 +1,19 @@
 # @danielsimonjr/mathts-workbook
 
+## 0.8.0
+
+### Minor Changes
+
+- 700c8f0: Open, inspect, edit and save MDZ workbooks through the Node API, CLI and JSON-RPC sessions. Choose MDZ explicitly for new files. MDZ reads and previews stay offline and execution requires consent. Existing YAML workbooks keep their format. The CLI envelope adds format and file identity information in version 1.1. Save As and imports require new destinations, and stale in-place writes fail safely.
+- 3dac977: Add static MDZ distribution with `mtsw pack`, `mtsw export --format mdz`, `mtsw extract`, and the byte-oriented `packWorkbook` and `extractWorkbook` APIs. Transfer preserves the original YAML including comments and cached data. No cells run during transfer.
+
+### Patch Changes
+
+- 7743e03: Keep formatted JSON output for timed CLI runs while preserving typed results on disk. Protect source annotations during edits, preserve unchanged YAML and existing file permissions, and handle Windows filename casing and interrupted saves.
+- Updated dependencies [382ed92]
+  - @danielsimonjr/mathts-core@0.33.3
+  - @danielsimonjr/mathts-functions@0.94.2
+
 ## 0.7.1
 
 ### Patch Changes

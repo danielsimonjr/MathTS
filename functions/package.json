@@ -1,6 +1,6 @@
 {
   "name": "@danielsimonjr/mathts-functions",
-  "version": "0.94.1",
+  "version": "0.94.2",
   "description": "Mathematical functions for MathTS - arithmetic, algebra, trigonometry, statistics, and more",
   "author": "Daniel Simon Jr.",
   "license": "MIT",
@@ -69,7 +69,7 @@
   },
   "dependencies": {
     "@danielsimonjr/mathts-arithmetic": "^0.4.1",
-    "@danielsimonjr/mathts-core": "^0.33.2",
+    "@danielsimonjr/mathts-core": "^0.33.3",
     "@danielsimonjr/mathts-expression": "^0.16.1",
     "@danielsimonjr/mathts-geometry": "^0.3.1",
     "@danielsimonjr/mathts-gpu": "^0.5.2",
