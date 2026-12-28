@@ -306,7 +306,8 @@ export function verifyDistribution(archive: Uint8Array) {
   if (archive.byteLength > MAX_ARCHIVE_BYTES) throw new Error('Archive exceeds 32 MiB');
   const { manifest, source, preview } = readWorkbookZip(Buffer.from(archive));
   const info = verifyManifest(manifest, source, preview);
-  if (!preview.equals(sourcePreview(readSource(source))))
+  const workbook = readSource(source);
+  if (!preview.equals(sourcePreview(workbook)))
     throw new Error('MDZ preview disagrees with the workbook source');
-  return { source, info, preview };
+  return { source, info, preview, workbook };
 }

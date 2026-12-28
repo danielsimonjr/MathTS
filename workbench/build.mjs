@@ -65,16 +65,6 @@ await Promise.all([
     format: 'esm',
     sourcemap: true,
     minify,
-    plugins: [
-      {
-        name: 'fourjs-loader-browser',
-        setup(b) {
-          b.onResolve({ filter: /^\.\/fourjs-loader\.mjs$/ }, () => ({
-            path: resolve(root, 'fourjs-loader.browser.mts'),
-          }));
-        },
-      },
-    ],
   }),
   ...['index.html', 'workbench.css', 'library.css'].map((file) =>
     copyFile(resolve(root, file), resolve(outdir, file))

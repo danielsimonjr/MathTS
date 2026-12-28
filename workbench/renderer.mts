@@ -1,4 +1,5 @@
 import { EventEmitter } from '@danielsimonjr/fourjs/core';
+import './fourjs-loader.browser.mjs';
 import type { WorkbookBackendPreference } from '@danielsimonjr/mathts-workbook';
 import {
   BookOpen,

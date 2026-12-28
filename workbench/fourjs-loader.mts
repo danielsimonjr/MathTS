@@ -1,13 +1,12 @@
 /**
- * Lazy module loader for `@danielsimonjr/fourjs/*` subpaths in Node.js.
+ * Lazy module loader for `@danielsimonjr/fourjs/*` subpaths.
  *
- * Defers loading FourJS geometry, scene, materials, and rendering backends
- * (~700 ms–1.25 s cold load) until a 3D scene, SVG projection, or 3D export is
- * actually invoked. Non-3D Workbench startup (`DesktopHost`, `index.js`, `main.mjs`)
- * pays zero FourJS import cost.
+ * In Node.js, defers loading FourJS geometry, scene, materials, and rendering
+ * backends (~700 ms–1.25 s cold load) until a 3D scene, SVG projection, or 3D
+ * export is actually invoked, keeping non-3D Workbench startup lightweight.
+ * In Chromium (`renderer.mts`), `fourjs-loader.browser.mts` registers the
+ * bundled browser modules via {@link registerFourJsModules}.
  */
-import { createRequire } from 'node:module';
-import { fileURLToPath } from 'node:url';
 import type * as FourGeometry from '@danielsimonjr/fourjs/geometry';
 import type * as FourMaterials from '@danielsimonjr/fourjs/materials';
 import type * as FourMath from '@danielsimonjr/fourjs/math';
@@ -18,14 +17,43 @@ import type * as FourRenderWebgl from '@danielsimonjr/fourjs/render-webgl';
 import type * as FourRenderWebgpu from '@danielsimonjr/fourjs/render-webgpu';
 import type * as FourScene from '@danielsimonjr/fourjs/scene';
 
-const nodeRequire = createRequire(import.meta.url);
+interface NodeModuleBuiltin {
+  createRequire(filename: string | URL): (id: string) => unknown;
+}
+
+interface NodeUrlBuiltin {
+  fileURLToPath(url: string | URL): string;
+}
+
 const cache = new Map<string, unknown>();
+let cachedRequire: ((id: string) => unknown) | undefined;
+let cachedFileURLToPath: ((url: string | URL) => string) | undefined;
+
+/** Register pre-bundled browser FourJS modules so synchronous getters work in Chromium. */
+export function registerFourJsModules(modules: Readonly<Record<string, unknown>>): void {
+  for (const [specifier, mod] of Object.entries(modules)) {
+    cache.set(specifier, mod);
+  }
+}
 
 function loadSync<T>(specifier: string): T {
   const hit = cache.get(specifier);
   if (hit !== undefined) return hit as T;
-  const resolved = fileURLToPath(import.meta.resolve(specifier));
-  const mod = nodeRequire(resolved) as T;
+  if (!cachedRequire || !cachedFileURLToPath) {
+    const getBuiltin: unknown =
+      typeof process !== 'undefined' ? Reflect.get(process, 'getBuiltinModule') : undefined;
+    if (typeof getBuiltin !== 'function') {
+      throw new Error(`FourJS module "${specifier}" is not registered in this runtime.`);
+    }
+    const modBuiltin = (getBuiltin as (name: string) => unknown)(
+      'node:module'
+    ) as NodeModuleBuiltin;
+    const urlBuiltin = (getBuiltin as (name: string) => unknown)('node:url') as NodeUrlBuiltin;
+    cachedRequire = modBuiltin.createRequire(import.meta.url);
+    cachedFileURLToPath = urlBuiltin.fileURLToPath;
+  }
+  const resolved = cachedFileURLToPath(import.meta.resolve(specifier));
+  const mod = cachedRequire(resolved) as T;
   cache.set(specifier, mod);
   return mod;
 }
@@ -62,20 +90,36 @@ export function fourRenderSvg(): typeof FourRenderSvg {
 
 /** Lazily load `@danielsimonjr/fourjs/render-canvas` asynchronously. */
 export async function fourRenderCanvasAsync(): Promise<typeof FourRenderCanvas> {
-  return import('@danielsimonjr/fourjs/render-canvas');
+  const hit = cache.get('@danielsimonjr/fourjs/render-canvas');
+  if (hit !== undefined) return hit as typeof FourRenderCanvas;
+  const mod = await import('@danielsimonjr/fourjs/render-canvas');
+  cache.set('@danielsimonjr/fourjs/render-canvas', mod);
+  return mod;
 }
 
 /** Lazily load `@danielsimonjr/fourjs/render-webgl` asynchronously. */
 export async function fourRenderWebglAsync(): Promise<typeof FourRenderWebgl> {
-  return import('@danielsimonjr/fourjs/render-webgl');
+  const hit = cache.get('@danielsimonjr/fourjs/render-webgl');
+  if (hit !== undefined) return hit as typeof FourRenderWebgl;
+  const mod = await import('@danielsimonjr/fourjs/render-webgl');
+  cache.set('@danielsimonjr/fourjs/render-webgl', mod);
+  return mod;
 }
 
 /** Lazily load `@danielsimonjr/fourjs/render-webgpu` asynchronously. */
 export async function fourRenderWebgpuAsync(): Promise<typeof FourRenderWebgpu> {
-  return import('@danielsimonjr/fourjs/render-webgpu');
+  const hit = cache.get('@danielsimonjr/fourjs/render-webgpu');
+  if (hit !== undefined) return hit as typeof FourRenderWebgpu;
+  const mod = await import('@danielsimonjr/fourjs/render-webgpu');
+  cache.set('@danielsimonjr/fourjs/render-webgpu', mod);
+  return mod;
 }
 
 /** Lazily load `@danielsimonjr/fourjs/render-svg` asynchronously. */
 export async function fourRenderSvgAsync(): Promise<typeof FourRenderSvg> {
-  return import('@danielsimonjr/fourjs/render-svg');
+  const hit = cache.get('@danielsimonjr/fourjs/render-svg');
+  if (hit !== undefined) return hit as typeof FourRenderSvg;
+  const mod = await import('@danielsimonjr/fourjs/render-svg');
+  cache.set('@danielsimonjr/fourjs/render-svg', mod);
+  return mod;
 }

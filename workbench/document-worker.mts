@@ -4,14 +4,18 @@ import {
   saveDocument,
   serializeWorkbook,
   type DocumentFile,
+  type ParseResult,
 } from '@danielsimonjr/mathts-workbook';
 import {
   validated,
+  validatedParsedResult,
   validatedWorkbook,
   type DocumentReply,
   type DocumentRequest,
   type Snapshot,
 } from './documents.mjs';
+
+const PARSED_RESULT_SYMBOL = Symbol.for('mathts.workbook.parsedResult');
 
 interface OriginalMeta {
   canonicalYaml: string;
@@ -51,6 +55,18 @@ function restore(file: Snapshot): DocumentFile {
 function processDocument(request: DocumentRequest) {
   if (request.kind === 'open') {
     const file = readDocument(request.path);
+    const preParsed: unknown = Reflect.get(file, PARSED_RESULT_SYMBOL);
+    if (preParsed && typeof preParsed === 'object' && 'success' in preParsed) {
+      Reflect.deleteProperty(file, PARSED_RESULT_SYMBOL);
+      return {
+        file,
+        workbook: validatedParsedResult(
+          preParsed as ParseResult,
+          file.source.byteLength,
+          file.format === 'mdz'
+        ),
+      };
+    }
     return { file, workbook: validated(file.content) };
   }
   const original = request.original && restore(request.original);

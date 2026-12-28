@@ -5,6 +5,7 @@ import {
   parseWorkbook,
   validateWorkbookObject,
   type DocumentFile,
+  type ParseResult,
   type Workbook,
 } from '@danielsimonjr/mathts-workbook';
 
@@ -22,14 +23,28 @@ function assertVersionAndAcyclic(workbook: Workbook): Workbook {
   return workbook;
 }
 
+/** Validate an already-parsed {@link ParseResult} (avoids double YAML parsing on open). */
+export function validatedParsedResult(
+  parsed: ParseResult,
+  byteLength: number,
+  alreadyAcyclic = false
+): Workbook {
+  if (byteLength > sizeLimit) throw new Error('Workbook exceeds 4 MiB.');
+  const { workbook, errors, warnings } = parsed;
+  if (!workbook) throw new Error(errors?.join('\n') || 'Invalid workbook.');
+  if (warnings?.length) throw new Error(warnings.join('\n'));
+  if (alreadyAcyclic) {
+    if (!SUPPORTED_VERSIONS.has(workbook.version)) {
+      throw new Error('Unsupported workbook version. Workbench reads versions 1.0 and 2.0.');
+    }
+    return workbook;
+  }
+  return assertVersionAndAcyclic(workbook);
+}
+
 // Both disk input and renderer snapshots go through the same hardened parser.
 export function validated(source: string): Workbook {
-  if (Buffer.byteLength(source) > sizeLimit) throw new Error('Workbook exceeds 4 MiB.');
-  const { workbook, errors, warnings } = parseWorkbook(source);
-  if (!workbook) throw new Error(errors?.join('\n') || 'Invalid workbook.');
-  // The parser also accepts arbitrary mappings without a cells key. Allow an explicit empty list.
-  if (warnings?.length) throw new Error(warnings.join('\n'));
-  return assertVersionAndAcyclic(workbook);
+  return validatedParsedResult(parseWorkbook(source), Buffer.byteLength(source));
 }
 
 /**

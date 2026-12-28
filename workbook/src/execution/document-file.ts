@@ -14,12 +14,13 @@ import {
 import { MAX_ARCHIVE_BYTES, MAX_SOURCE_BYTES } from '../document/mdz-zip.js';
 import { parseWorkbook, serializeWorkbook, validateWorkbookObject } from '../document/parser.js';
 import { updateSource } from '../document/update-source.js';
-import type { Workbook } from '../types.js';
+import type { ParseResult, Workbook } from '../types.js';
 import { createExclusive, readBounded } from './file-bytes.js';
 import { hasZipHeader, isMdzPath, writeBytesAtomic } from './fs-atomic.js';
 
 const SUPPORTED_VERSIONS = new Set(['1.0', '1', '2.0', '2']);
 const MAX_CANONICAL_CACHE = 16;
+const PARSED_RESULT_SYMBOL = Symbol.for('mathts.workbook.parsedResult');
 const canonicalYamlCache = new Map<string, string>();
 
 function getCachedCanonical(sourceSha256: string): string | undefined {
@@ -79,14 +80,18 @@ function snapshot(path: string, bytes: Buffer, prevalidated = false): DocumentFi
   const mdz = format === 'mdz' ? verifyDistribution(bytes) : undefined;
   const source = mdz?.source ?? bytes;
   const content = new TextDecoder('utf-8', { fatal: true }).decode(source);
+  let parsedResult: ParseResult | undefined;
   if (!mdz) {
     if (content.includes('\0')) throw new Error('Unexpected binary data in a text workbook');
     if (!prevalidated) {
-      assertSupportedVersion(parseWorkbook(content).workbook?.version);
+      parsedResult = parseWorkbook(content);
+      assertSupportedVersion(parsedResult.workbook?.version);
     }
+  } else {
+    parsedResult = { success: true, workbook: mdz.workbook };
   }
   const sha256 = hash(bytes);
-  return {
+  const doc: DocumentFile = {
     path: resolve(path),
     format,
     bytes,
@@ -96,6 +101,14 @@ function snapshot(path: string, bytes: Buffer, prevalidated = false): DocumentFi
     sourceSha256: mdz ? hash(source) : sha256,
     ...(mdz ? { documentId: mdz.info.id, preview: mdz.preview.toString('utf8') } : {}),
   };
+  if (parsedResult !== undefined) {
+    Object.defineProperty(doc, PARSED_RESULT_SYMBOL, {
+      value: parsedResult,
+      enumerable: false,
+      configurable: true,
+    });
+  }
+  return doc;
 }
 
 /**
