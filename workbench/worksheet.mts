@@ -1,6 +1,6 @@
 import type { Cell } from '@danielsimonjr/mathts-workbook';
 import { Ellipsis } from 'lucide';
-import { action, dialog, el, explain, field, get, modal } from './controls.mjs';
+import { action, dialog, el, explain, field, getControl, modal } from './controls.mjs';
 import type { Sheet } from './model.mjs';
 
 const types = ['code', 'test', 'data', 'equation', 'markdown', 'visualization'] as const;
@@ -135,7 +135,7 @@ function configure(sheet: Sheet, cell: Cell, refresh: () => void) {
 }
 
 /** Own only the active tab's DOM. Preserve the live textarea and its selection while typing. */
-export class Worksheet {
+export class WorksheetView {
   private entries = new Map<
     string,
     { row: HTMLElement; input: HTMLTextAreaElement; result: HTMLButtonElement }
@@ -178,7 +178,7 @@ export class Worksheet {
   }
 
   results() {
-    const digits = Number(get<HTMLSelectElement>('precision').value);
+    const digits = Number(getControl<HTMLSelectElement>('precision').value);
     for (const { id, content, type } of this.sheet.workbook.cells) {
       const button = this.entries.get(id)!.result;
       const r = this.sheet.results.get(id);
@@ -218,7 +218,7 @@ export class Worksheet {
   }
 
   draw(focus = false) {
-    const rows = get('rows');
+    const rows = getControl('rows');
     rows.replaceChildren();
     this.entries.clear();
     if (!this.sheet.workbook.cells.length)

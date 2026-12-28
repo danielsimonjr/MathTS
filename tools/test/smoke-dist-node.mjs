@@ -95,6 +95,10 @@ const CHECKS = {
     const result = m.parseWorkbook(['cells:', '  - id: c1', '    code: "1 + 1"', ''].join('\n'));
     assert(result.success && result.workbook.cells[0].content === '1 + 1', 'parseWorkbook');
   },
+  workbench: (m) => {
+    const sheet = new m.Sheet(m.starter(), 'Smoke');
+    assert(sheet.workbook.cells.length > 0 && m.validPair('KiB', 'B'), 'workbench smoke');
+  },
   assembly: (m) => assert(m.add_f64(2, 3) === 5, 'wasm add_f64(2, 3) === 5'),
   compat: (m) => assert(m.add(2, 3) === 5, 'add(2, 3) === 5'),
   gpu: (m) => assert(m.hasWebGPU() === false, 'hasWebGPU() is false on Node'),

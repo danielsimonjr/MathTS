@@ -373,8 +373,8 @@ Node is also used to reproduce the CI Node test matrix
 (`node tools/test/run-vitest-node.mjs`, `node tools/test/smoke-dist-node.mjs`).
 
 To edit and run local `.mtsw` or `.mdz` files in an Electron window, see
-[MathTS Workbench](tools/workbench/README.md). Its separate npm install includes
-the FourJS scientific controls and SciEngJS equation preview.
+[MathTS Workbench](workbench/README.md). The `@danielsimonjr/mathts-workbench`
+workspace package includes the FourJS scientific controls and SciEngJS equation preview.
 
 ```bash
 # Install Bun once: https://bun.sh  (engines.bun >=1.4.2; packageManager pins bun@1.4.2)

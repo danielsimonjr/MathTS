@@ -86227,5 +86227,72 @@
         "kind": "function"
       }
     }
+  },
+  "@danielsimonjr/mathts-workbench": {
+    ".": {
+      "DesktopHost": {
+        "kind": "function"
+      },
+      "Dialogs": {
+        "kind": "type"
+      },
+      "Entry": {
+        "kind": "type"
+      },
+      "Insertion": {
+        "kind": "type"
+      },
+      "OpenFile": {
+        "kind": "type"
+      },
+      "Result": {
+        "kind": "type"
+      },
+      "Run": {
+        "kind": "type"
+      },
+      "SaveFile": {
+        "kind": "type"
+      },
+      "Sheet": {
+        "kind": "function"
+      },
+      "UnitGroup": {
+        "kind": "type"
+      },
+      "Workbench": {
+        "kind": "type"
+      },
+      "blank": {
+        "kind": "function"
+      },
+      "catalog": {
+        "kind": "object"
+      },
+      "conversionValue": {
+        "kind": "function"
+      },
+      "insertion": {
+        "kind": "function"
+      },
+      "keypadRows": {
+        "kind": "object"
+      },
+      "preview": {
+        "kind": "function"
+      },
+      "starter": {
+        "kind": "function"
+      },
+      "suggestedName": {
+        "kind": "function"
+      },
+      "unitGroups": {
+        "kind": "object"
+      },
+      "validPair": {
+        "kind": "function"
+      }
+    }
   }
 }

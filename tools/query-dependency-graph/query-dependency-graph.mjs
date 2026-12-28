@@ -29,13 +29,13 @@ import { dirname, join, resolve } from 'node:path';
 // Node runtimes by design — their `.` entry may use node: builtins (e.g. the
 // workbook CLI/serve runtime uses node:fs). Every OTHER package's `.` entry must
 // stay browser-safe; new packages are enforced by default.
-export const NODE_RUNTIME_PACKAGES = new Set(['workbook']);
+export const NODE_RUNTIME_PACKAGES = new Set(['workbook', 'workbench']);
 
 /** Browser-safe packages = every `.` (main) entry package minus the Node runtimes. */
 export function browserSafePackages(graph) {
   return graph.entryPoints
     .filter((e) => e.type === 'main')
-    .map((e) => e.file.replace(/\/src\/index\.ts$/, ''))
+    .map((e) => e.file.replace(/\/(?:src\/index\.ts|index\.mts)$/, ''))
     .filter((pkg) => !NODE_RUNTIME_PACKAGES.has(pkg));
 }
 
@@ -50,7 +50,9 @@ export function resolveSpec(importer, spec, allFiles) {
   if (p.endsWith('.js')) {
     const b = p.slice(0, -3);
     candidates.push(`${b}.ts`, `${b}.tsx`, `${b}/index.ts`);
-  } else if (p.endsWith('.ts')) {
+  } else if (p.endsWith('.mjs')) {
+    candidates.push(p.slice(0, -4) + '.mts');
+  } else if (p.endsWith('.ts') || p.endsWith('.mts')) {
     candidates.push(p);
   } else {
     candidates.push(`${p}.ts`, `${p}.tsx`, `${p}/index.ts`);
@@ -88,11 +90,14 @@ export function invert(forward) {
   return out;
 }
 
-/** Compute node:-taint: a file is tainted if it (or anything it transitively
- *  imports) uses a node: builtin. Returns { taint: Map, direct: Map }. */
+/** A file is tainted if it or its dependencies use a Node builtin or Electron.
+ *  Electron is an external package in the graph, including for preload scripts. */
 export function computeTaint(forward, fileEntries) {
   const direct = new Map();
-  for (const [f, e] of fileEntries) direct.set(f, (e.nodeDependencies || []).length > 0);
+  for (const [f, e] of fileEntries) {
+    const electron = e.externalDependencies?.some((dep) => /^electron(?:\/|$)/.test(dep.package));
+    direct.set(f, (e.nodeDependencies || []).length > 0 || !!electron);
+  }
   const taint = new Map();
   const visiting = new Set();
   function dfs(f) {
@@ -131,9 +136,10 @@ export function reachableFrom(entry, forward) {
   return seen;
 }
 
-/** Files reachable from `<pkg>/src/index.ts` that directly use a node: builtin. */
+/** Files reachable from a package main entry that use a Node builtin or Electron. */
 export function findLeaks(pkg, forward, direct) {
-  const entry = `${pkg}/src/index.ts`;
+  const src = `${pkg}/src/index.ts`;
+  const entry = forward.has(src) ? src : `${pkg}/index.mts`;
   if (!forward.has(entry)) return [];
   const reachable = reachableFrom(entry, forward);
   return [...reachable].filter((f) => direct.get(f)).sort();
@@ -183,7 +189,10 @@ function main() {
   if (!cmd || cmd === '--emit') {
     const reverse = invert(forward);
     const { direct } = computeTaint(forward, fileEntries);
-    const tainted = [...direct.entries()].filter(([, v]) => v).map(([f]) => f).sort();
+    const tainted = [...direct.entries()]
+      .filter(([, v]) => v)
+      .map(([f]) => f)
+      .sort();
     const bsp = browserSafePackages(graph);
     const leaks = {};
     for (const pkg of bsp) leaks[pkg] = findLeaks(pkg, forward, direct);
@@ -194,13 +203,20 @@ function main() {
     writeFileSync(
       join(root, 'docs/Architecture/node-safety.json'),
       JSON.stringify(
-        { generated: graph.metadata.lastUpdated, browserSafePackages: bsp, nodeTaintedFiles: tainted, leaks },
+        {
+          generated: graph.metadata.lastUpdated,
+          browserSafePackages: bsp,
+          nodeTaintedFiles: tainted,
+          leaks,
+        },
         null,
         2
       )
     );
     const nLeaks = Object.values(leaks).reduce((a, l) => a + l.length, 0);
-    console.log(`query-dependency-graph: wrote dependency-reverse.json (${Object.keys(reverse).length} files) + node-safety.json (${tainted.length} node-tainted, ${nLeaks} leak(s)).`);
+    console.log(
+      `query-dependency-graph: wrote dependency-reverse.json (${Object.keys(reverse).length} files) + node-safety.json (${tainted.length} node-tainted, ${nLeaks} leak(s)).`
+    );
     return;
   }
 
@@ -212,14 +228,22 @@ function main() {
   }
   if (cmd === 'symbol-users') {
     const users = symbolUsers(args[0], fileEntries);
-    console.log(users.length ? users.map((u) => `${u.file}  [${u.from}]`).join('\n') : `(no importers of symbol ${args[0]})`);
+    console.log(
+      users.length
+        ? users.map((u) => `${u.file}  [${u.from}]`).join('\n')
+        : `(no importers of symbol ${args[0]})`
+    );
     return;
   }
   if (cmd === 'is-public') {
     const [pkg, sym] = args;
     const list = surfaces[pkg];
     if (!list) return console.log(`(unknown package '${pkg}')`);
-    console.log(list.includes(sym) ? `PUBLIC — ${sym} is exported from ${pkg}` : `INTERNAL — ${sym} is not in ${pkg}'s public export surface`);
+    console.log(
+      list.includes(sym)
+        ? `PUBLIC — ${sym} is exported from ${pkg}`
+        : `INTERNAL — ${sym} is not in ${pkg}'s public export surface`
+    );
     return;
   }
   if (cmd === 'node-safety') {
@@ -227,7 +251,9 @@ function main() {
     const pkgs = args[0] ? [args[0]] : browserSafePackages(graph);
     for (const pkg of pkgs) {
       const leaks = findLeaks(pkg, forward, direct);
-      console.log(`${pkg}: ${leaks.length ? `⚠ ${leaks.length} node: file(s) reachable from .:\n  ${leaks.join('\n  ')}` : '✓ clean (. entry reaches no node: code)'}`);
+      console.log(
+        `${pkg}: ${leaks.length ? `⚠ ${leaks.length} node: file(s) reachable from .:\n  ${leaks.join('\n  ')}` : '✓ clean (. entry reaches no node: code)'}`
+      );
     }
     return;
   }
@@ -246,7 +272,10 @@ function main() {
         console.log(`✖ ${pkg}: browser-safe . entry reaches node: code: ${leaks.join(', ')}`);
       }
     }
-    if (!bad) console.log(`✓ all ${browserSafePackages(graph).length} browser-safe packages: . entries are node-free`);
+    if (!bad)
+      console.log(
+        `✓ all ${browserSafePackages(graph).length} browser-safe packages: . entries are node-free`
+      );
     process.exit(bad ? 1 : 0);
   }
 

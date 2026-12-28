@@ -68,12 +68,14 @@ with esbuild (`npm run build:bundle`), then packs that file with pkg; see
 
 **Features:**
 
-- Scans all TypeScript files in `src/`
+- Scans `.ts` files under `src/` and `.mts` modules at workspace roots. Relative
+  `.mjs` imports resolve to their `.mts` sources. Colocated tests and specs count
+  as test consumers.
 - Parses imports and exports — including bare side-effect `import '…'`, inline
   `import('…')` type expressions, and npm-scoped workspace imports
-- Seeds reachability from every build root it can discover: `src/index.ts`, `exports`
-  subpaths, `bin` targets, extra `tsdown src/*.ts` entries, and secondary `tsc -p <cfg>`
-  includes parsed from the package scripts
+- Starts the graph at `src/index.ts` or `index.mts`, exported subpaths, CLI binaries,
+  tsdown entries and secondary TypeScript builds. For flat ESM packages, the generator
+  reads literal esbuild entry points from `build.mjs` without running the script.
 - Categorizes files into logical modules
 - Detects circular dependencies
 - Reports dormant files (orphaned vs test-only) and unused exports

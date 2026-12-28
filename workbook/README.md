@@ -174,7 +174,7 @@ if this happens. Changes to cells invalidate stale dependent outputs.
 ## Native MDZ preview
 
 Use an explicit `.mdz` suffix or `--format mdz`. A bare `mtsw new study` still creates
-`study.mtsw`. Editing an existing file keeps its format. The [desktop workbench](https://github.com/danielsimonjr/MathTS/tree/main/tools/workbench)
+`study.mtsw`. Editing an existing file keeps its format. The [desktop workbench](https://github.com/danielsimonjr/MathTS/tree/main/workbench)
 also has **Save as MDZ** and **Save as YAML** commands.
 
 ```sh

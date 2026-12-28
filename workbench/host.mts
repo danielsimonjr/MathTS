@@ -6,8 +6,7 @@ import { basename, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { Worker } from 'node:worker_threads';
-// Use this checkout's engine, not the older copy resolved transitively by FourJS.
-import { Unit } from '../../core/dist/index.js';
+import { Unit } from '@danielsimonjr/mathts-core';
 import {
   serializeWorkbook,
   type DocumentFile,
@@ -19,7 +18,8 @@ import type { OpenFile, Run, SaveFile, Workbench } from './contract.mjs';
 import type { WorkerReply } from './worker.mjs';
 import { preview } from './preview.mjs';
 
-interface Dialogs {
+/** Native file dialog callbacks supplied by the Electron window or test harness. */
+export interface Dialogs {
   open(): Promise<string | undefined>;
   save(name: string, extension: DocumentFile['format'] | 'html'): Promise<string | undefined>;
   confirmNormalize?(name: string): Promise<boolean>;
