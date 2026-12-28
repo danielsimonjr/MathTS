@@ -1,3 +1,4 @@
+import type { TypedFunction } from '@danielsimonjr/mathts-typed-function';
 import {
   isBigNumber,
   isComplex,
@@ -9,7 +10,6 @@ import {
 import { isFactory, stripOptionalNotation, FactoryFunction, FactoryMeta } from './factory.js';
 import { hasOwnProperty, lazy } from '../../collections/object.js';
 import { ArgumentsError } from '../../error/index.js';
-import type { TypedFunction } from './typed.js';
 
 /**
  * A module namespace or plain object of functions and factories passed to `import`.
@@ -85,12 +85,13 @@ function hasInheritedOrOwn(target: object, name: string): boolean {
  * The created function adds functions, values and factories to `math`.
  * Factory context is opt-in so existing instantiation callbacks keep their call shape.
  */
-export const publicImportFactory = importFactory<TypedFunction>;
+export const publicImportFactory = importFactory<ImportDispatcher>;
 
-/** The lazy loader forwards calls before a complete typed registry exists. */
+/** Both the registry and the lazy loader can create and merge signed functions. */
 interface ImportDispatcher {
-  (...args: unknown[]): unknown;
-  isTypedFunction(value: unknown): boolean;
+  (name: string, signatures: TypedFunction['signatures']): unknown;
+  (existing: TypedFunction, incoming: TypedFunction): unknown;
+  isTypedFunction: (value: unknown) => boolean;
 }
 
 /** Build an importer for the lazy loader or the complete public registry. */

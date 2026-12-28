@@ -803,15 +803,14 @@ sample(
 );
 sample(
   'importFactory',
-  'Register a numeric constant in a new JavaScript namespace. The current TypeScript declaration expects a dispatcher with an additional signatures property.',
+  'Register a constant in a local math namespace and read it by name.',
   `import { typed } from '@danielsimonjr/mathts-core';
-const math = {
+const math: Parameters<typeof importFactory>[2] & { dozen?: number } = {
   expression: { transform: {}, mathWithTransform: {} },
   emit() {}
 };
 const register = importFactory(typed, factory => factory.fn, math, {});
 register({ dozen: 12 });
-console.log(Reflect.get(math, 'dozen'));`,
+console.log(math.dozen);`,
   '12'
 );
-classExamples['functions/importFactory'].language = 'js';
