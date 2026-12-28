@@ -250,6 +250,17 @@ function run(label, args, cwd = repoRoot) {
   }
 }
 
+/** Match the full CI commands for standalone V8 probes selected by the fallback. */
+export function toolTestArgs(file) {
+  if (file === 'tools/test/compat-fast-instance.test.mjs') {
+    return ['--allow-natives-syntax', file];
+  }
+  if (file === 'tools/test/kernels-alloc.test.mjs') {
+    return ['--expose-gc', '--allow-natives-syntax', '--max-semi-space-size=1', file];
+  }
+  return ['--test', file];
+}
+
 /** Run a shell command (of the manifest, or a derived lint pass) and exit on failure. */
 function runCommand(label, cmd, cwd = repoRoot) {
   console.log(`\n::group::${label}`);
@@ -325,7 +336,8 @@ async function main() {
       ? toolsTestFallback(readdirSync(join(repoRoot, 'tools/test')))
       : selectToolTests(changed);
   for (const rel of selected) {
-    run(`node --test ${rel}`, ['--test', rel], repoRoot);
+    const args = toolTestArgs(rel);
+    run(`node ${args.join(' ')}`, args, repoRoot);
   }
   for (const command of changed === null ? [] : selectToolCommands(changed)) {
     runCommand(command, command);
