@@ -244,7 +244,6 @@ test('the standalone CLIs and benchmark harnesses keep their own source tests', 
     ['chunking-for-files/chunking-for-files.ts', 'chunking-for-files'],
     ['compress-for-context/package.json', 'compress-for-context'],
     ['benchmark/ab/gate.mjs', 'ab-harness'],
-    ['benchmark/scalar-search/bench.ts', 'scalar-search-harness'],
     ['benchmark/wasm/gen-benchmark-results.mjs', 'gen-benchmark-results'],
     ['test/check-coverage-floors.mjs', 'check-coverage-floors'],
   ]) {
@@ -253,6 +252,19 @@ test('the standalone CLIs and benchmark harnesses keep their own source tests', 
     assert.equal(plan.buildRequired, false);
   }
   assert.equal(docsPlan(['tools/benchmark/ab/unknown.json']).buildRequired, true);
+});
+
+test('the scalar-search harness resolves the bundled worker from built functions', () => {
+  const suite = 'tools/test/scalar-search-harness.test.mjs';
+  for (const file of [
+    suite,
+    'tools/benchmark/scalar-search/bench.ts',
+    'tools/benchmark/scalar-search/lib.mjs',
+  ]) {
+    const plan = docsPlan([file]);
+    assert.deepEqual(plan.nodeTest, [suite]);
+    assert.equal(plan.buildRequired, true);
+  }
 });
 
 test('Workbench skips unrelated tool tests only when its desktop workflow covers them', () => {

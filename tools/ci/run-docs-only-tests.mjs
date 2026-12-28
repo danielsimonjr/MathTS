@@ -313,7 +313,6 @@ const sourceTests = new Set([
   'tools/test/docs-only-ci-guard.test.mjs',
   'tools/test/gen-benchmark-results.test.mjs',
   'tools/test/run-docs-only-runner.test.mjs',
-  'tools/test/scalar-search-harness.test.mjs',
   'tools/test/select-docs-gates.test.mjs',
   'tools/test/workflow-policy.test.mjs',
 ]);
