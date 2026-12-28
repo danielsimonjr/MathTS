@@ -2766,7 +2766,7 @@ Headless notebook CLI/runtime in the `workbook` package + MathML serialization i
 
 - [x] **Published `@danielsimonjr/mathts-expression@0.3.0`** (2026-06-29, release commit `221f7f4`, tag `@danielsimonjr/mathts-expression@0.3.0` + GitHub release) — `Node.toMathML()` + `mathMLDocument`/`mathMLError`/`escapeMathML`/`toMathMLSymbol`. Bumped 0.2.4 → 0.3.0; CHANGELOG + README generator docs; the 2 mixed changesets detangled to workbook-only so only `expression` versioned. Verified live on npm (`dist-tags.latest = 0.3.0`).
 - [x] **Workbook package is release-ready** — hold lifted 2026-07-17; `@danielsimonjr/mathts-workbook` is published.
-- [x] **Electron GUI** — out of this repo: the CLI/serve/JSON-RPC contract is the GUI backend (`mtsw serve`). A separate Electron shell is a consumer, not a library gap.
+- [x] **Electron GUI** — [MathTS Workbench](tools/workbench/README.md) opens, edits, runs and exports local workbooks. It consumes the headless library and CLI from a private desktop tool ([#3172](https://github.com/danielsimonjr/MathTS/issues/3172)).
 - Deferred capabilities (now closed or reclassified):
   - [x] **PDF export** — shipped 2026-07-09.
   - [x] **Markdown** math — shipped 2026-07-09.

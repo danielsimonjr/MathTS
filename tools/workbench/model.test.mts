@@ -1,0 +1,203 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { parseWorkbook, serializeWorkbook } from '@danielsimonjr/mathts-workbook';
+import { DesktopHost } from './host.mjs';
+import { Sheet, blank, starter } from './model.mjs';
+
+test('the starter, selected run, and failing assertion round-trip through the real engine', async (t) => {
+  const host = new DesktopHost({ open: async () => undefined, save: async () => undefined });
+  t.after(() => host.dispose());
+  const sheet = new Sheet(starter(), 'Sample');
+  const run = async (id: string, only?: string) => {
+    const reply = await host.run(sheet.start(id, only));
+    assert.ok(sheet.finish(id, reply));
+    return reply;
+  };
+
+  assert.equal((await run('initial')).ok, true);
+  assert.deepEqual(sheet.snapshot(), starter());
+  assert.equal(sheet.dirty, false);
+  assert.equal(sheet.results.get('check')?.status, 'pass');
+  assert.equal(sheet.results.get('storage')?.output, '1024 B');
+
+  sheet.edit('n', '11');
+  assert.deepEqual(sheet.stale, new Set(['n', 'sum', 'root', 'check']));
+  assert.deepEqual([...sheet.results.keys()], ['angle', 'storage']);
+  assert.deepEqual(
+    sheet
+      .snapshot()
+      .cells.filter((c) => 'output' in c)
+      .map((c) => c.id),
+    ['angle', 'storage']
+  );
+  const partial = await run('partial', 'sum');
+  assert.deepEqual(
+    partial.cells.map((c) => [c.id, c.output]),
+    [
+      ['n', '11'],
+      ['sum', '66'],
+    ]
+  );
+  assert.deepEqual(sheet.stale, new Set(['root', 'check']));
+  assert.equal(sheet.snapshot().cells[1].output, 66);
+
+  assert.equal((await run('all')).ok, false);
+  assert.equal(sheet.stale.size, 0);
+  assert.equal(sheet.results.get('check')?.status, 'fail');
+  assert.equal(sheet.results.get('root')?.value, Math.sqrt(66));
+  const snapshot = sheet.snapshot();
+  sheet.saved('one', 'Example.mtsw', snapshot);
+  assert.equal(sheet.dirty, false);
+  const parsed = parseWorkbook(serializeWorkbook(snapshot));
+  assert.ok(parsed.workbook);
+  const reopened = new Sheet(parsed.workbook, sheet.name, sheet.token);
+  assert.equal(reopened.results.get('check')?.status, 'fail');
+  assert.equal(reopened.results.get('check')?.value, false);
+  assert.deepEqual(reopened.snapshot(), snapshot);
+});
+
+test('tab isolation, grouped typing, undo, redo and delayed save completion', () => {
+  const source = starter();
+  const first = new Sheet(source, 'A');
+  const second = new Sheet(source, 'B');
+  first.edit('n', '2');
+  first.edit('n', '20');
+  first.endEdit();
+  first.edit('n', '200');
+  first.undo();
+  assert.equal(first.workbook.cells[0].content, '20');
+  first.undo();
+  assert.equal(first.canUndo, false);
+  assert.equal(first.dirty, false);
+  assert.equal(first.results.get('sum')?.value, 55);
+  first.redo();
+  const saving = first.snapshot();
+  first.edit('n', '21');
+  first.saved('token', 'New name.mtsw', saving);
+  assert.equal(first.dirty, true);
+  assert.equal(first.token, 'token');
+  assert.equal(first.name, 'New name.mtsw');
+  assert.equal(first.canRedo, false);
+  first.undo();
+  assert.equal(first.dirty, false);
+  assert.deepEqual(second.snapshot(), starter());
+  assert.equal(second.canUndo, false);
+});
+
+test('cell commands preserve user metadata and restore selection through empty documents', () => {
+  const source = blank();
+  source.metadata.author = 'Ada';
+  source.runtime.execution = 'manual';
+  source.cells[0].metadata = { help: ['Use SI units'] };
+  const sheet = new Sheet(source, 'New');
+  sheet.rename('Motion');
+  sheet.configure('cell1', { id: 'distance', type: 'data', dependsOn: [] });
+  assert.equal(sheet.selected, 'distance');
+  const next = sheet.add('code');
+  assert.equal(sheet.selected, next);
+  sheet.configure(next, { id: 'velocity', type: 'code', dependsOn: ['distance', 'distance'] });
+  sheet.move('velocity', -1);
+  sheet.move('velocity', -1);
+  const copy = sheet.snapshot();
+  assert.deepEqual(copy.metadata, { author: 'Ada', title: 'Motion' });
+  assert.equal(copy.runtime.execution, 'manual');
+  assert.deepEqual(copy.cells[0].dependsOn, ['distance']);
+  assert.equal(copy.cells[1].type, 'data');
+  assert.deepEqual(copy.cells[1].metadata, source.cells[0].metadata);
+  sheet.remove('velocity');
+  sheet.remove('distance');
+  assert.equal(sheet.selected, '');
+  sheet.undo();
+  assert.equal(sheet.selected, 'distance');
+  sheet.undo();
+  assert.deepEqual(sheet.snapshot(), copy);
+  sheet.redo();
+  assert.equal(sheet.selected, 'distance');
+});
+
+test('invalid configuration or deletion leaves the workbook and history unchanged', () => {
+  const sheet = new Sheet(starter(), 'Sample');
+  const configure = (id: string, next: string, ...dependsOn: string[]) =>
+    sheet.configure(id, { id: next, type: 'code', dependsOn });
+  assert.throws(() => configure('angle', '1st'), /letter/);
+  assert.throws(() => configure('angle', 'root'), /exists/);
+  assert.throws(() => configure('angle', 'angle', 'unknown'), /Unknown/);
+  assert.throws(() => configure('angle', 'angle', 'angle'), /cycle/);
+  assert.throws(() => configure('n', 'n', 'root'), /cycle/);
+  assert.throws(() => configure('n', 'renamed'), /depends on/);
+  assert.throws(() => sheet.remove('sum'), /depends on/);
+  assert.throws(() => sheet.add('tensor'), /support/);
+  assert.throws(() => sheet.start('bad', 'missing'), /Unknown/);
+  assert.deepEqual(sheet.snapshot(), starter());
+  assert.equal(sheet.canUndo, false);
+});
+
+test('shared downstream cells become stale on edit and on a changed partial result', () => {
+  const source = starter();
+  source.cells.push({
+    id: 'both',
+    type: 'code',
+    content: 'root + check',
+    dependsOn: ['root', 'check'],
+    output: 9,
+  });
+  const sheet = new Sheet(source, 'Sample');
+  sheet.edit('sum', 'n+1');
+  assert.deepEqual(sheet.stale, new Set(['sum', 'check', 'root', 'both']));
+  sheet.undo();
+  sheet.start('rerun', 'sum');
+  sheet.finish('rerun', {
+    ok: false,
+    cells: [{ id: 'sum', type: 'code', status: 'error', error: 'Bad expression' }],
+  });
+  assert.equal(sheet.results.get('sum')?.status, 'error');
+  assert.deepEqual(sheet.stale, new Set(['check', 'root', 'both']));
+  assert.equal(sheet.snapshot().cells[1].output, undefined);
+  sheet.edit('sum', 'n+2');
+  assert.equal(sheet.snapshot().cells[1].error, undefined);
+});
+
+test('formatted values survive unrelated edits while saves use typed values', () => {
+  const sheet = new Sheet(starter(), 'Sample');
+  sheet.start('cached');
+  sheet.finish('cached', {
+    ok: true,
+    cells: [
+      { id: 'root', type: 'code', status: 'success', output: '7.416', value: Math.sqrt(55) },
+      { id: 'angle', type: 'code', status: 'success', output: '[1, 2]', value: [1, 2] },
+    ],
+  });
+  sheet.edit('storage', '1 KiB to KiB');
+  assert.equal(sheet.results.get('root')?.output, '7.416');
+  const snapshot = sheet.snapshot();
+  assert.equal(snapshot.cells[2].output, Math.sqrt(55));
+  assert.deepEqual(snapshot.cells[3].output, [1, 2]);
+  sheet.undo();
+  assert.equal(sheet.results.get('root')?.output, '7.416');
+  sheet.start('typed', 'n');
+  sheet.finish('typed', {
+    ok: true,
+    cells: [{ id: 'n', type: 'code', status: 'success', value: '10', output: '10' }],
+  });
+  assert.equal(sheet.stale.has('sum'), true);
+});
+
+test('edited, cancelled, and superseded requests cannot overwrite newer results', () => {
+  const sheet = new Sheet(starter(), 'Sample');
+  const original = sheet.start('old');
+  sheet.edit('n', '11');
+  assert.deepEqual(original.workbook, starter());
+  const reply = { ok: true, cells: [] };
+  assert.equal(sheet.finish('old', reply), false);
+  assert.equal(sheet.running, undefined);
+  sheet.start('cancel');
+  sheet.stop();
+  assert.equal(sheet.finish('cancel', reply), false);
+  sheet.start('one');
+  sheet.start('two');
+  assert.equal(sheet.finish('one', reply), false);
+  assert.equal(sheet.running, 'two');
+  assert.equal(sheet.finish('two', reply), true);
+  assert.equal(sheet.results.has('n'), false);
+  assert.equal(sheet.workbook.cells[0].content, '11');
+});

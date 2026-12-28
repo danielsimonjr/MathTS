@@ -1,0 +1,243 @@
+import { execFile } from 'node:child_process';
+import { createHash, randomUUID } from 'node:crypto';
+import { lstatSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { basename, extname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
+import { Worker } from 'node:worker_threads';
+// Use this checkout's engine, not the older copy resolved transitively by FourJS.
+import { Unit } from '../../core/dist/index.js';
+import {
+  buildDependencyGraph,
+  detectCycles,
+  parseWorkbook,
+  serializeWorkbook,
+  Session,
+  type Workbook,
+} from '@danielsimonjr/mathts-workbook';
+import { validPair } from './catalog.mjs';
+import type { OpenFile, Run, SaveFile, Workbench } from './contract.mjs';
+import type { WorkerReply } from './worker.mjs';
+import { preview } from './preview.mjs';
+
+interface Dialogs {
+  open(): Promise<string | undefined>;
+  save(name: string, extension: 'mtsw' | 'html'): Promise<string | undefined>;
+  confirmNormalize?(name: string): Promise<boolean>;
+}
+
+interface OpenDocument {
+  path: string;
+  digest: string;
+  needsConfirmation: boolean;
+}
+
+const sizeLimit = 4 * 1024 * 1024;
+
+function digest(bytes: Uint8Array | string): string {
+  return createHash('sha256').update(bytes).digest('hex');
+}
+
+function checkPath(path: string, extension: string) {
+  if (extname(path).toLowerCase() !== extension)
+    throw new Error('Expected a ' + extension + ' file.');
+  const info = lstatSync(path, { throwIfNoEntry: false });
+  if (info && !info.isFile())
+    throw new Error('Choose a regular file, not a directory or symbolic link.');
+  if (info && info.size > sizeLimit) throw new Error('File exceeds the workbench limit of 4 MiB.');
+  return info;
+}
+
+// Both disk input and renderer snapshots go through the same hardened parser.
+function validated(source: string): Workbook {
+  if (Buffer.byteLength(source) > sizeLimit) throw new Error('Workbook exceeds 4 MiB.');
+  const { workbook, errors, warnings } = parseWorkbook(source);
+  if (!workbook) throw new Error(errors?.join('\n') || 'Invalid workbook.');
+  // The parser also accepts arbitrary mappings without a cells key. Allow an explicit empty list.
+  if (warnings?.length) throw new Error(warnings.join('\n'));
+  // YAML decodes an unquoted 1.0 as the number 1.
+  if (workbook.version !== '1.0' && workbook.version !== '1') {
+    throw new Error('Unsupported workbook version. Workbench reads version 1.0.');
+  }
+  const [cycle] = detectCycles(buildDependencyGraph(workbook.cells));
+  if (cycle) throw new Error('Dependency cycle: ' + cycle.join(' → '));
+  return workbook;
+}
+
+/** Owns file capabilities and worker lifetimes for one sandboxed window. */
+export class DesktopHost implements Workbench {
+  preview = preview;
+  private readonly documents = new Map<string, OpenDocument>();
+  private readonly runs = new Map<string, () => void>();
+  private idle?: Worker;
+  private exporting?: AbortController;
+  private dirtyCount = 0;
+
+  constructor(
+    private readonly dialogs: Dialogs,
+    private readonly timeoutMs = 30_000
+  ) {}
+
+  get hasChanges(): boolean {
+    return this.dirtyCount > 0;
+  }
+
+  dirty(count: number): void {
+    if (Number.isSafeInteger(count) && count >= 0) this.dirtyCount = count;
+  }
+
+  async open(): Promise<OpenFile | null> {
+    const path = await this.dialogs.open();
+    if (!path) return null;
+    checkPath(path, '.mtsw');
+    const bytes = readFileSync(path);
+    const workbook = validated(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
+    const token = randomUUID();
+    // The public document model omits comments and may not represent every extension field.
+    const needsConfirmation = !bytes.equals(Buffer.from(serializeWorkbook(workbook)));
+    this.documents.set(token, { path, digest: digest(bytes), needsConfirmation });
+    return { name: basename(path), token, workbook };
+  }
+
+  async save({ token, name, workbook, saveAs }: SaveFile) {
+    const current = token ? this.documents.get(token) : undefined;
+    if (token !== undefined && !current) throw new Error('This document is no longer open.');
+    const snapshot = validated(serializeWorkbook(workbook));
+    const suggested = basename(name)
+      .replace(/[^a-zA-Z0-9_. -]/g, '_')
+      .slice(0, 128);
+    const path = current && !saveAs ? current.path : await this.dialogs.save(suggested, 'mtsw');
+    if (!path) return null;
+    if (current?.path === path && current.needsConfirmation) {
+      if (!(await this.dialogs.confirmNormalize?.(basename(path)))) return null;
+    }
+    // Recheck both ownership and disk contents after the last dialog.
+    if (token && this.documents.get(token) !== current)
+      throw new Error('The document changed while saving.');
+    const info = checkPath(path, '.mtsw');
+    if (current?.path === path) {
+      if (!info || digest(readFileSync(path)) !== current.digest) {
+        throw new Error('This file changed outside Workbench. Use Save As to keep your edits.');
+      }
+    } else if ([...this.documents.values()].some((file) => file.path === path)) {
+      throw new Error('The target is already open in another tab.');
+    }
+    // Reuse the public atomic writer. A failed save leaves the old token valid.
+    const session = new Session();
+    session.workbook = snapshot;
+    session.save(path);
+    const next = !token || saveAs ? randomUUID() : token;
+    if (token) this.documents.delete(token);
+    this.documents.set(next, {
+      path,
+      digest: digest(serializeWorkbook(snapshot)),
+      needsConfirmation: false,
+    });
+    return { token: next, name: basename(path) };
+  }
+
+  async release(token: string): Promise<void> {
+    this.documents.delete(token);
+  }
+
+  async exportHtml(workbook: Workbook): Promise<boolean> {
+    if (this.exporting) throw new Error('An export is already running.');
+    const snapshot = validated(serializeWorkbook(workbook));
+    const controller = new AbortController();
+    this.exporting = controller;
+    let dir: string | undefined;
+    try {
+      const path = await this.dialogs.save('Workbook.html', 'html');
+      if (!path) return false;
+      checkPath(path, '.html');
+      dir = mkdtempSync(join(tmpdir(), 'mathts-export-'));
+      const source = join(dir, 'snapshot.mtsw');
+      writeFileSync(source, serializeWorkbook(snapshot), { flag: 'wx', mode: 0o600 });
+      const manifest = import.meta.resolve('@danielsimonjr/mathts-workbook/package.json');
+      const cli = fileURLToPath(new URL('dist/cli.js', manifest));
+      await promisify(execFile)(
+        process.execPath,
+        [cli, 'export', source, '--format', 'html', '--no-run', '-o', path],
+        {
+          env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' },
+          signal: controller.signal,
+          timeout: this.timeoutMs,
+          killSignal: 'SIGKILL',
+          windowsHide: true,
+        }
+      );
+      return true;
+    } finally {
+      this.exporting = undefined;
+      if (dir) rmSync(dir, { recursive: true, force: true });
+    }
+  }
+
+  private spawn(): Worker {
+    const worker = new Worker(new URL('./worker.mjs', import.meta.url), {
+      resourceLimits: { maxOldGenerationSizeMb: 512 },
+    });
+    // An idle worker can exit after sending its last reply.
+    const forget = () => {
+      if (this.idle === worker) this.idle = undefined;
+    };
+    worker.on('error', forget);
+    worker.on('exit', forget);
+    return worker;
+  }
+
+  async run({ id, workbook, only }: Run): ReturnType<Workbench['run']> {
+    if (typeof id !== 'string' || !id || id.length > 128 || this.runs.has(id)) {
+      throw new Error('Invalid or duplicate run ID.');
+    }
+    if (this.runs.size >= 2) throw new Error('Wait for a running calculation to finish.');
+    const snapshot = validated(serializeWorkbook(workbook));
+    if (only !== undefined && !snapshot.cells.some((c) => c.id === only)) {
+      throw new Error('No such cell in this workbook.');
+    }
+    const worker = this.idle ?? this.spawn();
+    this.idle = undefined;
+    return new Promise((resolve, reject) => {
+      const finish = (reply: WorkerReply) => {
+        if (!this.runs.delete(id)) return;
+        clearTimeout(timer);
+        worker.off('message', finish);
+        worker.off('exit', stopped);
+        worker.off('error', stopped);
+        if (reply.ok && !this.idle) this.idle = worker;
+        else void worker.terminate();
+        if (reply.ok) resolve(reply.report);
+        else reject(new Error(reply.error));
+      };
+      const fail = (error: string) => finish({ ok: false, error });
+      const stopped = () => fail('The calculation worker stopped.');
+      const timer = setTimeout(() => fail('The calculation timed out.'), this.timeoutMs);
+      this.runs.set(id, () => fail('Run cancelled.'));
+      worker.once('message', finish);
+      worker.once('error', stopped);
+      worker.once('exit', stopped);
+      worker.postMessage({ id, workbook: snapshot, only });
+    });
+  }
+
+  async cancel(id: string): Promise<void> {
+    this.runs.get(id)?.();
+  }
+
+  async convert(value: number, from: string, to: string): Promise<number> {
+    if (!Number.isFinite(value) || !validPair(from, to))
+      throw new Error('Choose compatible units and a finite value.');
+    const answer = new Unit(value, from).toNumeric(to);
+    if (typeof answer !== 'number' || !Number.isFinite(answer))
+      throw new Error('Conversion out of range.');
+    return answer;
+  }
+
+  dispose(): void {
+    for (const stop of this.runs.values()) stop();
+    if (this.idle) void this.idle.terminate();
+    this.exporting?.abort();
+    this.documents.clear();
+  }
+}

@@ -1,0 +1,219 @@
+import assert from 'node:assert/strict';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import test, { type TestContext } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { serializeWorkbook, type Workbook } from '@danielsimonjr/mathts-workbook';
+import { DesktopHost } from './host.mjs';
+
+function series(): Workbook {
+  return {
+    version: '1.0',
+    metadata: { title: 'Series' },
+    runtime: { engine: 'mathts', execution: 'reactive' },
+    cells: [
+      { id: 'n', type: 'code', content: '10' },
+      { id: 'total', type: 'code', content: 'n*(n+1)/2', dependsOn: ['n'] },
+      { id: 'check', type: 'test', content: 'total == 55', dependsOn: ['total'] },
+    ],
+  };
+}
+
+function setup(t: TestContext, timeout?: number) {
+  const dir = mkdtempSync(join(tmpdir(), 'workbench-test-'));
+  const dialog = {
+    path: undefined as string | undefined,
+    confirmNormalize: undefined as ((name: string) => Promise<boolean>) | undefined,
+    async open() {
+      return this.path;
+    },
+    async save() {
+      return this.path;
+    },
+  };
+  const host = new DesktopHost(dialog, timeout);
+  t.after(() => {
+    host.dispose();
+    rmSync(dir, { recursive: true, force: true });
+  });
+  return { host, dir, dialog };
+}
+
+test('cancelled dialogs and invalid dirty updates leave the document alone', async (t) => {
+  const { host } = setup(t);
+  assert.equal(await host.open(), null);
+  assert.equal(await host.save({ workbook: series(), name: 'test', saveAs: true }), null);
+  assert.equal(await host.exportHtml(series()), false);
+  host.dirty(1);
+  host.dirty(-1);
+  assert.equal(host.hasChanges, true);
+  host.dirty(0);
+  assert.equal(host.hasChanges, false);
+});
+
+test('the lightspeed example opens and a version 1 empty workbook can round-trip', async (t) => {
+  const { host, dir, dialog } = setup(t);
+  const manifest = import.meta.resolve('@danielsimonjr/mathts-workbook/package.json');
+  dialog.path = fileURLToPath(new URL('../examples/lightspeed.mtsw', manifest));
+  const example = await host.open();
+  assert.ok(example);
+  assert.equal(example.name, 'lightspeed.mtsw');
+  assert.ok(example.workbook.cells.some((c) => c.id === 'cMaxwell' && c.output === undefined));
+  dialog.path = join(dir, 'empty.mtsw');
+  writeFileSync(dialog.path, 'version: 1.0\ncells: []\n');
+  const empty = await host.open();
+  assert.ok(empty);
+  assert.deepEqual(empty.workbook.cells, []);
+  dialog.path = join(dir, 'copy.mtsw');
+  assert.ok(await host.save({ ...empty, saveAs: true }));
+  assert.deepEqual((await host.open())?.workbook.cells, []);
+});
+
+test('overwriting noncanonical YAML requires consent once and checks disk changes after the dialog', async (t) => {
+  const { host, dir, dialog } = setup(t);
+  const file = (dialog.path = join(dir, 'notes.mtsw'));
+  const original = '# important notes\nextension: custom\n' + serializeWorkbook(series());
+  writeFileSync(file, original);
+  const opened = await host.open();
+  assert.ok(opened);
+  const request = { ...opened, saveAs: false };
+  assert.equal(await host.save(request), null);
+  let prompts = 0;
+  dialog.confirmNormalize = async (name) => {
+    assert.equal(name, 'notes.mtsw');
+    prompts++;
+    return prompts > 1;
+  };
+  assert.equal(await host.save({ ...request, saveAs: true }), null);
+  assert.equal(readFileSync(file, 'utf8'), original);
+  assert.ok(await host.save(request));
+  assert.ok(await host.save(request));
+  assert.equal(prompts, 2);
+  assert.equal(readFileSync(file, 'utf8'), serializeWorkbook(opened.workbook));
+
+  writeFileSync(file, original);
+  const changed = await host.open();
+  assert.ok(changed);
+  dialog.confirmNormalize = async () => {
+    writeFileSync(file, 'external edit');
+    return true;
+  };
+  await assert.rejects(host.save({ ...changed, saveAs: false }), /changed outside/);
+  assert.equal(readFileSync(file, 'utf8'), 'external edit');
+});
+
+test('open and save preserve unevaluated content, stored outputs and path ownership', async (t) => {
+  const { host, dir, dialog } = setup(t);
+  const file = (dialog.path = join(dir, 'series.mtsw'));
+  const workbook = series();
+  workbook.cells[0].content = 'unknownFunction()';
+  workbook.cells[0].output = [1, 2];
+  writeFileSync(file, serializeWorkbook(workbook));
+  const opened = await host.open();
+  assert.ok(opened);
+  assert.equal(opened.name, 'series.mtsw');
+  assert.ok(!JSON.stringify(opened).includes(dir));
+  assert.deepEqual(opened.workbook.cells[0].output, [1, 2]);
+  assert.equal(opened.workbook.cells[0].error, undefined);
+
+  const request = { ...opened, saveAs: false };
+  request.workbook.metadata.title = 'Renamed';
+  await host.save(request);
+  assert.equal(readFileSync(file, 'utf8'), serializeWorkbook(request.workbook));
+  await assert.rejects(host.save({ ...request, token: file }), /no longer open/);
+  await assert.rejects(host.save({ ...request, token: undefined }), /another tab/);
+  writeFileSync(file, 'external edits');
+  await assert.rejects(host.save(request), /changed outside/);
+  dialog.path = join(dir, 'copy.mtsw');
+  const saved = await host.save({ ...request, saveAs: true });
+  assert.ok(saved);
+  assert.notEqual(saved.token, opened.token);
+  await assert.rejects(host.save(request), /no longer open/);
+  assert.equal(readFileSync(file, 'utf8'), 'external edits');
+  assert.equal(readFileSync(dialog.path, 'utf8'), serializeWorkbook(request.workbook));
+  await host.release(saved.token);
+  await assert.rejects(host.save({ ...request, ...saved }), /no longer open/);
+});
+
+test('validation runs on both files and snapshots before writing or running them', async (t) => {
+  const { host, dir, dialog } = setup(t);
+  dialog.path = join(dir, 'invalid.mtsw');
+  writeFileSync(dialog.path, 'invalid');
+  await assert.rejects(host.open());
+  writeFileSync(dialog.path, 'project: {calibration: [1, 2, 3]}');
+  await assert.rejects(host.open(), /no cells/);
+  writeFileSync(dialog.path, 'version: "2.0"\ncells: []');
+  await assert.rejects(host.open(), /Unsupported workbook version/);
+  writeFileSync(dialog.path, 'invalid');
+  const workbook = series();
+  workbook.cells[0].dependsOn = ['total'];
+  await assert.rejects(host.save({ workbook, name: 'invalid', saveAs: true }), /cycle/);
+  await assert.rejects(host.run({ id: 'cycle', workbook }), /cycle/);
+  assert.equal(readFileSync(dialog.path, 'utf8'), 'invalid');
+  writeFileSync(dialog.path, Buffer.alloc(4 * 1024 * 1024 + 1));
+  await assert.rejects(host.open(), /4 MiB/);
+  await assert.rejects(
+    host.run({ id: 'missing', workbook: series(), only: 'other' }),
+    /No such cell/
+  );
+});
+
+test('worker runs only the requested closure and distinguishes false tests from errors', async (t) => {
+  const { host } = setup(t);
+  const workbook = series();
+  const selected = await host.run({ id: 'first', workbook, only: 'total' });
+  assert.equal(selected.ok, true);
+  assert.deepEqual(
+    selected.cells.map((c) => c.id),
+    ['n', 'total']
+  );
+  assert.equal(selected.cells[1].output, '55');
+  assert.equal(selected.cells[1].value, 55);
+  workbook.cells[0].content = '11';
+  const rerun = await host.run({ id: 'second', workbook });
+  assert.equal(rerun.ok, false);
+  assert.equal(rerun.cells[1].value, 66);
+  assert.equal(rerun.cells[2].status, 'fail');
+  workbook.cells = [
+    { type: 'code', id: 'independent', content: 'total + 1' },
+    { type: 'code', id: 'distance', content: '2 m to cm' },
+  ];
+  const fresh = await host.run({ id: 'third', workbook });
+  assert.equal(fresh.cells[0].status, 'error');
+  assert.match(fresh.cells[1].output ?? '', /200 cm/);
+  assert.equal(fresh.cells[1].value, undefined);
+});
+
+test('stop, duplicate IDs and timeouts settle the correct run', async (t) => {
+  const { host } = setup(t, 5);
+  const request = { id: 'one', workbook: series() };
+  const cancelled = assert.rejects(host.run(request), /cancelled/);
+  await assert.rejects(host.run(request), /duplicate run/);
+  await host.cancel('one');
+  await cancelled;
+  await assert.rejects(host.run(request), /timed out/);
+});
+
+test('the unit bridge respects case, compatible dimensions and finite inputs', async (t) => {
+  const { host } = setup(t);
+  assert.equal(await host.convert(1, 'KiB', 'B'), 1024);
+  assert.equal(await host.convert(1, 'kB', 'B'), 1000);
+  await assert.rejects(host.convert(1, 'KB', 'B'), /compatible/);
+  await assert.rejects(host.convert(1, 'km', 'B'), /compatible/);
+  await assert.rejects(host.convert(Infinity, 'km', 'm'), /finite/);
+});
+
+test('HTML export uses cached values, escapes text and never evaluates source', async (t) => {
+  const { host, dir, dialog } = setup(t);
+  dialog.path = join(dir, 'report with spaces.html');
+  const workbook = series();
+  workbook.cells = [
+    { id: 'intro', type: 'markdown', content: '<script>bad()</script>' },
+    { id: 'num', type: 'code', content: '123 * 456', output: 'cached result' },
+  ];
+  assert.equal(await host.exportHtml(workbook), true);
+  const html = readFileSync(dialog.path, 'utf8');
+  assert.match(html, /cached result/);
+  assert.doesNotMatch(html, /56088|<script>bad/);
+});

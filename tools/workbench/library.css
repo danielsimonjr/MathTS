@@ -1,0 +1,318 @@
+#library {
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+.lib-heading,
+.convert-title,
+#keypad-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.35px;
+}
+.lib-heading {
+  padding: 15px 17px;
+}
+.lib-heading svg,
+.convert-title svg,
+#keypad-toggle svg:first-child {
+  width: 22px;
+  height: 22px;
+}
+.lib-search {
+  margin: 0 14px 7px;
+  position: relative;
+}
+.lib-search svg,
+.lib-list summary svg,
+#convert > svg {
+  width: 18px;
+  height: 18px;
+}
+.lib-search svg {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 11px;
+  color: var(--muted);
+}
+.lib-search input {
+  width: 100%;
+  padding-left: 38px;
+}
+.lib-tabs {
+  border-bottom: 1px solid #c9d4de;
+  padding-inline: 10px;
+}
+.lib-tabs [role='tablist'] {
+  display: grid;
+  grid-template-columns: auto auto auto;
+}
+.lib-tabs [role='tab'] {
+  padding: 9px 4px;
+  color: #425368;
+  font-size: clamp(13px, 1.13vw, 15px);
+  font-weight: 500;
+  border-radius: 0;
+}
+.lib-tabs [aria-selected='true'] {
+  color: var(--teal);
+  font-weight: 700;
+  box-shadow: inset 0 -3px var(--teal);
+}
+.lib-list {
+  flex: 1;
+  min-height: 115px;
+  padding: 0 13px 10px;
+  overflow: auto;
+}
+.lib-list summary,
+.lib-item {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  border-radius: 0;
+}
+.lib-list summary {
+  padding: 15px 6px 7px;
+  justify-content: space-between;
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.lib-list details:not([open]) summary {
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--line);
+}
+.lib-list details:not([open]) svg {
+  transform: rotate(-90deg);
+}
+.lib-item {
+  width: 100%;
+  padding: 6px;
+  gap: 13px;
+  justify-content: flex-start;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  border-bottom-color: var(--line);
+  font-weight: 500;
+}
+.lib-kind {
+  color: var(--teal);
+  font-weight: 600;
+  font-style: italic;
+  text-align: center;
+  width: 30px;
+  flex: none;
+}
+.lib-item[aria-pressed='true'] {
+  background: var(--mint);
+}
+.lib-empty {
+  margin: 15px 5px;
+  color: var(--muted);
+}
+.lib-preview {
+  min-height: 0;
+  max-height: 40%;
+  flex-shrink: 0;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  border-radius: 8px;
+  background: #f3f6f8;
+  border: 1px solid var(--line);
+  margin: 10px;
+  padding: 12px;
+  font-size: 14px;
+}
+.lib-preview h3 {
+  font-size: 19px;
+  color: var(--teal);
+  margin: 0 0 8px;
+}
+.lib-preview code {
+  display: block;
+  margin: 10px 0;
+  font: 14px/1.45 var(--mono);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 6px;
+}
+.tool-insert {
+  border-color: var(--teal);
+  color: var(--teal);
+  font-weight: 650;
+  padding: 6px 12px;
+}
+.tool-insert:disabled {
+  border-color: var(--line);
+}
+#library-insert {
+  float: right;
+  background: var(--teal);
+  color: white;
+}
+#library-insert:hover {
+  background: #005848;
+}
+
+#keypad,
+#convert {
+  --gutter: clamp(12px, 1.6vw, 28px);
+  border-top: 1px solid #c9d4de;
+}
+#keypad-toggle {
+  background: #f7f9fb;
+  border-radius: 0;
+  width: 100%;
+  padding: 7px var(--gutter);
+  border-bottom-color: var(--line);
+}
+#keypad-toggle:hover {
+  background: #edf2f5;
+}
+#keypad-toggle:focus-visible {
+  outline-offset: -3px;
+}
+#keypad-toggle svg:last-child {
+  margin-left: auto;
+}
+#keypad-toggle[aria-expanded='true'] svg:last-child {
+  transform: rotate(180deg);
+}
+.math-keys {
+  --gap: clamp(4px, 0.62vw, 10px);
+  padding: clamp(10px, 1.5vh, 18px) var(--gutter);
+}
+.math-keys [role='group'],
+.math-keys [role='group'] > div {
+  display: grid;
+  gap: var(--gap);
+}
+.math-keys [role='group'] > div {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  width: 94%;
+}
+.math-keys [role='group'] > div:first-child {
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+}
+.math-keys [role='group'] > div:last-child {
+  width: 100%;
+  grid-template-columns: repeat(13, minmax(0, 1fr)) minmax(60px, 1.6fr);
+}
+.math-keys button {
+  min-width: 0;
+  min-height: clamp(32px, 3.85vh, 42px);
+  padding: 3px 0;
+  border-color: #bbc8d4;
+  color: var(--teal);
+  background: linear-gradient(#fff, #f5f7f9);
+  font-size: clamp(14px, 1.18vw, 18px);
+  font-weight: 650;
+}
+.math-keys button[data-digit] {
+  color: var(--ink);
+}
+.math-keys button[data-run] {
+  color: white;
+  background: var(--teal);
+  border-color: var(--teal);
+}
+.math-keys button[data-run]:hover {
+  background: #005848;
+  color: white;
+}
+.math-keys button[data-run]::before {
+  content: '';
+  border-block: 6px solid transparent;
+  border-left: 10px solid;
+}
+
+#convert {
+  background: #fbfcfd;
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1vw, 18px);
+  padding: clamp(12px, 2vh, 25px) var(--gutter);
+}
+.convert-title {
+  margin-right: 0.6vw;
+}
+#convert-value {
+  color: var(--blue);
+  width: 15%;
+  font: 600 16px/1.4 var(--mono);
+}
+#convert-value[aria-invalid='true'] {
+  border-color: #ab2639;
+}
+#convert select {
+  width: clamp(90px, 10%, 120px);
+}
+.convert-swap {
+  padding: 5px;
+}
+#convert-result {
+  flex: 1;
+  color: var(--purple);
+  font: 650 clamp(14px, 1.2vw, 18px)/1.4 var(--mono);
+  overflow-wrap: anywhere;
+}
+#convert-value[aria-invalid='true'] ~ output {
+  color: #ab2639;
+  font: 14px var(--sans);
+}
+@media (max-height: 790px) {
+  .lib-heading {
+    padding-block: 8px;
+  }
+  .lib-preview {
+    padding: 8px;
+  }
+  .lib-preview h3 {
+    font-size: 17px;
+    margin-bottom: 3px;
+  }
+  .lib-preview code {
+    margin-block: 6px;
+    padding-block: 3px;
+  }
+  .math-keys {
+    --gap: 5px;
+    padding-block: 8px;
+  }
+  .math-keys button {
+    font-size: 14px;
+    min-height: 29px;
+  }
+  #keypad-toggle {
+    font-size: 16px;
+    padding-block: 4px;
+  }
+  #convert {
+    padding-block: 9px;
+  }
+}
+@media (max-width: 1150px) {
+  #convert {
+    gap: 6px;
+  }
+  #convert select,
+  #convert input {
+    padding-inline: 6px;
+  }
+  .convert-title {
+    font-size: 16px;
+    gap: 6px;
+  }
+  .math-keys [role='group'] > div {
+    width: 100%;
+  }
+}
