@@ -127,8 +127,13 @@ function readReports(dir) {
 const GENERATOR_TIMEOUT_MS = 120_000;
 
 /** Run the generator on `root`; `reversed` loads the preload that reverses every directory listing. */
-function generate(root, reversed) {
-  const args = [...(reversed ? ['--preload', reversePreload] : []), generator, `--root=${root}`];
+function generate(root, reversed, ...options) {
+  const args = [
+    ...(reversed ? ['--preload', reversePreload] : []),
+    generator,
+    `--root=${root}`,
+    ...options,
+  ];
   const r = spawnSync(bunBinary, args, { encoding: 'utf8', timeout: GENERATOR_TIMEOUT_MS });
   assert.equal(
     r.status,
@@ -137,6 +142,95 @@ function generate(root, reversed) {
   );
   return r;
 }
+
+test(
+  'flat ESM workspaces expose real package and build entries without seeding every .mts file',
+  { timeout: 2 * GENERATOR_TIMEOUT_MS },
+  () => {
+    const root = mkdtempSync(join(tmpdir(), 'cdg-flat-'));
+    try {
+      writeFixture(root);
+      const dir = join(root, 'packages', 'desktop');
+      mkdirSync(dir);
+      const put = (name, text) => writeFileSync(join(dir, name), text);
+      put(
+        'package.json',
+        JSON.stringify({
+          name: '@fixture/desktop',
+          exports: { '.': './dist/index.js', './extra': './dist/extra.mjs' },
+          bin: { desktop: 'dist/cli.js' },
+          scripts: { build: 'node build.mjs', typecheck: 'tsc -p tsconfig.json' },
+        })
+      );
+      put(
+        'tsconfig.json',
+        JSON.stringify({ compilerOptions: { noEmit: true }, include: ['*.mts'] })
+      );
+      put(
+        'build.mjs',
+        [
+          "const ignored = {entryPoints: [resolve(root, 'unused.mts')]};",
+          "// build({entryPoints: [resolve(root, 'helper.mts')]});",
+          "build({entryPoints: [resolve(root, 'worker.mts'), ...tests]});",
+          "throw new Error('the graph must never execute a build script');",
+        ].join('\n')
+      );
+      put('index.mts', "export { zeta_index } from './host.mjs';");
+      put('host.mts', 'export const zeta_index = 10;');
+      put('cli.mts', "import { zeta_index } from '@fixture/desktop';");
+      put('extra.mts', 'export const extra = 1;');
+      put('worker.mts', "import './render.mjs';");
+      put('render.mts', 'export const render = 2;');
+      put('host.test.mts', "import { zeta_index } from './host.mjs';");
+      put('render.spec.mts', "import './helper.mjs';");
+      put('helper.mts', 'export const helper = 3;');
+      put('global.d.mts', 'declare const ambient: string;');
+      put('vitest.config.mts', 'export default {};');
+
+      generate(root, false, '--include-tests');
+      const load = (name) =>
+        JSON.parse(readFileSync(join(root, 'docs', 'Architecture', name + '.json'), 'utf8'));
+      const graph = load('dependency-graph');
+      assert.ok(graph.entryPoints.some((row) => row.file === 'packages/desktop/index.mts'));
+      const disposition = Object.fromEntries(
+        load('file-inventory')
+          .files.filter((row) => row.package === '@fixture/desktop')
+          .map((row) => [row.file.split('/').at(-1), row.disposition])
+      );
+      assert.deepEqual(disposition, {
+        'index.mts': 'build-entry',
+        'cli.mts': 'build-entry',
+        'extra.mts': 'build-entry',
+        'worker.mts': 'build-entry',
+        'host.mts': 'reachable',
+        'render.mts': 'reachable',
+        'helper.mts': 'test-only',
+        'host.test.mts': 'test',
+        'render.spec.mts': 'test',
+        'vitest.config.mts': 'config',
+      });
+      assert.deepEqual(load('test-coverage').coverageMap['packages/desktop/host.mts'], [
+        'packages/desktop/host.test.mts',
+      ]);
+      const names = load('package-export-surfaces').surfaces['packages/desktop'];
+      assert.ok(names.includes('zeta_index') && !names.includes('helper'));
+      const duplicate = load('duplicate-symbols').runtime.find((row) => row.name === 'zeta_index');
+      assert.ok(
+        duplicate.definers.some((def) => def.file === 'packages/desktop/host.mts' && def.public)
+      );
+
+      put('unused.mts', 'export const orphan = 0;');
+      const orphan = spawnSync(bunBinary, [generator, `--root=${root}`], {
+        encoding: 'utf8',
+        timeout: GENERATOR_TIMEOUT_MS,
+      });
+      assert.equal(orphan.status, 1);
+      assert.match(orphan.stderr, /packages\/desktop\/unused\.mts/);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  }
+);
 
 test(
   'the reports do not depend on the order in which the file system lists a directory',

@@ -17,8 +17,8 @@ import {
   Undo2,
   X,
 } from 'lucide';
-import { action, dialog, el, explain, field, get, icon, modal } from './controls.mjs';
-import { Worksheet } from './worksheet.mjs';
+import { action, dialog, el, explain, field, getControl, icon, modal } from './controls.mjs';
+import { WorksheetView } from './worksheet.mjs';
 import { blank, Sheet, starter } from './model.mjs';
 import { mountTools } from './library.mjs';
 
@@ -44,12 +44,12 @@ for (const button of document.querySelectorAll<HTMLElement>('[data-icon]')) {
   if (!button.hasAttribute('aria-label') && button.querySelector('span'))
     button.setAttribute('aria-label', button.title);
 }
-const precision = get<HTMLSelectElement>('precision');
+const precision = getControl<HTMLSelectElement>('precision');
 for (const digits of [5, 8, 12, 0])
   precision.add(
     new Option(digits ? digits + ' significant digits' : 'Full precision', String(digits))
   );
-const angle = get<HTMLSelectElement>('angle');
+const angle = getControl<HTMLSelectElement>('angle');
 for (const control of [precision, angle]) {
   const value = localStorage.getItem(control.id);
   if (value && [...control.options].some((option) => option.value === value)) control.value = value;
@@ -58,11 +58,11 @@ for (const control of [precision, angle]) {
     view.results();
   };
 }
-const drawer = get('library');
+const drawer = getControl('library');
 const compact = matchMedia('(max-width:1020px)');
 function reveal(show: boolean) {
   drawer.classList.toggle('reveal', show);
-  get('library-toggle').setAttribute('aria-expanded', String(show || !compact.matches));
+  getControl('library-toggle').setAttribute('aria-expanded', String(show || !compact.matches));
   if (show) drawer.querySelector('input')?.focus();
 }
 compact.onchange = () => reveal(false);
@@ -76,11 +76,11 @@ let current = new Sheet(starter(), 'Getting started');
 current.selected = 'sum';
 const sheets = [current];
 const saving = new Set<Sheet>();
-let view: Worksheet;
+let view: WorksheetView;
 let serial = 0;
 
 function message(text: string, error = false) {
-  const state = get('state');
+  const state = getControl('state');
   state.replaceChildren(icon(error ? CircleAlert : CircleCheck), text);
   state.classList.toggle('error', error);
   state.title = text;
@@ -89,19 +89,19 @@ function message(text: string, error = false) {
 function update() {
   const { cells, metadata } = current.workbook;
   const title = metadata.title || current.name;
-  get('selection').textContent = current.selected
+  getControl('selection').textContent = current.selected
     ? 'Active cell  ·  ' + current.selected
     : 'No selection';
-  get('title').textContent = title;
+  getControl('title').textContent = title;
   document.title = title + (current.dirty ? ' • ' : ' — ') + 'MathTS Workbench';
-  get('count').textContent = cells.length + (cells.length === 1 ? ' cell' : ' cells');
-  get<HTMLButtonElement>('undo').disabled = !current.canUndo;
-  get<HTMLButtonElement>('redo').disabled = !current.canRedo;
-  get<HTMLButtonElement>('run-all').disabled = !!current.running || cells.length === 0;
-  get('run-cell').hidden = !!current.running;
-  get<HTMLButtonElement>('run-cell').disabled = !current.selected;
-  get('stop').hidden = !current.running;
-  const labels = get('tabs').querySelectorAll('.tab span');
+  getControl('count').textContent = cells.length + (cells.length === 1 ? ' cell' : ' cells');
+  getControl<HTMLButtonElement>('undo').disabled = !current.canUndo;
+  getControl<HTMLButtonElement>('redo').disabled = !current.canRedo;
+  getControl<HTMLButtonElement>('run-all').disabled = !!current.running || cells.length === 0;
+  getControl('run-cell').hidden = !!current.running;
+  getControl<HTMLButtonElement>('run-cell').disabled = !current.selected;
+  getControl('stop').hidden = !current.running;
+  const labels = getControl('tabs').querySelectorAll('.tab span');
   let changes = 0;
   sheets.forEach((sheet, i) => {
     const dirty = sheet.dirty;
@@ -112,7 +112,7 @@ function update() {
 }
 
 function renderTabs() {
-  const tabs = get('tabs');
+  const tabs = getControl('tabs');
   tabs.replaceChildren();
   for (const s of sheets) {
     const tab = el('div', '', 'tab' + (s === current ? ' current' : ''));
@@ -134,7 +134,7 @@ function renderTabs() {
 function show(sheet: Sheet, focus = false) {
   current = sheet;
   renderTabs();
-  view = new Worksheet(sheet, update);
+  view = new WorksheetView(sheet, update);
   view.draw(focus);
   message(
     sheet.running
@@ -254,7 +254,7 @@ async function run(sheet: Sheet, only?: string) {
         'Completed · ' + reply.cells.length + (reply.cells.length === 1 ? ' cell' : ' cells')
       );
   } catch (error) {
-    if (sheet.running === id) sheet.stop();
+    if (!sheet.stop(id)) return;
     if (current === sheet) {
       if (explain(error).includes('Run cancelled')) message('Run cancelled');
       else report(error);
@@ -390,7 +390,7 @@ window.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') {
     if (drawer.classList.contains('reveal')) {
       reveal(false);
-      get('library-toggle').focus();
+      getControl('library-toggle').focus();
     } else stop(current);
     return;
   }
@@ -415,7 +415,7 @@ window.addEventListener('keydown', (event) => {
   commands.emit('command', shortcuts[key]);
 });
 mountTools(
-  { library: drawer, keypad: get('keypad'), convert: get('convert') },
+  { library: drawer, keypad: getControl('keypad'), convert: getControl('convert') },
   {
     insert: (...args) => {
       reveal(false);

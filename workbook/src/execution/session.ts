@@ -7,7 +7,6 @@
  * not persisted until `save`.
  */
 
-import { resolve } from 'node:path';
 import type { Workbook, Cell, DependencyGraph, CellResult, RunResult, CellType } from '../types.js';
 import { parseWorkbook } from '../document/parser.js';
 import { WorkbookExecutor } from './executor.js';
@@ -223,8 +222,9 @@ export class Session {
     if (!target) throw new Error('No path to save to');
     const snapshot =
       options?.includeOutputs === true ? updateWorkbookResults(wb, [...this.cache.values()]) : wb;
-    const createOnly = !this.file || resolve(this.file.path) !== resolve(target);
-    const saved = saveDocument(target, snapshot, this.file, { createOnly });
+    // saveDocument alone decides whether the target matches the open snapshot.
+    // Every other destination requires exclusive creation.
+    const saved = saveDocument(target, snapshot, this.file);
     this.file = saved;
     this.workbook = snapshot;
     this.path = target;

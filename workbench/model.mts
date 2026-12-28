@@ -308,9 +308,11 @@ export class Sheet {
     return { id: requestId, token: this.token, workbook: this.snapshot(), only };
   }
 
-  stop() {
+  stop(requestId?: string) {
+    if (requestId !== undefined && requestId !== this.running) return false;
     this.running = undefined;
     this.#acceptReply = false;
+    return true;
   }
 
   finish(requestId: string, reply: { ok: boolean; cells: Result[] }): boolean {

@@ -6,17 +6,24 @@ import type { Run, Result } from './contract.mjs';
 export type WorkerReply =
   { ok: true; report: { ok: boolean; cells: Result[] } } | { ok: false; error: string };
 
-// Only send plain data through IPC. Units, fractions and other instances lose
-// their prototypes on the way to the renderer, so keep their display text.
-function plain(value: unknown, seen = new WeakSet<object>()): boolean {
-  if (value === null || typeof value === 'string' || typeof value === 'boolean') return true;
-  if (typeof value === 'number') return Number.isFinite(value);
-  if (typeof value !== 'object' || seen.has(value)) return false;
-  seen.add(value);
-  return (
-    (Array.isArray(value) || Object.getPrototypeOf(value) === Object.prototype) &&
-    Object.values(value).every((v) => plain(v, seen))
-  );
+// Send only plain data through IPC. Clone each branch independently because
+// MDZ forbids YAML aliases. Cycles and engine instances use their display text.
+function plainValue(value: unknown, ancestors = new WeakSet<object>()): unknown {
+  if (value === null || typeof value === 'string' || typeof value === 'boolean') return value;
+  if (typeof value === 'number') return value;
+  if (typeof value !== 'object' || ancestors.has(value)) return undefined;
+  const prototype: unknown = Object.getPrototypeOf(value);
+  if (!Array.isArray(value) && prototype !== Object.prototype && prototype !== null)
+    return undefined;
+
+  ancestors.add(value);
+  const data = Array.isArray(value)
+    ? value.map((item) => plainValue(item, ancestors))
+    : Object.fromEntries(
+        Object.entries(value).map(([key, item]) => [key, plainValue(item, ancestors)])
+      );
+  ancestors.delete(value);
+  return Object.values(data).includes(undefined) ? undefined : data;
 }
 
 const port = parentPort;
@@ -29,7 +36,8 @@ port.on('message', async ({ workbook, only }: Run) => {
     const cells: Result[] = report.cells.map(({ output, ...cell }) => {
       if (output === undefined) return cell;
       const result: Result = { ...cell, output: formatResult(output) };
-      if (plain(output)) result.value = output;
+      const value = plainValue(output);
+      if (value !== undefined) result.value = value;
       return result;
     });
     response = { ok: true, report: { ok: report.ok, cells } };

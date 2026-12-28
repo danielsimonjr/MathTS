@@ -1,7 +1,7 @@
 import { createElement, type IconNode } from 'lucide';
 
 /** Look up a fixed control in the trusted page template. */
-export function get<T extends HTMLElement = HTMLElement>(id: string): T {
+export function getControl<T extends HTMLElement = HTMLElement>(id: string): T {
   const node = document.getElementById(id);
   if (!node) throw new Error('Missing control ' + id);
   return node as T;
@@ -46,17 +46,17 @@ export function field(text: string, entry: HTMLElement) {
   return label;
 }
 
-export const modal = get<HTMLDialogElement>('modal');
-get('dismiss').onclick = () => modal.close();
+export const modal = getControl<HTMLDialogElement>('modal');
+getControl('dismiss').onclick = () => modal.close();
 
 /** Native dialog provides focus containment, Escape and restoration on dismissal. */
 export function dialog(title: string, parts: HTMLElement[], submit?: () => void, label = 'Apply') {
-  const form = get<HTMLFormElement>('fields');
+  const form = getControl<HTMLFormElement>('fields');
   const warning = el('p', '', 'error');
   warning.role = 'alert';
   warning.hidden = true;
   form.replaceChildren(...parts, warning);
-  get('heading').textContent = title;
+  getControl('heading').textContent = title;
   if (submit) {
     const buttons = el('div', '', 'pair-tools');
     const apply = el('button', label, 'primary');

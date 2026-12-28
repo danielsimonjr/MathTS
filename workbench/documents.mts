@@ -1,0 +1,123 @@
+import { Worker } from 'node:worker_threads';
+import {
+  buildDependencyGraph,
+  detectCycles,
+  parseWorkbook,
+  type DocumentFile,
+  type Workbook,
+} from '@danielsimonjr/mathts-workbook';
+
+export const sizeLimit = 4 * 1024 * 1024;
+
+// Both disk input and renderer snapshots go through the same hardened parser.
+export function validated(source: string): Workbook {
+  if (Buffer.byteLength(source) > sizeLimit) throw new Error('Workbook exceeds 4 MiB.');
+  const { workbook, errors, warnings } = parseWorkbook(source);
+  if (!workbook) throw new Error(errors?.join('\n') || 'Invalid workbook.');
+  // The parser also accepts arbitrary mappings without a cells key. Allow an explicit empty list.
+  if (warnings?.length) throw new Error(warnings.join('\n'));
+  // YAML decodes an unquoted 1.0 as the number 1.
+  if (workbook.version !== '1.0' && workbook.version !== '1') {
+    throw new Error('Unsupported workbook version. Workbench reads version 1.0.');
+  }
+  const [cycle] = detectCycles(buildDependencyGraph(workbook.cells));
+  if (cycle) throw new Error('Dependency cycle: ' + cycle.join(' → '));
+  return workbook;
+}
+
+// Node clones Buffers into Uint8Arrays when sending them between threads. Keep
+// these bytes in the host. Only the token and the public workbook reach a tab.
+export type Snapshot = Omit<DocumentFile, 'bytes' | 'source'> & {
+  bytes: Uint8Array;
+  source: Uint8Array;
+};
+
+export type DocumentRequest =
+  | { kind: 'open'; path: string }
+  | { kind: 'prepare'; workbook: Workbook; original?: Snapshot }
+  | { kind: 'write'; path: string; snapshot: Workbook; original?: Snapshot; createOnly: boolean };
+
+interface Results {
+  open: { file: Snapshot; workbook: Workbook };
+  prepare: { snapshot: Workbook; normalize: boolean };
+  write: Snapshot;
+}
+
+export type DocumentReply =
+  { ok: true; value: Results[keyof Results] } | { ok: false; error: string };
+
+/** One file operation at a time per window, independent of the calculation and preview workers. */
+export class DocumentWorker {
+  private worker?: Worker;
+  private active?: DocumentRequest['kind'];
+  private closed = false;
+
+  constructor(private readonly timeoutMs = 30_000) {}
+
+  private spawn(): Worker {
+    const worker = new Worker(new URL('./document-worker.mjs', import.meta.url), {
+      resourceLimits: { maxOldGenerationSizeMb: 512 },
+    });
+    const forget = () => {
+      if (this.worker === worker) this.worker = undefined;
+    };
+    worker.on('exit', forget);
+    worker.on('error', forget);
+    return worker;
+  }
+
+  async request<T extends DocumentRequest>(request: T): Promise<Results[T['kind']] | null> {
+    if (this.closed) throw new Error('Workbench window is closing.');
+    if (this.active) throw new Error('Wait for the current file operation to finish.');
+    const worker = (this.worker ??= this.spawn());
+    this.active = request.kind;
+    try {
+      const reply = await new Promise<DocumentReply>((resolve) => {
+        let timer: ReturnType<typeof setTimeout> | undefined;
+        const finish = (reply: DocumentReply) => {
+          clearTimeout(timer);
+          worker.off('message', finish);
+          worker.off('exit', stopped);
+          worker.off('error', stopped);
+          worker.off('messageerror', stopped);
+          resolve(reply);
+        };
+        const stopped = () => finish({ ok: false, error: 'The file worker stopped.' });
+        worker.once('message', finish);
+        worker.once('exit', stopped);
+        worker.once('error', stopped);
+        worker.once('messageerror', stopped);
+        // An approved write may own a lock or an exclusive file. Let it finish
+        // and clean up, even if the user closes the window during the commit.
+        if (request.kind !== 'write') {
+          timer = setTimeout(() => {
+            this.terminate();
+            finish({ ok: false, error: 'The file operation timed out.' });
+          }, this.timeoutMs);
+        }
+        try {
+          worker.postMessage(request);
+        } catch {
+          finish({ ok: false, error: 'Cannot send this workbook to the file worker.' });
+        }
+      });
+      if (this.closed) return null;
+      if (!reply.ok) throw new Error(reply.error);
+      return reply.value as Results[T['kind']];
+    } finally {
+      this.active = undefined;
+      if (this.closed) this.terminate();
+    }
+  }
+
+  private terminate() {
+    const worker = this.worker;
+    this.worker = undefined;
+    if (worker) void worker.terminate();
+  }
+
+  close() {
+    this.closed = true;
+    if (this.active !== 'write') this.terminate();
+  }
+}

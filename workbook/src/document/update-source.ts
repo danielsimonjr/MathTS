@@ -5,6 +5,7 @@
 import { isDeepStrictEqual } from 'node:util';
 import { isMap, isNode, isScalar, isSeq, visit, type Document, type YAMLMap } from 'yaml';
 import type { Cell, Workbook } from '../types.js';
+import { renamedFrom } from './edit.js';
 import { readYamlDocument } from './mdz.js';
 import { parseWorkbookDocument } from './parser.js';
 import { assertNoPollution } from './yaml-safe.js';
@@ -102,20 +103,23 @@ function patchRows(document: Document, sequence: unknown, before: Cell[], after:
   const removed = before.filter((c) => !ids.has(c.id));
   const added = after.filter((c) => !rows.has(c.id));
   if (removed.length && added.length) {
-    // A snapshot carries no rename history. Never guess which new row owns
-    // the annotations of two or more missing IDs.
+    // Equal content alone cannot distinguish a rename from deleting a private
+    // note and adding another cell. Only an explicit edit can transfer ownership.
     const from = removed[0];
     const to = added[0];
     if (
       removed.length === 1 &&
       added.length === 1 &&
+      renamedFrom(to, from.id) &&
       from.type === to.type &&
       from.content === to.content &&
       isDeepStrictEqual(from.metadata, to.metadata)
     ) {
       rows.set(to.id, rows.get(from.id)!);
     } else if (removed.some((cell) => cell.metadata || annotated(rows.get(cell.id)!.node))) {
-      throw new Error('Ambiguous cell replacement. Save each rename separately from other edits.');
+      throw new Error(
+        'Ambiguous cell replacement. Save each rename separately or extract the source to edit it.'
+      );
     }
   }
   sequence.items = after.map((cell) => {

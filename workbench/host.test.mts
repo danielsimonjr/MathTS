@@ -11,6 +11,7 @@ import {
   type Workbook,
 } from '@danielsimonjr/mathts-workbook';
 import { DesktopHost, suggestedName } from './host.mjs';
+import { DocumentWorker } from './documents.mjs';
 
 function series(): Workbook {
   return {
@@ -52,6 +53,49 @@ test('a rejected second preview leaves the active worker cancellable on dispose'
   await assert.rejects(host.preview('2 + 2'), /current equation preview/);
   host.dispose();
   await assert.rejects(active, /preview cancelled/);
+});
+
+test('file processing yields to the host, bounds concurrent work and closes cleanly', async (t) => {
+  const { host, dir, dialog } = setup(t);
+  const path = (dialog.path = join(dir, 'series.mdz'));
+  writeFileSync(path, packWorkbook(Buffer.from(serializeWorkbook(series()))));
+  let yielded = false;
+  setImmediate(() => {
+    yielded = true;
+  });
+  const opened = await host.open();
+  assert.ok(opened);
+  assert.ok(yielded, 'a host event must be able to run while opening');
+  assert.deepEqual(Object.keys(opened).sort(), ['name', 'token', 'workbook']);
+  opened.workbook.metadata.title = 'Background write';
+  const saving = host.save({ ...opened, saveAs: false });
+  await assert.rejects(host.save({ ...opened, saveAs: false }), /current file operation/);
+  assert.ok(await saving);
+  assert.equal((await host.open())?.workbook.metadata.title, 'Background write');
+  host.dispose();
+  assert.equal(await host.open(), null);
+});
+
+test('a timed-out document worker never writes a partial result', async (t) => {
+  const worker = new DocumentWorker(1);
+  t.after(() => worker.close());
+  await assert.rejects(worker.request({ kind: 'prepare', workbook: series() }), /timed out/);
+  worker.close();
+  await assert.rejects(worker.request({ kind: 'prepare', workbook: series() }), /closing/);
+});
+
+test('releasing a token while a save is being prepared keeps the disk copy intact', async (t) => {
+  const { host, dir, dialog } = setup(t);
+  const file = (dialog.path = join(dir, 'cancel.mtsw'));
+  const source = serializeWorkbook(series());
+  writeFileSync(file, source);
+  const opened = await host.open();
+  assert.ok(opened);
+  opened.workbook.metadata.title = 'Cancelled change';
+  const saving = host.save({ ...opened, saveAs: false });
+  await host.release(opened.token);
+  await assert.rejects(saving, /changed while saving/);
+  assert.equal(readFileSync(file, 'utf8'), source);
 });
 
 test('cancelled dialogs and invalid dirty updates leave the document alone', async (t) => {
@@ -353,18 +397,32 @@ test('path conflict detection normalizes paths and respects Windows case-insensi
   );
 });
 
+test('disposing during validation cancels the save before a dialog opens', async (t) => {
+  const { host, dialog } = setup(t);
+  dialog.save = async () => assert.fail('the save dialog must stay closed');
+  const saving = host.save({ workbook: series(), name: 'Closing', saveAs: true });
+  host.dispose();
+  assert.equal(await saving, null);
+});
+
 test('dispose blocks post-dispose writes, cancels pending saves, and rejects malformed payloads', async (t) => {
   const { host, dir, dialog } = setup(t);
   await assert.rejects(host.save(null as never), /Invalid save request/);
   await assert.rejects(host.run(null as never), /Invalid run request/);
 
   const target = join(dir, 'after-close.mtsw');
+  let opened!: () => void;
+  const showing = new Promise<void>((resolve) => {
+    opened = resolve;
+  });
   let releaseDialog!: (path: string) => void;
   dialog.save = () =>
     new Promise<string>((resolve) => {
       releaseDialog = resolve;
+      opened();
     });
   const pendingSave = host.save({ workbook: series(), name: 'Closing', saveAs: true });
+  await showing;
   host.dispose();
   releaseDialog(target);
   assert.equal(await pendingSave, null);
