@@ -13,7 +13,7 @@ import { WorkbookExecutor } from '@danielsimonjr/mathts-workbook';
 ## Usage
 
 ```text
-new WorkbookExecutor(workbook: Workbook)
+new WorkbookExecutor(workbook: Workbook, options?: WorkbookExecutorOptions)
 ```
 
 ## Examples
@@ -43,9 +43,9 @@ on(handler: EventHandler): () => void
 runAll(): Promise<void>
 // Run a specific cell
 runCell(cellId: string): Promise<unknown>
-// Run every cell in dependency order and return a structured report.
 seedOutputs(entries: Map<string, unknown>): void
-runReport(options?: { only?: string; runIds?: Set<string>; }): Promise<RunResult>
+// Run every cell in dependency order and return a structured report.
+runReport(options?: RunReportOptions): Promise<RunResult>
 // Get output from a previous cell
 getOutput(cellId: string): unknown
 ```

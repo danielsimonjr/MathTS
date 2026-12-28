@@ -14,6 +14,7 @@
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { extractFences } from './readme-fences.mjs';
@@ -320,6 +321,29 @@ function handled(code, start, open) {
 }
 
 /**
+ * A TypeScript method declaration looks like a bare call. Keep the exact offsets so a real
+ * call to the same method in this sample is still checked. Load the parser only for a
+ * suspected violation, since CI also imports hasAsyncSample before installing dependencies.
+ */
+function methodNameOffsets(code, lang) {
+  const ts = createRequire(import.meta.url)('typescript-parser');
+  const file = ts.createSourceFile(
+    lang === 'tsx' ? 'sample.tsx' : 'sample.ts',
+    code,
+    ts.ScriptTarget.Latest
+  );
+  const offsets = new Set();
+  function visit(node) {
+    if (ts.isMethodSignature(node) || ts.isMethodDeclaration(node)) {
+      offsets.add(node.name.getStart(file));
+    }
+    ts.forEachChild(node, visit);
+  }
+  visit(file);
+  return offsets;
+}
+
+/**
  * Lines of the fenced samples of a Markdown document that call an async export without `await`.
  * A call is `name(...)` or `receiver.name(...)` (a namespace import such as `stats.pageRank(g)`).
  * @param {string} markdown
@@ -332,6 +356,7 @@ export function unawaitedCalls(markdown, asyncNames) {
     if (!CODE_LANGS.has(fence.lang)) continue;
     const code = blank(fence.code);
     const { local, alias } = bindings(code, fence.code);
+    let methods;
     const callRe = /(?<![\w$.])((?:[A-Za-z_$][\w$]*\s*\.\s*)*)([A-Za-z_$][\w$]*)\s*\(/g;
     for (let m; (m = callRe.exec(code));) {
       const receivers = m[1].replace(/\s+/g, '');
@@ -342,6 +367,10 @@ export function unawaitedCalls(markdown, asyncNames) {
       if (receivers === '' && local.has(written) && !alias.has(written)) continue;
       const open = m.index + m[0].length - 1;
       if (handled(code, m.index, open)) continue;
+      if (!receivers) {
+        methods ??= methodNameOffsets(fence.code, fence.lang);
+        if (methods.has(m.index)) continue;
+      }
       const line = fence.code.slice(0, m.index).split('\n').length - 1;
       found.push(`${name}: ${fence.code.split('\n')[line].trim()}`);
     }

@@ -9,7 +9,7 @@
 > whose members are listed individually. Each export links to its reference
 > page under `docs/reference/exports`.
 
-Totals: **13,385** entries across 31 indexed surfaces. Excluded: 546 `create*` DI factories, 24 namespace aggregates, 1 `default` re-exports.
+Totals: **13,415** entries across 31 indexed surfaces. Excluded: 546 `create*` DI factories, 24 namespace aggregates, 1 `default` re-exports.
 
 ## @danielsimonjr/mathts-core
 
@@ -9096,51 +9096,84 @@ Root exports: 83. Excluded here: 49 `create*` DI factories, 0 namespace aggregat
 
 `.mtsw` reactive notebook runtime + `mtsw` CLI
 
-Root exports: 33. Excluded here: 0 `create*` DI factories, 0 namespace aggregates, 0 `default` re-exports.
+Root exports: 63. Excluded here: 0 `create*` DI factories, 0 namespace aggregates, 0 `default` re-exports.
 
 ### (root) (2)
 
 - [`runWorkbookWithTimeout`](<../reference/exports/workbook/(root)/r/runWorkbookWithTimeout.md>) · function · `(source: string, options: RunWorkbookWithTimeoutOptions): Promise<SerializedRunResult>`
 - [`WorkbookTimeoutError`](../reference/exports/workbook/WorkbookTimeoutError.md) · class · `new WorkbookTimeoutError(timeoutMs: number)`
 
-### document (21)
+### cli (1)
 
-- [`addCell`](../reference/exports/workbook/document/a-t/addCell.md) · function · `(wb: Workbook, spec: { id: string; type: CellType; content?: string; dependsOn?: string[]; }, position?: CellPosition): Workbook`
-- [`buildDependencyGraph`](../reference/exports/workbook/document/a-t/buildDependencyGraph.md) · function · `(cells: Cell[]): DependencyGraph`
-- [`detectCellType`](../reference/exports/workbook/document/a-t/detectCellType.md) · function · `(cell: Record<string, unknown>): CellType`
-- [`detectCycles`](../reference/exports/workbook/document/a-t/detectCycles.md) · function · `(graph: DependencyGraph): string[][]`
-- [`editCell`](../reference/exports/workbook/document/a-t/editCell.md) · function · `(wb: Workbook, id: string, changes: { content?: string; type?: CellType; dependsOn?: string[]; }): Workbook`
-- [`extractWorkbook`](../reference/exports/workbook/document/a-t/extractWorkbook.md) · function · `(archive: Uint8Array): Buffer`
-- [`getAncestors`](../reference/exports/workbook/document/a-t/getAncestors.md) · function · `(graph: DependencyGraph, id: string): string[]`
-- [`getDependents`](../reference/exports/workbook/document/a-t/getDependents.md) · function · `(graph: DependencyGraph, cellId: string): string[]`
-- [`moveCell`](../reference/exports/workbook/document/a-t/moveCell.md) · function · `(wb: Workbook, id: string, position: CellPosition): Workbook`
-- [`packWorkbook`](../reference/exports/workbook/document/a-t/packWorkbook.md) · function · `(source: Uint8Array): Buffer`
-- [`parseWorkbook`](../reference/exports/workbook/document/a-t/parseWorkbook.md) · function · `(content: string): ParseResult`
-- [`removeCell`](../reference/exports/workbook/document/a-t/removeCell.md) · function · `(wb: Workbook, id: string, options?: { force?: boolean; }): RemoveResult`
-- [`renameCell`](../reference/exports/workbook/document/a-t/renameCell.md) · function · `(wb: Workbook, oldId: string, newId: string): Workbook`
+- [`buildRenderDoc`](../reference/exports/workbook/buildRenderDoc.md) · function · `buildRenderDoc(workbook: Workbook, byId: Map<string, CellResult> | null, staticArchive?: boolean): RenderDoc`
+
+### document (28)
+
+- [`addCell`](../reference/exports/workbook/document/a-v/addCell.md) · function · `(wb: Workbook, spec: { id: string; type: CellType; content?: string; dependsOn?: string[]; }, position?: CellPosition): Workbook`
+- [`buildDependencyGraph`](../reference/exports/workbook/document/a-v/buildDependencyGraph.md) · function · `(cells: Cell[]): DependencyGraph`
+- [`detectCellType`](../reference/exports/workbook/document/a-v/detectCellType.md) · function · `(cell: Record<string, unknown>): CellType`
+- [`detectCycles`](../reference/exports/workbook/document/a-v/detectCycles.md) · function · `(graph: DependencyGraph): string[][]`
+- [`editCell`](../reference/exports/workbook/document/a-v/editCell.md) · function · `(wb: Workbook, id: string, changes: { content?: string; type?: CellType; dependsOn?: string[]; }): Workbook`
+- [`extractWorkbook`](../reference/exports/workbook/document/a-v/extractWorkbook.md) · function · `(archive: Uint8Array): Buffer`
+- [`getAncestors`](../reference/exports/workbook/document/a-v/getAncestors.md) · function · `(graph: DependencyGraph, id: string): string[]`
+- [`getDependents`](../reference/exports/workbook/document/a-v/getDependents.md) · function · `(graph: DependencyGraph, cellId: string): string[]`
+- [`isV2Version`](../reference/exports/workbook/document/a-v/isV2Version.md) · function · `(version: string | number | undefined): boolean`
+- [`moveCell`](../reference/exports/workbook/document/a-v/moveCell.md) · function · `(wb: Workbook, id: string, position: CellPosition): Workbook`
+- [`packWorkbook`](../reference/exports/workbook/document/a-v/packWorkbook.md) · function · `(source: Uint8Array): Buffer`
+- [`parseWorkbook`](../reference/exports/workbook/document/a-v/parseWorkbook.md) · function · `(content: string): ParseResult`
+- [`parseWorkbookDocument`](../reference/exports/workbook/document/a-v/parseWorkbookDocument.md) · function · `(doc: unknown): ParseResult`
+- [`removeCell`](../reference/exports/workbook/document/a-v/removeCell.md) · function · `(wb: Workbook, id: string, options?: { force?: boolean; }): RemoveResult`
+- [`renameCell`](../reference/exports/workbook/document/a-v/renameCell.md) · function · `(wb: Workbook, oldId: string, newId: string): Workbook`
 - [`SCHEMA_VERSION`](../reference/exports/workbook/SCHEMA_VERSION.md) · constant
-- [`serializeWorkbook`](../reference/exports/workbook/document/a-t/serializeWorkbook.md) · function · `(workbook: Workbook): string`
-- [`setMetadata`](../reference/exports/workbook/document/a-t/setMetadata.md) · function · `(wb: Workbook, changes: { title?: string; author?: string; description?: string; tags?: string[]; }): Workbook`
-- [`stripOutputs`](../reference/exports/workbook/document/a-t/stripOutputs.md) · function · `(workbook: Workbook): Workbook`
-- [`toDOT`](../reference/exports/workbook/document/a-t/toDOT.md) · function · `(graph: DependencyGraph): string`
-- [`toMermaid`](../reference/exports/workbook/document/a-t/toMermaid.md) · function · `(graph: DependencyGraph): string`
+- [`serializeWorkbook`](../reference/exports/workbook/document/a-v/serializeWorkbook.md) · function · `(workbook: Workbook): string`
+- [`setMetadata`](../reference/exports/workbook/document/a-v/setMetadata.md) · function · `(wb: Workbook, changes: { title?: string; author?: string; description?: string; tags?: string[]; }): Workbook`
+- [`stripOutputs`](../reference/exports/workbook/document/a-v/stripOutputs.md) · function · `(workbook: Workbook): Workbook`
+- [`SUPPORTED_CELL_TYPES`](../reference/exports/workbook/SUPPORTED_CELL_TYPES.md) · constant
+- [`toDOT`](../reference/exports/workbook/document/a-v/toDOT.md) · function · `(graph: DependencyGraph): string`
+- [`toMermaid`](../reference/exports/workbook/document/a-v/toMermaid.md) · function · `(graph: DependencyGraph): string`
 - [`topologicalSort`](../reference/exports/workbook/topologicalSort.md) · function · `topologicalSort(nodes: Map<string, DependencyNode>): string[]`
+- [`updateWorkbookCst`](../reference/exports/workbook/document/a-v/updateWorkbookCst.md) · function · `(originalYaml: string, next: Workbook): string`
+- [`V2_SUPPORTED_CELL_TYPES`](../reference/exports/workbook/V2_SUPPORTED_CELL_TYPES.md) · constant
+- [`validateChartSpecs`](../reference/exports/workbook/document/a-v/validateChartSpecs.md) · function · `(workbook: Workbook, parseChart?: typeof parseYamlSafe): string[]`
+- [`validateWorkbookObject`](../reference/exports/workbook/document/a-v/validateWorkbookObject.md) · function · `(input: unknown): ParseResult`
 - [`VERSION`](../reference/exports/workbook/VERSION.md) · constant
 
-### execution (7)
+### execution (27)
 
+- [`CellHandlerRegistry`](../reference/exports/workbook/CellHandlerRegistry.md) · class · `new CellHandlerRegistry()`
+- [`clearExpressionCache`](../reference/exports/workbook/execution/c-s/clearExpressionCache.md) · function · `(): void`
+- [`codeCellHandler`](../reference/exports/workbook/codeCellHandler.md) · constant
+- [`CompiledExpressionCache`](../reference/exports/workbook/CompiledExpressionCache.md) · class · `new CompiledExpressionCache(maxEntries?: number)`
+- [`compileExpressionCached`](../reference/exports/workbook/execution/c-s/compileExpressionCached.md) · function · `(source: string): CompiledExpression`
+- [`configureBackend`](../reference/exports/workbook/execution/c-s/configureBackend.md) · function · `(preference?: WorkbookBackendPreference): Promise<BackendDiagnostics>`
+- [`createDefaultCellRegistry`](../reference/exports/workbook/execution/c-s/createDefaultCellRegistry.md) · function · `(): CellHandlerRegistry`
 - [`createDocument`](../reference/exports/workbook/execution/c-s/createDocument.md) · function · `(path: string, source: string, overwrite?: boolean): DocumentFile`
-- [`createExecutor`](../reference/exports/workbook/execution/c-s/createExecutor.md) · function · `(workbook: Workbook): WorkbookExecutor`
+- [`createExecutor`](../reference/exports/workbook/execution/c-s/createExecutor.md) · function · `(workbook: Workbook, options?: WorkbookExecutorOptions): WorkbookExecutor`
+- [`dataCellHandler`](../reference/exports/workbook/dataCellHandler.md) · constant
+- [`equationCellHandler`](../reference/exports/workbook/equationCellHandler.md) · constant
+- [`exportCellHandler`](../reference/exports/workbook/exportCellHandler.md) · constant
+- [`getBackendDiagnostics`](../reference/exports/workbook/execution/c-s/getBackendDiagnostics.md) · function · `(): BackendDiagnostics`
+- [`getEnvBackendOverride`](../reference/exports/workbook/execution/c-s/getEnvBackendOverride.md) · function · `(): WorkbookBackendPreference | undefined`
+- [`getExpressionCacheSize`](../reference/exports/workbook/execution/c-s/getExpressionCacheSize.md) · function · `(): number`
 - [`handleRequest`](../reference/exports/workbook/execution/c-s/handleRequest.md) · function · `(session: Session, request: JsonRpcRequest): Promise<HandleResult>`
+- [`importCellHandler`](../reference/exports/workbook/importCellHandler.md) · constant
+- [`markdownCellHandler`](../reference/exports/workbook/markdownCellHandler.md) · constant
+- [`parseWorkbookBackendPreference`](../reference/exports/workbook/execution/c-s/parseWorkbookBackendPreference.md) · function · `(raw: unknown): WorkbookBackendPreference | undefined`
 - [`readDocument`](../reference/exports/workbook/execution/c-s/readDocument.md) · function · `(path: string): DocumentFile`
+- [`resetBackendState`](../reference/exports/workbook/execution/c-s/resetBackendState.md) · function · `(): void`
 - [`saveDocument`](../reference/exports/workbook/execution/c-s/saveDocument.md) · function · `(path: string, workbook: Workbook, original?: DocumentFile, options?: { createOnly?: boolean; }): DocumentFile`
 - [`Session`](../reference/exports/workbook/Session.md) · class · `new Session()`
-- [`WorkbookExecutor`](../reference/exports/workbook/WorkbookExecutor.md) · class · `new WorkbookExecutor(workbook: Workbook)`
+- [`tensorCellHandler`](../reference/exports/workbook/tensorCellHandler.md) · constant
+- [`testCellHandler`](../reference/exports/workbook/testCellHandler.md) · constant
+- [`visualizationCellHandler`](../reference/exports/workbook/visualizationCellHandler.md) · constant
+- [`WorkbookExecutor`](../reference/exports/workbook/WorkbookExecutor.md) · class · `new WorkbookExecutor(workbook: Workbook, options?: WorkbookExecutorOptions)`
 
-### render (3)
+### render (5)
 
 - [`formatResult`](../reference/exports/workbook/render/f-t/formatResult.md) · function · `(value: unknown): string`
 - [`mathMLToSVG`](../reference/exports/workbook/render/f-t/mathMLToSVG.md) · function · `(mathml: string, options?: MathSvgOptions): string`
+- [`toHTML`](../reference/exports/workbook/render/f-t/toHTML.md) · function · `(doc: RenderDoc, options?: ToHtmlOptions): string`
+- [`toIpynb`](../reference/exports/workbook/render/f-t/toIpynb.md) · function · `(doc: RenderDoc): string`
 - [`toTeX`](../reference/exports/workbook/render/f-t/toTeX.md) · function · `(doc: RenderDoc, options?: ToTexOptions): string`
 
 ## @danielsimonjr/mathts-plot

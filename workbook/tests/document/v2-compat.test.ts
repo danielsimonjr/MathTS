@@ -8,6 +8,78 @@ import {
   validateWorkbookObject,
 } from '../../src/document/parser.js';
 import { updateSource } from '../../src/document/update-source.js';
+import { createExecutor } from '../../src/execution/executor.js';
+
+describe('v2 dependency renames', () => {
+  it('preserves indexed contractions, comments, unrelated symbols and cached inputs', async () => {
+    const source = `version: "2.0"
+cells:
+  - { id: A, tensor: "values: [[1, 2], [3, 4]]", output: [[1, 2], [3, 4]] }
+  - { id: A_j, code: "2" }
+  - id: tr
+    depends_on: [A, A_j]
+    tensor: "trace := A_{ii} + A_ii + A_j # A stays in comments"
+    output: 12
+`;
+    const original = parseWorkbook(source).workbook!;
+    const renamed = renameCell(original, 'A', 'M');
+    expect(renamed.cells[2].content).toBe('trace := M_{ii} + M_ii + A_j # A stays in comments');
+    expect(renamed.cells[2].dependsOn).toEqual(['M', 'A_j']);
+    expect(renamed.cells[2].output).toBeUndefined();
+    expect(renamed.cells[0].output).toEqual([
+      [1, 2],
+      [3, 4],
+    ]);
+    expect(original.cells[2].output).toBe(12);
+    const saved = parseWorkbook(updateWorkbookCst(source, renamed)).workbook!;
+    const executor = createExecutor(saved);
+    await executor.runAll();
+    expect(executor.getOutput('tr')).toBe(12);
+  });
+
+  it('distinguishes a dependency from index labels, coordinates and literal paths', async () => {
+    const source = `version: "2.0"
+cells:
+  - { id: i, code: "2" }
+  - { id: A, tensor: "values: [[1, 2], [3, 4]]" }
+  - id: scaled
+    depends_on: [i, A]
+    tensor:
+      coordinates: [i]
+      expression: "value := i * A_{i,i}"
+  - id: artifact
+    depends_on: [i]
+    export: {source: i, format: json, target: "i/i.json", options: {label: i}}
+  - { id: lib, depends_on: [i], import: "./i.mtsw" }
+`;
+    const renamed = renameCell(parseWorkbook(source).workbook!, 'i', 'factor');
+    expect(renamed.cells[2].content).toContain('factor * A_{i,i}');
+    expect(renamed.cells[2].content).toContain('coordinates:\n  - i');
+    expect(renamed.cells[4].content).toBe('./i.mtsw');
+    const executor = createExecutor(renamed);
+    await executor.runAll();
+    expect(executor.getOutput('scaled')).toBe(10);
+    expect(executor.getOutput('artifact')).toMatchObject({
+      sourceCell: 'factor',
+      target: 'i/i.json',
+      options: { label: 'i' },
+    });
+  });
+
+  it('uses braces if a compact subscript would resolve to another dependency', async () => {
+    const wb = parseWorkbook(`version: "2.0"
+cells:
+  - { id: A, tensor: "values: [[5]]" }
+  - { id: B_ii, code: "2" }
+  - { id: tr, depends_on: [A, B_ii], tensor: "tr := A_ii + B_ii" }
+`).workbook!;
+    const renamed = renameCell(wb, 'A', 'B');
+    expect(renamed.cells[2].content).toBe('tr := B_{ii} + B_ii');
+    const executor = createExecutor(renamed);
+    await executor.runAll();
+    expect(executor.getOutput('tr')).toBe(7);
+  });
+});
 
 describe('v1 annotations and v2 structure', () => {
   it('keeps existing v1 custom fields intact through validation, MDZ editing and text serialization', () => {

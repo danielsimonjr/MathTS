@@ -14,7 +14,7 @@
 stripOutputs(workbook: Workbook): Workbook
 ```
 
-**See Also:** [`detectCellType`](detectCellType.md) · [`parseWorkbook`](parseWorkbook.md) · [`serializeWorkbook`](serializeWorkbook.md)
+**See Also:** [`detectCellType`](detectCellType.md) · [`isV2Version`](isV2Version.md) · [`parseWorkbook`](parseWorkbook.md) · [`parseWorkbookDocument`](parseWorkbookDocument.md) · [`serializeWorkbook`](serializeWorkbook.md) · [`validateWorkbookObject`](validateWorkbookObject.md)
 <!-- END GENERATED -->
 
 Strip the cached outputs and errors from a workbook and return a new workbook.

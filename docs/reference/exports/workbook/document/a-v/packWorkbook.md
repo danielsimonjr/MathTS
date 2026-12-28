@@ -21,6 +21,9 @@ Package the original UTF-8 YAML bytes and a static Markdown preview in an MDZ wo
 
 ## Details
 
+The MDZ profile accepts YAML with `version: "1.0"` or no version field.
+Keep version 2.0 workbooks in `.mtsw` files. Packing never downgrades a workbook.
+
 Pass the source bytes directly to preserve comments, line endings and cached
 results. Review those values before sharing. Packing checks the workbook, its
 dependencies and chart references without evaluating cells. Invalid workbooks

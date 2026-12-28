@@ -22,7 +22,7 @@ Recover the original MathTS YAML bytes from an MDZ workbook without running cell
 ## Details
 
 The reader checks the ZIP layout, profile, permissions, byte counts and both
-SHA-256 digests. It validates the source and compares the regenerated preview
+SHA-256 digests. It validates the version 1.0 YAML and compares the regenerated preview
 with the stored Markdown. An invalid or unsupported distribution throws an error.
 The archive is unsigned. Inspect the source before running a recovered workbook.
 
