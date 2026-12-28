@@ -1,31 +1,17 @@
 #!/usr/bin/env node
 /**
  * Documentation gates for docs-only and tools-only pull requests (CI Test 22.x leg).
- * Runs every vitest and node:test entry of `tools/ci/docs-only-manifest.json` after
- * `bun run build`, and exits 1 on any failure.
- *
- * Because tooling under `tools/` (except `tools/ci/`) ships through this track, the runner
- * takes a changed-file list (CHANGED_FILES, or the git diff of BASE_SHA...HEAD_SHA in the CI
- * step) and adds, beside the manifest gates:
- *
- * - every changed node:test file under tooling (`tools/`-relative `*.test.mjs`), run under
- *   `node --test`;
- * - for every other changed tool module (a `tools/`-relative `.mjs`), the node test beside it
- *   when one exists in the same folder or in `tools/test/`;
- * - for every changed NON-`.mjs` tool file (a JSON config, baseline or `.ts` benchmark under
- *   `tools/` except `tools/ci/`), the node test of its pinned checker when one exists (the
- *   layout allowlist: `tools/test/check-layout.test.mjs` plus the CLI
- *   `node tools/test/check-layout.mjs`), else every `tools/test/*.test.mjs` whose source
- *   names the file's basename, else — fail-closed — every `tools/test/*.test.mjs`;
- * - scoped prettier --check and oxlint passes over the changed `tools/**` files (the
- *   repo-wide Lint step is skipped on non-code pull requests).
- *
- * Fail-closed: when the changed-file list cannot be read, every node test under `tools/test/`
- * runs and the lint passes cover all of `tools/` instead.
+ * Use the same plan to decide whether CI needs a build and which checks to run.
+ * Changed tools get their tests and scoped formatting and lint. The Workbench desktop
+ * workflow already builds, tests and smoke-tests tools/workbench on every such PR.
+ * An unrecognized scope keeps the manifest. An unreadable diff also runs the full
+ * tools/test fallback, with formatting and lint over all of tools/.
  */
 import { spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { hasAsyncSample } from '../test/async-exports.mjs';
+import { selectDocsGates, standaloneTest } from './select-docs-gates.mjs';
 import { repoRoot } from '../test/workspaces.mjs';
 
 const manifest = JSON.parse(
@@ -139,14 +125,18 @@ export function selectToolCommands(changedPaths) {
  * @param {string[]} changedPaths
  * @param {(absolutePath: string) => boolean} [pathExists] existsSync of the repo-rooted path
  * @param {() => {file: string, source: string}[]} [scanToolsTests]
+ * @param {boolean} [desktopCovered] whether the Workbench workflow covers this diff
  * @returns {string[]} repo-relative test paths, sorted and unique
  */
 export function selectToolTests(
   changedPaths,
   pathExists = existsSync,
-  scanToolsTests = defaultToolsTestScan
+  scanToolsTests = defaultToolsTestScan,
+  desktopCovered = false
 ) {
   const selected = new Set();
+  let scanned;
+  const scanOnce = () => (scanned ??= scanToolsTests());
   for (const raw of changedPaths) {
     const path = raw.replace(/\\/g, '/').trim();
     if (!path.startsWith('tools/')) continue;
@@ -154,9 +144,15 @@ export function selectToolTests(
       selected.add(path);
       continue;
     }
+    const standalone = standaloneTest(path);
+    if (standalone) {
+      selected.add(standalone);
+      if (!path.endsWith('.mjs')) continue;
+    }
     if (!path.endsWith('.mjs')) {
+      if (desktopCovered && path.startsWith('tools/workbench/')) continue;
       if (isGatedNonMjsToolFile(path)) {
-        for (const test of nonMjsToolTests(path, scanToolsTests)) selected.add(test);
+        for (const test of nonMjsToolTests(path, scanOnce)) selected.add(test);
       }
       continue;
     }
@@ -215,7 +211,8 @@ export function toolsTestFallback(entries) {
  */
 export async function readChangedFiles(
   env = process.env,
-  spawnGit = (args) => spawnSync('git', args, { cwd: repoRoot, encoding: 'utf8' })
+  spawnGit = (args) =>
+    spawnSync('git', args, { cwd: repoRoot, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
 ) {
   const fromEnv = env.CHANGED_FILES?.trim();
   if (fromEnv) {
@@ -230,19 +227,17 @@ export async function readChangedFiles(
     'diff',
     '--no-renames',
     '--name-only',
+    '-z',
     `${BASE_SHA.trim()}...${HEAD_SHA.trim()}`,
   ]);
   if (result.error || result.status !== 0) return null;
-  return result.stdout
-    .split('\n')
-    .map((line) => line.trim())
-    .filter(Boolean);
+  return result.stdout.split('\0').filter(Boolean);
 }
 
-/** Run a subprocess and exit the runner on non-zero status. */
-function run(label, args, cwd = repoRoot) {
+/** Execute a program with literal arguments, including file names supplied by the diff. */
+function run(label, args, cwd = repoRoot, program = process.execPath) {
   console.log(`\n::group::${label}`);
-  const child = spawnSync(process.execPath, args, { cwd, stdio: 'inherit' });
+  const child = spawnSync(program, args, { cwd, stdio: 'inherit' });
   console.log('::endgroup::');
   if (child.status !== 0) {
     console.error(`run-docs-only-tests: ${label} failed (exit ${child.status ?? 'error'})`);
@@ -261,7 +256,7 @@ export function toolTestArgs(file) {
   return ['--test', file];
 }
 
-/** Run a shell command (of the manifest, or a derived lint pass) and exit on failure. */
+/** Only trusted, static commands from the manifest and the pinned checkers run in a shell. */
 function runCommand(label, cmd, cwd = repoRoot) {
   console.log(`\n::group::${label}`);
   const child = spawnSync(cmd, { cwd, stdio: 'inherit', shell: true });
@@ -299,70 +294,129 @@ function isEntryPoint() {
   return process.argv[1].replaceAll('\\', '/').endsWith('tools/ci/run-docs-only-tests.mjs');
 }
 
+// Only tests known to read sources or fixtures alone can run without package builds.
+const sourceTests = new Set([
+  'tools/test/ab-harness.test.mjs',
+  'tools/test/check-changelog-fragment.test.mjs',
+  'tools/test/check-code-docs.test.mjs',
+  'tools/test/check-compat-clones.test.mjs',
+  'tools/test/check-coverage-floors.test.mjs',
+  'tools/test/check-export-lock.test.mjs',
+  'tools/test/check-layout.test.mjs',
+  'tools/test/check-runtime-deps.test.mjs',
+  'tools/test/check-skip-budget.test.mjs',
+  'tools/test/check-typecheck-graph.test.mjs',
+  'tools/test/chunking-for-files.test.mjs',
+  'tools/test/classify-pr-changes.test.mjs',
+  'tools/test/compress-for-context.test.mjs',
+  'tools/test/detect-changes-full-suite.test.mjs',
+  'tools/test/docs-only-ci-guard.test.mjs',
+  'tools/test/gen-benchmark-results.test.mjs',
+  'tools/test/run-docs-only-runner.test.mjs',
+  'tools/test/scalar-search-harness.test.mjs',
+  'tools/test/select-docs-gates.test.mjs',
+  'tools/test/workflow-policy.test.mjs',
+]);
+
+function hasDesktopWorkflow(changed) {
+  // GitHub evaluates path filters against the first 300 files only.
+  if (changed.length > 300 || !changed.some((p) => p.startsWith('tools/workbench/'))) return false;
+  const workflow = join(repoRoot, '.github/workflows/workbench.yml');
+  if (!existsSync(workflow)) return false;
+  const source = readFileSync(workflow, 'utf8');
+  return (
+    source.includes("'tools/workbench/**'") && source.includes('npm test --prefix tools/workbench')
+  );
+}
+
+/** Decide both the build and the test selection before reading any built outputs. */
+export function docsPlan(changed) {
+  // --no-renames reports a removed test and its replacement. Run the remaining
+  // suite rather than asking Node to load a deleted file. Pinned gates still apply.
+  const removed = new Set(
+    changed?.filter((p) => isToolsTestPath(p) && !existsSync(join(repoRoot, p)))
+  );
+  const fallback = !changed?.length || removed.size > 0;
+  const desktopCovered = !fallback && hasDesktopWorkflow(changed);
+  const missingDesktop = !desktopCovered && changed?.some((p) => p.startsWith('tools/workbench/'));
+  const gates = selectDocsGates(manifest, fallback || missingDesktop ? null : changed, (path) =>
+    hasAsyncSample(readFileSync(join(repoRoot, path), 'utf8'))
+  );
+  const presentTests = changed?.filter((p) => !removed.has(p)) ?? [];
+  const selected = selectToolTests(presentTests, existsSync, defaultToolsTestScan, desktopCovered);
+  if (fallback) selected.push(...toolsTestFallback(readdirSync(join(repoRoot, 'tools/test'))));
+  const nodeTest = [...new Set([...gates.nodeTest, ...selected])];
+  const commands = [...new Set([...selectToolCommands(presentTests), ...gates.commands])];
+  const buildRequired =
+    gates.vitest.length > 0 ||
+    nodeTest.some((path) => !sourceTests.has(path)) ||
+    commands.some((command) => command !== 'node tools/test/check-layout.mjs');
+  return { vitest: gates.vitest, nodeTest, commands, buildRequired };
+}
+
+/** Preserve the root format:check file types. Prettier still applies .prettierignore. */
+export function formatTargets(changed, exists = existsSync) {
+  return [...new Set(changed)].filter(
+    (path) => /\.(?:ts|tsx|js|jsx|json|md)$/.test(path) && exists(join(repoRoot, path))
+  );
+}
+
+function checkPaths(tool, flags, files) {
+  // Bound each invocation even when a generator changes thousands of reference pages.
+  for (let start = 0; start < files.length; start += 250) {
+    const batch = files.slice(start, start + 250);
+    run(`${tool} ${batch.length} paths`, [tool, ...flags, '--', ...batch], repoRoot, 'bunx');
+  }
+}
+
+/** Keep packages and name filters isolated when sharing a Vitest process. */
+export function vitestGroups(entries) {
+  const groups = new Map();
+  for (const entry of entries) {
+    const file = typeof entry === 'string' ? entry : entry.file;
+    const target = vitestTarget(file);
+    const path = target.args.pop();
+    if (entry.testNamePattern) target.args.push('-t', entry.testNamePattern);
+    const key = JSON.stringify(target);
+    if (!groups.has(key)) groups.set(key, target);
+    groups.get(key).args.push(path);
+  }
+  return [...groups.values()];
+}
+
 async function main() {
   if (typeof globalThis.Bun !== 'undefined') {
     console.error('run-docs-only-tests: use Node, not Bun.');
     process.exit(1);
   }
-
-  if (!existsSync(vitestBin)) {
-    console.error('run-docs-only-tests: vitest missing — run bun install');
-    process.exit(1);
-  }
-
-  for (const entry of manifest.vitest) {
-    if (typeof entry === 'string') {
-      const target = vitestTarget(entry);
-      run(`vitest ${entry}`, target.args, target.cwd);
-      continue;
-    }
-    const target = vitestTarget(entry.file);
-    target.args.push('-t', entry.testNamePattern);
-    run(`vitest ${entry.file} (${entry.testNamePattern})`, target.args, target.cwd);
-  }
-
-  for (const rel of manifest.nodeTest ?? []) {
-    run(`node --test ${rel}`, ['--test', rel]);
-  }
-
-  // Tooling under tools/ (except tools/ci/) ships through this track: every changed tool's
-  // own node test runs here — non-`.mjs` files (JSON configs, baselines, `.ts` benchmarks)
-  // select the tests that read them, fail-closed to all of tools/test/ when none does, and
-  // an unreadable changed-file list runs every node:test file under tools/test/ — beside the
-  // manifest gates, then the pinned data-file commands and the scoped passes below.
   const changed = await readChangedFiles();
-  const selected =
-    changed === null
-      ? toolsTestFallback(readdirSync(join(repoRoot, 'tools/test')))
-      : selectToolTests(changed);
-  for (const rel of selected) {
+  if (process.argv[2] === '--format') {
+    if (!changed?.length) run('Full format check', ['run', 'format:check'], repoRoot, 'bun');
+    else checkPaths('prettier', ['--check'], formatTargets(changed));
+    return;
+  }
+
+  const plan = docsPlan(changed);
+  if (process.argv[2] === '--build-required') {
+    console.log(`build_required=${plan.buildRequired}`);
+    return;
+  }
+
+  console.log(
+    `Docs plan: ${plan.vitest.length} Vitest files, ${plan.nodeTest.length} Node tests, ${plan.commands.length} commands, build=${plan.buildRequired}`
+  );
+  for (const { args, cwd } of vitestGroups(plan.vitest)) {
+    run(`vitest ${args.slice(2).join(' ')}`, args, cwd);
+  }
+  for (const rel of plan.nodeTest) {
     const args = toolTestArgs(rel);
-    run(`node ${args.join(' ')}`, args, repoRoot);
-  }
-  for (const command of changed === null ? [] : selectToolCommands(changed)) {
-    runCommand(command, command);
+    run(`node ${args.join(' ')}`, args);
   }
 
-  const lintTargets = changed === null ? ['tools'] : toolsLintTargets(changed);
-  if (lintTargets.length > 0) {
-    const list = lintTargets.map((file) => `"${file}"`).join(' ');
-    const scope =
-      changed === null ? 'tools (fallback)' : `${lintTargets.length} changed tool files`;
-    runCommand(`prettier --check ${scope}`, `bunx prettier --check ${list}`);
-    // JSON data files and baselines have no lint; their content is gated by the selection
-    // above instead. An oxlint pass over a bare JSON path exits 1 with no report.
-    const oxlintList = changed === null ? list : oxlintTargets(changed);
-    if (oxlintList.length > 0) {
-      const oxlintScope =
-        changed === null ? 'tools (fallback)' : `${oxlintList.length} changed code files`;
-      const files = oxlintList.map((file) => `"${file}"`).join(' ');
-      runCommand(`oxlint ${oxlintScope}`, `bunx oxlint --deny-warnings ${files}`);
-    }
-  }
-
-  for (const cmd of manifest.commands ?? []) {
-    runCommand(cmd, cmd);
-  }
+  const present = changed?.filter((path) => existsSync(join(repoRoot, path)));
+  checkPaths('prettier', ['--check'], !changed?.length ? ['tools'] : toolsLintTargets(present));
+  checkPaths('oxlint', ['--deny-warnings'], !changed?.length ? ['tools'] : oxlintTargets(present));
+  for (const command of plan.commands) runCommand(command, command);
 
   console.log('run-docs-only-tests: all documentation gates passed');
 }

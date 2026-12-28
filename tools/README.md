@@ -5,6 +5,30 @@ are NOT part of the shipped library — none is a workspace member, none is buil
 package, and **package `src/` and test files must never import or use them** (provenance
 comments citing a benchmark are fine; usage is not). Run them at the repo level.
 
+## CI for documentation and tools
+
+For pull requests limited to documentation, tools and repository metadata,
+CI checks formatting on changed files and runs the affected documentation and
+tool tests on Node 22. A prose edit can skip the workspace build. JavaScript
+and TypeScript samples keep their checks against built packages. Reference
+pages keep the generator checks, including the dependency graph.
+
+To reproduce the checks from the repository root after a frozen install,
+set `BASE_SHA` and `HEAD_SHA` to the two commits or set `CHANGED_FILES` to
+newline-separated repository paths. Run these commands with Node 22.
+
+```sh
+node tools/ci/run-docs-only-tests.mjs --format
+node tools/ci/run-docs-only-tests.mjs --build-required
+# Run bun run build here if the previous command prints build_required=true.
+node tools/ci/run-docs-only-tests.mjs
+```
+
+The selector in `tools/ci/select-docs-gates.mjs` keeps the full documentation
+manifest for unknown inputs and mixed scopes. Missing change lists also
+select every `tools/test/*.test.mjs` file. Changes to `tools/ci/`, workflows
+and release pull requests run the full CI suite.
+
 ## Dependency graph
 
 | Tool                                 | What                                                                                                                                                                                        | Run                                                                                                                                              |

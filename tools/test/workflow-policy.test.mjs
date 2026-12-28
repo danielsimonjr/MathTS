@@ -69,6 +69,11 @@ function loadActions() {
 
 const WORKFLOWS = loadWorkflows();
 const ACTIONS = loadActions();
+const ci = WORKFLOWS.find(({ name }) => name === 'workflows/ci.yml').doc;
+const diffEnv = {
+  BASE_SHA: '${{ github.event.pull_request.base.sha }}',
+  HEAD_SHA: '${{ github.event.pull_request.head.sha }}',
+};
 
 /** The triggers of a workflow, as a list of event names. */
 function eventNames(doc) {
@@ -288,12 +293,9 @@ test('a global npm install in a workflow runs no install script', () => {
 });
 
 test('Node 22 documentation tests install the same pinned repo-tools as architecture checks', () => {
-  const ci = parse(readFileSync(join(WORKFLOWS_DIR, 'ci.yml'), 'utf8'));
   assert.match(ci.env.REPO_TOOLS_VERSION, /^\d+\.\d+\.\d+$/);
   const steps = ci.jobs['test-22'].steps;
-  const gate = steps.findIndex((step) =>
-    step.run?.includes('node tools/ci/run-docs-only-tests.mjs')
-  );
+  const gate = steps.findIndex((step) => step.run === 'node tools/ci/run-docs-only-tests.mjs');
   const install = ci.jobs['architecture-docs'].steps.find(
     (step) => step.id === 'install_repo_tools'
   );
@@ -302,6 +304,72 @@ test('Node 22 documentation tests install the same pinned repo-tools as architec
   assert.ok(
     steps.slice(0, gate).some((step) => step.run === install.run && step.if === steps[gate].if),
     'Install repo-tools whenever the documentation runner can select check-code-docs.test.mjs'
+  );
+});
+
+test('the docs build decision and gates use the same diff, and code always builds', () => {
+  const steps = ci.jobs['test-22'].steps;
+  const plan = steps.findIndex((step) => step.id === 'docs_plan');
+  const build = steps.findIndex((step) => step.run === 'bun run build');
+  const gate = steps.findIndex((step) => step.run === 'node tools/ci/run-docs-only-tests.mjs');
+  assert.ok(plan >= 0 && plan < build && build < gate);
+  assert.equal(
+    steps[plan].run,
+    'node tools/ci/run-docs-only-tests.mjs --build-required >> "$GITHUB_OUTPUT"'
+  );
+  const docs = "needs.test-plan.outputs.docs_gates == 'true' && matrix.node-version == '22.x'";
+  for (const step of [steps[plan], steps[gate]]) {
+    assert.equal(step.if, docs);
+    assert.deepEqual(step.env, diffEnv);
+  }
+  assert.equal(
+    steps[build].if,
+    `needs.test-plan.outputs.non_code != 'true' || (${docs} && steps.docs_plan.outputs.build_required != 'false')`
+  );
+  assert.equal(
+    ciStepProblem(
+      'node --test tools/test/run-docs-only-runner.test.mjs tools/test/select-docs-gates.test.mjs'
+    ),
+    null
+  );
+});
+
+test('CI schedules workers before checkout and keeps the named checks', () => {
+  const jobs = ci.jobs;
+  const plan = jobs['test-plan'];
+  const detecting = Object.keys(jobs).filter((id) =>
+    jobs[id].steps?.some((step) => step.uses === './.github/actions/detect-changes')
+  );
+  assert.deepEqual(detecting.sort(), ['compile', 'test-plan']);
+  for (const [key, workers, id, name] of [
+    ['22', ['test-22'], 'test-22-result', 'Test (22.x)'],
+    ['24', ['test-24'], 'test-24-result', 'Test (24.x)'],
+    ['coverage', ['coverage-packages', 'coverage-compat'], 'coverage', 'Coverage'],
+  ]) {
+    const expected = 'expected_' + key;
+    assert.equal(plan.outputs[expected], '${{ steps.schedule.outputs.' + expected + ' }}');
+    for (const worker of workers) {
+      assert.equal(jobs[worker].needs, 'test-plan');
+      assert.equal(jobs[worker].if, `needs.test-plan.outputs.${expected} == 'success'`);
+    }
+    const result = jobs[id];
+    assert.equal(result.name, name);
+    assert.deepEqual(result.needs, ['test-plan', ...workers]);
+    assert.equal(result.if, 'always()');
+    assert.equal(result.steps[0].if, undefined);
+    assert.equal(result.steps[0].env.PLAN, '${{ needs.test-plan.result }}');
+    assert.equal(result.steps[0].env.EXPECTED, '${{ needs.test-plan.outputs.' + expected + ' }}');
+    for (const step of result.steps.slice(1)) assert.equal(step.if, jobs[workers[0]].if);
+  }
+  assert.equal(jobs.browser.name, 'Browser (WebGPU smoke)');
+  assert.equal(jobs.browser.if, undefined);
+  assert.equal(jobs.browser.needs, 'test-plan');
+  for (const step of jobs.browser.steps.slice(1)) {
+    assert.equal(step.if, "needs.test-plan.outputs.non_code != 'true'");
+  }
+  assert.equal(
+    jobs['benchmark-baseline'].if,
+    "needs.test-plan.outputs.non_code != 'true' && needs.test-plan.outputs.compat_test_only != 'true'"
   );
 });
 
@@ -345,6 +413,91 @@ const bashTest = (name, fn) =>
 
 // Windows names the variable `Path`. A second key `PATH` in one environment is ambiguous.
 const PATH_KEY = Object.keys(process.env).find((key) => key.toLowerCase() === 'path') ?? 'PATH';
+
+/** Run a workflow shell step with the same stop-on-error behavior as GitHub Actions. */
+function runCiScript(script, env, cwd) {
+  return spawnSync(BASH, ['--noprofile', '--norc', '-e', '-c', script], {
+    cwd,
+    encoding: 'utf8',
+    env: { [PATH_KEY]: process.env[PATH_KEY], ...env },
+  });
+}
+
+bashTest('format checks use the changed files only on a positive non-code verdict', () => {
+  const step = ci.jobs.compile.steps.find((step) => step.id === 'format');
+  assert.equal(step.if, undefined);
+  assert.deepEqual(step.env, { ...diffEnv, NON_CODE: '${{ steps.changes.outputs.non_code }}' });
+  const stubs = 'node() { echo node "$@"; }\nbun() { echo bun "$@"; }\n';
+  for (const NON_CODE of ['true', 'false', '']) {
+    const result = runCiScript(stubs + step.run, { NON_CODE });
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(
+      result.stdout.trim(),
+      NON_CODE === 'true'
+        ? 'node tools/ci/run-docs-only-tests.mjs --format'
+        : 'bun run format:check'
+    );
+  }
+});
+
+bashTest('test plan distinguishes inert, docs and tools, changed-code, and full runs', () => {
+  const step = ci.jobs['test-plan'].steps.find((step) => step.id === 'schedule');
+  const cwd = mkdtempSync(join(tmpdir(), 'ci-plan-'));
+  try {
+    for (const [NON_CODE, DOCS_GATES, FULL_SUITE, expected] of [
+      ['true', 'false', 'false', ['skipped', 'skipped', 'skipped']],
+      ['true', 'true', 'false', ['success', 'skipped', 'skipped']],
+      ['false', 'false', 'false', ['success', 'success', 'skipped']],
+      ['false', 'false', 'true', ['success', 'success', 'success']],
+      ['false', 'false', '', null],
+    ]) {
+      const env = { NON_CODE, DOCS_GATES, FULL_SUITE, GITHUB_OUTPUT: 'plan' };
+      const output = join(cwd, 'plan');
+      writeFileSync(output, '');
+      const result = runCiScript(step.run, env, cwd);
+      if (!expected) {
+        assert.notEqual(result.status, 0);
+        continue;
+      }
+      assert.equal(result.status, 0, result.stderr);
+      const actual = Object.fromEntries(
+        readFileSync(output, 'utf8')
+          .trim()
+          .split(/\r?\n/)
+          .map((line) => line.split('='))
+      );
+      assert.deepEqual(
+        [actual.expected_22, actual.expected_24, actual.expected_coverage],
+        expected
+      );
+    }
+  } finally {
+    rmSync(cwd, { recursive: true, force: true });
+  }
+});
+
+bashTest('named checks pass only when the complete matrix matches a successful plan', () => {
+  for (const id of ['test-22-result', 'test-24-result', 'coverage']) {
+    const step = ci.jobs[id].steps[0];
+    const fields = id === 'coverage' ? ['PACKAGES', 'COMPAT'] : ['EXECUTION'];
+    for (const [PLAN, EXPECTED, status, pass] of [
+      ['success', 'success', 'success', true],
+      ['success', 'skipped', 'skipped', true],
+      ['success', 'success', 'skipped', false],
+      ['success', 'success', 'failure', false],
+      ['success', 'skipped', 'cancelled', false],
+      ['failure', 'skipped', 'skipped', false],
+      ['success', '', '', false],
+    ]) {
+      const env = { PLAN, EXPECTED, ...Object.fromEntries(fields.map((key) => [key, status])) };
+      assert.equal(runCiScript(step.run, env).status === 0, pass, `${id} ${JSON.stringify(env)}`);
+    }
+  }
+  for (const COMPAT of ['skipped', 'failure']) {
+    const env = { PLAN: 'success', EXPECTED: 'success', PACKAGES: 'success', COMPAT };
+    assert.notEqual(runCiScript(ci.jobs.coverage.steps[0].run, env).status, 0);
+  }
+});
 
 /**
  * Run the comparison step with a stub `npm` that answers `latest`, in a folder whose
