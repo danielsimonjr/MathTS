@@ -110,6 +110,7 @@ export class DesktopHost implements Workbench {
 
   async preview(source: string): Promise<string> {
     if (this.disposed) throw new Error('Workbench window is closing.');
+    if (this.previewing) throw new Error('Wait for the current equation preview to finish.');
     const controller = new AbortController();
     this.previewing = controller;
     try {

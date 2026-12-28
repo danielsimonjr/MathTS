@@ -40,6 +40,14 @@ function setup(t: TestContext, timeout?: number) {
   return { host, dir, dialog };
 }
 
+test('a rejected second preview leaves the active worker cancellable on dispose', async (t) => {
+  const { host } = setup(t);
+  const active = host.preview('1 + 1');
+  await assert.rejects(host.preview('2 + 2'), /current equation preview/);
+  host.dispose();
+  await assert.rejects(active, /preview cancelled/);
+});
+
 test('cancelled dialogs and invalid dirty updates leave the document alone', async (t) => {
   const { host } = setup(t);
   assert.equal(await host.open(), null);
