@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
-import { writeFileAtomic } from '../execution/fs-atomic.js';
+import { hasZipHeader, isMdzPath } from '../execution/fs-atomic.js';
+import { saveDocument } from '../execution/document-file.js';
 import { parseWorkbook, serializeWorkbook } from '../document/parser.js';
 import { describeData } from '../document/doc.js';
 import {
@@ -63,8 +64,15 @@ function resolveContent(args: string[]): { content?: string; error?: string } {
         return { error: `Cannot read stdin: ${errMessage(error)}` };
       }
     }
-    const r = readFile(fromFile);
-    return r.error ? { error: r.error } : { content: r.content };
+    // Cell content is plain text, never an entire extracted workbook.
+    if (isMdzPath(fromFile)) return { error: 'Expected a text file for --content-file' };
+    try {
+      const bytes = readFileSync(fromFile);
+      if (hasZipHeader(bytes)) return { error: 'Expected a text file for --content-file' };
+      return { content: new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes) };
+    } catch (error) {
+      return { error: `Cannot read file '${fromFile}': ${errMessage(error)}` };
+    }
   }
   return {};
 }
@@ -99,8 +107,8 @@ export function cellCommand(args: string[]): CommandResult {
   if (!file) return fail([`Usage: mtsw cell ${verb} <file> ...`]);
 
   const read = readFile(file);
-  if (read.error) return fail([read.error]);
-  const parsed = parseWorkbook(read.content!);
+  if ('error' in read) return fail([read.error]);
+  const parsed = parseWorkbook(read.content);
   if (!parsed.success) return fail(parsed.errors ?? ['Parse error']);
   const wb = parsed.workbook!;
 
@@ -189,7 +197,7 @@ export function cellCommand(args: string[]): CommandResult {
 
   if (changed) {
     try {
-      writeFileAtomic(file, after);
+      saveDocument(file, result, read);
     } catch (error) {
       return fail([`Failed to write '${file}': ${errMessage(error)}`]);
     }

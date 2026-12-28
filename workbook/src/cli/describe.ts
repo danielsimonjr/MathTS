@@ -6,7 +6,8 @@ import { computeProblems } from './problems.js';
 
 /**
  * Print the structure of a workbook file (`mtsw describe`): cells, types and the
- * dependency graph. With `--json`, the data is the `DescribeDoc` from `describeData()`.
+ * dependency graph. With `--json`, include the document format and digests.
+ * Use `--preview` to read the verified source-only Markdown in an MDZ archive.
  * The command does not run the cells.
  *
  * @param args - Command arguments after `describe`.
@@ -26,16 +27,37 @@ export function describeCommand(args: string[]): CommandResult {
   }
 
   const read = readFile(file);
-  if (read.error) {
+  if ('error' in read) {
     return json
       ? { stdout: jsonEnvelope('describe', false, null, [read.error]), stderr: '', exitCode: 1 }
       : { stdout: '', stderr: read.error, exitCode: 1 };
   }
 
-  const parsed = parseWorkbook(read.content!);
+  const identity = {
+    format: read.format,
+    sha256: read.sha256,
+    sourceSha256: read.sourceSha256,
+    documentId: read.documentId,
+  };
+  if (args.includes('--preview')) {
+    if (read.preview === undefined) {
+      const message = 'Only an MDZ workbook contains an embedded preview.';
+      return json
+        ? { stdout: jsonEnvelope('describe', false, null, [message]), stderr: '', exitCode: 1 }
+        : { stdout: '', stderr: message, exitCode: 1 };
+    }
+    return {
+      stdout: json
+        ? jsonEnvelope('describe', true, { ...identity, preview: read.preview })
+        : read.preview,
+      stderr: '',
+      exitCode: 0,
+    };
+  }
+  const parsed = parseWorkbook(read.content);
   const problems = computeProblems(parsed);
   const ok = parsed.success && problems.length === 0;
-  const data = describeData(parsed.workbook);
+  const data = { ...describeData(parsed.workbook), ...identity };
   const cells = data.cells;
 
   if (json) {

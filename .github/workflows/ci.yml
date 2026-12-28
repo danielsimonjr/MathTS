@@ -36,6 +36,8 @@ permissions:
 
 env:
   TURBO_TELEMETRY_DISABLED: '1'
+  # Keep the Node 22 documentation tests and the architecture checks on the same version.
+  REPO_TOOLS_VERSION: 2.2.4
 
 jobs:
   compile:
@@ -711,6 +713,11 @@ jobs:
         if: steps.changes.outputs.non_code != 'true' || (steps.changes.outputs.docs_gates == 'true' && matrix.node-version == '22.x')
         run: bun run build
 
+      # A tools-only diff can select all tools/test suites, including check-code-docs.
+      - name: Install repo-tools for documentation tests
+        if: steps.changes.outputs.docs_gates == 'true' && matrix.node-version == '22.x'
+        run: npm install --global --ignore-scripts "@danielsimonjr/repo-tools@${REPO_TOOLS_VERSION}"
+
       # Documentation and README samples are not inert: run the pinned docs gate subset.
       # The runner reads the changed-file list from this diff, so a tools-only pull request
       # gets its own node test and a scoped prettier and oxlint pass beside the manifest
@@ -1121,10 +1128,6 @@ jobs:
     timeout-minutes: 10
 
     env:
-      # The tool version and the documents folder live here and nowhere else in the job. The
-      # version is exact. A new release of repo-tools can change how it counts and turn this job
-      # red with no change to the code, so raise the pin on purpose, after a local run of the check.
-      REPO_TOOLS_VERSION: 2.2.4
       ARCHITECTURE_DOCS_DIR: docs/Architecture
 
     steps:

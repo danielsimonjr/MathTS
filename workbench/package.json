@@ -1,7 +1,7 @@
 {
   "name": "@danielsimonjr/mathts-workbench",
   "version": "0.1.0",
-  "description": "Desktop scientific workbook editor and runner for MathTS (.mtsw format)",
+  "description": "Desktop scientific workbook editor and runner for MathTS (.mtsw and .mdz formats)",
   "author": "Daniel Simon Jr.",
   "license": "MIT",
   "type": "module",
@@ -77,7 +77,8 @@
     "electron",
     "desktop",
     "scientific-computing",
-    "mtsw"
+    "mtsw",
+    "mdz"
   ],
   "homepage": "https://github.com/danielsimonjr/MathTS#readme",
   "bugs": {

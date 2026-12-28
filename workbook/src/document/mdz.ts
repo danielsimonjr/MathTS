@@ -26,7 +26,7 @@ function mapping(value: unknown): value is Record<string, unknown> {
 }
 
 /** Reject ambiguous YAML before converting scalars, expanding aliases or walking the model. */
-function readYaml(text: string): unknown {
+function decodeYaml(text: string) {
   const document = parseDocument(text, {
     schema: 'core',
     merge: false,
@@ -52,11 +52,22 @@ function readYaml(text: string): unknown {
   });
   const value: unknown = document.toJS({ maxAliasCount: 0 });
   assertNoPollution(value);
-  return value;
+  return { document, value };
 }
 
-function readSource(source: Buffer): Workbook {
-  const raw = readYaml(utf8.decode(source));
+/** Keep source tokens and comments for an edit of a validated YAML tree. */
+export function readYamlDocument(text: string) {
+  return decodeYaml(text).document;
+}
+
+/** Parse the closed profile's authoritative bytes and verify its graph and charts. */
+export function readSource(source: Buffer): Workbook {
+  return readSourceDocument(source).workbook;
+}
+
+/** Validate once and retain the original YAML tree for selective copying. */
+export function readSourceDocument(source: Buffer) {
+  const { document, value: raw } = decodeYaml(utf8.decode(source));
   if (!mapping(raw) || !Array.isArray(raw.cells))
     throw new Error('Expected a workbook with a cells list');
   if (
@@ -87,9 +98,9 @@ function readSource(source: Buffer): Workbook {
     }
     seen.add(id);
   }
-  const chartProblem = validateChartSpecs(workbook, readYaml)[0];
+  const chartProblem = validateChartSpecs(workbook, (text) => decodeYaml(text).value)[0];
   if (chartProblem) throw new Error(chartProblem);
-  return workbook;
+  return { workbook, document };
 }
 
 /** Reproducible source-v1 projection. Only validated identifiers occur outside literal fences. */
@@ -205,7 +216,7 @@ function parseManifest(bytes: Buffer): Record<string, unknown> {
   return manifest;
 }
 
-function verifyManifest(bytes: Buffer, source: Buffer, preview: Buffer): void {
+function verifyManifest(bytes: Buffer, source: Buffer, preview: Buffer): DocumentInfo {
   const manifest = parseManifest(bytes);
   if (!mapping(manifest.document) || manifest.document.profile !== PROFILE)
     throw new Error('Expected the MathTS workbook v1 profile');
@@ -237,6 +248,7 @@ function verifyManifest(bytes: Buffer, source: Buffer, preview: Buffer): void {
   const expected = distributionManifest(info, source, preview);
   if (!isDeepStrictEqual(manifest, expected))
     throw new Error('Invalid MDZ profile fields, permissions, size or SHA-256 digest');
+  return info;
 }
 
 /**
@@ -248,19 +260,31 @@ function verifyManifest(bytes: Buffer, source: Buffer, preview: Buffer): void {
  * @throws If the source or preview violates the MathTS v1 distribution profile.
  */
 export function packWorkbook(source: Uint8Array): Buffer {
+  return encodeDistribution(source);
+}
+
+/** Regenerate the derived projection and hashes, preserving the identity of an existing document. */
+export function encodeDistribution(source: Uint8Array, original?: DocumentInfo): Buffer {
   if (source.byteLength > MAX_SOURCE_BYTES) throw new Error('Workbook exceeds 8 MiB');
   const bytes = Buffer.from(source);
   const workbook = readSource(bytes);
   const preview = sourcePreview(workbook);
   const timestamp = new Date().toISOString();
-  const title = workbook.metadata.title;
-  const info = {
-    id: randomUUID(),
-    title: typeof title === 'string' && title ? title : 'MathTS workbook',
-    language: 'en', // source-v1 generates English headings and explanatory text.
-    created: timestamp,
-    modified: timestamp,
-  };
+  const sourceTitle = workbook.metadata.title;
+  const title = typeof sourceTitle === 'string' && sourceTitle ? sourceTitle : 'MathTS workbook';
+  const info = original
+    ? {
+        ...original,
+        modified: timestamp,
+        title,
+      }
+    : {
+        id: randomUUID(),
+        title,
+        language: 'en', // source-v1 generates English headings and explanatory text.
+        created: timestamp,
+        modified: timestamp,
+      };
   const manifest = distributionManifest(info, bytes, preview);
   return writeWorkbookZip(Buffer.from(JSON.stringify(manifest, null, 2)), preview, bytes);
 }
@@ -274,10 +298,15 @@ export function packWorkbook(source: Uint8Array): Buffer {
  * @throws If the archive, source or derived preview is invalid.
  */
 export function extractWorkbook(archive: Uint8Array): Buffer {
+  return verifyDistribution(archive).source;
+}
+
+/** Only return an archive identity after verification of all three members. */
+export function verifyDistribution(archive: Uint8Array) {
   if (archive.byteLength > MAX_ARCHIVE_BYTES) throw new Error('Archive exceeds 32 MiB');
   const { manifest, source, preview } = readWorkbookZip(Buffer.from(archive));
-  verifyManifest(manifest, source, preview);
+  const info = verifyManifest(manifest, source, preview);
   if (!preview.equals(sourcePreview(readSource(source))))
     throw new Error('MDZ preview disagrees with the workbook source');
-  return source;
+  return { source, info, preview };
 }

@@ -52,6 +52,6 @@ invalid; // => true
 
 ## See Also
 
-[`createExecutor`](../../execution/c-h/createExecutor.md) runs a workbook in this thread with an event stream and no timeout.
+[`createExecutor`](../../execution/c-s/createExecutor.md) runs a workbook in this thread with an event stream and no timeout.
 
 `WorkbookExecutor#runReport` is the same continue-on-error report without a worker or a time budget.

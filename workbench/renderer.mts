@@ -136,7 +136,15 @@ function show(sheet: Sheet, focus = false) {
   renderTabs();
   view = new Worksheet(sheet, update);
   view.draw(focus);
-  message(sheet.running ? 'Running…' : sheet.results.size ? 'Ready · Stored results' : 'Ready');
+  message(
+    sheet.running
+      ? 'Running…'
+      : sheet.isArchive
+        ? 'MDZ · Stored values may be stale'
+        : sheet.results.size
+          ? 'Ready · Stored results'
+          : 'Ready'
+  );
 }
 
 function create() {
@@ -145,18 +153,25 @@ function create() {
   show(sheet, true);
 }
 
-async function save(sheet: Sheet, saveAs = false) {
+async function save(sheet: Sheet, saveAs = false, format?: 'mdz' | 'mtsw') {
   if (saving.has(sheet)) return false;
   saving.add(sheet);
   try {
     const workbook = sheet.snapshot();
-    const file = await host.save({ workbook, name: sheet.name, token: sheet.token, saveAs });
+    const file = await host.save({
+      workbook,
+      name: sheet.name,
+      token: sheet.token,
+      saveAs,
+      format,
+    });
     if (!file) return false;
     if (!sheets.includes(sheet)) {
       await host.release(file.token);
       return false;
     }
     sheet.saved(file.token, file.name, workbook);
+    if (sheet === current) view.results();
     renderTabs();
     update();
     message('Saved ' + file.name);
@@ -240,7 +255,10 @@ async function run(sheet: Sheet, only?: string) {
       );
   } catch (error) {
     if (sheet.running === id) sheet.stop();
-    if (current === sheet && !explain(error).includes('Run cancelled')) report(error);
+    if (current === sheet) {
+      if (explain(error).includes('Run cancelled')) message('Run cancelled');
+      else report(error);
+    }
   } finally {
     update();
   }
@@ -299,13 +317,24 @@ async function command(id: string) {
     case 'save':
     case 'save-as':
       return save(current, id === 'save-as');
+    case 'save-mdz':
+    case 'save-mtsw':
+      return save(current, true, id === 'save-mdz' ? 'mdz' : 'mtsw');
     case 'save-options':
       return dialog('Save options', [
         action(
-          'Save as…',
+          'Save as YAML (.mtsw)…',
           () => {
             modal.close();
-            commands.emit('command', 'save-as');
+            commands.emit('command', 'save-mtsw');
+          },
+          'choice'
+        ),
+        action(
+          'Save as MDZ (.mdz)…',
+          () => {
+            modal.close();
+            commands.emit('command', 'save-mdz');
           },
           'choice'
         ),
@@ -313,7 +342,9 @@ async function command(id: string) {
     case 'export': {
       const snapshot = current.snapshot();
       message('Exporting…');
-      return message((await host.exportHtml(snapshot)) ? 'Exported HTML' : 'Export cancelled');
+      return message(
+        (await host.exportHtml(snapshot, current.token)) ? 'Exported HTML' : 'Export cancelled'
+      );
     }
     case 'close':
       return closeTab(current);

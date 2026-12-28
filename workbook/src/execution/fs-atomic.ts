@@ -2,16 +2,46 @@
  * Atomic file write shared by the CLI write commands and the serve session.
  */
 
-import { writeFileSync, renameSync, unlinkSync } from 'node:fs';
+import {
+  closeSync,
+  lstatSync,
+  openSync,
+  readSync,
+  writeFileSync,
+  renameSync,
+  unlinkSync,
+} from 'node:fs';
 
 /**
- * Reserve MDZ paths for the binary workbook packer.
+ * Reserve MDZ paths for the binary workbook writer.
  *
  * @param path - The requested input or output filename.
  * @returns Whether the .mdz suffix matches, including case and trailing Windows aliases.
  */
 export function isMdzPath(path: string): boolean {
   return /\.mdz[. ]*$/i.test(path);
+}
+
+/** Recognize ordinary ZIP headers, including an empty or split archive. */
+export function hasZipHeader(bytes: Buffer): boolean {
+  return bytes.length >= 4 && [0x04034b50, 0x06054b50, 0x08074b50].includes(bytes.readUInt32LE(0));
+}
+
+/** Keep plain-text exports away from archives, even if someone renamed one. */
+export function assertTextTarget(file: string): void {
+  if (isMdzPath(file)) throw new Error('Use mtsw pack to create an MDZ archive');
+  const stat = lstatSync(file, { throwIfNoEntry: false });
+  if (!stat) return;
+  if (!stat.isFile()) throw new Error('Expected a regular output file');
+  const fd = openSync(file, 'r');
+  try {
+    const bytes = Buffer.alloc(4);
+    if (readSync(fd, bytes, 0, 4, 0) === 4 && hasZipHeader(bytes)) {
+      throw new Error('Refusing to overwrite a ZIP archive with text');
+    }
+  } finally {
+    closeSync(fd);
+  }
 }
 
 let counter = 0;
@@ -30,6 +60,7 @@ const LOCK_CODES = new Set(['EPERM', 'EBUSY', 'EACCES']);
 export interface AtomicWriteOptions {
   rename?: typeof renameSync;
   sleepMs?: (ms: number) => void;
+  beforeReplace?: () => void;
 }
 
 function sleepSync(ms: number): void {
@@ -49,13 +80,28 @@ export function writeFileAtomic(
   content: string,
   options: AtomicWriteOptions = {}
 ): void {
-  if (isMdzPath(file)) throw new Error('Use mtsw pack to create an MDZ archive');
+  assertTextTarget(file);
+  writeBytesAtomic(file, Buffer.from(content), options);
+}
+
+/** Stage verified workbook bytes in the destination directory before replacing a document. */
+export function writeBytesAtomic(
+  file: string,
+  content: Buffer,
+  options: AtomicWriteOptions = {}
+): void {
   const rename = options.rename ?? renameSync;
   const sleep = options.sleepMs ?? sleepSync;
   const tmp = `${file}.${process.pid}.${counter++}.tmp`;
-  writeFileSync(tmp, content, { encoding: 'utf-8', flag: 'wx' });
+  const fd = openSync(tmp, 'wx', 0o600);
   try {
+    try {
+      writeFileSync(fd, content);
+    } finally {
+      closeSync(fd);
+    }
     for (let attempt = 1; ; attempt++) {
+      options.beforeReplace?.();
       try {
         rename(tmp, file);
         return;

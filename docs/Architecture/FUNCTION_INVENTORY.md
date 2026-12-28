@@ -16,14 +16,14 @@ Classification: **function** = a callable whose surface name is its own declarat
 | functionsExport | 7006 |
 | expressionScope | 1441 |
 | compatAll | 402 |
-| packageRoot | 8378 |
-| **records** | **9133** |
+| packageRoot | 8381 |
+| **records** | **9136** |
 
 ## Counts by classification
 
 | Classification | Records |
 | --- | ---: |
-| function | 7656 |
+| function | 7659 |
 | alias | 461 |
 | helper | 1016 |
 
@@ -31,7 +31,7 @@ Classification: **function** = a callable whose surface name is its own declarat
 
 | Kind | Records |
 | --- | ---: |
-| function | 7904 |
+| function | 7907 |
 | class | 335 |
 | constant | 771 |
 | type-guard | 123 |
@@ -200,7 +200,7 @@ Classification: **function** = a callable whose surface name is its own declarat
 | typed-function | (root) | 40 | 0 | 4 | 44 |
 | workbook | (root) | 1 | 0 | 1 | 2 |
 | workbook | document | 19 | 0 | 2 | 21 |
-| workbook | execution | 2 | 0 | 2 | 4 |
+| workbook | execution | 5 | 0 | 2 | 7 |
 | workbook | render | 3 | 0 | 0 | 3 |
 
 ## Alias table

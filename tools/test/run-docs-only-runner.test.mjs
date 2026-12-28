@@ -7,6 +7,7 @@ import {
   readChangedFiles,
   selectToolCommands,
   selectToolTests,
+  toolTestArgs,
   toolsTestFallback,
   toolsLintTargets,
 } from '../ci/run-docs-only-tests.mjs';
@@ -21,6 +22,24 @@ const existsPaths = new Set([
 ]);
 
 const exists = (abs) => existsPaths.has(abs.replaceAll('\\', '/'));
+
+test('only the two standalone V8 probes get the runtime flags they require', () => {
+  const compat = 'tools/test/compat-fast-instance.test.mjs';
+  const kernels = 'tools/test/kernels-alloc.test.mjs';
+  assert.deepEqual(toolTestArgs(compat), ['--allow-natives-syntax', compat]);
+  assert.deepEqual(toolTestArgs(kernels), [
+    '--expose-gc',
+    '--allow-natives-syntax',
+    '--max-semi-space-size=1',
+    kernels,
+  ]);
+  for (const file of [
+    'tools/test/check-code-docs.test.mjs',
+    'tools/other/kernels-alloc.test.mjs',
+  ]) {
+    assert.deepEqual(toolTestArgs(file), ['--test', file]);
+  }
+});
 
 test('a changed tool test file is selected on its own name', () => {
   assert.deepEqual(selectToolTests(['tools/test/foo.test.mjs'], exists), [
@@ -96,8 +115,7 @@ test('a layout-allowlist.json selection does not depend on the pathExists stub',
 test('a changed package-root-paged-names.json selects the generator test, not the fallback', () => {
   // The name list is read only by the function-pages generator, and no tools/test
   // node:test source names it: without the pin the mention scan missed it and the
-  // fail-closed fallback ran every tools/test/*.test.mjs, including the repo-tools
-  // gate the Node 22 docs-gate job does not install (spawn ENOENT).
+  // fail-closed fallback ran every tools/test/*.test.mjs, including unrelated checks.
   const selected = selectToolTests(['tools/function-pages/package-root-paged-names.json'], exists);
   assert.ok(selected.includes('tools/function-pages/generate-function-pages.test.mjs'));
   assert.ok(!selected.includes('tools/test/check-code-docs.test.mjs'));

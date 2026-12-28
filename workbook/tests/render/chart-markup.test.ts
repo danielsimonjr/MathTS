@@ -74,13 +74,40 @@ describe('toHTML chart cell', () => {
   it('renders the chart from the spec, and hostile title and labels stay text', () => {
     const cell: RenderCell = {
       type: 'chart',
+      id: 'chartId',
       content: '',
       chart: { spec: { type: 'line', title: H, xLabel: H, yLabel: H }, x: [0, 1], y: [1, 2] },
     };
     const root = chartFigure(toHTML(doc([cell])));
     const svg = all(root).find((e) => e.localName === 'svg');
-    expect(svg).toBeDefined();
+    expect(svg?.getAttribute('role')).toBe('img');
+    expect(svg?.getAttribute('aria-label')).toBe(H);
     assertNoActiveContent(root);
+  });
+
+  it('uses the escaped cell id when a chart has a blank title', () => {
+    const id = `$& $' & ${H}`;
+    const cell: RenderCell = {
+      type: 'chart',
+      id,
+      content: '',
+      chart: { spec: { type: 'bar', title: '  ' }, x: [0, 1], y: [1, 2] },
+    };
+    const root = chartFigure(toHTML(doc([cell])));
+    const svg = all(root).find((e) => e.localName === 'svg');
+    expect(svg?.getAttribute('aria-label')).toBe(id);
+    assertNoActiveContent(root);
+  });
+
+  it('names a chart without title or id by its kind, even when data is missing', () => {
+    const cell: RenderCell = {
+      type: 'chart',
+      content: '',
+      chart: { spec: { type: 'scatter' }, x: [], y: [] },
+    };
+    const root = chartFigure(toHTML(doc([cell])));
+    const svg = all(root).find((e) => e.localName === 'svg');
+    expect(svg?.getAttribute('aria-label')).toBe('Scatter plot');
   });
 });
 

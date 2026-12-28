@@ -287,6 +287,24 @@ test('a global npm install in a workflow runs no install script', () => {
   assert.ok(found >= 1, 'the Architecture docs job installs repo-tools globally');
 });
 
+test('Node 22 documentation tests install the same pinned repo-tools as architecture checks', () => {
+  const ci = parse(readFileSync(join(WORKFLOWS_DIR, 'ci.yml'), 'utf8'));
+  assert.match(ci.env.REPO_TOOLS_VERSION, /^\d+\.\d+\.\d+$/);
+  const steps = ci.jobs['test-22'].steps;
+  const gate = steps.findIndex((step) =>
+    step.run?.includes('node tools/ci/run-docs-only-tests.mjs')
+  );
+  const install = ci.jobs['architecture-docs'].steps.find(
+    (step) => step.id === 'install_repo_tools'
+  );
+  assert.ok(gate > 0);
+  assert.ok(install.run.includes('@danielsimonjr/repo-tools@${REPO_TOOLS_VERSION}'));
+  assert.ok(
+    steps.slice(0, gate).some((step) => step.run === install.run && step.if === steps[gate].if),
+    'Install repo-tools whenever the documentation runner can select check-code-docs.test.mjs'
+  );
+});
+
 test('Dependabot waits at least a week before it proposes a release of an action', () => {
   const config = parse(readFileSync(join(GITHUB_DIR, 'dependabot.yml'), 'utf8'));
   const actions = config.updates.filter((entry) => entry['package-ecosystem'] === 'github-actions');

@@ -10,7 +10,7 @@
 
 import type { Workbook, Cell, CellType } from '../types.js';
 import { isValidIdentifier, SUPPORTED_CELL_TYPES } from './parser.js';
-import { buildDependencyGraph, detectCycles } from './graph.js';
+import { buildDependencyGraph, detectCycles, getDependentsOfMany } from './graph.js';
 
 /**
  * Insertion point for a cell. The functions use the first field that is set, in this
@@ -87,10 +87,16 @@ function assertNoNewCycle(before: Workbook, after: Workbook): void {
   }
 }
 
-/** A mutated cell's cached result is stale — drop it. */
-function clearResult(cell: Cell): void {
-  delete cell.output;
-  delete cell.error;
+/** Drop stale values and diagnostics on the cloned cells before any static export or save. */
+function invalidate(wb: Workbook, changed: string[]): void {
+  if (changed.length === 0) return;
+  const stale = new Set(changed);
+  for (const id of getDependentsOfMany(buildDependencyGraph(wb.cells), changed)) stale.add(id);
+  for (const cell of wb.cells) {
+    if (!stale.has(cell.id)) continue;
+    delete cell.output;
+    delete cell.error;
+  }
 }
 
 /** Resolve a position to an insertion index within `wb.cells`. */
@@ -151,7 +157,7 @@ export function addCell(
 
 /**
  * Change the content, type or dependencies of a cell and return a new workbook. The
- * input workbook does not change. A changed cell loses its stored output and error.
+ * input workbook does not change. A changed cell and its dependents lose their stored results.
  *
  * @param wb - The workbook to start from.
  * @param id - The id of the cell to change.
@@ -170,23 +176,26 @@ export function editCell(
   const cell = next.cells[indexOfCell(next, id)];
 
   let touched = false;
-  if (changes.type !== undefined) {
+  if (changes.type !== undefined && changes.type !== cell.type) {
     assertSupportedType(changes.type);
     cell.type = changes.type;
     touched = true;
   }
-  if (changes.content !== undefined) {
+  if (changes.content !== undefined && changes.content !== cell.content) {
     cell.content = changes.content;
     touched = true;
   }
   if (changes.dependsOn !== undefined) {
     const deps = validateDeps(next, changes.dependsOn, id);
-    if (deps.length > 0) cell.dependsOn = deps;
-    else delete cell.dependsOn;
-    touched = true;
+    const current = cell.dependsOn ?? [];
+    if (deps.length !== current.length || deps.some((dep, index) => dep !== current[index])) {
+      if (deps.length > 0) cell.dependsOn = [...deps];
+      else delete cell.dependsOn;
+      touched = true;
+    }
   }
 
-  if (touched) clearResult(cell); // the cell's cached result is now stale
+  if (touched) invalidate(next, [id]);
   // Only a dependency change can affect the graph; content/type edits can't.
   if (changes.dependsOn !== undefined) assertNoNewCycle(wb, next);
   return next;
@@ -197,7 +206,7 @@ export function editCell(
  *
  * If other cells depend on the removed cell, the function throws, unless `force` is
  * set. With `force`, the function removes the dependency from each dependent cell. It
- * also clears the stored output and error of each such cell.
+ * also clears the stored results of those cells and their transitive dependents.
  *
  * @param wb - The workbook to start from.
  * @param id - The id of the cell to remove.
@@ -221,11 +230,11 @@ export function removeCell(wb: Workbook, id: string, options?: { force?: boolean
     if (c.dependsOn?.includes(id)) {
       c.dependsOn = c.dependsOn.filter((d) => d !== id);
       if (c.dependsOn.length === 0) delete c.dependsOn;
-      clearResult(c); // detached from a dependency — its cached result is stale
       changedCells.push(c.id);
     }
   }
   next.cells = next.cells.filter((c) => c.id !== id);
+  invalidate(next, changedCells);
   return { workbook: next, changedCells };
 }
 
@@ -255,8 +264,8 @@ export function moveCell(wb: Workbook, id: string, position: CellPosition): Work
  *
  * Each dependent cell gets the new id in its `dependsOn` list. The function also
  * replaces each whole-word match of the old id in the content of those dependent
- * cells. This replacement can also change the old id inside a string literal. Stored
- * outputs do not change.
+ * cells. This replacement can also change the old id inside a string literal.
+ * Preserve the renamed cell's result and invalidate the rewritten dependents.
  *
  * @param wb - The workbook to start from.
  * @param oldId - The current id.
@@ -284,14 +293,15 @@ export function renameCell(wb: Workbook, oldId: string, newId: string): Workbook
   // regex-safe to interpolate. (Best-effort: a `\b` match could also touch the
   // id inside a string literal in a dependent's content.)
   const reference = new RegExp(`\\b${oldId}\\b`, 'g');
+  const rewritten: string[] = [];
   for (const c of next.cells) {
     if (c.dependsOn?.includes(oldId)) {
       c.dependsOn = c.dependsOn.map((d) => (d === oldId ? newId : d));
       c.content = c.content.replace(reference, newId);
+      rewritten.push(c.id);
     }
   }
-  // A rename is a pure relabel: it preserves the graph (no cycle possible) and
-  // each cell's computed value is unchanged, so cached outputs stay valid.
+  invalidate(next, rewritten);
   return next;
 }
 

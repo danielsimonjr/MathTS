@@ -263,6 +263,11 @@ function serializeCell(cell: Cell): Record<string, unknown> {
  * their plain shape. Throws only on a structurally invalid workbook.
  */
 export function serializeWorkbook(workbook: Workbook): string {
+  return stringifyYaml(workbookMapping(workbook), { lineWidth: 0 });
+}
+
+/** Build the mapping shared by text serialization and structured imports. */
+function workbookMapping(workbook: Workbook) {
   if (!workbook || !Array.isArray(workbook.cells)) {
     throw new Error('serializeWorkbook: invalid workbook (missing "cells" array)');
   }
@@ -273,14 +278,12 @@ export function serializeWorkbook(workbook: Workbook): string {
   };
   if (workbook.runtime?.timeout !== undefined) runtime.timeout = workbook.runtime.timeout;
 
-  const doc = {
+  return {
     version: String(workbook.version ?? '1.0'),
     metadata: workbook.metadata ?? {},
     runtime,
     cells: workbook.cells.map(serializeCell),
   };
-
-  return stringifyYaml(doc, { lineWidth: 0 });
 }
 
 /**
@@ -304,7 +307,7 @@ export { detectCellType, CELL_TYPE_KEYS };
  * a JSON superset, so both parse). Accepts the friendly, `describe`-style shape
  * `{ metadata?, runtime?, version?, cells: [{ id, type, content, dependsOn? }] }`
  * (the inverse of `describe --json`), normalizes each cell to the `.mtsw` shape,
- * then round-trips through serialize + parse so all the usual validation
+ * then passes the normalized mapping through the usual model validation
  * (identifier ids, uniqueness, supported types, existing deps, no cycle,
  * prototype-pollution) is reused. Returns a ParseResult.
  */
@@ -365,8 +368,9 @@ export function importWorkbook(input: string): ParseResult {
   const version = typeof root.version === 'string' ? root.version : '1.0';
 
   const workbook: Workbook = { version, metadata, runtime, cells };
-  // Validate structure by round-tripping through serialize + parse...
-  const parsed = parseWorkbook(serializeWorkbook(workbook));
+  // The hardened reader has already decoded the entire input. Validate the
+  // same mapping as a text save without encoding and parsing a second YAML tree.
+  const parsed = parseWorkbookDocument(workbookMapping(workbook));
   if (!parsed.success || !parsed.workbook) return parsed;
   // ...then reject dependency cycles (parseWorkbook validates refs, not cycles).
   const cycles = detectCycles(buildDependencyGraph(parsed.workbook.cells));

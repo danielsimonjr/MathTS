@@ -75,6 +75,8 @@ export class Sheet {
 
   #past: Frame[] = [];
   #future: Frame[] = [];
+  // History shares result objects. A live run always supplies a new object.
+  #storedTests = new WeakSet<Result>();
   #typing?: string;
   #acceptReply = false;
   #saved: string;
@@ -91,6 +93,9 @@ export class Sheet {
   get dirty() {
     return JSON.stringify(this.workbook) !== this.#saved;
   }
+  get isArchive() {
+    return this.name.toLowerCase().endsWith('.mdz');
+  }
   get canUndo() {
     return this.#past.length > 0;
   }
@@ -101,10 +106,14 @@ export class Sheet {
   #readResults() {
     for (const { id, type, output: value, error } of this.workbook.cells) {
       if (value === undefined && error === undefined) continue;
+      // Preserve the source bytes for saving. Only an actual run can assert a test result.
+      if (this.isArchive && type === 'test') continue;
       let status: Result['status'] = error === undefined ? 'success' : 'error';
       if (type === 'test' && typeof value === 'boolean') status = value ? 'pass' : 'fail';
       const output = typeof value === 'string' ? value : JSON.stringify(value);
-      this.results.set(id, { id, type, status, output, value, error });
+      const result = { id, type, status, output, value, error };
+      if (type === 'test') this.#storedTests.add(result);
+      this.results.set(id, result);
     }
   }
 
@@ -277,8 +286,17 @@ export class Sheet {
   }
 
   saved(token: string, name: string, source: Workbook) {
+    const wasArchive = this.isArchive;
     this.token = token;
     this.name = name;
+    if (!wasArchive && this.isArchive) {
+      // Converting to MDZ must not carry over cached YAML verdicts, even on undo.
+      for (const { results } of [this, ...this.#past, ...this.#future]) {
+        for (const [id, result] of results) {
+          if (this.#storedTests.has(result)) results.delete(id);
+        }
+      }
+    }
     // An edit made while a dialog was open still needs saving.
     this.#saved = JSON.stringify(source);
   }
@@ -287,7 +305,7 @@ export class Sheet {
     if (only !== undefined) this.#cell(only);
     this.running = requestId;
     this.#acceptReply = true;
-    return { id: requestId, workbook: this.snapshot(), only };
+    return { id: requestId, token: this.token, workbook: this.snapshot(), only };
   }
 
   stop() {

@@ -25,13 +25,13 @@ export function validateCommand(args: string[]): CommandResult {
   }
 
   const read = readFile(file);
-  if (read.error) {
+  if ('error' in read) {
     return json
       ? { stdout: jsonEnvelope('validate', false, null, [read.error]), stderr: '', exitCode: 1 }
       : { stdout: '', stderr: read.error, exitCode: 1 };
   }
 
-  const parsed = parseWorkbook(read.content!);
+  const parsed = parseWorkbook(read.content);
   const problems = computeProblems(parsed);
   const ok = problems.length === 0;
   const cellCount = parsed.workbook ? parsed.workbook.cells.length : 0;

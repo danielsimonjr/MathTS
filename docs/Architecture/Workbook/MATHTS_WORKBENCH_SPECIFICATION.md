@@ -2,17 +2,17 @@
 
 ## `.mtsw` / `.mdz` Formats, Desktop Host & Rendering Architecture
 
-**Version**: 3.0.0  
-**Packages**: `@danielsimonjr/mathts-workbench` (`workbench/`) · `@danielsimonjr/mathts-workbook` (`workbook/`)  
-**Author**: Daniel Simon Jr. (@danielsimonjr)  
-**Status**: Living Architecture Specification (Shipped v1 Desktop + Target Architecture)
+- **Version**: 3.0.0
+- **Packages**: `@danielsimonjr/mathts-workbench` (`workbench/`) · `@danielsimonjr/mathts-workbook` (`workbook/`)
+- **Author**: Daniel Simon Jr. (@danielsimonjr)
+- **Status**: Living Architecture Specification (Shipped v1 Desktop + Target Architecture)
 
 > **Related Documentation**
 >
 > - [Workbench README](../../../workbench/README.md) — Quick start, keyboard shortcuts, and verification commands for `@danielsimonjr/mathts-workbench`
 > - [Workbench User Guide](../../../workbench/USER_GUIDE.md) — End-user guide for editing, running, previewing, and exporting workbooks
 > - [Workbench Design & Implementation Plan](../../../workbench/DESIGN.md) — Layout rationale, security invariants, and release scope
-> - [Workbook Runtime README](../../../workbook/README.md) — Headless `mtsw` CLI, `.mtsw` v1.0 schema, `.mdz` transfer, and JSON-RPC `serve` session
+> - [Workbook Runtime README](../../../workbook/README.md) — Headless `mtsw` CLI, `.mtsw` v1.0 schema, `.mdz` editing and transfer, and JSON-RPC `serve` session
 > - [Workbook Format Draft](./MATHTS_WORKBOOK_SPECIFICATION.md) — Original December 2025 `.mtsw` format draft
 
 ---
@@ -41,7 +41,7 @@ The **MathTS Scientific Workbench** (`@danielsimonjr/mathts-workbench`, located 
 
 The architecture combines four pillars:
 
-1. **Human-Readable & Portable Document Formats** — YAML-based `.mtsw` workbooks (**Shipped** in both `workbook/` and `workbench/`) and self-verifying `.mdz` (MDZ 2.0.0) offline distribution archives (**Shipped** in `workbook/`; desktop UI integration **Target / Planned**).
+1. **Portable workbooks** — The workbook runtime and desktop host support YAML (`.mtsw`) by default and opt-in MathTS MDZ 2.0.0 archives (`.mdz`).
 2. **Sandboxed Reactive Computation** — Explicit dependency graphs, deterministic execution ordering, stale-result invalidation, and worker-thread isolation using the MathTS expression engine (**Shipped**).
 3. **FourJS UI & Rendering Engine (`@danielsimonjr/fourjs`, `@danielsimonjr/fourjs-ui`)** — Retained UI widget models, unified command event bus, and browser DOM projection (**Partially Shipped** in `workbench/` for the command bus, library category tabs, and scientific keypad), with planned expansion to full workbench UI panels and 2D/3D interactive scene rendering (**Target / Planned**, superseding the legacy React/Monaco/Three.js draft).
 4. **SciEngJS Scientific Rendering Engine (`@danielsimonjr/sciengjs`)** — Offline, zero-network scientific equation rendering via MathML → PNG in an isolated worker (**Shipped** in `workbench/preview-worker.mts`), with planned expansion across inline math, Graphviz diagrams, CAD/molecular views, and multi-format export pipelines (**Target / Planned**).
@@ -58,20 +58,20 @@ The architecture combines four pillars:
 
 ### Shipped vs. Target Capability Matrix
 
-| Capability                                                                      | `@danielsimonjr/mathts-workbook` (`workbook/`)                                       | `@danielsimonjr/mathts-workbench` (`workbench/`)                                                                                | Status                |
-| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| `.mtsw` v1.0 YAML parse, validate, serialize, atomic write                      | Yes (`parseWorkbook`, `serializeWorkbook`, `Session`)                                | Yes (`DesktopHost.open`, `DesktopHost.save`)                                                                                    | **Shipped**           |
-| Cell types: `code`, `markdown`, `data`, `test`, `equation`, `visualization`     | Yes (all 6 supported; `tensor` & `export` reserved)                                  | Yes (editable in worksheet; `code`/`data`/`test` evaluated)                                                                     | **Shipped**           |
-| Sandboxed MathTS expression evaluation & worker timeout                         | Yes (`WorkbookExecutor`, `runWorkbookWithTimeout`)                                   | Yes (`worker.mts`, 30 s timeout, 512 MB heap cap)                                                                               | **Shipped**           |
-| Multi-tab desktop editor, undo/redo, stale invalidation                         | Stateful single-doc `Session` (`mtsw serve`)                                         | Yes (`Sheet` in `model.mts`, 100-frame history)                                                                                 | **Shipped**           |
-| FourJS command bus & FourJS-UI retained widgets                                 | Not used (headless)                                                                  | `EventEmitter` (`fourjs/core`), `Button`/`OptionGroup`/`Panel` (`fourjs/ui`), `mountUI` (`fourjs-ui`) for library tabs & keypad | **Partially Shipped** |
-| Full FourJS-UI layout shell & FourJS 2D/3D scene viewport                       | Not applicable                                                                       | Planned expansion across panels & interactive 3D visualization cells                                                            | **Target / Planned**  |
-| SciEngJS offline equation preview (MathML → PNG)                                | Not used (`toHTML` emits native MathML; `mathMLToSVG` wraps MathML)                  | Yes (`preview.mts` + `preview-worker.mts` via `@danielsimonjr/sciengjs`)                                                        | **Shipped**           |
-| Expanded SciEngJS rendering (inline SVG math, Graphviz, CAD, chemistry)         | Not used                                                                             | Planned in-app rendering leveraging SciEngJS bundled engines                                                                    | **Target / Planned**  |
-| Static HTML export (`.html`, zero external requests)                            | Yes (`mtsw export --format html`, `toHTML`)                                          | Yes (`DesktopHost.exportHtml` via `mtsw` CLI subprocess)                                                                        | **Shipped**           |
-| `.mdz` distribution archive (pack & byte-exact extract)                         | Yes (`packWorkbook`, `extractWorkbook`, `mtsw pack`/`extract`/`export --format mdz`) | Not yet wired into desktop file dialogs (tracked in #3168)                                                                      | **Partially Shipped** |
-| LaTeX (`.tex`), PDF (`.pdf` via LaTeX/TikZ), Jupyter (`.ipynb`), JSON, Lean 4   | Yes (`mtsw export --format tex\|pdf\|ipynb\|json\|lean`, `mtsw prove`)               | Not yet exposed in desktop Export dialog                                                                                        | **Partially Shipped** |
-| 3D scene exports (`.gltf`, `.glb`, `.usda`), `tensor` cells, WASM/GPU toggle UI | Reserved / Planned                                                                   | Planned                                                                                                                         | **Target / Planned**  |
+| Capability                                                                      | `@danielsimonjr/mathts-workbook` (`workbook/`)                          | `@danielsimonjr/mathts-workbench` (`workbench/`)                                                                                | Status                |
+| ------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| `.mtsw` v1.0 YAML parse, validate, serialize, atomic write                      | Yes (`parseWorkbook`, `serializeWorkbook`, `Session`)                   | Yes (`DesktopHost.open`, `DesktopHost.save`)                                                                                    | **Shipped**           |
+| Cell types: `code`, `markdown`, `data`, `test`, `equation`, `visualization`     | Yes (all 6 supported; `tensor` & `export` reserved)                     | Yes (editable in worksheet; `code`/`data`/`test` evaluated)                                                                     | **Shipped**           |
+| Sandboxed MathTS expression evaluation & worker timeout                         | Yes (`WorkbookExecutor`, `runWorkbookWithTimeout`)                      | Yes (`worker.mts`, 30 s timeout, 512 MB heap cap)                                                                               | **Shipped**           |
+| Multi-tab desktop editor, undo/redo, stale invalidation                         | Stateful single-doc `Session` (`mtsw serve`)                            | Yes (`Sheet` in `model.mts`, 100-frame history)                                                                                 | **Shipped**           |
+| FourJS command bus & FourJS-UI retained widgets                                 | Not used (headless)                                                     | `EventEmitter` (`fourjs/core`), `Button`/`OptionGroup`/`Panel` (`fourjs/ui`), `mountUI` (`fourjs-ui`) for library tabs & keypad | **Partially Shipped** |
+| Full FourJS-UI layout shell & FourJS 2D/3D scene viewport                       | Not applicable                                                          | Planned expansion across panels & interactive 3D visualization cells                                                            | **Target / Planned**  |
+| SciEngJS offline equation preview (MathML → PNG)                                | Not used (`toHTML` emits native MathML; `mathMLToSVG` wraps MathML)     | Yes (`preview.mts` + `preview-worker.mts` via `@danielsimonjr/sciengjs`)                                                        | **Shipped**           |
+| Expanded SciEngJS rendering (inline SVG math, Graphviz, CAD, chemistry)         | Not used                                                                | Planned in-app rendering leveraging SciEngJS bundled engines                                                                    | **Target / Planned**  |
+| Static HTML export (`.html`, zero external requests)                            | Yes (`mtsw export --format html`, `toHTML`)                             | Yes (`DesktopHost.exportHtml` via `mtsw` CLI subprocess)                                                                        | **Shipped**           |
+| `.mdz` workbook archives                                                        | Yes (`readDocument`, `saveDocument`, `packWorkbook`, `extractWorkbook`) | Open, edit, save and convert with **Save options**                                                                              | **Shipped**           |
+| LaTeX (`.tex`), PDF (`.pdf` via LaTeX/TikZ), Jupyter (`.ipynb`), JSON, Lean 4   | Yes (`mtsw export --format tex\|pdf\|ipynb\|json\|lean`, `mtsw prove`)  | Not yet exposed in desktop Export dialog                                                                                        | **Partially Shipped** |
+| 3D scene exports (`.gltf`, `.glb`, `.usda`), `tensor` cells, WASM/GPU toggle UI | Reserved / Planned                                                      | Planned                                                                                                                         | **Target / Planned**  |
 
 ---
 
@@ -120,10 +120,10 @@ flowchart TD
 
 Electron, FourJS, and SciEngJS are deliberately isolated inside `@danielsimonjr/mathts-workbench` (`workbench/package.json`) so library consumers of `@danielsimonjr/mathts-workbook` and core MathTS packages never pull desktop or rendering dependencies into their dependency graph.
 
-| Package                           | Location     | Version | Key Pinned Dependencies (from `package.json` & `bun.lock`)                                                                                                                                                                                                                                                                                          |
-| --------------------------------- | ------------ | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@danielsimonjr/mathts-workbench` | `workbench/` | `0.1.0` | `@danielsimonjr/fourjs` `1.0.0`, `@danielsimonjr/fourjs-ui` `0.3.0`, `@danielsimonjr/sciengjs` `1.4.0`, `@danielsimonjr/mathts-workbook` `^0.7.1`, `@danielsimonjr/mathts-core` `^0.33.2`, `@danielsimonjr/mathts-expression` `^0.16.1`, `@danielsimonjr/mathts-functions` `^0.94.1`, `lucide` `^0.577.0`; optional peer + dev: `electron` `45.8.2` |
-| `@danielsimonjr/mathts-workbook`  | `workbook/`  | `0.7.1` | `@danielsimonjr/mathts-core` `^0.33.2`, `@danielsimonjr/mathts-expression` `^0.16.1`, `@danielsimonjr/mathts-functions` `^0.94.0`, `@danielsimonjr/mathts-plot` `^0.6.2`, `yaml` `2.9.0`; optional peer: `@danielsimonjr/mathts-lean` `^0.1.2`                                                                                                      |
+| Package                           | Manifest                                           | Key dependencies                                                                                                               |
+| --------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `@danielsimonjr/mathts-workbench` | [Desktop package](../../../workbench/package.json) | FourJS, FourJS UI, SciEngJS, Lucide, MathTS core, expression, functions and workbook. Electron is optional for Node consumers. |
+| `@danielsimonjr/mathts-workbook`  | [Workbook package](../../../workbook/package.json) | MathTS core, expression, functions, plot and YAML. Lean support uses an optional peer.                                         |
 
 ### Target Integrated Architecture (**Target / Planned**)
 
@@ -132,7 +132,7 @@ In the target architecture, the renderer expands its use of **FourJS** and **Sci
 - **FourJS UI Shell & Layout**: Additional workbench panes (command bar, tab bar, cell inspector, output drawer, export dialog) adopt retained `@danielsimonjr/fourjs/ui` widgets projected via `@danielsimonjr/fourjs-ui`, while keeping native `<textarea>` inputs for IME, selection, and clipboard fidelity.
 - **FourJS 2D/3D Viewport**: Interactive `visualization` cells render through `@danielsimonjr/fourjs` (`fourjs-scene`, `fourjs-render-webgpu`, `fourjs-render-webgl`, `fourjs-render-canvas`, `fourjs-render-svg`, `fourjs-input`) with camera controls and canonical 3D export (`fourjs-serialization`).
 - **SciEngJS Multi-Modal Scientific Rendering**: Beyond MathML → PNG previews, SciEngJS supplies offline SVG/PNG equation typesetting (`@mathjax/src`, `@resvg/resvg-wasm`), Graphviz `.dot` diagrams (`@viz-js/viz`), CAD geometry (`manifold-3d`, `occt-import-js`), and molecular diagrams (`openchemlib`).
-- **Unified Format I/O**: Desktop file dialogs support `.mtsw` and `.mdz` directly alongside multi-format export (`.html`, `.tex`, `.pdf`, `.ipynb`, `.mdz`, `.json`, `.lean`).
+- **Multi-format export** would extend the current HTML export dialog to LaTeX, PDF, Jupyter, JSON and Lean. Format conversion between `.mtsw` and `.mdz` is already available under **Save options**.
 
 ---
 
@@ -177,7 +177,7 @@ cells:
   - code: 1 / sqrt(eps0 * mu0)
     id: cMaxwell
     depends_on: [eps0, mu0]
-    output: 299792458.0001053
+    output: 299792458.0000065
 
   - data: '[4.0e-7, 5.0e-7, 6.0e-7, 7.0e-7]'
     id: lambdas
@@ -202,7 +202,7 @@ cells:
 
 #### Canonical Rules (Enforced by `parseWorkbook` & `DesktopHost`)
 
-1. **Version & Encoding**: UTF-8 (fatal decode in `DesktopHost.open`). `DesktopHost` requires `version: '1.0'` (also accepting unquoted YAML numeric `1`, which decodes to `'1'`), rejects files larger than **4 MiB** (8 MiB for `.mdz` packing in `workbook/`), and rejects symlinks/non-regular files.
+1. **Version and encoding** — Workbench accepts regular files with up to **4 MiB** of UTF-8 source. Missing `version` defaults to `'1.0'`. Use the quoted string `'1.0'` for both formats. Only legacy YAML accepts numeric `1` or `1.0`.
 2. **YAML Hardening**: Parsed with YAML core schema, prototype-pollution key checks (`__proto__`, `constructor`, `prototype`), and duplicate-key / alias rejection in strict MDZ ingestion.
 3. **Cell Identity**: Every cell requires an `id` matching `^[A-Za-z_][A-Za-z0-9_]*$`. Duplicate IDs are rejected.
 4. **Exactly One Type Key**: Each cell mapping must contain **exactly one** recognized type key (`code`, `markdown`, `data`, `test`, `equation`, `visualization`, or the reserved keys `tensor`, `export`), whose value is coerced to string content. Extra non-reserved keys (such as `leanWitness`) are preserved in `cell.metadata`.
@@ -224,17 +224,25 @@ cells:
 
 ---
 
-### 3.2 Shipped `.mdz` Distribution Format (MDZ 2.0.0 — MathTS Workbook v1 Profile) (**Shipped in `workbook/`, Planned in `workbench/`**)
+### 3.2 MDZ 2.0.0 — MathTS Workbook v1 Profile (**Shipped**)
 
 `@danielsimonjr/mathts-workbook` implements lossless, self-verifying workbook distribution using **MDZ 2.0.0** (`workbook/src/document/mdz.ts`, `workbook/src/document/mdz-zip.ts`).
 
 - **Profile URI**: `https://mdz-format.org/profiles/mathts-workbook/v1`
-- **Programmatic API**: `packWorkbook(source: Uint8Array): Buffer` and `extractWorkbook(archive: Uint8Array): Buffer`
+- **File API** — `readDocument(path)` returns a verified snapshot. Pass it to `saveDocument(path, workbook, original)` for edits or conversion. `packWorkbook` and `extractWorkbook` operate on bytes.
 - **CLI Commands**: `mtsw pack <file.mtsw> -o <out.mdz>`, `mtsw extract <file.mdz> -o <out.mtsw>`, and `mtsw export <file.mtsw> --format mdz -o <out.mdz>` (all support `--json` with `data.path`, `data.bytes`, and `data.sourceSha256`)
+
+#### Static review and execution
+
+`mtsw new study.mdz` opts into an archive. `mtsw new study` defaults to YAML. `mtsw describe study.mdz --preview` shows the verified static source preview. `mtsw describe study.mdz --json` exposes the whole-file `sha256` and the separate `sourceSha256`. Use the whole-file hash with `run --expect-hash` to check that a reviewed file is unchanged.
+
+Opening, editing and saving an archive never runs cells. Review all source before using `mtsw run study.mdz --trust` or `mtsw prove study.mdz --trust`. MDZ document exports default to static rendering. To execute during a rendered export or produce a JSON run report, supply `--run --trust`. Lean source and MDZ distribution exports stay static.
+
+The desktop asks for **Run once** on each MDZ calculation. **Save** keeps the current format. **Save options** converts to YAML or MDZ at a fresh path. Reopened MDZ tests show **Not run**, and static MDZ reports flag potentially stale values and keep test badges neutral.
 
 #### Normative Archive Layout
 
-An MDZ MathTS Workbook v1 archive is a deterministic single-disk ZIP 2.0 archive containing **exactly three ordered regular-file members** (no extra fields, comments, directories, symlinks, or trailing bytes):
+An MDZ MathTS Workbook v1 archive is a single-disk ZIP 2.0 archive containing **exactly three ordered regular-file members** (no extra fields, comments, directories, symlinks, or trailing bytes):
 
 | Order | Member Path                 | Max Size | Purpose                                                                                                                                                                                                                                                                                          |
 | ----- | --------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -244,8 +252,8 @@ An MDZ MathTS Workbook v1 archive is a deterministic single-disk ZIP 2.0 archive
 
 - **Total Archive Limit**: 32 MiB (`MAX_ARCHIVE_BYTES`).
 - **Verification on `extractWorkbook()`**: Checks ZIP envelope and local/central headers, rejects duplicate JSON/YAML keys and YAML aliases, verifies the closed manifest shape and both SHA-256 digests, validates `.mtsw` v1.0 semantics (acyclic dependency graph, valid chart specs), and regenerates `document.md` to confirm byte-for-byte agreement with the archived preview before returning the original YAML bytes.
-- **Zero Execution Guarantee**: Packing and extracting never execute cells, start kernels, or perform network requests. Unsigned archives detect tampering/corruption but do not authenticate authors.
-- **Desktop Workbench Status**: `workbench/DESIGN.md` explicitly scopes `.mdz` to an independent lifecycle in v0.1.0; direct `.mdz` open/pack/extract support in `@danielsimonjr/mathts-workbench` is **Target / Planned** (tracked in issue #3168).
+- Packing and extraction stay offline and never execute cells. New packages carry a fresh document ID and timestamps. The preview is deterministic for a given source. Integrity checks detect mismatches but cannot authenticate an author. The current profile rejects signatures and unknown members.
+- Extraction recovers the exact stored YAML, including comments, metadata and caches. Use `mtsw pack input.mtsw --redact -o public.mdz` for a reduced copy. Review cell content, including embedded data and code comments, before sharing either form.
 
 ---
 
@@ -273,7 +281,7 @@ mtsw strip document.mtsw > document-clean.mtsw
 mtsw strip document.mtsw -w
 ```
 
-In `@danielsimonjr/mathts-workbench`, saving goes through `serializeWorkbook()` (canonical YAML), which drops comments and normalizes key ordering. To protect hand-edited files, `DesktopHost.open()` compares the raw file bytes against `serializeWorkbook(workbook)` and flags `needsConfirmation` if they differ; overwriting the original file triggers an explicit normalization confirmation dialog (`Rewrite <name> as normalized YAML?`), advising users to use **Save as** if they want to retain original comments and formatting.
+Workbench preserves the original bytes on an unchanged save. Editing an existing YAML file may normalize its formatting or drop comments and fields outside the public model. The host asks for confirmation before rewriting a noncanonical YAML original. For MDZ edits the writer patches the source tree, retains the document ID and regenerates the preview and digests. It rejects edits that would silently lose unmodeled data.
 
 ---
 
@@ -281,15 +289,15 @@ In `@danielsimonjr/mathts-workbench`, saving goes through `serializeWorkbook()` 
 
 ### File Types & MIME Registration
 
-| Extension | MIME Type                                                                                  | Status                                                | Role                                                               |
-| --------- | ------------------------------------------------------------------------------------------ | ----------------------------------------------------- | ------------------------------------------------------------------ |
-| `.mtsw`   | `application/vnd.mathts.workbook+yaml` (proposed; `application/yaml` inside MDZ manifests) | **Shipped**                                           | Primary UTF-8 YAML workbook format                                 |
-| `.mdz`    | `application/vnd.mdz+zip` (ZIP 2.0 container, MDZ 2.0.0 profile `mathts-workbook/v1`)      | **Shipped** (`workbook/`), **Planned** (`workbench/`) | Lossless offline distribution package with static Markdown preview |
-| `.html`   | `text/html`                                                                                | **Shipped**                                           | Self-contained offline HTML5 report (native MathML + inline SVG)   |
-| `.tex`    | `application/x-latex`                                                                      | **Shipped** (`workbook/`)                             | Standalone LaTeX or `\input` fragment with vector TikZ charts      |
-| `.pdf`    | `application/pdf`                                                                          | **Shipped** (`workbook/`)                             | Compiled PDF via `toTeX()` → `latexToPdf()`                        |
-| `.ipynb`  | `application/x-ipynb+json`                                                                 | **Shipped** (`workbook/`)                             | Jupyter notebook (nbformat v4)                                     |
-| `.lean`   | `text/plain`                                                                               | **Shipped (Preview)** (`workbook/`)                   | Unchecked Lean 4 identity theorems (`@danielsimonjr/mathts-lean`)  |
+| Extension | MIME Type                                                                                  | Status                              | Role                                                               |
+| --------- | ------------------------------------------------------------------------------------------ | ----------------------------------- | ------------------------------------------------------------------ |
+| `.mtsw`   | `application/vnd.mathts.workbook+yaml` (proposed; `application/yaml` inside MDZ manifests) | **Shipped**                         | Primary UTF-8 YAML workbook format                                 |
+| `.mdz`    | `application/vnd.mdz+zip` (ZIP 2.0 container, MDZ 2.0.0 profile `mathts-workbook/v1`)      | **Shipped**                         | Lossless offline distribution package with static Markdown preview |
+| `.html`   | `text/html`                                                                                | **Shipped**                         | Self-contained offline HTML5 report (native MathML + inline SVG)   |
+| `.tex`    | `application/x-latex`                                                                      | **Shipped** (`workbook/`)           | Standalone LaTeX or `\input` fragment with vector TikZ charts      |
+| `.pdf`    | `application/pdf`                                                                          | **Shipped** (`workbook/`)           | Compiled PDF via `toTeX()` → `latexToPdf()`                        |
+| `.ipynb`  | `application/x-ipynb+json`                                                                 | **Shipped** (`workbook/`)           | Jupyter notebook (nbformat v4)                                     |
+| `.lean`   | `text/plain`                                                                               | **Shipped (Preview)** (`workbook/`) | Unchecked Lean 4 identity theorems (`@danielsimonjr/mathts-lean`)  |
 
 ### Workspace & Build Layout (`workbench/`)
 
@@ -335,8 +343,8 @@ The computation engine lives in `workbook/src/` and has zero UI dependencies:
   - `runReport({ only? })` executes continue-on-error (returning `{ ok, cells: CellResult[] }`, or a synthetic `'(workbook)'` error on graph/cycle failure) and supports single-cell plus transitive-ancestor runs via `only`.
   - `runAll()` emits `WorkbookEvent` streams (`cell:start`, `cell:success`, `cell:error`, `cell:stale`, `workbook:complete`) and throws on the first cell error.
 - **Hard-Timeout Worker** (`workbook/src/timeout-runner.ts`): `runWorkbookWithTimeout(source, { timeoutMs })` executes an entire workbook in a `worker_threads` Worker and forcibly terminates it with `WorkbookTimeoutError` if the budget expires.
-- **Persistent Session & JSON-RPC 2.0** (`workbook/src/execution/session.ts`, `rpc.ts`, `cli/server.ts`): `mtsw serve` runs an NDJSON JSON-RPC 2.0 server over stdio backed by `Session`. Edits (`cell.add`, `cell.edit`, `cell.rm`, `cell.move`, `cell.rename`, `meta.set`) mark affected cells and transitive dependents stale, and `run` re-executes only stale cells while streaming `cell/event` notifications.
-- **Machine Contract (`--json`)** (`workbook/src/document/contract.ts`): Every CLI command with `--json` emits `{ schemaVersion: { major: 1, minor: 0 }, command, ok, data, problems }` on stdout; clients ignore unknown fields when `major` matches and refuse on a `major` mismatch.
+- **Persistent sessions** — `mtsw serve` accepts newline-delimited JSON-RPC 2.0 requests over stdio. `open` and `describe` report `format`, `sha256` and `dirty`. Edits such as `cell/edit` invalidate the affected results. `run` computes stale cells in the requested scope and returns `cell/event` notifications. Every MDZ run requires `params.trust` set to `true`, equivalent to `session.run(only, { trust: true })`.
+- **Machine contract** — Commands supporting `--json` use the envelope `{ schemaVersion: { major: 1, minor: 1 }, command, ok, data, problems }`. Clients can ignore additional fields when the major version matches.
 
 ---
 
@@ -367,9 +375,9 @@ Each open tab in `@danielsimonjr/mathts-workbench` is managed by an instance of 
    - Exposes only the 9 methods of `window.workbench`: `open`, `save`, `exportHtml`, `run`, `cancel`, `release`, `preview`, `convert`, and `dirty`. No raw `ipcRenderer`, `fs`, `child_process`, or file paths enter the renderer.
    - Every IPC handler verifies `trusted(event)` (matching `event.sender`, `event.senderFrame === mainFrame`, and exact local page URL) and sanitizes OS errors containing filesystem paths.
 3. **Opaque Document Tokens & Disk Conflict Checks** (`workbench/host.mts`):
-   - Open files are tracked in `DesktopHost` by random UUID tokens mapping to `{ path, digest (SHA-256), needsConfirmation }`.
-   - Before overwriting a previously opened file, `DesktopHost.save()` re-verifies token ownership, checks file type/size (`<= 4 MiB`), confirms YAML normalization if needed, and compares the current on-disk SHA-256 digest against the opened digest — refusing to clobber external changes and instructing the user to use **Save As**.
-   - Prevents saving over a file currently open in another tab; writes atomically via `Session.save(path)`.
+   - Each token identifies a `DocumentFile` snapshot in the host, including format, original bytes and the whole-file SHA-256 digest. Windows path comparisons ignore case. Opening the same path twice creates separate tokens.
+   - `DesktopHost.save()` rechecks token ownership after dialogs. For an in-place save, `saveDocument` compares the current disk digest with the original before replacing the file. A change in another tab or application can invalidate the snapshot. A duplicate tab alone does not block an in-place save. The other-tab target check applies only when choosing a new destination.
+   - Save As requires an unused destination and returns a new token. The original remains on disk. Pass the active token to `run` and `exportHtml` to retain the archive consent and static-report rules.
 4. **Isolated Calculation Worker** (`workbench/worker.mts` + `DesktopHost.run()`):
    - Runs in Node `worker_threads` with `maxOldGenerationSizeMb: 512`, a default 30-second timeout, a maximum of 2 concurrent runs per window, and a 4 MiB serialized response cap.
    - Reuses an idle worker process for loaded modules, but instantiates a fresh `createExecutor(workbook)` per run so evaluation scopes never leak across tabs or runs.
@@ -460,7 +468,7 @@ Key invariants verified by `workbench/preview.test.mts` and `workbench/smoke.mjs
   - `allowNetwork: 'none'` prevents external font or asset fetches.
   - Worker heap capped at 384 MiB (`maxOldGenerationSizeMb: 384`), SciEngJS internal limit `192` MiB / `12,000` ms, outer worker watchdog `30,000` ms.
   - Output checked for `mime === 'image/png'`, exact 8-byte PNG signature (`89504e470d0a1a0a`), byte length `<= 1 MiB`, and decoded IHDR pixel area (`width * height <= 4,000,000`).
-- **Cancellation & Single-Slot Concurrency**: Only one preview runs at a time; aborting via `AbortSignal` or closing the window (`DesktopHost.dispose()`) terminates the worker and releases the slot cleanly.
+- **Preview lifetime** — Closing the preview dialog discards late results. The single preview slot remains occupied until the worker finishes or times out. A caller can cancel through `AbortSignal`, and closing the window calls `DesktopHost.dispose()` to stop active work.
 - **Accessible Presentation**: Rendered as a native `<img class="equation">` with the original MathTS expression as `alt` text; a failed preview leaves the cell source untouched.
 
 ---
@@ -548,36 +556,36 @@ The legacy December 2025 specification proposed Three.js (`three`) for 3D visual
 
 ### 10.1 Shipped Format Matrix (Workbench GUI vs. Workbook CLI/API) (**Shipped**)
 
-| Format                 | Direction       | `@danielsimonjr/mathts-workbench` (Desktop GUI)                                   | `@danielsimonjr/mathts-workbook` (CLI & API)                                                 | Engine / Notes                                                                                                                                         |
-| ---------------------- | --------------- | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `.mtsw` (v1.0)         | Input & Output  | **Shipped** (Open, Save, Save As; 4 MiB limit; atomic write; disk conflict check) | **Shipped** (`parseWorkbook`, `serializeWorkbook`, `mtsw new`/`cell`/`strip`/`run --write`)  | Hardened `yaml@2.9.0`; comments dropped on canonical rewrite                                                                                           |
-| `.mdz` (MDZ 2.0.0)     | Input & Output  | **Target / Planned** (issue #3168)                                                | **Shipped** (`packWorkbook`, `extractWorkbook`, `mtsw pack`/`extract`/`export --format mdz`) | Lossless 3-member ZIP with SHA-256 verified `workbook.mtsw` + `document.md`                                                                            |
-| `.html` (Static HTML5) | Output          | **Shipped** (Export button → `DesktopHost.exportHtml`)                            | **Shipped** (`mtsw export --format html`, default)                                           | Offline single-file HTML; native MathML (`@danielsimonjr/mathts-expression`), inline SVG charts (`@danielsimonjr/mathts-plot`), zero external requests |
-| `.tex` (LaTeX)         | Output          | **Target / Planned** (expose in GUI Export menu)                                  | **Shipped** (`toTeX`, `mtsw export --format tex [--fragment]`)                               | Standalone `.tex` or `\input` fragment; `.toTex()` equations + native vector TikZ charts                                                               |
-| `.pdf` (PDF)           | Output          | **Target / Planned** (expose in GUI Export menu)                                  | **Shipped** (`mtsw export --format pdf -o out.pdf`)                                          | `toTeX(standalone)` → `latexToPdf()` (`@danielsimonjr/mathts-plot/render`); requires local LaTeX engine (does **not** use Puppeteer)                   |
-| `.ipynb` (Jupyter)     | Output          | **Target / Planned** (expose in GUI Export menu)                                  | **Shipped** (`mtsw export --format ipynb`)                                                   | Structurally conformant nbformat v4 JSON; inline SVG charts in `display_data`                                                                          |
-| `.json` (Run Report)   | Output          | **Target / Planned**                                                              | **Shipped** (`mtsw export --format json`, requires execution)                                | Executed `{ ok, cells }` report; also `--json` envelope on all CLI commands                                                                            |
-| JSON / YAML Doc        | Input           | **Target / Planned**                                                              | **Shipped** (`mtsw import [<file>] [-o out.mtsw]`)                                           | Inverse of `mtsw describe --json`; builds canonical `.mtsw` from file or stdin                                                                         |
-| `.lean` (Lean 4)       | Output & Prove  | **Target / Planned**                                                              | **Shipped (Preview)** (`mtsw export --format lean`, `mtsw prove`)                            | Optional `@danielsimonjr/mathts-lean`; static rational-identity export + isolated Bubblewrap Linux comparator                                          |
-| Mermaid / DOT          | Output          | **Target / Planned**                                                              | **Shipped** (`toMermaid`, `toDOT`, `mtsw graph -f mermaid\|dot`)                             | Dependency graph export                                                                                                                                |
-| PNG Equation Preview   | Output (In-App) | **Shipped** (`preview.mts` / `preview-worker.mts`)                                | Not in `workbook/` (`mathMLToSVG` wraps MathML in `<svg>`)                                   | Offline `@danielsimonjr/sciengjs` MathML → PNG (scale 2)                                                                                               |
+| Format                 | Direction       | `@danielsimonjr/mathts-workbench` (Desktop GUI)                                   | `@danielsimonjr/mathts-workbook` (CLI & API)                                                | Engine / Notes                                                                                                                                         |
+| ---------------------- | --------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `.mtsw` (v1.0)         | Input & Output  | **Shipped** (Open, Save, Save As; 4 MiB limit; atomic write; disk conflict check) | **Shipped** (`parseWorkbook`, `serializeWorkbook`, `mtsw new`/`cell`/`strip`/`run --write`) | Hardened `yaml@2.9.0`; comments dropped on canonical rewrite                                                                                           |
+| `.mdz` (MDZ 2.0.0)     | Input & Output  | **Shipped** (Open, Save and Save As)                                              | **Shipped** (`readDocument`, `saveDocument`, `mtsw pack`, `mtsw extract`)                   | Verified source and preview. Explicit consent for each run.                                                                                            |
+| `.html` (Static HTML5) | Output          | **Shipped** (Export button → `DesktopHost.exportHtml`)                            | **Shipped** (`mtsw export --format html`, default)                                          | Offline single-file HTML; native MathML (`@danielsimonjr/mathts-expression`), inline SVG charts (`@danielsimonjr/mathts-plot`), zero external requests |
+| `.tex` (LaTeX)         | Output          | **Target / Planned** (expose in GUI Export menu)                                  | **Shipped** (`toTeX`, `mtsw export --format tex [--fragment]`)                              | Standalone `.tex` or `\input` fragment; `.toTex()` equations + native vector TikZ charts                                                               |
+| `.pdf` (PDF)           | Output          | **Target / Planned** (expose in GUI Export menu)                                  | **Shipped** (`mtsw export --format pdf -o out.pdf`)                                         | `toTeX(standalone)` → `latexToPdf()` (`@danielsimonjr/mathts-plot/render`); requires local LaTeX engine (does **not** use Puppeteer)                   |
+| `.ipynb` (Jupyter)     | Output          | **Target / Planned** (expose in GUI Export menu)                                  | **Shipped** (`mtsw export --format ipynb`)                                                  | Structurally conformant nbformat v4 JSON; inline SVG charts in `display_data`                                                                          |
+| `.json` (Run Report)   | Output          | **Target / Planned**                                                              | **Shipped** (`mtsw export --format json`, requires execution)                               | Executed `{ ok, cells }` report; MDZ requires `--run --trust`                                                                                          |
+| JSON / YAML Doc        | Input           | **Target / Planned**                                                              | **Shipped** (`mtsw import`)                                                                 | Creates a new YAML or MDZ workbook from a structured document.                                                                                         |
+| `.lean` (Lean 4)       | Output & Prove  | **Target / Planned**                                                              | **Shipped (Preview)** (`mtsw export --format lean`, `mtsw prove`)                           | Optional `@danielsimonjr/mathts-lean`; static rational-identity export + isolated Bubblewrap Linux comparator                                          |
+| Mermaid / DOT          | Output          | **Target / Planned**                                                              | **Shipped** (`toMermaid`, `toDOT`, `mtsw graph -f mermaid\|dot`)                            | Dependency graph export                                                                                                                                |
+| PNG Equation Preview   | Output (In-App) | **Shipped** (`preview.mts` / `preview-worker.mts`)                                | Not in `workbook/` (`mathMLToSVG` wraps MathML in `<svg>`)                                  | Offline `@danielsimonjr/sciengjs` MathML → PNG (scale 2)                                                                                               |
 
 ### 10.2 Shipped Static HTML Export (**Shipped**)
 
 When a user clicks **Export** in `@danielsimonjr/mathts-workbench`:
 
-1. The renderer takes an immutable snapshot (`current.snapshot()`) including unsaved edits and currently displayed results.
+1. The renderer sends `current.snapshot()` and `current.token` to `DesktopHost.exportHtml()`, including unsaved edits. The host stages `snapshot.mtsw` or `snapshot.mdz` in the current format so the CLI applies the correct MDZ rules.
 2. `DesktopHost.exportHtml()` validates the serialized workbook, opens a native save dialog filtered to `.html`, writes the snapshot to a private temporary directory (`mode: 0o600`), and spawns `@danielsimonjr/mathts-workbook`'s `dist/cli.js` with:
    ```text
-   export <snapshot.mtsw> --format html --no-run -o <target.html>
+   export <snapshot> --format html --no-run -o <target.html>
    ```
    under `ELECTRON_RUN_AS_NODE=1` with abort and timeout guards (`SIGKILL`, `windowsHide: true`).
-3. Passing `--no-run` guarantees that exporting **never** implicitly runs cells; users run cells explicitly first to include fresh results.
-4. `workbook/src/render/html.ts` (`toHTML()`, `toCSS()`) emits one offline HTML5 document containing HTML-escaped content, native `<math>` Presentation MathML equations, color-coded ✓/✗/⚠/○ test badges, and inline SVG plots from `@danielsimonjr/mathts-plot`, with zero external `<script>` or CDN requests.
+3. `--no-run` keeps the export static. For MDZ the report carries a warning and leaves test badges neutral, even when cached values are available.
+4. `toHTML()` emits one offline HTML document with escaped content, native MathML and inline SVG plots. Desktop YAML exports use a cached Boolean for a pass or fail badge. A test with only a stored error gets a neutral `○`. The amber `⚠` badge requires an error from a live CLI export run.
 
 ### 10.3 Shipped LaTeX, PDF, Jupyter, JSON & Lean Exporters (**Shipped in `workbook/`**)
 
-All rendered CLI exporters share `buildRenderDoc()` (`workbook/src/cli/render.ts`) so cell formatting, chart generation, and error badges remain consistent across formats:
+HTML, TeX, PDF and Jupyter share `buildRenderDoc()` (`workbook/src/cli/render.ts`). JSON reports come from the run result. Lean export uses a separate static path.
 
 - **LaTeX (`workbook/src/render/tex.ts`)**: `toTeX(doc, { parse, fragment })` emits `amsmath`, `tikz`, `listings`, `xcolor`, `geometry`, and `hyperref` preamble (omitted when `fragment: true`), converts equation cells via `parse(content).toTex()`, and embeds vector TikZ charts via `renderChart(..., 'tikz')`.
 - **PDF (`workbook/src/render/pdf.ts`)**: `toPDF()` compiles `toTeX(doc, { parse, fragment: false })` via `latexToPdf()` from `@danielsimonjr/mathts-plot/render`, producing vector TikZ figures without a headless browser.
@@ -588,8 +596,7 @@ All rendered CLI exporters share `buildRenderDoc()` (`workbook/src/cli/render.ts
 
 Planned desktop I/O additions in `@danielsimonjr/mathts-workbench`:
 
-- Expose **Export as…** format picker in the desktop command bar covering HTML, MDZ, LaTeX (`.tex`), PDF (`.pdf`), Jupyter (`.ipynb`), JSON report, and Lean 4 (`.lean`).
-- Support opening and saving `.mdz` archives natively in `DesktopHost` (verifying digests via `extractWorkbook` on open and packing lossless archives via `packWorkbook` on save/export).
+- Expose **Export as…** format picker in the desktop command bar covering HTML, LaTeX (`.tex`), PDF (`.pdf`), Jupyter (`.ipynb`), JSON report, and Lean 4 (`.lean`).
 - Optional SciEngJS figure rendering hook for formats requiring embedded raster PNGs or Graphviz SVGs.
 
 ---
@@ -639,9 +646,9 @@ The shipped desktop interface (`workbench/index.html`, `workbench/workbench.css`
 | Shortcut                          | Command ID | Action                                            |
 | --------------------------------- | ---------- | ------------------------------------------------- |
 | `Ctrl`/`⌘` + `N`                  | `new`      | Create a blank workbook tab                       |
-| `Ctrl`/`⌘` + `O`                  | `open`     | Open a `.mtsw` workbook                           |
+| `Ctrl`/`⌘` + `O`                  | `open`     | Open a `.mtsw` or `.mdz` workbook                 |
 | `Ctrl`/`⌘` + `S`                  | `save`     | Save current workbook                             |
-| `Ctrl`/`⌘` + `Shift` + `S`        | `save-as`  | Save workbook to a new `.mtsw` path               |
+| `Ctrl`/`⌘` + `Shift` + `S`        | `save-as`  | Save a copy in the current format                 |
 | `Ctrl`/`⌘` + `W`                  | `close`    | Close active tab (prompts if dirty)               |
 | `Ctrl`/`⌘` + `Enter`              | `run-cell` | Run active cell and its prerequisites             |
 | `Ctrl`/`⌘` + `Shift` + `Enter`    | `run-all`  | Run all cells in dependency order                 |
@@ -786,10 +793,10 @@ Core bridge interface (`workbench/contract.mts`):
 
 ```ts
 export interface Workbench {
-  preview(source: string): Promise<string>;
+  preview: (source: string) => Promise<string>;
   open(): Promise<OpenFile | null>;
   save(file: SaveFile): Promise<{ token: string; name: string } | null>;
-  exportHtml(workbook: Workbook): Promise<boolean>;
+  exportHtml(workbook: Workbook, token?: string): Promise<boolean>;
   run(request: Run): Promise<{ ok: boolean; cells: Result[] }>;
   cancel(id: string): Promise<void>;
   release(token: string): Promise<void>;
@@ -802,8 +809,8 @@ export interface Workbench {
 
 Exported from `workbook/src/index.ts` (`@danielsimonjr/mathts-workbook`):
 
-- **Types**: `Workbook`, `Cell`, `CellType`, `ExecutionMode`, `WorkbookMetadata`, `RuntimeConfig`, `ParseResult`, `WorkbookEvent`, `CellResult`, `RunResult`, `DependencyNode`, `DependencyGraph`, `RenderDoc`, `RenderCell`, `ToTexOptions`, `CellPosition`, `RemoveResult`, `MathSvgOptions`, `RunWorkbookWithTimeoutOptions`, `SerializedCellResult`, `SerializedRunResult`.
-- **Document & Format I/O**: `parseWorkbook`, `serializeWorkbook`, `stripOutputs`, `detectCellType`, `packWorkbook`, `extractWorkbook`.
+- **Types**: `Workbook`, `DocumentFile`, `Cell`, `CellType`, `ExecutionMode`, `WorkbookMetadata`, `RuntimeConfig`, `ParseResult`, `WorkbookEvent`, `CellResult`, `RunResult`, `DependencyNode`, `DependencyGraph`, `RenderDoc`, `RenderCell`, `ToTexOptions`, `CellPosition`, `RemoveResult`, `MathSvgOptions`, `RunWorkbookWithTimeoutOptions`, `SerializedCellResult`, `SerializedRunResult`.
+- **Document & Format I/O**: `parseWorkbook`, `serializeWorkbook`, `stripOutputs`, `detectCellType`, `readDocument`, `saveDocument`, `packWorkbook`, `extractWorkbook`.
 - **Immutable Cell Editing**: `addCell`, `editCell`, `removeCell`, `moveCell`, `renameCell`, `setMetadata`.
 - **Dependency Graph**: `buildDependencyGraph`, `topologicalSort`, `getDependents`, `detectCycles`, `getAncestors`, `toMermaid`, `toDOT`.
 - **Execution & Session**: `WorkbookExecutor`, `createExecutor`, `runWorkbookWithTimeout`, `WorkbookTimeoutError`, `Session`, `handleRequest`.
@@ -830,7 +837,7 @@ Exported from `workbook/src/index.ts` (`@danielsimonjr/mathts-workbook`):
    - `preview.test.mts`: Verifies local workspace externals in built bundles, rejects empty/oversized/HTML inputs, verifies real `@danielsimonjr/sciengjs` PNG output magic bytes/bounds, single-slot concurrency, and `AbortSignal` cancellation.
 2. **End-to-End Desktop Smoke Suite (`bun run --filter @danielsimonjr/mathts-workbench smoke`)** — drives the built Electron binary via Playwright (`workbench/smoke.mjs`) in a disposable user-data directory:
    - Asserts `BrowserWindow` security flags (`sandbox: true`, `nodeIntegration: false`, `contextIsolation: true`, `webSecurity: true`) and absence of privileged globals in the renderer.
-   - Exercises real SciEngJS equation preview modal, live editing, stale invalidation, single-cell and full-sheet runs, failed test assertions, `Ctrl+S` focus preservation, `.mtsw` save, and static HTML export.
+   - Exercises real SciEngJS equation preview modal, live editing, stale invalidation, single-cell and full-sheet runs, failed test assertions, `Ctrl+S` focus preservation, YAML and MDZ saves, MDZ consent and cancellation, and static HTML export.
    - Supports `WORKBENCH_SCREENSHOT=/abs/path.png` for deterministic window captures.
 
 ---

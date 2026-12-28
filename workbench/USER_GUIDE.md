@@ -1,6 +1,6 @@
 # MathTS Workbench User Guide
 
-**MathTS Workbench** (`@danielsimonjr/mathts-workbench`) is the desktop editor and runner for MathTS scientific workbooks (`.mtsw`). It combines a multi-tab reactive worksheet, an isolated off-thread MathTS evaluator, local SciEngJS equation previews, a searchable function/constant/unit library, a scientific keypad, an inline unit converter, and offline static HTML export inside a sandboxed Electron window.
+**MathTS Workbench** (`@danielsimonjr/mathts-workbench`) is the desktop editor and runner for MathTS scientific workbooks (`.mtsw` and `.mdz`). It combines a multi-tab reactive worksheet, an isolated off-thread MathTS evaluator, local SciEngJS equation previews, a searchable function/constant/unit library, a scientific keypad, an inline unit converter, and offline static HTML export inside a sandboxed Electron window.
 
 ## Contents
 
@@ -12,7 +12,7 @@
 6. [Running Cells & Workbooks](#6-running-cells--workbooks)
 7. [Equation Preview (SciEngJS)](#7-equation-preview-sciengjs)
 8. [Scientific Tools: Library, Keypad & Unit Converter](#8-scientific-tools-library-keypad--unit-converter)
-9. [Opening, Saving, Normalization Dialogs & `.mtsw` Files](#9-opening-saving-normalization-dialogs--mtsw-files)
+9. [Opening and Saving Workbooks](#9-opening-and-saving-workbooks)
 10. [Exporting Static HTML](#10-exporting-static-html)
 11. [Settings, Undo & Redo](#11-settings-undo--redo)
 12. [Troubleshooting & Error States](#12-troubleshooting--error-states)
@@ -42,7 +42,7 @@ npx mathts-workbench
 mathts-workbench
 ```
 
-> **Startup behavior & CLI arguments:** The `mathts-workbench` CLI forwards any extra command-line flags to the Electron executable, **but Workbench does not auto-open `.mtsw` file paths passed on the command line**. Every new window opens directly to the built-in **Getting started** workbook. Use **Open** (`Ctrl+O` / `⌘+O`) to open local `.mtsw` files.
+> Each window starts with **Getting started**. The launcher forwards arguments to Electron. Use **Open** (`Ctrl+O` / `⌘+O`) to choose a workbook instead of passing its path on the command line.
 
 If Electron is not installed when invoking `mathts-workbench`, the CLI exits with:
 
@@ -113,7 +113,7 @@ Each open workbook lives in its own tab in the **Tab Strip** (`#tabs`) with inde
 ### Creating, Opening & Switching Tabs
 
 - **New blank tab:** Click **New** in the command bar, click the **`+`** (**New tab**) button at the right end of the tab strip, or press `Ctrl+N` (`⌘+N` on macOS). New tabs are named `Untitled 1`, `Untitled 2`, … and start with a single empty `code` cell (`cell1`).
-- **Open a file into a new tab:** Click **Open** or press `Ctrl+O` (`⌘+O`). Selecting a `.mtsw` file opens it in a new tab labeled with the filename (for example, `lightspeed.mtsw`) and switches focus to it.
+- **Open a file into a new tab:** Click **Open** or press `Ctrl+O` (`⌘+O`). Selecting a `.mtsw` or `.mdz` file opens it in a new tab labeled with the filename (for example, `lightspeed.mtsw`) and switches focus to it.
 - **Switch tabs:** Click any tab in the tab strip. The active tab is highlighted with a white background that merges into the worksheet toolbar and scrolls into view automatically.
 
 ### Tab Indicators (Unsaved Changes & Running State)
@@ -132,7 +132,7 @@ You can switch to another tab while a calculation is running; the background run
   - If the tab has unsaved changes, a **Save changes?** dialog prompts:
     > _Closing `<name>` will discard unsaved changes._
     > Buttons: **Cancel** | **Discard** (red) | **Save** (teal — saves first and closes only if the save succeeds without remaining dirty).
-  - Closing a tab with an active run cancels its calculation worker. Closing a file-backed tab releases its file lock/token in the host process.
+  - Closing a tab with an active run cancels its calculation worker. Closing a file-backed tab releases its document token in the host process.
   - Closing the **last remaining tab** automatically opens a fresh `Untitled N` blank tab so the window always has an active worksheet.
 - **Closing the desktop window:** If one or more tabs have unsaved changes, a native warning dialog appears:
   > **Discard unsaved changes in this window?**
@@ -141,10 +141,10 @@ You can switch to another tab while a calculation is running; the background run
 
 ### Duplicate-File Handling
 
-Workbench allows opening the same `.mtsw` file in more than one tab (each tab receives its own document token and records the file's SHA-256 digest at open/save time). Save conflict protection depends on whether the target path is the tab's own already-linked file:
+Workbench allows opening the same `.mtsw` or `.mdz` file in more than one tab (each tab receives its own document token and records the file's SHA-256 digest at open/save time). Save conflict protection depends on whether the target path is the tab's own already-linked file:
 
-- **Saving to a tab's own already-linked path** (**Save**, or **Save as…** targeting the same path): Workbench verifies only that the file on disk still matches that tab's last opened or saved SHA-256 digest—it does **not** check whether another open tab also holds a token for that path. Consequently, saving a tab to its own linked path succeeds whenever its recorded digest matches disk, which can overwrite changes saved from another tab that opened the same file (for example, if this tab opened after that save) and leaves any other tab holding an older digest out of sync. If the bytes on disk no longer match the saving tab's recorded digest (whether edited externally or saved from another duplicate tab), saving fails with **`This file changed outside Workbench. Use Save As to keep your edits.`**
-- **Saving an unlinked tab or using Save as… to a different path:** If the target path is already linked to another open tab, Workbench rejects the save with **`The target is already open in another tab.`**
+- **Save** to a linked path is allowed even when another tab has the same file open. Workbench checks that the on-disk SHA-256 digest still matches the snapshot from this tab’s last open or save. If a different tab or application has changed the file, use **Save as** to keep your edits in a new file.
+- **Saving an unlinked tab or using Save as…:** Choose an unused path. If the target path is already linked to another open tab, Workbench rejects the save with **`The target is already open in another tab.`**
 
 ---
 
@@ -161,18 +161,18 @@ There is no native Reload menu item (preventing accidental reloads that would by
 
 ### Top Command Bar (`#commands`)
 
-| Control                                | Label / Tooltip                                         | Enabled / Visible State                                             | Behavior                                                                                                                                                                                                                    |
-| -------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Toggle library** (`#library-toggle`) | `Toggle library` (book icon)                            | Visible only on compact windows (`≤ 1020 px` wide)                  | Opens or closes the slide-over Library drawer and focuses the search input when opened.                                                                                                                                     |
-| **New** (`#new`)                       | `New` / `New workbook`                                  | Always enabled                                                      | Creates a new `Untitled N` tab with one empty `code` cell (`cell1`).                                                                                                                                                        |
-| **Open** (`#open`)                     | `Open` / `Open workbook`                                | Always enabled                                                      | Opens the native `.mtsw` file picker and loads the chosen workbook into a new tab.                                                                                                                                          |
-| **Save** (`#save`)                     | `Save` / `Save workbook`                                | Always enabled (in-flight saves on the same tab are deduplicated)   | Saves to the linked `.mtsw` file, or opens the **Save workbook** dialog if the tab has not been saved yet. May prompt to confirm YAML normalization (see [Section 9](#9-opening-saving-normalization-dialogs--mtsw-files)). |
-| **Save options** (`#save-options`)     | `Save options` (chevron beside **Save**)                | Always enabled                                                      | Opens the **Save options** modal containing **Save as…**, which saves a copy to a new `.mtsw` path.                                                                                                                         |
-| **Export** (`#export`)                 | `Export` / `Export static HTML with available results`  | Always enabled (one export at a time)                               | Opens the **Export HTML** save dialog and writes a self-contained static HTML5 report from the current snapshot without running cells.                                                                                      |
-| **Run all** (`#run-all`)               | `Run all` / `Run all (Ctrl or Command + Shift + Enter)` | Disabled while the active tab is running or has `0` cells           | Executes every cell in the active tab in topological dependency order.                                                                                                                                                      |
-| **Run cell** (`#run-cell`)             | `Run cell` / `Run cell (Ctrl or Command + Enter)`       | Hidden while running; disabled when no cell is selected             | Executes the selected cell and all of its transitive dependencies in order.                                                                                                                                                 |
-| **Stop** (`#stop`)                     | `Stop` (red danger button)                              | Shown in place of **Run cell** only while the active tab is running | Cancels the active tab's calculation and terminates its worker thread.                                                                                                                                                      |
-| **Settings** (`#settings`)             | `Settings` (gear icon)                                  | Always enabled                                                      | Opens the **Settings** dialog to configure **Result precision** and **Keypad angles**, and review shortcut reminders.                                                                                                       |
+| Control                                | Label / Tooltip                                         | Enabled / Visible State                                             | Behavior                                                                                                                                                                                            |
+| -------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Toggle library** (`#library-toggle`) | `Toggle library` (book icon)                            | Visible only on compact windows (`≤ 1020 px` wide)                  | Opens or closes the slide-over Library drawer and focuses the search input when opened.                                                                                                             |
+| **New** (`#new`)                       | `New` / `New workbook`                                  | Always enabled                                                      | Creates a new `Untitled N` tab with one empty `code` cell (`cell1`).                                                                                                                                |
+| **Open** (`#open`)                     | `Open` / `Open workbook`                                | Always enabled                                                      | Opens the native `.mtsw` / `.mdz` picker and loads the chosen workbook into a new tab.                                                                                                              |
+| **Save** (`#save`)                     | `Save` / `Save workbook`                                | Always enabled (in-flight saves on the same tab are deduplicated)   | Saves to the linked workbook, or opens the **Save workbook** dialog if the tab has not been saved yet. May prompt to confirm YAML normalization (see [Section 9](#9-opening-and-saving-workbooks)). |
+| **Save options** (`#save-options`)     | `Save options` (chevron beside **Save**)                | Always enabled                                                      | Choose **Save as YAML (.mtsw)…** or **Save as MDZ (.mdz)…** to create a copy.                                                                                                                       |
+| **Export** (`#export`)                 | `Export` / `Export static HTML with available results`  | Always enabled (one export at a time)                               | Opens the **Export HTML** save dialog and writes a self-contained static HTML5 report from the current snapshot without running cells.                                                              |
+| **Run all** (`#run-all`)               | `Run all` / `Run all (Ctrl or Command + Shift + Enter)` | Disabled while the active tab is running or has `0` cells           | Executes every cell in the active tab in topological dependency order.                                                                                                                              |
+| **Run cell** (`#run-cell`)             | `Run cell` / `Run cell (Ctrl or Command + Enter)`       | Hidden while running; disabled when no cell is selected             | Executes the selected cell and all of its transitive dependencies in order.                                                                                                                         |
+| **Stop** (`#stop`)                     | `Stop` (red danger button)                              | Shown in place of **Run cell** only while the active tab is running | Cancels the active tab's calculation and terminates its worker thread.                                                                                                                              |
+| **Settings** (`#settings`)             | `Settings` (gear icon)                                  | Always enabled                                                      | Opens the **Settings** dialog to configure **Result precision** and **Keypad angles**, and review shortcut reminders.                                                                               |
 
 ### Worksheet Toolbar (`#toolbar`)
 
@@ -204,9 +204,9 @@ Global workbook shortcuts are disabled while a modal dialog is open, during IME 
 | Action                                   | Windows / Linux            | macOS                | Notes                                                                                                                                                                                     |
 | ---------------------------------------- | -------------------------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | New workbook tab                         | `Ctrl+N`                   | `⌘+N`                | Opens a blank `Untitled N` tab.                                                                                                                                                           |
-| Open `.mtsw` workbook                    | `Ctrl+O`                   | `⌘+O`                | Opens the native file dialog.                                                                                                                                                             |
+| Open workbook                            | `Ctrl+O`                   | `⌘+O`                | Opens the native file dialog.                                                                                                                                                             |
 | Save workbook                            | `Ctrl+S`                   | `⌘+S`                | Saves to current file or opens Save dialog.                                                                                                                                               |
-| Save as… (copy)                          | `Ctrl+Shift+S`             | `⌘+Shift+S`          | Always opens Save dialog for a new file.                                                                                                                                                  |
+| Save as… (copy)                          | `Ctrl+Shift+S`             | `⌘+Shift+S`          | Copies in the current format. Use **Save options** to convert.                                                                                                                            |
 | Close active tab                         | `Ctrl+W`                   | `⌘+W`                | Prompts if the tab has unsaved changes.                                                                                                                                                   |
 | Run active cell (+ prerequisites)        | `Ctrl+Enter`               | `⌘+Enter`            | Runs selected cell and its transitive dependencies.                                                                                                                                       |
 | Run all cells                            | `Ctrl+Shift+Enter`         | `⌘+Shift+Enter`      | Runs the entire workbook in dependency order.                                                                                                                                             |
@@ -232,14 +232,14 @@ Global workbook shortcuts are disabled while a modal dialog is open, during IME 
 
 Workbench supports **6 cell types** (matching `@danielsimonjr/mathts-workbook` execution and export):
 
-| Type                | Evaluation Behavior                                                                                                              | Result Column in Editor                                                                                     | HTML Export Appearance                                                   |
-| ------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| **`code`**          | Evaluated as a MathTS expression in the scope of its direct `dependsOn` cells.                                                   | Formatted result (numbers respect **Result precision**; click to inspect/copy full value).                  | Source code block + output (or error) box.                               |
-| **`test`**          | Evaluated as a MathTS boolean assertion in the scope of its direct `dependsOn` cells. Non-boolean results produce an error.      | `✓ Passed` (green) for `true`, `Failed` (red) for `false`, or `Error · …` (red). Clickable to inspect/copy. | Status badge (`✓`, `✗`, `⚠`, or `○`) + expression.                       |
-| **`data`**          | Parsed safely as YAML (a superset of JSON—supports arrays, objects, numbers, strings).                                           | Formatted parsed value; available as a variable to downstream cells.                                        | Formatted data block.                                                    |
-| **`equation`**      | Display-only MathTS formula; **not evaluated** during runs.                                                                      | **`Preview equation`** button whenever content is non-empty (renders via SciEngJS).                         | Centered native MathML (`<math>`).                                       |
-| **`markdown`**      | Display-only Markdown prose; **not evaluated** during runs.                                                                      | `—` (muted, disabled).                                                                                      | Rendered HTML prose.                                                     |
-| **`visualization`** | Display-only YAML chart specification (`type`: `line` / `scatter` / `bar`, `title`, `x: { label, data }`, `y: { label, data }`). | `—` (muted, disabled).                                                                                      | Inline SVG chart resolved from referenced cell outputs or inline arrays. |
+| Type                | Evaluation Behavior                                                                                                              | Result Column in Editor                                                                                     | HTML Export Appearance                                                              |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| **`code`**          | Evaluated as a MathTS expression in the scope of its direct `dependsOn` cells.                                                   | Formatted result (numbers respect **Result precision**; click to inspect/copy full value).                  | Source code block + output (or error) box.                                          |
+| **`test`**          | Evaluated as a MathTS boolean assertion in the scope of its direct `dependsOn` cells. Non-boolean results produce an error.      | `✓ Passed` (green) for `true`, `Failed` (red) for `false`, or `Error · …` (red). Clickable to inspect/copy. | YAML uses ✓ or ✗ for Boolean outputs. Stored errors alone and all MDZ tests show ○. |
+| **`data`**          | Parsed safely as YAML (a superset of JSON—supports arrays, objects, numbers, strings).                                           | Formatted parsed value; available as a variable to downstream cells.                                        | Formatted data block.                                                               |
+| **`equation`**      | Display-only MathTS formula; **not evaluated** during runs.                                                                      | **`Preview equation`** button whenever content is non-empty (renders via SciEngJS).                         | Centered native MathML (`<math>`).                                                  |
+| **`markdown`**      | Display-only Markdown prose; **not evaluated** during runs.                                                                      | `—` (muted, disabled).                                                                                      | Rendered HTML prose.                                                                |
+| **`visualization`** | Display-only YAML chart specification (`type`: `line` / `scatter` / `bar`, `title`, `x: { label, data }`, `y: { label, data }`). | `—` (muted, disabled).                                                                                      | Inline SVG chart resolved from referenced cell outputs or inline arrays.            |
 
 > **Example `visualization` cell content:**
 >
@@ -295,6 +295,8 @@ Each row in the worksheet canvas has five columns:
 
 ## 6. Running Cells & Workbooks
 
+For an MDZ workbook, **Run cell** and **Run all** ask for confirmation every time. Inspect the selected cell and its prerequisites before choosing **Run once**. For a full run, review all cells. Choose **Cancel** to continue reading or editing without running anything.
+
 ### Running & Stopping
 
 - **Run all** (`Ctrl+Shift+Enter` / `⌘+Shift+Enter`): Evaluates every cell in topological dependency order. Execution is **continue-on-error**—an error or failed test in one cell is recorded without aborting unrelated cells.
@@ -310,6 +312,7 @@ Each row in the worksheet canvas has five columns:
 | Result Display                                           | Styling          | Clickable?    | Meaning                                                                                                                                  |
 | -------------------------------------------------------- | ---------------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | `<value>` (e.g., `7.4162`, `1024 B`, `[[1, 3], [2, 4]]`) | Purple monospace | Yes           | Computed output. Finite numbers are rounded to the active **Result precision** (`5`, `8`, `12` significant digits, or `Full precision`). |
+| `Not run`                                                | Muted gray       | No (disabled) | The test has no result to display. Reopened MDZ workbooks suppress stored test verdicts.                                                 |
 | `✓ Passed`                                               | Bold green       | Yes           | `test` cell evaluated to `true`.                                                                                                         |
 | `Failed`                                                 | Red              | Yes           | `test` cell evaluated to `false`.                                                                                                        |
 | `Error · <message>`                                      | Red              | Yes           | Parse, syntax, dependency, or runtime error in this cell.                                                                                |
@@ -351,7 +354,7 @@ Workbench includes an **on-demand, offline equation renderer** powered by **SciE
 ### Limits & Error Handling
 
 - **Expression length:** Non-empty and at most **2,048 characters** (`Enter a MathTS expression of up to 2,048 characters to preview.`).
-- **Single preview at a time:** Only one preview may render at once (`Wait for the current equation preview to finish.`).
+- **Single preview at a time:** Closing the dialog hides the preview. The worker continues until it finishes or times out. Wait before starting another preview.
 - **Timeouts & size caps:** SciEngJS render timeout is **12 seconds** (outer worker timeout **30 seconds**); MathML source caps at `32,768` math chars / `65,536` bytes and `192 MiB` renderer memory; rendered PNGs must be `≤ 1 MiB` and `≤ 4,000,000` pixels (`Equation preview is too large. Try a shorter expression.`).
 - **Fallback on error:** Syntax or rendering errors appear in red inside the preview dialog; the cell's expression text is never modified.
 
@@ -415,29 +418,41 @@ Located along the bottom of the main workspace (above the footer), **Convert** l
 
 ---
 
-## 9. Opening, Saving, Normalization Dialogs & `.mtsw` Files
+## 9. Opening and Saving Workbooks
 
-### Opening `.mtsw` Files
+### Opening a workbook
 
-Clicking **Open** (`Ctrl/⌘+O`) opens a native file dialog filtered to `.mtsw` (`MathTS workbook`). Before loading, Workbench enforces:
+Use **Open** (`Ctrl/⌘+O`) to choose a regular `.mtsw` or `.mdz` file. Workbench rejects symbolic links and directories. It checks UTF-8 source, cell IDs and dependencies, and limits decoded source to **4 MiB**.
 
-- **File extension & type:** Must be a regular `.mtsw` file (directories and symbolic links are rejected).
-- **Size & encoding:** Valid UTF-8 up to **4 MiB**.
-- **Schema & graph validation:** Must be workbook **version `1.0`** (unquoted YAML `1` is accepted), parse with zero errors and zero warnings, and contain no dependency cycles.
+- **YAML (`.mtsw`)** is the default format. The parser defaults to version 1.0 if you omit `version`. Use `version: '1.0'` with quotes for compatibility with both formats.
+- **MDZ (`.mdz`)** stores the editable YAML and a static preview. Workbench checks the MathTS workbook v1 profile, file structure, digests and preview. A generic ZIP or a renamed YAML file will fail these checks.
 
-Opening a workbook displays any stored cell `output` / `error` values without executing any code. Always inspect untrusted workbooks before clicking **Run all** or **Run cell**.
+Opening a file does not run any cells. An MDZ tab displays **MDZ · Stored values may be stale** and suppresses stored test verdicts. Integrity checks cannot identify the author. Review the source before running it, including after conversion to YAML.
 
 ### Saving & Save As
 
-- **Save (`Ctrl/⌘+S`):** Writes directly to the tab's linked file if it was already opened from or saved to disk; otherwise opens the native **Save workbook** dialog with a cross-platform sanitized filename suggestion.
-- **Save as… (`Ctrl/⌘+Shift+S`, or `Save ▾` → `Save options` → `Save as…`):** Always opens the **Save workbook** dialog to save to a new `.mtsw` file, links the tab to the new file, and clears the dirty indicator (unless you edited the sheet while the dialog was open).
-- **Atomic writes:** Files are written atomically via `@danielsimonjr/mathts-workbook`'s `Session.save()`. If a save fails, the previous document token remains valid.
+- **Save** (`Ctrl/⌘+S`) keeps the current format. For a new tab it suggests a YAML filename. Saving unchanged content preserves the original bytes.
+- **Save as** (`Ctrl/⌘+Shift+S`) saves a copy in the current format. To convert formats, use the arrow beside **Save** and choose **Save as MDZ (.mdz)…** or **Save as YAML (.mtsw)…**.
+- Choose a new filename. After a successful save, the tab follows the new file and the original stays untouched. If saving fails, the tab retains the previous file and your edits.
+
+### Recovery and sharing
+
+Use **Save as YAML (.mtsw)…** to recover the current editable source, including unsaved edits. To recover the exact bytes stored on disk, use the [workbook CLI](../workbook/README.md) and choose a fresh output path. These commands inspect and extract the archive without running any cells.
+
+```sh
+mtsw describe study.mdz --preview
+mtsw extract study.mdz -o recovered.mtsw
+```
+
+If verification fails, keep the damaged file and restore a known good copy. Renaming a ZIP archive to `.mtsw` cannot recover its contents.
+
+The archive may include private comments, metadata, errors and cached outputs that the preview omits. Use `mtsw pack recovered.mtsw --redact -o shared.mdz` to omit those fields. Review all cell contents and dependencies before sharing, including code comments and embedded data.
 
 ### The YAML Normalization Confirmation Dialog
 
-When you open an existing `.mtsw` file, Workbench compares the raw bytes on disk against the canonical output of `serializeWorkbook(workbook)`. If the two differ—for example, because the original file contains **YAML comments, custom/extension fields omitted by the standard document model, custom key ordering, quoting styles, or formatting**—Workbench flags the document as needing normalization confirmation.
+If an edit would overwrite a noncanonical `.mtsw` original, rewriting its YAML can lose comments, custom fields or formatting.
 
-The first time you click **Save** to overwrite that same original file, a native warning dialog asks:
+Before rewriting that original, Workbench asks for confirmation.
 
 > **Rewrite `<filename>` as normalized YAML?**
 > _Comments, custom fields and formatting may be lost. Choose Cancel and use Save as to keep the original._
@@ -448,7 +463,7 @@ The first time you click **Save** to overwrite that same original file, a native
 
 ### `.mtsw` File Format Overview
 
-A `.mtsw` workbook is a UTF-8 YAML document with four top-level sections:
+A typical `.mtsw` file contains the following sections. Only `cells` is required.
 
 ```yaml
 version: '1.0'
@@ -497,7 +512,7 @@ Click **Export** in the top command bar to generate a single, **offline, self-co
 1. Workbench takes a snapshot of the active tab's **current in-memory state—including unsaved edits**.
 2. A native **Export HTML** save dialog opens, suggesting `<sanitized-title>.html`.
 3. Workbench invokes the `@danielsimonjr/mathts-workbook` CLI exporter with `--format html --no-run` in a temporary directory (30-second timeout; temp files are cleaned up automatically).
-4. **Export does not execute any cells.** Click **Run all** _before_ clicking **Export** if you want up-to-date computed values, test badges, and resolved chart series in the report.
+4. **Export never runs cells.** Run a reviewed workbook first to refresh values and chart series. For MDZ, every desktop report warns about stored values and leaves test badges neutral, even after a run in the editor.
 
 ### What Is Included in the Exported HTML
 
@@ -505,7 +520,7 @@ Click **Export** in the top command bar to generate a single, **offline, self-co
 - **`markdown` cells:** Rendered to formatted HTML prose.
 - **`equation` cells:** Parsed into native **MathML** (`<math>`).
 - **`code` cells:** Source code block plus stored output (or red error box).
-- **`test` cells:** Colored circular status badge—green `✓` (pass), red `✗` (fail), amber `⚠` (error), or gray `○` (never run / no cached result)—alongside the assertion expression.
+- **`test` cells** show the assertion and a badge. A stored YAML Boolean produces `✓` or `✗`. Without a Boolean the badge is gray `○`, even if the test has a stored error. MDZ reports always use `○`. Check the worksheet for error details.
 - **`data` cells:** Formatted output (or error) block.
 - **`visualization` cells:** Pre-rendered inline **SVG** charts (`line`, `scatter`, or `bar`) resolved from referenced cell outputs or inline arrays. If a referenced cell has no cached output, the chart shows a diagnostic note naming the unresolved cell IDs (re-run the workbook before exporting to fix it).
 
@@ -546,30 +561,30 @@ Workbench surfaces errors in four places depending on context:
 
 ### Common Errors & Recovery
 
-| Symptom / Error Message                                                                              | Cause                                                                                                                                    | How to Resolve                                                                                                            |
-| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `MathTS Workbench requires Electron…` on CLI launch                                                  | Electron is not installed in the environment.                                                                                            | Install Electron (`npm install electron` or `bun install` in the monorepo; retry `bunx install-electron` if interrupted). |
-| `Expected a .mtsw file.` / `Choose a regular file, not a directory or symbolic link.`                | Selected file does not end in `.mtsw` or is a directory/symlink.                                                                         | Select a regular local `.mtsw` file (or `.html` when exporting).                                                          |
-| `File exceeds the workbench limit of 4 MiB.` / `Workbook exceeds 4 MiB.`                             | File or serialized workbook is larger than 4 MiB.                                                                                        | Reduce embedded data/outputs or split the workbook into smaller `.mtsw` files.                                            |
-| `Unsupported workbook version. Workbench reads version 1.0.`                                         | `version` field is missing or not `"1.0"`.                                                                                               | Ensure the `.mtsw` file declares `version: "1.0"`.                                                                        |
-| `Dependency cycle: a → b → a` / `Dependency “…” would create a cycle.`                               | Two or more cells form a circular `dependsOn` reference.                                                                                 | Open **Cell settings** and remove the cyclic ID from **Depends on** (or edit the `.mtsw` file before opening).            |
-| `“B” depends on “A”. Remove that dependency first.`                                                  | Attempted to rename or delete cell `A` while cell `B` lists `A` in `Depends on`.                                                         | Open **Cell settings** for `B`, remove `A` from **Depends on**, then rename or delete `A`.                                |
-| `This file changed outside Workbench. Use Save As to keep your edits.`                               | The open `.mtsw` file was modified or removed on disk (externally or from another duplicate tab) after this tab opened or last saved it. | Press `Ctrl/⌘+Shift+S` (**Save as…**) to save your edits to a new file without overwriting external changes.              |
-| `The target is already open in another tab.`                                                         | Attempted to save an unlinked tab or use **Save as…** to a different `.mtsw` path that is already open in another tab.                   | Close the other tab first or save to a different filename.                                                                |
-| `The operation failed. Check the selected file and permissions.`                                     | Native filesystem or child-process error (raw paths are scrubbed for sandbox safety).                                                    | Verify the target directory exists, is writable, and is not locked by another process.                                    |
-| `The calculation timed out.` / `The calculation worker stopped.`                                     | A run exceeded the **30-second** limit or exhausted the **512 MiB** worker heap.                                                         | Simplify the expression or reduce input size; the terminated worker respawns automatically on your next run.              |
-| `Wait for a running calculation to finish.`                                                          | Two tabs are already running calculations simultaneously.                                                                                | Wait for one run to finish, or switch to a running tab and click **Stop** (`Escape`).                                     |
-| `Results exceed 4 MiB. Run a smaller selection.`                                                     | Combined formatted outputs from a run exceed the 4 MiB IPC payload cap.                                                                  | Reduce large array/matrix outputs or use **Run cell** on a smaller selection.                                             |
-| `Edited during run · Run again for current results`                                                  | You edited the active workbook while a calculation was in flight.                                                                        | Click **Run cell** or **Run all** again once your edits are complete.                                                     |
-| `test cell must evaluate to a boolean, got <type>`                                                   | A `test` cell returned a number/string/etc. instead of `true` or `false`.                                                                | Use a comparison expression such as `sum == 55` or `abs(a - b) < 1e-6`.                                                   |
-| `Enter a MathTS expression of up to 2,048 characters to preview.` / `Equation preview is too large…` | Preview expression is empty, > 2,048 characters, or renders > 1 MiB / > 4M pixels.                                                       | Shorten the expression before clicking **Preview equation**.                                                              |
-| `Wait for the current equation preview to finish.`                                                   | Another equation preview is already rendering.                                                                                           | Wait for the current preview (max 12–30 s) or close its dialog and retry.                                                 |
-| Exported HTML chart says `chart data did not resolve`                                                | **Export** runs with `--no-run` and referenced data/code cells had no cached results.                                                    | Click **Run all** in Workbench first, then click **Export** again.                                                        |
-| Converter shows `Enter a number` or `Unavailable`                                                    | Non-decimal input (e.g., `0x10`, `NaN`) or conversion overflow/underflow.                                                                | Enter a finite decimal or scientific-notation number (e.g., `2.5e3`) within representable range.                          |
+| Symptom / Error Message                                                                              | Cause                                                                                 | How to Resolve                                                                                                            |
+| ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `MathTS Workbench requires Electron…` on CLI launch                                                  | Electron is not installed in the environment.                                         | Install Electron (`npm install electron` or `bun install` in the monorepo; retry `bunx install-electron` if interrupted). |
+| `Expected a .mtsw or .mdz file.`                                                                     | Wrong extension, directory or symbolic link.                                          | Open a regular `.mtsw` or `.mdz` file. Use `.html` for static reports.                                                    |
+| `File exceeds the workbench limit of 4 MiB.` / `Workbook exceeds 4 MiB.`                             | File or serialized workbook is larger than 4 MiB.                                     | Reduce embedded data/outputs or split the workbook into smaller `.mtsw` files.                                            |
+| Unsupported workbook version                                                                         | The file declares an incompatible version.                                            | Verify the schema and use `version: '1.0'` for a v1 workbook.                                                             |
+| `Dependency cycle: a → b → a` / `Dependency “…” would create a cycle.`                               | Two or more cells form a circular `dependsOn` reference.                              | Open **Cell settings** and remove the cyclic ID from **Depends on** (or edit the `.mtsw` file before opening).            |
+| `“B” depends on “A”. Remove that dependency first.`                                                  | Attempted to rename or delete cell `A` while cell `B` lists `A` in `Depends on`.      | Open **Cell settings** for `B`, remove `A` from **Depends on**, then rename or delete `A`.                                |
+| Workbook changed on disk                                                                             | Another tab or application changed the original file.                                 | Use `Ctrl/⌘+Shift+S` to keep your edits in a new file.                                                                    |
+| `The target is already open in another tab.`                                                         | Another tab holds the selected destination.                                           | Choose an unused file name.                                                                                               |
+| `The operation failed. Check the selected file and permissions.`                                     | Native filesystem or child-process error (raw paths are scrubbed for sandbox safety). | Verify the target directory exists, is writable, and is not locked by another process.                                    |
+| `The calculation timed out.` / `The calculation worker stopped.`                                     | A run exceeded the **30-second** limit or exhausted the **512 MiB** worker heap.      | Simplify the expression or reduce input size; the terminated worker respawns automatically on your next run.              |
+| `Wait for a running calculation to finish.`                                                          | Two tabs are already running calculations simultaneously.                             | Wait for one run to finish, or switch to a running tab and click **Stop** (`Escape`).                                     |
+| `Results exceed 4 MiB. Run a smaller selection.`                                                     | Combined formatted outputs from a run exceed the 4 MiB IPC payload cap.               | Reduce large array/matrix outputs or use **Run cell** on a smaller selection.                                             |
+| `Edited during run · Run again for current results`                                                  | You edited the active workbook while a calculation was in flight.                     | Click **Run cell** or **Run all** again once your edits are complete.                                                     |
+| `test cell must evaluate to a boolean, got <type>`                                                   | A `test` cell returned a number/string/etc. instead of `true` or `false`.             | Use a comparison expression such as `sum == 55` or `abs(a - b) < 1e-6`.                                                   |
+| `Enter a MathTS expression of up to 2,048 characters to preview.` / `Equation preview is too large…` | Preview expression is empty, > 2,048 characters, or renders > 1 MiB / > 4M pixels.    | Shorten the expression before clicking **Preview equation**.                                                              |
+| `Wait for the current equation preview to finish.`                                                   | Another equation preview is already rendering.                                        | Wait for the worker to finish or time out (up to 30 s), even if you closed the dialog.                                    |
+| Exported HTML chart says `chart data did not resolve`                                                | **Export** runs with `--no-run` and referenced data/code cells had no cached results. | Click **Run all** in Workbench first, then click **Export** again.                                                        |
+| Converter shows `Enter a number` or `Unavailable`                                                    | Non-decimal input (e.g., `0x10`, `NaN`) or conversion overflow/underflow.             | Enter a finite decimal or scientific-notation number (e.g., `2.5e3`) within representable range.                          |
 
 ---
 
 ## 13. Related Documentation
 
 - [Workbench README](./README.md) — Quick-start instructions, verification commands, and package overview.
-- [MathTS Workbench Architecture Specification](../docs/Architecture/Workbook/MATHTS_WORKBENCH_SPECIFICATION.md) — Full `.mtsw` format, execution model, and architectural specification.
+- [MathTS Workbench Architecture Specification](../docs/Architecture/Workbook/MATHTS_WORKBENCH_SPECIFICATION.md) — YAML and MDZ formats, execution model, and architectural specification.

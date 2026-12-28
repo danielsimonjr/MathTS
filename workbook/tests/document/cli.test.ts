@@ -89,7 +89,7 @@ describe('cli run', () => {
     const r = await dispatch(['run', fixture(wb), '--json']);
     expect(r.exitCode).toBe(1);
     const env = JSON.parse(r.stdout);
-    expect(env.schemaVersion).toEqual({ major: 1, minor: 0 });
+    expect(env.schemaVersion).toEqual({ major: 1, minor: 1 });
     expect(env.command).toBe('run');
     expect(env.ok).toBe(false);
     expect(env.problems.length).toBeGreaterThan(0);
@@ -172,8 +172,8 @@ describe('cli capabilities / templates', () => {
   it('capabilities --json reports features and cell types', async () => {
     const env = JSON.parse((await dispatch(['capabilities', '--json'])).stdout);
     expect(env.command).toBe('capabilities');
-    expect(env.schemaVersion).toEqual({ major: 1, minor: 0 });
-    expect(env.data.schemaVersion).toEqual({ major: 1, minor: 0 });
+    expect(env.schemaVersion).toEqual({ major: 1, minor: 1 });
+    expect(env.data.schemaVersion).toEqual({ major: 1, minor: 1 });
     expect(env.data.schemaVersion).not.toBe('[Circular]');
     expect(env.data.features.json).toBe(true);
     expect(env.data.cellTypes.supported).toContain('code');
@@ -185,13 +185,14 @@ describe('cli capabilities / templates', () => {
     expect(names).toContain('basic');
   });
 
-  it('capabilities text mode matches introspection oracle (four lines)', () => {
+  it('capabilities text mode matches introspection and advertises trusted execution', () => {
     const data = capabilitiesInfo();
     const expected = [
       `mtsw ${data.version} (schema ${SCHEMA_VERSION.major}.${SCHEMA_VERSION.minor})`,
       `supported cells: ${data.cellTypes.supported.join(', ')}`,
       `deferred cells: ${data.cellTypes.deferred.join(', ')}`,
       `commands: ${data.commands.join(', ')}`,
+      'workbooks: mtsw, mdz (default mtsw, execution requires --trust for mdz)',
     ].join('\n');
     const r = capabilitiesCommand([]);
     expect(r.stdout).toBe(expected);
@@ -255,7 +256,7 @@ describe('cli graph has no --json', () => {
   });
 });
 
-const SCHEMA_V = { major: 1, minor: 0 };
+const SCHEMA_V = { major: 1, minor: 1 };
 
 describe('cli json envelope schemaVersion', () => {
   it.each([

@@ -96,7 +96,8 @@ export async function handleRequest(
     return fail(CODE.INVALID_REQUEST, 'Invalid request: missing method');
   }
   const p = (request.params ?? {}) as Record<string, unknown>;
-  const doc = () => describeData(session.workbook ?? undefined);
+  const identity = () => ({ format: session.format, sha256: session.sha256, dirty: session.dirty });
+  const doc = () => ({ ...describeData(session.workbook ?? undefined), ...identity() });
 
   try {
     switch (request.method) {
@@ -116,7 +117,10 @@ export async function handleRequest(
       case 'graph':
         return ok(doc().graph);
       case 'run': {
-        const { result, events } = await session.run(str(p.only));
+        if (p.only !== undefined && !str(p.only)?.trim()) {
+          return fail(CODE.INVALID_PARAMS, 'run requires a nonempty cell ID when only is supplied');
+        }
+        const { result, events } = await session.run(str(p.only), { trust: p.trust === true });
         const evts: JsonRpcEvent[] = events.map((e) => ({
           jsonrpc: '2.0',
           method: 'cell/event',
@@ -162,8 +166,13 @@ export async function handleRequest(
           tags: Array.isArray(p.tags) ? (p.tags as string[]) : undefined,
         });
         return ok(session.workbook?.metadata ?? {});
-      case 'save':
-        return ok({ path: session.save(str(p.path)) });
+      case 'save': {
+        if (p.path !== undefined && !str(p.path)?.trim()) {
+          return fail(CODE.INVALID_PARAMS, 'save requires a nonempty path when supplied');
+        }
+        const path = session.save(str(p.path), { includeOutputs: p.includeOutputs === true });
+        return ok({ path, ...identity() });
+      }
       case 'capabilities':
         return ok(capabilitiesInfo());
       case 'functions':

@@ -66,16 +66,19 @@ export async function leanCommand(
     return failure([
       command === 'export'
         ? 'Usage: mtsw export --format lean <file> [-o out.lean] [--no-run]'
-        : 'Usage: mtsw prove <file> [--json]',
+        : 'Usage: mtsw prove <file> [--trust] [--json]',
     ]);
-  if (command === 'prove' && args.some((x) => x !== file && x !== '--json'))
-    return failure(['Usage: mtsw prove <file> [--json]']);
+  if (command === 'prove' && args.some((x) => x !== file && x !== '--json' && x !== '--trust'))
+    return failure(['Usage: mtsw prove <file> [--trust] [--json]']);
   const outPath = flagValue(args, '-o') ?? flagValue(args, '--output');
   if ((args.includes('-o') || args.includes('--output')) && !outPath)
     return failure(['Missing output path']);
   const input = readFile(file);
-  if (input.error) return failure([input.error]);
-  const parsed = parseWorkbook(input.content!);
+  if ('error' in input) return failure([input.error]);
+  if (command === 'prove' && input.format === 'mdz' && !args.includes('--trust')) {
+    return failure(['Inspect the MDZ workbook first. Use --trust to launch the Lean checker.']);
+  }
+  const parsed = parseWorkbook(input.content);
   if (!parsed.success) return failure(parsed.errors ?? ['Parse error']);
   try {
     const { toLeanIdentity } = await loadPeer(false);

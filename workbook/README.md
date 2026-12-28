@@ -1,6 +1,6 @@
 # @danielsimonjr/mathts-workbook
 
-Headless runtime for MathTS scientific notebooks in the YAML-based `.mtsw` format. Load a workbook, run its cells in dependency order, and verify results — all from the terminal or programmatically.
+Headless runtime for MathTS scientific notebooks in YAML (`.mtsw`) or the opt-in MDZ workbook profile (`.mdz`). Load a workbook, run its cells in dependency order, and verify results — all from the terminal or programmatically.
 
 > **Scope:** This is the headless v1 — a CLI and runtime. Code cells evaluate **MathTS expressions** (via the sandboxed expression engine), not arbitrary TypeScript. A desktop GUI is a separate, later project that builds on this runtime.
 
@@ -117,7 +117,7 @@ runtime assembles full HTML with `toHTML` / `toCSS` / `markdownToHtml` / `render
 (workbook modules used by the CLI — not on the workbook package entry except
 `mathMLToSVG`). Equation cells contain MathTS expression syntax (e.g.
 `c = 1 / sqrt(eps0 * mu0)`), not raw LaTeX; they are display-only and rendered via
-`toMathML`. For rendered formats, `export` runs the workbook first (use `--no-run` for cached
+`toMathML`. For rendered YAML workbooks, `export` runs the workbook first (use `--no-run` for cached
 outputs); a whole-run failure such as a dependency cycle fails loudly rather than
 emitting a misleading document.
 
@@ -139,12 +139,11 @@ worker outright, so it interrupts even a synchronous, CPU-bound runaway. It alwa
 the entire workbook to completion-or-termination, so it's incompatible with `-c`/`-v`.
 The same primitive is available programmatically as `runWorkbookWithTimeout(source, {
 timeoutMs })` (throws `WorkbookTimeoutError` on timeout); cell outputs come back
-pre-formatted to strings (via `formatResult`), since engine class instances (Complex,
-matrices, …) don't survive the worker's `postMessage`.
+pre-formatted to strings (via `formatResult`). The CLI also retains plain values for write-back, including numbers, arrays and booleans. Math engine instances such as units are saved as display text.
 
-**`serve` (persistent session).** One long-lived process holds the workbook in memory with a per-cell result cache and a **stale set**: a `cell.*` edit marks that cell and its transitive dependents stale, and a `run` re-executes **only** the stale cells (reusing cached outputs for the rest) — the incremental latency win a GUI needs. Requests are processed strictly in order; `run` streams `cell/event` notifications (flushed before that run's response in v1, not mid-run). Edits stay in memory until `save`. Single-document per process; concurrent writers are last-write-wins.
+**`serve` (persistent session).** One long-lived process holds the workbook in memory with a per-cell result cache and a **stale set**: a `cell.*` edit marks that cell and its transitive dependents stale, and a `run` re-executes **only** the stale cells (reusing cached outputs for the rest) — the incremental latency win a GUI needs. Requests are processed strictly in order; `run` streams `cell/event` notifications (flushed before that run's response in v1, not mid-run). Edits stay in memory until `save`. Each process holds one document. Saving checks the original file hash and rejects a stale write.
 
-**Editing notes.** Cell edits are validity-preserving: an op that would create a duplicate/invalid id, a missing dependency, or a **dependency cycle** is rejected and the file is left byte-for-byte unchanged. Editing a cell clears its (now-stale) persisted output; `--at N` is the cell's final 0-based index; `--force` detaches dependents (clearing their outputs) but does not rewrite cell _content_, so a dependent that still references the removed id by name will error at run. Concurrent editors are last-write-wins in `serve` (last accepted `cell.*` op wins; use `save` to persist).
+**Editing notes.** Cell edits are validity-preserving: an op that would create a duplicate/invalid id, a missing dependency, or a **dependency cycle** is rejected and the file is left byte-for-byte unchanged. Editing a cell clears its stale persisted output and those of downstream cells; `--at N` is the cell's final 0-based index; `--force` detaches dependents (clearing their outputs) but does not rewrite cell _content_, so a dependent that still references the removed id by name will error at run. The session applies edits in request order. Use `save` to persist them.
 
 Diagnostics and errors are written to stderr; results (including `--json`) go to stdout, so the exit code can be used in scripts independently of the output.
 
@@ -159,13 +158,99 @@ transitive deps each call; `run --cell --write` persists only the executed
 cells). Stateful editing and incremental re-execution live in `mtsw serve` (see
 above); one-shot commands use this envelope only.
 
-**Saving / round-trip.** `serializeWorkbook` (and the write commands above) round-trips a workbook through the parser: structure is preserved exactly, and persisted `output` values round-trip best-effort (plain numbers/strings/arrays/objects exactly; exotic types to their plain shape). All writes are **atomic** (temp file + rename). Note that any write path is parse→serialize and therefore **drops YAML comments and re-orders keys** — a CST-preserving in-place rewrite is a future enhancement.
+**Saving and recovery.** File writes stage complete bytes next to the destination.
+Creating a file or using Save As needs a fresh path on a filesystem that supports hard links.
+In-place saves compare the original file hash before replacing the file. If another writer
+changed it, reopen it or save a copy under a different name. A concurrent save holds
+a sibling `.mtsw.lock` file. If a crash leaves one behind, save to another path and verify
+that no writer is active before removing the abandoned lock.
+
+Unchanged files keep their original bytes. The YAML serializer can normalize key order
+and discard comments on an edited `.mtsw`. MDZ edits update the stored YAML tree, preserve
+the document ID and creation time, and regenerate the preview and both digests. An
+ambiguous or lossy edit fails before replacement. Extract the source for a manual edit
+if this happens. Changes to cells invalidate stale dependent outputs.
+
+## Native MDZ preview
+
+Use an explicit `.mdz` suffix or `--format mdz`. A bare `mtsw new study` still creates
+`study.mtsw`. Editing an existing file keeps its format. The [desktop workbench](https://github.com/danielsimonjr/MathTS/tree/main/workbench)
+also has **Save as MDZ** and **Save as YAML** commands.
+
+```sh
+mtsw new study.mdz
+mtsw validate study.mdz
+mtsw describe study.mdz --preview
+mtsw describe study.mdz --json
+mtsw graph study.mdz -f dot
+mtsw cell edit study.mdz example --content "3 + 4"
+mtsw meta set study.mdz --title "Counting"
+mtsw export study.mdz -o study.html
+```
+
+These steps run no cells. An archive must pass ZIP, profile, source, graph, chart
+and preview checks before reading or writing. Treat cached results as unverified.
+Review the entire source using `mtsw extract` before approving code. Only run
+workbooks you trust. A SHA-256 digest checks the file you reviewed, without
+establishing the author's identity. The profile keeps viewer kernels disabled.
+
+```sh
+# After reviewing this local example, run it in a time-limited worker.
+mtsw cell edit study.mdz checkExample --content "example == 7"
+mtsw run study.mdz --trust --timeout 30000 --write
+mtsw export study.mdz --run --trust -o fresh.html
+mtsw strip study.mdz --write
+```
+
+Each MDZ run requires explicit consent. This includes `prove --trust` and
+`export --run --trust` for fresh results. For a reviewed file, pass the
+`sha256` from `describe --json` to `run --expect-hash`. This covers the complete
+file, including its envelope. `sourceSha256` covers only the YAML. The additive
+CLI envelope version is 1.1. Check `formats`, `features.mdzRead` and
+`features.mdzWrite` in `mtsw capabilities --json`.
+
+In a Node client, `readDocument(path)` returns the original bytes, UTF-8
+`content`, source bytes, format, file and source hashes, and the verified
+`documentId` and Markdown `preview` for MDZ. Use `parseWorkbook(file.content)`
+to obtain the model. Pass the snapshot to `saveDocument(path, edited, file)`.
+The `Session` API supports `session.open(path)`, `session.run(undefined, { trust: true })`
+and `session.save(undefined, { includeOutputs: true })`. The equivalent RPC calls
+use `params.trust` on `run` and `params.includeOutputs` on `save`. The session
+does not infer consent from stored results or a previous run. Saving to a different
+path preserves the original. Set `params.path` to a fresh destination.
+
+```ts node
+import assert from 'node:assert/strict';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import {
+  createDocument,
+  editCell,
+  parseWorkbook,
+  readDocument,
+  saveDocument,
+} from '@danielsimonjr/mathts-workbook';
+
+const dir = mkdtempSync(join(tmpdir(), 'mathts-'));
+try {
+  const path = join(dir, 'study.mdz');
+  const file = createDocument(path, 'cells: [{ id: n, code: "10" }]');
+  const model = parseWorkbook(file.content).workbook;
+  assert.ok(model);
+  saveDocument(path, editCell(model, 'n', { content: '11' }), file);
+  const reopened = readDocument(path);
+  assert.equal(reopened.documentId, file.documentId);
+  assert.match(reopened.preview ?? '', /11/);
+} finally {
+  rmSync(dir, { recursive: true, force: true });
+}
+```
 
 ## MDZ workbook transfer
 
 Share a workbook as one `.mdz` file that includes an offline Markdown preview
-and the exact original YAML. The current commands still create and edit
-`.mtsw` files. [The MDZ adoption plan](https://github.com/danielsimonjr/MathTS/issues/3168)
+and the exact original YAML. [The MDZ adoption plan](https://github.com/danielsimonjr/MathTS/issues/3168)
 tracks the remaining work to make MDZ the default for new workbooks.
 
 ```sh
@@ -201,14 +286,24 @@ Both APIs accept a `Uint8Array`, return a new `Buffer` and throw on invalid
 input. See the [MDZ Format landing page](https://danielsimonjr.com/mdz-format/) and the [MathTS workbook v1 profile](https://github.com/danielsimonjr/mdz/blob/master/spec/profiles/mathts-workbook-v1.md)
 for MDZ 2.0.0. The authoritative member is `assets/data/workbook.mtsw`.
 The other two members are `manifest.json` and the derived `document.md`.
-A generic MDZ reader can display the source preview. To edit a workbook,
-extract it, edit the recovered YAML and pack a new archive.
+A generic MDZ reader can display the source preview. For a text-based Git workflow,
+extract revisions into separate files and use `git diff --no-index before.mtsw after.mtsw`.
+For rollback to YAML, extract into a new `.mtsw`, verify it with `mtsw validate`, and continue
+editing the text file. Leave the archive untouched until you verify recovery. No directory
+migration or kernel is required.
 
 **Review the original YAML before sharing.** The source includes comments,
 metadata, errors and cached outputs even though the preview omits results.
 These unsigned packages detect mismatches but do not authenticate authors.
 Transfer never runs cells, resolves remote resources or starts a kernel.
 Inspect recovered source before running it separately.
+
+To share a deliberately reduced copy, use `mtsw pack example.mtsw --redact -o public.mdz`.
+This removes YAML comments, workbook and cell metadata, unknown fields, errors and
+cached values. The resulting digest describes the reduced source. **All cell content
+and dependencies remain visible**, including code comments, Markdown, embedded data
+and secrets in expressions. Inspect the extracted copy before sharing. Metadata-based
+features such as proof annotations may be lost in a reduced copy.
 
 The v1 profile accepts an explicit `version: "1.0"` or the v1 default and
 requires a `cells` list. It rejects legacy design-draft headers, unsupported
@@ -218,6 +313,36 @@ manifest and 32 MiB ZIP. Use this profile with its three ordered members.
 A generic ZIP with a YAML attachment cannot be extracted as a workbook.
 Extraction checks the envelope, manifest binding, permissions, both SHA-256
 digests and the regenerated preview before writing any source.
+
+### Preview limits and rollout
+
+The preview keeps the YAML creation default. Use the same file extensions with
+the Node API, CLI, JSON-RPC sessions and desktop editor. Legacy clients that
+only understand YAML can continue to edit an extracted copy. Keep the last
+verified document and the original archive as separate backups. If recovery
+fails validation, restore a known good revision. A `.mtsw.lock` next to a
+document may indicate another writer. Confirm that no writer is active before
+removing a lock left behind by an interrupted save.
+
+The initial Linux x64 measurements below used locally packed packages on a
+shared four-CPU host. Times are median milliseconds to read and parse, then
+to save one title edit. Each process ran one warm-up and five measured pairs.
+Peak memory includes imports and the untimed reopen and recovery checks.
+
+| Source                               | Node 22.24 read / save | Node 24.22 read / save | Peak process memory |
+| ------------------------------------ | ---------------------: | ---------------------: | ------------------: |
+| basic-workbook, 13 cells             |                 5 / 16 |                 8 / 30 |             418 MiB |
+| lightspeed, 20 cells                 |                 6 / 28 |                 6 / 19 |             422 MiB |
+| 1,024 annotated cells, 526,692 bytes |            349 / 1,259 |            856 / 1,601 |           1,217 MiB |
+
+For the preview, aim for under 100 ms per operation on the two examples and
+under one second per operation and 1 GiB peak memory on the larger input.
+Large saves exceeded both targets. Keep large edits off the UI thread.
+The installed-package checks cover Linux on Node 22 and macOS and Windows on
+Node 24. Review performance on dedicated machines, keyboard and screen reader
+access to previews and charts, and feedback from workbook users before changing
+the default. Follow [the adoption review](https://github.com/danielsimonjr/MathTS/issues/3168)
+for test results and remaining limits.
 
 ## Programmatic API
 
