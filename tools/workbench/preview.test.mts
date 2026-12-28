@@ -1,6 +1,16 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { preview } from './preview.mjs';
+
+test('built bundles keep local MathTS workspace builds external on every platform', () => {
+  const main = readFileSync(new URL('./main.mjs', import.meta.url), 'utf8');
+  const worker = readFileSync(new URL('./preview-worker.mjs', import.meta.url), 'utf8');
+  assert.match(main, /["']\.\.\/\.\.\/\.\.\/core\/dist\/index\.js["']/);
+  assert.match(worker, /["']\.\.\/\.\.\/\.\.\/expression\/dist\/index\.js["']/);
+  assert.match(worker, /["']\.\.\/\.\.\/\.\.\/functions\/dist\/index\.js["']/);
+  assert.ok(worker.length < 20_000, `preview-worker.mjs unexpectedly bundled (${worker.length} B)`);
+});
 
 test('preview rejects empty and oversized inputs before creating a worker', async () => {
   await assert.rejects(preview('  '), /expression/);
@@ -18,4 +28,19 @@ test('preview accepts only MathTS syntax, releases failed jobs, and renders with
   assert.equal(bytes.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
   assert.ok(bytes.length <= 1024 * 1024);
   assert.ok(bytes.readUInt32BE(16) > 0 && bytes.readUInt32BE(20) > 0);
+});
+
+test('preview renders equation assignments and honors AbortSignal without leaving busy stuck', async () => {
+  const aborted = new AbortController();
+  aborted.abort();
+  await assert.rejects(preview('1 + 2', aborted.signal), /cancelled/i);
+
+  const controller = new AbortController();
+  const inFlight = preview('c = 1 / sqrt(epsilon_0 * mu_0)', controller.signal);
+  controller.abort();
+  await assert.rejects(inFlight, /cancelled/i);
+
+  // Subsequent preview succeeds cleanly once cancellation releases the slot.
+  const image = await preview('c = 1 / sqrt(epsilon_0 * mu_0)');
+  assert.match(image, /^data:image\/png;base64,[A-Za-z0-9+/]+=*$/);
 });

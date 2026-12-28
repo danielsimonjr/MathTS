@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import test, { type TestContext } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { serializeWorkbook, type Workbook } from '@danielsimonjr/mathts-workbook';
-import { DesktopHost } from './host.mjs';
+import { DesktopHost, suggestedName } from './host.mjs';
 
 function series(): Workbook {
   return {
@@ -28,7 +28,7 @@ function setup(t: TestContext, timeout?: number) {
     async open() {
       return this.path;
     },
-    async save() {
+    async save(_name: string, _extension: 'mtsw' | 'html') {
       return this.path;
     },
   };
@@ -206,14 +206,66 @@ test('the unit bridge respects case, compatible dimensions and finite inputs', a
 
 test('HTML export uses cached values, escapes text and never evaluates source', async (t) => {
   const { host, dir, dialog } = setup(t);
-  dialog.path = join(dir, 'report with spaces.html');
+  let requestedName = '';
+  dialog.save = async (name) => {
+    requestedName = name;
+    return join(dir, 'report with spaces.html');
+  };
   const workbook = series();
   workbook.cells = [
     { id: 'intro', type: 'markdown', content: '<script>bad()</script>' },
     { id: 'num', type: 'code', content: '123 * 456', output: 'cached result' },
   ];
   assert.equal(await host.exportHtml(workbook), true);
-  const html = readFileSync(dialog.path, 'utf8');
+  assert.equal(requestedName, 'Series.html');
+  const html = readFileSync(join(dir, 'report with spaces.html'), 'utf8');
   assert.match(html, /cached result/);
   assert.doesNotMatch(html, /56088|<script>bad/);
+});
+
+test('suggestedName sanitizes unsafe, empty, trailing-dot and Windows reserved names', () => {
+  assert.equal(suggestedName('Speed of Light'), 'Speed of Light');
+  assert.equal(suggestedName('  '), 'Workbook');
+  assert.equal(suggestedName('...'), 'Workbook');
+  assert.equal(suggestedName('CON'), 'Workbook');
+  assert.equal(suggestedName('nul.mtsw'), 'Workbook');
+  assert.equal(suggestedName('com1'), 'Workbook');
+  assert.equal(suggestedName('../dir/report:v1... '), 'report_v1');
+});
+
+test('path conflict detection normalizes paths and respects Windows case-insensitivity', async (t) => {
+  const { host, dir, dialog } = setup(t);
+  const file = join(dir, 'CaseCheck.mtsw');
+  writeFileSync(file, serializeWorkbook(series()));
+  dialog.path = file;
+  const opened = await host.open();
+  assert.ok(opened);
+
+  // Save As from an untitled tab targeting the same path via a non-canonical relative segment.
+  dialog.path = join(dir, '.', process.platform === 'win32' ? 'casecheck.mtsw' : 'CaseCheck.mtsw');
+  await assert.rejects(
+    host.save({ workbook: series(), name: 'Other', saveAs: true }),
+    /already open in another tab/
+  );
+});
+
+test('dispose blocks post-dispose writes, cancels pending saves, and rejects malformed payloads', async (t) => {
+  const { host, dir, dialog } = setup(t);
+  await assert.rejects(host.save(null as never), /Invalid save request/);
+  await assert.rejects(host.run(null as never), /Invalid run request/);
+
+  const target = join(dir, 'after-close.mtsw');
+  let releaseDialog!: (path: string) => void;
+  dialog.save = () =>
+    new Promise<string>((resolve) => {
+      releaseDialog = resolve;
+    });
+  const pendingSave = host.save({ workbook: series(), name: 'Closing', saveAs: true });
+  host.dispose();
+  releaseDialog(target);
+  assert.equal(await pendingSave, null);
+  assert.equal(await host.open(), null);
+  assert.equal(await host.exportHtml(series()), false);
+  await assert.rejects(host.run({ id: 'after', workbook: series() }), /closing/i);
+  await assert.rejects(host.preview('1 + 1'), /closing/i);
 });

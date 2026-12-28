@@ -2,7 +2,7 @@ import { execFile } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
 import { lstatSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { basename, extname, join } from 'node:path';
+import { basename, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { Worker } from 'node:worker_threads';
@@ -34,9 +34,29 @@ interface OpenDocument {
 }
 
 const sizeLimit = 4 * 1024 * 1024;
+const windowsReserved = /^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i;
 
 function digest(bytes: Uint8Array | string): string {
   return createHash('sha256').update(bytes).digest('hex');
+}
+
+function canonicalPath(path: string): string {
+  const full = resolve(path);
+  return process.platform === 'win32' ? full.toLowerCase() : full;
+}
+
+function samePath(a: string, b: string): boolean {
+  return canonicalPath(a) === canonicalPath(b);
+}
+
+/** Sanitize a suggested filename across POSIX and Windows rules. */
+export function suggestedName(name: string | undefined, fallback = 'Workbook'): string {
+  const cleaned = basename((name ?? '').trim())
+    .replace(/[^a-zA-Z0-9_. -]/g, '_')
+    .replace(/[. ]+$/g, '')
+    .slice(0, 128);
+  if (!cleaned || /^[. _]+$/.test(cleaned) || windowsReserved.test(cleaned)) return fallback;
+  return cleaned;
 }
 
 function checkPath(path: string, extension: string) {
@@ -67,12 +87,13 @@ function validated(source: string): Workbook {
 
 /** Owns file capabilities and worker lifetimes for one sandboxed window. */
 export class DesktopHost implements Workbench {
-  preview = preview;
   private readonly documents = new Map<string, OpenDocument>();
   private readonly runs = new Map<string, () => void>();
   private idle?: Worker;
   private exporting?: AbortController;
+  private previewing?: AbortController;
   private dirtyCount = 0;
+  private disposed = false;
 
   constructor(
     private readonly dialogs: Dialogs,
@@ -87,9 +108,22 @@ export class DesktopHost implements Workbench {
     if (Number.isSafeInteger(count) && count >= 0) this.dirtyCount = count;
   }
 
+  async preview(source: string): Promise<string> {
+    if (this.disposed) throw new Error('Workbench window is closing.');
+    const controller = new AbortController();
+    this.previewing = controller;
+    try {
+      return await preview(source, controller.signal);
+    } finally {
+      if (this.previewing === controller) this.previewing = undefined;
+    }
+  }
+
   async open(): Promise<OpenFile | null> {
-    const path = await this.dialogs.open();
-    if (!path) return null;
+    if (this.disposed) return null;
+    const rawPath = await this.dialogs.open();
+    if (!rawPath || this.disposed) return null;
+    const path = resolve(rawPath);
     checkPath(path, '.mtsw');
     const bytes = readFileSync(path);
     const workbook = validated(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
@@ -100,27 +134,32 @@ export class DesktopHost implements Workbench {
     return { name: basename(path), token, workbook };
   }
 
-  async save({ token, name, workbook, saveAs }: SaveFile) {
+  async save(file: SaveFile) {
+    if (this.disposed) return null;
+    if (!file || typeof file !== 'object' || typeof file.name !== 'string') {
+      throw new Error('Invalid save request.');
+    }
+    const { token, name, workbook, saveAs } = file;
     const current = token ? this.documents.get(token) : undefined;
     if (token !== undefined && !current) throw new Error('This document is no longer open.');
     const snapshot = validated(serializeWorkbook(workbook));
-    const suggested = basename(name)
-      .replace(/[^a-zA-Z0-9_. -]/g, '_')
-      .slice(0, 128);
-    const path = current && !saveAs ? current.path : await this.dialogs.save(suggested, 'mtsw');
-    if (!path) return null;
-    if (current?.path === path && current.needsConfirmation) {
-      if (!(await this.dialogs.confirmNormalize?.(basename(path)))) return null;
+    const suggested = suggestedName(name);
+    const rawPath = current && !saveAs ? current.path : await this.dialogs.save(suggested, 'mtsw');
+    if (!rawPath || this.disposed) return null;
+    const path = resolve(rawPath);
+    const sameTarget = current !== undefined && samePath(current.path, path);
+    if (sameTarget && current.needsConfirmation) {
+      if (!(await this.dialogs.confirmNormalize?.(basename(path))) || this.disposed) return null;
     }
     // Recheck both ownership and disk contents after the last dialog.
     if (token && this.documents.get(token) !== current)
       throw new Error('The document changed while saving.');
     const info = checkPath(path, '.mtsw');
-    if (current?.path === path) {
+    if (sameTarget) {
       if (!info || digest(readFileSync(path)) !== current.digest) {
         throw new Error('This file changed outside Workbench. Use Save As to keep your edits.');
       }
-    } else if ([...this.documents.values()].some((file) => file.path === path)) {
+    } else if ([...this.documents.values()].some((entry) => samePath(entry.path, path))) {
       throw new Error('The target is already open in another tab.');
     }
     // Reuse the public atomic writer. A failed save leaves the old token valid.
@@ -142,14 +181,18 @@ export class DesktopHost implements Workbench {
   }
 
   async exportHtml(workbook: Workbook): Promise<boolean> {
+    if (this.disposed) return false;
     if (this.exporting) throw new Error('An export is already running.');
     const snapshot = validated(serializeWorkbook(workbook));
     const controller = new AbortController();
     this.exporting = controller;
     let dir: string | undefined;
     try {
-      const path = await this.dialogs.save('Workbook.html', 'html');
-      if (!path) return false;
+      const title =
+        typeof snapshot.metadata.title === 'string' ? snapshot.metadata.title : undefined;
+      const rawPath = await this.dialogs.save(suggestedName(title) + '.html', 'html');
+      if (!rawPath || this.disposed) return false;
+      const path = resolve(rawPath);
       checkPath(path, '.html');
       dir = mkdtempSync(join(tmpdir(), 'mathts-export-'));
       const source = join(dir, 'snapshot.mtsw');
@@ -187,7 +230,10 @@ export class DesktopHost implements Workbench {
     return worker;
   }
 
-  async run({ id, workbook, only }: Run): ReturnType<Workbench['run']> {
+  async run(request: Run): ReturnType<Workbench['run']> {
+    if (this.disposed) throw new Error('Workbench window is closing.');
+    if (!request || typeof request !== 'object') throw new Error('Invalid run request.');
+    const { id, workbook, only } = request;
     if (typeof id !== 'string' || !id || id.length > 128 || this.runs.has(id)) {
       throw new Error('Invalid or duplicate run ID.');
     }
@@ -198,17 +244,17 @@ export class DesktopHost implements Workbench {
     }
     const worker = this.idle ?? this.spawn();
     this.idle = undefined;
-    return new Promise((resolve, reject) => {
+    return new Promise((resolveRun, rejectRun) => {
       const finish = (reply: WorkerReply) => {
         if (!this.runs.delete(id)) return;
         clearTimeout(timer);
         worker.off('message', finish);
         worker.off('exit', stopped);
         worker.off('error', stopped);
-        if (reply.ok && !this.idle) this.idle = worker;
+        if (reply.ok && !this.idle && !this.disposed) this.idle = worker;
         else void worker.terminate();
-        if (reply.ok) resolve(reply.report);
-        else reject(new Error(reply.error));
+        if (reply.ok) resolveRun(reply.report);
+        else rejectRun(new Error(reply.error));
       };
       const fail = (error: string) => finish({ ok: false, error });
       const stopped = () => fail('The calculation worker stopped.');
@@ -235,9 +281,15 @@ export class DesktopHost implements Workbench {
   }
 
   dispose(): void {
+    this.disposed = true;
     for (const stop of this.runs.values()) stop();
-    if (this.idle) void this.idle.terminate();
+    if (this.idle) {
+      const idle = this.idle;
+      this.idle = undefined;
+      void idle.terminate();
+    }
     this.exporting?.abort();
+    this.previewing?.abort();
     this.documents.clear();
   }
 }
