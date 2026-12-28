@@ -56852,7 +56852,7 @@
       "canonicalName": "configureBackend",
       "aliasOf": null,
       "signatures": [
-        "(preference?: BackendPreference): Promise<BackendDiagnostics>"
+        "(preference?: WorkbookBackendPreference): Promise<BackendDiagnostics>"
       ],
       "surfaces": {
         "functionsExport": false,
@@ -87198,7 +87198,7 @@
       "canonicalName": "getEnvBackendOverride",
       "aliasOf": null,
       "signatures": [
-        "(): BackendPreference | undefined"
+        "(): WorkbookBackendPreference | undefined"
       ],
       "surfaces": {
         "functionsExport": false,
@@ -138271,25 +138271,6 @@
       "classification": "function"
     },
     {
-      "name": "parseBackendPreference",
-      "package": "workbook",
-      "category": "execution",
-      "sourceFile": "workbook/src/execution/backend.ts",
-      "kind": "function",
-      "canonicalName": "parseBackendPreference",
-      "aliasOf": null,
-      "signatures": [
-        "(raw: unknown): BackendPreference | undefined"
-      ],
-      "surfaces": {
-        "functionsExport": false,
-        "expressionScope": false,
-        "compatAll": false,
-        "packageRoot": true
-      },
-      "classification": "function"
-    },
-    {
       "name": "parseClockTime",
       "package": "functions",
       "category": "support",
@@ -138430,6 +138411,25 @@
       "aliasOf": null,
       "signatures": [
         "(content: string): ParseResult"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "parseWorkbookBackendPreference",
+      "package": "workbook",
+      "category": "execution",
+      "sourceFile": "workbook/src/execution/backend.ts",
+      "kind": "function",
+      "canonicalName": "parseWorkbookBackendPreference",
+      "aliasOf": null,
+      "signatures": [
+        "(raw: unknown): WorkbookBackendPreference | undefined"
       ],
       "surfaces": {
         "functionsExport": false,
