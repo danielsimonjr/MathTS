@@ -66,12 +66,18 @@ export interface ToHtmlOptions {
   parse?: (expr: string) => unknown;
 }
 
+const HTML_ESC_TEST_RE = /[&<>"]/;
+const HTML_ESC_RE = /[&<>"]/g;
+const HTML_ESC_MAP: Record<string, string> = {
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+};
+
 function esc(s: string): string {
-  return s
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+  if (!HTML_ESC_TEST_RE.test(s)) return s;
+  return s.replace(HTML_ESC_RE, (c) => HTML_ESC_MAP[c]!);
 }
 
 function renderEquation(content: string, parse?: (expr: string) => unknown): string {
@@ -147,37 +153,39 @@ function renderCell(cell: RenderCell, parse?: (expr: string) => unknown): string
   }
 }
 
+const STATIC_CSS = [
+  ':root{--fg:#1a1a2e;--muted:#5a5a72;--bg:#fff;--code-bg:#f4f4f8;--border:#e0e0ea;--accent:#2a4d8f;--pass:#1a7f37;--fail:#cf222e;}',
+  '*{box-sizing:border-box}',
+  'body{margin:0;color:var(--fg);background:var(--bg);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}',
+  'main{max-width:48rem;margin:0 auto;padding:2rem 1.25rem}',
+  'header{border-bottom:2px solid var(--border);margin-bottom:1.5rem;padding-bottom:1rem}',
+  '.doc-title{margin:0 0 .25rem;font-size:1.9rem}',
+  '.doc-meta,.doc-desc{color:var(--muted);margin:.15rem 0}',
+  '.tag{display:inline-block;background:var(--code-bg);border:1px solid var(--border);border-radius:1rem;padding:.05rem .55rem;font-size:.8rem;margin-right:.3rem}',
+  '.cell{margin:1.1rem 0}',
+  'h1,h2,h3,h4{line-height:1.25}',
+  'code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}',
+  'pre{background:var(--code-bg);border:1px solid var(--border);border-radius:6px;padding:.7rem .9rem;overflow:auto}',
+  '.cell-code{border-left:3px solid var(--accent);padding-left:.9rem}',
+  '.cell-code figcaption{color:var(--muted);font-size:.8rem;font-family:ui-monospace,monospace;margin-bottom:.2rem}',
+  '.cell-output{background:#fafaff;border:1px solid var(--border);border-radius:6px;padding:.5rem .9rem;margin-top:.4rem;white-space:pre-wrap}',
+  '.cell-error{background:#fff0f0;border:1px solid #f3c0c0;color:var(--fail);border-radius:6px;padding:.5rem .9rem;margin-top:.4rem}',
+  '.cell-eq{text-align:center;margin:1.3rem 0}',
+  'math{font-size:1.15rem}',
+  '.cell-test{display:flex;align-items:center;gap:.5rem;font-size:.95rem}',
+  '.cell-test .badge{font-weight:700;width:1.4rem;height:1.4rem;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;color:#fff}',
+  '.cell-test.pass .badge{background:var(--pass)}',
+  '.cell-test.fail .badge{background:var(--fail)}',
+  '.cell-test.err .badge{background:#9a6700}',
+  '.cell-test.nrun .badge{background:#8a8a9a}',
+  '.cell-test .note{color:var(--fail);font-size:.85rem}',
+  '.cell-chart{text-align:center}',
+  '.note{color:var(--muted)}',
+].join('');
+
 /** A small static stylesheet (explicit colors, system fonts — no external assets). */
 export function toCSS(): string {
-  return [
-    ':root{--fg:#1a1a2e;--muted:#5a5a72;--bg:#fff;--code-bg:#f4f4f8;--border:#e0e0ea;--accent:#2a4d8f;--pass:#1a7f37;--fail:#cf222e;}',
-    '*{box-sizing:border-box}',
-    'body{margin:0;color:var(--fg);background:var(--bg);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}',
-    'main{max-width:48rem;margin:0 auto;padding:2rem 1.25rem}',
-    'header{border-bottom:2px solid var(--border);margin-bottom:1.5rem;padding-bottom:1rem}',
-    '.doc-title{margin:0 0 .25rem;font-size:1.9rem}',
-    '.doc-meta,.doc-desc{color:var(--muted);margin:.15rem 0}',
-    '.tag{display:inline-block;background:var(--code-bg);border:1px solid var(--border);border-radius:1rem;padding:.05rem .55rem;font-size:.8rem;margin-right:.3rem}',
-    '.cell{margin:1.1rem 0}',
-    'h1,h2,h3,h4{line-height:1.25}',
-    'code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}',
-    'pre{background:var(--code-bg);border:1px solid var(--border);border-radius:6px;padding:.7rem .9rem;overflow:auto}',
-    '.cell-code{border-left:3px solid var(--accent);padding-left:.9rem}',
-    '.cell-code figcaption{color:var(--muted);font-size:.8rem;font-family:ui-monospace,monospace;margin-bottom:.2rem}',
-    '.cell-output{background:#fafaff;border:1px solid var(--border);border-radius:6px;padding:.5rem .9rem;margin-top:.4rem;white-space:pre-wrap}',
-    '.cell-error{background:#fff0f0;border:1px solid #f3c0c0;color:var(--fail);border-radius:6px;padding:.5rem .9rem;margin-top:.4rem}',
-    '.cell-eq{text-align:center;margin:1.3rem 0}',
-    'math{font-size:1.15rem}',
-    '.cell-test{display:flex;align-items:center;gap:.5rem;font-size:.95rem}',
-    '.cell-test .badge{font-weight:700;width:1.4rem;height:1.4rem;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;color:#fff}',
-    '.cell-test.pass .badge{background:var(--pass)}',
-    '.cell-test.fail .badge{background:var(--fail)}',
-    '.cell-test.err .badge{background:#9a6700}',
-    '.cell-test.nrun .badge{background:#8a8a9a}',
-    '.cell-test .note{color:var(--fail);font-size:.85rem}',
-    '.cell-chart{text-align:center}',
-    '.note{color:var(--muted)}',
-  ].join('');
+  return STATIC_CSS;
 }
 
 /** Render a generic document structure to a self-contained HTML5 string. */

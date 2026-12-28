@@ -601,6 +601,24 @@ function checkAborted(signal?: AbortSignal): void {
 export async function exportWorkbookToFormat(
   options: ExportWorkbookOptions
 ): Promise<ExportWorkbookResult> {
+  return runExportWorkbookToFormat(options);
+}
+
+/**
+ * Internal entry point for callers (e.g. {@link DesktopHost}) that already ran
+ * {@link validatedWorkbook} prior to prompting for a destination path.
+ */
+export async function exportValidatedWorkbookToFormat(
+  options: ExportWorkbookOptions,
+  snapshot: Workbook
+): Promise<ExportWorkbookResult> {
+  return runExportWorkbookToFormat(options, snapshot);
+}
+
+async function runExportWorkbookToFormat(
+  options: ExportWorkbookOptions,
+  prevalidatedSnapshot?: Workbook
+): Promise<ExportWorkbookResult> {
   const startedAt = performance.now();
   if (!options || typeof options !== 'object') {
     throw new Error('Invalid export options.');
@@ -624,7 +642,7 @@ export async function exportWorkbookToFormat(
   }
 
   const target = assertOutputPath(options.outputPath, format);
-  const snapshot = validatedWorkbook(options.workbook);
+  const snapshot = prevalidatedSnapshot ?? validatedWorkbook(options.workbook);
   checkAborted(signal);
 
   // Fast in-process path: zero subprocess overhead for graph and static HTML/TeX/Jupyter/JSON exports.

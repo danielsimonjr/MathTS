@@ -6,8 +6,17 @@
  * protocol allowlist (not a denylist).
  */
 
+const MD_ESC_TEST_RE = /[&<>]/;
+const MD_ESC_RE = /[&<>]/g;
+const MD_ESC_MAP: Record<string, string> = {
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+};
+
 function esc(s: string): string {
-  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  if (!MD_ESC_TEST_RE.test(s)) return s;
+  return s.replace(MD_ESC_RE, (c) => MD_ESC_MAP[c]!);
 }
 
 /**
@@ -52,14 +61,30 @@ function sanitizeHref(href: string): string | null {
   return raw === null ? null : raw.replace(/"/g, '&quot;');
 }
 
+const CODE_INLINE_RE = /`([^`]+)`/g;
+const BOLD_INLINE_RE = /\*\*([^*]+)\*\*/g;
+const ITALIC_INLINE_RE = /\*([^*]+)\*/g;
+const LINK_INLINE_RE = /\[([^\]]*)\]\(([^)\s]+)\)/g;
+
 function inline(escaped: string): string {
-  let s = escaped.replace(/`([^`]+)`/g, (_m, code) => `<code>${code}</code>`);
-  s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-  s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
-  s = s.replace(/\[([^\]]*)\]\(([^)\s]+)\)/g, (_m, text: string, href: string) => {
-    const safe = sanitizeHref(href);
-    return safe ? `<a href="${safe}">${text}</a>` : text;
-  });
+  let s = escaped;
+  if (s.includes('`')) {
+    s = s.replace(CODE_INLINE_RE, (_m, code) => `<code>${code}</code>`);
+  }
+  if (s.includes('*')) {
+    if (s.includes('**')) {
+      s = s.replace(BOLD_INLINE_RE, '<strong>$1</strong>');
+    }
+    if (s.includes('*')) {
+      s = s.replace(ITALIC_INLINE_RE, '<em>$1</em>');
+    }
+  }
+  if (s.includes('[')) {
+    s = s.replace(LINK_INLINE_RE, (_m, text: string, href: string) => {
+      const safe = sanitizeHref(href);
+      return safe ? `<a href="${safe}">${text}</a>` : text;
+    });
+  }
   return s;
 }
 
@@ -67,16 +92,16 @@ const HR = /^ {0,3}(-{3,}|\*{3,}|_{3,})\s*$/;
 const HEADING = /^(#{1,6})\s+(.*)$/;
 const UL = /^\s*[-*+]\s+/;
 const OL = /^\s*\d+\.\s+/;
+const TEX_SEC = ['\\section*', '\\subsection*', '\\subsubsection*', '\\paragraph'];
 
 function isBlockStart(line: string): boolean {
-  return (
-    line.trim() === '' ||
-    /^```/.test(line.trim()) ||
-    HEADING.test(line) ||
-    UL.test(line) ||
-    OL.test(line) ||
-    HR.test(line)
-  );
+  const trimmed = line.trim();
+  if (trimmed === '' || trimmed.startsWith('```')) return true;
+  return HEADING.test(line) || UL.test(line) || OL.test(line) || HR.test(line);
+}
+
+function splitLines(src: string): string[] {
+  return src.includes('\r') ? src.replace(/\r\n?/g, '\n').split('\n') : src.split('\n');
 }
 
 /**
@@ -94,17 +119,18 @@ function isBlockStart(line: string): boolean {
  */
 export function markdownToHtml(src: string): string {
   if (!src) return '';
-  const lines = src.replace(/\r\n?/g, '\n').split('\n');
+  const lines = splitLines(src);
   const out: string[] = [];
   let i = 0;
 
   while (i < lines.length) {
     const line = lines[i];
+    const trimmed = line.trim();
 
-    if (/^```/.test(line.trim())) {
+    if (trimmed.startsWith('```')) {
       const buf: string[] = [];
       i++;
-      while (i < lines.length && !/^```/.test(lines[i].trim())) {
+      while (i < lines.length && !lines[i].trim().startsWith('```')) {
         buf.push(lines[i]);
         i++;
       }
@@ -112,7 +138,7 @@ export function markdownToHtml(src: string): string {
       out.push(`<pre><code>${esc(buf.join('\n'))}</code></pre>`);
       continue;
     }
-    if (line.trim() === '') {
+    if (trimmed === '') {
       i++;
       continue;
     }
@@ -157,9 +183,13 @@ export function markdownToHtml(src: string): string {
   return out.join('\n');
 }
 
+const TEX_ESC_TEST_RE = /[\\&%$#_{}~^]/;
+const TEX_ESC_RE = /[\\&%$#_{}~^]/g;
+
 /** Escape LaTeX specials in a single pass (an escape's own backslash/braces are never re-scanned). */
 export function texEscape(s: string): string {
-  return s.replace(/[\\&%$#_{}~^]/g, (c) => {
+  if (!TEX_ESC_TEST_RE.test(s)) return s;
+  return s.replace(TEX_ESC_RE, (c) => {
     switch (c) {
       case '\\':
         return '\\textbackslash{}';
@@ -180,34 +210,48 @@ export function texEscape(s: string): string {
  * prints as text and cannot close the environment early.
  */
 export function verbatimBody(body: string, env: 'verbatim' | 'lstlisting'): string {
-  return body.split(`\\end{${env}}`).join(`\\end {${env}}`);
+  const needle = `\\end{${env}}`;
+  if (!body.includes(needle)) return body;
+  return body.split(needle).join(`\\end {${env}}`);
 }
 
 /** Escape a non-link prose span, then apply inline markers (their delimiters
  * survive texEscape, so escaping first is safe here). */
 function escapeInlineNonLink(text: string): string {
   let s = texEscape(text);
-  s = s.replace(/`([^`]+)`/g, (_m, code: string) => `\\texttt{${code}}`);
-  s = s.replace(/\*\*([^*]+)\*\*/g, '\\textbf{$1}');
-  s = s.replace(/\*([^*]+)\*/g, '\\emph{$1}');
+  if (s.includes('`')) {
+    s = s.replace(CODE_INLINE_RE, (_m, code: string) => `\\texttt{${code}}`);
+  }
+  if (s.includes('*')) {
+    if (s.includes('**')) {
+      s = s.replace(BOLD_INLINE_RE, '\\textbf{$1}');
+    }
+    if (s.includes('*')) {
+      s = s.replace(ITALIC_INLINE_RE, '\\emph{$1}');
+    }
+  }
   return s;
 }
 
 function inlineTex(text: string): string {
+  if (!text.includes('[')) {
+    return escapeInlineNonLink(text);
+  }
   // Links are handled on the RAW text so the href stays raw for sanitize + single-escape;
   // everything between/around links is escaped as prose.
-  const linkRe = /\[([^\]]*)\]\(([^)\s]+)\)/g;
+  LINK_INLINE_RE.lastIndex = 0;
   let out = '';
   let last = 0;
   let m: RegExpExecArray | null;
-  while ((m = linkRe.exec(text)) !== null) {
+  while ((m = LINK_INLINE_RE.exec(text)) !== null) {
     out += escapeInlineNonLink(text.slice(last, m.index));
     const raw = sanitizeHrefRaw(m[2]);
     out += raw
       ? `\\href{${texEscape(raw)}}{${escapeInlineNonLink(m[1])}}`
       : escapeInlineNonLink(m[1]);
-    last = linkRe.lastIndex;
+    last = LINK_INLINE_RE.lastIndex;
   }
+  if (last === 0) return escapeInlineNonLink(text);
   out += escapeInlineNonLink(text.slice(last));
   return out;
 }
@@ -215,16 +259,16 @@ function inlineTex(text: string): string {
 /** Minimal Markdown → LaTeX, same subset + safety discipline as markdownToHtml. */
 export function markdownToTex(src: string): string {
   if (!src) return '';
-  const lines = src.replace(/\r\n?/g, '\n').split('\n');
+  const lines = splitLines(src);
   const out: string[] = [];
   let i = 0;
-  const SEC = ['\\section*', '\\subsection*', '\\subsubsection*', '\\paragraph'];
   while (i < lines.length) {
     const line = lines[i];
-    if (/^```/.test(line.trim())) {
+    const trimmed = line.trim();
+    if (trimmed.startsWith('```')) {
       const buf: string[] = [];
       i++;
-      while (i < lines.length && !/^```/.test(lines[i].trim())) {
+      while (i < lines.length && !lines[i].trim().startsWith('```')) {
         buf.push(lines[i]);
         i++;
       }
@@ -234,7 +278,7 @@ export function markdownToTex(src: string): string {
       );
       continue;
     }
-    if (line.trim() === '') {
+    if (trimmed === '') {
       i++;
       continue;
     }
@@ -246,7 +290,7 @@ export function markdownToTex(src: string): string {
     const h = HEADING.exec(line);
     if (h) {
       const lvl = Math.min(h[1].length, 4);
-      out.push(`${SEC[lvl - 1]}{${inlineTex(h[2].trim())}}`);
+      out.push(`${TEX_SEC[lvl - 1]}{${inlineTex(h[2].trim())}}`);
       i++;
       continue;
     }

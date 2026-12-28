@@ -99,6 +99,16 @@ function buildExecutionWaves(
   return waves;
 }
 
+const SUPPORTED_CELL_TYPE_SET = new Set<string>(SUPPORTED_CELL_TYPES);
+
+function isThenable<T = unknown>(value: unknown): value is PromiseLike<T> {
+  return (
+    value !== null &&
+    (typeof value === 'object' || typeof value === 'function') &&
+    typeof (value as { then?: unknown }).then === 'function'
+  );
+}
+
 /**
  * Workbook executor with reactive execution, pluggable cell handlers,
  * compiled-expression caching, backend controls, and parallel wave scheduling.
@@ -111,13 +121,20 @@ export class WorkbookExecutor {
   private handlers: EventHandler[] = [];
   private registry: CellHandlerRegistry;
   private options: WorkbookExecutorOptions;
+  private readonly isV2: boolean;
 
   constructor(workbook: Workbook, options: WorkbookExecutorOptions = {}) {
     this.workbook = workbook;
     this.graph = buildDependencyGraph(workbook.cells);
-    this.cellsById = new Map(workbook.cells.map((c) => [c.id, c]));
+    const cellsById = new Map<string, Cell>();
+    for (let i = 0; i < workbook.cells.length; i++) {
+      const c = workbook.cells[i]!;
+      cellsById.set(c.id, c);
+    }
+    this.cellsById = cellsById;
     this.registry = options.registry ?? createDefaultCellRegistry();
     this.options = options;
+    this.isV2 = isV2Version(workbook.version);
   }
 
   /**
@@ -236,49 +253,79 @@ export class WorkbookExecutor {
       throw createAbortError();
     }
 
-    this.emit({
-      type: 'cell:start',
-      cellId,
-      timestamp: Date.now(),
-    });
+    const hasHandlers = this.handlers.length > 0;
+    if (hasHandlers) {
+      this.emit({
+        type: 'cell:start',
+        cellId,
+        timestamp: Date.now(),
+      });
+    }
 
     try {
       const output = await this.executeCell(cell, backend, signal);
       this.outputs.set(cellId, output);
 
-      this.emit({
-        type: 'cell:success',
-        cellId,
-        output,
-        timestamp: Date.now(),
-      });
+      if (this.handlers.length > 0) {
+        this.emit({
+          type: 'cell:success',
+          cellId,
+          output,
+          timestamp: Date.now(),
+        });
 
-      // Mark dependents as stale in reactive mode
-      if (this.workbook.runtime.execution === 'reactive') {
-        const dependents = getDependents(this.graph, cellId);
-        for (const depId of dependents) {
-          if (pending?.has(depId)) continue;
-          this.emit({
-            type: 'cell:stale',
-            cellId: depId,
-            timestamp: Date.now(),
-          });
+        // Mark dependents as stale in reactive mode
+        if (this.workbook.runtime.execution === 'reactive') {
+          const dependents = getDependents(this.graph, cellId);
+          for (const depId of dependents) {
+            if (pending?.has(depId)) continue;
+            this.emit({
+              type: 'cell:stale',
+              cellId: depId,
+              timestamp: Date.now(),
+            });
+          }
         }
       }
 
       return output;
     } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : String(error);
+      if (this.handlers.length > 0) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
 
-      this.emit({
-        type: 'cell:error',
-        cellId,
-        error: errorMessage,
-        timestamp: Date.now(),
-      });
+        this.emit({
+          type: 'cell:error',
+          cellId,
+          error: errorMessage,
+          timestamp: Date.now(),
+        });
+      }
 
       throw error;
     }
+  }
+
+  private runCellBodySyncOrAsync(
+    cell: Cell,
+    backend: WorkbookBackendPreference,
+    signal?: AbortSignal
+  ): unknown {
+    if (!this.options.registry && !this.isV2 && !SUPPORTED_CELL_TYPE_SET.has(cell.type)) {
+      throw new Error(`Unsupported cell type: ${cell.type}`);
+    }
+    const handler = this.registry.get(cell.type);
+    if (!handler) {
+      throw new Error(`Unsupported cell type: ${cell.type}`);
+    }
+    const context: CellExecutionContext = {
+      scope: this.buildScope(cell),
+      workbook: this.workbook,
+      backend,
+      signal,
+      importResolver: this.options.importResolver,
+    };
+    const compiled = handler.compile ? handler.compile(cell.content, cell) : undefined;
+    return handler.execute(cell, context, compiled);
   }
 
   /**
@@ -294,31 +341,12 @@ export class WorkbookExecutor {
     signal?: AbortSignal
   ): Promise<unknown> {
     if (
-      !this.options.registry &&
-      !isV2Version(this.workbook.version) &&
-      !SUPPORTED_CELL_TYPES.includes(cell.type)
-    ) {
-      throw new Error(`Unsupported cell type: ${cell.type}`);
-    }
-    const handler = this.registry.get(cell.type);
-    if (!handler) {
-      throw new Error(`Unsupported cell type: ${cell.type}`);
-    }
-    if (
       !getLoadedFunctions() &&
       (cell.type === 'code' || cell.type === 'test' || cell.type === 'tensor')
     ) {
       await loadFunctionsAsync();
     }
-    const context: CellExecutionContext = {
-      scope: this.buildScope(cell),
-      workbook: this.workbook,
-      backend,
-      signal,
-      importResolver: this.options.importResolver,
-    };
-    const compiled = handler.compile ? handler.compile(cell.content, cell) : undefined;
-    return handler.execute(cell, context, compiled);
+    return this.runCellBodySyncOrAsync(cell, backend, signal);
   }
 
   /**
@@ -332,8 +360,10 @@ export class WorkbookExecutor {
    */
   private buildScope(cell: Cell): Record<string, unknown> {
     const scope: Record<string, unknown> = {};
-    if (cell.dependsOn) {
-      for (const depId of cell.dependsOn) {
+    const deps = cell.dependsOn;
+    if (deps && deps.length > 0) {
+      for (let i = 0; i < deps.length; i++) {
+        const depId = deps[i]!;
         // Use `has` (not `!== undefined`) so a dependency whose result is
         // legitimately `undefined` is still injected rather than silently
         // dropped. A dependency that never ran has no entry and is skipped.
@@ -345,52 +375,147 @@ export class WorkbookExecutor {
     return scope;
   }
 
-  private async executeCellForReport(
+  private formatCellReportSuccess(
     cell: Cell,
-    pending: ReadonlySet<string>,
+    output: unknown,
     backend: WorkbookBackendPreference,
-    signal?: AbortSignal
-  ): Promise<CellResult> {
-    if (signal?.aborted) {
-      throw createAbortError();
-    }
-    const t0 = performance.now();
-    try {
-      const output = await this.runCellScheduled(cell.id, pending, backend, signal);
-      const durationMs = Math.max(0, performance.now() - t0);
-      if (cell.type === 'test') {
-        const passed = output === true;
-        return attachDuration(
-          {
-            id: cell.id,
-            type: cell.type,
-            status: passed ? 'pass' : 'fail',
-            output,
-            error: passed ? undefined : `Assertion failed in cell '${cell.id}'`,
-            backend,
-          },
-          durationMs
-        );
-      }
-      return attachDuration(
-        { id: cell.id, type: cell.type, status: 'success', output, backend },
-        durationMs
-      );
-    } catch (error) {
-      if (signal?.aborted || (error instanceof Error && error.name === 'AbortError')) {
-        throw error;
-      }
-      const durationMs = Math.max(0, performance.now() - t0);
+    durationMs: number
+  ): CellResult {
+    if (cell.type === 'test') {
+      const passed = output === true;
       return attachDuration(
         {
           id: cell.id,
           type: cell.type,
-          status: 'error',
-          error: error instanceof Error ? error.message : String(error),
+          status: passed ? 'pass' : 'fail',
+          output,
+          error: passed ? undefined : `Assertion failed in cell '${cell.id}'`,
           backend,
         },
         durationMs
       );
+    }
+    return attachDuration(
+      { id: cell.id, type: cell.type, status: 'success', output, backend },
+      durationMs
+    );
+  }
+
+  private formatCellReportError(
+    cell: Cell,
+    error: unknown,
+    backend: WorkbookBackendPreference,
+    durationMs: number,
+    signal?: AbortSignal
+  ): CellResult {
+    if (signal?.aborted || (error instanceof Error && error.name === 'AbortError')) {
+      throw error;
+    }
+    return attachDuration(
+      {
+        id: cell.id,
+        type: cell.type,
+        status: 'error',
+        error: error instanceof Error ? error.message : String(error),
+        backend,
+      },
+      durationMs
+    );
+  }
+
+  private executeCellForReportSyncOrAsync(
+    cell: Cell,
+    pending: ReadonlySet<string>,
+    backend: WorkbookBackendPreference,
+    signal?: AbortSignal
+  ): CellResult | Promise<CellResult> {
+    if (signal?.aborted) {
+      throw createAbortError();
+    }
+    const t0 = performance.now();
+    if (this.handlers.length > 0) {
+      this.emit({ type: 'cell:start', cellId: cell.id, timestamp: Date.now() });
+    }
+    try {
+      const raw = this.runCellBodySyncOrAsync(cell, backend, signal);
+      if (isThenable(raw)) {
+        return Promise.resolve(raw).then(
+          (output) => {
+            this.outputs.set(cell.id, output);
+            if (this.handlers.length > 0) {
+              this.emitSuccessAndStale(cell.id, output, pending);
+            }
+            return this.formatCellReportSuccess(
+              cell,
+              output,
+              backend,
+              Math.max(0, performance.now() - t0)
+            );
+          },
+          (error: unknown) => {
+            if (this.handlers.length > 0) {
+              this.emit({
+                type: 'cell:error',
+                cellId: cell.id,
+                error: error instanceof Error ? error.message : String(error),
+                timestamp: Date.now(),
+              });
+            }
+            return this.formatCellReportError(
+              cell,
+              error,
+              backend,
+              Math.max(0, performance.now() - t0),
+              signal
+            );
+          }
+        );
+      }
+      this.outputs.set(cell.id, raw);
+      if (this.handlers.length > 0) {
+        this.emitSuccessAndStale(cell.id, raw, pending);
+      }
+      return this.formatCellReportSuccess(cell, raw, backend, Math.max(0, performance.now() - t0));
+    } catch (error) {
+      if (this.handlers.length > 0) {
+        this.emit({
+          type: 'cell:error',
+          cellId: cell.id,
+          error: error instanceof Error ? error.message : String(error),
+          timestamp: Date.now(),
+        });
+      }
+      return this.formatCellReportError(
+        cell,
+        error,
+        backend,
+        Math.max(0, performance.now() - t0),
+        signal
+      );
+    }
+  }
+
+  private emitSuccessAndStale(
+    cellId: string,
+    output: unknown,
+    pending: ReadonlySet<string> | undefined
+  ): void {
+    this.emit({
+      type: 'cell:success',
+      cellId,
+      output,
+      timestamp: Date.now(),
+    });
+    if (this.workbook.runtime.execution === 'reactive') {
+      const dependents = getDependents(this.graph, cellId);
+      for (const depId of dependents) {
+        if (pending?.has(depId)) continue;
+        this.emit({
+          type: 'cell:stale',
+          cellId: depId,
+          timestamp: Date.now(),
+        });
+      }
     }
   }
 
@@ -454,6 +579,16 @@ export class WorkbookExecutor {
       (id) => (options.runIds ? options.runIds.has(id) : true) && this.cellsById.has(id)
     );
 
+    if (!getLoadedFunctions()) {
+      for (let i = 0; i < activeOrder.length; i++) {
+        const t = this.cellsById.get(activeOrder[i]!)?.type;
+        if (t === 'code' || t === 'test' || t === 'tensor') {
+          await loadFunctionsAsync();
+          break;
+        }
+      }
+    }
+
     // Cells that will actually execute in this batch (for stale-event pruning).
     const pending = new Set(activeOrder);
     const useParallel = options.parallel ?? this.workbook.runtime.parallel ?? false;
@@ -471,7 +606,7 @@ export class WorkbookExecutor {
         for (const id of wave) pending.delete(id);
         const waveResults = await Promise.all(
           wave.map((id) =>
-            this.executeCellForReport(
+            this.executeCellForReportSyncOrAsync(
               this.cellsById.get(id)!,
               pending,
               activeBackend,
@@ -490,14 +625,21 @@ export class WorkbookExecutor {
         if (res) cells.push(res);
       }
     } else {
-      for (const cellId of activeOrder) {
+      for (let i = 0; i < activeOrder.length; i++) {
+        const cellId = activeOrder[i]!;
         if (options.signal?.aborted) {
           throw createAbortError();
         }
         const cell = this.cellsById.get(cellId);
         if (!cell) continue;
         pending.delete(cellId);
-        cells.push(await this.executeCellForReport(cell, pending, activeBackend, options.signal));
+        const res = this.executeCellForReportSyncOrAsync(
+          cell,
+          pending,
+          activeBackend,
+          options.signal
+        );
+        cells.push(isThenable(res) ? await res : res);
       }
     }
 

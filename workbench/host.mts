@@ -33,7 +33,7 @@ import {
 } from './diagram.mjs';
 import {
   EXPORT_FORMATS,
-  exportWorkbookToFormat,
+  exportValidatedWorkbookToFormat,
   importStructuredWorkbook,
   isExportFormat,
   type ExportFormat,
@@ -298,23 +298,26 @@ export class DesktopHost implements Workbench {
       if (!rawPath || this.disposed) return false;
       const path = resolve(rawPath);
       checkPath(path, '.' + ext);
-      await exportWorkbookToFormat({
-        workbook: snapshot,
-        format,
-        outputPath: path,
-        sourceFormat: file?.format ?? 'mtsw',
-        runBeforeExport: false,
-        timeoutMs: this.timeoutMs,
-        signal: controller.signal,
-        writeSnapshot: async (snapPath, snapWb) => {
-          await this.files.request({
-            kind: 'write',
-            path: snapPath,
-            snapshot: snapWb,
-            createOnly: true,
-          });
+      await exportValidatedWorkbookToFormat(
+        {
+          workbook: snapshot,
+          format,
+          outputPath: path,
+          sourceFormat: file?.format ?? 'mtsw',
+          runBeforeExport: false,
+          timeoutMs: this.timeoutMs,
+          signal: controller.signal,
+          writeSnapshot: async (snapPath, snapWb) => {
+            await this.files.request({
+              kind: 'write',
+              path: snapPath,
+              snapshot: snapWb,
+              createOnly: true,
+            });
+          },
         },
-      });
+        snapshot
+      );
       return true;
     } finally {
       this.exporting = undefined;
