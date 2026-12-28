@@ -166,69 +166,72 @@ export function parseWorkbook(content: string): ParseResult {
       return { success: false, errors: ['Empty workbook content'] };
     }
 
-    const errors: string[] = [];
-    const warnings: string[] = [];
-
-    const doc = parseYamlHardened(content);
-
-    if (!isPlainObject(doc)) {
-      return { success: false, errors: ['Workbook must be a YAML mapping'] };
-    }
-
-    for (const key of findPollutionKeys(doc)) {
-      errors.push(`Disallowed key "${key}" (prototype pollution)`);
-    }
-
-    const metadata = isPlainObject(doc.metadata) ? (doc.metadata as Workbook['metadata']) : {};
-    const workbook: Workbook = {
-      version: doc.version != null ? String(doc.version) : '1.0',
-      metadata,
-      runtime: normalizeRuntime(doc.runtime),
-      cells: [],
-    };
-
-    if (doc.cells === undefined) {
-      warnings.push('Workbook has no cells');
-    } else if (!Array.isArray(doc.cells)) {
-      errors.push('Workbook "cells" must be a list');
-    } else {
-      const idSet = new Set<string>();
-      const cells = doc.cells.map((raw, i) => {
-        const cell = mapCell(raw, i, errors);
-        if (IDENTIFIER_RE.test(cell.id)) {
-          if (idSet.has(cell.id)) {
-            errors.push(`Duplicate cell id: "${cell.id}"`);
-          } else {
-            idSet.add(cell.id);
-          }
-        }
-        return cell;
-      });
-
-      for (const cell of cells) {
-        for (const dep of cell.dependsOn ?? []) {
-          if (!idSet.has(dep)) {
-            errors.push(`Cell "${cell.id}": depends_on references unknown cell "${dep}"`);
-          }
-        }
-      }
-
-      workbook.cells = cells;
-    }
-
-    const success = errors.length === 0;
-    return {
-      success,
-      workbook: success ? workbook : undefined,
-      errors: errors.length > 0 ? errors : undefined,
-      warnings: warnings.length > 0 ? warnings : undefined,
-    };
+    return parseWorkbookDocument(parseYamlHardened(content));
   } catch (error) {
     return {
       success: false,
       errors: [`Parse error: ${error instanceof Error ? error.message : String(error)}`],
     };
   }
+}
+
+/** Apply the same model rules to a prevalidated YAML document from a distribution package. */
+export function parseWorkbookDocument(doc: unknown): ParseResult {
+  const errors: string[] = [];
+  const warnings: string[] = [];
+
+  if (!isPlainObject(doc)) {
+    return { success: false, errors: ['Workbook must be a YAML mapping'] };
+  }
+
+  for (const key of findPollutionKeys(doc)) {
+    errors.push(`Disallowed key "${key}" (prototype pollution)`);
+  }
+
+  const metadata = isPlainObject(doc.metadata) ? (doc.metadata as Workbook['metadata']) : {};
+  const workbook: Workbook = {
+    version: doc.version != null ? String(doc.version) : '1.0',
+    metadata,
+    runtime: normalizeRuntime(doc.runtime),
+    cells: [],
+  };
+
+  if (doc.cells === undefined) {
+    warnings.push('Workbook has no cells');
+  } else if (!Array.isArray(doc.cells)) {
+    errors.push('Workbook "cells" must be a list');
+  } else {
+    const idSet = new Set<string>();
+    const cells = doc.cells.map((raw, i) => {
+      const cell = mapCell(raw, i, errors);
+      if (IDENTIFIER_RE.test(cell.id)) {
+        if (idSet.has(cell.id)) {
+          errors.push(`Duplicate cell id: "${cell.id}"`);
+        } else {
+          idSet.add(cell.id);
+        }
+      }
+      return cell;
+    });
+
+    for (const cell of cells) {
+      for (const dep of cell.dependsOn ?? []) {
+        if (!idSet.has(dep)) {
+          errors.push(`Cell "${cell.id}": depends_on references unknown cell "${dep}"`);
+        }
+      }
+    }
+
+    workbook.cells = cells;
+  }
+
+  const success = errors.length === 0;
+  return {
+    success,
+    workbook: success ? workbook : undefined,
+    errors: errors.length > 0 ? errors : undefined,
+    warnings: warnings.length > 0 ? warnings : undefined,
+  };
 }
 
 /** Serialize one cell to its YAML mapping shape (round-trips through mapCell). */

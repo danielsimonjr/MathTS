@@ -4,6 +4,16 @@
 
 import { writeFileSync, renameSync, unlinkSync } from 'node:fs';
 
+/**
+ * Reserve MDZ paths for the binary workbook packer.
+ *
+ * @param path - The requested input or output filename.
+ * @returns Whether the .mdz suffix matches, including case and trailing Windows aliases.
+ */
+export function isMdzPath(path: string): boolean {
+  return /\.mdz[. ]*$/i.test(path);
+}
+
 let counter = 0;
 
 /** Rename attempts before the error is thrown. */
@@ -39,6 +49,7 @@ export function writeFileAtomic(
   content: string,
   options: AtomicWriteOptions = {}
 ): void {
+  if (isMdzPath(file)) throw new Error('Use mtsw pack to create an MDZ archive');
   const rename = options.rename ?? renameSync;
   const sleep = options.sleepMs ?? sleepSync;
   const tmp = `${file}.${process.pid}.${counter++}.tmp`;

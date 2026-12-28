@@ -1,5 +1,6 @@
 import { leanCommand } from './lean.js';
-import { writeFileAtomic } from '../execution/fs-atomic.js';
+import { isMdzPath, writeFileAtomic } from '../execution/fs-atomic.js';
+import { transferCommand } from './transfer.js';
 import { parseWorkbook } from '../document/parser.js';
 import { createExecutor } from '../execution/executor.js';
 import { formatResult } from '../render/formatter.js';
@@ -14,12 +15,12 @@ import { jsonEnvelope, firstPositional, flagValue, readFile, errMessage } from '
 import { buildRenderDoc } from './render.js';
 
 /**
- * Export a workbook as HTML, TeX, JSON, PDF or ipynb (`mtsw export`).
+ * Export a workbook as HTML, TeX, JSON, PDF, ipynb, Lean or MDZ (`mtsw export`).
  *
- * Lean export is static. Other formats run the workbook first, unless `--no-run` is given. If the run fails as a
- * whole (a result with the id `(workbook)`, for example a dependency cycle), the export
- * stops with exit code 1. The `json` format needs a run. The `pdf` format needs `-o`.
- * Without `-o`, the rendered text goes to stdout.
+ * Lean and MDZ exports are static. Other formats run the workbook first unless
+ * `--no-run` is given. A whole-run failure (for example, a dependency cycle)
+ * stops the export with exit code 1. JSON requires a run. PDF and MDZ require
+ * an explicit output path. Other formats default to standard output.
  *
  * @param args - Command arguments after `export`.
  * @returns Exit code 0 on success. Exit code 1 for an unknown format, a usage, read,
@@ -32,11 +33,31 @@ export async function exportCommand(args: string[]): Promise<CommandResult> {
       ? { stdout: jsonEnvelope('export', false, null, problems), stderr: '', exitCode: 1 }
       : { stdout: '', stderr: problems.join('\n'), exitCode: 1 };
 
-  // Alternate spellings must never turn a static Lean request into a default HTML run.
-  const formats = args.flatMap((a, i) =>
-    a === '--format' || a === '-f' ? [args[i + 1]] : a.startsWith('--format=') ? [a.slice(9)] : []
-  );
-  if (formats.includes('lean') && formats.length > 1) return fail(['Conflicting export formats']);
+  // Resolve static requests before any default HTML execution, including mixed flags.
+  const formats: string[] = [];
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i];
+    if (arg === '-o' || arg === '--output') {
+      // An output name such as -final.html is a value, not a -f shorthand.
+      const path = args[++i];
+      if (!path || path === '-f' || path === '--format' || path.startsWith('--format='))
+        return fail(['Missing export output path']);
+    } else if (arg === '--format' || arg === '-f') {
+      const format = args[++i];
+      if (!format) return fail(['Missing export format']);
+      formats.push(format);
+    } else if (arg.startsWith('--format=')) {
+      formats.push(arg.slice(9));
+    } else if (arg.startsWith('-f')) {
+      formats.push(arg.slice(2).replace(/^=/, ''));
+    }
+  }
+  if (formats.length > 1 && (formats.includes('lean') || formats.includes('mdz'))) {
+    return fail(['Conflicting export formats']);
+  }
+  if (formats.includes('mdz')) return transferCommand('export', args);
+  const outPath = flagValue(args, '-o') ?? flagValue(args, '--output');
+  if (outPath && isMdzPath(outPath)) return fail(['Use --format mdz to create an MDZ archive']);
   const format = formats[0] ?? 'html';
   if (format === 'lean') return leanCommand(args, 'export');
   if (
@@ -46,13 +67,13 @@ export async function exportCommand(args: string[]): Promise<CommandResult> {
     format !== 'pdf' &&
     format !== 'ipynb'
   ) {
-    return fail([`Unknown format '${format}' (supported: html, tex, json, pdf, ipynb, lean)`]);
+    return fail([`Unknown format '${format}' (supported: html, tex, json, pdf, ipynb, lean, mdz)`]);
   }
 
   const file = firstPositional(args);
   if (!file)
     return fail([
-      'Usage: mtsw export <file> [--format html|tex|json|pdf|ipynb|lean] [--fragment] [-o out] [--no-run]',
+      'Usage: mtsw export <file> [--format html|tex|json|pdf|ipynb|lean|mdz] [--fragment] [-o out] [--no-run]',
     ]);
 
   const read = readFile(file);
@@ -91,7 +112,6 @@ export async function exportCommand(args: string[]): Promise<CommandResult> {
       })),
     };
     const jsonStr = JSON.stringify(payload, null, 2);
-    const outPath = flagValue(args, '-o') ?? flagValue(args, '--output');
     if (outPath) {
       try {
         writeFileAtomic(outPath, jsonStr);
@@ -119,7 +139,6 @@ export async function exportCommand(args: string[]): Promise<CommandResult> {
   }
 
   if (format === 'pdf') {
-    const outPath = flagValue(args, '-o') ?? flagValue(args, '--output');
     if (!outPath) return fail(['--format pdf requires an output path: -o <file.pdf>']);
     try {
       await toPDF(buildRenderDoc(workbook, byId), outPath, { parse });
@@ -139,7 +158,6 @@ export async function exportCommand(args: string[]): Promise<CommandResult> {
         ? toIpynb(buildRenderDoc(workbook, byId))
         : toHTML(buildRenderDoc(workbook, byId), { parse });
   const bytes = Buffer.byteLength(rendered, 'utf-8');
-  const outPath = flagValue(args, '-o') ?? flagValue(args, '--output');
 
   if (outPath) {
     try {

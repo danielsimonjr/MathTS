@@ -4,10 +4,22 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   discoverMdConsumers,
+  markdownConsumerReasons,
   manifestVitestFiles,
   uncoveredMdConsumers,
 } from '../ci/discover-md-consumers.mjs';
 import { repoRoot } from './workspaces.mjs';
+
+test('Markdown discovery distinguishes .md documents from .mdz archives', () => {
+  for (const example of [
+    "readFileSync(new URL('./sample.md', import.meta.url))",
+    "fileURLToPath(new URL('./sample.md', import.meta.url))",
+    "resolve(root, 'docs', 'sample.md')",
+  ]) {
+    assert.ok(markdownConsumerReasons(example).length > 0, example);
+    assert.deepEqual(markdownConsumerReasons(example.replace('.md', '.mdz')), []);
+  }
+});
 
 test('every test file that consumes Markdown at runtime is in docs-only-manifest.json', () => {
   const uncovered = uncoveredMdConsumers();

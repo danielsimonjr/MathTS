@@ -9,10 +9,10 @@ import { repoRoot, workspaceDirs } from '../test/workspaces.mjs';
 /** @typedef {{ file: string, reasons: string[] }} Consumer */
 
 const RUNTIME_PATTERNS = [
-  { re: /readFileSync\s*\([^)]*\.md/, reason: 'readFileSync(.md)' },
+  { re: /readFileSync\s*\([^)]*\.md\b/, reason: 'readFileSync(.md)' },
   { re: /readFileSync\s*\([^)]*README/, reason: 'readFileSync(README)' },
   { re: /readFileSync\s*\([^)]*['"`]docs\//, reason: 'readFileSync(docs/)' },
-  { re: /fileURLToPath\s*\(\s*new URL\s*\([^)]*\.md/, reason: 'URL(.md)' },
+  { re: /fileURLToPath\s*\(\s*new URL\s*\([^)]*\.md\b/, reason: 'URL(.md)' },
   { re: /\bextractFences\b/, reason: 'extractFences' },
   { re: /\bsweepDocs\b/, reason: 'sweepDocs' },
   { re: /\bdocsExamples\b/, reason: 'docsExamples' },
@@ -20,8 +20,13 @@ const RUNTIME_PATTERNS = [
   { re: /\bfenceProblems\b/, reason: 'fenceProblems' },
   { re: /\bderiveAsyncExports\b/, reason: 'deriveAsyncExports' },
   { re: /['"`]docs\/(api|reference)\//, reason: 'docs/api or reference path' },
-  { re: /resolve\([^)]*docs[^)]*\.md/, reason: 'resolve(docs/*.md)' },
+  { re: /resolve\([^)]*docs[^)]*\.md\b/, reason: 'resolve(docs/*.md)' },
 ];
+
+/** Return the Markdown discovery rules matched by a test's source text. */
+export function markdownConsumerReasons(text) {
+  return RUNTIME_PATTERNS.filter(({ re }) => re.test(text)).map((p) => p.reason);
+}
 
 const SCAN_ROOTS = ['tests', ...workspaceDirs().map((dir) => `${dir}/tests`)];
 
@@ -49,7 +54,7 @@ function walkTests(dir, out) {
     const rel = relative(repoRoot, path).replaceAll('\\', '/');
     if (IGNORE.has(rel)) continue;
     const text = readFileSync(path, 'utf8');
-    const reasons = RUNTIME_PATTERNS.filter(({ re }) => re.test(text)).map((p) => p.reason);
+    const reasons = markdownConsumerReasons(text);
     if (reasons.length) out.push({ file: rel, reasons });
   }
 }

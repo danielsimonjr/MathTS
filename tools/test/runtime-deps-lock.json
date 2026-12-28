@@ -243,7 +243,7 @@
       "@danielsimonjr/mathts-expression": "^0.16.1",
       "@danielsimonjr/mathts-functions": "^0.92.2",
       "@danielsimonjr/mathts-plot": "^0.6.0",
-      "yaml": "^2.3.0"
+      "yaml": "2.9.0"
     },
     "peerDependencies": {
       "@danielsimonjr/mathts-lean": "^0.1.0"
