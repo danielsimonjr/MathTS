@@ -189,7 +189,7 @@ const EXPECTED_PER_CATEGORY = {
   'assembly/types': 1,
   'matrix/operations': 313,
   'workbook/(root)': 1,
-  'workbook/document': 16, // `topologicalSort` is paged by `functions/typed`; the root stays name-unique
+  'workbook/document': 18, // includes packWorkbook and extractWorkbook, topologicalSort is paged by functions/typed
   'workbook/execution': 2,
   'workbook/render': 3,
   'statistics/statistical-models': 169,
