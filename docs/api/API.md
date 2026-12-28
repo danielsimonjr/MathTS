@@ -9110,11 +9110,11 @@ Root exports: 30. Excluded here: 0 `create*` DI factories, 0 namespace aggregate
 - [`detectCellType`](../reference/exports/workbook/document/a-t/detectCellType.md) · function · `(cell: Record<string, unknown>): CellType`
 - [`detectCycles`](../reference/exports/workbook/document/a-t/detectCycles.md) · function · `(graph: DependencyGraph): string[][]`
 - [`editCell`](../reference/exports/workbook/document/a-t/editCell.md) · function · `(wb: Workbook, id: string, changes: { content?: string; type?: CellType; dependsOn?: string[]; }): Workbook`
-- [`extractWorkbook`](../reference/exports/workbook/extractWorkbook.md) · function · `extractWorkbook(archive: Uint8Array): Buffer`
+- [`extractWorkbook`](../reference/exports/workbook/document/a-t/extractWorkbook.md) · function · `(archive: Uint8Array): Buffer`
 - [`getAncestors`](../reference/exports/workbook/document/a-t/getAncestors.md) · function · `(graph: DependencyGraph, id: string): string[]`
 - [`getDependents`](../reference/exports/workbook/document/a-t/getDependents.md) · function · `(graph: DependencyGraph, cellId: string): string[]`
 - [`moveCell`](../reference/exports/workbook/document/a-t/moveCell.md) · function · `(wb: Workbook, id: string, position: CellPosition): Workbook`
-- [`packWorkbook`](../reference/exports/workbook/packWorkbook.md) · function · `packWorkbook(source: Uint8Array): Buffer`
+- [`packWorkbook`](../reference/exports/workbook/document/a-t/packWorkbook.md) · function · `(source: Uint8Array): Buffer`
 - [`parseWorkbook`](../reference/exports/workbook/document/a-t/parseWorkbook.md) · function · `(content: string): ParseResult`
 - [`removeCell`](../reference/exports/workbook/document/a-t/removeCell.md) · function · `(wb: Workbook, id: string, options?: { force?: boolean; }): RemoveResult`
 - [`renameCell`](../reference/exports/workbook/document/a-t/renameCell.md) · function · `(wb: Workbook, oldId: string, newId: string): Workbook`

@@ -985,22 +985,6 @@ console.log(executor.getOutput('total'));`,
 console.log(error.timeoutMs, 'ms');`,
     '250 ms'
   ),
-  'workbook/extractWorkbook': example(
-    'Recover a workbook with its comment and line endings intact.',
-    `import { packWorkbook } from '@danielsimonjr/mathts-workbook';
-
-const original = Buffer.from('# Notes\\r\\ncells: []\\r\\n');
-const recovered = extractWorkbook(packWorkbook(original));
-console.log(recovered.equals(original));`,
-    'true'
-  ),
-  'workbook/packWorkbook': example(
-    'Pack a calculation without running it and inspect the ZIP signature.',
-    `const source = Buffer.from('cells: [{ id: total, code: "6 * 7" }]');
-const archive = packWorkbook(source);
-console.log(archive.subarray(0, 2).toString('ascii'));`,
-    'PK'
-  ),
   'workbook/topologicalSort': example(
     'Put the input cell before the calculation that depends on it.',
     `const nodes = new Map([
