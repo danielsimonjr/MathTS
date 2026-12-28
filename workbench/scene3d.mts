@@ -350,6 +350,35 @@ function srgbChannelToLinear(c: number): number {
   return clamped <= 0.04045 ? clamped / 12.92 : ((clamped + 0.055) / 1.055) ** 2.4;
 }
 
+const COLORMAP_LUT_STEPS = 1024;
+const colormapLutCache = new Map<ScientificColormap, Float32Array>();
+
+function getColormapLut(colormap: ScientificColormap): Float32Array {
+  const key: ScientificColormap = colormap in COLORMAPS ? colormap : 'viridis';
+  let lut = colormapLutCache.get(key);
+  if (lut) return lut;
+  const stops = COLORMAPS[key];
+  const lastStop = stops.length - 1;
+  lut = new Float32Array((COLORMAP_LUT_STEPS + 1) * 3);
+  for (let i = 0; i <= COLORMAP_LUT_STEPS; i++) {
+    const scaled = (i / COLORMAP_LUT_STEPS) * lastStop;
+    const i0 = Math.floor(scaled);
+    const i1 = i0 + 1 < stops.length ? i0 + 1 : i0;
+    const frac = scaled - i0;
+    const a = stops[i0];
+    const b = stops[i1];
+    const r = srgbChannelToLinear(a[0] + (b[0] - a[0]) * frac);
+    const g = srgbChannelToLinear(a[1] + (b[1] - a[1]) * frac);
+    const bl = srgbChannelToLinear(a[2] + (b[2] - a[2]) * frac);
+    const o = i * 3;
+    lut[o] = r < 0 ? 0 : r > 1 ? 1 : r;
+    lut[o + 1] = g < 0 ? 0 : g > 1 ? 1 : g;
+    lut[o + 2] = bl < 0 ? 0 : bl > 1 ? 1 : bl;
+  }
+  colormapLutCache.set(key, lut);
+  return lut;
+}
+
 /** Write linear RGBA [0, 1] directly into a Float32Array at offset (zero allocation). */
 export function writeColormapRgba(
   colormap: ScientificColormap,
@@ -358,20 +387,12 @@ export function writeColormapRgba(
   offset: number,
   alpha = 1
 ): void {
-  const stops = COLORMAPS[colormap] ?? COLORMAPS.viridis;
+  const lut = getColormapLut(colormap);
   const clamped = !Number.isFinite(t) ? 0 : t < 0 ? 0 : t > 1 ? 1 : t;
-  const scaled = clamped * (stops.length - 1);
-  const i0 = Math.floor(scaled);
-  const i1 = i0 + 1 < stops.length ? i0 + 1 : i0;
-  const frac = scaled - i0;
-  const a = stops[i0];
-  const b = stops[i1];
-  const r = srgbChannelToLinear(a[0] + (b[0] - a[0]) * frac);
-  const g = srgbChannelToLinear(a[1] + (b[1] - a[1]) * frac);
-  const bl = srgbChannelToLinear(a[2] + (b[2] - a[2]) * frac);
-  out[offset] = r < 0 ? 0 : r > 1 ? 1 : r;
-  out[offset + 1] = g < 0 ? 0 : g > 1 ? 1 : g;
-  out[offset + 2] = bl < 0 ? 0 : bl > 1 ? 1 : bl;
+  const idx = Math.round(clamped * COLORMAP_LUT_STEPS) * 3;
+  out[offset] = lut[idx];
+  out[offset + 1] = lut[idx + 1];
+  out[offset + 2] = lut[idx + 2];
   out[offset + 3] = alpha < 0 ? 0 : alpha > 1 ? 1 : alpha;
 }
 
@@ -457,9 +478,9 @@ function computeUnitVertexNormals(
     const nx = normals[o];
     const ny = normals[o + 1];
     const nz = normals[o + 2];
-    const len = Math.hypot(nx, ny, nz);
-    if (len > 1e-12) {
-      const inv = 1 / len;
+    const lenSq = nx * nx + ny * ny + nz * nz;
+    if (lenSq > 1e-24) {
+      const inv = 1 / Math.sqrt(lenSq);
       normals[o] = nx * inv;
       normals[o + 1] = ny * inv;
       normals[o + 2] = nz * inv;
@@ -628,18 +649,27 @@ function buildSurfaceMeshes(spec: SurfaceSceneSpec): SceneMeshRecord[] {
   }
   const zSpan = zMax - zMin > 1e-12 ? zMax - zMin : 1;
 
+  const lut = getColormapLut(colormap);
+  const invSpan = 1 / zSpan;
   for (let iy = 0; iy < ny; iy++) {
-    const yVal = spec.y[iy];
+    const yVal = -spec.y[iy];
     const rowBase = iy * nx;
     for (let ix = 0; ix < nx; ix++) {
       const idx = rowBase + ix;
-      const zv = Number.isFinite(zFlat[idx]) ? zFlat[idx] : zMin;
+      const rawZ = zFlat[idx];
+      const zv = Number.isFinite(rawZ) ? rawZ : zMin;
       const pOff = idx * 3;
       // Right-handed Y-up: X = x, Y = z (height), Z = -y
       positions[pOff] = spec.x[ix];
       positions[pOff + 1] = zv;
-      positions[pOff + 2] = -yVal;
-      writeColormapRgba(colormap, (zv - zMin) / zSpan, colors, idx * 4, 1);
+      positions[pOff + 2] = yVal;
+      const t = (zv - zMin) * invSpan;
+      const lutIdx = Math.round((t < 0 ? 0 : t > 1 ? 1 : t) * COLORMAP_LUT_STEPS) * 3;
+      const cOff = idx * 4;
+      colors[cOff] = lut[lutIdx];
+      colors[cOff + 1] = lut[lutIdx + 1];
+      colors[cOff + 2] = lut[lutIdx + 2];
+      colors[cOff + 3] = 1;
     }
   }
 
@@ -1107,6 +1137,8 @@ function buildVectorFieldMeshes(spec: VectorFieldSceneSpec): SceneMeshRecord[] {
     sinT[s] = Math.sin(a);
   }
 
+  const lut = getColormapLut(colormap);
+  const invMagSpan = 1 / magSpan;
   let vCursor = 0;
   let iCursor = 0;
 
@@ -1119,63 +1151,112 @@ function buildVectorFieldMeshes(spec: VectorFieldSceneSpec): SceneMeshRecord[] {
     const sRad = spec.shaftRadius ?? Math.max(totalLen * 0.035, 0.01);
     const hRad = spec.headRadius ?? Math.max(totalLen * 0.095, 0.025);
 
-    const ox = orig[i * 3];
-    const oy = orig[i * 3 + 1];
-    const oz = orig[i * 3 + 2];
+    const i3 = i * 3;
+    const ox = orig[i3];
+    const oy = orig[i3 + 1];
+    const oz = orig[i3 + 2];
 
-    const dx = dirs[i * 3] / mag;
-    const dy = dirs[i * 3 + 1] / mag;
-    const dz = dirs[i * 3 + 2] / mag;
+    const invMag = 1 / mag;
+    const dx = dirs[i3] * invMag;
+    const dy = dirs[i3 + 1] * invMag;
+    const dz = dirs[i3 + 2] * invMag;
 
     // Orthonormal basis (U, V, D)
-    const refX = Math.abs(dy) < 0.9 ? 0 : 1;
-    const refY = Math.abs(dy) < 0.9 ? 1 : 0;
-    const refZ = 0;
-    let ux = dy * refZ - dz * refY;
-    let uy = dz * refX - dx * refZ;
-    let uz = dx * refY - dy * refX;
-    const uLen = Math.hypot(ux, uy, uz) || 1;
-    ux /= uLen;
-    uy /= uLen;
-    uz /= uLen;
+    let ux: number;
+    let uy: number;
+    let uz: number;
+    if (Math.abs(dy) < 0.9) {
+      ux = -dz;
+      uy = 0;
+      uz = dx;
+    } else {
+      ux = 0;
+      uy = dz;
+      uz = -dy;
+    }
+    const uInv = 1 / (Math.sqrt(ux * ux + uy * uy + uz * uz) || 1);
+    ux *= uInv;
+    uy *= uInv;
+    uz *= uInv;
     const vx = dy * uz - dz * uy;
     const vy = dz * ux - dx * uz;
     const vz = dx * uy - dy * ux;
 
-    const tColor = colorByMag ? (mag - minMag) / magSpan : 0.65;
-    const baseVertex = vCursor;
+    const tColor = colorByMag ? (mag - minMag) * invMagSpan : 0.65;
+    const lutIdx = Math.round((tColor < 0 ? 0 : tColor > 1 ? 1 : tColor) * COLORMAP_LUT_STEPS) * 3;
+    const cr = lut[lutIdx];
+    const cg = lut[lutIdx + 1];
+    const cb = lut[lutIdx + 2];
 
-    const writeRing = (along: number, radius: number) => {
-      const cx = ox + dx * along;
-      const cy = oy + dy * along;
-      const cz = oz + dz * along;
-      for (let s = 0; s < segs; s++) {
-        const c = cosT[s] * radius;
-        const sn = sinT[s] * radius;
-        const pOff = vCursor * 3;
-        positions[pOff] = cx + ux * c + vx * sn;
-        positions[pOff + 1] = cy + uy * c + vy * sn;
-        positions[pOff + 2] = cz + uz * c + vz * sn;
-        writeColormapRgba(colormap, tColor, colors, vCursor * 4, 1);
-        vCursor++;
-      }
-    };
+    const ring0 = vCursor;
+    // Ring 0 (base of shaft at along = 0, radius = sRad)
+    for (let s = 0; s < segs; s++) {
+      const c = cosT[s] * sRad;
+      const sn = sinT[s] * sRad;
+      const pOff = vCursor * 3;
+      positions[pOff] = ox + ux * c + vx * sn;
+      positions[pOff + 1] = oy + uy * c + vy * sn;
+      positions[pOff + 2] = oz + uz * c + vz * sn;
+      const cOff = vCursor * 4;
+      colors[cOff] = cr;
+      colors[cOff + 1] = cg;
+      colors[cOff + 2] = cb;
+      colors[cOff + 3] = 1;
+      vCursor++;
+    }
 
-    const ring0 = baseVertex;
-    writeRing(0, sRad);
+    const sx = ox + dx * shaftLen;
+    const sy = oy + dy * shaftLen;
+    const sz = oz + dz * shaftLen;
+
     const ring1 = vCursor;
-    writeRing(shaftLen, sRad);
+    // Ring 1 (top of shaft at along = shaftLen, radius = sRad)
+    for (let s = 0; s < segs; s++) {
+      const c = cosT[s] * sRad;
+      const sn = sinT[s] * sRad;
+      const pOff = vCursor * 3;
+      positions[pOff] = sx + ux * c + vx * sn;
+      positions[pOff + 1] = sy + uy * c + vy * sn;
+      positions[pOff + 2] = sz + uz * c + vz * sn;
+      const cOff = vCursor * 4;
+      colors[cOff] = cr;
+      colors[cOff + 1] = cg;
+      colors[cOff + 2] = cb;
+      colors[cOff + 3] = 1;
+      vCursor++;
+    }
+
     const coneRing = vCursor;
-    writeRing(shaftLen, hRad);
+    // Cone base ring (at along = shaftLen, radius = hRad)
+    for (let s = 0; s < segs; s++) {
+      const c = cosT[s] * hRad;
+      const sn = sinT[s] * hRad;
+      const pOff = vCursor * 3;
+      positions[pOff] = sx + ux * c + vx * sn;
+      positions[pOff + 1] = sy + uy * c + vy * sn;
+      positions[pOff + 2] = sz + uz * c + vz * sn;
+      const cOff = vCursor * 4;
+      colors[cOff] = cr;
+      colors[cOff + 1] = cg;
+      colors[cOff + 2] = cb;
+      colors[cOff + 3] = 1;
+      vCursor++;
+    }
+
     const tipVertex = vCursor;
-    positions[tipVertex * 3] = ox + dx * totalLen;
-    positions[tipVertex * 3 + 1] = oy + dy * totalLen;
-    positions[tipVertex * 3 + 2] = oz + dz * totalLen;
-    writeColormapRgba(colormap, tColor, colors, tipVertex * 4, 1);
+    const tipOff = tipVertex * 3;
+    positions[tipOff] = ox + dx * totalLen;
+    positions[tipOff + 1] = oy + dy * totalLen;
+    positions[tipOff + 2] = oz + dz * totalLen;
+    const tipCOff = tipVertex * 4;
+    colors[tipCOff] = cr;
+    colors[tipCOff + 1] = cg;
+    colors[tipCOff + 2] = cb;
+    colors[tipCOff + 3] = 1;
     vCursor++;
 
     for (let s = 0; s < segs; s++) {
-      const sNext = (s + 1) % segs;
+      const sNext = s + 1 < segs ? s + 1 : 0;
       // Shaft quad
       indices[iCursor++] = ring0 + s;
       indices[iCursor++] = ring1 + s;
@@ -1377,10 +1458,13 @@ function buildTensorGlyphMeshes(spec: TensorGlyphSceneSpec): SceneMeshRecord[] {
     const tScore = count === 1 ? 0.65 : (scores[g] - minAniso) / scoreSpan;
     const baseVertex = g * sphereVerts;
 
+    const lut = getColormapLut(colormap);
+    const baseT = 0.2 + 0.6 * tScore;
     for (let v = 0; v < sphereVerts; v++) {
-      const sx = unitSphere[v * 3];
-      const sy = unitSphere[v * 3 + 1];
-      const sz = unitSphere[v * 3 + 2];
+      const v3 = v * 3;
+      const sx = unitSphere[v3];
+      const sy = unitSphere[v3 + 1];
+      const sz = unitSphere[v3 + 2];
 
       const p0 = sx * r0;
       const p1 = sy * r1;
@@ -1399,11 +1483,12 @@ function buildTensorGlyphMeshes(spec: TensorGlyphSceneSpec): SceneMeshRecord[] {
       const nx = v0x * q0 + v1x * q1 + v2x * q2;
       const ny = v0y * q0 + v1y * q1 + v2y * q2;
       const nz = v0z * q0 + v1z * q1 + v2z * q2;
-      const nLen = Math.hypot(nx, ny, nz);
-      if (nLen > 1e-12) {
-        normals[pOff] = nx / nLen;
-        normals[pOff + 1] = ny / nLen;
-        normals[pOff + 2] = nz / nLen;
+      const nLenSq = nx * nx + ny * ny + nz * nz;
+      if (nLenSq > 1e-24) {
+        const invLen = 1 / Math.sqrt(nLenSq);
+        normals[pOff] = nx * invLen;
+        normals[pOff + 1] = ny * invLen;
+        normals[pOff + 2] = nz * invLen;
       } else {
         normals[pOff] = 0;
         normals[pOff + 1] = 1;
@@ -1411,8 +1496,14 @@ function buildTensorGlyphMeshes(spec: TensorGlyphSceneSpec): SceneMeshRecord[] {
       }
 
       // Blend glyph score with directional eigenvalue sign tint
-      const localT = clamp01(0.2 + 0.6 * tScore + 0.2 * (0.5 + 0.5 * sy));
-      writeColormapRgba(colormap, localT, colors, outV * 4, 1);
+      const localT = baseT + 0.2 * (0.5 + 0.5 * sy);
+      const clampedT = localT < 0 ? 0 : localT > 1 ? 1 : localT;
+      const lutIdx = Math.round(clampedT * COLORMAP_LUT_STEPS) * 3;
+      const cOff = outV * 4;
+      colors[cOff] = lut[lutIdx];
+      colors[cOff + 1] = lut[lutIdx + 1];
+      colors[cOff + 2] = lut[lutIdx + 2];
+      colors[cOff + 3] = 1;
     }
 
     for (let lat = 0; lat < latSegs; lat++) {
@@ -1868,11 +1959,41 @@ function escapeXml(text: string): string {
     .replaceAll("'", '&apos;');
 }
 
+const LINEAR_TO_HEX_STEPS = 4095;
+let linearToHexLut: readonly string[] | undefined;
+
+function getLinearToHexLut(): readonly string[] {
+  if (linearToHexLut) return linearToHexLut;
+  const table = new Array<string>(LINEAR_TO_HEX_STEPS + 1);
+  for (let i = 0; i <= LINEAR_TO_HEX_STEPS; i++) {
+    const s = Math.round(clamp01(linearToSrgb(i / LINEAR_TO_HEX_STEPS)) * 255);
+    table[i] = s < 16 ? '0' + s.toString(16) : s.toString(16);
+  }
+  linearToHexLut = table;
+  return table;
+}
+
 function linearRgbToCssHex(r: number, g: number, b: number): string {
-  const sr = Math.round(clamp01(linearToSrgb(clamp01(r))) * 255);
-  const sg = Math.round(clamp01(linearToSrgb(clamp01(g))) * 255);
-  const sb = Math.round(clamp01(linearToSrgb(clamp01(b))) * 255);
-  return `#${sr.toString(16).padStart(2, '0')}${sg.toString(16).padStart(2, '0')}${sb.toString(16).padStart(2, '0')}`;
+  const lut = getLinearToHexLut();
+  const ri =
+    r <= 0 || !Number.isFinite(r)
+      ? 0
+      : r >= 1
+        ? LINEAR_TO_HEX_STEPS
+        : (r * LINEAR_TO_HEX_STEPS + 0.5) | 0;
+  const gi =
+    g <= 0 || !Number.isFinite(g)
+      ? 0
+      : g >= 1
+        ? LINEAR_TO_HEX_STEPS
+        : (g * LINEAR_TO_HEX_STEPS + 0.5) | 0;
+  const bi =
+    b <= 0 || !Number.isFinite(b)
+      ? 0
+      : b >= 1
+        ? LINEAR_TO_HEX_STEPS
+        : (b * LINEAR_TO_HEX_STEPS + 0.5) | 0;
+  return '#' + lut[ri] + lut[gi] + lut[bi];
 }
 
 export function isBuiltScientificScene(
@@ -1924,34 +2045,43 @@ export function renderSceneToSvg(
     const ly = 0.75;
     const lz = 0.48;
 
-    const parts: string[] = [
-      `<svg xmlns="${SVG_NAMESPACE}" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="${escapeXml(title)}">`,
-      `<title>${escapeXml(title)}</title>`,
-      `<rect width="${width}" height="${height}" fill="${bgHex}"/>`,
-      '<g stroke-linecap="round" stroke-linejoin="round">',
-    ];
+    const elements = projection.elements;
+    const parts = new Array<string>(elements.length + 5);
+    let outIdx = 0;
+    parts[outIdx++] =
+      `<svg xmlns="${SVG_NAMESPACE}" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="${escapeXml(title)}">`;
+    parts[outIdx++] = `<title>${escapeXml(title)}</title>`;
+    parts[outIdx++] = `<rect width="${width}" height="${height}" fill="${bgHex}"/>`;
+    parts[outIdx++] = '<g stroke-linecap="round" stroke-linejoin="round">';
 
-    const toPx = (ndcX: number) => ((ndcX + 1) * 0.5 * width).toFixed(2);
-    const toPy = (ndcY: number) => ((1 - ndcY) * 0.5 * height).toFixed(2);
+    const hexLut = getLinearToHexLut();
+    const halfW = 0.5 * width;
+    const halfH = 0.5 * height;
+    const toPx = (ndcX: number) => ((ndcX + 1) * halfW).toFixed(2);
+    const toPy = (ndcY: number) => ((1 - ndcY) * halfH).toFixed(2);
 
-    for (const prim of projection.elements) {
+    for (let eIdx = 0; eIdx < elements.length; eIdx++) {
+      const prim = elements[eIdx];
       // Average vertex linear color or fall back to material color
       let r = 0.25,
         g = 0.5,
         b = 0.8,
         a = 1;
-      if (prim.colors && prim.colors.length > 0) {
+      const pColors = prim.colors;
+      if (pColors && pColors.length > 0) {
+        const cLen = pColors.length;
         r = 0;
         g = 0;
         b = 0;
         a = 0;
-        for (const c of prim.colors) {
+        for (let ci = 0; ci < cLen; ci++) {
+          const c = pColors[ci];
           r += c.x;
           g += c.y;
           b += c.z;
           a += c.w;
         }
-        const inv = 1 / prim.colors.length;
+        const inv = 1 / cLen;
         r *= inv;
         g *= inv;
         b *= inv;
@@ -1971,43 +2101,65 @@ export function renderSceneToSvg(
         }
       }
 
-      if (prim.mode === 'triangles' && prim.vertices.length >= 3) {
+      const verts = prim.vertices;
+      if (prim.mode === 'triangles' && verts.length >= 3) {
         // Apply subtle Lambert shading for depth cues
         let shade = 0.85;
-        if (prim.normals && prim.normals.length > 0) {
+        const pNormals = prim.normals;
+        if (pNormals && pNormals.length > 0) {
           let nx = 0,
             ny = 0,
             nz = 0;
-          for (const n of prim.normals) {
+          for (let ni = 0; ni < pNormals.length; ni++) {
+            const n = pNormals[ni];
             nx += n.x;
             ny += n.y;
             nz += n.z;
           }
-          const nLen = Math.hypot(nx, ny, nz) || 1;
+          const nLen = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1;
           const ndotl = Math.abs((nx * lx + ny * ly + nz * lz) / nLen);
           shade = 0.35 + 0.65 * ndotl;
         }
-        const fill = linearRgbToCssHex(r * shade, g * shade, b * shade);
-        const pts = prim.vertices.map((v) => `${toPx(v.x)},${toPy(v.y)}`).join(' ');
-        const opacityAttr = a < 0.99 ? ` fill-opacity="${clamp01(a).toFixed(2)}"` : '';
-        parts.push(
-          `<polygon points="${pts}" fill="${fill}"${opacityAttr} stroke="${fill}" stroke-width="0.35"/>`
-        );
-      } else if (prim.mode === 'lines' && prim.vertices.length >= 2) {
+        const sr = r * shade;
+        const sg = g * shade;
+        const sb = b * shade;
+        const ri =
+          sr <= 0 ? 0 : sr >= 1 ? LINEAR_TO_HEX_STEPS : (sr * LINEAR_TO_HEX_STEPS + 0.5) | 0;
+        const gi =
+          sg <= 0 ? 0 : sg >= 1 ? LINEAR_TO_HEX_STEPS : (sg * LINEAR_TO_HEX_STEPS + 0.5) | 0;
+        const bi =
+          sb <= 0 ? 0 : sb >= 1 ? LINEAR_TO_HEX_STEPS : (sb * LINEAR_TO_HEX_STEPS + 0.5) | 0;
+        const fill = '#' + hexLut[ri] + hexLut[gi] + hexLut[bi];
+        let pts: string;
+        if (verts.length === 3) {
+          const v0 = verts[0];
+          const v1 = verts[1];
+          const v2 = verts[2];
+          pts = `${toPx(v0.x)},${toPy(v0.y)} ${toPx(v1.x)},${toPy(v1.y)} ${toPx(v2.x)},${toPy(v2.y)}`;
+        } else {
+          pts = verts.map((v) => `${toPx(v.x)},${toPy(v.y)}`).join(' ');
+        }
+        if (a < 0.99) {
+          parts[outIdx++] =
+            `<polygon points="${pts}" fill="${fill}" fill-opacity="${clamp01(a).toFixed(2)}" stroke="${fill}" stroke-width="0.35"/>`;
+        } else {
+          parts[outIdx++] =
+            `<polygon points="${pts}" fill="${fill}" stroke="${fill}" stroke-width="0.35"/>`;
+        }
+      } else if (prim.mode === 'lines' && verts.length >= 2) {
         const stroke = linearRgbToCssHex(r, g, b);
         const opacityAttr = a < 0.99 ? ` stroke-opacity="${clamp01(a).toFixed(2)}"` : '';
-        parts.push(
-          `<line x1="${toPx(prim.vertices[0].x)}" y1="${toPy(prim.vertices[0].y)}" x2="${toPx(prim.vertices[1].x)}" y2="${toPy(prim.vertices[1].y)}" stroke="${stroke}" stroke-width="1.2"${opacityAttr}/>`
-        );
-      } else if (prim.mode === 'points' && prim.vertices.length >= 1) {
+        parts[outIdx++] =
+          `<line x1="${toPx(verts[0].x)}" y1="${toPy(verts[0].y)}" x2="${toPx(verts[1].x)}" y2="${toPy(verts[1].y)}" stroke="${stroke}" stroke-width="1.2"${opacityAttr}/>`;
+      } else if (prim.mode === 'points' && verts.length >= 1) {
         const fill = linearRgbToCssHex(r, g, b);
-        parts.push(
-          `<circle cx="${toPx(prim.vertices[0].x)}" cy="${toPy(prim.vertices[0].y)}" r="2" fill="${fill}"/>`
-        );
+        parts[outIdx++] =
+          `<circle cx="${toPx(verts[0].x)}" cy="${toPy(verts[0].y)}" r="2" fill="${fill}"/>`;
       }
     }
 
-    parts.push('</g></svg>');
+    parts[outIdx++] = '</g></svg>';
+    parts.length = outIdx;
     return parts.join('\n');
   } finally {
     if (owned) built.dispose();
