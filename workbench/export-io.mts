@@ -11,12 +11,32 @@ import {
   unlinkSync,
   writeFileSync,
 } from 'node:fs';
-import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
-import { parse as parseExpression } from '@danielsimonjr/mathts-expression';
+import { Unit } from '@danielsimonjr/mathts-core';
+import {
+  AccessorNode,
+  ArrayNode,
+  AssignmentNode,
+  BlockNode,
+  ConditionalNode,
+  ConstantNode,
+  FunctionAssignmentNode,
+  IndexNode,
+  Node,
+  ObjectNode,
+  OperatorNode,
+  ParenthesisNode,
+  RangeNode,
+  RelationalNode,
+  createFunctionNode,
+  createParse,
+  createSymbolNode,
+  defaultMathScope,
+  parse as parseExpression,
+} from '@danielsimonjr/mathts-expression';
 import {
   buildDependencyGraph,
   buildRenderDoc,
@@ -42,11 +62,81 @@ const execFileAsync = promisify(execFile);
 
 let cachedTexParse: ((expr: string) => unknown) | undefined;
 
+interface TexAstNode {
+  isConstantNode?: boolean;
+  isSymbolNode?: boolean;
+  value?: unknown;
+  name?: string;
+  toTex(): string;
+  toString(): string;
+}
+
+/**
+ * Build a lightweight expression parser with `Unit` + `derivative.toTex` wired so
+ * in-process TeX export matches `@danielsimonjr/mathts-functions`'s `parse().toTex()`
+ * byte-for-byte without loading the full 7,000-export functions package (~1.16 s).
+ */
 function getTexParse(): (expr: string) => unknown {
   if (!cachedTexParse) {
-    const req = createRequire(import.meta.url);
-    const mod = req('@danielsimonjr/mathts-functions') as { parse: (expr: string) => unknown };
-    cachedTexParse = mod.parse;
+    const formatDeriv = (expr: string, x: string, order: number): string => {
+      const d = order === 1 ? `{d\\over d${x}}` : `{d^{${order}}\\over d${x}^{${order}}}`;
+      return `${d}\\left[${expr}\\right]`;
+    };
+    let parseTex: (expr: string) => unknown;
+    const derivativeStub = Object.assign(() => undefined, {
+      toTex(deriv: { args: unknown[] }): string {
+        const [a0, a1, a2] = deriv.args as Array<TexAstNode | undefined>;
+        if (a0 && a1) {
+          let sym = a1;
+          if (sym.isConstantNode && typeof sym.value === 'string') {
+            sym = parseTex(sym.value) as TexAstNode;
+          }
+          if (sym.isSymbolNode) {
+            if (a2 && a2.isConstantNode && typeof a2.value === 'number') {
+              return formatDeriv(a0.toString(), sym.name ?? sym.toString(), a2.value);
+            }
+            if (!a2) {
+              const exprTex =
+                a0.isConstantNode && typeof a0.value === 'string'
+                  ? (parseTex(a0.value) as TexAstNode).toString()
+                  : a0.toTex();
+              return formatDeriv(exprTex, sym.toString(), 1);
+            }
+          }
+        }
+        throw new Error("The second parameter to 'derivative' is a non-string constant");
+      },
+    });
+    // `chain`, `min`, and `sec` are functions in mathts-functions whose names collide
+    // with units in Unit.UNITS; defining them here keeps SymbolNode._toTex() identical.
+    const mathScope: Record<string, unknown> = {
+      ...defaultMathScope,
+      Unit,
+      chain: () => undefined,
+      min: () => undefined,
+      sec: () => undefined,
+      derivative: derivativeStub,
+    };
+    const SymbolNode = createSymbolNode({ math: mathScope, Unit, Node });
+    const FunctionNode = createFunctionNode({ math: mathScope, Node, SymbolNode });
+    parseTex = createParse({
+      AccessorNode,
+      ArrayNode,
+      AssignmentNode,
+      BlockNode,
+      ConditionalNode,
+      ConstantNode,
+      FunctionAssignmentNode,
+      FunctionNode,
+      IndexNode,
+      ObjectNode,
+      OperatorNode,
+      ParenthesisNode,
+      RangeNode,
+      RelationalNode,
+      SymbolNode,
+    });
+    cachedTexParse = parseTex;
   }
   return cachedTexParse;
 }

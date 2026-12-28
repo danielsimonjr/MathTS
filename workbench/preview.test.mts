@@ -6,9 +6,13 @@ import { preview } from './preview.mjs';
 
 test('built bundles keep local MathTS workspace builds external on every platform', () => {
   const main = readFileSync(new URL('./main.mjs', import.meta.url), 'utf8');
+  const computeWorker = readFileSync(new URL('./worker.mjs', import.meta.url), 'utf8');
   const worker = readFileSync(new URL('./preview-worker.mjs', import.meta.url), 'utf8');
   assert.match(main, /["']@danielsimonjr\/mathts-core["']/);
-  assert.match(main, /["']@danielsimonjr\/mathts-functions["']/);
+  assert.match(main, /["']@danielsimonjr\/mathts-expression["']/);
+  assert.match(main, /["']@danielsimonjr\/mathts-workbook["']/);
+  assert.doesNotMatch(main, /["']@danielsimonjr\/mathts-functions["']/);
+  assert.match(computeWorker, /["']@danielsimonjr\/mathts-workbook["']/);
   assert.match(worker, /["']@danielsimonjr\/mathts-expression["']/);
   assert.doesNotMatch(worker, /["']@danielsimonjr\/mathts-functions["']/);
   assert.ok(worker.length < 20_000, `preview-worker.mjs unexpectedly bundled (${worker.length} B)`);
