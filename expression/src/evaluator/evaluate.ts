@@ -9,7 +9,7 @@
 
 import { compile } from '../compiler/compile.js';
 import { MAX_COMPILE_DEPTH } from '../sandbox/limits.js';
-import { sanitizeEvaluateResult, trustedMathFunctions } from '../sandbox/safe-result.js';
+import { getTrustedMathFunctions, sanitizeEvaluateResult } from '../sandbox/safe-result.js';
 import { createParse, type ParseOptions } from '../parsing/parse.js';
 import { getDefaultMathScope } from './default-math-scope.js';
 import { MUTATING_LIST_METHODS } from '../sandbox/customs.js';
@@ -397,7 +397,10 @@ export function createEvaluate(
   }
 
   const cache = cacheFor(mathNamespace, parse);
-  const trusted = trustedMathFunctions(mathNamespace);
+  let trusted: Set<unknown> | undefined;
+  const getTrusted = (): Set<unknown> => (trusted ??= getTrustedMathFunctions(mathNamespace));
+  let lastKey: string | undefined;
+  let lastCompiled: CompiledExpression | undefined;
 
   function evaluateOne(
     expr: string,
@@ -406,33 +409,36 @@ export function createEvaluate(
   ): unknown {
     const mode = resolveMode(options);
     // Compiles of the same text under two policies are distinct entries.
-    const key =
-      (mode === 'skip'
-        ? options?.unsafe === true
-          ? 'u:'
-          : 'm:'
-        : mode === 'define'
-          ? 'd:'
-          : 's:') +
-      (cacheKey ? cacheKey() + '\u0000' : '') +
-      expr;
-    let compiled = cache.get(key);
-    if (compiled !== undefined) {
-      // refresh recency (Map iterates in insertion order)
-      cache.delete(key);
-      cache.set(key, compiled);
+    const prefix =
+      mode === 'skip' ? (options?.unsafe === true ? 'u:' : 'm:') : mode === 'define' ? 'd:' : 's:';
+    const key = cacheKey ? prefix + cacheKey() + '\u0000' + expr : prefix + expr;
+    let compiled: CompiledExpression | undefined;
+    if (key === lastKey && lastCompiled !== undefined) {
+      compiled = lastCompiled;
     } else {
-      const node = parse(expr);
-      if (mode !== 'skip') validateAst(node, mode === 'define');
-      compiled = compile(node, mathNamespace);
-      cache.set(key, compiled);
-      if (cache.size > COMPILE_CACHE_SIZE) {
-        const oldest = cache.keys().next().value;
-        if (oldest !== undefined) cache.delete(oldest);
+      compiled = cache.get(key);
+      if (compiled !== undefined) {
+        // refresh recency (Map iterates in insertion order)
+        cache.delete(key);
+        cache.set(key, compiled);
+      } else {
+        const node = parse(expr);
+        if (mode !== 'skip') validateAst(node, mode === 'define');
+        compiled = compile(node, mathNamespace);
+        cache.set(key, compiled);
+        if (cache.size > COMPILE_CACHE_SIZE) {
+          const oldest = cache.keys().next().value;
+          if (oldest !== undefined) cache.delete(oldest);
+        }
       }
+      lastKey = key;
+      lastCompiled = compiled;
     }
     const result = compiled.evaluate(scope);
-    return mode === 'skip' ? result : sanitizeEvaluateResult(result, new WeakSet(), trusted);
+    if (mode === 'skip' || result === null || result === undefined) return result;
+    const t = typeof result;
+    if (t === 'number' || t === 'boolean' || t === 'string' || t === 'bigint') return result;
+    return sanitizeEvaluateResult(result, undefined, getTrusted);
   }
 
   return evaluate;
@@ -466,10 +472,15 @@ export function compileExpressionWithDeps(
   if (mode !== 'skip') validateAst(node, mode === 'define');
   const compiled = compile(node, mathScope);
   if (mode === 'skip') return compiled;
-  const trusted = trustedMathFunctions(mathScope);
+  let trusted: Set<unknown> | undefined;
+  const getTrusted = (): Set<unknown> => (trusted ??= getTrustedMathFunctions(mathScope));
   return {
     evaluate(scope?: Record<string, unknown> | Scope): unknown {
-      return sanitizeEvaluateResult(compiled.evaluate(scope), new WeakSet(), trusted);
+      const result = compiled.evaluate(scope);
+      if (result === null || result === undefined) return result;
+      const t = typeof result;
+      if (t === 'number' || t === 'boolean' || t === 'string' || t === 'bigint') return result;
+      return sanitizeEvaluateResult(result, undefined, getTrusted);
     },
   };
 }

@@ -72,7 +72,7 @@ export const createNodeBase = (
    * @param scope
    */
   function _validateScope(scope: Scope): void {
-    for (const symbol of [...keywords]) {
+    for (const symbol of keywords) {
       if (scope.has(symbol)) {
         throw new Error('Scope contains an illegal symbol, "' + symbol + '" is a reserved keyword');
       }
@@ -133,7 +133,7 @@ export const createNodeBase = (
 
       function evaluate(scope?: Record<string, unknown>): unknown {
         const s = createMap(scope);
-        _validateScope(s);
+        if (scope !== undefined) _validateScope(s);
         return expr(s, args, context);
       }
 

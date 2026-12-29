@@ -22,6 +22,7 @@ import {
   setSafeProperty,
   getSafeMethod,
   isSafeProperty,
+  isPlainObject,
   assertSandboxReceiver,
   assertParameterCallable,
 } from '../sandbox/customs.js';
@@ -36,7 +37,7 @@ import { worksheetIndexOrigin, shiftIndex } from './index-origin.js';
 import { scopeMap, type CompiledNode, type Scope } from './scope-types.js';
 import { compileUnitOperand } from './unit-operands.js';
 import { isWorksheetNode } from '../node/worksheet-node-shape.js';
-import { observeCompiled } from '../sandbox/observe-promise.js';
+import { observeCompiled, observePromise } from '../sandbox/observe-promise.js';
 import type { MathNode } from '../node/Node.js';
 
 export { scopeMap };
@@ -107,6 +108,49 @@ interface ObjectPropertyIndex {
  * compiled.evaluate(); // 5
  * ```
  */
+/** Probe object used at compile time to test whether a static symbol name is safe on plain objects. */
+const SAFE_KEY_PROBE: Record<string, unknown> = {};
+
+/** Shared empty object used as placeholder when recycling a pooled FastPlainScope. */
+const EMPTY_OBJ: Record<string, unknown> = {};
+
+/** Shared immutable empty args map passed to top-level evaluation (never mutated). */
+const EMPTY_ARGS: Record<string, unknown> = Object.freeze({});
+
+/** Shared read-only empty scope for expressions without user scope or scope writes. */
+const EMPTY_READONLY_SCOPE: Scope = Object.freeze({
+  has(): boolean {
+    return false;
+  },
+  get(): unknown {
+    return undefined;
+  },
+  set(): void {
+    throw new Error('Cannot write to read-only empty scope');
+  },
+});
+
+/**
+ * `ObjectWrappingMap` specialization for plain-object scopes (`isPlainObject(obj) && obj !== Object.prototype`).
+ * Implements the full `Map`/`Scope` contract while allowing compile-time-verified safe symbol names
+ * to read directly after a single prototype check instead of repeating `isSafeProperty` 3x per symbol.
+ */
+class FastPlainScope extends ObjectWrappingMap<string, unknown> {
+  escaped = false;
+
+  constructor(object: Record<string, unknown>) {
+    super(object);
+  }
+}
+
+let poolScope: FastPlainScope | null = new FastPlainScope(EMPTY_OBJ);
+
+interface CompileMeta {
+  mayCaptureScope: boolean;
+}
+
+let activeCompileMeta: CompileMeta | null = null;
+
 export function compile(node: MathNode, mathScope: Record<string, unknown>): CompiledExpression {
   if (!node || typeof node !== 'object') {
     throw new TypeError(
@@ -118,7 +162,48 @@ export function compile(node: MathNode, mathScope: Record<string, unknown>): Com
       'compile: expected a math scope; use compileExpression for the default scope'
     );
   }
-  const evalFn = compileNode(node, mathScope, {}, 0);
+  const meta: CompileMeta = { mayCaptureScope: false };
+  const prevMeta = activeCompileMeta;
+  activeCompileMeta = meta;
+  let evalFn: CompiledNode;
+  try {
+    evalFn = compileNode(node, mathScope, {}, 0);
+  } finally {
+    activeCompileMeta = prevMeta;
+  }
+
+  if (!meta.mayCaptureScope) {
+    return {
+      evaluate(userScope?: Record<string, unknown> | Scope): unknown {
+        if (!userScope) {
+          return evalFn(EMPTY_READONLY_SCOPE, EMPTY_ARGS, undefined);
+        }
+        if (isScope(userScope)) {
+          return evalFn(userScope, EMPTY_ARGS, undefined);
+        }
+        if (isPlainObject(userScope) && userScope !== Object.prototype) {
+          let scope: FastPlainScope;
+          if (poolScope !== null) {
+            scope = poolScope;
+            poolScope = null;
+            scope.wrappedObject = userScope;
+            scope.escaped = false;
+          } else {
+            scope = new FastPlainScope(userScope);
+          }
+          try {
+            return evalFn(scope, EMPTY_ARGS, undefined);
+          } finally {
+            if (!scope.escaped) {
+              scope.wrappedObject = EMPTY_OBJ;
+              poolScope = scope;
+            }
+          }
+        }
+        return evalFn(new ObjectWrappingMap(userScope), EMPTY_ARGS, undefined);
+      },
+    };
+  }
 
   return {
     evaluate(userScope?: Record<string, unknown> | Scope): unknown {
@@ -127,10 +212,12 @@ export function compile(node: MathNode, mathScope: Record<string, unknown>): Com
         scope = new ObjectWrappingMap({});
       } else if (isScope(userScope)) {
         scope = userScope;
+      } else if (isPlainObject(userScope) && userScope !== Object.prototype) {
+        scope = new FastPlainScope(userScope);
       } else {
         scope = new ObjectWrappingMap(userScope);
       }
-      return evalFn(scope, {}, undefined);
+      return evalFn(scope, EMPTY_ARGS, undefined);
     },
   };
 }
@@ -149,22 +236,18 @@ function compileNode(
   argNames: Record<string, boolean>,
   depth: number
 ): CompiledNode {
-  return observeCompiled(compileNodeValue(node, math, argNames, depth));
-}
-
-function compileNodeValue(
-  node: MathNode,
-  math: Record<string, unknown>,
-  argNames: Record<string, boolean>,
-  depth: number
-): CompiledNode {
   if (depth >= MAX_COMPILE_DEPTH) {
     throw new Error(`expression exceeds compile depth ${MAX_COMPILE_DEPTH}`);
   }
   const nextDepth = depth + 1;
   const n = node as MathNode & NodeFlags & { content?: MathNode };
+  // Hot node kinds handle promise observation directly (or never produce promises)
+  // to avoid an extra wrapper closure frame per AST node.
   if (n.isConstantNode) {
     return compileConstantNode(node);
+  }
+  if (n.isParenthesisNode) {
+    return compileNode(n.content as MathNode, math, argNames, nextDepth);
   }
   if (n.isSymbolNode) {
     return compileSymbolNode(node, math, argNames);
@@ -175,13 +258,21 @@ function compileNodeValue(
   if (n.isFunctionNode) {
     return compileFunctionNode(node, math, argNames, nextDepth);
   }
-  if (n.isParenthesisNode) {
-    return compileNode(n.content as MathNode, math, argNames, nextDepth);
-  }
+  return observeCompiled(compileOtherNode(node, n, math, argNames, nextDepth));
+}
+
+function compileOtherNode(
+  node: MathNode,
+  n: MathNode & NodeFlags & { content?: MathNode },
+  math: Record<string, unknown>,
+  argNames: Record<string, boolean>,
+  nextDepth: number
+): CompiledNode {
   if (n.isArrayNode) {
     return compileArrayNode(node, math, argNames, nextDepth);
   }
   if (n.isAssignmentNode) {
+    if (activeCompileMeta !== null) activeCompileMeta.mayCaptureScope = true;
     return compileAssignmentNode(node, math, argNames, nextDepth);
   }
   if (n.isBlockNode) {
@@ -200,6 +291,7 @@ function compileNodeValue(
     return compileRelationalNode(node, math, argNames, nextDepth);
   }
   if (n.isFunctionAssignmentNode) {
+    if (activeCompileMeta !== null) activeCompileMeta.mayCaptureScope = true;
     return compileFunctionAssignmentNode(node, math, argNames, nextDepth);
   }
   if (n.isAccessorNode) {
@@ -209,6 +301,7 @@ function compileNodeValue(
     return compileIndexNode(node, math, argNames, nextDepth);
   }
   if (isWorksheetNode(node)) {
+    if (activeCompileMeta !== null) activeCompileMeta.mayCaptureScope = true;
     return compileWorksheetNode(node, math, argNames, (child, names) =>
       compileNode(child, math, names, nextDepth)
     );
@@ -221,6 +314,11 @@ function compileNodeValue(
 
 function compileConstantNode(node: MathNode): CompiledNode {
   const value = (node as MathNode & { value: unknown }).value;
+  if (typeof value === 'object' && value !== null && value instanceof Promise) {
+    return function evalConstantPromiseNode() {
+      return observePromise(value);
+    };
+  }
   return function evalConstantNode() {
     return value;
   };
@@ -229,11 +327,6 @@ function compileConstantNode(node: MathNode): CompiledNode {
 function undefinedSymbol(name: string): Error {
   const display = name.length > 100 ? name.slice(0, 100) + '…' : name;
   return new Error(`Undefined symbol "${display}"`);
-}
-
-function readScopedSymbol(scope: Scope, name: string): unknown {
-  if (!scope.has(name)) throw undefinedSymbol(name);
-  return scope.get(name);
 }
 
 function compileSymbolNode(
@@ -246,21 +339,40 @@ function compileSymbolNode(
   if (argNames[name] === true) {
     // This is a function argument (from FunctionAssignmentNode)
     return function evalSymbolArg(_scope: Scope, args: Record<string, unknown>) {
-      return args[name];
+      return observePromise(args[name]);
     };
   }
+
+  const nameIsSafe = isSafeProperty(SAFE_KEY_PROBE, name);
 
   // Use Object.prototype.hasOwnProperty to avoid resolving prototype-chain
   // names (e.g. "constructor", "toString") against the math namespace.
   // getSafeProperty enforces the safe-property whitelist on access.
   if (Object.prototype.hasOwnProperty.call(math, name)) {
+    if (nameIsSafe) {
+      return function evalSymbolNode(scope: Scope) {
+        if (scope === EMPTY_READONLY_SCOPE) {
+          return observePromise(math[name]);
+        }
+        if (scope instanceof FastPlainScope) {
+          const obj = scope.wrappedObject;
+          if (obj.constructor === Object) {
+            return observePromise(name in obj ? obj[name] : math[name]);
+          }
+        }
+        if (scope.has(name)) {
+          return observePromise(scope.get(name));
+        }
+        return observePromise(math[name]);
+      };
+    }
     return function evalSymbolNode(scope: Scope) {
       if (scope.has(name)) {
-        return readScopedSymbol(scope, name);
+        return observePromise(scope.get(name));
       }
       // math namespace lookup — direct read is safe because we already
       // verified `name` is an own property of the trusted math object.
-      return math[name];
+      return observePromise(math[name]);
     };
   }
 
@@ -280,18 +392,51 @@ function compileSymbolNode(
     typeof unitCtor.isValuelessUnit === 'function' &&
     unitCtor.isValuelessUnit(name)
   ) {
+    if (nameIsSafe) {
+      return function evalUnitSymbol(scope: Scope) {
+        if (scope === EMPTY_READONLY_SCOPE) {
+          return new unitCtor(null, name);
+        }
+        if (scope instanceof FastPlainScope) {
+          const obj = scope.wrappedObject;
+          if (obj.constructor === Object) {
+            if (name in obj) return observePromise(obj[name]);
+            return new unitCtor(null, name);
+          }
+        }
+        if (scope.has(name)) {
+          return observePromise(scope.get(name));
+        }
+        return new unitCtor(null, name);
+      };
+    }
     return function evalUnitSymbol(scope: Scope) {
       if (scope.has(name)) {
-        return readScopedSymbol(scope, name);
+        return observePromise(scope.get(name));
       }
       return new unitCtor(null, name);
     };
   }
 
   // Unknown symbol - check scope at runtime
+  if (nameIsSafe) {
+    return function evalSymbolNode(scope: Scope) {
+      if (scope instanceof FastPlainScope) {
+        const obj = scope.wrappedObject;
+        if (obj.constructor === Object) {
+          if (name in obj) return observePromise(obj[name]);
+          throw undefinedSymbol(name);
+        }
+      }
+      if (scope.has(name)) {
+        return observePromise(scope.get(name));
+      }
+      throw undefinedSymbol(name);
+    };
+  }
   return function evalSymbolNode(scope: Scope) {
     if (scope.has(name)) {
-      return readScopedSymbol(scope, name);
+      return observePromise(scope.get(name));
     }
     throw undefinedSymbol(name);
   };
@@ -316,10 +461,11 @@ function compileOperatorNode(
   // function receives the UNevaluated argument nodes plus the namespace and
   // scope, so it can short-circuit without evaluating the other side.
   if (fn.rawArgs === true) {
+    if (activeCompileMeta !== null) activeCompileMeta.mayCaptureScope = true;
     const rawNodes = opNode.args;
     // The operands may name parameters of an enclosing expression function (`f(a) = a and b`).
     return function evalOperatorNodeRaw(scope: Scope, args: Record<string, unknown>) {
-      return fn(rawNodes, math, rawArgsScope(scope, args));
+      return observePromise(fn(rawNodes, math, rawArgsScope(scope, args)));
     };
   }
 
@@ -336,7 +482,7 @@ function compileOperatorNode(
       args: Record<string, unknown>,
       context: unknown
     ) {
-      return fn(evalArg0(scope, args, context));
+      return observePromise(fn(evalArg0(scope, args, context)));
     };
   }
 
@@ -348,13 +494,13 @@ function compileOperatorNode(
       args: Record<string, unknown>,
       context: unknown
     ) {
-      return fn(evalArg0(scope, args, context), evalArg1(scope, args, context));
+      return observePromise(fn(evalArg0(scope, args, context), evalArg1(scope, args, context)));
     };
   }
 
   return function evalOperatorNode(scope: Scope, args: Record<string, unknown>, context: unknown) {
     const values = evalArgs.map((e) => e(scope, args, context));
-    return fn(...values);
+    return observePromise(fn(...values));
   };
 }
 
@@ -382,17 +528,19 @@ function compileFunctionNode(
     // A parameter of an enclosing expression function (`twice(func, x) = func(func(x))`)
     // shadows the scope and the namespace, as in mathjs: the innermost definition binds it.
     if (argNames[name] === true) {
-      return compileParameterCall(name, fnNodeOuter.args, math, argNames, depth);
+      return observeCompiled(compileParameterCall(name, fnNodeOuter.args, math, argNames, depth));
     }
 
     // rawArgs (expression-language transforms, e.g. map/filter/forEach with
     // 1-based callback indices): statically detectable from the namespace,
     // mirroring mathjs FunctionNode._compile. The function receives the raw
     // argument NODES plus the namespace and scope.
-    const staticFn = Object.prototype.hasOwnProperty.call(math, name)
+    const hasStaticOwn = Object.prototype.hasOwnProperty.call(math, name);
+    const staticFn = hasStaticOwn
       ? (math[name] as MathFunction & { rawArgs?: boolean })
       : undefined;
     if (typeof staticFn === 'function' && staticFn.rawArgs === true) {
+      if (activeCompileMeta !== null) activeCompileMeta.mayCaptureScope = true;
       const rawNodes = fnNodeOuter.args;
       return function evalFunctionNodeRaw(scope: Scope, args: Record<string, unknown>) {
         // the name can be shadowed in scope by a non-rawArgs function
@@ -400,14 +548,16 @@ function compileFunctionNode(
         if (typeof shadow === 'function') {
           // A caller's own rawArgs function in the scope gets the nodes, like any other one.
           if (isRawArgsFunction(shadow as MathFunction)) {
-            return (shadow as MathFunction)(rawNodes, math, rawArgsScope(scope, args));
+            return observePromise(
+              (shadow as MathFunction)(rawNodes, math, rawArgsScope(scope, args))
+            );
           }
           const values = rawNodes.map((rn) =>
             compileNode(rn, math, argNames, depth)(scope, args, undefined)
           );
-          return (shadow as MathFunction)(...values);
+          return observePromise((shadow as MathFunction)(...values));
         }
-        return staticFn(rawNodes, math, rawArgsScope(scope, args));
+        return observePromise(staticFn(rawNodes, math, rawArgsScope(scope, args)));
       };
     }
 
@@ -415,6 +565,7 @@ function compileFunctionNode(
       compileNode(arg, math, argNames, depth)
     );
     const rawNodes = fnNodeOuter.args;
+    const nameIsSafe = isSafeProperty(SAFE_KEY_PROBE, name);
 
     const resolveFn = (scope: Scope): MathFunction => {
       if (scope.has(name)) {
@@ -422,13 +573,147 @@ function compileFunctionNode(
         if (typeof value === 'function') return value as MathFunction;
         throw new TypeError(`'${name}' is not a function; its value is:\n  ${value}`);
       }
-      if (Object.prototype.hasOwnProperty.call(math, name)) {
+      if (hasStaticOwn) {
         const value = math[name];
         if (typeof value === 'function') return value as MathFunction;
         throw new TypeError(`'${name}' is not a function; its value is:\n  ${value}`);
       }
       throw new Error(`Undefined function "${name}"`);
     };
+
+    // Fast path when `name` is a known non-rawArgs function on `math` and a safe plain-object key.
+    if (nameIsSafe && typeof staticFn === 'function') {
+      switch (evalArgs.length) {
+        case 0:
+          return function evalFunctionNode(
+            scope: Scope,
+            args: Record<string, unknown>,
+            _context: unknown
+          ) {
+            if (scope === EMPTY_READONLY_SCOPE) return observePromise(staticFn());
+            if (scope instanceof FastPlainScope) {
+              const obj = scope.wrappedObject;
+              if (obj.constructor === Object) {
+                if (!(name in obj)) return observePromise(staticFn());
+                const shadowed = obj[name];
+                if (typeof shadowed !== 'function') {
+                  throw new TypeError(`'${name}' is not a function; its value is:\n  ${shadowed}`);
+                }
+                if (isRawArgsFunction(shadowed as MathFunction)) {
+                  return observePromise(
+                    (shadowed as MathFunction)(rawNodes, math, rawArgsScope(scope, args))
+                  );
+                }
+                return observePromise((shadowed as MathFunction)());
+              }
+            }
+            const fn = resolveFn(scope);
+            if (isRawArgsFunction(fn)) {
+              return observePromise(fn(rawNodes, math, rawArgsScope(scope, args)));
+            }
+            return observePromise(fn());
+          };
+        case 1: {
+          const evalArg0 = evalArgs[0];
+          return function evalFunctionNode(
+            scope: Scope,
+            args: Record<string, unknown>,
+            context: unknown
+          ) {
+            if (scope === EMPTY_READONLY_SCOPE) {
+              return observePromise(staticFn(evalArg0(scope, args, context)));
+            }
+            if (scope instanceof FastPlainScope) {
+              const obj = scope.wrappedObject;
+              if (obj.constructor === Object) {
+                if (!(name in obj)) {
+                  return observePromise(staticFn(evalArg0(scope, args, context)));
+                }
+                const shadowed = obj[name];
+                if (typeof shadowed !== 'function') {
+                  throw new TypeError(`'${name}' is not a function; its value is:\n  ${shadowed}`);
+                }
+                if (isRawArgsFunction(shadowed as MathFunction)) {
+                  return observePromise(
+                    (shadowed as MathFunction)(rawNodes, math, rawArgsScope(scope, args))
+                  );
+                }
+                return observePromise((shadowed as MathFunction)(evalArg0(scope, args, context)));
+              }
+            }
+            const fn = resolveFn(scope);
+            if (isRawArgsFunction(fn)) {
+              return observePromise(fn(rawNodes, math, rawArgsScope(scope, args)));
+            }
+            return observePromise(fn(evalArg0(scope, args, context)));
+          };
+        }
+        case 2: {
+          const evalArg0 = evalArgs[0];
+          const evalArg1 = evalArgs[1];
+          return function evalFunctionNode(
+            scope: Scope,
+            args: Record<string, unknown>,
+            context: unknown
+          ) {
+            if (scope === EMPTY_READONLY_SCOPE) {
+              return observePromise(
+                staticFn(evalArg0(scope, args, context), evalArg1(scope, args, context))
+              );
+            }
+            if (scope instanceof FastPlainScope) {
+              const obj = scope.wrappedObject;
+              if (obj.constructor === Object) {
+                if (!(name in obj)) {
+                  return observePromise(
+                    staticFn(evalArg0(scope, args, context), evalArg1(scope, args, context))
+                  );
+                }
+                const shadowed = obj[name];
+                if (typeof shadowed !== 'function') {
+                  throw new TypeError(`'${name}' is not a function; its value is:\n  ${shadowed}`);
+                }
+                if (isRawArgsFunction(shadowed as MathFunction)) {
+                  return observePromise(
+                    (shadowed as MathFunction)(rawNodes, math, rawArgsScope(scope, args))
+                  );
+                }
+                return observePromise(
+                  (shadowed as MathFunction)(
+                    evalArg0(scope, args, context),
+                    evalArg1(scope, args, context)
+                  )
+                );
+              }
+            }
+            const fn = resolveFn(scope);
+            if (isRawArgsFunction(fn)) {
+              return observePromise(fn(rawNodes, math, rawArgsScope(scope, args)));
+            }
+            return observePromise(
+              fn(evalArg0(scope, args, context), evalArg1(scope, args, context))
+            );
+          };
+        }
+        default:
+          return function evalFunctionNode(
+            scope: Scope,
+            args: Record<string, unknown>,
+            context: unknown
+          ) {
+            if (scope === EMPTY_READONLY_SCOPE) {
+              const values = evalArgs.map((e) => e(scope, args, context));
+              return observePromise(staticFn(...values));
+            }
+            const fn = resolveFn(scope);
+            if (isRawArgsFunction(fn)) {
+              return observePromise(fn(rawNodes, math, rawArgsScope(scope, args)));
+            }
+            const values = evalArgs.map((e) => e(scope, args, context));
+            return observePromise(fn(...values));
+          };
+      }
+    }
 
     // Optimize for common arities. A function that the caller placed in the scope with
     // `rawArgs = true` receives the unevaluated argument nodes, the namespace this expression
@@ -443,8 +728,10 @@ function compileFunctionNode(
           _context: unknown
         ) {
           const fn = resolveFn(scope);
-          if (isRawArgsFunction(fn)) return fn(rawNodes, math, rawArgsScope(scope, args));
-          return fn();
+          if (isRawArgsFunction(fn)) {
+            return observePromise(fn(rawNodes, math, rawArgsScope(scope, args)));
+          }
+          return observePromise(fn());
         };
       case 1: {
         const evalArg0 = evalArgs[0];
@@ -454,8 +741,10 @@ function compileFunctionNode(
           context: unknown
         ) {
           const fn = resolveFn(scope);
-          if (isRawArgsFunction(fn)) return fn(rawNodes, math, rawArgsScope(scope, args));
-          return fn(evalArg0(scope, args, context));
+          if (isRawArgsFunction(fn)) {
+            return observePromise(fn(rawNodes, math, rawArgsScope(scope, args)));
+          }
+          return observePromise(fn(evalArg0(scope, args, context)));
         };
       }
       case 2: {
@@ -467,8 +756,10 @@ function compileFunctionNode(
           context: unknown
         ) {
           const fn = resolveFn(scope);
-          if (isRawArgsFunction(fn)) return fn(rawNodes, math, rawArgsScope(scope, args));
-          return fn(evalArg0(scope, args, context), evalArg1(scope, args, context));
+          if (isRawArgsFunction(fn)) {
+            return observePromise(fn(rawNodes, math, rawArgsScope(scope, args)));
+          }
+          return observePromise(fn(evalArg0(scope, args, context), evalArg1(scope, args, context)));
         };
       }
       default:
@@ -478,9 +769,11 @@ function compileFunctionNode(
           context: unknown
         ) {
           const fn = resolveFn(scope);
-          if (isRawArgsFunction(fn)) return fn(rawNodes, math, rawArgsScope(scope, args));
+          if (isRawArgsFunction(fn)) {
+            return observePromise(fn(rawNodes, math, rawArgsScope(scope, args)));
+          }
           const values = evalArgs.map((e) => e(scope, args, context));
-          return fn(...values);
+          return observePromise(fn(...values));
         };
     }
   }
@@ -511,7 +804,7 @@ function compileFunctionNode(
         throw new TypeError('Expression does not evaluate to a function');
       }
       const values = evalArgs.map((e) => e(scope, args, context));
-      return fn.apply(obj, values);
+      return observePromise(fn.apply(obj, values));
     };
   }
 
@@ -526,7 +819,7 @@ function compileFunctionNode(
       throw new TypeError('Expression does not evaluate to a function');
     }
     const values = evalArgs.map((e) => e(scope, args, context));
-    return (fn as MathFunction)(...values);
+    return observePromise((fn as MathFunction)(...values));
   };
 }
 
@@ -1065,6 +1358,7 @@ function isRawArgsFunction(fn: MathFunction): boolean {
  * where they stand (mathjs `createSubScope`).
  */
 function rawArgsScope(scope: Scope, args: Record<string, unknown>): Scope {
+  if (scope instanceof FastPlainScope) scope.escaped = true;
   const params = new Map<string, unknown>();
   // Parameters are stored on a prototype chain of plain objects (see the function
   // assignment compiler); `for...in` lists them and no Object.prototype member.

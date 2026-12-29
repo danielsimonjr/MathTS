@@ -3,6 +3,8 @@ import { isPlainObject, isSafeProperty, setSafeProperty } from './customs.js';
 import { isPlainNumericBuffer } from './plain-numeric-buffer.js';
 import { NATIVE_MATRIX_BRAND } from '@danielsimonjr/mathts-core/internal';
 
+const frozenTrustedCache = new WeakMap<object, Set<unknown>>();
+
 /**
  * Functions copied onto the math namespace (`sin`, `min`, …). Safe evaluate may
  * return these by identity. Every other native function is a host capability
@@ -16,6 +18,25 @@ export function trustedMathFunctions(math: Record<string, unknown>): Set<unknown
   }
   return trusted;
 }
+
+/**
+ * Internal cached accessor for `trustedMathFunctions`: reuses the Set via a
+ * WeakMap when `math` is frozen (immutable), and builds on demand otherwise.
+ */
+export function getTrustedMathFunctions(math: Record<string, unknown>): Set<unknown> {
+  if (Object.isFrozen(math)) {
+    let cached = frozenTrustedCache.get(math);
+    if (cached === undefined) {
+      cached = trustedMathFunctions(math);
+      frozenTrustedCache.set(math, cached);
+    }
+    return cached;
+  }
+  return trustedMathFunctions(math);
+}
+
+/** Source of trusted functions: a prebuilt Set or a lazy thunk resolved only for function results. */
+export type TrustedFunctionsSource = Set<unknown> | (() => Set<unknown>);
 
 function isNativeFunction(value: unknown): boolean {
   if (typeof value !== 'function') return false;
@@ -92,8 +113,8 @@ function isDataObject(value: object): boolean {
  */
 export function sanitizeEvaluateResult(
   value: unknown,
-  seen: WeakSet<object> = new WeakSet(),
-  trusted: Set<unknown> = new Set()
+  seen?: WeakSet<object>,
+  trusted?: TrustedFunctionsSource
 ): unknown {
   if (value === null || value === undefined) return value;
   const t = typeof value;
@@ -104,7 +125,8 @@ export function sanitizeEvaluateResult(
     );
   }
   if (t === 'function') {
-    if (trusted.has(value)) return value;
+    const trustedSet = typeof trusted === 'function' ? trusted() : trusted;
+    if (trustedSet !== undefined && trustedSet.has(value)) return value;
     if (isNativeFunction(value) || isGlobalFunction(value as Function)) {
       throw new Error(
         'Security: evaluate cannot return a host object. Scope values are not exfiltrated by identity.'
@@ -121,11 +143,12 @@ export function sanitizeEvaluateResult(
     );
   }
 
-  if (seen.has(obj)) return value;
-  seen.add(obj);
+  const visited = seen ?? new WeakSet<object>();
+  if (visited.has(obj)) return value;
+  visited.add(obj);
 
   if (Array.isArray(obj)) {
-    return obj.map((entry) => sanitizeEvaluateResult(entry, seen, trusted));
+    return obj.map((entry) => sanitizeEvaluateResult(entry, visited, trusted));
   }
 
   if (isDataObject(obj)) {
@@ -135,7 +158,7 @@ export function sanitizeEvaluateResult(
       setSafeProperty(
         out,
         key,
-        sanitizeEvaluateResult((obj as Record<string, unknown>)[key], seen, trusted)
+        sanitizeEvaluateResult((obj as Record<string, unknown>)[key], visited, trusted)
       );
     }
     return out;
@@ -149,7 +172,7 @@ export function sanitizeEvaluateResult(
     const child = (obj as Record<string, unknown>)[key];
     if (nativeMatrix && isPlainNumericBuffer(child)) continue;
     if (child !== null && (typeof child === 'object' || typeof child === 'function')) {
-      sanitizeEvaluateResult(child, seen, trusted);
+      sanitizeEvaluateResult(child, visited, trusted);
     }
   }
   return value;
