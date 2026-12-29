@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **MathTS Workbench** now pairs a notebook with a FourJS source editor. Switch views with Ctrl or Command + E, find cells with Ctrl or Command + P, and follow inputs, dependents and failed checks in Navigator. Inline math previews and formatted notes work offline without running the workbook.
+
 ### Changed
 
 - **Workbook creation (#3168)** now suggests MDZ for new version 1 documents. Use an explicit `.mtsw` filename or set `MATHTS_WORKBOOK_DEFAULT_FORMAT=mtsw` to retain YAML creation. Existing files and version 2 YAML workbooks keep their formats.
