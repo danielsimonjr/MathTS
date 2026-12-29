@@ -1,7 +1,10 @@
 import { Fraction, isFraction } from '@danielsimonjr/mathts-core';
 import { partitionSelectInPlace } from './partition-select.js';
 import { flatten, factory, isNumber, isBigNumber } from '@danielsimonjr/mathts-core/internal';
-import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
+import {
+  quickSelectInPlace,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { exactOrder } from './numeric-data.js';
 import { isFloatTyped, type FloatTyped } from '@danielsimonjr/mathts-matrix/internal';
 import {
@@ -125,6 +128,108 @@ function readNumbers(values: ArrayLike<unknown>, skipNaN: boolean): NumberScan |
     work[count++] = v;
   }
   return { work, count, sawNaN: false };
+}
+
+/**
+ * Divide-and-conquer multi-selection on `work` for a sorted list of distinct target indices.
+ * Each `quickSelectInPlace` call splits the active range `[lo, hi]` so left/right sub-targets
+ * only partition their disjoint sub-ranges instead of rescanning the full buffer.
+ */
+function multiSelectInPlace(
+  work: Float64Array,
+  lo: number,
+  hi: number,
+  targets: number[],
+  tLo: number,
+  tHi: number
+): void {
+  if (tLo > tHi || lo >= hi) return;
+  const mid = (tLo + tHi) >>> 1;
+  const k = targets[mid];
+  quickSelectInPlace(work, lo, hi, k);
+  multiSelectInPlace(work, lo, k - 1, targets, tLo, mid - 1);
+  multiSelectInPlace(work, k + 1, hi, targets, mid + 1, tHi);
+}
+
+/** Minimum element of `work[from .. to]` (inclusive). */
+function minInRange(work: Float64Array, from: number, to: number): number {
+  let m = work[from];
+  for (let i = from + 1; i <= to; i++) {
+    if (work[i] < m) m = work[i];
+  }
+  return m;
+}
+
+/**
+ * Evaluate multiple numeric quantiles on an unsorted `Float64Array` in a single divide-and-conquer
+ * pass: partitions only shrinking sub-ranges for all unique `leftIdx` values, and scans each
+ * needed `rightIdx = leftIdx + 1` only up to the next placed partition boundary.
+ */
+function multiQuantileNumbersUnsorted(
+  work: Float64Array,
+  probs: Prob[],
+  mode: NumpyQuantileMethod,
+  params?: QuantileParams
+): number[] {
+  const n = work.length;
+  const m = probs.length;
+  const plans = new Array<QuantilePlan<number> | null>(m);
+  const lefts: number[] = [];
+  for (let i = 0; i < m; i++) {
+    const p = probs[i] as number;
+    if (p !== p) {
+      plans[i] = null;
+      continue;
+    }
+    const plan = params
+      ? quantilePlanFromParams(params, n, p, NUMBER_ARITH)
+      : quantilePlan(mode, n, p, NUMBER_ARITH);
+    plans[i] = plan;
+    lefts.push(plan.leftIdx);
+  }
+  if (lefts.length === 0) return new Array<number>(m).fill(NaN);
+
+  lefts.sort((a, b) => a - b);
+  const uniqueLefts: number[] = [lefts[0]];
+  for (let i = 1; i < lefts.length; i++) {
+    if (lefts[i] !== lefts[i - 1]) uniqueLefts.push(lefts[i]);
+  }
+
+  multiSelectInPlace(work, 0, n - 1, uniqueLefts, 0, uniqueLefts.length - 1);
+
+  // Map each unique leftIdx -> next placed boundary (or n - 1) so rightIdx = leftIdx + 1
+  // only scans [leftIdx + 1 .. nextBound].
+  const rightMinCache = new Map<number, number>();
+  const lastIdx = n - 1;
+  const out = new Array<number>(m);
+  for (let i = 0; i < m; i++) {
+    const plan = plans[i];
+    if (plan === null) {
+      out[i] = NaN;
+      continue;
+    }
+    const left = work[plan.leftIdx];
+    if (plan.leftIdx === plan.rightIdx) {
+      out[i] = left;
+      continue;
+    }
+    let right = rightMinCache.get(plan.leftIdx);
+    if (right === undefined) {
+      // Binary-search `plan.leftIdx` in `uniqueLefts` to find the next partition bound.
+      let lo = 0;
+      let hi = uniqueLefts.length - 1;
+      while (lo < hi) {
+        const mid = (lo + hi) >>> 1;
+        if (uniqueLefts[mid] < plan.leftIdx) lo = mid + 1;
+        else hi = mid;
+      }
+      const nextBound = lo + 1 < uniqueLefts.length ? uniqueLefts[lo + 1] : lastIdx;
+      right = minInRange(work, plan.leftIdx + 1, nextBound);
+      rightMinCache.set(plan.leftIdx, right);
+    }
+    out[i] = blendNumber(left, right, plan.gamma);
+  }
+  return out;
 }
 
 const name = 'quantileSeq';
@@ -567,6 +672,9 @@ export const createQuantileSeq = /* #__PURE__ */ factory(
         if (!ordered && (probs.length >= SORT_FROM_PROBS || mode === 'harrell-davis')) {
           work.sort();
           ordered = true;
+        }
+        if (!ordered && probs.length > 1 && probs.every((p) => isNumber(p))) {
+          return multiQuantileNumbersUnsorted(work, probs, mode, params);
         }
         return probs.map((p) => {
           if (isNaNProb(p)) return p;

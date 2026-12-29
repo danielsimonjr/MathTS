@@ -709,29 +709,89 @@ export function histogram(
     if (opts.density !== undefined) density = opts.density;
     if (opts.weights !== undefined) weights = numberVector('histogram weights', opts.weights);
   }
-  let a = numberVector('histogram', x);
-  if (weights !== undefined && weights.length !== a.length) {
-    throw new RangeError('histogram: weights must have the same length as input');
-  }
-  if (a.some((v) => v !== v)) {
-    if (!skipNaN) {
-      throw new Error('histogram: input contains NaN; pass { skipNaN: true } to omit it');
+  // Single-pass extraction + NaN check + min/max for plain arrays / Float64Arrays,
+  // avoiding redundant full-array copies and multi-pass scans.
+  let a: readonly number[] | Float64Array;
+  let preLo = Infinity;
+  let preHi = -Infinity;
+  let havePreBounds = false;
+  if (Array.isArray(x) || x instanceof Float64Array) {
+    const nIn = x.length;
+    if (weights !== undefined && weights.length !== nIn) {
+      throw new RangeError('histogram: weights must have the same length as input');
     }
-    const keptA: number[] = [];
-    const keptW: number[] | undefined = weights ? [] : undefined;
-    for (let i = 0; i < a.length; i++) {
-      if (a[i] === a[i]) {
-        keptA.push(a[i]);
-        if (keptW && weights) keptW.push(weights[i]);
+    let hasBadType = false;
+    let hasNaNVal = false;
+    let loScan = Infinity;
+    let hiScan = -Infinity;
+    for (let i = 0; i < nIn; i++) {
+      const v: unknown = x[i];
+      if (typeof v !== 'number') {
+        hasBadType = true;
+        break;
+      }
+      if (v !== v) {
+        hasNaNVal = true;
+      } else {
+        if (v < loScan) loScan = v;
+        if (v > hiScan) hiScan = v;
       }
     }
-    a = keptA;
-    weights = keptW;
+    if (hasBadType) {
+      // Delegate to `numberVector` so invalid elements produce the exact canonical TypeError.
+      a = numberVector('histogram', x);
+    } else if (hasNaNVal) {
+      if (!skipNaN) {
+        throw new Error('histogram: input contains NaN; pass { skipNaN: true } to omit it');
+      }
+      const keptA: number[] = [];
+      const keptW: number[] | undefined = weights ? [] : undefined;
+      for (let i = 0; i < nIn; i++) {
+        const v = x[i];
+        if (v === v) {
+          keptA.push(v);
+          if (keptW && weights) keptW.push(weights[i]);
+        }
+      }
+      a = keptA;
+      weights = keptW;
+      preLo = loScan;
+      preHi = hiScan;
+      havePreBounds = keptA.length > 0;
+    } else {
+      a = x;
+      preLo = loScan;
+      preHi = hiScan;
+      havePreBounds = nIn > 0;
+    }
+  } else {
+    let vec = numberVector('histogram', x);
+    if (weights !== undefined && weights.length !== vec.length) {
+      throw new RangeError('histogram: weights must have the same length as input');
+    }
+    if (vec.some((v) => v !== v)) {
+      if (!skipNaN) {
+        throw new Error('histogram: input contains NaN; pass { skipNaN: true } to omit it');
+      }
+      const keptA: number[] = [];
+      const keptW: number[] | undefined = weights ? [] : undefined;
+      for (let i = 0; i < vec.length; i++) {
+        if (vec[i] === vec[i]) {
+          keptA.push(vec[i]);
+          if (keptW && weights) keptW.push(weights[i]);
+        }
+      }
+      vec = keptA;
+      weights = keptW;
+    }
+    a = vec;
   }
   if (a.length === 0) throw new Error('histogram: input must be non-empty');
 
   let edges: number[];
   let numBins: number;
+  let isUniform = false;
+  let invWidth = 0;
   if (Array.isArray(bins) || bins instanceof Float64Array) {
     edges = numberVector('histogram bins', bins);
     if (edges.length < 2) {
@@ -756,10 +816,17 @@ export function histogram(
     let hi: number;
     if (range !== undefined) {
       [lo, hi] = range;
+    } else if (havePreBounds) {
+      lo = preLo;
+      hi = preHi;
+      if (!Number.isFinite(lo) || !Number.isFinite(hi)) {
+        throw new Error('histogram: the range of the input is not finite');
+      }
     } else {
       lo = a[0];
       hi = a[0];
-      for (const v of a) {
+      for (let i = 1; i < a.length; i++) {
+        const v = a[i];
         if (v < lo) lo = v;
         if (v > hi) hi = v;
       }
@@ -771,26 +838,73 @@ export function histogram(
       lo -= 0.5;
       hi += 0.5;
     }
-    const width = (hi - lo) / binCount;
-    edges = Array.from({ length: binCount + 1 }, (_, i) => (i === binCount ? hi : lo + i * width));
+    const span = hi - lo;
+    const width = span / binCount;
+    edges = new Array<number>(binCount + 1);
+    for (let i = 0; i < binCount; i++) edges[i] = lo + i * width;
+    edges[binCount] = hi;
     numBins = binCount;
+    if (span > 0 && Number.isFinite(span)) {
+      isUniform = true;
+      invWidth = binCount / span;
+    }
   }
 
   const counts = new Array<number>(numBins).fill(0);
   const firstEdge = edges[0];
   const lastEdge = edges[numBins];
-  for (let idxVal = 0; idxVal < a.length; idxVal++) {
-    const v = a[idxVal];
-    if (v < firstEdge || v > lastEdge) continue;
-    let lo = 0;
-    let hi = numBins;
-    while (lo + 1 < hi) {
-      const mid = (lo + hi) >>> 1;
-      if (v >= edges[mid]) lo = mid;
-      else hi = mid;
+  const lastBin = numBins - 1;
+  const nVals = a.length;
+
+  if (isUniform) {
+    if (weights === undefined) {
+      for (let idxVal = 0; idxVal < nVals; idxVal++) {
+        const v = a[idxVal];
+        if (v < firstEdge || v > lastEdge) continue;
+        let binIdx: number;
+        if (v === lastEdge) {
+          binIdx = lastBin;
+        } else {
+          binIdx = Math.floor((v - firstEdge) * invWidth);
+          if (binIdx < 0) binIdx = 0;
+          else if (binIdx > lastBin) binIdx = lastBin;
+          // Exact edge check guarantees bit-identical bin counts to binary search on `edges`.
+          while (binIdx > 0 && v < edges[binIdx]) binIdx--;
+          while (binIdx < lastBin && v >= edges[binIdx + 1]) binIdx++;
+        }
+        counts[binIdx]++;
+      }
+    } else {
+      for (let idxVal = 0; idxVal < nVals; idxVal++) {
+        const v = a[idxVal];
+        if (v < firstEdge || v > lastEdge) continue;
+        let binIdx: number;
+        if (v === lastEdge) {
+          binIdx = lastBin;
+        } else {
+          binIdx = Math.floor((v - firstEdge) * invWidth);
+          if (binIdx < 0) binIdx = 0;
+          else if (binIdx > lastBin) binIdx = lastBin;
+          while (binIdx > 0 && v < edges[binIdx]) binIdx--;
+          while (binIdx < lastBin && v >= edges[binIdx + 1]) binIdx++;
+        }
+        counts[binIdx] += weights[idxVal];
+      }
     }
-    const binIdx = v === lastEdge ? numBins - 1 : lo;
-    counts[binIdx] += weights ? weights[idxVal] : 1;
+  } else {
+    for (let idxVal = 0; idxVal < nVals; idxVal++) {
+      const v = a[idxVal];
+      if (v < firstEdge || v > lastEdge) continue;
+      let lo = 0;
+      let hi = numBins;
+      while (lo + 1 < hi) {
+        const mid = (lo + hi) >>> 1;
+        if (v >= edges[mid]) lo = mid;
+        else hi = mid;
+      }
+      const binIdx = v === lastEdge ? lastBin : lo;
+      counts[binIdx] += weights ? weights[idxVal] : 1;
+    }
   }
 
   if (density) {

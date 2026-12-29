@@ -1976,9 +1976,16 @@ export class ComputePool {
   }
 
   /**
-   * Compute mean in parallel (uses variance internally)
+   * Compute mean in parallel (or via direct pairwiseSum on the sequential path).
    */
   async mean(data: Float64Array, force?: DispatchOptions): Promise<ParallelResult<number>> {
+    this.assertActive();
+    data = toFloat64Data('variance', data);
+    if (!this.shouldParallelize(data.length, 'mean', force)) {
+      const sum = pairwiseSum(data);
+      const n = data.length;
+      return this.seqResult(n > 0 ? sum / n : 0);
+    }
     const result = await this.variance(data, this.df(data, 'mean', force));
     return {
       ...result,
