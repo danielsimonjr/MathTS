@@ -10,7 +10,7 @@
  */
 import { assertAllocSize } from '../shared/limits.js';
 import { conv2, type ConvMode } from './correlation/conv.js';
-import { fftExactFloat64 } from './transforms/fft-core-f64.js';
+import { fftCoreFloat64, fftExactFloat64, fftRealCoreFloat64 } from './transforms/fft-core-f64.js';
 import {
   axisStrides,
   checkNonNegInt,
@@ -153,6 +153,32 @@ function fullFftConvolveND(
     fftLens[i] = nextPow2Int(fullLen);
   }
   assertAllocSize(fn, fullShape);
+
+  // Fast 1-D path: real-input radix-4 FFT + in-place frequency multiply + flat crop.
+  if (ndim === 1 && axes.length === 1) {
+    const fullLen = fullShape[0];
+    const fftLen = fftLens[0];
+    const padA = new Float64Array(fftLen);
+    const padB = new Float64Array(fftLen);
+    padA.set(bufA.data);
+    padB.set(bufB.data);
+    const fa1 = fftRealCoreFloat64(padA);
+    const fb1 = fftRealCoreFloat64(padB);
+    const aRe = fa1.real;
+    const aIm = fa1.imag;
+    const bRe = fb1.real;
+    const bIm = fb1.imag;
+    for (let i = 0; i < fftLen; i++) {
+      const ar = aRe[i];
+      const ai = aIm[i];
+      const br = bRe[i];
+      const bi = bIm[i];
+      aRe[i] = ar * br - ai * bi;
+      aIm[i] = ar * bi + ai * br;
+    }
+    const inv1 = fftCoreFloat64(aRe, aIm, true);
+    return { shape: fullShape, data: inv1.real.subarray(0, fullLen) };
+  }
 
   let fa: NdComplexBuffer = {
     shape: bufA.shape.slice(),

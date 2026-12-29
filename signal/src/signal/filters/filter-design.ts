@@ -497,9 +497,13 @@ export function firwin(
 /** Normalize `(b, a)` by `a[0]` and zero-pad both to length `n = max(len a, len b)`. */
 export function padCoeffs(b: number[], a: number[]): { b: number[]; a: number[]; n: number } {
   const n = Math.max(a.length, b.length);
-  const a0 = a[0];
-  const bn = Array.from({ length: n }, (_, i) => (i < b.length ? b[i] : 0) / a0);
-  const an = Array.from({ length: n }, (_, i) => (i < a.length ? a[i] : 0) / a0);
+  const invA0 = 1 / a[0];
+  const bn = new Array<number>(n);
+  const an = new Array<number>(n);
+  for (let i = 0; i < n; i++) {
+    bn[i] = (i < b.length ? b[i] : 0) * invA0;
+    an[i] = (i < a.length ? a[i] : 0) * invA0;
+  }
   return { b: bn, a: an, n };
 }
 
@@ -514,16 +518,30 @@ export function lfilterState(
   zi?: number[]
 ): { y: number[]; zf: number[] } {
   const { b: bb, a: aa, n } = padCoeffs(b, a);
-  const z = zi ? zi.slice() : new Array<number>(Math.max(n - 1, 0)).fill(0);
-  const y = new Array<number>(x.length);
-  for (let m = 0; m < x.length; m++) {
+  const xLen = x.length;
+  const y = new Array<number>(xLen);
+  if (n <= 1) {
+    const b0 = bb[0];
+    for (let m = 0; m < xLen; m++) y[m] = b0 * x[m];
+    return { y, zf: [] };
+  }
+  const order = n - 1;
+  const z = new Float64Array(order);
+  if (zi) {
+    for (let i = 0; i < order; i++) z[i] = zi[i];
+  }
+  const b0 = bb[0];
+  const last = order - 1;
+  const bLast = bb[order];
+  const aLast = aa[order];
+  for (let m = 0; m < xLen; m++) {
     const xm = x[m];
-    const ym = bb[0] * xm + (z.length ? z[0] : 0);
-    for (let i = 0; i < n - 2; i++) z[i] = bb[i + 1] * xm + z[i + 1] - aa[i + 1] * ym;
-    if (n >= 2) z[n - 2] = bb[n - 1] * xm - aa[n - 1] * ym;
+    const ym = b0 * xm + z[0];
+    for (let i = 0; i < last; i++) z[i] = bb[i + 1] * xm + z[i + 1] - aa[i + 1] * ym;
+    z[last] = bLast * xm - aLast * ym;
     y[m] = ym;
   }
-  return { y, zf: z };
+  return { y, zf: Array.from(z) };
 }
 
 /**

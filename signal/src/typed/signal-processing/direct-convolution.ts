@@ -10,7 +10,7 @@ import {
   type VectorMatrix,
 } from '@danielsimonjr/mathts-matrix/internal';
 import { crossCorrelationValues, nextPowerOf2 } from './helpers.js';
-import { fftCoreFloat64 } from '../../signal/transforms/fft-core-f64.js';
+import { fftCoreFloat64, fftRealCoreFloat64 } from '../../signal/transforms/fft-core-f64.js';
 import type { ConvMode } from '../../signal/correlation/conv.js';
 import { convolveGpuDispatch, type GpuConvolveOptions } from '../../gpu.js';
 
@@ -70,15 +70,21 @@ function fftConvolutionValues(a: number[], b: number[], correlateFlag: boolean):
   } else {
     for (let i = 0; i < nb; i++) padB[i] = b[i];
   }
-  const specA = fftCoreFloat64(padA, undefined, false);
-  const specB = fftCoreFloat64(padB, undefined, false);
-  const prodRe = new Float64Array(fftLen);
-  const prodIm = new Float64Array(fftLen);
+  const specA = fftRealCoreFloat64(padA);
+  const specB = fftRealCoreFloat64(padB);
+  const aRe = specA.real;
+  const aIm = specA.imag;
+  const bRe = specB.real;
+  const bIm = specB.imag;
   for (let i = 0; i < fftLen; i++) {
-    prodRe[i] = specA.real[i] * specB.real[i] - specA.imag[i] * specB.imag[i];
-    prodIm[i] = specA.real[i] * specB.imag[i] + specA.imag[i] * specB.real[i];
+    const ar = aRe[i];
+    const ai = aIm[i];
+    const br = bRe[i];
+    const bi = bIm[i];
+    aRe[i] = ar * br - ai * bi;
+    aIm[i] = ar * bi + ai * br;
   }
-  const inv = fftCoreFloat64(prodRe, prodIm, true);
+  const inv = fftCoreFloat64(aRe, aIm, true);
   const out = new Array<number>(fullLen);
   for (let i = 0; i < fullLen; i++) out[i] = inv.real[i];
   return out;

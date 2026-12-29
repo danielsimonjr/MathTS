@@ -25,16 +25,32 @@
 type i32 = number;
 type f64 = number;
 
+/** 8-bit reversal LUT (256 bytes) for fast bit-reversal without per-call heap tables. */
+const REV8 = /* #__PURE__ */ (() => {
+  const lut = new Uint8Array(256);
+  for (let i = 0; i < 256; i++) {
+    let x = i;
+    x = ((x >>> 1) & 0x55) | ((x & 0x55) << 1);
+    x = ((x >>> 2) & 0x33) | ((x & 0x33) << 2);
+    lut[i] = ((x >>> 4) | (x << 4)) & 0xff;
+  }
+  return lut;
+})();
+
 /**
  * Bit reverse for FFT
  */
 export function bitReverse(x: i32, bits: i32): i32 {
   if (bits === 0) return 0;
-  x = ((x >>> 1) & 0x55555555) | ((x & 0x55555555) << 1);
-  x = ((x >>> 2) & 0x33333333) | ((x & 0x33333333) << 2);
-  x = ((x >>> 4) & 0x0f0f0f0f) | ((x & 0x0f0f0f0f) << 4);
-  x = ((x >>> 8) & 0x00ff00ff) | ((x & 0x00ff00ff) << 8);
-  return ((x >>> 16) | (x << 16)) >>> (32 - bits);
+  if (bits <= 8) return REV8[x & 0xff] >>> (8 - bits);
+  if (bits <= 16) return ((REV8[x & 0xff] << 8) | REV8[(x >>> 8) & 0xff]) >>> (16 - bits);
+  return (
+    ((REV8[x & 0xff] << 24) |
+      (REV8[(x >>> 8) & 0xff] << 16) |
+      (REV8[(x >>> 16) & 0xff] << 8) |
+      REV8[(x >>> 24) & 0xff]) >>>
+    (32 - bits)
+  );
 }
 
 /**
@@ -57,6 +73,8 @@ let cacheTick = 0;
 /** Least recently used first: a hit moves the table to the end, and eviction takes the first. */
 const twiddleCache = new Map<i32, Stamped<{ cos: Float64Array; sin: Float64Array }>>();
 let twiddleCacheBytes = 0;
+let lastTwiddleN: i32 = -1;
+let lastTwiddleEntry: Stamped<{ cos: Float64Array; sin: Float64Array }> | undefined;
 
 /** What `fftExactFloat64` computes from n and the direction only (read-only after it is built). */
 interface BluesteinPlan {
@@ -83,8 +101,13 @@ function evictCachesDownTo(limit: i32): void {
       oldPlan === undefined ||
       (oldTwiddle !== undefined && oldTwiddle[1].tick < oldPlan[1].tick)
     ) {
-      twiddleCache.delete(oldTwiddle![0]);
-      twiddleCacheBytes -= 8 * oldTwiddle![0];
+      const evictedN = oldTwiddle![0];
+      twiddleCache.delete(evictedN);
+      twiddleCacheBytes -= 8 * evictedN;
+      if (evictedN === lastTwiddleN) {
+        lastTwiddleN = -1;
+        lastTwiddleEntry = undefined;
+      }
     } else {
       bluesteinCache.delete(oldPlan[0]);
       bluesteinCacheBytes -= oldPlan[1].value.bytes;
@@ -135,11 +158,17 @@ export function bluesteinCacheState(): {
  * bounded, not bit-identical across runtimes.
  */
 function forwardTwiddles(n: i32): { cos: Float64Array; sin: Float64Array } {
+  if (n === lastTwiddleN && lastTwiddleEntry !== undefined) {
+    lastTwiddleEntry.tick = ++cacheTick;
+    return lastTwiddleEntry.value;
+  }
   const hit = twiddleCache.get(n);
   if (hit) {
     twiddleCache.delete(n);
     hit.tick = ++cacheTick;
     twiddleCache.set(n, hit);
+    lastTwiddleN = n;
+    lastTwiddleEntry = hit;
     return hit.value;
   }
   const half: i32 = n / 2;
@@ -154,13 +183,20 @@ function forwardTwiddles(n: i32): { cos: Float64Array; sin: Float64Array } {
   const bytes = 8 * n;
   if (bytes > twiddleCacheMaxBytes) return table;
   evictCachesDownTo(twiddleCacheMaxBytes - bytes);
-  twiddleCache.set(n, { value: table, tick: ++cacheTick });
+  const entry = { value: table, tick: ++cacheTick };
+  twiddleCache.set(n, entry);
   twiddleCacheBytes += bytes;
+  lastTwiddleN = n;
+  lastTwiddleEntry = entry;
   return table;
 }
 
 /**
- * Radix-2 FFT core using Float64Array for WASM compatibility
+ * Radix-4 / mixed-radix Cooley-Tukey FFT core on flat Float64Arrays.
+ *
+ * Uses standard radix-2 bit-reversed order fused with the first stage (size 4 when log2(n) is
+ * even, size 2 when odd), followed by radix-4 DIT stages. Uses cached exact cos/sin twiddles
+ * from `forwardTwiddles(n)` so twiddle error stays bounded independent of index.
  */
 export function fftCoreFloat64(
   realIn: Float64Array,
@@ -168,54 +204,354 @@ export function fftCoreFloat64(
   inverse: boolean = false
 ): { real: Float64Array; imag: Float64Array } {
   const n: i32 = realIn.length;
-  const bits: i32 = Math.log2(n) as i32;
-
-  // Bit-reverse reorder
   const real = new Float64Array(n);
   const imag = new Float64Array(n);
-  for (let i: i32 = 0; i < n; i++) {
-    const j: i32 = bitReverse(i, bits);
-    real[j] = realIn[i];
-    if (imagIn !== undefined) imag[j] = imagIn[i];
+  if (n === 0) return { real, imag };
+  if (n === 1) {
+    real[0] = realIn[0];
+    if (imagIn !== undefined) imag[0] = imagIn[0];
+    return { real, imag };
   }
 
-  // Direction factor: the inverse conjugates the forward twiddles
-  const sign: f64 = inverse ? -1.0 : 1.0;
-  const { cos: twRe, sin: twIm } = forwardTwiddles(Math.max(n, 2));
+  const bits: i32 = Math.round(Math.log2(n)) as i32;
+  const hasImag = imagIn !== undefined;
 
-  // Butterfly operations
-  for (let size: i32 = 2; size <= n; size *= 2) {
-    const halfSize: i32 = size / 2;
-    const stride: i32 = n / size;
+  // Fused bit-reversal + initial trivial-twiddle stage:
+  // - even bits: fused bit-reversal + radix-4 stage (size = 4, 0 multiplications)
+  // - odd bits:  fused bit-reversal + radix-2 stage (size = 2, 0 multiplications)
+  let size: i32;
+  if ((bits & 1) === 0) {
+    const q = n >>> 2;
+    const h = n >>> 1;
+    const t3 = h + q;
+    const shiftBits = bits - 2;
+    if (!inverse) {
+      if (hasImag) {
+        for (let idx = 0, out = 0; idx < q; idx++, out += 4) {
+          const r = bitReverse(idx, shiftBits);
+          const i0 = r;
+          const i1 = r + h;
+          const i2 = r + q;
+          const i3 = r + t3;
+          const r0 = realIn[i0];
+          const m0 = imagIn[i0];
+          const r1 = realIn[i1];
+          const m1 = imagIn[i1];
+          const r2 = realIn[i2];
+          const m2 = imagIn[i2];
+          const r3 = realIn[i3];
+          const m3 = imagIn[i3];
+          const a0Re = r0 + r1;
+          const a0Im = m0 + m1;
+          const a1Re = r0 - r1;
+          const a1Im = m0 - m1;
+          const b0Re = r2 + r3;
+          const b0Im = m2 + m3;
+          const b1Re = r2 - r3;
+          const b1Im = m2 - m3;
+          real[out] = a0Re + b0Re;
+          imag[out] = a0Im + b0Im;
+          real[out + 1] = a1Re + b1Im;
+          imag[out + 1] = a1Im - b1Re;
+          real[out + 2] = a0Re - b0Re;
+          imag[out + 2] = a0Im - b0Im;
+          real[out + 3] = a1Re - b1Im;
+          imag[out + 3] = a1Im + b1Re;
+        }
+      } else {
+        for (let idx = 0, out = 0; idx < q; idx++, out += 4) {
+          const r = bitReverse(idx, shiftBits);
+          const r0 = realIn[r];
+          const r1 = realIn[r + h];
+          const r2 = realIn[r + q];
+          const r3 = realIn[r + t3];
+          const a0Re = r0 + r1;
+          const a1Re = r0 - r1;
+          const b0Re = r2 + r3;
+          const b1Re = r2 - r3;
+          real[out] = a0Re + b0Re;
+          imag[out] = 0;
+          real[out + 1] = a1Re;
+          imag[out + 1] = -b1Re;
+          real[out + 2] = a0Re - b0Re;
+          imag[out + 2] = 0;
+          real[out + 3] = a1Re;
+          imag[out + 3] = b1Re;
+        }
+      }
+    } else if (hasImag) {
+      for (let idx = 0, out = 0; idx < q; idx++, out += 4) {
+        const r = bitReverse(idx, shiftBits);
+        const i0 = r;
+        const i1 = r + h;
+        const i2 = r + q;
+        const i3 = r + t3;
+        const r0 = realIn[i0];
+        const m0 = imagIn[i0];
+        const r1 = realIn[i1];
+        const m1 = imagIn[i1];
+        const r2 = realIn[i2];
+        const m2 = imagIn[i2];
+        const r3 = realIn[i3];
+        const m3 = imagIn[i3];
+        const a0Re = r0 + r1;
+        const a0Im = m0 + m1;
+        const a1Re = r0 - r1;
+        const a1Im = m0 - m1;
+        const b0Re = r2 + r3;
+        const b0Im = m2 + m3;
+        const b1Re = r2 - r3;
+        const b1Im = m2 - m3;
+        real[out] = a0Re + b0Re;
+        imag[out] = a0Im + b0Im;
+        real[out + 1] = a1Re - b1Im;
+        imag[out + 1] = a1Im + b1Re;
+        real[out + 2] = a0Re - b0Re;
+        imag[out + 2] = a0Im - b0Im;
+        real[out + 3] = a1Re + b1Im;
+        imag[out + 3] = a1Im - b1Re;
+      }
+    } else {
+      for (let idx = 0, out = 0; idx < q; idx++, out += 4) {
+        const r = bitReverse(idx, shiftBits);
+        const r0 = realIn[r];
+        const r1 = realIn[r + h];
+        const r2 = realIn[r + q];
+        const r3 = realIn[r + t3];
+        const a0Re = r0 + r1;
+        const a1Re = r0 - r1;
+        const b0Re = r2 + r3;
+        const b1Re = r2 - r3;
+        real[out] = a0Re + b0Re;
+        imag[out] = 0;
+        real[out + 1] = a1Re;
+        imag[out + 1] = b1Re;
+        real[out + 2] = a0Re - b0Re;
+        imag[out + 2] = 0;
+        real[out + 3] = a1Re;
+        imag[out + 3] = -b1Re;
+      }
+    }
+    size = 16;
+  } else {
+    const h = n >>> 1;
+    const shiftBits = bits - 1;
+    if (hasImag) {
+      for (let idx = 0, out = 0; idx < h; idx++, out += 2) {
+        const r = bitReverse(idx, shiftBits);
+        const r0 = realIn[r];
+        const m0 = imagIn[r];
+        const r1 = realIn[r + h];
+        const m1 = imagIn[r + h];
+        real[out] = r0 + r1;
+        imag[out] = m0 + m1;
+        real[out + 1] = r0 - r1;
+        imag[out + 1] = m0 - m1;
+      }
+    } else {
+      for (let idx = 0, out = 0; idx < h; idx++, out += 2) {
+        const r = bitReverse(idx, shiftBits);
+        const r0 = realIn[r];
+        const r1 = realIn[r + h];
+        real[out] = r0 + r1;
+        imag[out] = 0;
+        real[out + 1] = r0 - r1;
+        imag[out + 1] = 0;
+      }
+    }
+    size = 8;
+  }
 
-    for (let start: i32 = 0; start < n; start += size) {
-      for (let j: i32 = 0; j < halfSize; j++) {
-        const evenIdx: i32 = start + j;
-        const oddIdx: i32 = start + j + halfSize;
-        const wRe: f64 = twRe[j * stride];
-        const wIm: f64 = sign * twIm[j * stride];
+  // Remaining radix-4 DIT stages (two radix-2 stages per memory pass).
+  if (size <= n) {
+    const { cos: twRe, sin: twIm } = forwardTwiddles(n);
+    for (; size <= n; size <<= 2) {
+      const q: i32 = size >>> 2;
+      const h: i32 = size >>> 1;
+      const t3: i32 = h + q;
+      const stride1: i32 = n / size;
+      const stride2: i32 = stride1 << 1;
 
-        // Twiddle factor multiplication
-        const uRe: f64 = real[oddIdx] * wRe - imag[oddIdx] * wIm;
-        const uIm: f64 = real[oddIdx] * wIm + imag[oddIdx] * wRe;
+      if (!inverse) {
+        for (let start: i32 = 0; start < n; start += size) {
+          // j = 0: all twiddles are 1
+          {
+            const i0 = start;
+            const i1 = start + q;
+            const i2 = start + h;
+            const i3 = start + t3;
+            const r0 = real[i0];
+            const m0 = imag[i0];
+            const r1 = real[i1];
+            const m1 = imag[i1];
+            const r2 = real[i2];
+            const m2 = imag[i2];
+            const r3 = real[i3];
+            const m3 = imag[i3];
+            const a0Re = r0 + r1;
+            const a0Im = m0 + m1;
+            const a1Re = r0 - r1;
+            const a1Im = m0 - m1;
+            const b0Re = r2 + r3;
+            const b0Im = m2 + m3;
+            const b1Re = r2 - r3;
+            const b1Im = m2 - m3;
+            real[i0] = a0Re + b0Re;
+            imag[i0] = a0Im + b0Im;
+            real[i1] = a1Re + b1Im;
+            imag[i1] = a1Im - b1Re;
+            real[i2] = a0Re - b0Re;
+            imag[i2] = a0Im - b0Im;
+            real[i3] = a1Re - b1Im;
+            imag[i3] = a1Im + b1Re;
+          }
+          for (
+            let j: i32 = 1, k1 = stride1, k2 = stride2;
+            j < q;
+            j++, k1 += stride1, k2 += stride2
+          ) {
+            const i0 = start + j;
+            const i1 = i0 + q;
+            const i2 = i0 + h;
+            const i3 = i0 + t3;
 
-        // Butterfly
-        const eRe: f64 = real[evenIdx];
-        const eIm: f64 = imag[evenIdx];
+            const w1Re = twRe[k1];
+            const w1Im = twIm[k1];
+            const w2Re = twRe[k2];
+            const w2Im = twIm[k2];
+            const w3Re = w1Re * w2Re - w1Im * w2Im;
+            const w3Im = w1Re * w2Im + w1Im * w2Re;
 
-        real[evenIdx] = eRe + uRe;
-        imag[evenIdx] = eIm + uIm;
-        real[oddIdx] = eRe - uRe;
-        imag[oddIdx] = eIm - uIm;
+            const r0 = real[i0];
+            const m0 = imag[i0];
+            const x1Re = real[i1];
+            const x1Im = imag[i1];
+            const x2Re = real[i2];
+            const x2Im = imag[i2];
+            const x3Re = real[i3];
+            const x3Im = imag[i3];
+
+            const p1Re = x1Re * w2Re - x1Im * w2Im;
+            const p1Im = x1Re * w2Im + x1Im * w2Re;
+            const p2Re = x2Re * w1Re - x2Im * w1Im;
+            const p2Im = x2Re * w1Im + x2Im * w1Re;
+            const p3Re = x3Re * w3Re - x3Im * w3Im;
+            const p3Im = x3Re * w3Im + x3Im * w3Re;
+
+            const a0Re = r0 + p1Re;
+            const a0Im = m0 + p1Im;
+            const a1Re = r0 - p1Re;
+            const a1Im = m0 - p1Im;
+            const b0Re = p2Re + p3Re;
+            const b0Im = p2Im + p3Im;
+            const b1Re = p2Re - p3Re;
+            const b1Im = p2Im - p3Im;
+
+            real[i0] = a0Re + b0Re;
+            imag[i0] = a0Im + b0Im;
+            real[i1] = a1Re + b1Im;
+            imag[i1] = a1Im - b1Re;
+            real[i2] = a0Re - b0Re;
+            imag[i2] = a0Im - b0Im;
+            real[i3] = a1Re - b1Im;
+            imag[i3] = a1Im + b1Re;
+          }
+        }
+      } else {
+        for (let start: i32 = 0; start < n; start += size) {
+          // j = 0: all twiddles are 1
+          {
+            const i0 = start;
+            const i1 = start + q;
+            const i2 = start + h;
+            const i3 = start + t3;
+            const r0 = real[i0];
+            const m0 = imag[i0];
+            const r1 = real[i1];
+            const m1 = imag[i1];
+            const r2 = real[i2];
+            const m2 = imag[i2];
+            const r3 = real[i3];
+            const m3 = imag[i3];
+            const a0Re = r0 + r1;
+            const a0Im = m0 + m1;
+            const a1Re = r0 - r1;
+            const a1Im = m0 - m1;
+            const b0Re = r2 + r3;
+            const b0Im = m2 + m3;
+            const b1Re = r2 - r3;
+            const b1Im = m2 - m3;
+            real[i0] = a0Re + b0Re;
+            imag[i0] = a0Im + b0Im;
+            real[i1] = a1Re - b1Im;
+            imag[i1] = a1Im + b1Re;
+            real[i2] = a0Re - b0Re;
+            imag[i2] = a0Im - b0Im;
+            real[i3] = a1Re + b1Im;
+            imag[i3] = a1Im - b1Re;
+          }
+          for (
+            let j: i32 = 1, k1 = stride1, k2 = stride2;
+            j < q;
+            j++, k1 += stride1, k2 += stride2
+          ) {
+            const i0 = start + j;
+            const i1 = i0 + q;
+            const i2 = i0 + h;
+            const i3 = i0 + t3;
+
+            const w1Re = twRe[k1];
+            const w1Im = -twIm[k1];
+            const w2Re = twRe[k2];
+            const w2Im = -twIm[k2];
+            const w3Re = w1Re * w2Re - w1Im * w2Im;
+            const w3Im = w1Re * w2Im + w1Im * w2Re;
+
+            const r0 = real[i0];
+            const m0 = imag[i0];
+            const x1Re = real[i1];
+            const x1Im = imag[i1];
+            const x2Re = real[i2];
+            const x2Im = imag[i2];
+            const x3Re = real[i3];
+            const x3Im = imag[i3];
+
+            const p1Re = x1Re * w2Re - x1Im * w2Im;
+            const p1Im = x1Re * w2Im + x1Im * w2Re;
+            const p2Re = x2Re * w1Re - x2Im * w1Im;
+            const p2Im = x2Re * w1Im + x2Im * w1Re;
+            const p3Re = x3Re * w3Re - x3Im * w3Im;
+            const p3Im = x3Re * w3Im + x3Im * w3Re;
+
+            const a0Re = r0 + p1Re;
+            const a0Im = m0 + p1Im;
+            const a1Re = r0 - p1Re;
+            const a1Im = m0 - p1Im;
+            const b0Re = p2Re + p3Re;
+            const b0Im = p2Im + p3Im;
+            const b1Re = p2Re - p3Re;
+            const b1Im = p2Im - p3Im;
+
+            real[i0] = a0Re + b0Re;
+            imag[i0] = a0Im + b0Im;
+            real[i1] = a1Re - b1Im;
+            imag[i1] = a1Im + b1Re;
+            real[i2] = a0Re - b0Re;
+            imag[i2] = a0Im - b0Im;
+            real[i3] = a1Re + b1Im;
+            imag[i3] = a1Im - b1Re;
+          }
+        }
       }
     }
   }
 
   // Scale for inverse
   if (inverse) {
+    const invN: f64 = 1.0 / n;
     for (let i: i32 = 0; i < n; i++) {
-      real[i] /= n;
-      imag[i] /= n;
+      real[i] *= invN;
+      imag[i] *= invN;
     }
   }
 
