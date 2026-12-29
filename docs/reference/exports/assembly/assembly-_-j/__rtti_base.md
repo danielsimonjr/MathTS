@@ -13,7 +13,7 @@ import { __rtti_base } from '@danielsimonjr/mathts-wasm';
 ## Value
 
 ```text
-__rtti_base.value  // 2944
+__rtti_base.value  // 113536
 ```
 
 ## Examples
