@@ -53,19 +53,320 @@ const TINY_COLUMN: f64 = 3.0549363634996047e-151;
  */
 const HUGE_COLUMN: f64 = 3.273390607896142e150;
 
+/** Static scratch vector for row-major Householder QR w = v^T * M (32 KiB BSS, 0 B in wasm). */
+const QR_W_MAX: i32 = 4096;
+const QR_W_PTR: usize = memory.data(QR_W_MAX * 8);
+
 /**
  * Whether `pivot` (the magnitude of the pivot candidate of step `k` in row `row` of the in-place
- * LU storage `work`, row-major n*n) is zero by the rule above. `S` is summed in ascending j,
- * as in the JS twin `cancellationSum` of `WASMBackend.ts`, so both give the same verdict. A NaN
- * pivot is not zero (it propagates, as before). An infinite pivot is not zero: no rounding
- * error hides it, and its sum `S` is Infinity, so the plain test would call it zero.
+ * LU storage `workPtr`, row-major n*n) is zero by the cancellation rule. `S` is summed in
+ * ascending j, as in the JS twin `cancellationSum` of `WASMBackend.ts`.
  */
-function pivotIsZero(work: Float64Array, n: i32, row: i32, k: i32, pivot: f64): bool {
+function pivotIsZeroPtr(workPtr: usize, n: i32, row: i32, k: i32, pivot: f64): bool {
   let s: f64 = 0.0;
-  for (let j = 0; j < k; j++) {
-    s += Math.abs(work[row * n + j]) * Math.abs(work[j * n + k]);
+  const rowBase: usize = workPtr + ((<usize>(row * n)) << 3);
+  const stride: usize = (<usize>n) << 3;
+  let colPtr: usize = workPtr + ((<usize>k) << 3);
+  for (let j: i32 = 0; j < k; j++) {
+    s += abs(load<f64>(rowBase + ((<usize>j) << 3))) * abs(load<f64>(colPtr));
+    colPtr += stride;
   }
   return pivot < Infinity && pivot <= PIVOT_REL_TOL * s;
+}
+
+/** SIMD row swap for two n-element f64 rows in linear memory. */
+function swapRowsPtr(r1: usize, r2: usize, n: i32): void {
+  let j: i32 = 0;
+  const n4: i32 = n & ~3;
+  for (; j < n4; j += 4) {
+    const off: usize = (<usize>j) << 3;
+    const a0 = v128.load(r1 + off);
+    const a1 = v128.load(r1 + off + 16);
+    v128.store(r1 + off, v128.load(r2 + off));
+    v128.store(r1 + off + 16, v128.load(r2 + off + 16));
+    v128.store(r2 + off, a0);
+    v128.store(r2 + off + 16, a1);
+  }
+  const n2: i32 = n & ~1;
+  for (; j < n2; j += 2) {
+    const off: usize = (<usize>j) << 3;
+    const a0 = v128.load(r1 + off);
+    v128.store(r1 + off, v128.load(r2 + off));
+    v128.store(r2 + off, a0);
+  }
+  if (j < n) {
+    const off: usize = (<usize>j) << 3;
+    const t: f64 = load<f64>(r1 + off);
+    store<f64>(r1 + off, load<f64>(r2 + off));
+    store<f64>(r2 + off, t);
+  }
+}
+
+/**
+ * 4-row-at-a-time f64x2 SIMD rank-1 Schur update for LU elimination column `k`:
+ * for i = k+1 .. n-1:
+ *   factor = work[i, k] / pivot; work[i, k] = factor;
+ *   work[i, k+1..n-1] -= factor * work[k, k+1..n-1];
+ */
+function luEliminateColumnPtr(workPtr: usize, n: i32, k: i32): void {
+  const stride: usize = (<usize>n) << 3;
+  const rowK: usize = workPtr + (<usize>k) * stride;
+  const kOff: usize = (<usize>k) << 3;
+  const pivot: f64 = load<f64>(rowK + kOff);
+  const jStart: i32 = k + 1;
+  const remCols: i32 = n - jStart;
+  const jEnd4: i32 = jStart + (remCols & ~3);
+  const jEnd2: i32 = jStart + (remCols & ~1);
+
+  let i: i32 = k + 1;
+  const iEnd4: i32 = k + 1 + ((n - k - 1) & ~3);
+  for (; i < iEnd4; i += 4) {
+    const r0: usize = workPtr + (<usize>i) * stride;
+    const r1: usize = r0 + stride;
+    const r2: usize = r1 + stride;
+    const r3: usize = r2 + stride;
+    const f0: f64 = load<f64>(r0 + kOff) / pivot;
+    const f1: f64 = load<f64>(r1 + kOff) / pivot;
+    const f2: f64 = load<f64>(r2 + kOff) / pivot;
+    const f3: f64 = load<f64>(r3 + kOff) / pivot;
+    store<f64>(r0 + kOff, f0);
+    store<f64>(r1 + kOff, f1);
+    store<f64>(r2 + kOff, f2);
+    store<f64>(r3 + kOff, f3);
+
+    const vf0 = f64x2.splat(f0);
+    const vf1 = f64x2.splat(f1);
+    const vf2 = f64x2.splat(f2);
+    const vf3 = f64x2.splat(f3);
+
+    let j: i32 = jStart;
+    for (; j < jEnd4; j += 4) {
+      const off: usize = (<usize>j) << 3;
+      const uk0 = v128.load(rowK + off);
+      const uk1 = v128.load(rowK + off + 16);
+      v128.store(r0 + off, f64x2.sub(v128.load(r0 + off), f64x2.mul(vf0, uk0)));
+      v128.store(r0 + off + 16, f64x2.sub(v128.load(r0 + off + 16), f64x2.mul(vf0, uk1)));
+      v128.store(r1 + off, f64x2.sub(v128.load(r1 + off), f64x2.mul(vf1, uk0)));
+      v128.store(r1 + off + 16, f64x2.sub(v128.load(r1 + off + 16), f64x2.mul(vf1, uk1)));
+      v128.store(r2 + off, f64x2.sub(v128.load(r2 + off), f64x2.mul(vf2, uk0)));
+      v128.store(r2 + off + 16, f64x2.sub(v128.load(r2 + off + 16), f64x2.mul(vf2, uk1)));
+      v128.store(r3 + off, f64x2.sub(v128.load(r3 + off), f64x2.mul(vf3, uk0)));
+      v128.store(r3 + off + 16, f64x2.sub(v128.load(r3 + off + 16), f64x2.mul(vf3, uk1)));
+    }
+    for (; j < jEnd2; j += 2) {
+      const off: usize = (<usize>j) << 3;
+      const uk0 = v128.load(rowK + off);
+      v128.store(r0 + off, f64x2.sub(v128.load(r0 + off), f64x2.mul(vf0, uk0)));
+      v128.store(r1 + off, f64x2.sub(v128.load(r1 + off), f64x2.mul(vf1, uk0)));
+      v128.store(r2 + off, f64x2.sub(v128.load(r2 + off), f64x2.mul(vf2, uk0)));
+      v128.store(r3 + off, f64x2.sub(v128.load(r3 + off), f64x2.mul(vf3, uk0)));
+    }
+    if (j < n) {
+      const off: usize = (<usize>j) << 3;
+      const uk: f64 = load<f64>(rowK + off);
+      store<f64>(r0 + off, load<f64>(r0 + off) - f0 * uk);
+      store<f64>(r1 + off, load<f64>(r1 + off) - f1 * uk);
+      store<f64>(r2 + off, load<f64>(r2 + off) - f2 * uk);
+      store<f64>(r3 + off, load<f64>(r3 + off) - f3 * uk);
+    }
+  }
+
+  for (; i < n; i++) {
+    const r0: usize = workPtr + (<usize>i) * stride;
+    const f0: f64 = load<f64>(r0 + kOff) / pivot;
+    store<f64>(r0 + kOff, f0);
+    const vf0 = f64x2.splat(f0);
+    let j: i32 = jStart;
+    for (; j < jEnd4; j += 4) {
+      const off: usize = (<usize>j) << 3;
+      v128.store(r0 + off, f64x2.sub(v128.load(r0 + off), f64x2.mul(vf0, v128.load(rowK + off))));
+      v128.store(
+        r0 + off + 16,
+        f64x2.sub(v128.load(r0 + off + 16), f64x2.mul(vf0, v128.load(rowK + off + 16)))
+      );
+    }
+    for (; j < jEnd2; j += 2) {
+      const off: usize = (<usize>j) << 3;
+      v128.store(r0 + off, f64x2.sub(v128.load(r0 + off), f64x2.mul(vf0, v128.load(rowK + off))));
+    }
+    if (j < n) {
+      const off: usize = (<usize>j) << 3;
+      store<f64>(r0 + off, load<f64>(r0 + off) - f0 * load<f64>(rowK + off));
+    }
+  }
+}
+
+/**
+ * Row-major f64x2 SIMD Householder reflector application:
+ *   M[k..m-1, colStart..ncols-1] := (I - tau * v * v^T) * M[k..m-1, colStart..ncols-1]
+ * where v[0] = 1 and v has length len = m - k.
+ * Uses contiguous scratch `wPtr` of length `cols = ncols - colStart`.
+ */
+function applyHouseholderRowMajorPtr(
+  matPtr: usize,
+  m: i32,
+  ncols: i32,
+  k: i32,
+  colStart: i32,
+  vPtr: usize,
+  tau: f64,
+  wPtr: usize
+): void {
+  const rows: i32 = m - k;
+  const cols: i32 = ncols - colStart;
+  if (rows <= 0 || cols <= 0) return;
+  const stride: usize = (<usize>ncols) << 3;
+  const basePtr: usize = matPtr + (<usize>k) * stride + ((<usize>colStart) << 3);
+  const cEnd4: i32 = cols & ~3;
+  const cEnd2: i32 = cols & ~1;
+
+  // Pass 1: w[0..cols-1] = sum_{i=0..rows-1} v[i] * M[k+i, colStart..ncols-1].
+  // Since v[0] == 1.0, initialize w from row 0 directly.
+  memory.copy(wPtr, basePtr, (<usize>cols) << 3);
+
+  let i: i32 = 1;
+  const iEnd2: i32 = 1 + ((rows - 1) & ~1);
+  for (; i < iEnd2; i += 2) {
+    const r0: usize = basePtr + (<usize>i) * stride;
+    const r1: usize = r0 + stride;
+    const v0: f64 = load<f64>(vPtr + ((<usize>i) << 3));
+    const v1: f64 = load<f64>(vPtr + ((<usize>(i + 1)) << 3));
+    const vv0 = f64x2.splat(v0);
+    const vv1 = f64x2.splat(v1);
+    let j: i32 = 0;
+    for (; j < cEnd4; j += 4) {
+      const off: usize = (<usize>j) << 3;
+      const w0 = f64x2.add(
+        f64x2.add(v128.load(wPtr + off), f64x2.mul(vv0, v128.load(r0 + off))),
+        f64x2.mul(vv1, v128.load(r1 + off))
+      );
+      const w1 = f64x2.add(
+        f64x2.add(v128.load(wPtr + off + 16), f64x2.mul(vv0, v128.load(r0 + off + 16))),
+        f64x2.mul(vv1, v128.load(r1 + off + 16))
+      );
+      v128.store(wPtr + off, w0);
+      v128.store(wPtr + off + 16, w1);
+    }
+    for (; j < cEnd2; j += 2) {
+      const off: usize = (<usize>j) << 3;
+      const w0 = f64x2.add(
+        f64x2.add(v128.load(wPtr + off), f64x2.mul(vv0, v128.load(r0 + off))),
+        f64x2.mul(vv1, v128.load(r1 + off))
+      );
+      v128.store(wPtr + off, w0);
+    }
+    if (j < cols) {
+      const off: usize = (<usize>j) << 3;
+      store<f64>(
+        wPtr + off,
+        load<f64>(wPtr + off) + v0 * load<f64>(r0 + off) + v1 * load<f64>(r1 + off)
+      );
+    }
+  }
+  if (i < rows) {
+    const r0: usize = basePtr + (<usize>i) * stride;
+    const v0: f64 = load<f64>(vPtr + ((<usize>i) << 3));
+    const vv0 = f64x2.splat(v0);
+    let j: i32 = 0;
+    for (; j < cEnd2; j += 2) {
+      const off: usize = (<usize>j) << 3;
+      v128.store(wPtr + off, f64x2.add(v128.load(wPtr + off), f64x2.mul(vv0, v128.load(r0 + off))));
+    }
+    if (j < cols) {
+      const off: usize = (<usize>j) << 3;
+      store<f64>(wPtr + off, load<f64>(wPtr + off) + v0 * load<f64>(r0 + off));
+    }
+  }
+
+  // Scale w[0..cols-1] by tau once (preserves bit-exact `(tau * vDotCol) * v[i]` order).
+  {
+    const vTau = f64x2.splat(tau);
+    let j: i32 = 0;
+    for (; j < cEnd4; j += 4) {
+      const off: usize = (<usize>j) << 3;
+      v128.store(wPtr + off, f64x2.mul(vTau, v128.load(wPtr + off)));
+      v128.store(wPtr + off + 16, f64x2.mul(vTau, v128.load(wPtr + off + 16)));
+    }
+    for (; j < cEnd2; j += 2) {
+      const off: usize = (<usize>j) << 3;
+      v128.store(wPtr + off, f64x2.mul(vTau, v128.load(wPtr + off)));
+    }
+    if (j < cols) {
+      const off: usize = (<usize>j) << 3;
+      store<f64>(wPtr + off, tau * load<f64>(wPtr + off));
+    }
+  }
+
+  // Pass 2: M[k+i, colStart..ncols-1] -= w[0..cols-1] * v[i] (4 rows at a time).
+  let r: i32 = 0;
+  const rEnd4: i32 = rows & ~3;
+  for (; r < rEnd4; r += 4) {
+    const r0: usize = basePtr + (<usize>r) * stride;
+    const r1: usize = r0 + stride;
+    const r2: usize = r1 + stride;
+    const r3: usize = r2 + stride;
+    const t0: f64 = load<f64>(vPtr + ((<usize>r) << 3));
+    const t1: f64 = load<f64>(vPtr + ((<usize>(r + 1)) << 3));
+    const t2: f64 = load<f64>(vPtr + ((<usize>(r + 2)) << 3));
+    const t3: f64 = load<f64>(vPtr + ((<usize>(r + 3)) << 3));
+    const vt0 = f64x2.splat(t0);
+    const vt1 = f64x2.splat(t1);
+    const vt2 = f64x2.splat(t2);
+    const vt3 = f64x2.splat(t3);
+
+    let j: i32 = 0;
+    for (; j < cEnd4; j += 4) {
+      const off: usize = (<usize>j) << 3;
+      const w0 = v128.load(wPtr + off);
+      const w1 = v128.load(wPtr + off + 16);
+      v128.store(r0 + off, f64x2.sub(v128.load(r0 + off), f64x2.mul(w0, vt0)));
+      v128.store(r0 + off + 16, f64x2.sub(v128.load(r0 + off + 16), f64x2.mul(w1, vt0)));
+      v128.store(r1 + off, f64x2.sub(v128.load(r1 + off), f64x2.mul(w0, vt1)));
+      v128.store(r1 + off + 16, f64x2.sub(v128.load(r1 + off + 16), f64x2.mul(w1, vt1)));
+      v128.store(r2 + off, f64x2.sub(v128.load(r2 + off), f64x2.mul(w0, vt2)));
+      v128.store(r2 + off + 16, f64x2.sub(v128.load(r2 + off + 16), f64x2.mul(w1, vt2)));
+      v128.store(r3 + off, f64x2.sub(v128.load(r3 + off), f64x2.mul(w0, vt3)));
+      v128.store(r3 + off + 16, f64x2.sub(v128.load(r3 + off + 16), f64x2.mul(w1, vt3)));
+    }
+    for (; j < cEnd2; j += 2) {
+      const off: usize = (<usize>j) << 3;
+      const w0 = v128.load(wPtr + off);
+      v128.store(r0 + off, f64x2.sub(v128.load(r0 + off), f64x2.mul(w0, vt0)));
+      v128.store(r1 + off, f64x2.sub(v128.load(r1 + off), f64x2.mul(w0, vt1)));
+      v128.store(r2 + off, f64x2.sub(v128.load(r2 + off), f64x2.mul(w0, vt2)));
+      v128.store(r3 + off, f64x2.sub(v128.load(r3 + off), f64x2.mul(w0, vt3)));
+    }
+    if (j < cols) {
+      const off: usize = (<usize>j) << 3;
+      const w: f64 = load<f64>(wPtr + off);
+      store<f64>(r0 + off, load<f64>(r0 + off) - w * t0);
+      store<f64>(r1 + off, load<f64>(r1 + off) - w * t1);
+      store<f64>(r2 + off, load<f64>(r2 + off) - w * t2);
+      store<f64>(r3 + off, load<f64>(r3 + off) - w * t3);
+    }
+  }
+  for (; r < rows; r++) {
+    const r0: usize = basePtr + (<usize>r) * stride;
+    const t0: f64 = load<f64>(vPtr + ((<usize>r) << 3));
+    const vt0 = f64x2.splat(t0);
+    let j: i32 = 0;
+    for (; j < cEnd4; j += 4) {
+      const off: usize = (<usize>j) << 3;
+      v128.store(r0 + off, f64x2.sub(v128.load(r0 + off), f64x2.mul(v128.load(wPtr + off), vt0)));
+      v128.store(
+        r0 + off + 16,
+        f64x2.sub(v128.load(r0 + off + 16), f64x2.mul(v128.load(wPtr + off + 16), vt0))
+      );
+    }
+    for (; j < cEnd2; j += 2) {
+      const off: usize = (<usize>j) << 3;
+      v128.store(r0 + off, f64x2.sub(v128.load(r0 + off), f64x2.mul(v128.load(wPtr + off), vt0)));
+    }
+    if (j < cols) {
+      const off: usize = (<usize>j) << 3;
+      store<f64>(r0 + off, load<f64>(r0 + off) - load<f64>(wPtr + off) * t0);
+    }
+  }
 }
 
 /**
@@ -93,71 +394,68 @@ export function matrix_lu_decompose(
   checkLen(u_out.length, nn);
   checkLen(perm_out.length, n);
   if (n == 0) return 0;
-  // The elimination happens in place in `u_out` (no internal allocation: the stub
-  // runtime never frees, so a scratch array here leaked n*n*8 bytes per call). After
-  // we're done, L lives below the diagonal and U on/above; the final split moves L
-  // into l_out and zeroes it in u_out.
-  const work = u_out;
-  for (let i = 0; i < nn; i++) work[i] = a[i];
 
-  for (let i = 0; i < n; i++) perm_out[i] = i;
+  const workPtr: usize = u_out.dataStart;
+  const lPtr: usize = l_out.dataStart;
+  const permPtr: usize = perm_out.dataStart;
+  const stride: usize = (<usize>n) << 3;
 
-  for (let k = 0; k < n - 1; k++) {
-    // Partial pivot: pick the row with the largest |a[i, k]| for i >= k.
-    let maxVal: f64 = Math.abs(work[k * n + k]);
+  memory.copy(workPtr, a.dataStart, (<usize>nn) << 3);
+  for (let i: i32 = 0; i < n; i++) store<i32>(permPtr + ((<usize>i) << 2), i);
+
+  for (let k: i32 = 0; k < n - 1; k++) {
+    const kOff: usize = (<usize>k) << 3;
+    let maxVal: f64 = abs(load<f64>(workPtr + (<usize>k) * stride + kOff));
     let pivotRow: i32 = k;
-    for (let i = k + 1; i < n; i++) {
-      const v = Math.abs(work[i * n + k]);
+    let scanPtr: usize = workPtr + (<usize>(k + 1)) * stride + kOff;
+    for (let i: i32 = k + 1; i < n; i++) {
+      const v: f64 = abs(load<f64>(scanPtr));
       if (v > maxVal) {
         maxVal = v;
         pivotRow = i;
       }
+      scanPtr += stride;
     }
 
-    if (pivotIsZero(work, n, pivotRow, k, maxVal)) {
+    if (pivotIsZeroPtr(workPtr, n, pivotRow, k, maxVal)) {
       return -1; // singular
     }
 
     if (pivotRow != k) {
-      for (let j = 0; j < n; j++) {
-        const tmp = work[k * n + j];
-        work[k * n + j] = work[pivotRow * n + j];
-        work[pivotRow * n + j] = tmp;
-      }
-      const tmp = perm_out[k];
-      perm_out[k] = perm_out[pivotRow];
-      perm_out[pivotRow] = tmp;
+      swapRowsPtr(workPtr + (<usize>k) * stride, workPtr + (<usize>pivotRow) * stride, n);
+      const pKOff: usize = (<usize>k) << 2;
+      const pPOff: usize = (<usize>pivotRow) << 2;
+      const tmp: i32 = load<i32>(permPtr + pKOff);
+      store<i32>(permPtr + pKOff, load<i32>(permPtr + pPOff));
+      store<i32>(permPtr + pPOff, tmp);
     }
 
-    // Eliminate column k below the diagonal.
-    const pivot = work[k * n + k];
-    for (let i = k + 1; i < n; i++) {
-      const factor: f64 = work[i * n + k] / pivot;
-      work[i * n + k] = factor; // store L below the diagonal
-      for (let j = k + 1; j < n; j++) {
-        work[i * n + j] -= factor * work[k * n + j];
-      }
-    }
+    luEliminateColumnPtr(workPtr, n, k);
   }
 
   // Final pivot must also be nonzero for the matrix to be non-singular.
-  if (pivotIsZero(work, n, n - 1, n - 1, Math.abs(work[(n - 1) * n + (n - 1)]))) {
+  if (
+    pivotIsZeroPtr(
+      workPtr,
+      n,
+      n - 1,
+      n - 1,
+      abs(load<f64>(workPtr + ((<usize>((n - 1) * n + (n - 1))) << 3)))
+    )
+  ) {
     return -1;
   }
 
-  // Split the in-place factorization (held in u_out) into l_out (unit lower) and
-  // u_out (upper).
-  for (let i = 0; i < n; i++) {
-    for (let j = 0; j < n; j++) {
-      if (i > j) {
-        l_out[i * n + j] = u_out[i * n + j];
-        u_out[i * n + j] = 0.0;
-      } else if (i == j) {
-        l_out[i * n + j] = 1.0;
-      } else {
-        l_out[i * n + j] = 0.0;
-      }
+  // Split the in-place factorization (held in u_out) into l_out (unit lower) and u_out (upper).
+  memory.fill(lPtr, 0, (<usize>nn) << 3);
+  for (let i: i32 = 0; i < n; i++) {
+    const rowOff: usize = (<usize>i) * stride;
+    if (i > 0) {
+      const bytes: usize = (<usize>i) << 3;
+      memory.copy(lPtr + rowOff, workPtr + rowOff, bytes);
+      memory.fill(workPtr + rowOff, 0, bytes);
     }
+    store<f64>(lPtr + rowOff + ((<usize>i) << 3), 1.0);
   }
 
   return 0;
@@ -168,19 +466,10 @@ export function matrix_lu_decompose(
  *
  * `a` is read-only (m*n, row-major) with `m >= n`. Outputs:
  *   - `q_out` (m*m): orthogonal factor stored as **Q^T**, i.e. the
- *     reconstruction is `A = Q^T * R` (NOT `A = Q * R`). This matches the
- *     matrix-package convention (`WASMBackend.qrDecompositionJS`); callers
- *     wanting Q itself must transpose `q_out`. See the closing note in the
- *     body and `assembly/COVERAGE_AUDIT.md` §3a.
+ *     reconstruction is `A = Q^T * R` (NOT `A = Q * R`).
  *   - `r_out` (m*n): upper-trapezoidal R (zero below the diagonal)
  *
  * Returns 0 on success.
- *
- * Algorithm: apply Householder reflectors to a working copy of A (becomes
- * R) and accumulate them into Q starting from the identity. Householder
- * vector `v` is normalized such that `v[0] = 1`; the trailing entries live
- * in `r_below_diag / u1` and we recompute them on the fly per column
- * (no intermediate `v` array).
  */
 export function matrix_qr_decompose(
   a: Float64Array,
@@ -188,9 +477,6 @@ export function matrix_qr_decompose(
   n: i32,
   q_out: Float64Array,
   r_out: Float64Array,
-  // Nullable but deliberately without a default: a defaulted parameter compiles to an
-  // arguments-length trampoline, which can ignore a passed buffer. Hosts calling with
-  // five arguments pass `undefined`, which arrives as null.
   v_work: Float64Array | null
 ): i32 {
   const mn = checkedMul(m, n);
@@ -198,109 +484,84 @@ export function matrix_qr_decompose(
   checkLen(a.length, mn);
   checkLen(q_out.length, mm);
   checkLen(r_out.length, mn);
-  // R starts as a copy of A; we annihilate the below-diagonal entries.
-  for (let i = 0; i < mn; i++) r_out[i] = a[i];
 
-  // Q starts as the identity; we accumulate reflectors into it.
-  for (let i = 0; i < mm; i++) q_out[i] = 0.0;
-  for (let i = 0; i < m; i++) q_out[i * m + i] = 1.0;
+  const rPtr: usize = r_out.dataStart;
+  const qPtr: usize = q_out.dataStart;
+  const rStride: usize = (<usize>n) << 3;
+  const qStride: usize = (<usize>m) << 3;
+
+  // R starts as a copy of A; Q starts as I_m.
+  memory.copy(rPtr, a.dataStart, (<usize>mn) << 3);
+  memory.fill(qPtr, 0, (<usize>mm) << 3);
+  for (let i: i32 = 0; i < m; i++) {
+    store<f64>(qPtr + (<usize>i) * qStride + ((<usize>i) << 3), 1.0);
+  }
 
   const minDim: i32 = m < n ? m : n;
-
-  // Precompute the Householder vector once per column. We can't re-derive
-  // `v[i] = r[i,k] / u1` on the fly inside the R-update loop, because the
-  // first column-update iteration mutates r[i,k] in
-  // place — after that, the on-the-fly `vi` reads would see garbage and
-  // the algorithm degenerates (all subsequent updates skip). Storing the
-  // reflector in a fresh buffer matches the JS reference in
-  // `WASMBackend.qrDecompositionJS` exactly.
-  // Householder vector scratch (length m). Pass `v_work` to avoid allocating it: the
-  // stub runtime never frees, so the internal fallback leaks m*8 bytes per call.
   const vBuf: Float64Array =
     v_work !== null && v_work.length >= m ? v_work : new Float64Array(m);
+  const vPtr: usize = vBuf.dataStart;
 
-  for (let k = 0; k < minDim; k++) {
-    // Column norm below (and including) the diagonal pivot, and its largest entry.
+  const maxDim: i32 = m > n ? m : n;
+  const wPtr: usize = maxDim <= QR_W_MAX ? QR_W_PTR : new Float64Array(maxDim).dataStart;
+
+  for (let k: i32 = 0; k < minDim; k++) {
+    const kOff: usize = (<usize>k) << 3;
     let norm: f64 = 0.0;
     let amax: f64 = 0.0;
-    for (let i = k; i < m; i++) {
-      const v = r_out[i * n + k];
+    let colPtr: usize = rPtr + (<usize>k) * rStride + kOff;
+    for (let i: i32 = k; i < m; i++) {
+      const v: f64 = load<f64>(colPtr);
       norm += v * v;
-      const av = Math.abs(v);
+      const av: f64 = abs(v);
       if (av > amax) amax = av;
+      colPtr += rStride;
     }
 
-    // Skip a column only when it is exactly zero: there is nothing to reflect. An absolute
-    // floor left a non-zero entry below the diagonal of R, and the squares of an entry under
-    // 2.2e-162 underflow, so `norm == 0` is not an exact-zero test (#1172). A NaN column is not
-    // skipped: its norm is NaN and the result carries the NaN.
     if (amax == 0.0 && norm == 0.0) {
       continue;
     }
     if (amax < TINY_COLUMN || (amax > HUGE_COLUMN && amax <= f64.MAX_VALUE)) {
-      // The squares may underflow or overflow: take the norm of the entries divided by the
-      // largest one.
       let scaled: f64 = 0.0;
-      for (let i = k; i < m; i++) {
-        const t = r_out[i * n + k] / amax;
+      colPtr = rPtr + (<usize>k) * rStride + kOff;
+      for (let i: i32 = k; i < m; i++) {
+        const t: f64 = load<f64>(colPtr) / amax;
         scaled += t * t;
+        colPtr += rStride;
       }
-      norm = amax * Math.sqrt(scaled);
+      norm = amax * sqrt(scaled);
     } else {
-      norm = Math.sqrt(norm);
+      norm = sqrt(norm);
     }
 
-    const akk = r_out[k * n + k];
+    const diagPtr: usize = rPtr + (<usize>k) * rStride + kOff;
+    const akk: f64 = load<f64>(diagPtr);
     const sign: f64 = akk >= 0.0 ? 1.0 : -1.0;
     const u1: f64 = akk + sign * norm;
 
-    // Householder vector v of length m-k: v[0] = 1, v[i] = r[k+i,k] / u1.
-    vBuf[0] = 1.0;
+    store<f64>(vPtr, 1.0);
     let vDotV: f64 = 1.0;
-    for (let i = 1; i < m - k; i++) {
-      const vi: f64 = r_out[(k + i) * n + k] / u1;
-      vBuf[i] = vi;
+    const rows: i32 = m - k;
+    colPtr = diagPtr + rStride;
+    for (let i: i32 = 1; i < rows; i++) {
+      const vi: f64 = load<f64>(colPtr) / u1;
+      store<f64>(vPtr + ((<usize>i) << 3), vi);
       vDotV += vi * vi;
+      colPtr += rStride;
     }
     const tau: f64 = 2.0 / vDotV;
 
-    // Apply Householder to R: R := (I - tau * v * v^T) * R.
-    for (let j = k; j < n; j++) {
-      let vDotCol: f64 = 0.0;
-      for (let i = 0; i < m - k; i++) {
-        vDotCol += vBuf[i] * r_out[(k + i) * n + j];
-      }
-      const factor: f64 = tau * vDotCol;
-      for (let i = 0; i < m - k; i++) {
-        r_out[(k + i) * n + j] -= factor * vBuf[i];
-      }
-    }
+    // Row-major SIMD Householder updates on R[k..m-1, k..n-1] and Q[k..m-1, 0..m-1].
+    applyHouseholderRowMajorPtr(rPtr, m, n, k, k, vPtr, tau, wPtr);
+    applyHouseholderRowMajorPtr(qPtr, m, m, k, 0, vPtr, tau, wPtr);
 
-    // Apply Householder to Q (from the left, but stored row-major so the
-    // loop walks rows): Q := (I - tau * v * v^T) * Q.
-    for (let j = 0; j < m; j++) {
-      let vDotCol: f64 = 0.0;
-      for (let i = 0; i < m - k; i++) {
-        vDotCol += vBuf[i] * q_out[(k + i) * m + j];
-      }
-      const factor: f64 = tau * vDotCol;
-      for (let i = 0; i < m - k; i++) {
-        q_out[(k + i) * m + j] -= factor * vBuf[i];
-      }
-    }
-
-    // Zero out the sub-diagonal entries of R explicitly (they're numerically
-    // ~0 by construction but we want exact zeros for downstream consumers).
-    for (let i = k + 1; i < m; i++) {
-      r_out[i * n + k] = 0.0;
+    // Explicitly zero sub-diagonal entries of column k in R.
+    colPtr = diagPtr + rStride;
+    for (let i: i32 = k + 1; i < m; i++) {
+      store<f64>(colPtr, 0.0);
+      colPtr += rStride;
     }
   }
-
-  // NOTE: q_out is stored as `Q^T` (Householder reflectors applied from
-  // the left to the identity), so `Q^T * R = A`. The matrix-package
-  // QR API documents this — see matrix/tests/backends/wasm/accuracy.test.ts and
-  // `WASMBackend.qrDecompositionJS` (the JS reference) for the same
-  // convention. Callers wanting Q itself should transpose q_out.
 
   return 0;
 }
@@ -311,48 +572,239 @@ export function matrix_qr_decompose(
  * `a` is read-only (n*n). `l_out` (n*n) receives the lower-triangular
  * factor; the upper triangle is zeroed.
  *
- * Returns 0 on success, -1 if A is not positive-definite (detected as
- * a non-positive diagonal element during the factorization).
+ * Returns 0 on success, -1 if A is not positive-definite.
  *
- * Uses the right-looking variant: for
- * each column j we compute `L[j,j] = sqrt(A[j,j] - sum_k L[j,k]^2)` and
- * `L[i,j] = (A[i,j] - sum_k L[i,k] * L[j,k]) / L[j,j]` for i > j.
+ * Uses column-wise left-looking Cholesky with 4-row-at-a-time f64x2 SIMD dot products.
  */
 export function matrix_cholesky(a: Float64Array, n: i32, l_out: Float64Array): i32 {
   const nn = checkedMul(n, n);
   checkLen(a.length, nn);
   checkLen(l_out.length, nn);
-  for (let i = 0; i < nn; i++) l_out[i] = 0.0;
 
-  for (let i = 0; i < n; i++) {
-    for (let j = 0; j <= i; j++) {
-      let sum: f64 = a[i * n + j];
-      for (let k = 0; k < j; k++) {
-        sum -= l_out[i * n + k] * l_out[j * n + k];
+  const aPtr: usize = a.dataStart;
+  const lPtr: usize = l_out.dataStart;
+  const stride: usize = (<usize>n) << 3;
+  memory.fill(lPtr, 0, (<usize>nn) << 3);
+
+  for (let j: i32 = 0; j < n; j++) {
+    const rowJ: usize = lPtr + (<usize>j) * stride;
+    const jOff: usize = (<usize>j) << 3;
+
+    // Diagonal element: L[j, j] = sqrt(A[j, j] - sum_{k<j} L[j, k]^2).
+    let d0 = f64x2.splat(0.0);
+    let d1 = f64x2.splat(0.0);
+    let k: i32 = 0;
+    const jEnd4: i32 = j & ~3;
+    const jEnd2: i32 = j & ~1;
+    for (; k < jEnd4; k += 4) {
+      const off: usize = (<usize>k) << 3;
+      const v0 = v128.load(rowJ + off);
+      const v1 = v128.load(rowJ + off + 16);
+      d0 = f64x2.add(d0, f64x2.mul(v0, v0));
+      d1 = f64x2.add(d1, f64x2.mul(v1, v1));
+    }
+    for (; k < jEnd2; k += 2) {
+      const off: usize = (<usize>k) << 3;
+      const v0 = v128.load(rowJ + off);
+      d0 = f64x2.add(d0, f64x2.mul(v0, v0));
+    }
+    const dSum = f64x2.add(d0, d1);
+    let diagDot: f64 = f64x2.extract_lane(dSum, 0) + f64x2.extract_lane(dSum, 1);
+    if (k < j) {
+      const v: f64 = load<f64>(rowJ + ((<usize>k) << 3));
+      diagDot += v * v;
+    }
+    const diagVal: f64 = load<f64>(aPtr + (<usize>j) * stride + jOff) - diagDot;
+    if (diagVal <= 0.0) return -1; // not positive-definite
+    const ljj: f64 = sqrt(diagVal);
+    store<f64>(rowJ + jOff, ljj);
+
+    // Off-diagonal column j: L[i, j] = (A[i, j] - dot(L[i, 0..j-1], L[j, 0..j-1])) / ljj.
+    // Process 4 rows at a time so L[j, 0..j-1] is loaded once per 4 rows.
+    let i: i32 = j + 1;
+    const iEnd4: i32 = j + 1 + ((n - j - 1) & ~3);
+    for (; i < iEnd4; i += 4) {
+      const r0: usize = lPtr + (<usize>i) * stride;
+      const r1: usize = r0 + stride;
+      const r2: usize = r1 + stride;
+      const r3: usize = r2 + stride;
+      let s00 = f64x2.splat(0.0);
+      let s01 = f64x2.splat(0.0);
+      let s10 = f64x2.splat(0.0);
+      let s11 = f64x2.splat(0.0);
+      let s20 = f64x2.splat(0.0);
+      let s21 = f64x2.splat(0.0);
+      let s30 = f64x2.splat(0.0);
+      let s31 = f64x2.splat(0.0);
+
+      let kk: i32 = 0;
+      for (; kk < jEnd4; kk += 4) {
+        const off: usize = (<usize>kk) << 3;
+        const lj0 = v128.load(rowJ + off);
+        const lj1 = v128.load(rowJ + off + 16);
+        s00 = f64x2.add(s00, f64x2.mul(v128.load(r0 + off), lj0));
+        s01 = f64x2.add(s01, f64x2.mul(v128.load(r0 + off + 16), lj1));
+        s10 = f64x2.add(s10, f64x2.mul(v128.load(r1 + off), lj0));
+        s11 = f64x2.add(s11, f64x2.mul(v128.load(r1 + off + 16), lj1));
+        s20 = f64x2.add(s20, f64x2.mul(v128.load(r2 + off), lj0));
+        s21 = f64x2.add(s21, f64x2.mul(v128.load(r2 + off + 16), lj1));
+        s30 = f64x2.add(s30, f64x2.mul(v128.load(r3 + off), lj0));
+        s31 = f64x2.add(s31, f64x2.mul(v128.load(r3 + off + 16), lj1));
       }
-      if (i == j) {
-        if (sum <= 0.0) return -1; // not positive-definite
-        l_out[i * n + j] = Math.sqrt(sum);
-      } else {
-        const ljj = l_out[j * n + j];
-        l_out[i * n + j] = sum / ljj;
+      for (; kk < jEnd2; kk += 2) {
+        const off: usize = (<usize>kk) << 3;
+        const lj0 = v128.load(rowJ + off);
+        s00 = f64x2.add(s00, f64x2.mul(v128.load(r0 + off), lj0));
+        s10 = f64x2.add(s10, f64x2.mul(v128.load(r1 + off), lj0));
+        s20 = f64x2.add(s20, f64x2.mul(v128.load(r2 + off), lj0));
+        s30 = f64x2.add(s30, f64x2.mul(v128.load(r3 + off), lj0));
       }
+
+      const t0 = f64x2.add(s00, s01);
+      const t1 = f64x2.add(s10, s11);
+      const t2 = f64x2.add(s20, s21);
+      const t3 = f64x2.add(s30, s31);
+      let dot0: f64 = f64x2.extract_lane(t0, 0) + f64x2.extract_lane(t0, 1);
+      let dot1: f64 = f64x2.extract_lane(t1, 0) + f64x2.extract_lane(t1, 1);
+      let dot2: f64 = f64x2.extract_lane(t2, 0) + f64x2.extract_lane(t2, 1);
+      let dot3: f64 = f64x2.extract_lane(t3, 0) + f64x2.extract_lane(t3, 1);
+      if (kk < j) {
+        const off: usize = (<usize>kk) << 3;
+        const lj: f64 = load<f64>(rowJ + off);
+        dot0 += load<f64>(r0 + off) * lj;
+        dot1 += load<f64>(r1 + off) * lj;
+        dot2 += load<f64>(r2 + off) * lj;
+        dot3 += load<f64>(r3 + off) * lj;
+      }
+      const a0: usize = aPtr + (<usize>i) * stride + jOff;
+      store<f64>(r0 + jOff, (load<f64>(a0) - dot0) / ljj);
+      store<f64>(r1 + jOff, (load<f64>(a0 + stride) - dot1) / ljj);
+      store<f64>(r2 + jOff, (load<f64>(a0 + stride * 2) - dot2) / ljj);
+      store<f64>(r3 + jOff, (load<f64>(a0 + stride * 3) - dot3) / ljj);
+    }
+
+    for (; i < n; i++) {
+      const r0: usize = lPtr + (<usize>i) * stride;
+      let s0 = f64x2.splat(0.0);
+      let s1 = f64x2.splat(0.0);
+      let kk: i32 = 0;
+      for (; kk < jEnd4; kk += 4) {
+        const off: usize = (<usize>kk) << 3;
+        s0 = f64x2.add(s0, f64x2.mul(v128.load(r0 + off), v128.load(rowJ + off)));
+        s1 = f64x2.add(s1, f64x2.mul(v128.load(r0 + off + 16), v128.load(rowJ + off + 16)));
+      }
+      for (; kk < jEnd2; kk += 2) {
+        const off: usize = (<usize>kk) << 3;
+        s0 = f64x2.add(s0, f64x2.mul(v128.load(r0 + off), v128.load(rowJ + off)));
+      }
+      const ts = f64x2.add(s0, s1);
+      let dot: f64 = f64x2.extract_lane(ts, 0) + f64x2.extract_lane(ts, 1);
+      if (kk < j) {
+        const off: usize = (<usize>kk) << 3;
+        dot += load<f64>(r0 + off) * load<f64>(rowJ + off);
+      }
+      store<f64>(r0 + jOff, (load<f64>(aPtr + (<usize>i) * stride + jOff) - dot) / ljj);
     }
   }
   return 0;
 }
 
 /**
- * Compute `A^-1` for a square n*n matrix via LU + column-wise back-solve.
+ * Shared 4-row-at-a-time f64x2 SIMD multi-RHS elimination step for `matrix_inverse`:
+ * for i in [rowStart, rowEnd): result[i, 0..n-1] -= work[i, j] * result[j, 0..n-1].
+ */
+function eliminateMultiRhsPtr(
+  resPtr: usize,
+  workPtr: usize,
+  stride: usize,
+  n: i32,
+  j: i32,
+  rowStart: i32,
+  rowEnd: i32
+): void {
+  const rowJ: usize = resPtr + (<usize>j) * stride;
+  const jOff: usize = (<usize>j) << 3;
+  const nEnd4: i32 = n & ~3;
+  const nEnd2: i32 = n & ~1;
+  let i: i32 = rowStart;
+  const iEnd4: i32 = rowStart + ((rowEnd - rowStart) & ~3);
+  for (; i < iEnd4; i += 4) {
+    const r0: usize = resPtr + (<usize>i) * stride;
+    const r1: usize = r0 + stride;
+    const r2: usize = r1 + stride;
+    const r3: usize = r2 + stride;
+    const w0: usize = workPtr + (<usize>i) * stride + jOff;
+    const m0: f64 = load<f64>(w0);
+    const m1: f64 = load<f64>(w0 + stride);
+    const m2: f64 = load<f64>(w0 + stride * 2);
+    const m3: f64 = load<f64>(w0 + stride * 3);
+    const vm0 = f64x2.splat(m0);
+    const vm1 = f64x2.splat(m1);
+    const vm2 = f64x2.splat(m2);
+    const vm3 = f64x2.splat(m3);
+
+    let c: i32 = 0;
+    for (; c < nEnd4; c += 4) {
+      const off: usize = (<usize>c) << 3;
+      const x0 = v128.load(rowJ + off);
+      const x1 = v128.load(rowJ + off + 16);
+      v128.store(r0 + off, f64x2.sub(v128.load(r0 + off), f64x2.mul(vm0, x0)));
+      v128.store(r0 + off + 16, f64x2.sub(v128.load(r0 + off + 16), f64x2.mul(vm0, x1)));
+      v128.store(r1 + off, f64x2.sub(v128.load(r1 + off), f64x2.mul(vm1, x0)));
+      v128.store(r1 + off + 16, f64x2.sub(v128.load(r1 + off + 16), f64x2.mul(vm1, x1)));
+      v128.store(r2 + off, f64x2.sub(v128.load(r2 + off), f64x2.mul(vm2, x0)));
+      v128.store(r2 + off + 16, f64x2.sub(v128.load(r2 + off + 16), f64x2.mul(vm2, x1)));
+      v128.store(r3 + off, f64x2.sub(v128.load(r3 + off), f64x2.mul(vm3, x0)));
+      v128.store(r3 + off + 16, f64x2.sub(v128.load(r3 + off + 16), f64x2.mul(vm3, x1)));
+    }
+    for (; c < nEnd2; c += 2) {
+      const off: usize = (<usize>c) << 3;
+      const x0 = v128.load(rowJ + off);
+      v128.store(r0 + off, f64x2.sub(v128.load(r0 + off), f64x2.mul(vm0, x0)));
+      v128.store(r1 + off, f64x2.sub(v128.load(r1 + off), f64x2.mul(vm1, x0)));
+      v128.store(r2 + off, f64x2.sub(v128.load(r2 + off), f64x2.mul(vm2, x0)));
+      v128.store(r3 + off, f64x2.sub(v128.load(r3 + off), f64x2.mul(vm3, x0)));
+    }
+    if (c < n) {
+      const off: usize = (<usize>c) << 3;
+      const x: f64 = load<f64>(rowJ + off);
+      store<f64>(r0 + off, load<f64>(r0 + off) - m0 * x);
+      store<f64>(r1 + off, load<f64>(r1 + off) - m1 * x);
+      store<f64>(r2 + off, load<f64>(r2 + off) - m2 * x);
+      store<f64>(r3 + off, load<f64>(r3 + off) - m3 * x);
+    }
+  }
+  for (; i < rowEnd; i++) {
+    const m0: f64 = load<f64>(workPtr + (<usize>i) * stride + jOff);
+    if (m0 == 0.0) continue;
+    const r0: usize = resPtr + (<usize>i) * stride;
+    const vm0 = f64x2.splat(m0);
+    let c: i32 = 0;
+    for (; c < nEnd4; c += 4) {
+      const off: usize = (<usize>c) << 3;
+      v128.store(r0 + off, f64x2.sub(v128.load(r0 + off), f64x2.mul(vm0, v128.load(rowJ + off))));
+      v128.store(
+        r0 + off + 16,
+        f64x2.sub(v128.load(r0 + off + 16), f64x2.mul(vm0, v128.load(rowJ + off + 16)))
+      );
+    }
+    for (; c < nEnd2; c += 2) {
+      const off: usize = (<usize>c) << 3;
+      v128.store(r0 + off, f64x2.sub(v128.load(r0 + off), f64x2.mul(vm0, v128.load(rowJ + off))));
+    }
+    if (c < n) {
+      const off: usize = (<usize>c) << 3;
+      store<f64>(r0 + off, load<f64>(r0 + off) - m0 * load<f64>(rowJ + off));
+    }
+  }
+}
+
+/**
+ * Compute `A^-1` for a square n*n matrix via SIMD LU + row-vectorized multi-RHS
+ * forward/backward substitution across all `n` columns simultaneously.
  *
- * `work` is a scratch buffer of length >= n*n: it holds the in-place LU
- * factorization. Size it n*n + n and the row permutation lives in its tail too,
- * so the call allocates nothing; with exactly n*n the permutation is allocated
- * internally, which the stub runtime never frees. The solution vectors are
- * solved in place in `result`.
- *
- * Returns 0 on success, -1 if A is singular (in which case `result`
- * is left zeroed).
+ * `work` is a scratch buffer of length >= n*n (size n*n + n to avoid allocating perm).
+ * Returns 0 on success, -1 if A is singular (in which case `result` is left zeroed).
  */
 export function matrix_inverse(
   a: Float64Array,
@@ -365,88 +817,113 @@ export function matrix_inverse(
   checkLen(result.length, nn);
   checkLen(work.length, nn);
   if (n == 0) return 0;
-  // Copy A into the work buffer; LU will eliminate in place.
-  for (let i = 0; i < nn; i++) work[i] = a[i];
 
-  // The row permutation lives in `work`'s tail when the caller sized it n*n + n (the
-  // stub runtime never frees, so an internal array leaked n*4 bytes per call); a caller
-  // passing exactly n*n still works, with the internal fallback.
-  const permInWork = work.length >= n * n + n;
+  const workPtr: usize = work.dataStart;
+  const resPtr: usize = result.dataStart;
+  const stride: usize = (<usize>n) << 3;
+
+  memory.copy(workPtr, a.dataStart, (<usize>nn) << 3);
+
+  const permInWork: bool = work.length >= nn + n;
   const permFallback: Int32Array | null = permInWork ? null : new Int32Array(n);
-  const permBase = n * n;
-  for (let i = 0; i < n; i++) {
-    if (permInWork) work[permBase + i] = <f64>i;
-    else permFallback![i] = i;
+  const permF64Ptr: usize = workPtr + ((<usize>nn) << 3);
+  const permI32Ptr: usize = permInWork ? 0 : permFallback!.dataStart;
+  for (let i: i32 = 0; i < n; i++) {
+    if (permInWork) store<f64>(permF64Ptr + ((<usize>i) << 3), <f64>i);
+    else store<i32>(permI32Ptr + ((<usize>i) << 2), i);
   }
 
-  // Doolittle LU with partial pivoting — same algorithm as
-  // matrix_lu_decompose, just inline so we can re-use the factored
-  // buffer for the back-solve below.
-  for (let k = 0; k < n - 1; k++) {
-    let maxVal: f64 = Math.abs(work[k * n + k]);
+  // SIMD Doolittle LU with partial pivoting.
+  for (let k: i32 = 0; k < n - 1; k++) {
+    const kOff: usize = (<usize>k) << 3;
+    let maxVal: f64 = abs(load<f64>(workPtr + (<usize>k) * stride + kOff));
     let pivotRow: i32 = k;
-    for (let i = k + 1; i < n; i++) {
-      const v = Math.abs(work[i * n + k]);
+    let scanPtr: usize = workPtr + (<usize>(k + 1)) * stride + kOff;
+    for (let i: i32 = k + 1; i < n; i++) {
+      const v: f64 = abs(load<f64>(scanPtr));
       if (v > maxVal) {
         maxVal = v;
         pivotRow = i;
       }
+      scanPtr += stride;
     }
-    if (pivotIsZero(work, n, pivotRow, k, maxVal)) {
-      for (let i = 0; i < n * n; i++) result[i] = 0.0;
+    if (pivotIsZeroPtr(workPtr, n, pivotRow, k, maxVal)) {
+      memory.fill(resPtr, 0, (<usize>nn) << 3);
       return -1;
     }
     if (pivotRow != k) {
-      for (let j = 0; j < n; j++) {
-        const tmp = work[k * n + j];
-        work[k * n + j] = work[pivotRow * n + j];
-        work[pivotRow * n + j] = tmp;
-      }
+      swapRowsPtr(workPtr + (<usize>k) * stride, workPtr + (<usize>pivotRow) * stride, n);
       if (permInWork) {
-        const tmp = work[permBase + k];
-        work[permBase + k] = work[permBase + pivotRow];
-        work[permBase + pivotRow] = tmp;
+        const offK: usize = (<usize>k) << 3;
+        const offP: usize = (<usize>pivotRow) << 3;
+        const tmp: f64 = load<f64>(permF64Ptr + offK);
+        store<f64>(permF64Ptr + offK, load<f64>(permF64Ptr + offP));
+        store<f64>(permF64Ptr + offP, tmp);
       } else {
-        const fb = permFallback!;
-        const tmp = fb[k];
-        fb[k] = fb[pivotRow];
-        fb[pivotRow] = tmp;
+        const offK: usize = (<usize>k) << 2;
+        const offP: usize = (<usize>pivotRow) << 2;
+        const tmp: i32 = load<i32>(permI32Ptr + offK);
+        store<i32>(permI32Ptr + offK, load<i32>(permI32Ptr + offP));
+        store<i32>(permI32Ptr + offP, tmp);
       }
     }
-    const pivot = work[k * n + k];
-    for (let i = k + 1; i < n; i++) {
-      const factor: f64 = work[i * n + k] / pivot;
-      work[i * n + k] = factor;
-      for (let j = k + 1; j < n; j++) {
-        work[i * n + j] -= factor * work[k * n + j];
-      }
-    }
+    luEliminateColumnPtr(workPtr, n, k);
   }
-  if (pivotIsZero(work, n, n - 1, n - 1, Math.abs(work[(n - 1) * n + (n - 1)]))) {
-    for (let i = 0; i < n * n; i++) result[i] = 0.0;
+  if (
+    pivotIsZeroPtr(
+      workPtr,
+      n,
+      n - 1,
+      n - 1,
+      abs(load<f64>(workPtr + ((<usize>((n - 1) * n + (n - 1))) << 3)))
+    )
+  ) {
+    memory.fill(resPtr, 0, (<usize>nn) << 3);
     return -1;
   }
 
-  // Solve A * X = I one column at a time, with x held in result's column itself: the
-  // forward pass reads only earlier entries of it and the back pass only later ones, so
-  // no scratch vector is needed. The right-hand side is the unit vector e_col, so
-  // b[perm[i]] is just (perm[i] == col).
-  for (let col = 0; col < n; col++) {
-    // Forward substitution: L * y = P * b. Since L has unit diagonal,
-    // y[i] = b[perm[i]] - sum_{j<i} L[i,j] * y[j].
-    for (let i = 0; i < n; i++) {
-      const p: i32 = permInWork ? <i32>work[permBase + i] : permFallback![i];
-      let sum: f64 = p == col ? 1.0 : 0.0;
-      for (let j = 0; j < i; j++) sum -= work[i * n + j] * result[j * n + col];
-      result[i * n + col] = sum;
+  // Initialize result = P (permuted identity: row i has 1.0 at col = perm[i]).
+  memory.fill(resPtr, 0, (<usize>nn) << 3);
+  for (let i: i32 = 0; i < n; i++) {
+    const p: i32 = permInWork
+      ? <i32>load<f64>(permF64Ptr + ((<usize>i) << 3))
+      : load<i32>(permI32Ptr + ((<usize>i) << 2));
+    store<f64>(resPtr + (<usize>i) * stride + ((<usize>p) << 3), 1.0);
+  }
+
+  const nEnd4: i32 = n & ~3;
+  const nEnd2: i32 = n & ~1;
+
+  // Row-vectorized multi-RHS forward substitution: L * Y = P (in-place in result).
+  for (let j: i32 = 0; j < n - 1; j++) {
+    eliminateMultiRhsPtr(resPtr, workPtr, stride, n, j, j + 1, n);
+  }
+
+  // Row-vectorized multi-RHS backward substitution: U * X = Y (in-place in result).
+  for (let j: i32 = n - 1; j >= 0; j--) {
+    const rowJ: usize = resPtr + (<usize>j) * stride;
+    const jOff: usize = (<usize>j) << 3;
+    const ujj: f64 = load<f64>(workPtr + (<usize>j) * stride + jOff);
+    const vUjj = f64x2.splat(ujj);
+
+    // Scale row j by 1 / U[j, j] using exact IEEE f64x2.div.
+    let c: i32 = 0;
+    for (; c < nEnd4; c += 4) {
+      const off: usize = (<usize>c) << 3;
+      v128.store(rowJ + off, f64x2.div(v128.load(rowJ + off), vUjj));
+      v128.store(rowJ + off + 16, f64x2.div(v128.load(rowJ + off + 16), vUjj));
+    }
+    for (; c < nEnd2; c += 2) {
+      const off: usize = (<usize>c) << 3;
+      v128.store(rowJ + off, f64x2.div(v128.load(rowJ + off), vUjj));
+    }
+    if (c < n) {
+      const off: usize = (<usize>c) << 3;
+      store<f64>(rowJ + off, load<f64>(rowJ + off) / ujj);
     }
 
-    // Backward substitution: U * x = y.
-    for (let ii = 0; ii < n; ii++) {
-      const i = n - 1 - ii;
-      let sum: f64 = result[i * n + col];
-      for (let j = i + 1; j < n; j++) sum -= work[i * n + j] * result[j * n + col];
-      result[i * n + col] = sum / work[i * n + i];
+    if (j > 0) {
+      eliminateMultiRhsPtr(resPtr, workPtr, stride, n, j, 0, j);
     }
   }
 
@@ -454,54 +931,41 @@ export function matrix_inverse(
 }
 
 /**
- * Determinant of a square n*n matrix via LU.
+ * Determinant of a square n*n matrix via SIMD LU.
  *
- * Returns `det(A)`. Returns 0.0 when a pivot of steps 0 to n-2 is zero by the pivot rule
- * of the file header. The last pivot is multiplied in without a test, as in LAPACK, so the
- * determinant of a rank-deficient matrix is a rounding residue (about 1e-17 of the scale),
- * not 0. A caller that needs a singularity flag uses `matrix_lu_decompose`.
- * The exponent of the product is tracked separately so differently scaled pivots can cancel.
- *
+ * Returns `det(A)`. Returns 0.0 when a pivot of steps 0 to n-2 is zero by the pivot rule.
  * `work` is a scratch Float64Array of length >= n*n.
  */
 export function matrix_determinant(a: Float64Array, n: i32, work: Float64Array): f64 {
   const nn = checkedMul(n, n);
   checkLen(a.length, nn);
   checkLen(work.length, nn);
-  for (let i = 0; i < nn; i++) work[i] = a[i];
 
-  // Only the parity of the row swaps matters, so no permutation array is kept (one was
-  // allocated and never read, leaking n*4 bytes per call under the stub runtime).
+  const workPtr: usize = work.dataStart;
+  const stride: usize = (<usize>n) << 3;
+  memory.copy(workPtr, a.dataStart, (<usize>nn) << 3);
 
   let swaps: i32 = 0;
 
-  for (let k = 0; k < n - 1; k++) {
-    let maxVal: f64 = Math.abs(work[k * n + k]);
+  for (let k: i32 = 0; k < n - 1; k++) {
+    const kOff: usize = (<usize>k) << 3;
+    let maxVal: f64 = abs(load<f64>(workPtr + (<usize>k) * stride + kOff));
     let pivotRow: i32 = k;
-    for (let i = k + 1; i < n; i++) {
-      const v = Math.abs(work[i * n + k]);
+    let scanPtr: usize = workPtr + (<usize>(k + 1)) * stride + kOff;
+    for (let i: i32 = k + 1; i < n; i++) {
+      const v: f64 = abs(load<f64>(scanPtr));
       if (v > maxVal) {
         maxVal = v;
         pivotRow = i;
       }
+      scanPtr += stride;
     }
-    if (pivotIsZero(work, n, pivotRow, k, maxVal)) return 0.0;
+    if (pivotIsZeroPtr(workPtr, n, pivotRow, k, maxVal)) return 0.0;
     if (pivotRow != k) {
-      for (let j = 0; j < n; j++) {
-        const tmp = work[k * n + j];
-        work[k * n + j] = work[pivotRow * n + j];
-        work[pivotRow * n + j] = tmp;
-      }
+      swapRowsPtr(workPtr + (<usize>k) * stride, workPtr + (<usize>pivotRow) * stride, n);
       swaps++;
     }
-    const pivot = work[k * n + k];
-    for (let i = k + 1; i < n; i++) {
-      const factor: f64 = work[i * n + k] / pivot;
-      work[i * n + k] = factor;
-      for (let j = k + 1; j < n; j++) {
-        work[i * n + j] -= factor * work[k * n + j];
-      }
-    }
+    luEliminateColumnPtr(workPtr, n, k);
   }
 
   // det(A) = (-1)^swaps * product(diag(U)).

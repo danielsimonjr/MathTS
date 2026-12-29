@@ -34,7 +34,11 @@ import type {
   TypedOperand,
 } from './kernel-types.js';
 import { broadcastShape } from './broadcasting.js';
-import { couldMeetWasmGemmThreshold, isWasmGemmReady, tryBinaryEinsumGemm } from './einsum-gemm.js';
+import {
+  couldMeetGemmThreshold,
+  isGemmLoweringEnabled,
+  tryBinaryEinsumGemm,
+} from './einsum-gemm.js';
 
 /**
  * Describes an einsum contraction for `Tensor.einsum`: contracted axis pairs and output (free) axes.
@@ -122,10 +126,10 @@ function tryEinsumSpecGemm(
   const opA = operands[0]!;
   const opB = operands[1]!;
   if (
-    !isWasmGemmReady() ||
+    !isGemmLoweringEnabled() ||
     !isFloat64DenseOperand(opA) ||
     !isFloat64DenseOperand(opB) ||
-    !couldMeetWasmGemmThreshold(sizeOf(opA.shape), sizeOf(opB.shape), sizeOf(freeSizes))
+    !couldMeetGemmThreshold(sizeOf(opA.shape), sizeOf(opB.shape), sizeOf(freeSizes))
   ) {
     return null;
   }
@@ -165,7 +169,8 @@ function tryEinsumSpecGemm(
     labelsA,
     labelsB,
     outputLabels,
-    labelDims
+    labelDims,
+    true
   );
 }
 
@@ -579,8 +584,8 @@ function executeDirectContraction<T extends TypedOperand>(
     outDtype === 'float64' &&
     operands[0]!.dtype === 'float64' &&
     operands[1]!.dtype === 'float64' &&
-    isWasmGemmReady() &&
-    couldMeetWasmGemmThreshold(operands[0]!.size, operands[1]!.size, outSize)
+    isGemmLoweringEnabled() &&
+    couldMeetGemmThreshold(operands[0]!.size, operands[1]!.size, outSize)
   ) {
     const opA = operands[0]!;
     const opB = operands[1]!;

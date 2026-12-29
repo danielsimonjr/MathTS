@@ -112,3 +112,21 @@ it.each(cases)('preserves errors thrown by caller-supplied $dependency implement
       expect(thrown(() => fn(...row.valid))).toBe(sentinel);
   }
 });
+
+it.each(['identity', 'abs', 'divideScalar', 'unaryMinus', 'multiply', 'addScalar'])(
+  'inv forwards numeric elimination to the caller-supplied %s',
+  (dependency) => {
+    const sentinel = new Error(dependency);
+    const fail = () => {
+      throw sentinel;
+    };
+    const values = [
+      [3, 1, 0],
+      [1, 3, 1],
+      [0, 1, 3],
+    ];
+    for (const fn of operations(shim, { ...cases[0], dependency }, fail)) {
+      expect(thrown(() => fn(values))).toBe(sentinel);
+    }
+  }
+);

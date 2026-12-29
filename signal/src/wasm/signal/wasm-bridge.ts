@@ -168,7 +168,7 @@ export function welchPSDJS(
   const psdLen = Math.floor(frameLength / 2) + 1;
   const psd = new Float64Array(psdLen);
   const hop = frameLength - overlap;
-  const fftLen = _nextPow2(frameLength);
+  _nextPow2(frameLength);
 
   // Window coefficients
   const win = options?.coefficients ?? new Float64Array(frameLength).fill(1);
@@ -180,38 +180,23 @@ export function welchPSDJS(
   }
   winPower /= frameLength;
 
-  // A power-of-two frame uses the radix-2 FFT. Any other frame needs the DFT of exactly
-  // frameLength points (Bluestein, `fftExactFloat64`): zero-padding to fftLen would put bin k
-  // at k / fftLen, not k / frameLength.
-  const exact = fftLen !== frameLength;
-  const frameRe = new Float64Array(exact ? frameLength : 0);
-  const frameIm = new Float64Array(exact ? frameLength : 0);
+  const frameRe = new Float64Array(frameLength);
 
   let numFrames = 0;
   let start = 0;
-  const fftData = new Float64Array(fftLen * 2);
 
   while (start + frameLength <= n) {
     const offset = segmentOffset(samples, start, frameLength, options?.detrend ?? false);
-    if (exact) {
-      for (let i = 0; i < frameLength; i++) frameRe[i] = (samples[start + i] - offset) * win[i];
-      const spectrum = fftExactFloat64(frameRe, frameIm, false);
-      for (let k = 0; k < psdLen; k++) {
-        const re = spectrum.real[k];
-        const im = spectrum.imag[k];
-        psd[k] += re * re + im * im;
-      }
-    } else {
-      fftData.fill(0);
-      for (let i = 0; i < frameLength; i++) {
-        fftData[i * 2] = (samples[start + i] - offset) * win[i];
-      }
-      _fftInterleavedJS(fftData, fftLen, false);
-      for (let k = 0; k < psdLen; k++) {
-        const re = fftData[k * 2];
-        const im = fftData[k * 2 + 1];
-        psd[k] += re * re + im * im;
-      }
+    for (let i = 0; i < frameLength; i++) frameRe[i] = (samples[start + i] - offset) * win[i];
+    // `fftExactFloat64` uses the packed real FFT for power-of-two lengths and cached-plan
+    // Bluestein for non-power-of-two lengths.
+    const spectrum = fftExactFloat64(frameRe, undefined, false);
+    const sRe = spectrum.real;
+    const sIm = spectrum.imag;
+    for (let k = 0; k < psdLen; k++) {
+      const re = sRe[k];
+      const im = sIm[k];
+      psd[k] += re * re + im * im;
     }
     numFrames++;
     start += hop;

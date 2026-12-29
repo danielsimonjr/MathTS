@@ -1,5 +1,5 @@
 /**
- * Dogfood #1157 - rank decides by a QR with column pivoting and uses the SVD only near the cutoff.
+ * Dogfood #1157 - rank uses shifted Cholesky and pivoted QR before falling back to SVD.
  *
  * The decision must equal the singular-value rule `count(S > max(S) * max(m, n) * eps)`. A matrix
  * is built from a chosen spectrum (U diag(s) V^T, U and V orthogonal), so the expected rank is
@@ -58,7 +58,7 @@ function svdRule(A: number[][]): number {
 }
 
 describe('#1157 the QR decision of rank equals the singular-value rule', () => {
-  for (const n of [6, 24]) {
+  for (const n of [6, 24, 48]) {
     const cut = n * Number.EPSILON; // the cutoff for sigma_max = 1
     const spectrum = (smallest: number): number[] =>
       Array.from({ length: n }, (_, i) => (i === n - 1 ? smallest : 1 / (1 + i)));
@@ -87,6 +87,17 @@ describe('#1157 the QR decision of rank equals the singular-value rule', () => {
       }
     });
   }
+
+  it.each([39, 40, 41])('preserves wide row rank, cutoffs and dependencies for %d rows', (n) => {
+    const wide = Array.from({ length: n }, (_, i) =>
+      Array.from({ length: n + 5 }, (_, j) => (j === i ? 1 : 0))
+    );
+    expect(rank(wide)).toBe(n);
+    expect(rank(wide, 2)).toBe(0);
+    wide[n - 1] = wide[0].slice();
+    expect(rank(wide)).toBe(n - 1);
+    expect(rank(wide)).toBe(svdRule(wide));
+  });
 
   it('a rank-deficient product, a Hilbert matrix and a Kahan matrix equal the singular-value rule', () => {
     const rnd = lcg(99);

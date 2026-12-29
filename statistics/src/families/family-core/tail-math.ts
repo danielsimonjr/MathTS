@@ -6,7 +6,13 @@ import {
   logGammaTailLargeShape,
 } from '@danielsimonjr/mathts-core/special';
 import { erfcxReal as erfcx } from '../../probability-laws/erfcx-real.js';
-import { type ContinuousTails, _normalQuantileStd, invertContinuousQuantile } from '../scalars.js';
+import {
+  type ContinuousTails,
+  type InvertInitial,
+  _normalQuantileStd,
+  invertContinuousQuantile,
+  invertMonotoneTail,
+} from '../scalars.js';
 import { type f64 } from '../types.js';
 
 const SQRT_HALF_PI = Math.sqrt(Math.PI / 2);
@@ -292,53 +298,12 @@ export function invertContinuousSf(
   q: f64,
   tails: ContinuousTails,
   support: 'real' | 'positive' | 'unit',
-  initial: { lo: f64; hi: f64 }
+  initial: InvertInitial
 ): f64 {
   if (q > 0.5) {
     return invertContinuousQuantile(1 - q, tails, support, initial);
   }
-  // sf(x) is non-increasing in x. We want x with sf(x) == q; below(x) means x is too small (sf(x) > q).
-  const below = (x: f64): boolean => tails.sf(x) > q;
-  let lo = initial.lo;
-  let hi = initial.hi;
-  const minLo = support === 'real' ? -Infinity : 0;
-  const maxHi = support === 'unit' ? 1 : Infinity;
-
-  for (let i = 0; i < MAX_BRACKET_STEPS && below(hi); i++) {
-    lo = Math.max(lo, hi);
-    if (hi === maxHi) break;
-    const next0 = hi > 0 ? hi * 2 : hi < 0 ? hi / 2 : 1;
-    let next = next0;
-    if (!(next > hi) || next > maxHi) next = maxHi;
-    if (next === hi) break;
-    hi = next;
-  }
-  for (let i = 0; i < MAX_BRACKET_STEPS && !below(lo) && lo > minLo; i++) {
-    hi = Math.min(hi, lo);
-    let next: f64;
-    if (support === 'positive' || support === 'unit') {
-      next = lo / 2;
-      if (!(next < lo)) next = 0;
-    } else {
-      next = lo < 0 ? lo * 2 : lo > 0 ? lo / 2 : -1;
-      if (!Number.isFinite(next)) next = -Number.MAX_VALUE;
-    }
-    if (next < minLo) next = minLo;
-    if (next === lo) break;
-    lo = next;
-  }
-  for (let i = 0; i < MAX_BISECTION_STEPS; i++) {
-    const mid = splitMidpoint(lo, hi);
-    if (!(mid > lo && mid < hi)) break;
-    if (below(mid)) lo = mid;
-    else hi = mid;
-  }
-  if (lo === hi) return lo;
-  const eLo = Math.abs(tails.sf(lo) - q);
-  const eHi = Math.abs(tails.sf(hi) - q);
-  if (Number.isNaN(eLo)) return hi;
-  if (Number.isNaN(eHi)) return lo;
-  return eHi <= eLo ? hi : lo;
+  return invertMonotoneTail(q, tails.sf, true, tails.pdf, support, initial);
 }
 
 /**

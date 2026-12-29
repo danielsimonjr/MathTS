@@ -14,6 +14,7 @@ import {
   createDocument,
   readDocument,
   saveDocument,
+  type ParseResult,
   parseWorkbook,
   editCell,
   extractWorkbook,
@@ -56,6 +57,29 @@ describe('native workbook file API', () => {
       /already exists/
     );
     expect(readFileSync(yaml)).toEqual(input.bytes);
+  });
+
+  it('keeps the verified baseline private when a consumer edits the parsed MDZ snapshot', () => {
+    createDocument(archive, sample);
+    const input = readDocument(archive);
+    const parsed: ParseResult = Reflect.get(input, Symbol.for('mathts.workbook.parsedResult'));
+    const model = parsed.workbook!;
+    model.cells[0].content = '24';
+    const saved = saveDocument(archive, model, input);
+    expect(saved.sha256).not.toBe(input.sha256);
+    const reopened = extractWorkbook(readFileSync(archive)).toString('utf8');
+    expect(parseWorkbook(reopened).workbook?.cells[0].content).toBe('24');
+    expect(reopened).toContain('# private note');
+  });
+
+  it('refuses detached YAML text before using or populating the shared source cache', () => {
+    const input = createDocument(yaml, sample);
+    const model = parseWorkbook(input.content).workbook!;
+    const changed = setMetadata(model, { title: 'Changed' });
+    const detached = { ...input, content: input.content.replace('Original', 'Changed') };
+    expect(() => saveDocument(yaml, changed, detached)).toThrow(/snapshot/);
+    expect(readFileSync(yaml)).toEqual(input.bytes);
+    expect(saveDocument(yaml, model, input).bytes).toEqual(input.bytes);
   });
 
   it('regenerates a verified preview while retaining ID, creation time and custom source fields', () => {

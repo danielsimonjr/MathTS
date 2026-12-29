@@ -39,8 +39,11 @@ import {
 import {
   OPERATOR_SYMBOLS,
   RADICAL_SYMBOLS,
+  isLatinOrGreekCode,
   isLatinOrGreekLetter,
+  isMathDigitCodePair,
   isMathDigitPair,
+  isMathLetterCodePair,
   isMathLetterPair,
 } from './char-classes.js';
 
@@ -127,53 +130,137 @@ export interface ParseOptions {
   worksheet?: boolean;
 }
 
-// Operator lookup tables, hoisted so they are built once (not per parse call).
-// Consult with hasOwnProperty so inherited keys (e.g. 'constructor') never match.
-const RELATIONAL_OPERATORS: Readonly<Record<string, string>> = Object.freeze({
-  '==': 'equal',
-  '!=': 'unequal',
-  '<': 'smaller',
-  '>': 'larger',
-  '<=': 'smallerEq',
-  '>=': 'largerEq',
-});
+// Single-character ASCII delimiters that are never prefixes of a 2-character delimiter or number.
+// Indexed by charCode (< 128) for O(1) zero-allocation tokenization.
+const SINGLE_CHAR_DELIM: ReadonlyArray<string | undefined> = (() => {
+  const table: Array<string | undefined> = new Array(128);
+  for (const ch of [
+    ',',
+    '(',
+    ')',
+    '[',
+    ']',
+    '{',
+    '}',
+    '"',
+    "'",
+    ';',
+    '+',
+    '-',
+    '*',
+    '/',
+    '%',
+    '~',
+    '&',
+    '|',
+  ]) {
+    table[ch.charCodeAt(0)] = ch;
+  }
+  return table;
+})();
 
-const SHIFT_OPERATORS: Readonly<Record<string, string>> = Object.freeze({
-  '<<': 'leftShift',
-  '>>': 'rightArithShift',
-  '>>>': 'rightLogShift',
-});
+const EMPTY_EXTRA_NODES: Record<string, NodeConstructor> = Object.freeze({});
+const EMPTY_PARSE_OPTIONS: ParseOptions = Object.freeze({});
 
-const CONVERSION_OPERATORS: Readonly<Record<string, string>> = Object.freeze({
-  to: 'to',
-  in: 'to', // alias of 'to'
-});
+function isAsciiAlphaCode(code: number): boolean {
+  return (code >= 97 && code <= 122) || (code >= 65 && code <= 90) || code === 95 || code === 36;
+}
 
-const ADD_SUBTRACT_OPERATORS: Readonly<Record<string, string>> = Object.freeze({
-  '+': 'add',
-  '-': 'subtract',
-});
+function isAsciiDigitCode(code: number): boolean {
+  return code >= 48 && code <= 57;
+}
 
-const MULTIPLY_DIVIDE_OPERATORS: Readonly<Record<string, string>> = Object.freeze({
-  '*': 'multiply',
-  '.*': 'dotMultiply',
-  '/': 'divide',
-  './': 'dotDivide',
-  '%': 'mod',
-  mod: 'mod',
-});
+function isAsciiAlphaNumCode(code: number): boolean {
+  return (
+    (code >= 97 && code <= 122) ||
+    (code >= 65 && code <= 90) ||
+    (code >= 48 && code <= 57) ||
+    code === 95 ||
+    code === 36
+  );
+}
 
-const UNARY_OPERATORS: Readonly<Record<string, string>> = Object.freeze({
-  '-': 'unaryMinus',
-  '+': 'unaryPlus',
-  '~': 'bitNot',
-  not: 'not',
-});
+function relationalFn(tok: string): string | undefined {
+  switch (tok) {
+    case '==':
+      return 'equal';
+    case '!=':
+      return 'unequal';
+    case '<':
+      return 'smaller';
+    case '>':
+      return 'larger';
+    case '<=':
+      return 'smallerEq';
+    case '>=':
+      return 'largerEq';
+    default:
+      return undefined;
+  }
+}
 
-const POSTFIX_OPERATORS: Readonly<Record<string, string>> = Object.freeze({
-  '!': 'factorial',
-  "'": 'ctranspose',
-});
+function shiftFn(tok: string): string | undefined {
+  switch (tok) {
+    case '<<':
+      return 'leftShift';
+    case '>>':
+      return 'rightArithShift';
+    case '>>>':
+      return 'rightLogShift';
+    default:
+      return undefined;
+  }
+}
+
+function multiplyDivideFn(tok: string): string | undefined {
+  switch (tok) {
+    case '*':
+      return 'multiply';
+    case '/':
+      return 'divide';
+    case '%':
+    case 'mod':
+      return 'mod';
+    case '.*':
+      return 'dotMultiply';
+    case './':
+      return 'dotDivide';
+    default:
+      return undefined;
+  }
+}
+
+function unaryFn(tok: string): string | undefined {
+  switch (tok) {
+    case '-':
+      return 'unaryMinus';
+    case '+':
+      return 'unaryPlus';
+    case '~':
+      return 'bitNot';
+    case 'not':
+      return 'not';
+    default:
+      return undefined;
+  }
+}
+
+function isNamedDelimiter(tok: string): boolean {
+  const len = tok.length;
+  if (len < 2 || len > 3) return false;
+  switch (tok) {
+    case 'mod':
+    case 'to':
+    case 'in':
+    case 'and':
+    case 'xor':
+    case 'or':
+    case 'not':
+      return true;
+    default:
+      return false;
+  }
+}
 
 /** The node classes of the parse dependencies. */
 const NODE_CLASS_NAMES = [
@@ -335,10 +422,10 @@ export const createParse = /* #__PURE__ */ factory(
         if (expression.length > MAX_EXPRESSION_LENGTH) {
           throw new ParseError(`expression exceeds ${MAX_EXPRESSION_LENGTH} characters`);
         }
-        return parseStart(expression, {});
+        return parseStart(expression, EMPTY_PARSE_OPTIONS);
       },
       'Array | Matrix': function (expressions: unknown) {
-        return parseMultiple(expressions, {});
+        return parseMultiple(expressions, EMPTY_PARSE_OPTIONS);
       },
       'string, Object': function (expression: string, options: ParseOptions): MathNode {
         if (expression.length > MAX_EXPRESSION_LENGTH) {
@@ -349,7 +436,7 @@ export const createParse = /* #__PURE__ */ factory(
       'Array | Matrix, Object': parseMultiple,
     });
 
-    function parseMultiple(expressions: unknown, options: ParseOptions = {}) {
+    function parseMultiple(expressions: unknown, options: ParseOptions = EMPTY_PARSE_OPTIONS) {
       // parse an array or matrix with expressions
       return deepMap(expressions, function (elem: unknown): MathNode {
         if (typeof elem !== 'string') throw new TypeError('String expected');
@@ -414,15 +501,6 @@ export const createParse = /* #__PURE__ */ factory(
       or: true,
       not: true,
     };
-
-    const CONSTANTS: Record<string, boolean | null | undefined> = {
-      true: true,
-      false: false,
-      null: null,
-      undefined,
-    };
-
-    const NUMERIC_CONSTANTS = ['NaN', 'Infinity'];
 
     const ESCAPE_CHARACTERS: Record<string, string> = {
       '"': '"',
@@ -520,12 +598,457 @@ export const createParse = /* #__PURE__ */ factory(
       );
     }
 
+    // Per-parse cached flags & config (saved/restored on re-entry in parseStart).
+    let useFastTokenizer = true;
+    let activeHasExtraNodes = false;
+    let activeConfig: NumberTypeConfig | undefined;
+
+    function isDefaultAlphaAt(expr: string, len: number, idx: number): boolean {
+      const code = expr.charCodeAt(idx);
+      if (isLatinOrGreekCode(code)) return true;
+      if (compatSyntax && (code === 0x00d7 || code === 0x00f7)) return true;
+      if (code === 0xd835 && idx + 1 < len) {
+        const nextCode = expr.charCodeAt(idx + 1);
+        if (isMathLetterCodePair(code, nextCode)) return true;
+        if (compatSyntax && isMathDigitCodePair(code, nextCode)) return true;
+      }
+      if (idx > 0 && expr.charCodeAt(idx - 1) === 0xd835) {
+        if (isMathLetterCodePair(0xd835, code)) return true;
+        if (compatSyntax && isMathDigitCodePair(0xd835, code)) return true;
+      }
+      return false;
+    }
+
+    function isDecimalDotAt(expr: string, len: number, idx: number, worksheet: boolean): boolean {
+      if (idx >= len || expr.charCodeAt(idx) !== 46) return false;
+      if (idx + 1 >= len) return true;
+      const nextCode = expr.charCodeAt(idx + 1);
+      if (nextCode === 47 || nextCode === 42 || nextCode === 94) return false;
+      if (worksheet && nextCode === 46) return false;
+      return true;
+    }
+
+    function scanFastNumber(state: ParserState, expr: string, len: number, start: number): void {
+      state.tokenType = TOKENTYPE.NUMBER;
+      let i = start;
+      const c0 = expr.charCodeAt(i);
+
+      // Binary, octal, or hex literal (`0b`, `0o`, `0x`)
+      if (c0 === 48 && i + 1 < len) {
+        const c1 = expr.charCodeAt(i + 1);
+        if (c1 === 98 || c1 === 111 || c1 === 120) {
+          i += 2;
+          while (
+            i < len &&
+            (isAsciiAlphaNumCode(expr.charCodeAt(i)) || isDefaultAlphaAt(expr, len, i))
+          ) {
+            i++;
+          }
+          if (i < len && expr.charCodeAt(i) === 46) {
+            i++;
+            while (
+              i < len &&
+              (isAsciiAlphaNumCode(expr.charCodeAt(i)) || isDefaultAlphaAt(expr, len, i))
+            ) {
+              i++;
+            }
+          } else if (i < len && expr.charCodeAt(i) === 105) {
+            i++;
+            while (i < len && isAsciiDigitCode(expr.charCodeAt(i))) i++;
+          }
+          state.token = expr.slice(start, i);
+          state.index = i;
+          return;
+        }
+      }
+
+      if (c0 === 46) {
+        i++;
+      } else {
+        while (i < len && isAsciiDigitCode(expr.charCodeAt(i))) i++;
+        if (isDecimalDotAt(expr, len, i, state.worksheet)) {
+          i++;
+        }
+      }
+
+      while (i < len && isAsciiDigitCode(expr.charCodeAt(i))) i++;
+
+      // Exponential notation: "2.3e-4", "1.23e50", "2e+4"
+      if (i < len) {
+        const ec = expr.charCodeAt(i);
+        if (ec === 69 || ec === 101) {
+          const nextCode = i + 1 < len ? expr.charCodeAt(i + 1) : -1;
+          if (isAsciiDigitCode(nextCode) || nextCode === 45 || nextCode === 43) {
+            i++;
+            if (nextCode === 45 || nextCode === 43) i++;
+            if (i >= len || !isAsciiDigitCode(expr.charCodeAt(i))) {
+              state.token = expr.slice(start, i);
+              state.index = i;
+              throw createSyntaxError(
+                state,
+                'Digit expected, got "' + (i < len ? expr.charAt(i) : '') + '"'
+              );
+            }
+            while (i < len && isAsciiDigitCode(expr.charCodeAt(i))) i++;
+            if (isDecimalDotAt(expr, len, i, state.worksheet)) {
+              state.token = expr.slice(start, i);
+              state.index = i;
+              throw createSyntaxError(state, 'Digit expected, got "' + expr.charAt(i) + '"');
+            }
+          } else if (
+            i + 1 < len &&
+            expr.charCodeAt(i + 1) === 46 &&
+            isDecimalDotAt(expr, len, i + 1, false)
+          ) {
+            state.token = expr.slice(start, i);
+            state.index = i + 1;
+            throw createSyntaxError(state, 'Digit expected, got "' + expr.charAt(i + 1) + '"');
+          } else if (!compatSyntax) {
+            state.token = expr.slice(start, i);
+            state.index = i;
+            throw createSyntaxError(
+              state,
+              'Digit expected, got "' +
+                (i + 1 < len ? expr.charAt(i + 1) : 'end of expression') +
+                '"'
+            );
+          }
+        }
+      }
+
+      state.token = expr.slice(start, i);
+      state.index = i;
+    }
+
+    function getTokenFast(state: ParserState): void {
+      state.tokenType = TOKENTYPE.NULL;
+      state.token = '';
+      state.comment = '';
+
+      const expr = state.expression;
+      const len = expr.length;
+      const nesting = state.nestingLevel;
+      let i = state.index;
+
+      // Skip comments and whitespace
+      while (i < len) {
+        const c0 = expr.charCodeAt(i);
+        if (c0 === 32 || c0 === 9 || c0 === 0xa0) {
+          i++;
+          continue;
+        }
+        if ((c0 === 10 || c0 === 13) && nesting > 0) {
+          i++;
+          continue;
+        }
+        if (c0 === 35) {
+          // '#' line comment
+          const start = i;
+          while (i < len && expr.charCodeAt(i) !== 10) i++;
+          state.comment += expr.slice(start, i);
+          if (i < len && nesting > 0 && expr.charCodeAt(i) === 10) {
+            i++;
+            continue;
+          }
+          break;
+        }
+        if (!compatSyntax && c0 === 47 && i + 1 < len) {
+          const c1 = expr.charCodeAt(i + 1);
+          if (c1 === 47) {
+            // '//' line comment
+            i += 2;
+            while (i < len && expr.charCodeAt(i) !== 10) i++;
+            if (i < len && nesting > 0 && expr.charCodeAt(i) === 10) {
+              i++;
+              continue;
+            }
+            break;
+          }
+          if (c1 === 42) {
+            // '/*' block comment
+            i += 2;
+            while (i < len) {
+              if (expr.charCodeAt(i) === 42 && i + 1 < len && expr.charCodeAt(i + 1) === 47) {
+                i += 2;
+                break;
+              }
+              i++;
+            }
+            if (i >= len && !(expr.charCodeAt(len - 2) === 42 && expr.charCodeAt(len - 1) === 47)) {
+              state.index = i;
+              throw createSyntaxError(state, 'Unclosed comment');
+            }
+            if (i < len) {
+              const nc = expr.charCodeAt(i);
+              if (
+                nc === 32 ||
+                nc === 9 ||
+                nc === 0xa0 ||
+                ((nc === 10 || nc === 13) && nesting > 0)
+              ) {
+                i++;
+                continue;
+              }
+            }
+            break;
+          }
+        }
+        break;
+      }
+
+      state.index = i;
+
+      if (i >= len) {
+        state.tokenType = TOKENTYPE.DELIMITER;
+        return;
+      }
+
+      const code = expr.charCodeAt(i);
+
+      // Newline delimiter at top level
+      if (code === 10 && nesting === 0) {
+        state.tokenType = TOKENTYPE.DELIMITER;
+        state.token = '\n';
+        state.index = i + 1;
+        return;
+      }
+
+      if (state.worksheet && readWorksheetSign(state)) return;
+
+      // Fast ASCII path (handles 99%+ of tokens with zero regex/substr/hasOwnProperty overhead)
+      if (code < 128) {
+        // 1. ASCII identifier: a-z, A-Z, _, $
+        if (isAsciiAlphaCode(code)) {
+          let end = i + 1;
+          while (end < len) {
+            const c = expr.charCodeAt(end);
+            if (isAsciiAlphaNumCode(c)) {
+              end++;
+            } else if (c >= 128 && isDefaultAlphaAt(expr, len, end)) {
+              end++;
+            } else {
+              break;
+            }
+          }
+          const tok = expr.slice(i, end);
+          state.token = tok;
+          state.index = end;
+          if (isNamedDelimiter(tok)) {
+            state.tokenType = TOKENTYPE.DELIMITER;
+          } else {
+            state.tokenType = TOKENTYPE.SYMBOL;
+            if (state.worksheet) readWorksheetKeyword(state);
+          }
+          return;
+        }
+
+        // 2. ASCII digit: 0-9
+        if (isAsciiDigitCode(code)) {
+          scanFastNumber(state, expr, len, i);
+          return;
+        }
+
+        // 3. Pure single-char ASCII delimiters: , ( ) [ ] { } " ' ; + - * / % ~ & |
+        const single = SINGLE_CHAR_DELIM[code];
+        if (single !== undefined) {
+          state.tokenType = TOKENTYPE.DELIMITER;
+          state.token = single;
+          state.index = i + 1;
+          return;
+        }
+
+        // 4. Colon ':' (never starts a 2-char delimiter once readWorksheetSign already checked ':=')
+        if (code === 58) {
+          state.tokenType = TOKENTYPE.DELIMITER;
+          state.token = ':';
+          state.index = i + 1;
+          return;
+        }
+
+        // 5. Remaining multi-char-capable ASCII punctuation: ^ ? = ! < > .
+        const nextCode = i + 1 < len ? expr.charCodeAt(i + 1) : -1;
+        switch (code) {
+          case 46: // '.'
+            if (nextCode === 42) {
+              state.tokenType = TOKENTYPE.DELIMITER;
+              state.token = '.*';
+              state.index = i + 2;
+              return;
+            }
+            if (nextCode === 47) {
+              state.tokenType = TOKENTYPE.DELIMITER;
+              state.token = './';
+              state.index = i + 2;
+              return;
+            }
+            if (nextCode === 94) {
+              state.tokenType = TOKENTYPE.DELIMITER;
+              state.token = '.^';
+              state.index = i + 2;
+              return;
+            }
+            if (isAsciiDigitCode(nextCode)) {
+              scanFastNumber(state, expr, len, i);
+              return;
+            }
+            state.tokenType = TOKENTYPE.DELIMITER;
+            state.token = '.';
+            state.index = i + 1;
+            return;
+          case 94: // '^'
+            state.tokenType = TOKENTYPE.DELIMITER;
+            if (nextCode === 124) {
+              state.token = '^|';
+              state.index = i + 2;
+            } else {
+              state.token = '^';
+              state.index = i + 1;
+            }
+            return;
+          case 61: // '='
+            state.tokenType = TOKENTYPE.DELIMITER;
+            if (nextCode === 61) {
+              state.token = '==';
+              state.index = i + 2;
+            } else {
+              state.token = '=';
+              state.index = i + 1;
+            }
+            return;
+          case 33: // '!'
+            state.tokenType = TOKENTYPE.DELIMITER;
+            if (nextCode === 61) {
+              state.token = '!=';
+              state.index = i + 2;
+            } else {
+              state.token = '!';
+              state.index = i + 1;
+            }
+            return;
+          case 60: // '<'
+            state.tokenType = TOKENTYPE.DELIMITER;
+            if (nextCode === 61) {
+              state.token = '<=';
+              state.index = i + 2;
+            } else if (nextCode === 60) {
+              state.token = '<<';
+              state.index = i + 2;
+            } else {
+              state.token = '<';
+              state.index = i + 1;
+            }
+            return;
+          case 62: // '>'
+            state.tokenType = TOKENTYPE.DELIMITER;
+            if (nextCode === 61) {
+              state.token = '>=';
+              state.index = i + 2;
+            } else if (nextCode === 62) {
+              if (i + 2 < len && expr.charCodeAt(i + 2) === 62) {
+                state.token = '>>>';
+                state.index = i + 3;
+              } else {
+                state.token = '>>';
+                state.index = i + 2;
+              }
+            } else {
+              state.token = '>';
+              state.index = i + 1;
+            }
+            return;
+          case 63: // '?'
+            state.tokenType = TOKENTYPE.DELIMITER;
+            if (nextCode === 63) {
+              state.token = '??';
+              state.index = i + 2;
+            } else if (nextCode === 46) {
+              // '?.' followed by a digit splits off '.' so `x?.5` parses as `x ? .5 : ...`
+              if (i + 2 < len && isAsciiDigitCode(expr.charCodeAt(i + 2))) {
+                state.token = '?';
+                state.index = i + 1;
+              } else {
+                state.token = '?.';
+                state.index = i + 2;
+              }
+            } else {
+              state.token = '?';
+              state.index = i + 1;
+            }
+            return;
+          default:
+            // Unknown ASCII character -> syntax error
+            state.tokenType = TOKENTYPE.UNKNOWN;
+            state.token = expr.slice(i);
+            state.index = len;
+            throw createSyntaxError(state, 'Syntax error in part "' + state.token + '"');
+        }
+      }
+
+      // Non-ASCII character (>= 128)
+      const c1 = expr.charAt(i);
+      if (!compatSyntax) {
+        if (hasOwnProperty(OPERATOR_SYMBOLS, c1)) {
+          state.tokenType = TOKENTYPE.DELIMITER;
+          state.token = OPERATOR_SYMBOLS[c1];
+          state.index = i + 1;
+          return;
+        }
+        if (hasOwnProperty(RADICAL_SYMBOLS, c1)) {
+          state.tokenType = TOKENTYPE.DELIMITER;
+          state.token = c1;
+          state.index = i + 1;
+          return;
+        }
+        if (i + 1 < len && isMathDigitCodePair(code, expr.charCodeAt(i + 1))) {
+          throw createSyntaxError(
+            state,
+            `Unicode mathematical digit "${expr.slice(i, i + 2)}" is not allowed; use ASCII digits 0-9`
+          );
+        }
+      }
+
+      if (isDefaultAlphaAt(expr, len, i)) {
+        let end = i + 1;
+        while (end < len) {
+          const c = expr.charCodeAt(end);
+          if (isAsciiAlphaNumCode(c) || isDefaultAlphaAt(expr, len, end)) {
+            end++;
+          } else {
+            break;
+          }
+        }
+        const tok = expr.slice(i, end);
+        state.token = tok;
+        state.index = end;
+        if (isNamedDelimiter(tok)) {
+          state.tokenType = TOKENTYPE.DELIMITER;
+        } else {
+          state.tokenType = TOKENTYPE.SYMBOL;
+          if (state.worksheet) readWorksheetKeyword(state);
+        }
+        return;
+      }
+
+      state.tokenType = TOKENTYPE.UNKNOWN;
+      state.token = expr.slice(i);
+      state.index = len;
+      throw createSyntaxError(state, 'Syntax error in part "' + state.token + '"');
+    }
+
     /**
      * Get next token in the current string expr.
      * The token and token type are available as token and tokenType
      * @private
      */
     function getToken(state: ParserState): void {
+      if (useFastTokenizer) {
+        getTokenFast(state);
+        return;
+      }
+      getTokenSlow(state);
+    }
+
+    function getTokenSlow(state: ParserState): void {
       state.tokenType = TOKENTYPE.NULL;
       state.token = '';
       state.comment = '';
@@ -839,22 +1362,24 @@ export const createParse = /* #__PURE__ */ factory(
      * @param cPrev - Previous character
      * @param cNext - Next character
      */
-    parse.isAlpha = function isAlpha(c: string, cPrev: string, cNext: string): boolean {
+    const defaultIsAlpha = function isAlpha(c: string, cPrev: string, cNext: string): boolean {
       return (
         parse.isValidLatinOrGreek(c) ||
         parse.isValidMathSymbol(c, cNext) ||
         parse.isValidMathSymbol(cPrev, c)
       );
     };
+    parse.isAlpha = defaultIsAlpha;
 
     /**
      * Test whether a character is a valid latin, greek, or letter-like character
      * (the letter table in parsing/char-classes.ts).
      * @param c
      */
-    parse.isValidLatinOrGreek = function isValidLatinOrGreek(c: string): boolean {
+    const defaultIsValidLatinOrGreek = function isValidLatinOrGreek(c: string): boolean {
       return isLatinOrGreekLetter(c) || (compatSyntax && (c === '×' || c === '÷'));
     };
+    parse.isValidLatinOrGreek = defaultIsValidLatinOrGreek;
 
     /**
      * Test whether two given 16 bit characters form a surrogate pair of a
@@ -870,16 +1395,20 @@ export const createParse = /* #__PURE__ */ factory(
      * @param high
      * @param low
      */
-    parse.isValidMathSymbol = function isValidMathSymbol(high: string, low: string): boolean {
+    const defaultIsValidMathSymbol = function isValidMathSymbol(
+      high: string,
+      low: string
+    ): boolean {
       return isMathLetterPair(high, low) || (compatSyntax && isMathDigitPair(high, low));
     };
+    parse.isValidMathSymbol = defaultIsValidMathSymbol;
 
     /**
      * Check whether given character c is a white space character: space, tab, or enter
      * @param c
      * @param nestingLevel
      */
-    parse.isWhitespace = function isWhitespace(c: string, nestingLevel: number): boolean {
+    const defaultIsWhitespace = function isWhitespace(c: string, nestingLevel: number): boolean {
       return (
         c === ' ' ||
         c === '\t' ||
@@ -887,6 +1416,7 @@ export const createParse = /* #__PURE__ */ factory(
         ((c === '\n' || c === '\r') && nestingLevel > 0)
       );
     };
+    parse.isWhitespace = defaultIsWhitespace;
 
     /**
      * Test whether the character c is a decimal mark (dot).
@@ -894,25 +1424,28 @@ export const createParse = /* #__PURE__ */ factory(
      * @param c
      * @param cNext
      */
-    parse.isDecimalMark = function isDecimalMark(c: string, cNext: string): boolean {
+    const defaultIsDecimalMark = function isDecimalMark(c: string, cNext: string): boolean {
       return c === '.' && cNext !== '/' && cNext !== '*' && cNext !== '^';
     };
+    parse.isDecimalMark = defaultIsDecimalMark;
 
     /**
      * checks if the given char c is a digit or dot
      * @param c - a string with one character
      */
-    parse.isDigitDot = function isDigitDot(c: string): boolean {
+    const defaultIsDigitDot = function isDigitDot(c: string): boolean {
       return (c >= '0' && c <= '9') || c === '.';
     };
+    parse.isDigitDot = defaultIsDigitDot;
 
     /**
      * checks if the given char c is a digit
      * @param c - a string with one character
      */
-    parse.isDigit = function isDigit(c: string): boolean {
+    const defaultIsDigit = function isDigit(c: string): boolean {
       return c >= '0' && c <= '9';
     };
+    parse.isDigit = defaultIsDigit;
 
     /**
      * Start of the parse levels below, in order of precedence
@@ -920,29 +1453,50 @@ export const createParse = /* #__PURE__ */ factory(
      * @private
      */
     function parseStart(expression: string, options: ParseOptions): MathNode {
-      const state = initialState();
-      state.expression = expression;
-      state.extraNodes = options.nodes ?? {};
-      state.worksheet = !compatSyntax && options.worksheet === true;
-      getToken(state);
+      const prevFast = useFastTokenizer;
+      const prevHasExtra = activeHasExtraNodes;
+      const prevConfig = activeConfig;
+      useFastTokenizer =
+        parse.isAlpha === defaultIsAlpha &&
+        parse.isValidLatinOrGreek === defaultIsValidLatinOrGreek &&
+        parse.isValidMathSymbol === defaultIsValidMathSymbol &&
+        parse.isWhitespace === defaultIsWhitespace &&
+        parse.isDecimalMark === defaultIsDecimalMark &&
+        parse.isDigitDot === defaultIsDigitDot &&
+        parse.isDigit === defaultIsDigit;
+      const extraNodes = options.nodes;
+      activeHasExtraNodes = extraNodes !== undefined;
+      activeConfig = currentConfig(config);
 
-      const node = parseBlock(state);
+      try {
+        const state = initialState();
+        state.expression = expression;
+        state.extraNodes = extraNodes ?? EMPTY_EXTRA_NODES;
+        state.worksheet = !compatSyntax && options.worksheet === true;
+        getToken(state);
 
-      // check for garbage at the end of the expression
-      // an expression ends with a empty character '' and tokenType DELIMITER
-      if (state.token !== '') {
-        if (state.tokenType === TOKENTYPE.DELIMITER) {
-          // user entered a not existing operator like "//"
+        const node = parseBlock(state);
 
-          // TODO: give hints for aliases, for example with "<>" give as hint " did you mean !== ?"
-          throw createError(state, 'Unexpected operator ' + state.token);
-        } else {
-          throw createSyntaxError(state, 'Unexpected part "' + state.token + '"');
+        // check for garbage at the end of the expression
+        // an expression ends with a empty character '' and tokenType DELIMITER
+        if (state.token !== '') {
+          if (state.tokenType === TOKENTYPE.DELIMITER) {
+            // user entered a not existing operator like "//"
+
+            // TODO: give hints for aliases, for example with "<>" give as hint " did you mean !== ?"
+            throw createError(state, 'Unexpected operator ' + state.token);
+          } else {
+            throw createSyntaxError(state, 'Unexpected part "' + state.token + '"');
+          }
         }
-      }
 
-      if (runtimeMath) bindParsedNodeScope(node, runtimeMath);
-      return node;
+        if (runtimeMath) bindParsedNodeScope(node, runtimeMath);
+        return node;
+      } finally {
+        useFastTokenizer = prevFast;
+        activeHasExtraNodes = prevHasExtra;
+        activeConfig = prevConfig;
+      }
     }
 
     /**
@@ -954,8 +1508,7 @@ export const createParse = /* #__PURE__ */ factory(
      */
     function parseBlock(state: ParserState): MathNode {
       let node: MathNode | undefined;
-      const blocks: Array<{ node: MathNode; visible: boolean }> = [];
-      let hasSeparators = false;
+      let blocks: Array<{ node: MathNode; visible: boolean }> | undefined;
       let nodePushed = true;
 
       while (state.token !== '') {
@@ -968,21 +1521,21 @@ export const createParse = /* #__PURE__ */ factory(
         }
 
         if (state.token === '\n' || state.token === ';') {
-          hasSeparators = true;
+          if (blocks === undefined) blocks = [];
           if (node && !nodePushed) {
             blocks.push({ node, visible: state.token !== ';' });
             nodePushed = true;
           }
           getToken(state);
         } else {
-          if (node && hasSeparators && !nodePushed) {
+          if (node && blocks !== undefined && !nodePushed) {
             blocks.push({ node, visible: state.token !== ';' });
           }
           break;
         }
       }
 
-      if (blocks.length > 0) {
+      if (blocks !== undefined && blocks.length > 0) {
         return new BlockNode(blocks);
       } else {
         if (!node) {
@@ -1208,26 +1761,29 @@ export const createParse = /* #__PURE__ */ factory(
      * @returns node
      */
     function parseRelational(state: ParserState): MathNode {
-      const params: MathNode[] = [parseMembership(state)];
-      const conditionals: Array<{ name: string; fn: string }> = [];
+      const first = parseMembership(state);
+      let fn = relationalFn(state.token);
+      if (fn === undefined) return first;
 
-      while (hasOwnProperty(RELATIONAL_OPERATORS, state.token)) {
-        const cond = { name: state.token, fn: RELATIONAL_OPERATORS[state.token] };
-        conditionals.push(cond);
+      const firstOp = state.token;
+      const firstFn = fn;
+      getTokenSkipNewline(state);
+      const second = parseMembership(state);
+
+      fn = relationalFn(state.token);
+      if (fn === undefined) {
+        return new OperatorNode(firstOp, firstFn, [first, second]);
+      }
+
+      const params: MathNode[] = [first, second];
+      const conditionals: string[] = [firstFn];
+      while (fn !== undefined) {
+        conditionals.push(fn);
         getTokenSkipNewline(state);
         params.push(parseMembership(state));
+        fn = relationalFn(state.token);
       }
-
-      if (params.length === 1) {
-        return params[0];
-      } else if (params.length === 2) {
-        return new OperatorNode(conditionals[0].name, conditionals[0].fn, params);
-      } else {
-        return new RelationalNode(
-          conditionals.map((c) => c.fn),
-          params
-        );
-      }
+      return new RelationalNode(conditionals, params);
     }
 
     /** The worksheet operator `x ∈ S`. Its token is a syntax error in the other grammars. */
@@ -1244,20 +1800,14 @@ export const createParse = /* #__PURE__ */ factory(
      * @private
      */
     function parseShift(state: ParserState): MathNode {
-      let node: MathNode;
-      let name: string;
-      let fn: string;
-      let params: MathNode[];
+      let node = parseConversion(state);
+      let fn = shiftFn(state.token);
 
-      node = parseConversion(state);
-
-      while (hasOwnProperty(SHIFT_OPERATORS, state.token)) {
-        name = state.token;
-        fn = SHIFT_OPERATORS[name];
-
+      while (fn !== undefined) {
+        const name = state.token;
         getTokenSkipNewline(state);
-        params = [node, parseConversion(state)];
-        node = new OperatorNode(name, fn, params);
+        node = new OperatorNode(name, fn, [node, parseConversion(state)]);
+        fn = shiftFn(state.token);
       }
 
       return node;
@@ -1269,17 +1819,10 @@ export const createParse = /* #__PURE__ */ factory(
      * @private
      */
     function parseConversion(state: ParserState): MathNode {
-      let node: MathNode;
-      let name: string;
-      let fn: string;
-      let params: MathNode[];
+      let node = parseRange(state);
 
-      node = parseRange(state);
-
-      while (hasOwnProperty(CONVERSION_OPERATORS, state.token)) {
-        name = state.token;
-        fn = CONVERSION_OPERATORS[name];
-
+      while (state.token === 'to' || state.token === 'in') {
+        const name = state.token;
         getTokenSkipNewline(state);
 
         if (name === 'in' && '])},;'.includes(state.token)) {
@@ -1287,8 +1830,7 @@ export const createParse = /* #__PURE__ */ factory(
           node = new OperatorNode('*', 'multiply', [node, new SymbolNode('in')], true);
         } else {
           // operator 'a to b' or 'a in b'
-          params = [node, parseRange(state)];
-          node = new OperatorNode(name, fn, params);
+          node = new OperatorNode(name, 'to', [node, parseRange(state)]);
         }
       }
 
@@ -1302,7 +1844,6 @@ export const createParse = /* #__PURE__ */ factory(
      */
     function parseRange(state: ParserState): MathNode {
       let node: MathNode;
-      const params: MathNode[] = [];
 
       if (state.token === ':') {
         if (state.conditionalLevel === state.nestingLevel) {
@@ -1325,7 +1866,7 @@ export const createParse = /* #__PURE__ */ factory(
 
       if (state.token === ':' && state.conditionalLevel !== state.nestingLevel) {
         // we ignore the range operator when a conditional operator is being processed on the same level
-        params.push(node);
+        const params: MathNode[] = [node];
 
         // parse step and end
         while (state.token === ':' && params.length < 3) {
@@ -1364,25 +1905,22 @@ export const createParse = /* #__PURE__ */ factory(
      * @private
      */
     function parseAddSubtract(state: ParserState): MathNode {
-      let node: MathNode;
-      let name: string;
-      let fn: string;
-      let params: MathNode[];
+      let node = parseMultiplyDivideModulus(state);
 
-      node = parseMultiplyDivideModulus(state);
-
-      while (hasOwnProperty(ADD_SUBTRACT_OPERATORS, state.token)) {
-        name = state.token;
-        fn = ADD_SUBTRACT_OPERATORS[name];
+      while (state.token === '+' || state.token === '-') {
+        const name = state.token;
+        const fn = name === '+' ? 'add' : 'subtract';
 
         getTokenSkipNewline(state);
         const rightNode = parseMultiplyDivideModulus(state);
         if ((rightNode as MathNode & { isPercentage?: boolean }).isPercentage) {
-          params = [node, new OperatorNode('*', 'multiply', [node, rightNode])];
+          node = new OperatorNode(name, fn, [
+            node,
+            new OperatorNode('*', 'multiply', [node, rightNode]),
+          ]);
         } else {
-          params = [node, rightNode];
+          node = new OperatorNode(name, fn, [node, rightNode]);
         }
-        node = new OperatorNode(name, fn, params);
       }
 
       return node;
@@ -1394,24 +1932,14 @@ export const createParse = /* #__PURE__ */ factory(
      * @private
      */
     function parseMultiplyDivideModulus(state: ParserState): MathNode {
-      let node: MathNode;
-      let last: MathNode;
-      let name: string;
-      let fn: string;
+      let node = parsePolar(state);
+      let fn = multiplyDivideFn(state.token);
 
-      node = parsePolar(state);
-
-      while (true) {
-        if (hasOwnProperty(MULTIPLY_DIVIDE_OPERATORS, state.token)) {
-          // explicit operators
-          name = state.token;
-          fn = MULTIPLY_DIVIDE_OPERATORS[name];
-          getTokenSkipNewline(state);
-          last = parsePolar(state);
-          node = new OperatorNode(name, fn, [node, last]);
-        } else {
-          break;
-        }
+      while (fn !== undefined) {
+        const name = state.token;
+        getTokenSkipNewline(state);
+        node = new OperatorNode(name, fn, [node, parsePolar(state)]);
+        fn = multiplyDivideFn(state.token);
       }
 
       return node;
@@ -1431,25 +1959,23 @@ export const createParse = /* #__PURE__ */ factory(
      * @private
      */
     function parseImplicitMultiplication(state: ParserState): MathNode {
-      let node: MathNode;
-      let last: MathNode;
-
-      node = parseRule2(state);
-      last = node;
+      let node = parseRule2(state);
+      let last = node;
 
       while (true) {
+        const tok = state.token;
         if (
           state.tokenType === TOKENTYPE.SYMBOL ||
-          (state.token === 'in' && isConstantNode(node)) ||
-          (state.token === 'in' &&
-            isOperatorTree(node) &&
-            node.fn === 'unaryMinus' &&
-            isConstantNode(node.args[0])) ||
+          tok === '(' ||
+          (tok === 'in' &&
+            (isConstantNode(node) ||
+              (isOperatorTree(node) &&
+                node.fn === 'unaryMinus' &&
+                isConstantNode(node.args[0])))) ||
           (state.tokenType === TOKENTYPE.NUMBER &&
             !isConstantNode(last) &&
             (!isOperatorTree(last) || last.op === '!')) ||
-          state.token === '(' ||
-          hasOwnProperty(RADICAL_SYMBOLS, state.token)
+          (tok.length === 1 && tok.charCodeAt(0) > 127 && hasOwnProperty(RADICAL_SYMBOLS, tok))
         ) {
           // parse implicit multiplication
           //
@@ -1478,46 +2004,42 @@ export const createParse = /* #__PURE__ */ factory(
      */
     function parseRule2(state: ParserState): MathNode {
       let node = parseUnaryPercentage(state);
+      if (state.token !== '/') return node;
       let last = node;
       const tokenStates: ParserState[] = [];
 
-      while (true) {
-        // Match the "number /" part of the pattern "number / number symbol"
-        if (state.token === '/' && rule2Node(last)) {
-          // Look ahead to see if the next token is a number
+      while (state.token === '/' && rule2Node(last)) {
+        // Look ahead to see if the next token is a number
+        tokenStates.push(Object.assign({}, state));
+        getTokenSkipNewline(state);
+
+        // Match the "number / number" part of the pattern
+        if (state.tokenType === TOKENTYPE.NUMBER) {
+          // Look ahead again
           tokenStates.push(Object.assign({}, state));
           getTokenSkipNewline(state);
 
-          // Match the "number / number" part of the pattern
-          if (state.tokenType === TOKENTYPE.NUMBER) {
-            // Look ahead again
-            tokenStates.push(Object.assign({}, state));
-            getTokenSkipNewline(state);
-
-            // Match the "symbol" part of the pattern, or a left parenthesis
-            if (
-              (state.tokenType as TOKENTYPE) === TOKENTYPE.SYMBOL ||
-              (state.token as string) === '(' ||
-              (state.token as string) === 'in'
-            ) {
-              // We've matched the pattern "number / number symbol".
-              // Rewind once and build the "number / number" node; the symbol will be consumed later
-              Object.assign(state, tokenStates.pop());
-              tokenStates.pop();
-              last = parseUnaryPercentage(state);
-              node = new OperatorNode('/', 'divide', [node, last]);
-            } else {
-              // Not a match, so rewind
-              tokenStates.pop();
-              Object.assign(state, tokenStates.pop());
-              break;
-            }
+          // Match the "symbol" part of the pattern, or a left parenthesis
+          if (
+            (state.tokenType as TOKENTYPE) === TOKENTYPE.SYMBOL ||
+            (state.token as string) === '(' ||
+            (state.token as string) === 'in'
+          ) {
+            // We've matched the pattern "number / number symbol".
+            // Rewind once and build the "number / number" node; the symbol will be consumed later
+            Object.assign(state, tokenStates.pop());
+            tokenStates.pop();
+            last = parseUnaryPercentage(state);
+            node = new OperatorNode('/', 'divide', [node, last]);
           } else {
             // Not a match, so rewind
+            tokenStates.pop();
             Object.assign(state, tokenStates.pop());
             break;
           }
         } else {
+          // Not a match, so rewind
+          Object.assign(state, tokenStates.pop());
           break;
         }
       }
@@ -1594,13 +2116,10 @@ export const createParse = /* #__PURE__ */ factory(
     }
 
     function parseUnaryRule(state: ParserState): MathNode {
-      let name: string;
-      let params: MathNode[];
-      let fn: string;
-
-      if (hasOwnProperty(RADICAL_SYMBOLS, state.token)) {
+      const tok = state.token;
+      if (tok.length === 1 && tok.charCodeAt(0) > 127 && hasOwnProperty(RADICAL_SYMBOLS, tok)) {
         // A radical is a call of its function: √x is sqrt(x), ∛x is cbrt(x), ∜x is nthRoot(x, 4).
-        const radical = RADICAL_SYMBOLS[state.token];
+        const radical = RADICAL_SYMBOLS[tok];
         getTokenSkipNewline(state);
         // The operand is the unary operand, as for unary minus: √2^2 is sqrt(2^2) and √x! is sqrt(x!).
         const operand = stripGroupingParens(parseUnary(state));
@@ -1611,14 +2130,10 @@ export const createParse = /* #__PURE__ */ factory(
         return new FunctionNode(radical.fn, args);
       }
 
-      if (hasOwnProperty(UNARY_OPERATORS, state.token)) {
-        fn = UNARY_OPERATORS[state.token];
-        name = state.token;
-
+      const fn = unaryFn(tok);
+      if (fn !== undefined) {
         getTokenSkipNewline(state);
-        params = [parseUnary(state)];
-
-        return new OperatorNode(name, fn, params);
+        return new OperatorNode(tok, fn, [parseUnary(state)]);
       }
 
       return parsePow(state);
@@ -1672,28 +2187,37 @@ export const createParse = /* #__PURE__ */ factory(
      * @private
      */
     function parseLeftHandOperators(state: ParserState): MathNode {
-      let node: MathNode;
-      let name: string;
-      let fn: string;
-      let params: MathNode[];
-
-      node = (state.worksheet && worksheetRules().primary(state)) || parseCustomNodes(state);
+      let node = (state.worksheet && worksheetRules().primary(state)) || parsePrimary(state);
       if (state.worksheet && state.token === "'" && isSymbolNode(node)) {
         node = worksheetRules().prime(state, node.name) ?? node;
       }
 
-      while (hasOwnProperty(POSTFIX_OPERATORS, state.token)) {
-        name = state.token;
-        fn = POSTFIX_OPERATORS[name];
+      while (state.token === '!' || state.token === "'") {
+        const name = state.token;
+        const fn = name === '!' ? 'factorial' : 'ctranspose';
 
         getToken(state);
-        params = [node];
-
-        node = new OperatorNode(name, fn, params);
+        node = new OperatorNode(name, fn, [node]);
         node = parseAccessors(state, node);
       }
 
       return node;
+    }
+
+    /** Direct primary dispatcher avoiding 6-7 sequential fallback checks per number/paren/symbol. */
+    function parsePrimary(state: ParserState): MathNode {
+      const tt = state.tokenType;
+      if (tt === TOKENTYPE.NUMBER) return parseNumber(state);
+      if (tt === TOKENTYPE.SYMBOL) {
+        return activeHasExtraNodes ? parseCustomNodes(state) : parseSymbol(state);
+      }
+      const tok = state.token;
+      if (tok === '(') return parseParentheses(state);
+      if (tok === '[') return parseMatrix(state);
+      if (tok === '{') return parseObject(state);
+      if (tok === '"' || tok === "'") return parseString(state);
+      if (tt === TOKENTYPE.DELIMITER && isNamedDelimiter(tok)) return parseSymbol(state);
+      return parseEnd(state);
     }
 
     /**
@@ -1770,30 +2294,38 @@ export const createParse = /* #__PURE__ */ factory(
      * @private
      */
     function parseSymbol(state: ParserState): MathNode {
-      let node: MathNode;
-      let name: string;
-
       if (
         state.tokenType === TOKENTYPE.SYMBOL ||
-        (state.tokenType === TOKENTYPE.DELIMITER && state.token in NAMED_DELIMITERS)
+        (state.tokenType === TOKENTYPE.DELIMITER && isNamedDelimiter(state.token))
       ) {
-        name = state.token;
-
+        const name = state.token;
         getToken(state);
 
-        if (hasOwnProperty(CONSTANTS, name)) {
-          // true, false, null, ...
-          node = new ConstantNode(CONSTANTS[name]);
-        } else if (NUMERIC_CONSTANTS.includes(name)) {
-          // NaN, Infinity
-          node = new ConstantNode(numeric(name, 'number'));
-        } else {
-          node = new SymbolNode(name);
+        let node: MathNode;
+        switch (name) {
+          case 'true':
+            node = new ConstantNode(true);
+            break;
+          case 'false':
+            node = new ConstantNode(false);
+            break;
+          case 'null':
+            node = new ConstantNode(null);
+            break;
+          case 'undefined':
+            node = new ConstantNode(undefined);
+            break;
+          case 'NaN':
+          case 'Infinity':
+            node = new ConstantNode(numeric(name, 'number'));
+            break;
+          default:
+            node = new SymbolNode(name);
+            break;
         }
 
         // parse function parameters and matrix index
-        node = parseAccessors(state, node);
-        return node;
+        return parseAccessors(state, node);
       }
 
       return parseString(state);
@@ -1814,6 +2346,10 @@ export const createParse = /* #__PURE__ */ factory(
      * @private
      */
     function parseAccessors(state: ParserState, node: MathNode, types?: string[]): MathNode {
+      const firstTok = state.token;
+      if (firstTok !== '(' && firstTok !== '[' && firstTok !== '.' && firstTok !== '?.') {
+        return node;
+      }
       let params: MathNode[];
 
       // Iterate and handle chained accessors, including repeated optional chaining
@@ -2160,15 +2696,14 @@ export const createParse = /* #__PURE__ */ factory(
      * @private
      */
     function parseNumber(state: ParserState): MathNode {
-      let numberStr: string;
-
       if (state.tokenType === TOKENTYPE.NUMBER) {
         // this is a number
-        numberStr = state.token;
-        const settings = currentConfig(config);
-        let numericType = safeNumberType(numberStr, settings);
+        const numberStr = state.token;
+        const settings = activeConfig ?? currentConfig(config);
+        let numericType =
+          settings.number === 'bigint' ? safeNumberType(numberStr, settings) : settings.number;
         let numericText = numberStr;
-        if (!compatSyntax && isRadixLiteralText(numberStr)) {
+        if (!compatSyntax && numberStr.charCodeAt(0) === 48 && isRadixLiteralText(numberStr)) {
           // A binary, octal or hexadecimal literal reads exactly: its decimal text goes to the
           // configured type (`0b1.1` is 1.5, Fraction 3/2 or BigNumber 1.5), and an integer
           // literal is a bigint under `number: 'bigint'` (`0xffi8` is -1n). A malformed one is

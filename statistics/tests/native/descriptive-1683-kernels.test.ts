@@ -159,6 +159,17 @@ describe('#1683 native statistics kernel branch coverage', () => {
     expect(() => F.histogram([1, 2, 3], 2, { range: [5, 1] })).toThrow(RangeError);
   });
 
+  it('counts the lower edge even when the reciprocal bin width overflows', () => {
+    const data = [0, 1e-310, 2e-310];
+    expect(F.histogram(data, 2).counts).toEqual([1, 2]);
+    expect(F.histogram(new Float64Array(data), 2, { weights: [2, 3, 5] }).counts).toEqual([2, 8]);
+  });
+
+  it('uses overflow-safe midpoints for both native MAD selections', () => {
+    expect(F.mad([1e308, 1e308])).toBe(0);
+    expect(F.mad(Float64Array.of(-1e308, 1e308))).toBe(1e308);
+  });
+
   it('covers median, mode, mad, and corr native dispatch branches', () => {
     // median with string flags and vecdim / all / nanFlag
     expect(F.median([1, NaN, 3, 5], 'omitnan')).toBe(3);

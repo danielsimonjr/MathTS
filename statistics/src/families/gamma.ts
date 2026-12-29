@@ -7,18 +7,14 @@ import {
   gammaincScalar,
   gammaincpScalar,
 } from '@danielsimonjr/mathts-core/special';
-import { invertContinuousQuantile } from './scalars.js';
+import { gammaIsfStdCore, gammaQuantileStdCore } from './family-core/scalar-quantiles.js';
 import { type f64, type SampleNOptions, type Distribution } from './types.js';
 import { _sampleNDispatch } from './sampling.js';
 import { _noIgnoredOptions, _numberArg } from './arguments.js';
 import { _gammaRandom, _gammaRandomRng } from './random.js';
 import { buildDistribution } from './family-core/distribution-builder.js';
 import { SADDLE_POINT_FROM, logPoissonMass } from './shape-families/saddle-point.js';
-import {
-  invertContinuousSf,
-  logGammaincScalar,
-  logGammaincpScalar,
-} from './family-core/tail-math.js';
+import { logGammaincScalar, logGammaincpScalar } from './family-core/tail-math.js';
 
 // =============================================================================
 // gammaDist
@@ -142,7 +138,6 @@ export function gammaDist(
     if (x === Infinity) return 0;
     return gammaincpScalar(shape, x * rate);
   };
-  const tails = { cdf: cdfFn, sf: sfFn };
   /** Log density at a finite `x > 0`; the saddle-point form does not cancel for a large shape. */
   const interiorLogPdf = (x: f64): f64 =>
     shape >= SADDLE_POINT_FROM
@@ -192,15 +187,15 @@ export function gammaDist(
       if (Number.isNaN(p)) return NaN;
       if (p <= 0) return 0;
       if (p >= 1) return Infinity;
-      const guess = Math.max(shape * scale, Number.MIN_VALUE);
-      return invertContinuousQuantile(p, tails, 'positive', { lo: 0, hi: guess });
+      const y = gammaQuantileStdCore(p, shape, lgShape);
+      return rate === 1 ? y : y * scale;
     },
     isf: (q: f64) => {
       if (Number.isNaN(q) || q < 0 || q > 1) return NaN;
       if (q === 0) return Infinity;
       if (q === 1) return 0;
-      const guess = Math.max(shape * scale, Number.MIN_VALUE);
-      return invertContinuousSf(q, tails, 'positive', { lo: 0, hi: guess });
+      const y = gammaIsfStdCore(q, shape, lgShape);
+      return rate === 1 ? y : y * scale;
     },
     mean: shape * scale,
     variance: shape * scale * scale,

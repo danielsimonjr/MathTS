@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { Fraction } from '../../../src/index.js';
+import { gcdBigInt } from '../../../src/types/bigint-gcd.js';
 
 /**
  * Oracle tests for the Knuth cross-gcd multiply/divide, the reduced-pair fast paths of
@@ -59,6 +60,39 @@ function expectReduced(f: Fraction): void {
   expect(refGcd(f.numerator, f.denominator)).toBe(f.numerator === 0n ? f.denominator : 1n);
   if (f.numerator === 0n) expect(f.denominator).toBe(1n);
 }
+
+describe('integer fast paths vs a BigInt reference', () => {
+  it('preserves exact remainders on both sides of the double-precision boundary', () => {
+    const limit = 1n << 53n;
+    const cases = [0n, 1n, -1n, 7n, -42n, limit - 1n, -limit, limit + 1n, 3n * limit];
+    for (const a of cases) {
+      for (const b of cases) {
+        expect(gcdBigInt(a, b)).toBe(refGcd(a, b));
+        if (b === 0n) continue;
+        const x = new Fraction(a, b);
+        const y = new Fraction(b, 7n);
+        const expected = refReduce(a, b);
+        expect([x.numerator, x.denominator]).toEqual(expected);
+        for (const sign of [1n, -1n]) {
+          const result = sign > 0n ? x.add(y) : x.subtract(y);
+          expect([result.numerator, result.denominator]).toEqual(
+            refReduce(7n * a + sign * b * b, 7n * b)
+          );
+        }
+      }
+    }
+  });
+
+  it('normalizes all mixed integer pairs, including zero and negative denominators', () => {
+    for (const n of [0n, -0, 6, 6n, -15, -15n]) {
+      for (const d of [1n, 1, -1n, -1, 9, 9n, -12, -12n]) {
+        const value = new Fraction(n, d);
+        expect([value.numerator, value.denominator]).toEqual(refReduce(BigInt(n), BigInt(d)));
+      }
+      for (const d of [0n, -0]) expect(() => new Fraction(n, d)).toThrow(/denominator/);
+    }
+  });
+});
 
 describe('Fraction multiply / divide vs a BigInt reference', () => {
   it('multiply matches the reduced textbook product on 2000 random pairs', () => {

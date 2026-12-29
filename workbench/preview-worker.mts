@@ -1,7 +1,6 @@
 import { parentPort } from 'node:worker_threads';
 import { render } from '@danielsimonjr/sciengjs';
-import { mathMLDocument } from '@danielsimonjr/mathts-expression';
-import { parse } from '@danielsimonjr/mathts-functions';
+import { mathMLDocument, parse } from '@danielsimonjr/mathts-expression';
 
 export type PreviewFormat = 'png' | 'svg';
 

@@ -7,7 +7,9 @@
  */
 
 import { nativeMatrixRows, type NativeMatrixInput } from '@danielsimonjr/mathts-geometry/internal';
-import { fft, ifft, fft2, ifft2, complex, type ComplexNumber } from '../transforms/fft.js';
+import { assertAllocSize } from '../../shared/limits.js';
+import { fft2, ifft2, complex, type ComplexNumber } from '../transforms/fft.js';
+import { fftCoreFloat64, fftRealCoreFloat64 } from '../transforms/fft-core-f64.js';
 
 /**
  * Convolution mode - determines output size
@@ -99,59 +101,72 @@ export function convFFT(
   h: number[] | Float64Array,
   mode: ConvMode = 'full'
 ): number[] {
-  const xArr = Array.isArray(x) ? x : Array.from(x);
-  const hArr = Array.isArray(h) ? h : Array.from(h);
-
-  const n = xArr.length;
-  const m = hArr.length;
+  const n = x.length;
+  const m = h.length;
 
   if (n === 0 || m === 0) {
     return [];
   }
 
-  // FFT length should be at least n + m - 1 (full convolution)
+  // FFT length is the next power of 2 >= fullLength = n + m - 1
+  if (mode === 'valid' && m > n) return [];
   const fullLength = n + m - 1;
+  let fftLen = 1;
+  while (fftLen < fullLength) fftLen *= 2;
+  assertAllocSize('convFFT', [fftLen]);
 
-  // Zero-pad both signals to same length (FFT will pad to power of 2)
-  const xPadded = [...xArr, ...new Array(fullLength - n).fill(0)];
-  const hPadded = [...hArr, ...new Array(fullLength - m).fill(0)];
-
-  // Compute FFTs
-  const X = fft(xPadded);
-  const H = fft(hPadded);
-
-  // Element-wise multiplication in frequency domain
-  const Y: ComplexNumber[] = [];
-  for (let i = 0; i < X.spectrum.length; i++) {
-    Y.push(complexMul(X.spectrum[i], H.spectrum[i]));
+  // Pack real signals directly into zero-padded Float64Arrays
+  const xBuf = new Float64Array(fftLen);
+  const hBuf = new Float64Array(fftLen);
+  if (x instanceof Float64Array) {
+    xBuf.set(x);
+  } else {
+    for (let i = 0; i < n; i++) xBuf[i] = x[i];
+  }
+  if (h instanceof Float64Array) {
+    hBuf.set(h);
+  } else {
+    for (let i = 0; i < m; i++) hBuf[i] = h[i];
   }
 
-  // Inverse FFT
-  const result = ifft(Y, fullLength);
-  const realResult = result.map((c) => c.re);
+  // Real-input forward FFTs (half-size complex core for n >= 64)
+  const X = fftRealCoreFloat64(xBuf);
+  const H = fftRealCoreFloat64(hBuf);
 
-  // Trim based on mode
-  switch (mode) {
-    case 'full':
-      return realResult;
-
-    case 'same': {
-      const startSame = Math.floor((m - 1) / 2);
-      return realResult.slice(startSame, startSame + n);
-    }
-
-    case 'valid': {
-      if (m > n) {
-        return [];
-      }
-      const startValid = m - 1;
-      const validLength = Math.max(0, n - m + 1);
-      return realResult.slice(startValid, startValid + validLength);
-    }
-
-    default:
-      return realResult;
+  // In-place frequency-domain multiplication into X's buffers
+  const xRe = X.real;
+  const xIm = X.imag;
+  const hRe = H.real;
+  const hIm = H.imag;
+  for (let i = 0; i < fftLen; i++) {
+    const a = xRe[i];
+    const b = xIm[i];
+    const c = hRe[i];
+    const d = hIm[i];
+    xRe[i] = a * c - b * d;
+    xIm[i] = a * d + b * c;
   }
+
+  // Inverse FFT on flat buffers
+  const inv = fftCoreFloat64(xRe, xIm, true);
+  const realOut = inv.real;
+
+  // Extract requested slice directly into the output array
+  let start = 0;
+  let outLen = fullLength;
+  if (mode === 'same') {
+    start = Math.floor((m - 1) / 2);
+    outLen = n;
+  } else if (mode === 'valid') {
+    start = m - 1;
+    outLen = n - m + 1;
+  }
+
+  const out = new Array<number>(outLen);
+  for (let i = 0; i < outLen; i++) {
+    out[i] = realOut[start + i];
+  }
+  return out;
 }
 
 /**

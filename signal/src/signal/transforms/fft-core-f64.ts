@@ -25,16 +25,32 @@
 type i32 = number;
 type f64 = number;
 
+/** 8-bit reversal LUT (256 bytes) for fast bit-reversal without per-call heap tables. */
+const REV8 = /* #__PURE__ */ (() => {
+  const lut = new Uint8Array(256);
+  for (let i = 0; i < 256; i++) {
+    let x = i;
+    x = ((x >>> 1) & 0x55) | ((x & 0x55) << 1);
+    x = ((x >>> 2) & 0x33) | ((x & 0x33) << 2);
+    lut[i] = ((x >>> 4) | (x << 4)) & 0xff;
+  }
+  return lut;
+})();
+
 /**
  * Bit reverse for FFT
  */
 export function bitReverse(x: i32, bits: i32): i32 {
   if (bits === 0) return 0;
-  x = ((x >>> 1) & 0x55555555) | ((x & 0x55555555) << 1);
-  x = ((x >>> 2) & 0x33333333) | ((x & 0x33333333) << 2);
-  x = ((x >>> 4) & 0x0f0f0f0f) | ((x & 0x0f0f0f0f) << 4);
-  x = ((x >>> 8) & 0x00ff00ff) | ((x & 0x00ff00ff) << 8);
-  return ((x >>> 16) | (x << 16)) >>> (32 - bits);
+  if (bits <= 8) return REV8[x & 0xff] >>> (8 - bits);
+  if (bits <= 16) return ((REV8[x & 0xff] << 8) | REV8[(x >>> 8) & 0xff]) >>> (16 - bits);
+  return (
+    ((REV8[x & 0xff] << 24) |
+      (REV8[(x >>> 8) & 0xff] << 16) |
+      (REV8[(x >>> 16) & 0xff] << 8) |
+      REV8[(x >>> 24) & 0xff]) >>>
+    (32 - bits)
+  );
 }
 
 /**
@@ -57,6 +73,8 @@ let cacheTick = 0;
 /** Least recently used first: a hit moves the table to the end, and eviction takes the first. */
 const twiddleCache = new Map<i32, Stamped<{ cos: Float64Array; sin: Float64Array }>>();
 let twiddleCacheBytes = 0;
+let lastTwiddleN: i32 = -1;
+let lastTwiddleEntry: Stamped<{ cos: Float64Array; sin: Float64Array }> | undefined;
 
 /** What `fftExactFloat64` computes from n and the direction only (read-only after it is built). */
 interface BluesteinPlan {
@@ -83,8 +101,13 @@ function evictCachesDownTo(limit: i32): void {
       oldPlan === undefined ||
       (oldTwiddle !== undefined && oldTwiddle[1].tick < oldPlan[1].tick)
     ) {
-      twiddleCache.delete(oldTwiddle![0]);
-      twiddleCacheBytes -= 8 * oldTwiddle![0];
+      const evictedN = oldTwiddle![0];
+      twiddleCache.delete(evictedN);
+      twiddleCacheBytes -= 8 * evictedN;
+      if (evictedN === lastTwiddleN) {
+        lastTwiddleN = -1;
+        lastTwiddleEntry = undefined;
+      }
     } else {
       bluesteinCache.delete(oldPlan[0]);
       bluesteinCacheBytes -= oldPlan[1].value.bytes;
@@ -135,11 +158,17 @@ export function bluesteinCacheState(): {
  * bounded, not bit-identical across runtimes.
  */
 function forwardTwiddles(n: i32): { cos: Float64Array; sin: Float64Array } {
+  if (n === lastTwiddleN && lastTwiddleEntry !== undefined) {
+    lastTwiddleEntry.tick = ++cacheTick;
+    return lastTwiddleEntry.value;
+  }
   const hit = twiddleCache.get(n);
   if (hit) {
     twiddleCache.delete(n);
     hit.tick = ++cacheTick;
     twiddleCache.set(n, hit);
+    lastTwiddleN = n;
+    lastTwiddleEntry = hit;
     return hit.value;
   }
   const half: i32 = n / 2;
@@ -154,13 +183,19 @@ function forwardTwiddles(n: i32): { cos: Float64Array; sin: Float64Array } {
   const bytes = 8 * n;
   if (bytes > twiddleCacheMaxBytes) return table;
   evictCachesDownTo(twiddleCacheMaxBytes - bytes);
-  twiddleCache.set(n, { value: table, tick: ++cacheTick });
+  const entry = { value: table, tick: ++cacheTick };
+  twiddleCache.set(n, entry);
   twiddleCacheBytes += bytes;
+  lastTwiddleN = n;
+  lastTwiddleEntry = entry;
   return table;
 }
 
 /**
- * Radix-2 FFT core using Float64Array for WASM compatibility
+ * Fuse pairs of radix-2 stages to halve the number of buffer passes. Keep
+ * the worker pool's exact operation order, including the quarter-turn twiddle.
+ * Replacing cos(pi/2) with zero or combining twiddles changes rounded results
+ * between the synchronous transform and computePool.fftBatch.
  */
 export function fftCoreFloat64(
   realIn: Float64Array,
@@ -168,54 +203,88 @@ export function fftCoreFloat64(
   inverse: boolean = false
 ): { real: Float64Array; imag: Float64Array } {
   const n: i32 = realIn.length;
-  const bits: i32 = Math.log2(n) as i32;
-
-  // Bit-reverse reorder
   const real = new Float64Array(n);
   const imag = new Float64Array(n);
-  for (let i: i32 = 0; i < n; i++) {
-    const j: i32 = bitReverse(i, bits);
+  if (n === 0) return { real, imag };
+  if (n === 1) {
+    real[0] = realIn[0];
+    if (imagIn !== undefined) imag[0] = imagIn[0];
+    return { real, imag };
+  }
+
+  const bits = Math.log2(n);
+  const sign = inverse ? -1 : 1;
+  const { cos, sin } = forwardTwiddles(n);
+  for (let i = 0; i < n; i++) {
+    const j = bitReverse(i, bits);
     real[j] = realIn[i];
     if (imagIn !== undefined) imag[j] = imagIn[i];
   }
 
-  // Direction factor: the inverse conjugates the forward twiddles
-  const sign: f64 = inverse ? -1.0 : 1.0;
-  const { cos: twRe, sin: twIm } = forwardTwiddles(Math.max(n, 2));
+  // An odd stage count needs one unpaired butterfly pass.
+  if (bits & 1) {
+    const wi = sign * sin[0];
+    for (let i = 0; i < n; i += 2) {
+      const a = real[i];
+      const b = imag[i];
+      const c = real[i + 1] - imag[i + 1] * wi;
+      const d = real[i + 1] * wi + imag[i + 1];
+      real[i] = a + c;
+      imag[i] = b + d;
+      real[i + 1] = a - c;
+      imag[i + 1] = b - d;
+    }
+  }
 
-  // Butterfly operations
-  for (let size: i32 = 2; size <= n; size *= 2) {
-    const halfSize: i32 = size / 2;
-    const stride: i32 = n / size;
+  for (let size = bits & 1 ? 8 : 4; size <= n; size *= 4) {
+    const q = size / 4;
+    const stride = n / size;
+    for (let start = 0; start < n; start += size) {
+      for (let j = 0, k = 0; j < q; j++, k += stride) {
+        const a = start + j;
+        const b = a + q;
+        const c = b + q;
+        const d = c + q;
 
-    for (let start: i32 = 0; start < n; start += size) {
-      for (let j: i32 = 0; j < halfSize; j++) {
-        const evenIdx: i32 = start + j;
-        const oddIdx: i32 = start + j + halfSize;
-        const wRe: f64 = twRe[j * stride];
-        const wIm: f64 = sign * twIm[j * stride];
+        // Transform the two half-blocks with the same twiddle.
+        const wr = cos[2 * k];
+        const wi = sign * sin[2 * k];
+        const br = real[b] * wr - imag[b] * wi;
+        const bi = real[b] * wi + imag[b] * wr;
+        const dr = real[d] * wr - imag[d] * wi;
+        const di = real[d] * wi + imag[d] * wr;
+        const ar = real[a];
+        const ai = imag[a];
+        const cr = real[c];
+        const ci = imag[c];
 
-        // Twiddle factor multiplication
-        const uRe: f64 = real[oddIdx] * wRe - imag[oddIdx] * wIm;
-        const uIm: f64 = real[oddIdx] * wIm + imag[oddIdx] * wRe;
-
-        // Butterfly
-        const eRe: f64 = real[evenIdx];
-        const eIm: f64 = imag[evenIdx];
-
-        real[evenIdx] = eRe + uRe;
-        imag[evenIdx] = eIm + uIm;
-        real[oddIdx] = eRe - uRe;
-        imag[oddIdx] = eIm - uIm;
+        // Combine the half-blocks at offsets j and j + q.
+        const vr = cos[k];
+        const vi = sign * sin[k];
+        const ur = cos[k + n / 4];
+        const ui = sign * sin[k + n / 4];
+        const pr = (cr + dr) * vr - (ci + di) * vi;
+        const pi = (cr + dr) * vi + (ci + di) * vr;
+        const rr = (cr - dr) * ur - (ci - di) * ui;
+        const ri = (cr - dr) * ui + (ci - di) * ur;
+        real[a] = ar + br + pr;
+        imag[a] = ai + bi + pi;
+        real[c] = ar + br - pr;
+        imag[c] = ai + bi - pi;
+        real[b] = ar - br + rr;
+        imag[b] = ai - bi + ri;
+        real[d] = ar - br - rr;
+        imag[d] = ai - bi - ri;
       }
     }
   }
 
   // Scale for inverse
   if (inverse) {
+    const invN: f64 = 1.0 / n;
     for (let i: i32 = 0; i < n; i++) {
-      real[i] /= n;
-      imag[i] /= n;
+      real[i] *= invN;
+      imag[i] *= invN;
     }
   }
 

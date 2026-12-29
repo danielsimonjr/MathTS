@@ -1491,7 +1491,18 @@ function defaultOnMismatch(name, args, signatures, registry) {
  * @returns A string representation of the parameters
  */
 function stringifyParams$1(params, separator = ',') {
-    return params.map((p) => p.name).join(separator);
+    const len = params.length;
+    if (len === 0)
+        return '';
+    if (len === 1)
+        return params[0].name;
+    if (len === 2)
+        return params[0].name + separator + params[1].name;
+    let out = params[0].name;
+    for (let i = 1; i < len; i++) {
+        out += separator + params[i].name;
+    }
+    return out;
 }
 
 /**
@@ -1647,15 +1658,36 @@ function getMaxConversionIndex(types) {
  * @returns A new Param with conversion types added
  */
 function expandParam(param, registry) {
-    const typeNames = param.types.map((t) => t.name);
-    const matchingConversions = availableConversions(typeNames, registry);
+    const baseTypes = param.types;
+    let matchingConversions;
+    if (baseTypes.length === 1) {
+        const t0 = baseTypes[0];
+        matchingConversions = t0 ? registry.findType(t0.name).conversionsTo : [];
+    }
+    else {
+        const typeNames = new Array(baseTypes.length);
+        for (let i = 0; i < baseTypes.length; i++) {
+            typeNames[i] = baseTypes[i].name;
+        }
+        matchingConversions = availableConversions(typeNames, registry);
+    }
+    const convLen = matchingConversions.length;
+    if (convLen === 0) {
+        return param;
+    }
     let hasAny = param.hasAny;
     let newName = param.name;
-    const convertibleTypes = matchingConversions.map((conversion) => {
+    const baseLen = baseTypes.length;
+    const allTypes = new Array(baseLen + convLen);
+    for (let i = 0; i < baseLen; i++) {
+        allTypes[i] = baseTypes[i];
+    }
+    for (let i = 0; i < convLen; i++) {
+        const conversion = matchingConversions[i];
         const type = registry.findType(conversion.from);
         hasAny = type.isAny || hasAny;
         newName += '|' + conversion.from;
-        return {
+        allTypes[baseLen + i] = {
             name: conversion.from,
             typeIndex: type.index,
             test: type.test,
@@ -1663,12 +1695,12 @@ function expandParam(param, registry) {
             conversion,
             conversionIndex: conversion.index ?? -1,
         };
-    });
+    }
     return {
-        types: [...param.types, ...convertibleTypes],
+        types: allTypes,
         name: newName,
         hasAny,
-        hasConversion: convertibleTypes.length > 0,
+        hasConversion: true,
         restParam: param.restParam,
     };
 }
@@ -1695,51 +1727,111 @@ function isExactType$1(type) {
  * @returns An array of parameter arrays
  */
 function splitParams(params) {
-    function recurse(index, paramsSoFar) {
-        if (index >= params.length) {
-            return [paramsSoFar];
-        }
-        const param = params[index];
+    const len = params.length;
+    if (len === 0) {
+        return [[]];
+    }
+    const optionsPerPos = new Array(len);
+    for (let i = 0; i < len; i++) {
+        const param = params[i];
         if (!param) {
-            return [paramsSoFar];
+            optionsPerPos[i] = null;
+            continue;
         }
-        let resultingParams;
         if (param.restParam) {
             // Split rest params into two: exact types only, and exact types + conversions
-            const exactTypes = param.types.filter(isExactType$1);
-            resultingParams = [];
-            if (exactTypes.length < param.types.length) {
-                // Add a version with only exact types
-                resultingParams.push({
+            const types = param.types;
+            const exactTypes = [];
+            for (let j = 0; j < types.length; j++) {
+                const t = types[j];
+                if (isExactType$1(t)) {
+                    exactTypes.push(t);
+                }
+            }
+            const opts = [];
+            if (exactTypes.length < types.length) {
+                let exactName = '...';
+                let exactHasAny = false;
+                for (let j = 0; j < exactTypes.length; j++) {
+                    const t = exactTypes[j];
+                    if (t.isAny)
+                        exactHasAny = true;
+                    exactName += (j > 0 ? '|' : '') + t.name;
+                }
+                opts.push({
                     types: exactTypes,
-                    name: '...' + exactTypes.map((t) => t.name).join('|'),
-                    hasAny: exactTypes.some((t) => t.isAny),
+                    name: exactName,
+                    hasAny: exactHasAny,
                     hasConversion: false,
                     restParam: true,
                 });
             }
             // Always include the full param
-            resultingParams.push(param);
+            opts.push(param);
+            optionsPerPos[i] = opts;
         }
         else {
-            // Split each type into a separate param
-            resultingParams = param.types.map((type) => ({
-                types: [type],
-                name: type.name,
-                hasAny: type.isAny,
-                hasConversion: type.conversion !== null && type.conversion !== undefined,
-                restParam: false,
-            }));
+            // Split each type into a separate param once per position
+            const types = param.types;
+            const opts = new Array(types.length);
+            for (let j = 0; j < types.length; j++) {
+                const type = types[j];
+                opts[j] = {
+                    types: [type],
+                    name: type.name,
+                    hasAny: type.isAny,
+                    hasConversion: type.conversion !== null && type.conversion !== undefined,
+                    restParam: false,
+                };
+            }
+            optionsPerPos[i] = opts;
         }
-        // Recurse over each resulting param
-        const results = [];
-        for (const nextParam of resultingParams) {
-            const subResults = recurse(index + 1, [...paramsSoFar, nextParam]);
-            results.push(...subResults);
+    }
+    if (len === 1) {
+        const opts0 = optionsPerPos[0];
+        if (!opts0) {
+            return [[]];
+        }
+        const results = new Array(opts0.length);
+        for (let i = 0; i < opts0.length; i++) {
+            results[i] = [opts0[i]];
         }
         return results;
     }
-    return recurse(0, []);
+    if (len === 2) {
+        const opts0 = optionsPerPos[0];
+        const opts1 = optionsPerPos[1];
+        if (opts0 && opts1) {
+            const results = new Array(opts0.length * opts1.length);
+            let k = 0;
+            for (let i = 0; i < opts0.length; i++) {
+                const p0 = opts0[i];
+                for (let j = 0; j < opts1.length; j++) {
+                    results[k++] = [p0, opts1[j]];
+                }
+            }
+            return results;
+        }
+    }
+    const results = [];
+    const current = [];
+    function recurse(index) {
+        if (index >= len) {
+            results.push(current.slice());
+            return;
+        }
+        const opts = optionsPerPos[index];
+        if (!opts) {
+            results.push(current.slice());
+            return;
+        }
+        for (let i = 0; i < opts.length; i++) {
+            current[index] = opts[i];
+            recurse(index + 1);
+        }
+    }
+    recurse(0);
+    return results;
 }
 /**
  * Stringify parameters to a canonical form
@@ -1749,7 +1841,18 @@ function splitParams(params) {
  * @returns A string representation
  */
 function stringifyParams(params, separator = ',') {
-    return params.map((p) => p.name).join(separator);
+    const len = params.length;
+    if (len === 0)
+        return '';
+    if (len === 1)
+        return params[0].name;
+    if (len === 2)
+        return params[0].name + separator + params[1].name;
+    let out = params[0].name;
+    for (let i = 1; i < len; i++) {
+        out += separator + params[i].name;
+    }
+    return out;
 }
 
 /**
@@ -1779,10 +1882,16 @@ function isExactType(type) {
  * @returns The lowest type index
  */
 function getLowestTypeIndex(param, maxTypeIndex) {
+    const types = param.types;
     let min = maxTypeIndex + 1;
-    for (const type of param.types) {
-        if (type.typeIndex < min) {
-            min = type.typeIndex;
+    if (types.length === 1) {
+        const ti = types[0].typeIndex;
+        return ti < min ? ti : min;
+    }
+    for (let i = 0; i < types.length; i++) {
+        const ti = types[i].typeIndex;
+        if (ti < min) {
+            min = ti;
         }
     }
     return min;
@@ -1796,7 +1905,19 @@ function getLowestTypeIndex(param, maxTypeIndex) {
  */
 function getLowestConversionIndex(param, maxConversionIndex) {
     let min = maxConversionIndex + 1;
-    for (const type of param.types) {
+    if (!param.hasConversion) {
+        return min;
+    }
+    const types = param.types;
+    if (types.length === 1) {
+        const t = types[0];
+        if (!isExactType(t) && t.conversionIndex >= 0 && t.conversionIndex < min) {
+            return t.conversionIndex;
+        }
+        return min;
+    }
+    for (let i = 0; i < types.length; i++) {
+        const type = types[i];
         if (!isExactType(type) && type.conversionIndex >= 0 && type.conversionIndex < min) {
             min = type.conversionIndex;
         }
@@ -1839,14 +1960,21 @@ function compareParams(param1, param2, maxTypeIndex, maxConversionIndex) {
         return -0.01;
     }
     // 3) Prefer lower type index (types defined earlier)
-    const typeDiff = getLowestTypeIndex(param1, maxTypeIndex) - getLowestTypeIndex(param2, maxTypeIndex);
-    if (typeDiff < 0) {
+    const t1 = param1.types;
+    const t2 = param2.types;
+    const maxTI = maxTypeIndex + 1;
+    const ti1 = t1.length === 1 ? (t1[0].typeIndex < maxTI ? t1[0].typeIndex : maxTI) : getLowestTypeIndex(param1, maxTypeIndex);
+    const ti2 = t2.length === 1 ? (t2[0].typeIndex < maxTI ? t2[0].typeIndex : maxTI) : getLowestTypeIndex(param2, maxTypeIndex);
+    if (ti1 < ti2) {
         return -1e-3;
     }
-    if (typeDiff > 0) {
+    if (ti1 > ti2) {
         return 0.001;
     }
     // 4) Prefer exact type match over conversions
+    if (!param1.hasConversion && !param2.hasConversion) {
+        return 0;
+    }
     const conv1 = getLowestConversionIndex(param1, maxConversionIndex);
     const conv2 = getLowestConversionIndex(param2, maxConversionIndex);
     if (param1.hasConversion) {
@@ -1869,6 +1997,65 @@ function compareParams(param1, param2, maxTypeIndex, maxConversionIndex) {
     return 0;
 }
 /**
+ * Compare parameter arrays of equal length after coarse signature metrics match
+ */
+function compareEqualLengthParams(pars1, pars2, maxTypeIndex, maxConversionIndex) {
+    let tc = 0;
+    let firstIdx = -1;
+    let firstVal = 0;
+    let count = 0;
+    for (let i = 0; i < pars1.length; i++) {
+        const p1 = pars1[i];
+        const p2 = pars2[i];
+        if (p1 && p2) {
+            const thisComparison = compareParams(p1, p2, maxTypeIndex, maxConversionIndex);
+            if (firstIdx === -1 && thisComparison !== 0) {
+                firstIdx = count;
+                firstVal = thisComparison;
+            }
+            count++;
+            tc += thisComparison;
+        }
+    }
+    if (tc !== 0) {
+        return (tc < 0 ? -10 : 10) + tc;
+    }
+    if (firstIdx !== -1) {
+        let bonus = 9;
+        const decrement = bonus / (count + 1);
+        for (let k = 0; k < firstIdx; k++) {
+            bonus -= decrement;
+        }
+        return (firstVal < 0 ? -bonus : bonus) + firstVal;
+    }
+    return 0;
+}
+/**
+ * Compare two preliminary signatures using precomputed coarse sort metrics
+ */
+function comparePreliminarySignatures(s1, s2, maxTypeIndex, maxConversionIndex) {
+    if (s1.restAny !== s2.restAny) {
+        return s1.restAny ? 10000000 : -1e7;
+    }
+    if (s1.anyCount !== s2.anyCount) {
+        return (s1.anyCount - s2.anyCount) * 1000000;
+    }
+    if (s1.restConv !== s2.restConv) {
+        return s1.restConv ? 100000 : -1e5;
+    }
+    if (s1.convCount !== s2.convCount) {
+        return (s1.convCount - s2.convCount) * 10000;
+    }
+    if (s1.hasRest !== s2.hasRest) {
+        return s1.hasRest ? 1000 : -1e3;
+    }
+    const lenDiff = (s1.params.length - s2.params.length) * (s1.hasRest ? -100 : 100);
+    if (lenDiff !== 0) {
+        return lenDiff;
+    }
+    return compareEqualLengthParams(s1.params, s2.params, maxTypeIndex, maxConversionIndex);
+}
+/**
  * Compare two signatures for ordering priority
  *
  * Returns:
@@ -1885,10 +2072,12 @@ function compareParams(param1, param2, maxTypeIndex, maxConversionIndex) {
 function compareSignatures(signature1, signature2, maxTypeIndex, maxConversionIndex) {
     const pars1 = signature1.params;
     const pars2 = signature2.params;
-    const last1 = last(pars1);
-    const last2 = last(pars2);
-    const hasRest1 = hasRestParam$1(pars1);
-    const hasRest2 = hasRestParam$1(pars2);
+    const len1 = pars1.length;
+    const len2 = pars2.length;
+    const last1 = len1 > 0 ? pars1[len1 - 1] : undefined;
+    const last2 = len2 > 0 ? pars2[len2 - 1] : undefined;
+    const hasRest1 = last1 ? last1.restParam : false;
+    const hasRest2 = last2 ? last2.restParam : false;
     // 1) An "any rest param" is least preferred
     if (hasRest1 && last1 && last1.hasAny) {
         if (!hasRest2 || !last2 || !last2.hasAny) {
@@ -1901,7 +2090,8 @@ function compareSignatures(signature1, signature2, maxTypeIndex, maxConversionIn
     // 2) Minimize the number of 'any' parameters
     let any1 = 0;
     let conv1 = 0;
-    for (const par of pars1) {
+    for (let i = 0; i < len1; i++) {
+        const par = pars1[i];
         if (par.hasAny)
             any1++;
         if (par.hasConversion)
@@ -1909,7 +2099,8 @@ function compareSignatures(signature1, signature2, maxTypeIndex, maxConversionIn
     }
     let any2 = 0;
     let conv2 = 0;
-    for (const par of pars2) {
+    for (let i = 0; i < len2; i++) {
+        const par = pars2[i];
         if (par.hasAny)
             any2++;
         if (par.hasConversion)
@@ -1941,37 +2132,12 @@ function compareSignatures(signature1, signature2, maxTypeIndex, maxConversionIn
         return -1e3;
     }
     // 6) Prefer shorter with rest param, longer without
-    const lengthCriterion = (pars1.length - pars2.length) * (hasRest1 ? -100 : 100);
+    const lengthCriterion = (len1 - len2) * (hasRest1 ? -100 : 100);
     if (lengthCriterion !== 0) {
         return lengthCriterion;
     }
     // Signatures are identical in the above metrics and same length
-    // Compare parameters one by one
-    const comparisons = [];
-    let tc = 0;
-    for (let i = 0; i < pars1.length; i++) {
-        const p1 = pars1[i];
-        const p2 = pars2[i];
-        if (p1 && p2) {
-            const thisComparison = compareParams(p1, p2, maxTypeIndex, maxConversionIndex);
-            comparisons.push(thisComparison);
-            tc += thisComparison;
-        }
-    }
-    if (tc !== 0) {
-        return (tc < 0 ? -10 : 10) + tc;
-    }
-    // Same number of preferred params, go by earliest difference
-    let bonus = 9;
-    const decrement = bonus / (comparisons.length + 1);
-    for (const c of comparisons) {
-        if (c !== 0) {
-            return (c < 0 ? -bonus : bonus) + c;
-        }
-        bonus -= decrement;
-    }
-    // It's a tossup
-    return 0;
+    return compareEqualLengthParams(pars1, pars2, maxTypeIndex, maxConversionIndex);
 }
 /**
  * Get the set of type names at a specific index in a params array
@@ -2008,9 +2174,33 @@ function getTypeSetAtIndex(params, index) {
  * @returns true if the signatures conflict
  */
 function conflicting(params1, params2) {
-    const maxLen = Math.max(params1.length, params2.length);
+    // Check length compatibility first in O(1) before building any type Sets
+    const len1 = params1.length;
+    const len2 = params2.length;
+    const restParam1 = hasRestParam$1(params1);
+    const restParam2 = hasRestParam$1(params2);
+    if (restParam1) {
+        if (!(restParam2 ? len1 === len2 : len2 >= len1)) {
+            return false;
+        }
+    }
+    else if (!(restParam2 ? len1 >= len2 : len1 === len2)) {
+        return false;
+    }
+    const maxLen = len1 > len2 ? len1 : len2;
     // Check each position for type overlap
     for (let i = 0; i < maxLen; i++) {
+        const p1 = i < len1 ? params1[i] : (restParam1 ? params1[len1 - 1] : undefined);
+        const p2 = i < len2 ? params2[i] : (restParam2 ? params2[len2 - 1] : undefined);
+        if (!p1 || !p2) {
+            return false;
+        }
+        if (p1.types.length === 1 && p2.types.length === 1) {
+            if (p1.types[0].name !== p2.types[0].name) {
+                return false;
+            }
+            continue;
+        }
         const typeSet1 = getTypeSetAtIndex(params1, i);
         const typeSet2 = getTypeSetAtIndex(params2, i);
         // Check if there's any overlap between the type sets
@@ -2025,17 +2215,7 @@ function conflicting(params1, params2) {
             return false; // No conflict at this position
         }
     }
-    // All positions have overlapping types, check length compatibility
-    const len1 = params1.length;
-    const len2 = params2.length;
-    const restParam1 = hasRestParam$1(params1);
-    const restParam2 = hasRestParam$1(params2);
-    if (restParam1) {
-        return restParam2 ? len1 === len2 : len2 >= len1;
-    }
-    else {
-        return restParam2 ? len1 >= len2 : len1 === len2;
-    }
+    return true;
 }
 /**
  * Create a signature comparator function for sorting
@@ -2070,34 +2250,48 @@ function hasRestParam(params) {
  * @param registry - The type registry
  * @returns A function that tests if a value matches the parameter
  */
+function testZeroArgs(args) {
+    return args.length === 0;
+}
+const test1ArgCache = new WeakMap();
+const test2ArgCache = new WeakMap();
+function passArg(arg) {
+    return arg;
+}
+Object.defineProperty(passArg, 'name', { value: 'pass' });
+const singleConversionCache = new WeakMap();
 function compileTest(param, registry) {
     if (!param || param.types.length === 0) {
         // Empty param matches everything
-        return () => true;
+        return ok;
     }
     if (param.types.length === 1) {
         const type = param.types[0];
         if (type) {
-            return registry.findType(type.name).test;
+            return type.test || registry.findType(type.name).test;
         }
-        return () => true;
+        return ok;
     }
     if (param.types.length === 2) {
         const type0 = param.types[0];
         const type1 = param.types[1];
         if (type0 && type1) {
-            const test0 = registry.findType(type0.name).test;
-            const test1 = registry.findType(type1.name).test;
+            const test0 = type0.test || registry.findType(type0.name).test;
+            const test1 = type1.test || registry.findType(type1.name).test;
             return function or(x) {
                 return test0(x) || test1(x);
             };
         }
-        return () => true;
+        return ok;
     }
     // 3+ types: use a loop
-    const tests = param.types
-        .map((type) => (type ? registry.findType(type.name).test : null))
-        .filter((t) => t !== null);
+    const tests = [];
+    for (let i = 0; i < param.types.length; i++) {
+        const type = param.types[i];
+        if (type) {
+            tests.push(type.test || registry.findType(type.name).test);
+        }
+    }
     return function or(x) {
         for (let i = 0; i < tests.length; i++) {
             const test = tests[i];
@@ -2145,29 +2339,45 @@ function compileTests(params, registry) {
     // No variable arguments - specialize for 0, 1, 2 params
     switch (params.length) {
         case 0:
-            return function testArgs(args) {
-                return args.length === 0;
-            };
+            return testZeroArgs;
         case 1: {
             const param0 = params[0];
             const test0 = compileTest(param0, registry);
-            return function testArgs(args) {
-                return test0(args[0]) && args.length === 1;
-            };
+            let cached = test1ArgCache.get(test0);
+            if (!cached) {
+                cached = function testArgs(args) {
+                    return test0(args[0]) && args.length === 1;
+                };
+                test1ArgCache.set(test0, cached);
+            }
+            return cached;
         }
         case 2: {
             const param0 = params[0];
             const param1 = params[1];
             const test0 = compileTest(param0, registry);
             const test1 = compileTest(param1, registry);
-            return function testArgs(args) {
-                return test0(args[0]) && test1(args[1]) && args.length === 2;
-            };
+            let inner = test2ArgCache.get(test0);
+            if (!inner) {
+                inner = new WeakMap();
+                test2ArgCache.set(test0, inner);
+            }
+            let cached = inner.get(test1);
+            if (!cached) {
+                cached = function testArgs(args) {
+                    return test0(args[0]) && test1(args[1]) && args.length === 2;
+                };
+                inner.set(test1, cached);
+            }
+            return cached;
         }
         default: {
             // 3+ params
-            const tests = params.map((p) => compileTest(p, registry));
-            const len = tests.length;
+            const len = params.length;
+            const tests = new Array(len);
+            for (let i = 0; i < len; i++) {
+                tests[i] = compileTest(params[i], registry);
+            }
             return function testArgs(args) {
                 if (args.length !== len) {
                     return false;
@@ -2191,64 +2401,77 @@ function compileTests(params, registry) {
  * @returns A function that converts an argument if needed
  */
 function compileArgConversion(param, registry) {
+    if (!param.hasConversion) {
+        return passArg;
+    }
+    const types = param.types;
+    // Fast path for the dominant single-type converted parameter case
+    if (types.length === 1) {
+        const type = types[0];
+        const conv = type && type.conversion;
+        if (!conv) {
+            return passArg;
+        }
+        const test0 = type.test || registry.findType(conv.from).test;
+        const cached = singleConversionCache.get(conv);
+        if (cached && cached.test === test0) {
+            return cached.fn;
+        }
+        const conversion0 = conv.convert;
+        const fn = function convertArg(arg) {
+            if (test0(arg)) {
+                return conversion0(arg);
+            }
+            return arg;
+        };
+        Object.defineProperty(fn, 'name', { value: conv.from + '~>' + conv.to });
+        singleConversionCache.set(conv, { test: test0, fn });
+        return fn;
+    }
     const conversions = [];
     let name = '';
-    for (const type of param.types) {
+    for (let i = 0; i < types.length; i++) {
+        const type = types[i];
         if (type.conversion) {
             name += type.conversion.from + '~>' + type.conversion.to + ',';
             conversions.push({
-                test: registry.findType(type.conversion.from).test,
+                test: type.test || registry.findType(type.conversion.from).test,
                 convert: type.conversion.convert,
             });
         }
     }
-    if (name) {
-        name = name.slice(0, -1); // Remove trailing comma
+    if (conversions.length === 0) {
+        return passArg;
     }
-    else {
-        name = 'pass';
-    }
+    name = name.slice(0, -1); // Remove trailing comma
     // Create optimized conversion functions
     let convertor;
     switch (conversions.length) {
-        case 0:
-            convertor = (arg) => arg;
-            break;
         case 1: {
             const conv = conversions[0];
-            if (conv) {
-                const { test: test0, convert: conversion0 } = conv;
-                convertor = function convertArg(arg) {
-                    if (test0(arg)) {
-                        return conversion0(arg);
-                    }
-                    return arg;
-                };
-            }
-            else {
-                convertor = (arg) => arg;
-            }
+            const { test: test0, convert: conversion0 } = conv;
+            convertor = function convertArg(arg) {
+                if (test0(arg)) {
+                    return conversion0(arg);
+                }
+                return arg;
+            };
             break;
         }
         case 2: {
             const conv0 = conversions[0];
             const conv1 = conversions[1];
-            if (conv0 && conv1) {
-                const { test: test0, convert: conversion0 } = conv0;
-                const { test: test1, convert: conversion1 } = conv1;
-                convertor = function convertArg(arg) {
-                    if (test0(arg)) {
-                        return conversion0(arg);
-                    }
-                    if (test1(arg)) {
-                        return conversion1(arg);
-                    }
-                    return arg;
-                };
-            }
-            else {
-                convertor = (arg) => arg;
-            }
+            const { test: test0, convert: conversion0 } = conv0;
+            const { test: test1, convert: conversion1 } = conv1;
+            convertor = function convertArg(arg) {
+                if (test0(arg)) {
+                    return conversion0(arg);
+                }
+                if (test1(arg)) {
+                    return conversion1(arg);
+                }
+                return arg;
+            };
             break;
         }
         default:
@@ -2279,42 +2502,76 @@ function compileArgConversion(param, registry) {
  * @returns A wrapped function that preprocesses arguments
  */
 function compileArgsPreprocessing(params, fn, registry) {
+    const restParam = hasRestParam(params);
+    let anyConversion = false;
+    for (let i = 0; i < params.length; i++) {
+        if (params[i].hasConversion) {
+            anyConversion = true;
+            break;
+        }
+    }
+    if (!anyConversion && !restParam) {
+        return fn;
+    }
     let fnConvert = fn;
-    let name = '';
     // Check if any conversions are needed
-    if (params.some((p) => p.hasConversion)) {
-        const restParam = hasRestParam(params);
-        const compiledConversions = params.map((p) => compileArgConversion(p, registry));
-        name = compiledConversions.map((conv) => conv.name).join(';');
-        fnConvert = function convertArgs() {
-            const args = [];
-            const lastIdx = restParam ? arguments.length - 1 : arguments.length;
-            for (let i = 0; i < lastIdx; i++) {
-                const conv = compiledConversions[i];
-                args[i] = conv ? conv(arguments[i]) : arguments[i];
+    if (anyConversion) {
+        if (!restParam && params.length === 1) {
+            const conv0 = compileArgConversion(params[0], registry);
+            fnConvert = function convertArgs1(a0) {
+                return fn.call(this, conv0(a0));
+            };
+        }
+        else if (!restParam && params.length === 2) {
+            const conv0 = compileArgConversion(params[0], registry);
+            const conv1 = compileArgConversion(params[1], registry);
+            if (conv0 === passArg) {
+                fnConvert = function convertArgs2b(a0, a1) {
+                    return fn.call(this, a0, conv1(a1));
+                };
             }
-            if (restParam) {
-                const lastConv = compiledConversions[lastIdx];
-                const restArgs = arguments[lastIdx];
-                args[lastIdx] = lastConv ? restArgs.map(lastConv) : restArgs;
+            else if (conv1 === passArg) {
+                fnConvert = function convertArgs2a(a0, a1) {
+                    return fn.call(this, conv0(a0), a1);
+                };
             }
-            return fn.apply(this, args);
-        };
+            else {
+                fnConvert = function convertArgs2(a0, a1) {
+                    return fn.call(this, conv0(a0), conv1(a1));
+                };
+            }
+        }
+        else {
+            const compiledConversions = new Array(params.length);
+            for (let i = 0; i < params.length; i++) {
+                compiledConversions[i] = compileArgConversion(params[i], registry);
+            }
+            fnConvert = function convertArgs() {
+                const args = [];
+                const lastIdx = restParam ? arguments.length - 1 : arguments.length;
+                for (let i = 0; i < lastIdx; i++) {
+                    const conv = compiledConversions[i];
+                    args[i] = conv ? conv(arguments[i]) : arguments[i];
+                }
+                if (restParam) {
+                    const lastConv = compiledConversions[lastIdx];
+                    const restArgs = arguments[lastIdx];
+                    args[lastIdx] = lastConv ? restArgs.map(lastConv) : restArgs;
+                }
+                return fn.apply(this, args);
+            };
+        }
     }
     // Handle rest parameters
-    let fnPreprocess = fnConvert;
-    if (hasRestParam(params)) {
+    if (restParam) {
         const offset = params.length - 1;
-        fnPreprocess = function preprocessRestParams() {
+        return function preprocessRestParams() {
             const args = slice(arguments, 0, offset);
             args.push(slice(arguments, offset));
             return fnConvert.apply(this, args);
         };
     }
-    if (name) {
-        Object.defineProperty(fnPreprocess, 'name', { value: name });
-    }
-    return fnPreprocess;
+    return fnConvert;
 }
 
 /**
@@ -2472,16 +2729,23 @@ function resolveReferences(functionList, signatureMap, self) {
  * @param signaturesMap - Map of signatures to functions
  * @throws SyntaxError if deprecated this usage is detected
  */
+const DEPRECATED_THIS_REGEX = /\bthis(\(|\.signatures\b)/;
+const validatedDeprecatedThisFns = new WeakSet();
 function validateDeprecatedThis(signaturesMap) {
     // Match occurrences like 'this(' and 'this.signatures'
-    const deprecatedThisRegex = /\bthis(\(|\.signatures\b)/;
     for (const signature in signaturesMap) {
         if (Object.prototype.hasOwnProperty.call(signaturesMap, signature)) {
             const fn = signaturesMap[signature];
-            if (fn && deprecatedThisRegex.test(fn.toString())) {
-                throw new SyntaxError('Using `this` to self-reference a function ' +
-                    'is deprecated since typed-function@3. ' +
-                    'Use typed.referTo and typed.referToSelf instead.');
+            if (typeof fn === 'function') {
+                if (validatedDeprecatedThisFns.has(fn)) {
+                    continue;
+                }
+                if (DEPRECATED_THIS_REGEX.test(fn.toString())) {
+                    throw new SyntaxError('Using `this` to self-reference a function ' +
+                        'is deprecated since typed-function@3. ' +
+                        'Use typed.referTo and typed.referToSelf instead.');
+                }
+                validatedDeprecatedThisFns.add(fn);
             }
         }
     }
@@ -2572,15 +2836,16 @@ function createFastPathSlot(signature, registry) {
 /**
  * Create an inactive (disabled) fast-path slot
  */
+const INACTIVE_SLOT = Object.freeze({
+    test0: notOk,
+    test1: notOk,
+    test2: notOk,
+    length: -1,
+    fn: undef,
+    active: false,
+});
 function createInactiveSlot() {
-    return {
-        test0: notOk,
-        test1: notOk,
-        test2: notOk,
-        length: -1,
-        fn: undef,
-        active: false,
-    };
+    return INACTIVE_SLOT;
 }
 /**
  * Create fast-path dispatcher data for a list of signatures
@@ -2776,15 +3041,14 @@ function createGenericDispatcher(name, signatures, startIndex, onMismatch) {
         }
     }
     return function generic(args, context) {
-        const argsArray = Array.prototype.slice.call(args);
         for (let i = iStart; i < iEnd; i++) {
             const test = tests[i];
             const fn = fns[i];
-            if (test && fn && test(argsArray)) {
+            if (test && fn && test(args)) {
                 return fn.apply(context, args);
             }
         }
-        return onMismatch(name, argsArray, signatures);
+        return onMismatch(name, Array.prototype.slice.call(args), signatures);
     };
 }
 /**
@@ -2808,15 +3072,14 @@ function createSimpleDispatcher(name, signatures, onMismatch) {
     }
     const len = tests.length;
     const dispatcher = function () {
-        const args = Array.prototype.slice.call(arguments);
         for (let i = 0; i < len; i++) {
             const test = tests[i];
             const fn = fns[i];
-            if (test && fn && test(args)) {
-                return fn.apply(this, args);
+            if (test && fn && test(arguments)) {
+                return fn.apply(this, arguments);
             }
         }
-        return onMismatch(name, args, signatures);
+        return onMismatch(name, Array.prototype.slice.call(arguments), signatures);
     };
     try {
         Object.defineProperty(dispatcher, 'name', { value: name });
@@ -3457,6 +3720,67 @@ function combineMasks(...masks) {
  * @param options - Creation options
  * @returns The created typed function
  */
+// Built-in type test references used to soundly classify primitive-only and Array-only params
+// for arity-specialized fast dispatch without changing dispatch priority for custom/any types.
+const BUILTIN_NUMBER_TEST = BUILTIN_TYPES[0].test;
+const BUILTIN_ARRAY_TEST = BUILTIN_TYPES[4].test;
+const BUILTIN_NON_OBJECT_TESTS = new Set([
+    BUILTIN_TYPES[0].test, // number
+    BUILTIN_TYPES[1].test, // string
+    BUILTIN_TYPES[2].test, // boolean
+    BUILTIN_TYPES[3].test, // Function
+    BUILTIN_TYPES[8].test, // null
+    BUILTIN_TYPES[9].test, // undefined
+    BUILTIN_TYPES[10].test, // BigInt
+    BUILTIN_TYPES[11].test, // Symbol
+]);
+function classifyParamKind(param) {
+    if (!param || param.hasAny || !param.types || param.types.length === 0) {
+        return 'other';
+    }
+    const types = param.types;
+    if (types.length === 1) {
+        const t = types[0].test;
+        if (t === BUILTIN_NUMBER_TEST) return 'number';
+        if (t === BUILTIN_ARRAY_TEST) return 'array';
+        if (BUILTIN_NON_OBJECT_TESTS.has(t)) return 'primitive';
+        return 'other';
+    }
+    let allNonObject = true;
+    for (let i = 0; i < types.length; i++) {
+        if (!BUILTIN_NON_OBJECT_TESTS.has(types[i].test)) {
+            allNonObject = false;
+            break;
+        }
+    }
+    return allNonObject ? 'primitive' : 'other';
+}
+
+/**
+ * Preserve the original dispatcher's priority for fixed signatures in its first
+ * ten slots. Only mixed fixed/rest overloads need a separate dispatch order.
+ * Keep the public metadata and mismatch diagnostics in signature sort order.
+ */
+function dispatchOrder(signatures) {
+    const end = Math.min(signatures.length, FAST_PATH_SLOT_COUNT);
+    let firstRest = -1;
+    for (let i = 0; i < end; i++) {
+        const signature = signatures[i];
+        if (hasRestParam(signature.params)) {
+            if (firstRest === -1) firstRest = i;
+        }
+        else if (firstRest !== -1 && isFastPathEligible(signature)) {
+            const slots = signatures.slice(firstRest, end);
+            return signatures.slice(0, firstRest).concat(
+                slots.filter(isFastPathEligible),
+                slots.filter(s => !isFastPathEligible(s)),
+                signatures.slice(end)
+            );
+        }
+    }
+    return signatures;
+}
+
 function createTypedFunction(name, rawSignaturesMap, options) {
     const { registry, conversions, warnAgainstDeprecatedThis = true, useWasm = false } = options;
     // Create a wrapper that dynamically calls options.onMismatch
@@ -3468,11 +3792,10 @@ function createTypedFunction(name, rawSignaturesMap, options) {
     if (warnAgainstDeprecatedThis) {
         validateDeprecatedThis(rawSignaturesMap);
     }
-    // Main processing loop for signatures
+    // Eagerly parse, validate, check conflicts, and collect exact (non-conversion) signatures
     const parsedParams = [];
     const originalFunctions = [];
     const signaturesMap = {};
-    const preliminarySignatures = [];
     for (const signature in rawSignaturesMap) {
         // Protect against polluted Object prototype
         if (!Object.prototype.hasOwnProperty.call(rawSignaturesMap, signature)) {
@@ -3483,160 +3806,366 @@ function createTypedFunction(name, rawSignaturesMap, options) {
         if (!params)
             continue;
         // Check for conflicts
-        for (const pp of parsedParams) {
+        for (let i = 0; i < parsedParams.length; i++) {
+            const pp = parsedParams[i];
             if (conflicting(pp, params)) {
                 throw new TypeError(`Conflicting signatures "${stringifyParams(pp)}" and "${stringifyParams(params)}".`);
             }
         }
         parsedParams.push(params);
-        // Store the provided function and add conversions
+        // Store the provided function
         const functionIndex = originalFunctions.length;
         const rawFn = rawSignaturesMap[signature];
         if (rawFn !== undefined) {
             originalFunctions.push(rawFn);
         }
-        // Expand params with conversions
-        const conversionParams = params.map((p) => expandParam(p, registry));
-        // Split the signatures and collect them
-        for (const sp of splitParams(conversionParams)) {
-            const spName = stringifyParams(sp);
-            preliminarySignatures.push({
-                params: sp,
-                name: spName,
-                fn: functionIndex,
-            });
-            // Only map exact (non-conversion) signatures
-            if (sp.every((p) => !p.hasConversion)) {
-                signaturesMap[spName] = functionIndex;
-            }
+        // Map exact (non-conversion) signatures eagerly so referTo & public signatures work immediately
+        const exactSplit = splitParams(params);
+        for (let i = 0; i < exactSplit.length; i++) {
+            signaturesMap[stringifyParams(exactSplit[i])] = functionIndex;
         }
     }
-    // Sort signatures by priority
-    const maxTypeIndex = registry.typeCount - 1;
-    const maxConversionIndex = conversions.conversionCount;
-    preliminarySignatures.sort((a, b) => compareSignatures(a, b, maxTypeIndex, maxConversionIndex));
     // PublicSignaturesMap will be filled after reference resolution
     const publicSignaturesMap = {};
-    // Build final signatures array
-    const signatures = [];
-    const internalSignatureMap = new Map();
-    for (const s of preliminarySignatures) {
-        // Only add unique signatures (after sorting, duplicates from conversions are eliminated)
-        if (!internalSignatureMap.has(s.name)) {
-            // Initially, fn will be null - it's filled in after reference resolution
+    // Create the typed function shell FIRST
+    // This is the actual function that will be returned and passed to referToSelf
+    let genericDispatch = null;
+    const wasmDispatchEnabled = useWasm && isWasmAvailable();
+    // Arity-specialized dispatch state is compiled before the function is published.
+    let fn0 = null;
+    let num1Fn = null;
+    let num2Fn = null;
+    let arity1Entries = null;
+    let arity1NonArrayObjEntries = null;
+    let arity2Groups = null;
+    let arity2ArrayGroups = null;
+    let arity2NonArrayObjGroups = null;
+    let compiledSignatures = null;
+    function compileDispatch(typedFn) {
+        const maxTypeIndex = registry.typeCount - 1;
+        const maxConversionIndex = conversions.conversionCount;
+        const preliminarySignatures = [];
+        const prelimIndexByName = new Map();
+        let hasNullPrelim = false;
+        for (let fnIdx = 0; fnIdx < parsedParams.length; fnIdx++) {
+            const params = parsedParams[fnIdx];
+            const conversionParams = new Array(params.length);
+            for (let i = 0; i < params.length; i++) {
+                conversionParams[i] = expandParam(params[i], registry);
+            }
+            const splitList = splitParams(conversionParams);
+            for (let i = 0; i < splitList.length; i++) {
+                const sp = splitList[i];
+                const spName = stringifyParams(sp);
+                let anyCount = 0;
+                let convCount = 0;
+                for (let j = 0; j < sp.length; j++) {
+                    const p = sp[j];
+                    if (p.hasAny)
+                        anyCount++;
+                    if (p.hasConversion)
+                        convCount++;
+                }
+                const existingIdx = prelimIndexByName.get(spName);
+                if (existingIdx !== undefined) {
+                    const existing = preliminarySignatures[existingIdx];
+                    if (existing.convCount === 0 || convCount > existing.convCount) {
+                        continue;
+                    }
+                    const lastSp = sp.length > 0 ? sp[sp.length - 1] : undefined;
+                    const hasRest = lastSp ? lastSp.restParam : false;
+                    const candidate = {
+                        params: sp,
+                        name: spName,
+                        fn: fnIdx,
+                        hasRest,
+                        restAny: hasRest && lastSp.hasAny,
+                        restConv: hasRest && lastSp.hasConversion,
+                        anyCount,
+                        convCount,
+                    };
+                    if (comparePreliminarySignatures(candidate, existing, maxTypeIndex, maxConversionIndex) < 0) {
+                        preliminarySignatures[existingIdx] = null;
+                        hasNullPrelim = true;
+                        prelimIndexByName.set(spName, preliminarySignatures.length);
+                        preliminarySignatures.push(candidate);
+                    }
+                    continue;
+                }
+                const lastSp = sp.length > 0 ? sp[sp.length - 1] : undefined;
+                const hasRest = lastSp ? lastSp.restParam : false;
+                prelimIndexByName.set(spName, preliminarySignatures.length);
+                preliminarySignatures.push({
+                    params: sp,
+                    name: spName,
+                    fn: fnIdx,
+                    hasRest,
+                    restAny: hasRest && lastSp.hasAny,
+                    restConv: hasRest && lastSp.hasConversion,
+                    anyCount,
+                    convCount,
+                });
+            }
+        }
+        let uniquePrelims = preliminarySignatures;
+        if (hasNullPrelim) {
+            uniquePrelims = [];
+            for (let i = 0; i < preliminarySignatures.length; i++) {
+                const s = preliminarySignatures[i];
+                if (s !== null) {
+                    uniquePrelims.push(s);
+                }
+            }
+        }
+        uniquePrelims.sort((a, b) => comparePreliminarySignatures(a, b, maxTypeIndex, maxConversionIndex));
+        const sigCount = uniquePrelims.length;
+        const signatures = new Array(sigCount);
+        const internalSignatureMap = new Map();
+        const a1 = [];
+        const a1NonArrayObj = [];
+        const a2 = [];
+        const a2Array = [];
+        const a2NonArrayObj = [];
+        let num1Decided = false;
+        let num2Decided = false;
+        let fn0Decided = false;
+        for (let i = 0; i < sigCount; i++) {
+            const s = uniquePrelims[i];
             const signature = {
                 params: s.params,
                 fn: null,
-                test: null,
+                test: compileTests(s.params, registry),
                 implementation: null,
             };
-            signatures.push(signature);
+            signatures[i] = signature;
             internalSignatureMap.set(s.name, signature);
         }
+        // Publish a data property before referToSelf runs. No signature sorting or
+        // metadata mutation should be observable on the first invocation.
+        typedFn._typedFunctionData = { signatures, signatureMap: internalSignatureMap };
+        const resolvedFns = resolveReferences(originalFunctions, signaturesMap, typedFn);
+        for (let i = 0; i < sigCount; i++) {
+            const sig = signatures[i];
+            sig.fn = resolvedFns[uniquePrelims[i].fn] ?? null;
+            if (sig.fn) {
+                sig.implementation = compileArgsPreprocessing(sig.params, sig.fn, registry);
+            }
+        }
+        for (const key of Object.keys(signaturesMap)) {
+            const fn = resolvedFns[signaturesMap[key]];
+            if (fn) publicSignaturesMap[key] = fn;
+        }
+        const ordered = dispatchOrder(signatures);
+        for (let i = 0; i < sigCount; i++) {
+            const s = ordered[i];
+            const impl = s.implementation;
+            if (!impl) continue;
+            const pLen = s.params.length;
+            if (!hasRestParam(s.params)) {
+                if (pLen === 0) {
+                    if (!fn0Decided) {
+                        fn0 = impl;
+                        fn0Decided = true;
+                    }
+                }
+                else if (pLen === 1) {
+                    const k0 = classifyParamKind(s.params[0]);
+                    if (!num1Decided) {
+                        if (k0 === 'number') {
+                            num1Fn = impl;
+                            num1Decided = true;
+                        }
+                        else if (k0 === 'other') {
+                            num1Decided = true;
+                        }
+                    }
+                    const entry = {
+                        isRest: false,
+                        test: compileTest(s.params[0], registry),
+                        fn: impl,
+                    };
+                    a1.push(entry);
+                    if (k0 === 'other') {
+                        a1NonArrayObj.push(entry);
+                    }
+                }
+                else if (pLen === 2) {
+                    const k0 = classifyParamKind(s.params[0]);
+                    const k1 = classifyParamKind(s.params[1]);
+                    if (!num2Decided) {
+                        if (k0 === 'number' && k1 === 'number') {
+                            num2Fn = impl;
+                            num2Decided = true;
+                        }
+                        else if ((k0 === 'number' || k0 === 'other') && (k1 === 'number' || k1 === 'other')) {
+                            num2Decided = true;
+                        }
+                    }
+                    const t0 = compileTest(s.params[0], registry);
+                    const t1 = compileTest(s.params[1], registry);
+                    const item = { test1: t1, kind1: k1, fn: impl };
+                    const lastGrp = a2.length > 0 ? a2[a2.length - 1] : null;
+                    if (lastGrp !== null && lastGrp.test0 === t0) {
+                        lastGrp.items.push(item);
+                        if (k1 === 'other') {
+                            lastGrp.nonArrayObjItems.push(item);
+                        }
+                    }
+                    else {
+                        const grp = {
+                            test0: t0,
+                            kind0: k0,
+                            items: [item],
+                            nonArrayObjItems: k1 === 'other' ? [item] : [],
+                            test: null,
+                            fn: null,
+                        };
+                        a2.push(grp);
+                        if (k0 === 'other') {
+                            a2Array.push(grp);
+                            a2NonArrayObj.push(grp);
+                        }
+                        else if (k0 === 'array') {
+                            a2Array.push(grp);
+                        }
+                    }
+                }
+            }
+            else {
+                const compiledTest = s.test;
+                // Rest parameter requires at least 1 argument in the rest slot (minArgs === pLen).
+                if (pLen === 1) {
+                    num1Decided = true;
+                    const entry = { isRest: true, test: compiledTest, fn: impl };
+                    a1.push(entry);
+                    a1NonArrayObj.push(entry);
+                }
+                if (pLen <= 2) {
+                    num2Decided = true;
+                    const restGrp = {
+                        test0: null,
+                        kind0: 'other',
+                        items: null,
+                        nonArrayObjItems: null,
+                        test: compiledTest,
+                        fn: impl,
+                    };
+                    a2.push(restGrp);
+                    a2Array.push(restGrp);
+                    a2NonArrayObj.push(restGrp);
+                }
+            }
+        }
+        arity1Entries = a1;
+        arity1NonArrayObjEntries = a1NonArrayObj;
+        arity2Groups = a2;
+        arity2ArrayGroups = a2Array;
+        arity2NonArrayObjGroups = a2NonArrayObj;
+        compiledSignatures = signatures;
+        genericDispatch = createGenericDispatcher(name, ordered, 0,
+            ordered === signatures ? onMismatch : (fnName, args) => onMismatch(fnName, args, signatures));
+        if (wasmDispatchEnabled) {
+            try {
+                for (const sig of signatures) {
+                    if (sig && sig.implementation) {
+                        const paramMasks = sig.params.map((param) => {
+                            let mask = 0;
+                            for (const type of param.types) {
+                                mask |= getTypeMaskForName(type.name);
+                            }
+                            return mask;
+                        });
+                        wasmAddSignature(sig.implementation, paramMasks);
+                    }
+                }
+                typedFn._wasmEnabled = true;
+            }
+            catch {
+                typedFn._wasmEnabled = false;
+            }
+        }
     }
-    // Compile test functions
-    compileSignatureTests(signatures, registry);
-    // Create the typed function shell FIRST
-    // This is the actual function that will be returned and passed to referToSelf
-    // The dispatch logic will be set up via closure after reference resolution
-    let genericDispatch = null;
-    let fastPathReady = false;
-    const wasmDispatchEnabled = useWasm && isWasmAvailable();
-    // Fast-path slot variables for 10 slots with 3 params each
-    // These are assigned once after theTypedFn is defined, then used via closure
-    /* eslint-disable prefer-const */
-    let slot0Test0;
-    let slot0Test1;
-    let slot0Test2;
-    let slot0Len;
-    let slot0Fn;
-    let slot1Test0;
-    let slot1Test1;
-    let slot1Test2;
-    let slot1Len;
-    let slot1Fn;
-    let slot2Test0;
-    let slot2Test1;
-    let slot2Test2;
-    let slot2Len;
-    let slot2Fn;
-    let slot3Test0;
-    let slot3Test1;
-    let slot3Test2;
-    let slot3Len;
-    let slot3Fn;
-    let slot4Test0;
-    let slot4Test1;
-    let slot4Test2;
-    let slot4Len;
-    let slot4Fn;
-    let slot5Test0;
-    let slot5Test1;
-    let slot5Test2;
-    let slot5Len;
-    let slot5Fn;
-    let slot6Test0;
-    let slot6Test1;
-    let slot6Test2;
-    let slot6Len;
-    let slot6Fn;
-    let slot7Test0;
-    let slot7Test1;
-    let slot7Test2;
-    let slot7Len;
-    let slot7Fn;
-    let slot8Test0;
-    let slot8Test1;
-    let slot8Test2;
-    let slot8Len;
-    let slot8Fn;
-    let slot9Test0;
-    let slot9Test1;
-    let slot9Test2;
-    let slot9Len;
-    let slot9Fn;
-    /* eslint-enable prefer-const */
-    function theTypedFn(arg0, arg1, arg2) {
+    function theTypedFn(arg0, arg1, _arg2) {
+        if (!genericDispatch) {
+            throw new Error('Typed function not initialized');
+        }
         const argc = arguments.length;
-        if (fastPathReady) {
-            // Fast path checks for first 10 signatures with 3-param support
-            if (argc === slot0Len && slot0Test0(arg0) && slot0Test1(arg1) && slot0Test2(arg2)) {
-                return slot0Fn.apply(this, arguments);
+        if (argc === 2) {
+            if (typeof arg0 === 'number') {
+                if (typeof arg1 === 'number' && num2Fn !== null) {
+                    return num2Fn.call(this, arg0, arg1);
+                }
             }
-            if (argc === slot1Len && slot1Test0(arg0) && slot1Test1(arg1) && slot1Test2(arg2)) {
-                return slot1Fn.apply(this, arguments);
+            else if (typeof arg0 === 'object' && arg0 !== null) {
+                const groups = Array.isArray(arg0) ? arity2ArrayGroups : arity2NonArrayObjGroups;
+                const gLen = groups.length;
+                const arg1NonArrayObj = typeof arg1 === 'object' && arg1 !== null && !Array.isArray(arg1);
+                for (let g = 0; g < gLen; g++) {
+                    const grp = groups[g];
+                    if (grp.test0 === null) {
+                        if (grp.test(arguments)) {
+                            return grp.fn.apply(this, arguments);
+                        }
+                    }
+                    else if (grp.test0(arg0)) {
+                        const items = arg1NonArrayObj ? grp.nonArrayObjItems : grp.items;
+                        const iLen = items.length;
+                        for (let j = 0; j < iLen; j++) {
+                            const item = items[j];
+                            if (item.test1(arg1)) {
+                                return item.fn.call(this, arg0, arg1);
+                            }
+                        }
+                    }
+                }
+                return onMismatch(name, [arg0, arg1], compiledSignatures);
             }
-            if (argc === slot2Len && slot2Test0(arg0) && slot2Test1(arg1) && slot2Test2(arg2)) {
-                return slot2Fn.apply(this, arguments);
+            const gLen = arity2Groups.length;
+            for (let g = 0; g < gLen; g++) {
+                const grp = arity2Groups[g];
+                if (grp.test0 === null) {
+                    if (grp.test(arguments)) {
+                        return grp.fn.apply(this, arguments);
+                    }
+                }
+                else if (grp.test0(arg0)) {
+                    const items = grp.items;
+                    const iLen = items.length;
+                    for (let j = 0; j < iLen; j++) {
+                        const item = items[j];
+                        if (item.test1(arg1)) {
+                            return item.fn.call(this, arg0, arg1);
+                        }
+                    }
+                }
             }
-            if (argc === slot3Len && slot3Test0(arg0) && slot3Test1(arg1) && slot3Test2(arg2)) {
-                return slot3Fn.apply(this, arguments);
-            }
-            if (argc === slot4Len && slot4Test0(arg0) && slot4Test1(arg1) && slot4Test2(arg2)) {
-                return slot4Fn.apply(this, arguments);
-            }
-            if (argc === slot5Len && slot5Test0(arg0) && slot5Test1(arg1) && slot5Test2(arg2)) {
-                return slot5Fn.apply(this, arguments);
-            }
-            if (argc === slot6Len && slot6Test0(arg0) && slot6Test1(arg1) && slot6Test2(arg2)) {
-                return slot6Fn.apply(this, arguments);
-            }
-            if (argc === slot7Len && slot7Test0(arg0) && slot7Test1(arg1) && slot7Test2(arg2)) {
-                return slot7Fn.apply(this, arguments);
-            }
-            if (argc === slot8Len && slot8Test0(arg0) && slot8Test1(arg1) && slot8Test2(arg2)) {
-                return slot8Fn.apply(this, arguments);
-            }
-            if (argc === slot9Len && slot9Test0(arg0) && slot9Test1(arg1) && slot9Test2(arg2)) {
-                return slot9Fn.apply(this, arguments);
-            }
+            return onMismatch(name, [arg0, arg1], compiledSignatures);
         }
-        // Fall back to generic dispatch
-        if (genericDispatch) {
-            return genericDispatch(arguments, this);
+        if (argc === 1) {
+            if (typeof arg0 === 'number' && num1Fn !== null) {
+                return num1Fn.call(this, arg0);
+            }
+            const entries = (typeof arg0 === 'object' && arg0 !== null && !Array.isArray(arg0))
+                ? arity1NonArrayObjEntries
+                : arity1Entries;
+            const eLen = entries.length;
+            for (let i = 0; i < eLen; i++) {
+                const e = entries[i];
+                if (e.isRest) {
+                    if (e.test(arguments)) {
+                        return e.fn.apply(this, arguments);
+                    }
+                }
+                else if (e.test(arg0)) {
+                    return e.fn.call(this, arg0);
+                }
+            }
+            return onMismatch(name, [arg0], compiledSignatures);
         }
-        // Should never happen - function not fully initialized
-        throw new Error('Typed function not initialized');
+        if (argc === 0 && fn0 !== null) {
+            return fn0.call(this);
+        }
+        return genericDispatch(arguments, this);
     }
     // Set the function name
     try {
@@ -3648,131 +4177,7 @@ function createTypedFunction(name, rawSignaturesMap, options) {
     // Cast to TypedFunction and set initial properties
     const typedFn = theTypedFn;
     typedFn.signatures = publicSignaturesMap; // Will be filled in
-    typedFn._typedFunctionData = {
-        signatures,
-        signatureMap: internalSignatureMap,
-    };
-    // Now resolve references with the actual function
-    // referToSelf callbacks will receive this exact function
-    const fullyResolvedFunctions = resolveReferences(originalFunctions, signaturesMap, typedFn);
-    // Update signatures with fully resolved functions
-    for (let i = 0; i < signatures.length; i++) {
-        const sig = signatures[i];
-        if (sig) {
-            const sigName = stringifyParams(sig.params);
-            const prelim = preliminarySignatures.find((p) => p.name === sigName);
-            if (prelim) {
-                sig.fn = fullyResolvedFunctions[prelim.fn] ?? null;
-                if (sig.fn) {
-                    sig.implementation = compileArgsPreprocessing(sig.params, sig.fn, registry);
-                }
-            }
-        }
-    }
-    // Fill in the public signatures map with resolved functions
-    for (const s in signaturesMap) {
-        if (Object.prototype.hasOwnProperty.call(signaturesMap, s)) {
-            const idx = signaturesMap[s];
-            if (idx !== undefined) {
-                const fn = fullyResolvedFunctions[idx];
-                if (fn) {
-                    publicSignaturesMap[s] = fn;
-                }
-            }
-        }
-    }
-    // Now set up the fast-path dispatch slots
-    const fpData = createFastPathDispatcher(signatures);
-    // Initialize slot variables from fast-path data (10 slots)
-    const inactiveSlot = createInactiveSlot();
-    const s0 = fpData.slots[0] || inactiveSlot;
-    const s1 = fpData.slots[1] || inactiveSlot;
-    const s2 = fpData.slots[2] || inactiveSlot;
-    const s3 = fpData.slots[3] || inactiveSlot;
-    const s4 = fpData.slots[4] || inactiveSlot;
-    const s5 = fpData.slots[5] || inactiveSlot;
-    const s6 = fpData.slots[6] || inactiveSlot;
-    const s7 = fpData.slots[7] || inactiveSlot;
-    const s8 = fpData.slots[8] || inactiveSlot;
-    const s9 = fpData.slots[9] || inactiveSlot;
-    slot0Test0 = s0.test0;
-    slot0Test1 = s0.test1;
-    slot0Test2 = s0.test2;
-    slot0Len = s0.length;
-    slot0Fn = s0.fn;
-    slot1Test0 = s1.test0;
-    slot1Test1 = s1.test1;
-    slot1Test2 = s1.test2;
-    slot1Len = s1.length;
-    slot1Fn = s1.fn;
-    slot2Test0 = s2.test0;
-    slot2Test1 = s2.test1;
-    slot2Test2 = s2.test2;
-    slot2Len = s2.length;
-    slot2Fn = s2.fn;
-    slot3Test0 = s3.test0;
-    slot3Test1 = s3.test1;
-    slot3Test2 = s3.test2;
-    slot3Len = s3.length;
-    slot3Fn = s3.fn;
-    slot4Test0 = s4.test0;
-    slot4Test1 = s4.test1;
-    slot4Test2 = s4.test2;
-    slot4Len = s4.length;
-    slot4Fn = s4.fn;
-    slot5Test0 = s5.test0;
-    slot5Test1 = s5.test1;
-    slot5Test2 = s5.test2;
-    slot5Len = s5.length;
-    slot5Fn = s5.fn;
-    slot6Test0 = s6.test0;
-    slot6Test1 = s6.test1;
-    slot6Test2 = s6.test2;
-    slot6Len = s6.length;
-    slot6Fn = s6.fn;
-    slot7Test0 = s7.test0;
-    slot7Test1 = s7.test1;
-    slot7Test2 = s7.test2;
-    slot7Len = s7.length;
-    slot7Fn = s7.fn;
-    slot8Test0 = s8.test0;
-    slot8Test1 = s8.test1;
-    slot8Test2 = s8.test2;
-    slot8Len = s8.length;
-    slot8Fn = s8.fn;
-    slot9Test0 = s9.test0;
-    slot9Test1 = s9.test1;
-    slot9Test2 = s9.test2;
-    slot9Len = s9.length;
-    slot9Fn = s9.fn;
-    // Create generic dispatcher
-    genericDispatch = createGenericDispatcher(name, signatures, fpData.genericStartIndex, onMismatch);
-    // Enable fast path
-    fastPathReady = true;
-    // Register signatures with WASM dispatch if enabled
-    if (wasmDispatchEnabled) {
-        try {
-            for (const sig of signatures) {
-                if (sig && sig.implementation) {
-                    // Build param masks for WASM
-                    const paramMasks = sig.params.map((param) => {
-                        // Combine all type masks for this parameter
-                        let mask = 0;
-                        for (const type of param.types) {
-                            mask |= getTypeMaskForName(type.name);
-                        }
-                        return mask;
-                    });
-                    wasmAddSignature(sig.implementation, paramMasks);
-                }
-            }
-            typedFn._wasmEnabled = true;
-        }
-        catch {
-            // WASM registration failed, fall back to JS dispatch
-            typedFn._wasmEnabled = false;
-        }
-    }
+    compileDispatch(typedFn);
     return typedFn;
 }
 /**
@@ -4452,7 +4857,9 @@ function create() {
         registry.clear();
         conversions.clearConversions();
     };
-    typed.clearConversions = () => conversions.clearConversions();
+    typed.clearConversions = () => {
+        conversions.clearConversions();
+    };
     typed.addTypes = (types, before) => {
         registry.addTypes(types, before);
         // Auto-register WASM type masks and constructors for all new types
@@ -4471,9 +4878,15 @@ function create() {
         }
         typed.addTypes([type], before);
     };
-    typed.addConversion = (conversion, options) => conversions.addConversion(conversion, options);
-    typed.addConversions = (conversionList, options) => conversions.addConversions(conversionList, options);
-    typed.removeConversion = (conversion) => conversions.removeConversion(conversion);
+    typed.addConversion = (conversion, options) => {
+        conversions.addConversion(conversion, options);
+    };
+    typed.addConversions = (conversionList, options) => {
+        conversions.addConversions(conversionList, options);
+    };
+    typed.removeConversion = (conversion) => {
+        conversions.removeConversion(conversion);
+    };
     typed.referTo = referTo;
     typed.referToSelf = referToSelf;
     typed.convert = convert;

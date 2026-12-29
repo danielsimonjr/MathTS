@@ -13,15 +13,17 @@ import {
   _scatterToOriginalAxes,
   _batchedMatmul,
   _batchedMatmulGradA,
+  _batchedMatmulGradAInto,
   _batchedMatmulGradB,
+  _batchedMatmulGradBInto,
 } from './backward-linalg.js';
 import {
   _softmaxForward,
   _logSoftmaxForward,
   _logSoftmaxBackward,
   _softmaxBackward,
-  _crossEntropyForward,
-  _crossEntropyBackward,
+  _crossEntropyWithProbForward,
+  _crossEntropyBackwardInto,
 } from './softmax-cross-entropy.js';
 
 /**
@@ -116,16 +118,21 @@ export class TapedTensor {
 
   /** Elementwise ReLU; subgradient 0 at x = 0. */
   relu(): TapedTensor {
-    const out = new Float64Array(this.primal.length);
+    const primalData = this.primal;
+    const out = new Float64Array(primalData.length);
+    // Both input and output buffers are public. Save only the forward activation mask.
+    const active = new Uint8Array(primalData.length);
     for (let i = 0; i < out.length; i++) {
-      const x = this.primal[i];
-      out[i] = x > 0 ? x : 0;
+      const x = primalData[i];
+      if (x > 0) {
+        out[i] = x;
+        active[i] = 1;
+      }
     }
-    const primalData = new Float64Array(this.primal);
     const thisGradSlot = this.inputSlot();
     const { id } = this.tape.record([this.id], out.length, (outputGrad) => {
       for (let i = 0; i < outputGrad.length; i++) {
-        if (primalData[i] > 0) thisGradSlot[i] += outputGrad[i];
+        if (active[i]) thisGradSlot[i] += outputGrad[i];
       }
     });
     return new TapedTensor(this.shape, out, this.tape, id);
@@ -235,24 +242,18 @@ export class TapedTensor {
     if (rank === 0) throw new Error('TapedTensor.crossEntropy: scalar logits');
     const ax = axis ?? rank - 1;
     const classes = this.shape[ax];
-    const outT = _crossEntropyForward(this.toPrimalTensor(), targets, ax);
-    const outShape = [...outT.shape];
-    const prob = _softmaxForward(this.toPrimalTensor(), ax);
+    const inShape = this.shape;
+    const { loss, outShape, prob } = _crossEntropyWithProbForward(
+      this.primal,
+      inShape,
+      targets,
+      ax
+    );
     const thisGradSlot = this.inputSlot();
-    const { id } = this.tape.record([this.id], outT.data.length, (outputGrad) => {
-      const gradLogits = _crossEntropyBackward(
-        new Float64Array(prob.data),
-        prob.shape,
-        targets,
-        ax,
-        classes,
-        outputGrad
-      );
-      for (let i = 0; i < thisGradSlot.length; i++) {
-        thisGradSlot[i] += gradLogits[i];
-      }
+    const { id } = this.tape.record([this.id], loss.length, (outputGrad) => {
+      _crossEntropyBackwardInto(prob, inShape, targets, ax, classes, outputGrad, thisGradSlot);
     });
-    return new TapedTensor(outShape, new Float64Array(outT.data), this.tape, id);
+    return new TapedTensor(outShape, loss, this.tape, id);
   }
 
   /**
@@ -351,8 +352,8 @@ export class TapedTensor {
       });
       return new TapedTensor(this.shape, out, this.tape, id);
     }
-    const outT = this.toPrimalTensor().add(other.toPrimalTensor());
-    const out = new Float64Array(outT.data);
+    const outT = new Tensor(this.shape, this.primal).add(new Tensor(other.shape, other.primal));
+    const out = outT.data;
     const outShape = [...outT.shape];
     const aShape = this.shape;
     const bShape = other.shape;
@@ -461,8 +462,8 @@ export class TapedTensor {
       });
       return new TapedTensor(this.shape, out, this.tape, id);
     }
-    const outT = this.toPrimalTensor().mul(other.toPrimalTensor());
-    const out = new Float64Array(outT.data);
+    const outT = new Tensor(this.shape, this.primal).mul(new Tensor(other.shape, other.primal));
+    const out = outT.data;
     const outShape = [...outT.shape];
     const aShape = this.shape;
     const bShape = other.shape;
@@ -673,6 +674,7 @@ export class TapedTensor {
     const batchShape = aShape.slice(0, rankA - 2);
     const yShape = [...batchShape, m, n];
 
+    // The adjoints need the forward values even if callers later write to .data.
     const aPrimalData = new Float64Array(this.primal);
     const bPrimalData = new Float64Array(other.primal);
     const yData = _batchedMatmul(aPrimalData, bPrimalData, aShape, bShape);
@@ -684,21 +686,15 @@ export class TapedTensor {
       [this.id, other.id],
       yData.length,
       (outputGrad: Float64Array) => {
-        // dA = dY @ Bᵀ  =>  dA[...ik] = Σ_j dY[...ij] * B[...kj]
-        const dA = _batchedMatmulGradA(outputGrad, bPrimalData, yShape, bShape);
-        for (let i = 0; i < aGradSlot.length; i++) {
-          aGradSlot[i] += dA[i];
-        }
+        // dA = dY @ Bᵀ  =>  dA[...ik] += Σ_j dY[...ij] * B[...kj]
+        _batchedMatmulGradAInto(outputGrad, bPrimalData, yShape, bShape, aGradSlot);
 
-        // dB = Aᵀ @ dY  =>  dB[...kj] = Σ_i A[...ki] * dY[...ij]
-        const dB = _batchedMatmulGradB(aPrimalData, outputGrad, aShape, yShape);
-        for (let i = 0; i < bGradSlot.length; i++) {
-          bGradSlot[i] += dB[i];
-        }
+        // dB = Aᵀ @ dY  =>  dB[...kj] += Σ_i A[...ik] * dY[...ij]
+        _batchedMatmulGradBInto(aPrimalData, outputGrad, aShape, yShape, bGradSlot);
       }
     );
 
-    return new TapedTensor(yShape, new Float64Array(yData), this.tape, id);
+    return new TapedTensor(yShape, yData, this.tape, id);
   }
 
   /**
@@ -728,18 +724,11 @@ export class TapedTensor {
       [this.id, other.id],
       yData.length,
       (outputGrad: Float64Array) => {
-        const dA = _batchedMatmulGradA(outputGrad, bPrimal, yFlat, other.shape);
-        for (let i = 0; i < dA.length; i++) aGradSlot[i] += dA[i];
-        const dB = _batchedMatmulGradB(aPrimal, outputGrad, aFlat, yFlat);
-        for (let i = 0; i < dB.length; i++) bGradSlot[i] += dB[i];
+        _batchedMatmulGradAInto(outputGrad, bPrimal, yFlat, other.shape, aGradSlot);
+        _batchedMatmulGradBInto(aPrimal, outputGrad, aFlat, yFlat, bGradSlot);
       }
     );
-    return new TapedTensor(
-      [...this.shape.slice(0, rankA - 1), n],
-      new Float64Array(yData),
-      this.tape,
-      id
-    );
+    return new TapedTensor([...this.shape.slice(0, rankA - 1), n], yData, this.tape, id);
   }
 
   /**

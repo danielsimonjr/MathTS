@@ -1,9 +1,11 @@
 import { isFraction } from '@danielsimonjr/mathts-core';
 import { factory } from '@danielsimonjr/mathts-core/internal';
-import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
+import { medianInPlace, type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import { flattenForStatistics } from './numeric-data.js';
+import { hasNativeMedianKernel } from './median.js';
 import { madWithOptions, type MadOptions } from './descriptive-measures/reduction-extensions.js';
 import {
+  isFloatTyped,
   type FloatTyped,
   type VectorMatrix,
   reductionError as improveErrorMessage,
@@ -29,6 +31,10 @@ export const createMad = /* #__PURE__ */ factory(
   name,
   dependencies,
   ({ typed, abs, map, median, subtract }: MadDependencies) => {
+    // Other hosts (including MathJS compatibility) inject a median with their
+    // own ordering and midpoint rules. Use it for both selections in that case.
+    const useNumericKernel = hasNativeMedianKernel(median);
+
     /**
      * Compute the median absolute deviation (or mean absolute deviation via `{ center: 'mean' }`)
      * of a matrix or list of values. Pass `{ scale: 'normal' }` for SciPy normal-consistent scaling.
@@ -51,16 +57,54 @@ export const createMad = /* #__PURE__ */ factory(
     });
 
     /**
+     * Fast plain-number MAD on a flat `number[]` / `Float32Array` / `Float64Array`: copies into
+     * one `Float64Array`, finds the median in place via `medianInPlace`, overwrites the buffer
+     * with `|x - med|`, and selects the median again — avoiding per-element typed-function
+     * `map`/`abs`/`subtract` dispatches. Returns `undefined` for non-numeric or nested inputs.
+     */
+    function madFlatNumbers(values: ArrayLike<unknown>): number | undefined {
+      const n = values.length;
+      if (n === 0) return NaN;
+      const work = new Float64Array(n);
+      let sawNaN = false;
+      for (let i = 0; i < n; i++) {
+        const v = values[i];
+        if (typeof v !== 'number') return undefined;
+        if (v !== v) sawNaN = true;
+        work[i] = v;
+      }
+      if (sawNaN) return NaN;
+      const med = medianInPlace(work);
+      if (!Number.isFinite(med)) return undefined;
+      for (let i = 0; i < n; i++) {
+        const d = Math.abs(work[i] - med);
+        if (d !== d) return NaN;
+        work[i] = d;
+      }
+      return medianInPlace(work);
+    }
+
+    /**
      * Calculate the median absolute deviation
      * @param {Array | Matrix} array - Input array or matrix
      * @return {number | BigNumber | Complex | Unit} The median absolute deviation
      * @private
      */
     function _mad(array: unknown[] | MatrixType | FloatTyped): unknown {
+      if (useNumericKernel && (isFloatTyped(array) || Array.isArray(array))) {
+        const fast = madFlatNumbers(array);
+        if (fast !== undefined) return fast;
+      }
+
       const flat = flattenForStatistics(array);
 
       if (flat.length === 0) {
         return NaN;
+      }
+
+      if (useNumericKernel) {
+        const fastFlat = madFlatNumbers(flat);
+        if (fastFlat !== undefined) return fastFlat;
       }
 
       try {

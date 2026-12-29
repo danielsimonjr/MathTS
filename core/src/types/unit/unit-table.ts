@@ -710,9 +710,16 @@ export function namedExactScale(name: string): ExactScale | undefined {
   return scale;
 }
 
+const scaleExpressionCache = new Map<string, ExactScale>();
+
 /** The exact value of a scale expression over {@link NAMED_SCALES}. */
 export function readUnitScale(expression: string): ExactScale {
-  return readScaleExpression(expression, namedExactScale);
+  let cached = scaleExpressionCache.get(expression);
+  if (cached === undefined) {
+    cached = readScaleExpression(expression, namedExactScale);
+    scaleExpressionCache.set(expression, cached);
+  }
+  return cached;
 }
 
 /** The table row a built-in name or alias spells, or undefined. */

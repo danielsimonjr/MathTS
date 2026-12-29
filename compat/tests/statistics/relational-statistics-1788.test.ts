@@ -390,6 +390,18 @@ describe('#1788 what the compares and the statistics rest on', () => {
     }
   });
 
+  it('uses MathJS midpoint arithmetic for both MAD selections', () => {
+    for (const values of [
+      [1e308, 1e308],
+      [-1e308, -1e308],
+      [-1e308, 1e308],
+    ]) {
+      expect((namedMad as Fn)(values)).toBe(oracleNamed.mad(values));
+      expect((namedMad as Fn)([values])).toBe(oracleNamed.mad([values]));
+      expect((namedMad as Fn)(...values)).toBe(oracleNamed.mad(...values));
+    }
+  });
+
   it('the named export mad returns for a BigNumber NaN (it never returned before)', () => {
     const data = (L: { bignumber(v: unknown): unknown }): unknown[] => [
       L.bignumber(NaN),

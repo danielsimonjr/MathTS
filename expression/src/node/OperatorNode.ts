@@ -199,14 +199,16 @@ export const createOperatorNode = /* #__PURE__ */ factory(
             let lhsParens: boolean; // left hand side needs parenthesis?
             // precedence of the left hand side
             const lhsPrecedence = getPrecedence(args[0], parenthesis, implicit, root);
-            // is the root node associative with the left hand side
-            const assocWithLhs = isAssociativeWith(root, args[0], parenthesis);
 
             if (lhsPrecedence === null) {
               // if the left hand side has no defined precedence, no parens are needed
               // FunctionNode for example
               lhsParens = false;
-            } else if (lhsPrecedence === precedence && associativity === 'right' && !assocWithLhs) {
+            } else if (
+              lhsPrecedence === precedence &&
+              associativity === 'right' &&
+              !isAssociativeWith(root, args[0], parenthesis)
+            ) {
               // In case of equal precedence, if the root node is left associative
               // parens are **never** necessary for the left hand side.
               // If it is right associative however, parens are necessary
@@ -221,14 +223,16 @@ export const createOperatorNode = /* #__PURE__ */ factory(
             let rhsParens: boolean; // right hand side needs parenthesis?
             // precedence of the right hand side
             const rhsPrecedence = getPrecedence(args[1], parenthesis, implicit, root);
-            // is the root node associative with the right hand side?
-            const assocWithRhs = isAssociativeWith(root, args[1], parenthesis);
 
             if (rhsPrecedence === null) {
               // if the right hand side has no defined precedence, no parens are needed
               // FunctionNode for example
               rhsParens = false;
-            } else if (rhsPrecedence === precedence && associativity === 'left' && !assocWithRhs) {
+            } else if (
+              rhsPrecedence === precedence &&
+              associativity === 'left' &&
+              !isAssociativeWith(root, args[1], parenthesis)
+            ) {
               // In case of equal precedence, if the root node is right associative
               // parens are **never** necessary for the right hand side.
               // If it is left associative however, parens are necessary
@@ -288,15 +292,13 @@ export const createOperatorNode = /* #__PURE__ */ factory(
           ) {
             result = args.map(function (arg: MathNode): boolean {
               const argPrecedence = getPrecedence(arg, parenthesis, implicit, root);
-              const assocWithArg = isAssociativeWith(root, arg, parenthesis);
-              const argAssociativity = getAssociativity(arg, parenthesis);
               if (argPrecedence === null) {
                 // if the argument has no defined precedence, no parens are needed
                 return false;
               } else if (
                 precedence === argPrecedence &&
-                associativity === argAssociativity &&
-                !assocWithArg
+                associativity === getAssociativity(arg, parenthesis) &&
+                !isAssociativeWith(root, arg, parenthesis)
               ) {
                 return true;
               } else if (argPrecedence < precedence) {

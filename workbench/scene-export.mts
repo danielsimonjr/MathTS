@@ -8,13 +8,9 @@
  * - Standalone Vector SVG (.svg, image/svg+xml) via FourJS CPU scene projection
  * - Canonical format decision tree (§14)
  */
-import {
-  exportMeshHierarchyGlb,
-  type GlbCamera,
-  type GlbMeshNode,
-  type GlbSurface,
-} from '@danielsimonjr/fourjs-geometry';
-import { StandardMaterial, UnlitMaterial, type Material } from '@danielsimonjr/fourjs-materials';
+import type { GlbCamera, GlbMeshNode, GlbSurface } from '@danielsimonjr/fourjs-geometry';
+import type { Material } from '@danielsimonjr/fourjs-materials';
+import { fourGeometry, fourMaterials } from './fourjs-loader.mjs';
 import {
   buildScientificScene,
   isBuiltScientificScene,
@@ -32,6 +28,8 @@ const GLB_MAGIC = 0x46546c67; // 'glTF'
 const GLB_VERSION = 2;
 const GLB_CHUNK_JSON = 0x4e4f534a; // 'JSON'
 const GLB_CHUNK_BIN = 0x004e4942; // 'BIN\0'
+const utf8Decoder = new TextDecoder();
+const utf8Encoder = new TextEncoder();
 
 // ---------------------------------------------------------------------------
 // Base64 & GLB Chunk Utilities (Zero-dependency, Node + Browser compatible)
@@ -68,7 +66,7 @@ function unpackGlbBuffer(buffer: ArrayBuffer): UnpackedGlb {
     throw new RangeError('Expected JSON chunk as first GLB chunk.');
   }
   const jsonBytes = new Uint8Array(buffer, 20, jsonLen);
-  const jsonText = new TextDecoder().decode(jsonBytes).trimEnd();
+  const jsonText = utf8Decoder.decode(jsonBytes).trimEnd();
   const document = JSON.parse(jsonText) as Record<string, unknown>;
 
   const binOffset = 20 + jsonLen;
@@ -85,7 +83,7 @@ function unpackGlbBuffer(buffer: ArrayBuffer): UnpackedGlb {
 }
 
 function packGlbBuffer(document: Record<string, unknown>, bin: Uint8Array): Uint8Array {
-  const jsonRaw = new TextEncoder().encode(JSON.stringify(document));
+  const jsonRaw = utf8Encoder.encode(JSON.stringify(document));
   const jsonPaddedLen = Math.ceil(jsonRaw.length / 4) * 4;
   const hasBin = bin.byteLength > 0;
   const binPaddedLen = hasBin ? Math.ceil(bin.byteLength / 4) * 4 : 0;
@@ -126,6 +124,7 @@ function clamp01(v: number): number {
 }
 
 function materialToGlbSurface(material: Material): GlbSurface {
+  const { StandardMaterial, UnlitMaterial } = fourMaterials();
   if (material instanceof StandardMaterial) {
     return {
       color: [
@@ -239,6 +238,7 @@ function buildGlbHierarchy(built: BuiltScientificScene): UnpackedGlb {
   });
   rootIndices.push(camIndex);
 
+  const { exportMeshHierarchyGlb } = fourGeometry();
   const rawGlb = exportMeshHierarchyGlb(
     nodes,
     [{ name: built.spec.title ?? `mathts_${built.spec.kind}`, nodes: rootIndices }],
@@ -322,30 +322,59 @@ function sanitizeUsdIdentifier(raw: string, fallback: string, used: Set<string>)
 
 function fmtFloat(value: number): string {
   if (!Number.isFinite(value)) return '0';
-  const rounded = Math.abs(value) < 1e-7 ? 0 : value;
-  return Number(rounded.toPrecision(6)).toString();
+  const abs = value < 0 ? -value : value;
+  if (abs < 1e-7) return '0';
+  if (abs >= 0.01 && abs < 1e5) {
+    const rounded = Math.round(value * 1e5) / 1e5;
+    return String(rounded);
+  }
+  return String(Number(value.toPrecision(6)));
 }
 
 function formatVec3Array(data: Float32Array, offsetX = 0, offsetY = 0, offsetZ = 0): string {
   const count = data.length / 3;
-  const items: string[] = new Array(count);
+  if (count === 0) return '[]';
+  const items = new Array<string>(count);
   for (let i = 0; i < count; i++) {
     const o = i * 3;
     items[i] =
-      `(${fmtFloat(data[o] + offsetX)}, ${fmtFloat(data[o + 1] + offsetY)}, ${fmtFloat(data[o + 2] + offsetZ)})`;
+      '(' +
+      fmtFloat(data[o] + offsetX) +
+      ', ' +
+      fmtFloat(data[o + 1] + offsetY) +
+      ', ' +
+      fmtFloat(data[o + 2] + offsetZ) +
+      ')';
   }
-  return `[${items.join(', ')}]`;
+  return '[' + items.join(', ') + ']';
 }
 
 function formatColor3Array(rgba: Float32Array): string {
   const count = rgba.length / 4;
-  const items: string[] = new Array(count);
+  if (count === 0) return '[]';
+  const items = new Array<string>(count);
   for (let i = 0; i < count; i++) {
     const o = i * 4;
+    const r = rgba[o];
+    const g = rgba[o + 1];
+    const b = rgba[o + 2];
     items[i] =
-      `(${fmtFloat(clamp01(rgba[o]))}, ${fmtFloat(clamp01(rgba[o + 1]))}, ${fmtFloat(clamp01(rgba[o + 2]))})`;
+      '(' +
+      fmtFloat(r <= 0 || !Number.isFinite(r) ? 0 : r >= 1 ? 1 : r) +
+      ', ' +
+      fmtFloat(g <= 0 || !Number.isFinite(g) ? 0 : g >= 1 ? 1 : g) +
+      ', ' +
+      fmtFloat(b <= 0 || !Number.isFinite(b) ? 0 : b >= 1 ? 1 : b) +
+      ')';
   }
-  return `[${items.join(', ')}]`;
+  return '[' + items.join(', ') + ']';
+}
+
+function formatSequentialIndices(count: number): string {
+  if (count <= 0) return '';
+  const items = new Array<number>(count);
+  for (let i = 0; i < count; i++) items[i] = i;
+  return items.join(', ');
 }
 
 function emitUsdMeshPrim(record: SceneMeshRecord, primName: string): string {
@@ -360,7 +389,7 @@ function emitUsdMeshPrim(record: SceneMeshRecord, primName: string): string {
 
   if (geo.mode === 'lines') {
     const segCount = Math.floor(geo.drawCount / 2);
-    const counts = new Array<number>(segCount).fill(2).join(', ');
+    const counts = segCount > 0 ? '2, '.repeat(segCount - 1) + '2' : '';
     let pointData = pos;
     let colorData = geo.colors;
     if (geo.indices) {
@@ -401,10 +430,10 @@ function emitUsdMeshPrim(record: SceneMeshRecord, primName: string): string {
 
   // Triangle mesh prim
   const triCount = Math.floor(geo.drawCount / 3);
-  const faceVertexCounts = new Array<number>(triCount).fill(3).join(', ');
+  const faceVertexCounts = triCount > 0 ? '3, '.repeat(triCount - 1) + '3' : '';
   const faceVertexIndices = geo.indices
-    ? Array.from(geo.indices).join(', ')
-    : Array.from({ length: triCount * 3 }, (_, i) => i).join(', ');
+    ? geo.indices.join(', ')
+    : formatSequentialIndices(triCount * 3);
 
   const lines = [
     `    def Mesh "${primName}"`,

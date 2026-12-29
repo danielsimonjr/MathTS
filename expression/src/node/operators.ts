@@ -233,6 +233,23 @@ export const properties: OperatorGroup[] = [
   },
 ];
 
+const PRECEDENCE_BY_ID = new Map<string, number>();
+const OPERATOR_BY_FN = new Map<string, string>();
+for (let i = 0; i < properties.length; i++) {
+  const group = properties[i];
+  for (const id of Object.keys(group)) {
+    if (!PRECEDENCE_BY_ID.has(id)) {
+      PRECEDENCE_BY_ID.set(id, i);
+    }
+    if (id.startsWith('OperatorNode:')) {
+      const fn = id.slice('OperatorNode:'.length);
+      if (!OPERATOR_BY_FN.has(fn) && group[id].op !== undefined) {
+        OPERATOR_BY_FN.set(fn, group[id].op);
+      }
+    }
+  }
+}
+
 /**
  * Returns the first non-parenthesis internal node, but only
  * when the 'parenthesis' option is unset or auto.
@@ -276,13 +293,8 @@ export function getPrecedence(
     node = node.getContent();
   }
   const identifier = node.getIdentifier();
-  let precedence: number | null = null;
-  for (let i = 0; i < properties.length; i++) {
-    if (identifier in properties[i]) {
-      precedence = i;
-      break;
-    }
-  }
+  const basePrecedence = PRECEDENCE_BY_ID.get(identifier);
+  let precedence: number | null = basePrecedence !== undefined ? basePrecedence : null;
   // Bump up precedence of implicit multiplication, except when preceded
   // by a "Rule 2" fraction ( [unaryOp]constant / constant )
   if (identifier === 'OperatorNode:multiply' && node.implicit && implicit !== 'show') {
@@ -327,7 +339,15 @@ export function getAssociativity(
     node = node.getContent();
   }
   const identifier = node.getIdentifier();
-  const index = getPrecedence(node, parenthesis, undefined, undefined);
+  const baseIndex = PRECEDENCE_BY_ID.get(identifier);
+  if (baseIndex === undefined) {
+    // node isn't in the list
+    return null;
+  }
+  const index =
+    identifier === 'OperatorNode:multiply'
+      ? getPrecedence(node, parenthesis, undefined, undefined)
+      : baseIndex;
   if (index === null) {
     // node isn't in the list
     return null;
@@ -370,8 +390,16 @@ export function isAssociativeWith(
   const a = parenthesis !== 'keep' ? nA.getContent() : nA;
   const b = parenthesis !== 'keep' ? nA.getContent() : nB;
   const identifierA = a.getIdentifier();
+  const baseIndex = PRECEDENCE_BY_ID.get(identifierA);
+  if (baseIndex === undefined) {
+    // node isn't in the list
+    return null;
+  }
   const identifierB = b.getIdentifier();
-  const index = getPrecedence(a, parenthesis, undefined, undefined);
+  const index =
+    identifierA === 'OperatorNode:multiply'
+      ? getPrecedence(a, parenthesis, undefined, undefined)
+      : baseIndex;
   if (index === null) {
     // node isn't in the list
     return null;
@@ -401,11 +429,5 @@ export function isAssociativeWith(
  * @returns Associated operator symbol, if any
  */
 export function getOperator(fn: string): string | null {
-  const identifier = 'OperatorNode:' + fn;
-  for (const group of properties) {
-    if (identifier in group) {
-      return group[identifier].op ?? null;
-    }
-  }
-  return null;
+  return OPERATOR_BY_FN.get(fn) ?? null;
 }

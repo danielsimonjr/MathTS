@@ -38,6 +38,16 @@ describe('Sparse Matrix Operations', () => {
   }
 
   describe('Addition', () => {
+    it('drops explicit CSR zeros from both sides of a merge, including trailing entries', () => {
+      const a = new SparseMatrix(2, 3, [0, 3, 0], [0, 1, 2], [0, 2, 3]);
+      const b = new SparseMatrix(2, 3, [0, 0, 2], [2, 0, 1], [0, 1, 3]);
+      for (const result of [a.add(b), a.subtract(b)]) {
+        SparseMatrix.validate(result);
+        expect(result.nnz).toBe(2);
+        expect(result.get(0, 1)).toBe(3);
+      }
+    });
+
     it('should add two sparse matrices', () => {
       const a = SparseMatrix.fromCOO(3, 3, [
         { row: 0, col: 0, value: 1 },
@@ -185,6 +195,21 @@ describe('Sparse Matrix Operations', () => {
   });
 
   describe('Matrix Multiplication', () => {
+    it('preserves column order, cancellation and row boundaries for very wide sparse products', () => {
+      const cols = 100_000_000;
+      const a = new SparseMatrix(2, 2, [1, 2, 3], [0, 1, 0], [0, 2, 3]);
+      const b = new SparseMatrix(2, cols, [4, 5, 6, -2], [47, cols - 1, 9, 47], [0, 2, 4]);
+      const product = a.multiply(b);
+      SparseMatrix.validate(product);
+      expect(product.cols).toBe(cols);
+      expect(product.nnz).toBe(4);
+      expect(product.get(0, 9)).toBe(12);
+      expect(product.get(0, 47)).toBe(0);
+      expect(product.get(0, cols - 1)).toBe(5);
+      expect(product.get(1, 47)).toBe(12);
+      expect(product.get(1, cols - 1)).toBe(15);
+    });
+
     it('should multiply sparse matrices', () => {
       // A = [[1, 2], [3, 4]]
       // B = [[5, 6], [7, 8]]

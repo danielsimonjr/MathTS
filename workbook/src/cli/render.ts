@@ -10,10 +10,21 @@ export function buildRenderDoc(
   byId: Map<string, CellResult> | null,
   staticArchive = false
 ): RenderDoc {
+  let cellById: Map<string, Workbook['cells'][number]> | undefined;
+  const getCell = (id: string) => {
+    if (!cellById) {
+      cellById = new Map();
+      for (const cell of workbook.cells) {
+        if (!cellById.has(cell.id)) cellById.set(cell.id, cell);
+      }
+    }
+    return cellById.get(id);
+  };
+
   // Resolve a chart data reference: a cell id -> that cell's output, or an inline array.
   const lookup = (ref: unknown): unknown => {
     if (typeof ref !== 'string') return ref;
-    if (!byId) return workbook.cells.find((c) => c.id === ref)?.output;
+    if (!byId) return getCell(ref)?.output;
     const result = byId.get(ref);
     return result?.status === 'success' || result?.status === 'pass' ? result.output : undefined;
   };
@@ -49,7 +60,7 @@ export function buildRenderDoc(
           if (byId) {
             const r = byId.get(ref);
             if (!r || r.status === 'error' || r.status === 'fail') unresolved.push(ref);
-          } else if (workbook.cells.find((x) => x.id === ref)?.output === undefined) {
+          } else if (getCell(ref)?.output === undefined) {
             unresolved.push(ref);
           }
         }

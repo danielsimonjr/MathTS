@@ -1,7 +1,7 @@
 import { Complex } from '@danielsimonjr/mathts-core';
 import { prefixedDomainError } from '@danielsimonjr/mathts-core/factory-substrate';
 import { _lgamma, betaincClosedScalar, digammaScalar } from '@danielsimonjr/mathts-core/special';
-import { invertContinuousQuantile } from './scalars.js';
+import { betaIsfCore, betaQuantileCore } from './family-core/scalar-quantiles.js';
 import { type f64, type SampleNOptions, type Distribution } from './types.js';
 import { _sampleNDispatch } from './sampling.js';
 import { _noIgnoredOptions, _numberArg } from './arguments.js';
@@ -9,7 +9,7 @@ import { _gammaRandom, _gammaRandomRng } from './random.js';
 import { buildDistribution } from './family-core/distribution-builder.js';
 import { SADDLE_POINT_FROM, logBetaKernel } from './shape-families/saddle-point.js';
 import { quadGK } from './family-core/quadrature.js';
-import { invertContinuousSf, logBetaincScalar } from './family-core/tail-math.js';
+import { logBetaincScalar } from './family-core/tail-math.js';
 
 // ======================================================================// betaDist
 // ======================================================================
@@ -56,7 +56,6 @@ export function betaDist(alpha: f64, beta_: f64): Distribution {
     if (x >= 1) return 0;
     return betaincClosedScalar(1 - x, beta_, alpha, x);
   };
-  const tails = { cdf: cdfFn, sf: sfFn };
 
   const modeVal =
     alpha > 1 && beta_ > 1
@@ -114,19 +113,8 @@ export function betaDist(alpha: f64, beta_: f64): Distribution {
       if (x >= 1) return -Infinity;
       return logBetaincScalar(1 - x, beta_, alpha, x);
     },
-    quantile: (p: f64) => {
-      if (Number.isNaN(alpha) || Number.isNaN(beta_) || Number.isNaN(p)) return NaN;
-      if (p <= 0) return 0;
-      if (p >= 1) return 1;
-      return invertContinuousQuantile(p, tails, 'unit', { lo: 0, hi: 1 });
-    },
-    isf: (q: f64) => {
-      if (Number.isNaN(alpha) || Number.isNaN(beta_) || Number.isNaN(q) || q < 0 || q > 1)
-        return NaN;
-      if (q === 0) return 1;
-      if (q === 1) return 0;
-      return invertContinuousSf(q, tails, 'unit', { lo: 0, hi: 1 });
-    },
+    quantile: (p: f64) => betaQuantileCore(p, alpha, beta_, lnB),
+    isf: (q: f64) => betaIsfCore(q, alpha, beta_, lnB),
     mean: alpha / ab,
     variance: (alpha * beta_) / (ab * ab * (ab + 1)),
     skewness,

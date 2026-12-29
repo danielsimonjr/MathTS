@@ -13,7 +13,12 @@
  */
 
 import { Matrix, MatrixEntry, SliceSpec } from './Matrix.js';
-import { DenseMatrix, registerSparseMatrixFactory } from './DenseMatrix.js';
+import {
+  DenseMatrix,
+  denseContiguousData,
+  isDenseMatrix,
+  registerSparseMatrixFactory,
+} from './DenseMatrix.js';
 import { sqrtOfSumSquares } from './dense/reduction.js';
 import { SPARSE_MATRIX_BRAND, defineMatrixBrand } from './type-marker.js';
 import { jsonTagged, notSquareError, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
@@ -712,7 +717,7 @@ export class SparseMatrix extends Matrix<number> {
     this.checkDimensionsMatch(other);
 
     if (isSparseMatrix(other)) {
-      return this.addSparse(other);
+      return this.addSparse(other, 1);
     }
 
     // Convert to dense, add, convert back
@@ -721,40 +726,87 @@ export class SparseMatrix extends Matrix<number> {
     return SparseMatrix.fromDense(result as DenseMatrix);
   }
 
-  private addSparse(other: SparseMatrix): SparseMatrix {
-    const entries: Array<{ row: number; col: number; value: number }> = [];
+  /**
+   * Direct two-pointer CSR merge for `this + sign * other` (`sign` is `+1` or `-1`).
+   * Writes directly into typed CSR arrays with zero per-entry object allocation and
+   * zero `fromCOO` re-sorting.
+   */
+  private addSparse(other: SparseMatrix, sign: 1 | -1): SparseMatrix {
+    const rows = this.rows;
+    const cols = this.cols;
+    const aRp = this._rowPointers;
+    const aCi = this._colIndices;
+    const aVal = this._data;
+    const bRp = other._rowPointers;
+    const bCi = other._colIndices;
+    const bVal = other._data;
 
-    for (let i = 0; i < this.rows; i++) {
-      const thisStart = this._rowPointers[i];
-      const thisEnd = this._rowPointers[i + 1];
-      const otherStart = other._rowPointers[i];
-      const otherEnd = other._rowPointers[i + 1];
+    const maxNnz = aVal.length + bVal.length;
+    const outVal = new Float64Array(maxNnz);
+    const outCi = new Int32Array(maxNnz);
+    const outRp = new Int32Array(rows + 1);
+    let pos = 0;
 
-      let thisIdx = thisStart;
-      let otherIdx = otherStart;
+    for (let i = 0; i < rows; i++) {
+      let aIdx = aRp[i];
+      const aEnd = aRp[i + 1];
+      let bIdx = bRp[i];
+      const bEnd = bRp[i + 1];
 
-      while (thisIdx < thisEnd || otherIdx < otherEnd) {
-        const thisCol = thisIdx < thisEnd ? this._colIndices[thisIdx] : this.cols;
-        const otherCol = otherIdx < otherEnd ? other._colIndices[otherIdx] : this.cols;
-
-        if (thisCol < otherCol) {
-          entries.push({ row: i, col: thisCol, value: this._data[thisIdx] });
-          thisIdx++;
-        } else if (otherCol < thisCol) {
-          entries.push({ row: i, col: otherCol, value: other._data[otherIdx] });
-          otherIdx++;
-        } else {
-          const sum = this._data[thisIdx] + other._data[otherIdx];
-          if (sum !== 0) {
-            entries.push({ row: i, col: thisCol, value: sum });
+      while (aIdx < aEnd && bIdx < bEnd) {
+        const aCol = aCi[aIdx];
+        const bCol = bCi[bIdx];
+        if (aCol < bCol) {
+          if (aVal[aIdx] !== 0) {
+            outCi[pos] = aCol;
+            outVal[pos] = aVal[aIdx];
+            pos++;
           }
-          thisIdx++;
-          otherIdx++;
+          aIdx++;
+        } else if (bCol < aCol) {
+          if (bVal[bIdx] !== 0) {
+            outCi[pos] = bCol;
+            outVal[pos] = sign === 1 ? bVal[bIdx] : -bVal[bIdx];
+            pos++;
+          }
+          bIdx++;
+        } else {
+          const sum = sign === 1 ? aVal[aIdx] + bVal[bIdx] : aVal[aIdx] - bVal[bIdx];
+          if (sum !== 0) {
+            outCi[pos] = aCol;
+            outVal[pos] = sum;
+            pos++;
+          }
+          aIdx++;
+          bIdx++;
         }
       }
+      while (aIdx < aEnd) {
+        if (aVal[aIdx] !== 0) {
+          outCi[pos] = aCi[aIdx];
+          outVal[pos] = aVal[aIdx];
+          pos++;
+        }
+        aIdx++;
+      }
+      while (bIdx < bEnd) {
+        if (bVal[bIdx] !== 0) {
+          outCi[pos] = bCi[bIdx];
+          outVal[pos] = sign === 1 ? bVal[bIdx] : -bVal[bIdx];
+          pos++;
+        }
+        bIdx++;
+      }
+      outRp[i + 1] = pos;
     }
 
-    return SparseMatrix.fromCOO(this.rows, this.cols, entries);
+    return new SparseMatrix(
+      rows,
+      cols,
+      pos === maxNnz ? outVal : outVal.slice(0, pos),
+      pos === maxNnz ? outCi : outCi.slice(0, pos),
+      outRp
+    );
   }
 
   /**
@@ -764,7 +816,7 @@ export class SparseMatrix extends Matrix<number> {
     this.checkDimensionsMatch(other);
 
     if (isSparseMatrix(other)) {
-      return this.addSparse(other.scale(-1));
+      return this.addSparse(other, -1);
     }
 
     const dense = this.toDense();
@@ -775,29 +827,127 @@ export class SparseMatrix extends Matrix<number> {
   /**
    * Element-wise multiplication (Hadamard product)
    *
-   * The CSR walk stays inlined rather than `mapNonZeros(v => v * other.get(...))`:
-   * that extra per-nnz callback was >10% slower at 2000×2000 with nnz≈40k.
+   * Uses a direct two-pointer CSR merge for `SparseMatrix ∘ SparseMatrix` and
+   * direct `Float64Array` reads for `SparseMatrix ∘ DenseMatrix`, constructing
+   * the output CSR arrays directly without `fromCOO` sorting.
    */
   multiplyElementwise(other: Matrix<number>): SparseMatrix {
     this.checkDimensionsMatch(other);
 
-    const entries: Array<{ row: number; col: number; value: number }> = [];
+    const rows = this.rows;
+    const cols = this.cols;
+    const aRp = this._rowPointers;
+    const aCi = this._colIndices;
+    const aVal = this._data;
 
-    // Only non-zeros in this matrix can produce non-zeros
-    for (let i = 0; i < this.rows; i++) {
-      const start = this._rowPointers[i];
-      const end = this._rowPointers[i + 1];
+    if (isSparseMatrix(other)) {
+      const bRp = other._rowPointers;
+      const bCi = other._colIndices;
+      const bVal = other._data;
+      const maxNnz = aVal.length;
+      const outVal = new Float64Array(maxNnz);
+      const outCi = new Int32Array(maxNnz);
+      const outRp = new Int32Array(rows + 1);
+      let pos = 0;
 
-      for (let j = start; j < end; j++) {
-        const col = this._colIndices[j];
-        const product = this._data[j] * other.get(i, col);
-        if (product !== 0) {
-          entries.push({ row: i, col, value: product });
+      for (let i = 0; i < rows; i++) {
+        let aIdx = aRp[i];
+        const aEnd = aRp[i + 1];
+        let bIdx = bRp[i];
+        const bEnd = bRp[i + 1];
+
+        while (aIdx < aEnd && bIdx < bEnd) {
+          const aCol = aCi[aIdx];
+          const bCol = bCi[bIdx];
+          if (aCol < bCol) {
+            const av = aVal[aIdx];
+            if (!Number.isFinite(av)) {
+              outCi[pos] = aCol;
+              outVal[pos] = NaN;
+              pos++;
+            }
+            aIdx++;
+          } else if (bCol < aCol) {
+            bIdx++;
+          } else {
+            const product = aVal[aIdx] * bVal[bIdx];
+            if (product !== 0) {
+              outCi[pos] = aCol;
+              outVal[pos] = product;
+              pos++;
+            }
+            aIdx++;
+            bIdx++;
+          }
         }
+        while (aIdx < aEnd) {
+          const av = aVal[aIdx];
+          if (!Number.isFinite(av)) {
+            outCi[pos] = aCi[aIdx];
+            outVal[pos] = NaN;
+            pos++;
+          }
+          aIdx++;
+        }
+        outRp[i + 1] = pos;
+      }
+
+      return new SparseMatrix(
+        rows,
+        cols,
+        pos === maxNnz ? outVal : outVal.slice(0, pos),
+        pos === maxNnz ? outCi : outCi.slice(0, pos),
+        outRp
+      );
+    }
+
+    const maxNnz = aVal.length;
+    const outVal = new Float64Array(maxNnz);
+    const outCi = new Int32Array(maxNnz);
+    const outRp = new Int32Array(rows + 1);
+    let pos = 0;
+
+    if (isDenseMatrix(other)) {
+      const bd = denseContiguousData(other);
+      for (let i = 0; i < rows; i++) {
+        const start = aRp[i];
+        const end = aRp[i + 1];
+        const rowOff = i * cols;
+        for (let j = start; j < end; j++) {
+          const col = aCi[j];
+          const product = aVal[j] * bd[rowOff + col];
+          if (product !== 0) {
+            outCi[pos] = col;
+            outVal[pos] = product;
+            pos++;
+          }
+        }
+        outRp[i + 1] = pos;
+      }
+    } else {
+      for (let i = 0; i < rows; i++) {
+        const start = aRp[i];
+        const end = aRp[i + 1];
+        for (let j = start; j < end; j++) {
+          const col = aCi[j];
+          const product = aVal[j] * other.get(i, col);
+          if (product !== 0) {
+            outCi[pos] = col;
+            outVal[pos] = product;
+            pos++;
+          }
+        }
+        outRp[i + 1] = pos;
       }
     }
 
-    return SparseMatrix.fromCOO(this.rows, this.cols, entries);
+    return new SparseMatrix(
+      rows,
+      cols,
+      pos === maxNnz ? outVal : outVal.slice(0, pos),
+      pos === maxNnz ? outCi : outCi.slice(0, pos),
+      outRp
+    );
   }
 
   /**
@@ -805,86 +955,231 @@ export class SparseMatrix extends Matrix<number> {
    */
   multiply(other: Matrix<number>): SparseMatrix {
     this.checkMultiplyDimensions(other);
+    if (this.nnz === 0 || other.cols === 0) return SparseMatrix.zeros(this.rows, other.cols);
 
     if (isSparseMatrix(other)) {
+      if (other.nnz === 0) return SparseMatrix.zeros(this.rows, other.cols);
       return this.multiplySparse(other);
     }
 
-    // Sparse × Dense column vector (matvec): dispatch through csr_matvec_ptr when loaded & allowed
-    if (other.cols === 1) {
-      const x = new Float64Array(this.cols);
-      for (let c = 0; c < this.cols; c++) x[c] = other.get(c, 0);
-      const y = csrMatvecWasm(this._data, this._colIndices, this._rowPointers, x, this.rows);
-      if (y !== null) {
-        const entries: Array<{ row: number; col: number; value: number }> = [];
-        for (let i = 0; i < this.rows; i++) {
-          if (y[i] !== 0) entries.push({ row: i, col: 0, value: y[i] });
-        }
-        return SparseMatrix.fromCOO(this.rows, 1, entries);
+    const rows = this.rows;
+    const outCols = other.cols;
+    const aRp = this._rowPointers;
+    const aCi = this._colIndices;
+    const aVal = this._data;
+    const otherDense = isDenseMatrix(other) ? denseContiguousData(other) : null;
+
+    // Sparse × Dense column vector (SpMV): dispatch through csr_matvec_ptr when loaded & allowed,
+    // otherwise run direct CSR SpMV without virtual get() or fromCOO sorting.
+    if (outCols === 1) {
+      let x: Float64Array;
+      if (otherDense !== null) {
+        x = otherDense;
+      } else {
+        x = new Float64Array(this.cols);
+        for (let c = 0; c < this.cols; c++) x[c] = other.get(c, 0);
       }
+
+      const yWasm = csrMatvecWasm(aVal, aCi, aRp, x, rows);
+      const outVal = new Float64Array(rows);
+      const outRp = new Int32Array(rows + 1);
+      let pos = 0;
+
+      if (yWasm !== null) {
+        for (let i = 0; i < rows; i++) {
+          const v = yWasm[i];
+          if (v !== 0) outVal[pos++] = v;
+          outRp[i + 1] = pos;
+        }
+      } else {
+        for (let i = 0; i < rows; i++) {
+          let sum = 0;
+          const end = aRp[i + 1];
+          for (let k = aRp[i]; k < end; k++) {
+            sum += aVal[k] * x[aCi[k]];
+          }
+          if (sum !== 0) outVal[pos++] = sum;
+          outRp[i + 1] = pos;
+        }
+      }
+
+      return new SparseMatrix(
+        rows,
+        1,
+        pos === rows ? outVal : outVal.slice(0, pos),
+        new Int32Array(pos),
+        outRp
+      );
     }
 
-    // Sparse × Dense
-    const entries: Array<{ row: number; col: number; value: number }> = [];
+    // Sparse × Dense matrix (outCols > 1): accumulate each row into a flat buffer
+    // using contiguous row-major reads on B, then write directly to CSR arrays.
+    let cap = Math.max(16, Math.min(rows, aVal.length) * Math.min(outCols, 8));
+    let outVal = new Float64Array(cap);
+    let outCi = new Int32Array(cap);
+    const outRp = new Int32Array(rows + 1);
+    const rowAcc = new Float64Array(outCols);
+    let pos = 0;
 
-    for (let i = 0; i < this.rows; i++) {
-      const rowStart = this._rowPointers[i];
-      const rowEnd = this._rowPointers[i + 1];
-
-      for (let j = 0; j < other.cols; j++) {
-        let sum = 0;
-
-        for (let k = rowStart; k < rowEnd; k++) {
-          const col = this._colIndices[k];
-          sum += this._data[k] * other.get(col, j);
+    for (let i = 0; i < rows; i++) {
+      const rowStart = aRp[i];
+      const rowEnd = aRp[i + 1];
+      if (rowStart < rowEnd) {
+        rowAcc.fill(0);
+        if (otherDense !== null) {
+          for (let k = rowStart; k < rowEnd; k++) {
+            const valA = aVal[k];
+            const bOff = aCi[k] * outCols;
+            for (let j = 0; j < outCols; j++) {
+              rowAcc[j] += valA * otherDense[bOff + j];
+            }
+          }
+        } else {
+          for (let k = rowStart; k < rowEnd; k++) {
+            const valA = aVal[k];
+            const colA = aCi[k];
+            for (let j = 0; j < outCols; j++) {
+              rowAcc[j] += valA * other.get(colA, j);
+            }
+          }
         }
 
-        if (sum !== 0) {
-          entries.push({ row: i, col: j, value: sum });
+        for (let j = 0; j < outCols; j++) {
+          const v = rowAcc[j];
+          if (v !== 0) {
+            if (pos === cap) {
+              cap = cap * 2;
+              const nextVal = new Float64Array(cap);
+              nextVal.set(outVal);
+              outVal = nextVal;
+              const nextCi = new Int32Array(cap);
+              nextCi.set(outCi);
+              outCi = nextCi;
+            }
+            outCi[pos] = j;
+            outVal[pos] = v;
+            pos++;
+          }
         }
       }
+      outRp[i + 1] = pos;
     }
 
-    return SparseMatrix.fromCOO(this.rows, other.cols, entries);
+    return new SparseMatrix(
+      rows,
+      outCols,
+      pos === cap ? outVal : outVal.slice(0, pos),
+      pos === cap ? outCi : outCi.slice(0, pos),
+      outRp
+    );
   }
 
+  /**
+   * Gustavson's CSR SpMM (`C = A · B`): uses a reusable dense `Float64Array`
+   * accumulator with an `Int32Array` row-timestamp marker and per-row touched
+   * column list, emitting sorted CSR arrays directly without global sorting.
+   */
   private multiplySparse(other: SparseMatrix): SparseMatrix {
-    const entries: Array<{ row: number; col: number; value: number }> = [];
+    const rows = this.rows;
+    const outCols = other.cols;
+    const aRp = this._rowPointers;
+    const aCi = this._colIndices;
+    const aVal = this._data;
+    const bRp = other._rowPointers;
+    let bCi = other._colIndices;
+    const bVal = other._data;
 
-    // Use row-wise sparse-sparse multiplication
-    for (let i = 0; i < this.rows; i++) {
-      const rowStart = this._rowPointers[i];
-      const rowEnd = this._rowPointers[i + 1];
+    // Each column costs 16 bytes of scratch. Above 1 MiB and with at most one
+    // stored entry per 16 columns, compress only the populated column indices.
+    // Their sorted ranks preserve CSR order when we map the output back.
+    let columns: Int32Array | undefined;
+    if (outCols > 65_536 && bVal.length * 16 <= outCols) {
+      columns = Int32Array.from(new Set(bCi)).sort();
+      const ranks = new Map<number, number>();
+      for (let i = 0; i < columns.length; i++) ranks.set(columns[i], i);
+      bCi = bCi.map((col) => ranks.get(col)!);
+    }
+    const width = columns?.length ?? outCols;
+    const acc = new Float64Array(width);
+    const marker = new Int32Array(width).fill(-1);
+    const touched = new Int32Array(width);
+    const outRp = new Int32Array(rows + 1);
 
-      // Accumulator for this row of result
-      const rowResult = new Map<number, number>();
+    let cap = Math.max(16, aVal.length + bVal.length);
+    let outVal = new Float64Array(cap);
+    let outCi = new Int32Array(cap);
+    let pos = 0;
 
-      for (let k = rowStart; k < rowEnd; k++) {
-        const colA = this._colIndices[k];
-        const valA = this._data[k];
+    for (let i = 0; i < rows; i++) {
+      let count = 0;
+      const aEnd = aRp[i + 1];
 
-        // Multiply by corresponding row of other
-        const otherRowStart = other._rowPointers[colA];
-        const otherRowEnd = other._rowPointers[colA + 1];
+      for (let k = aRp[i]; k < aEnd; k++) {
+        const colA = aCi[k];
+        const valA = aVal[k];
+        const bEnd = bRp[colA + 1];
 
-        for (let l = otherRowStart; l < otherRowEnd; l++) {
-          const colB = other._colIndices[l];
-          const valB = other._data[l];
-
-          const existing = rowResult.get(colB) || 0;
-          rowResult.set(colB, existing + valA * valB);
+        for (let l = bRp[colA]; l < bEnd; l++) {
+          const colB = bCi[l];
+          const prod = valA * bVal[l];
+          if (marker[colB] !== i) {
+            marker[colB] = i;
+            acc[colB] = prod;
+            touched[count++] = colB;
+          } else {
+            acc[colB] += prod;
+          }
         }
       }
 
-      // Add non-zero results to entries
-      for (const [col, value] of rowResult.entries()) {
-        if (value !== 0) {
-          entries.push({ row: i, col, value });
+      if (count > 1) {
+        if (count <= 24) {
+          // Inline insertion sort for small active column lists (avoids subarray allocation).
+          for (let t = 1; t < count; t++) {
+            const key = touched[t];
+            let s = t - 1;
+            while (s >= 0 && touched[s] > key) {
+              touched[s + 1] = touched[s];
+              s--;
+            }
+            touched[s + 1] = key;
+          }
+        } else {
+          touched.subarray(0, count).sort();
         }
       }
+
+      if (pos + count > cap) {
+        let nextCap = cap;
+        while (nextCap < pos + count) nextCap *= 2;
+        const nextVal = new Float64Array(nextCap);
+        nextVal.set(outVal.subarray(0, pos));
+        outVal = nextVal;
+        const nextCi = new Int32Array(nextCap);
+        nextCi.set(outCi.subarray(0, pos));
+        outCi = nextCi;
+        cap = nextCap;
+      }
+
+      for (let t = 0; t < count; t++) {
+        const c = touched[t];
+        const v = acc[c];
+        if (v !== 0) {
+          outCi[pos] = columns ? columns[c] : c;
+          outVal[pos] = v;
+          pos++;
+        }
+      }
+      outRp[i + 1] = pos;
     }
 
-    return SparseMatrix.fromCOO(this.rows, other.cols, entries);
+    return new SparseMatrix(
+      rows,
+      outCols,
+      pos === cap ? outVal : outVal.slice(0, pos),
+      pos === cap ? outCi : outCi.slice(0, pos),
+      outRp
+    );
   }
 
   /**

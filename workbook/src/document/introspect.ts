@@ -4,7 +4,7 @@
  * CLI and the RPC layer can use it without an import cycle.
  */
 
-import * as mathFunctions from '@danielsimonjr/mathts-functions';
+import { getFunctionsSync } from '../execution/lazy-functions.js';
 import { VERSION, SCHEMA_VERSION, COMMAND_NAMES } from './contract.js';
 import { SUPPORTED_CELL_TYPES } from './parser.js';
 
@@ -17,6 +17,7 @@ let functionsCache: { functions: string[]; constants: string[] } | undefined;
  */
 export function listFunctions(): { functions: string[]; constants: string[] } {
   if (functionsCache) return functionsCache;
+  const mathFunctions = getFunctionsSync();
   const functions: string[] = [];
   const constants: string[] = [];
   for (const [name, value] of Object.entries(mathFunctions)) {

@@ -16,6 +16,7 @@
  */
 
 import { DenseMatrix } from '../../types/DenseMatrix.js';
+import { gemmF64 } from '../../types/dense/gemm-f64.js';
 import { decompositionInputToDenseMatrix, type DecompositionMatrixInput } from '../as-packed.js';
 import {
   BLOCKED_DECOMP_BLOCK_SIZE,
@@ -164,12 +165,17 @@ function orthonormalizeFallbackColumn(Qcm: Float64Array, m: number, col: number)
   }
 }
 
+/** Minimum `k = min(m, n)` to engage pure-JS blocked CGS2 via `gemmF64`. */
+const QR_BLOCKED_JS_MIN_K = 64;
+
 /**
  * Blocked classical Gram-Schmidt with re-orthogonalisation (BCGS2).
  *
  * Orthonormalises panels of width `nb` in place and projects the trailing
- * columns `W[:, jEnd:n]` twice via synchronous WASM SIMD GEMM (`Q1ᵀ · W2` and
- * `W2 -= Q1 · R12`), preserving full orthogonality and `A = Q · R`.
+ * columns `W[:, jEnd:n]` twice via GEMM (`Q1ᵀ · W2` and `W2 -= Q1 · R12`).
+ * When `useWasm` is true (`k >= 256` and WASM ready), routes GEMMs through
+ * `blockedGemmF64` (WASM SIMD); otherwise calls pure-JS `gemmF64` directly
+ * (zero WASM calls, honoring threshold and deterministic contracts).
  */
 function qrBlockedStep1(
   aFlat: Float64Array,
@@ -178,9 +184,10 @@ function qrBlockedStep1(
   m: number,
   n: number,
   k: number,
-  rankCutoff: number
+  rankCutoff: number,
+  useWasm: boolean
 ): void {
-  const nb = BLOCKED_DECOMP_BLOCK_SIZE;
+  const nb = useWasm ? BLOCKED_DECOMP_BLOCK_SIZE : k >= 192 ? BLOCKED_DECOMP_BLOCK_SIZE : 32;
   const W = new Float64Array(aFlat);
 
   for (let jb = 0; jb < k; jb += nb) {
@@ -231,7 +238,7 @@ function qrBlockedStep1(
     if (jEnd < n) {
       const rem = n - jEnd;
       // Columns jb..jEnd-1 of column-major Qcm form row-major Q1ᵀ (b × m).
-      const q1t = Qcm.slice(jb * m, jEnd * m);
+      const q1t = Qcm.subarray(jb * m, jEnd * m);
       const q1 = new Float64Array(m * b);
       for (let i = 0; i < m; i++) {
         const dst = i * b;
@@ -250,14 +257,15 @@ function qrBlockedStep1(
       }
 
       // Pass 1: R12_1 = Q1ᵀ · W2; W2 -= Q1 · R12_1
-      const r1 = blockedGemmF64(q1t, b, m, w2, rem);
-      const p1 = blockedGemmF64(q1, m, b, r1, rem);
+      const q1tOwned = useWasm ? new Float64Array(q1t) : q1t;
+      const r1 = useWasm ? blockedGemmF64(q1tOwned, b, m, w2, rem) : gemmF64(q1t, w2, b, m, rem);
+      const p1 = useWasm ? blockedGemmF64(q1, m, b, r1, rem) : gemmF64(q1, r1, m, b, rem);
       for (let idx = 0; idx < w2.length; idx++) {
         w2[idx] -= p1[idx];
       }
 
       // Pass 2 (re-orthogonalisation): dR = Q1ᵀ · W2
-      const r2 = blockedGemmF64(q1t, b, m, w2, rem);
+      const r2 = useWasm ? blockedGemmF64(q1tOwned, b, m, w2, rem) : gemmF64(q1t, w2, b, m, rem);
       for (let c = 0; c < b; c++) {
         const rOff = (jb + c) * n + jEnd;
         const bOff = c * rem;
@@ -267,7 +275,7 @@ function qrBlockedStep1(
       }
 
       if (jEnd < k) {
-        const p2 = blockedGemmF64(q1, m, b, r2, rem);
+        const p2 = useWasm ? blockedGemmF64(q1, m, b, r2, rem) : gemmF64(q1, r2, m, b, rem);
         for (let i = 0; i < m; i++) {
           const dst = i * n + jEnd;
           const sOff = i * rem;
@@ -382,39 +390,43 @@ function qrKernel(aFlat: Float64Array, m: number, n: number, mode: 'reduced' | '
 
   // ---------------------------------------------------------------------------
   // Step 1: Orthonormalise the first `k` columns of A via classical
-  // Gram-Schmidt with one re-orthogonalisation pass (blocked WASM-GEMM when
-  // k >= 256 and WASM is ready).
+  // Gram-Schmidt with one re-orthogonalisation pass (blocked GEMM when
+  // k >= 64, routing through WASM SIMD when k >= 256 and WASM is ready).
   // ---------------------------------------------------------------------------
-  if (shouldUseBlockedWasm(k)) {
-    qrBlockedStep1(aFlat, Qcm, R, m, n, k, rankCutoff);
+  const useWasmBlocked = shouldUseBlockedWasm(k);
+  if (useWasmBlocked || k >= QR_BLOCKED_JS_MIN_K) {
+    qrBlockedStep1(aFlat, Qcm, R, m, n, k, rankCutoff, useWasmBlocked);
   } else {
     for (let j = 0; j < k; j++) {
       // Copy column j of A (row-major aFlat) into column j of Qcm.
+      const jOff = j * m;
       for (let i = 0; i < m; i++) {
-        Qcm[i + j * m] = aFlat[i * n + j];
+        Qcm[jOff + i] = aFlat[i * n + j];
       }
 
       // First Gram-Schmidt pass: orthogonalise against previously computed
       // q columns and accumulate the inner-product into R.
       for (let q = 0; q < j; q++) {
+        const qOff = q * m;
         let dot = 0;
-        for (let i = 0; i < m; i++) dot += Qcm[i + q * m] * Qcm[i + j * m];
+        for (let i = 0; i < m; i++) dot += Qcm[qOff + i] * Qcm[jOff + i];
         R[q * n + j] = dot;
-        for (let i = 0; i < m; i++) Qcm[i + j * m] -= dot * Qcm[i + q * m];
+        for (let i = 0; i < m; i++) Qcm[jOff + i] -= dot * Qcm[qOff + i];
       }
 
       // Re-orthogonalisation pass for numerical stability. Add corrections
       // into R as well (so A = Q·R holds to high precision).
       for (let q = 0; q < j; q++) {
+        const qOff = q * m;
         let dot = 0;
-        for (let i = 0; i < m; i++) dot += Qcm[i + q * m] * Qcm[i + j * m];
+        for (let i = 0; i < m; i++) dot += Qcm[qOff + i] * Qcm[jOff + i];
         R[q * n + j] += dot;
-        for (let i = 0; i < m; i++) Qcm[i + j * m] -= dot * Qcm[i + q * m];
+        for (let i = 0; i < m; i++) Qcm[jOff + i] -= dot * Qcm[qOff + i];
       }
 
       // Normalise and record the diagonal of R.
       let norm = 0;
-      for (let i = 0; i < m; i++) norm += Qcm[i + j * m] * Qcm[i + j * m];
+      for (let i = 0; i < m; i++) norm += Qcm[jOff + i] * Qcm[jOff + i];
       norm = Math.sqrt(norm);
       R[j * n + j] = norm;
 
@@ -425,15 +437,22 @@ function qrKernel(aFlat: Float64Array, m: number, n: number, mode: 'reduced' | '
         // R[j*n+j] stays at 0 for the rank-deficient column.
         R[j * n + j] = 0;
       } else {
-        for (let i = 0; i < m; i++) Qcm[i + j * m] /= norm;
+        const inv = 1 / norm;
+        for (let i = 0; i < m; i++) Qcm[jOff + i] *= inv;
       }
 
-      // Fill in R[j, j+1..n-1] by projecting the *remaining* columns of A
-      // through the current q_j.
-      for (let c = j + 1; c < n; c++) {
-        let dot = 0;
-        for (let i = 0; i < m; i++) dot += Qcm[i + j * m] * aFlat[i * n + c];
-        R[j * n + c] = dot;
+      // For wide matrices (n > k), project trailing columns A[:, k..n-1]
+      // through q_j using unit-stride row-major reads on aFlat.
+      // (Columns c < k are computed directly during the CGS2 passes above.)
+      if (k < n) {
+        const rOff = j * n;
+        for (let i = 0; i < m; i++) {
+          const qij = Qcm[jOff + i];
+          const aOff = i * n;
+          for (let c = k; c < n; c++) {
+            R[rOff + c] += qij * aFlat[aOff + c];
+          }
+        }
       }
     }
   }
@@ -467,12 +486,21 @@ function qrKernel(aFlat: Float64Array, m: number, n: number, mode: 'reduced' | '
   }
 
   // ---------------------------------------------------------------------------
-  // Convert Qcm (column-major, m × qWidth) back to row-major Float64Array.
+  // Convert Qcm (column-major, m × qWidth) back to row-major Float64Array
+  // using 32×32 cache-tiled transpose.
   // ---------------------------------------------------------------------------
   const qRowMajor = new Float64Array(m * qWidth);
-  for (let i = 0; i < m; i++) {
-    for (let j = 0; j < qWidth; j++) {
-      qRowMajor[i * qWidth + j] = Qcm[i + j * m];
+  const TILE = 32;
+  for (let i0 = 0; i0 < m; i0 += TILE) {
+    const iEnd = i0 + TILE < m ? i0 + TILE : m;
+    for (let j0 = 0; j0 < qWidth; j0 += TILE) {
+      const jEnd = j0 + TILE < qWidth ? j0 + TILE : qWidth;
+      for (let j = j0; j < jEnd; j++) {
+        const colOff = j * m;
+        for (let i = i0; i < iEnd; i++) {
+          qRowMajor[i * qWidth + j] = Qcm[colOff + i];
+        }
+      }
     }
   }
 

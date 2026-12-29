@@ -1,5 +1,6 @@
 import { factory, createEmptyMap, createMap } from '@danielsimonjr/mathts-core/internal';
 import {
+  configView,
   isParenthesisNode,
   type TypedFunction,
 } from '@danielsimonjr/mathts-core/factory-substrate';
@@ -16,7 +17,7 @@ import type {
   CanonicalRule,
   ParsedRule,
 } from './types.js';
-import { isOperatorNode, isSymbolNode } from './guards.js';
+import { isFunctionNode, isOperatorNode, isSymbolNode } from './guards.js';
 import { defaultRulesFor } from './rules.js';
 import { createMatcher } from './match.js';
 import { createVisitor } from './visit.js';
@@ -267,6 +268,97 @@ const buildSimplify =
 
     const defaultRules = simplify.rules.slice();
     const defaultRulesJson = JSON.stringify(defaultRules);
+    const defaultContextJson = JSON.stringify(defaultContext);
+
+    /** Snapshot of a rule entry so cached compiled rule lists detect any in-place mutation. */
+    type RuleEntrySnapshot =
+      | string
+      | ((node: MathNode, options?: SimplifyOptions) => MathNode)
+      | {
+          ref: object;
+          s: unknown;
+          l: unknown;
+          r: unknown;
+          repeat: unknown;
+          assuming: unknown;
+          imposeContext: unknown;
+          evaluate: unknown;
+        };
+
+    function snapshotRuleEntry(rule: SimplifyRule): RuleEntrySnapshot {
+      if (typeof rule === 'string' || typeof rule === 'function') return rule;
+      return {
+        ref: rule,
+        s: rule.s,
+        l: rule.l,
+        r: rule.r,
+        repeat: rule.repeat,
+        assuming: rule.assuming,
+        imposeContext: rule.imposeContext,
+        evaluate: rule.evaluate,
+      };
+    }
+
+    function snapshotMatchesRules(
+      snapshot: readonly RuleEntrySnapshot[],
+      rules: readonly SimplifyRule[]
+    ): boolean {
+      if (snapshot.length !== rules.length) return false;
+      for (let i = 0; i < rules.length; i++) {
+        const snap = snapshot[i];
+        const rule = rules[i];
+        if (typeof snap === 'string' || typeof snap === 'function') {
+          if (snap !== rule) return false;
+        } else {
+          if (typeof rule !== 'object' || rule === null || rule !== snap.ref) return false;
+          if (
+            rule.s !== snap.s ||
+            rule.l !== snap.l ||
+            rule.r !== snap.r ||
+            rule.repeat !== snap.repeat ||
+            rule.assuming !== snap.assuming ||
+            rule.imposeContext !== snap.imposeContext ||
+            rule.evaluate !== snap.evaluate
+          ) {
+            return false;
+          }
+        }
+      }
+      return true;
+    }
+
+    const defaultRuleSnapshot = defaultRules.map(snapshotRuleEntry);
+    let cachedDefaultBuilt: ParsedRule[] | undefined;
+
+    /** WeakMap cache for custom rule arrays (e.g. `rationalize`) keyed by array reference. */
+    interface CustomRuleCacheEntry {
+      snapshot: RuleEntrySnapshot[];
+      built: ParsedRule[];
+    }
+    const customRulesCache = new WeakMap<SimplifyRule[], CustomRuleCacheEntry>();
+
+    /** True when every wildcard symbol in `node` appears at most once. */
+    function hasAllDistinctPlaceholders(node: MathNode): boolean {
+      const seen = new Set<string>();
+      const stack: MathNode[] = [node];
+      while (stack.length > 0) {
+        const cur = stack.pop()!;
+        if (isSymbolNode(cur)) {
+          const symName = (cur as SymbolNode).name;
+          if (!SUPPORTED_CONSTANTS[symName]) {
+            if (seen.has(symName)) return false;
+            seen.add(symName);
+          }
+        } else if (isOperatorNode(cur)) {
+          const args = cur.args;
+          for (let i = 0; i < args.length; i++) stack.push(args[i]);
+        } else if (isFunctionNode(cur)) {
+          const args = cur.args;
+          for (let i = 0; i < args.length; i++) stack.push(args[i]);
+        }
+      }
+      return true;
+    }
 
     /** A sum of distinct free symbols has no term the built-in rules can rewrite. */
     function distinctSymbolSum(node: MathNode): MathNode | undefined {
@@ -315,6 +407,13 @@ const buildSimplify =
         l: removeParens(parse(left)),
         r: removeParens(parse(right)),
       };
+      newRule.allDistinctPlaceholders = hasAllDistinctPlaceholders(newRule.l);
+      if (isOperatorNode(newRule.l)) {
+        newRule.rootOp = newRule.l.op;
+        newRule.rootFn = newRule.l.fn;
+      } else if (isFunctionNode(newRule.l)) {
+        newRule.rootFnName = newRule.l.name;
+      }
       if ('imposeContext' in ruleObject && ruleObject.imposeContext) {
         newRule.imposeContext = ruleObject.imposeContext;
       }
@@ -454,24 +553,25 @@ const buildSimplify =
       }
       const selectedRules = rules || simplify.rules!;
       let res = removeParens(resolve(expr, scope));
-      if (
-        canonicalForms &&
-        !debug &&
+      const usesDefaultRules = canonicalForms && (!rules || rules === simplify.rules);
+      // Parsed literals capture the active numeric type. Reuse only ordinary
+      // number rules, so a runWithConfig overlay cannot borrow or seed them.
+      // Associativity and commutativity also determine the expanded patterns.
+      const canCacheRules =
+        configView.number === 'number' &&
         options.context === undefined &&
-        selectedRules === simplify.rules
-      ) {
+        JSON.stringify(defaultContext) === defaultContextJson;
+      const isUnmodifiedDefault =
+        usesDefaultRules &&
+        canCacheRules &&
+        snapshotMatchesRules(defaultRuleSnapshot, selectedRules);
+      if (canonicalForms && !debug && isUnmodifiedDefault) {
         const sum = distinctSymbolSum(res);
         // simplify.rules is public and mutable. Keep custom and edited rules on the general path.
-        if (
-          sum &&
-          selectedRules.length === defaultRules.length &&
-          selectedRules.every((rule, i) => rule === defaultRules[i]) &&
-          JSON.stringify(selectedRules) === defaultRulesJson
-        ) {
+        if (sum && JSON.stringify(selectedRules) === defaultRulesJson) {
           return sum;
         }
       }
-      const usesDefaultRules = canonicalForms && (!rules || rules === simplify.rules);
       let retainedRadical = false;
       const exactFolding =
         usesDefaultRules && options.exactFractions !== false
@@ -482,48 +582,96 @@ const buildSimplify =
               },
             }
           : options;
-      const effectiveRules = usesDefaultRules
-        ? [
+
+      let builtRules: ParsedRule[];
+      if (isUnmodifiedDefault) {
+        if (!cachedDefaultBuilt) {
+          _lastsym = 0;
+          const effectiveRules = [
             ...selectedRules,
             { l: 'sin(n)^2 + cos(n)^2', r: '1' },
             { l: 'cosh(n)^2 - sinh(n)^2', r: '1' },
             { l: 'sec(n)^2 - tan(n)^2', r: '1' },
             { l: 'csc(n)^2 - cot(n)^2', r: '1' },
-          ]
-        : selectedRules;
-      const builtRules: ParsedRule[] = _buildRules(effectiveRules, options.context);
+          ];
+          cachedDefaultBuilt = _buildRules(effectiveRules, undefined);
+        }
+        builtRules = cachedDefaultBuilt;
+      } else if (!usesDefaultRules && canCacheRules && Array.isArray(selectedRules)) {
+        const hit = customRulesCache.get(selectedRules);
+        if (hit && snapshotMatchesRules(hit.snapshot, selectedRules)) {
+          builtRules = hit.built;
+        } else {
+          _lastsym = 0;
+          builtRules = _buildRules(selectedRules, options.context);
+          customRulesCache.set(selectedRules, {
+            snapshot: selectedRules.map(snapshotRuleEntry),
+            built: builtRules,
+          });
+        }
+      } else {
+        _lastsym = 0;
+        const effectiveRules = usesDefaultRules
+          ? [
+              ...selectedRules,
+              { l: 'sin(n)^2 + cos(n)^2', r: '1' },
+              { l: 'cosh(n)^2 - sinh(n)^2', r: '1' },
+              { l: 'sec(n)^2 - tan(n)^2', r: '1' },
+              { l: 'csc(n)^2 - cot(n)^2', r: '1' },
+            ]
+          : selectedRules;
+        builtRules = _buildRules(effectiveRules, options.context);
+      }
+
       const visited: Record<string, boolean> = {};
       let str = res.toString({ parenthesis: 'all' });
       while (!visited[str]) {
         visited[str] = true;
-        _lastsym = 0; // counter for placeholder symbols
         let laststr = str;
         if (debug) console.log('Working on: ', str);
+        let isFlattened = false;
         for (let i = 0; i < builtRules.length; i++) {
           let rulestr = '';
-          if (typeof builtRules[i] === 'function') {
-            const rule = builtRules[i] as (node: MathNode, options?: SimplifyOptions) => MathNode;
-            res = rule(
+          const currentRule = builtRules[i];
+          if (typeof currentRule === 'function') {
+            if (isFlattened) {
+              unflattenl(res as MathNode & { args?: MathNode[] }, options.context);
+              isFlattened = false;
+            }
+            res = currentRule(
               res,
-              rule === simplifyConstant || rule === simplifyCore ? exactFolding : options
+              currentRule === simplifyConstant || currentRule === simplifyCore
+                ? exactFolding
+                : options
             );
-            if (debug)
-              rulestr = (builtRules[i] as (node: MathNode, options?: SimplifyOptions) => MathNode)
-                .name;
+            if (debug) rulestr = currentRule.name;
           } else {
-            flatten(res as MathNode & { args?: MathNode[] }, options.context);
-            res = applyRule(res, builtRules[i] as CanonicalRule, options.context);
+            if (!isFlattened) {
+              flatten(res as MathNode & { args?: MathNode[] }, options.context);
+              isFlattened = true;
+            }
+            const nextRes = applyRule(res, currentRule, options.context);
+            if (nextRes !== res) {
+              res = nextRes;
+              flatten(res as MathNode & { args?: MathNode[] }, options.context);
+            }
             if (debug) {
-              rulestr = `${(builtRules[i] as CanonicalRule).l.toString()} -> ${(builtRules[i] as CanonicalRule).r.toString()}`;
+              rulestr = `${currentRule.l.toString()} -> ${currentRule.r.toString()}`;
             }
           }
           if (debug) {
+            if (isFlattened) {
+              unflattenl(res as MathNode & { args?: MathNode[] }, options.context);
+              isFlattened = false;
+            }
             const newstr = res.toString({ parenthesis: 'all' });
             if (newstr !== laststr) {
               console.log('Applying', rulestr, 'produced', newstr);
               laststr = newstr;
             }
           }
+        }
+        if (isFlattened) {
           /* Use left-heavy binary tree internally,
            * since custom rule functions may expect it
            */

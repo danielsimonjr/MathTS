@@ -186,14 +186,16 @@ export function segmentTransforms(
   plan: SegmentPlan
 ): { real: Float64Array; imag: Float64Array }[] {
   const { nperseg, noverlap, nfft, win, detrend } = plan;
+  const hop = nperseg - noverlap;
   const out: { real: Float64Array; imag: Float64Array }[] = [];
-  const zeros = new Float64Array(nfft);
-  for (let start = 0; start + nperseg <= x.length; start += nperseg - noverlap) {
-    const frame = new Float64Array(nfft);
+  // Reuse one scratch frame buffer; trailing zero-pad [nperseg..nfft) stays 0 across iterations.
+  const frame = new Float64Array(nfft);
+  for (let start = 0; start + nperseg <= x.length; start += hop) {
     for (let i = 0; i < nperseg; i++) frame[i] = x[start + i];
     detrendInPlace(frame, nperseg, detrend);
     for (let i = 0; i < nperseg; i++) frame[i] *= win[i];
-    out.push(fftExactFloat64(frame, zeros, false));
+    // Passing `undefined` imag activates the 2x faster real-FFT core for power-of-two nfft.
+    out.push(fftExactFloat64(frame, undefined, false));
   }
   return out;
 }
@@ -250,17 +252,77 @@ export function averagedCrossSpectrum(
   y: ArrayLike<number>,
   plan: SegmentPlan
 ): { re: number[]; im: number[]; frequencies: number[] } {
-  const X = segmentTransforms(x, plan);
-  const Y = x === y ? X : segmentTransforms(y, plan);
-  const count = Math.min(X.length, Y.length);
   const frequencies = frequencyBins(plan.nfft, plan.fs, plan.onesided);
-  const bias = plan.average === 'median' ? medianBias(count) : 1;
+  const nBins = frequencies.length;
+  const auto = x === y;
+
+  // Streaming in-place accumulation for mean averaging: avoids retaining all segment FFTs and
+  // eliminates the cache-unfriendly segment transpose + Array.reduce pass.
+  if (plan.average === 'mean') {
+    const { nperseg, noverlap, nfft, win, detrend } = plan;
+    const hop = nperseg - noverlap;
+    const minLen = auto ? x.length : Math.min(x.length, y.length);
+    const sumRe = new Float64Array(nBins);
+    const sumIm = auto ? undefined : new Float64Array(nBins);
+    const frameX = new Float64Array(nfft);
+    const frameY = auto ? undefined : new Float64Array(nfft);
+    let count = 0;
+
+    for (let start = 0; start + nperseg <= minLen; start += hop) {
+      for (let i = 0; i < nperseg; i++) frameX[i] = x[start + i];
+      detrendInPlace(frameX, nperseg, detrend);
+      for (let i = 0; i < nperseg; i++) frameX[i] *= win[i];
+      const fx = fftExactFloat64(frameX, undefined, false);
+      const aRe = fx.real;
+      const aIm = fx.imag;
+
+      if (auto) {
+        for (let k = 0; k < nBins; k++) {
+          const r = aRe[k];
+          const m = aIm[k];
+          sumRe[k] += r * r + m * m;
+        }
+      } else {
+        for (let i = 0; i < nperseg; i++) frameY![i] = y[start + i];
+        detrendInPlace(frameY!, nperseg, detrend);
+        for (let i = 0; i < nperseg; i++) frameY![i] *= win[i];
+        const fy = fftExactFloat64(frameY!, undefined, false);
+        const bRe = fy.real;
+        const bIm = fy.imag;
+        for (let k = 0; k < nBins; k++) {
+          const ar = aRe[k];
+          const ai = aIm[k];
+          const br = bRe[k];
+          const bi = bIm[k];
+          sumRe[k] += ar * br + ai * bi;
+          sumIm![k] += ai * br - ar * bi;
+        }
+      }
+      count++;
+    }
+
+    const scale = powerScale(fn, plan.win, plan.fs, plan.scaling);
+    const invCount = count > 0 ? scale / count : NaN;
+    const re = new Array<number>(nBins);
+    const im = new Array<number>(nBins);
+    for (let k = 0; k < nBins; k++) {
+      const factor = invCount * sideFactor(k, plan.nfft, plan.onesided);
+      re[k] = sumRe[k] * factor;
+      im[k] = auto ? 0 : sumIm![k] * factor;
+    }
+    return { re, im, frequencies };
+  }
+
+  const X = segmentTransforms(x, plan);
+  const Y = auto ? X : segmentTransforms(y, plan);
+  const count = Math.min(X.length, Y.length);
+  const bias = medianBias(count);
   const scale = powerScale(fn, plan.win, plan.fs, plan.scaling) / bias;
-  const re = new Array<number>(frequencies.length);
-  const im = new Array<number>(frequencies.length);
+  const re = new Array<number>(nBins);
+  const im = new Array<number>(nBins);
   const partsRe = new Array<number>(count);
   const partsIm = new Array<number>(count);
-  for (let k = 0; k < frequencies.length; k++) {
+  for (let k = 0; k < nBins; k++) {
     for (let s = 0; s < count; s++) {
       const a = X[s];
       const b = Y[s];
@@ -268,13 +330,8 @@ export function averagedCrossSpectrum(
       partsIm[s] = a.imag[k] * b.real[k] - a.real[k] * b.imag[k];
     }
     const factor = scale * sideFactor(k, plan.nfft, plan.onesided);
-    if (plan.average === 'median') {
-      re[k] = median(partsRe.slice()) * factor;
-      im[k] = median(partsIm.slice()) * factor;
-    } else {
-      re[k] = (partsRe.reduce((a, b) => a + b, 0) / count) * factor;
-      im[k] = (partsIm.reduce((a, b) => a + b, 0) / count) * factor;
-    }
+    re[k] = median(partsRe.slice()) * factor;
+    im[k] = median(partsIm.slice()) * factor;
   }
   return { re, im, frequencies };
 }

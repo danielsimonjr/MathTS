@@ -95,18 +95,23 @@ export function invGaussDist(mu: number, lambda: number): Distribution {
     return -Math.LN2 - 0.5 * a * a + Math.log(diff);
   };
 
-  const tails = { cdf: cdfFn, sf: sfFn };
+  const pdfFn = (x: f64): f64 => {
+    if (Number.isNaN(x)) return NaN;
+    if (x <= 0 || x === Infinity) return 0;
+    return Math.exp(logpdfFn(x));
+  };
+  const tails = { cdf: cdfFn, sf: sfFn, pdf: pdfFn };
   const quantile = (p: f64): f64 => {
     if (Number.isNaN(p)) return NaN;
     if (p <= 0) return 0;
     if (p >= 1) return Infinity;
-    return invertContinuousQuantile(p, tails, 'positive', { lo: 0, hi: mu });
+    return invertContinuousQuantile(p, tails, 'positive', { lo: 0, hi: mu, guess: mu });
   };
   const isfFn = (q: f64): f64 => {
     if (Number.isNaN(q) || q < 0 || q > 1) return NaN;
     if (q === 0) return Infinity;
     if (q === 1) return 0;
-    return invertContinuousSf(q, tails, 'positive', { lo: 0, hi: mu });
+    return invertContinuousSf(q, tails, 'positive', { lo: 0, hi: mu, guess: mu });
   };
 
   const ratio = mu / lambda;
@@ -117,11 +122,7 @@ export function invGaussDist(mu: number, lambda: number): Distribution {
     loc: 0,
     scale: lambda,
     support: [0, Infinity],
-    pdf: (x: f64) => {
-      if (Number.isNaN(x)) return NaN;
-      if (x <= 0 || x === Infinity) return 0;
-      return Math.exp(logpdfFn(x));
-    },
+    pdf: pdfFn,
     logpdf: logpdfFn,
     cdf: cdfFn,
     logcdf: logcdfFn,

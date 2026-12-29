@@ -14,6 +14,39 @@ function assertClose(a: Float64Array, b: Float64Array, tol = 1e-7): void {
 }
 
 describe('TapedTensor broadcasting (#747)', () => {
+  for (const op of ['add', 'mul'] as const) {
+    it(`${op} reduces both outer axes with a shared singleton last axis`, () => {
+      const tape = new Tape();
+      const a = TapedTensor.fromTensorAsInput(new Tensor([2, 1, 1], Float64Array.of(2, -3)), tape);
+      const b = TapedTensor.fromTensorAsInput(
+        new Tensor([1, 3, 1], Float64Array.of(5, -2, 4)),
+        tape
+      );
+      const y = a[op](b);
+      expect(y.shape).toEqual([2, 3, 1]);
+      tape.backward(y.id, Float64Array.of(1, 2, 3, 4, 5, 6));
+      expect([...tape.getInputGrad(a.id)!]).toEqual(op === 'add' ? [6, 15] : [13, 34]);
+      expect([...tape.getInputGrad(b.id)!]).toEqual(op === 'add' ? [5, 7, 9] : [-10, -11, -12]);
+    });
+  }
+
+  it('mul preserves independent last-axis channels while reducing different outer axes', () => {
+    const tape = new Tape();
+    const a = TapedTensor.fromTensorAsInput(
+      new Tensor([2, 1, 2], Float64Array.of(2, -3, 5, 1)),
+      tape
+    );
+    const b = TapedTensor.fromTensorAsInput(
+      new Tensor([3, 2], Float64Array.of(1, 2, 3, -1, 4, 2)),
+      tape
+    );
+    const y = a.mul(b);
+    expect(y.shape).toEqual([2, 3, 2]);
+    tape.backward(y.id, Float64Array.of(1, 0, 2, -2, 3, 4, 5, -1, 6, 0, 7, -2));
+    expect([...tape.getInputGrad(a.id)!]).toEqual([19, 10, 51, -6]);
+    expect([...tape.getInputGrad(b.id)!]).toEqual([27, -1, 34, 6, 41, -14]);
+  });
+
   it('exact issue repro: x@W + b with b shape [1, H]', () => {
     const x = new Tensor(
       [4, 2],

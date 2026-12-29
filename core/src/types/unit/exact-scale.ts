@@ -65,13 +65,15 @@ export function irrationalPower(s: ExactScale, name: IrrationalName): number {
 
 /** Whether `s` is a plain rational (no irrational factor). */
 export function isRationalScale(s: ExactScale): boolean {
-  return Object.keys(s.irrationals).length === 0;
+  return s.irrationals === NO_IRRATIONALS || Object.keys(s.irrationals).length === 0;
 }
 
 const NO_IRRATIONALS: IrrationalPowers = Object.freeze({});
 
 /** Combine powers: `a + sign·b` per name, dropping zeros, keys in a fixed order. */
 function combinePowers(a: IrrationalPowers, b: IrrationalPowers, sign: number): IrrationalPowers {
+  if (b === NO_IRRATIONALS) return a;
+  if (a === NO_IRRATIONALS && sign === 1) return b;
   if (Object.keys(b).length === 0) return a;
   const out: Partial<Record<IrrationalName, number>> = {};
   let any = false;
@@ -87,13 +89,14 @@ function combinePowers(a: IrrationalPowers, b: IrrationalPowers, sign: number): 
 
 function scalePowers(a: IrrationalPowers, n: number): IrrationalPowers {
   if (n === 0) return NO_IRRATIONALS;
-  if (n === 1 || Object.keys(a).length === 0) return a;
+  if (n === 1 || a === NO_IRRATIONALS || Object.keys(a).length === 0) return a;
   const out: Partial<Record<IrrationalName, number>> = {};
   for (const name of Object.keys(a) as IrrationalName[]) out[name] = a[name]! * n;
   return Object.freeze(out);
 }
 
 function powersEqual(a: IrrationalPowers, b: IrrationalPowers): boolean {
+  if (a === b) return true;
   for (const name of Object.keys(NAMED_IRRATIONALS) as IrrationalName[]) {
     if ((a[name] ?? 0) !== (b[name] ?? 0)) return false;
   }
@@ -109,10 +112,12 @@ function isOne(s: ExactScale): boolean {
 
 function make(num: bigint, den: bigint, irrationals: IrrationalPowers): ExactScale {
   if (den === 0n) throw new RangeError('exact scale: zero denominator');
+  if (num === 0n) return { num: 0n, den: 1n, irrationals };
   if (den < 0n) {
     num = -num;
     den = -den;
   }
+  if (den === 1n) return { num, den: 1n, irrationals };
   const g = gcd(num, den);
   return g > 1n ? { num: num / g, den: den / g, irrationals } : { num, den, irrationals };
 }
@@ -156,7 +161,7 @@ export function decimalExactScale(text: string): ExactScale | null {
 /** The exact decimal a finite JavaScript number prints as (its shortest round-trip form). */
 export function exactScaleOf(x: number): ExactScale {
   if (!Number.isFinite(x)) throw new RangeError(`exact scale: ${x} is not finite`);
-  if (Number.isSafeInteger(x)) return make(BigInt(x), 1n, NO_IRRATIONALS);
+  if (Number.isSafeInteger(x)) return { num: BigInt(x), den: 1n, irrationals: NO_IRRATIONALS };
   return decimalExactScale(String(x))!;
 }
 
@@ -187,11 +192,41 @@ export function ratioExactScale(num: number | bigint, den: number | bigint = 1n)
   return make(BigInt(num), BigInt(den), NO_IRRATIONALS);
 }
 
+function multiplyPair(a: ExactScale, b: ExactScale): ExactScale {
+  if (isOne(b)) return a;
+  if (isOne(a)) return b;
+  const irrationals = combinePowers(a.irrationals, b.irrationals, 1);
+  if (a.num === 0n || b.num === 0n) {
+    return { num: 0n, den: 1n, irrationals };
+  }
+  if (a.den === 1n && b.den === 1n) {
+    return { num: a.num * b.num, den: 1n, irrationals };
+  }
+  if (a.den === 1n) {
+    const g = gcd(a.num, b.den);
+    return g > 1n
+      ? { num: (a.num / g) * b.num, den: b.den / g, irrationals }
+      : { num: a.num * b.num, den: b.den, irrationals };
+  }
+  if (b.den === 1n) {
+    const g = gcd(b.num, a.den);
+    return g > 1n
+      ? { num: a.num * (b.num / g), den: a.den / g, irrationals }
+      : { num: a.num * b.num, den: a.den, irrationals };
+  }
+  const g1 = gcd(a.num, b.den);
+  const g2 = gcd(b.num, a.den);
+  return {
+    num: (g1 > 1n ? a.num / g1 : a.num) * (g2 > 1n ? b.num / g2 : b.num),
+    den: (g2 > 1n ? a.den / g2 : a.den) * (g1 > 1n ? b.den / g1 : b.den),
+    irrationals,
+  };
+}
+
 /** `a × b × …`. */
 export function multiplyExactScales(...factors: readonly ExactScale[]): ExactScale {
   if (factors.length === 2) {
-    if (isOne(factors[1]!)) return factors[0]!;
-    if (isOne(factors[0]!)) return factors[1]!;
+    return multiplyPair(factors[0]!, factors[1]!);
   }
   let num = 1n;
   let den = 1n;
@@ -208,7 +243,21 @@ export function multiplyExactScales(...factors: readonly ExactScale[]): ExactSca
 export function divideExactScales(a: ExactScale, b: ExactScale): ExactScale {
   if (b.num === 0n) throw new RangeError('exact scale: division by zero');
   if (isOne(b)) return a;
-  return make(a.num * b.den, a.den * b.num, combinePowers(a.irrationals, b.irrationals, -1));
+  const irrationals = combinePowers(a.irrationals, b.irrationals, -1);
+  if (a.num === 0n) return { num: 0n, den: 1n, irrationals };
+  let numA = a.num;
+  let denB = b.num;
+  if (denB < 0n) {
+    numA = -numA;
+    denB = -denB;
+  }
+  const g1 = denB === 1n ? 1n : gcd(numA, denB);
+  const g2 = a.den === 1n || b.den === 1n ? 1n : gcd(b.den, a.den);
+  return {
+    num: (g1 > 1n ? numA / g1 : numA) * (g2 > 1n ? b.den / g2 : b.den),
+    den: (g2 > 1n ? a.den / g2 : a.den) * (g1 > 1n ? denB / g1 : denB),
+    irrationals,
+  };
 }
 
 /** `a ^ n` for an integer `n`. A fractional power has no exact form and throws. */
@@ -239,18 +288,21 @@ export function addExactScales(a: ExactScale, b: ExactScale): ExactScale | null 
   return make(a.num * b.den + b.num * a.den, a.den * b.den, a.irrationals);
 }
 
-/** Each registered irrational as `num / den`, read once from its digits. */
-const IRRATIONAL_RATIONALS: Readonly<Record<IrrationalName, ExactScale>> = Object.freeze(
-  Object.fromEntries(
-    (Object.keys(NAMED_IRRATIONALS) as IrrationalName[]).map((name) => [
-      name,
-      decimalExactScale(NAMED_IRRATIONALS[name])!,
-    ])
-  ) as Record<IrrationalName, ExactScale>
-);
+/** Each registered irrational as `num / den`, parsed lazily on first rounding of an irrational scale. */
+const irrationalRationalCache: Partial<Record<IrrationalName, ExactScale>> = {};
+function getIrrationalRational(name: IrrationalName): ExactScale {
+  let cached = irrationalRationalCache[name];
+  if (cached === undefined) {
+    cached = decimalExactScale(NAMED_IRRATIONALS[name])!;
+    irrationalRationalCache[name] = cached;
+  }
+  return cached;
+}
 
 /** Every integer up to 2^53 is exact as a double. */
 const SAFE_OPERAND = 1n << 53n;
+const POW2_52 = 1n << 52n;
+const POW2_53 = 1n << 53n;
 
 /** `floor(log2(x)) + 1` for `x > 0` (0 for 0). */
 function bitLength(x: bigint): number {
@@ -287,21 +339,30 @@ function rationalToNumber(num: bigint, den: bigint): number {
   if (e < -1080) return negative ? -0 : 0;
 
   // With shift 52 - e the quotient lies in [2^51, 2^53): at most one step up reaches [2^52, 2^53).
-  let shift = 52 - e;
-  const quotient = (k: number): bigint =>
-    k >= 0 ? (a << BigInt(k)) / den : a / (den << BigInt(-k));
-  if (quotient(shift) < 1n << 52n) shift += 1;
-
   // Below the smallest normal double (2^-1022) the grid step is fixed at 2^-1074, so the shift
   // stops at 1074. A subnormal that rounds up to m = 2^52 is the smallest normal: no special case.
+  let shift = 52 - e;
   if (shift > 1074) shift = 1074;
 
-  const n = shift >= 0 ? a << BigInt(shift) : a;
-  const d = shift >= 0 ? den : den << BigInt(-shift);
+  let n = shift >= 0 ? a << BigInt(shift) : a;
+  let d = shift >= 0 ? den : den << BigInt(-shift);
   let m = n / d;
-  const twice = 2n * (n % d);
-  if (twice > d || (twice === d && m % 2n === 1n)) m += 1n;
-  if (m === 1n << 53n) {
+  if (m < POW2_52 && shift < 1074) {
+    shift += 1;
+    if (shift >= 0) {
+      n = a << BigInt(shift);
+      d = den;
+    } else {
+      n = a;
+      d = den << BigInt(-shift);
+    }
+    m = n / d;
+  }
+
+  const rem = n - m * d;
+  const twice = rem << 1n;
+  if (twice > d || (twice === d && (m & 1n) === 1n)) m += 1n;
+  if (m === POW2_53) {
     m >>= 1n;
     shift -= 1;
   }
@@ -316,11 +377,12 @@ function rationalToNumber(num: bigint, den: bigint): number {
 
 /** Fold the irrational powers into the rational through the registry digits. */
 function scaleToRational(s: ExactScale): { num: bigint; den: bigint } {
+  if (s.irrationals === NO_IRRATIONALS) return s;
   let num = s.num;
   let den = s.den;
   for (const name of Object.keys(s.irrationals) as IrrationalName[]) {
     const power = s.irrationals[name]!;
-    const c = IRRATIONAL_RATIONALS[name];
+    const c = getIrrationalRational(name);
     const k = BigInt(Math.abs(power));
     if (power > 0) {
       num *= c.num ** k;

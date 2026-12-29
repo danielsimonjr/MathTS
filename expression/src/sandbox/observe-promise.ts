@@ -19,7 +19,7 @@ type Compiled = (
 
 /** Attach a rejection handler when `value` is a promise, and return `value`. */
 export function observePromise(value: unknown): unknown {
-  if (value instanceof Promise) {
+  if (typeof value === 'object' && value !== null && value instanceof Promise) {
     void value.catch(() => {
       // The original promise stays rejected for a caller that awaits it.
     });

@@ -29,10 +29,15 @@ Spurious-free dynamic range.
 
 ### Basic Examples
 
+A 43 Hz spur at 1% of the 16 Hz carrier’s amplitude gives 40 dB of spurious-free dynamic range.
+
 ```ts
 const x = [];
-for (let k = 0; k < 64; k++) x.push(Math.sin((2 * Math.PI * k) / 8));
-sfdr(x, { fs: 64 }).sfdr; // => 300.2826272842755
+for (let k = 0; k < 256; k++) {
+  const t = k / 128;
+  x.push(Math.sin(2 * Math.PI * 16 * t) + 0.01 * Math.sin(2 * Math.PI * 43 * t));
+}
+Math.round(sfdr(x, { fs: 128 }).sfdr * 100) / 100; // => 40
 ```
 
 ## See Also

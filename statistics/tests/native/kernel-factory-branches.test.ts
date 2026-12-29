@@ -128,6 +128,35 @@ describe('mode factories', () => {
 });
 
 describe('median and corr branches', () => {
+  it('selects MAD on a copy for typed, nested and matrix input and propagates missing data', () => {
+    const source = Float32Array.of(7, 1, 3, 9);
+    const rows = [
+      [7, 1],
+      [3, 9],
+    ];
+    expect(F.mad(source)).toBe(3);
+    expect(Array.from(source)).toEqual([7, 1, 3, 9]);
+    expect(F.mad(rows)).toBe(3);
+    expect(F.mad(F.matrix(rows))).toBe(3);
+    expect(F.mad([[], []])).toBeNaN();
+    expect(F.mad(Float64Array.of(2, NaN, 4))).toBeNaN();
+    expect(F.mad([Infinity, Infinity])).toBeNaN();
+  });
+
+  it('honors an injected lower median for the center and the absolute deviations', () => {
+    const calls: number[][] = [];
+    const median = (values: number[]) => {
+      calls.push([...values]);
+      return [...values].sort((a, b) => a - b)[Math.floor((values.length - 1) / 2)];
+    };
+    const mad = k.createMad({ ...scope, median });
+    expect(mad([11, 1, 3, 20])).toBe(2);
+    expect(calls).toEqual([
+      [11, 1, 3, 20],
+      [8, 2, 0, 17],
+    ]);
+  });
+
   it('averages the two middle values of even-length non-number data', () => {
     expect(String(F.median([F.unit('3 m'), F.unit('1 m'), F.unit('2 m'), F.unit('4 m')]))).toBe(
       '2.5 m'
@@ -192,6 +221,23 @@ describe('median and corr branches', () => {
 });
 
 describe('partitionSelect and quantileSeq branches', () => {
+  it('preserves probability order across repeated, missing and shared interpolation ranks', () => {
+    const data = [9, 5, 1, 3, 8, 4, 7, 2, 6];
+    const probs = [0.8125, NaN, 0.03125, 1, 0.0625, 0.8125, 0, 0.5];
+    const expected = [7.5, NaN, 1.25, 9, 1.5, 7.5, 1, 5];
+    expect(F.quantileSeq(data, probs)).toEqual(expected);
+    expect(
+      F.quantileSeq(data, probs, {
+        params: [
+          [1, -1],
+          [0, 1],
+        ],
+      })
+    ).toEqual(expected);
+    expect(F.quantileSeq(data, [NaN, NaN])).toEqual([NaN, NaN]);
+    expect(data).toEqual([9, 5, 1, 3, 8, 4, 7, 2, 6]);
+  });
+
   it('selects with each comparator and reports bad arguments', () => {
     expect(F.partitionSelect([3, 1, 2], 1, 'asc')).toBe(2);
     expect(F.partitionSelect([3, 1, 2], 1, (a: number, b: number) => a - b)).toBe(2);
@@ -284,6 +330,21 @@ describe('partitionSelect and quantileSeq branches', () => {
 });
 
 describe('descriptive measure branches', () => {
+  it('filters matrix histogram weights with their observations before inferring bounds', () => {
+    const column = F.matrix([[2], [NaN], [0], [4], [1]]);
+    const weights = [2, 99, 5, 7, 11];
+    expect(k.histogram(column, 2, { skipNaN: true, weights })).toEqual({
+      counts: [16, 9],
+      edges: [0, 2, 4],
+    });
+    expect(k.histogram(column, 2, { skipNaN: true }).counts).toEqual([2, 2]);
+    expect(weights).toEqual([2, 99, 5, 7, 11]);
+    expect(() => k.histogram(column, 2, { weights: [1] })).toThrow(/same length/);
+    expect(() => k.histogram(column, 2)).toThrow(/contains NaN/);
+    expect(() => k.histogram(F.matrix([[0, Infinity]]), 2)).toThrow(/not finite/);
+    expect(() => k.histogram(F.matrix([NaN]), 2, { skipNaN: true })).toThrow(/non-empty/);
+    expect(() => Reflect.apply(k.histogram, undefined, [[0, '3'], 2])).toThrow(/index 1/);
+  });
   it('reports undefined and degenerate inputs', () => {
     expect(caught(() => F.spearman([1, 1, 1], [1, 2, 3]))).toBeInstanceOf(Error);
     expect(k._kendallTauCore([1], [1]).tau).toBeNaN();

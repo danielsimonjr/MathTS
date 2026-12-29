@@ -6,12 +6,12 @@ import { isDeepStrictEqual } from 'node:util';
 import { isMap, isNode, isScalar, isSeq, visit, type Document, type YAMLMap } from 'yaml';
 import type { Cell, Workbook } from '../types.js';
 import { hasRenameConflict, renamedFrom, wasAdded } from './cell-history.js';
-import { readYamlDocument } from './mdz.js';
+import { decodeYaml } from './mdz.js';
 import { isV2Version, parseWorkbookDocument } from './parser.js';
 import { assertNoPollution } from './yaml-safe.js';
 
-function model(document: Document): Workbook {
-  const parsed = parseWorkbookDocument(document.toJS({ maxAliasCount: 0 }));
+function modelFromRaw(raw: unknown): Workbook {
+  const parsed = parseWorkbookDocument(raw);
   if (!parsed.workbook || parsed.warnings?.length)
     throw new Error(parsed.errors?.[0] ?? parsed.warnings?.[0] ?? 'Invalid workbook');
   return parsed.workbook;
@@ -158,6 +158,146 @@ function patchRows(document: Document, sequence: unknown, before: Cell[], after:
   });
 }
 
+/** Result of {@link updateSourceDetailed}, carrying the verified model to avoid redundant reparsing. */
+export interface UpdateSourceResult {
+  source: Buffer;
+  raw?: unknown;
+  workbook: Workbook;
+  document?: Document;
+  unchanged: boolean;
+}
+
+/** Optional already-verified prior state for {@link updateSourceDetailed}. */
+export interface UpdateSourcePrior {
+  workbook: Workbook;
+  /** One-shot accessor that transfers ownership of an unmutated YAML Document AST. */
+  takeDocument?: () => Document | undefined;
+}
+
+/**
+ * Apply edits to a verified workbook source, returning the edited bytes alongside
+ * the round-trip verified raw YAML object, parsed workbook model, and fresh AST.
+ *
+ * @param source - Original UTF-8 workbook source from a verified document.
+ * @param next - Desired workbook, including any new cached outputs.
+ * @param prior - Optional already-parsed workbook and one-shot AST matching `source`.
+ * @param options - Only the text editor may explicitly upgrade a v1 workbook to v2.
+ * @returns Edited source bytes and verified model.
+ * @throws If source annotations cannot be attributed safely or a value cannot round-trip.
+ */
+export function updateSourceDetailed(
+  source: Buffer,
+  next: Workbook,
+  prior?: UpdateSourcePrior,
+  options: { allowUpgrade?: boolean } = {}
+): UpdateSourceResult {
+  const expected = comparable(next);
+  const additions = new Set(next.cells.filter(wasAdded).map((cell) => cell.id));
+  let text: string | undefined;
+  let document: Document | undefined;
+  let before = prior?.workbook;
+  let decodedValue: unknown;
+  let hasDecodedValue = false;
+
+  const ensureBeforeAndDocument = (needDoc: boolean): void => {
+    if (before && (!needDoc || document)) return;
+    // Comparing models does not consume the tree. Claim it only when an
+    // annotation check or edit needs the original YAML nodes.
+    if (needDoc) document ??= prior?.takeDocument?.();
+    if (!before || (needDoc && !document)) {
+      text ??= new TextDecoder('utf-8', { fatal: true }).decode(source);
+      const decoded = decodeYaml(text);
+      document = decoded.document;
+      decodedValue = decoded.value;
+      hasDecodedValue = true;
+      before ??= modelFromRaw(decoded.value);
+    }
+  };
+
+  // A swap or replacement can leave an identical model. Check ownership before
+  // both the byte-preserving shortcut and the id-based patch.
+  ensureBeforeAndDocument(false);
+  const beforeWb = before!;
+  const sourceIds = new Set(beforeWb.cells.map((cell) => cell.id));
+  if (next.cells.some((cell) => hasRenameConflict(cell, sourceIds))) {
+    throw new Error(
+      'Ambiguous cell replacement. Save each deletion or rename separately. ' +
+        'If you already saved a rename, reopen the saved file before reusing an id.'
+    );
+  }
+  if (additions.size && beforeWb.cells.some((cell) => additions.has(cell.id))) {
+    ensureBeforeAndDocument(true);
+    for (const [index, cell] of beforeWb.cells.entries()) {
+      if (additions.has(cell.id) && annotated(mapping(document!.getIn(['cells', index])))) {
+        throw new Error(
+          `Ambiguous cell replacement. Save the deletion before reusing annotated cell id "${cell.id}".`
+        );
+      }
+    }
+  }
+
+  if (isDeepStrictEqual(comparable(beforeWb), expected)) {
+    return {
+      source: Buffer.from(source),
+      ...(hasDecodedValue ? { raw: decodedValue } : {}),
+      workbook: beforeWb,
+      ...(document ? { document } : {}),
+      unchanged: true,
+    };
+  }
+
+  text ??= new TextDecoder('utf-8', { fatal: true }).decode(source);
+  ensureBeforeAndDocument(true);
+  const doc = document!;
+  assertNoPollution(next);
+  const root = mapping(doc.contents);
+  if (beforeWb.version !== next.version) {
+    if (!options.allowUpgrade || isV2Version(beforeWb.version) || !isV2Version(next.version))
+      throw new Error('Cannot change workbook version when saving');
+    patch(doc, root, { version: beforeWb.version }, { version: next.version });
+  }
+  protectMetadata(beforeWb.metadata, next.metadata, [
+    'title',
+    'author',
+    'description',
+    'tags',
+    'created',
+    'modified',
+    ...(isV2Version(beforeWb.version) ? ['bibliography'] : []),
+  ]);
+  for (const key of ['metadata', 'runtime'] as const) {
+    if (isDeepStrictEqual(beforeWb[key], next[key])) continue;
+    if (!root.has(key)) root.set(key, doc.createNode(next[key]));
+    else patch(doc, mapping(root.get(key, true)), { ...beforeWb[key] }, { ...next[key] });
+  }
+  patchRows(doc, root.get('cells'), beforeWb.cells, next.cells);
+
+  let edited = stringifySource(doc);
+  if (text.includes('\r\n')) edited = edited.replaceAll('\n', '\r\n');
+  if (!text.endsWith('\n') && edited.endsWith('\n')) edited = edited.replace(/\r?\n$/, '');
+  const bytes = Buffer.from(edited);
+  const { document: verifiedDoc, value: verifiedRaw } = decodeYaml(edited);
+  const verifiedWorkbook = modelFromRaw(verifiedRaw);
+  if (
+    !isDeepStrictEqual(comparable(verifiedWorkbook), expected) ||
+    !isDeepStrictEqual(verifiedRaw, doc.toJS({ maxAliasCount: 0 }))
+  ) {
+    throw new Error(
+      'Cannot save this edit without changing workbook values. Extract the source for review.'
+    );
+  }
+  const finalBytes = source.subarray(0, 3).equals(Buffer.from('\ufeff'))
+    ? Buffer.concat([source.subarray(0, 3), bytes])
+    : bytes;
+  return {
+    source: finalBytes,
+    raw: verifiedRaw,
+    workbook: verifiedWorkbook,
+    document: verifiedDoc,
+    unchanged: false,
+  };
+}
+
 /**
  * Apply edits to a verified workbook source, keeping the original bytes on a no-op.
  * The caller validates profile-specific graph and chart constraints before publishing.
@@ -173,69 +313,7 @@ export function updateSource(
   next: Workbook,
   options: { allowUpgrade?: boolean } = {}
 ): Buffer {
-  const text = new TextDecoder('utf-8', { fatal: true }).decode(source);
-  const document = readYamlDocument(text);
-  const before = model(document);
-  // A swap or replacement can leave an identical model. Check ownership before
-  // both the byte-preserving shortcut and the id-based patch.
-  const sourceIds = new Set(before.cells.map((cell) => cell.id));
-  if (next.cells.some((cell) => hasRenameConflict(cell, sourceIds))) {
-    throw new Error(
-      'Ambiguous cell replacement. Save each deletion or rename separately. ' +
-        'If you already saved a rename, reopen the saved file before reusing an id.'
-    );
-  }
-  const additions = new Set(next.cells.filter(wasAdded).map((cell) => cell.id));
-  if (additions.size) {
-    for (const [index, cell] of before.cells.entries()) {
-      if (additions.has(cell.id) && annotated(mapping(document.getIn(['cells', index])))) {
-        throw new Error(
-          `Ambiguous cell replacement. Save the deletion before reusing annotated cell id "${cell.id}".`
-        );
-      }
-    }
-  }
-  const expected = comparable(next);
-  if (isDeepStrictEqual(comparable(before), expected)) return Buffer.from(source);
-  assertNoPollution(next);
-  const root = mapping(document.contents);
-  if (before.version !== next.version) {
-    if (!options.allowUpgrade || isV2Version(before.version) || !isV2Version(next.version))
-      throw new Error('Cannot change workbook version when saving');
-    patch(document, root, { version: before.version }, { version: next.version });
-  }
-  protectMetadata(before.metadata, next.metadata, [
-    'title',
-    'author',
-    'description',
-    'tags',
-    'created',
-    'modified',
-    ...(isV2Version(before.version) ? ['bibliography'] : []),
-  ]);
-  for (const key of ['metadata', 'runtime'] as const) {
-    if (isDeepStrictEqual(before[key], next[key])) continue;
-    if (!root.has(key)) root.set(key, document.createNode(next[key]));
-    else patch(document, mapping(root.get(key, true)), { ...before[key] }, { ...next[key] });
-  }
-  patchRows(document, root.get('cells'), before.cells, next.cells);
-
-  let edited = stringifySource(document);
-  if (text.includes('\r\n')) edited = edited.replaceAll('\n', '\r\n');
-  if (!text.endsWith('\n') && edited.endsWith('\n')) edited = edited.replace(/\r?\n$/, '');
-  const bytes = Buffer.from(edited);
-  const verified = readYamlDocument(bytes.toString('utf8'));
-  if (
-    !isDeepStrictEqual(comparable(model(verified)), expected) ||
-    !isDeepStrictEqual(verified.toJS({ maxAliasCount: 0 }), document.toJS({ maxAliasCount: 0 }))
-  ) {
-    throw new Error(
-      'Cannot save this edit without changing workbook values. Extract the source for review.'
-    );
-  }
-  return source.subarray(0, 3).equals(Buffer.from('\ufeff'))
-    ? Buffer.concat([source.subarray(0, 3), bytes])
-    : bytes;
+  return updateSourceDetailed(source, next, undefined, options).source;
 }
 
 /**

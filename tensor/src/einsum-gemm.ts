@@ -1,22 +1,24 @@
 /**
- * GEMM lowering for binary float64 Einstein summation contractions (#1803 Wave 2.1).
+ * GEMM lowering for binary float64 Einstein summation contractions (#1803 Wave 2.1 + pure-JS lowering).
  *
  * Detects 2-operand float64 contractions whose index pattern decomposes into
  * `(B, M, K) @ (B, K, N) -> (B, M, N)` (including transposed inputs, higher-rank
  * tensor contractions reshaped to 2-D matrices, broadcasted batch axes, and
- * permuted outputs) and delegates each `(M, K) @ (K, N)` product to
- * `backendManager.multiply` (AssemblyScript WASM SIMD GEMM) when:
- * - deterministic mode (`isDeterministic()`) is off,
- * - the WASM backend is loaded and ready (`wasmBackend.isReady()`),
- * - per-GEMM multiply-add flops `M * K * N` meets the configured `multiply`
- *   threshold on `backendManager` (`13,824` by default from `DEFAULT_CONFIG`), and
- * - matrix dimensions fit within `DENSE_MATRIX_MAX_ELEMENTS`.
+ * permuted outputs):
+ * - When deterministic mode is off, WASM is ready, and per-GEMM flops `M * K * N`
+ *   meets `backendManager`'s configured `'multiply'` WASM threshold (`13,824`
+ *   by default), delegates each `(M, K) @ (K, N)` product to
+ *   `backendManager.multiply` (AssemblyScript WASM SIMD GEMM).
+ * - Otherwise, when deterministic mode is off and total flops `B * M * K * N`
+ *   meets `JS_GEMM_MIN_FLOPS`, executes a zero-copy 4×2 register-blocked pure-JS
+ *   `Float64Array` GEMM directly into the output buffer in exact left-to-right
+ *   `k = 0..K-1` accumulation order (0 ULP bit-identical to the TS einsum loop).
  *
  * Non-GEMM patterns (traces, diagonals, solo-axis reductions, Hadamard, outer
  * products, pure inner/dot products, size-1 contracted-axis broadcasts),
- * sub-threshold sizes, non-float64 dtypes, and deterministic/uninitialized calls
- * return `null` so the caller stays on the pure TypeScript einsum kernel with
- * zero extra wrapper allocations.
+ * tiny contractions, non-float64 dtypes, and deterministic calls return `null`
+ * so the caller stays on the pure TypeScript einsum kernel with zero extra
+ * wrapper allocations.
  */
 
 import { isDeterministic, rowMajorStrides } from '@danielsimonjr/mathts-core';
@@ -26,6 +28,9 @@ import {
   backendManager,
   wasmBackend,
 } from '@danielsimonjr/mathts-matrix';
+
+/** Minimum total multiply-add flops to engage the pure-JS GEMM lowering path. */
+const JS_GEMM_MIN_FLOPS = 64;
 
 /** Read-only strided view over a backing `Float64Array` for GEMM packing. */
 export interface Float64StridedInput {
@@ -45,7 +50,16 @@ export function isWasmGemmReady(): boolean {
 }
 
 /**
- * Zero-allocation mathematical upper-bound check on per-GEMM multiply-add flops.
+ * Fast pre-check for any GEMM lowering (WASM or pure-JS).
+ * Returns `true` whenever deterministic mode is off.
+ */
+export function isGemmLoweringEnabled(): boolean {
+  return !isDeterministic();
+}
+
+/**
+ * Zero-allocation mathematical upper-bound check on per-GEMM multiply-add flops
+ * for WASM routing.
  *
  * For any binary GEMM contraction `(B, M, K) @ (B, K, N) -> (B, M, N)` with
  * `sizeA = B_a * M * K`, `sizeB = B_b * K * N`, and `outSize = B * M * N`,
@@ -57,6 +71,184 @@ export function couldMeetWasmGemmThreshold(sizeA: number, sizeB: number, outSize
   if (sizeA <= 0 || sizeB <= 0 || outSize <= 0) return false;
   const maxFlops = Math.ceil(Math.sqrt(sizeA * sizeB * outSize));
   return backendManager.selectBackend(maxFlops, 'multiply').type === 'wasm';
+}
+
+/**
+ * Zero-allocation upper-bound check on total multiply-add flops for GEMM
+ * lowering (pure-JS or WASM).
+ */
+export function couldMeetGemmThreshold(sizeA: number, sizeB: number, outSize: number): boolean {
+  if (sizeA <= 0 || sizeB <= 0 || outSize <= 0) return false;
+  return sizeA * sizeB * outSize >= JS_GEMM_MIN_FLOPS * JS_GEMM_MIN_FLOPS;
+}
+
+/**
+ * Pure-JS 4×2 register-blocked row-major `Float64Array` GEMM writing
+ * `A (m × k) · B (k × n)` directly into `out[outOff .. outOff + m*n - 1]`.
+ *
+ * Every output entry accumulates `0 + sum_{q=0}^{k-1} A[i,q] * B[q,j]` in
+ * strictly increasing `q` order, preserving 0-ULP bit-identity with the scalar
+ * einsum loop (including `NaN`, `±Infinity`, `0 * Infinity`, and `-0`).
+ */
+function jsGemmInto(
+  a: Float64Array,
+  aOff: number,
+  b: Float64Array,
+  bOff: number,
+  out: Float64Array,
+  outOff: number,
+  m: number,
+  k: number,
+  n: number,
+  bCol0: Float64Array,
+  bCol1: Float64Array
+): void {
+  // Fast path: matrix-vector (n === 1), contiguous dot products.
+  if (n === 1) {
+    for (let i = 0; i < m; i++) {
+      const ai = aOff + i * k;
+      let s = 0;
+      for (let q = 0; q < k; q++) {
+        s += a[ai + q]! * b[bOff + q]!;
+      }
+      out[outOff + i] = s;
+    }
+    return;
+  }
+
+  // Fast path: vector-matrix (m === 1), 4-column unrolled row-major scan.
+  if (m === 1) {
+    let j = 0;
+    for (; j + 3 < n; j += 4) {
+      let s0 = 0;
+      let s1 = 0;
+      let s2 = 0;
+      let s3 = 0;
+      for (let q = 0; q < k; q++) {
+        const aq = a[aOff + q]!;
+        const bq = bOff + q * n + j;
+        s0 += aq * b[bq]!;
+        s1 += aq * b[bq + 1]!;
+        s2 += aq * b[bq + 2]!;
+        s3 += aq * b[bq + 3]!;
+      }
+      out[outOff + j] = s0;
+      out[outOff + j + 1] = s1;
+      out[outOff + j + 2] = s2;
+      out[outOff + j + 3] = s3;
+    }
+    for (; j < n; j++) {
+      let s = 0;
+      for (let q = 0; q < k; q++) {
+        s += a[aOff + q]! * b[bOff + q * n + j]!;
+      }
+      out[outOff + j] = s;
+    }
+    return;
+  }
+
+  // General case: pack pairs of columns of B into L1-resident scratch vectors,
+  // then process 4 rows of A per inner pass (4×2 register block).
+  let j = 0;
+  for (; j + 1 < n; j += 2) {
+    for (let q = 0; q < k; q++) {
+      const bq = bOff + q * n + j;
+      bCol0[q] = b[bq]!;
+      bCol1[q] = b[bq + 1]!;
+    }
+
+    let i = 0;
+    for (; i + 3 < m; i += 4) {
+      const a0 = aOff + i * k;
+      const a1 = a0 + k;
+      const a2 = a1 + k;
+      const a3 = a2 + k;
+      let s00 = 0;
+      let s01 = 0;
+      let s10 = 0;
+      let s11 = 0;
+      let s20 = 0;
+      let s21 = 0;
+      let s30 = 0;
+      let s31 = 0;
+      for (let q = 0; q < k; q++) {
+        const b0 = bCol0[q]!;
+        const b1 = bCol1[q]!;
+        const v0 = a[a0 + q]!;
+        const v1 = a[a1 + q]!;
+        const v2 = a[a2 + q]!;
+        const v3 = a[a3 + q]!;
+        s00 += v0 * b0;
+        s01 += v0 * b1;
+        s10 += v1 * b0;
+        s11 += v1 * b1;
+        s20 += v2 * b0;
+        s21 += v2 * b1;
+        s30 += v3 * b0;
+        s31 += v3 * b1;
+      }
+      const o0 = outOff + i * n + j;
+      out[o0] = s00;
+      out[o0 + 1] = s01;
+      out[o0 + n] = s10;
+      out[o0 + n + 1] = s11;
+      out[o0 + 2 * n] = s20;
+      out[o0 + 2 * n + 1] = s21;
+      out[o0 + 3 * n] = s30;
+      out[o0 + 3 * n + 1] = s31;
+    }
+
+    for (; i < m; i++) {
+      const ai = aOff + i * k;
+      let s0 = 0;
+      let s1 = 0;
+      for (let q = 0; q < k; q++) {
+        const v = a[ai + q]!;
+        s0 += v * bCol0[q]!;
+        s1 += v * bCol1[q]!;
+      }
+      const oi = outOff + i * n + j;
+      out[oi] = s0;
+      out[oi + 1] = s1;
+    }
+  }
+
+  if (j < n) {
+    for (let q = 0; q < k; q++) {
+      bCol0[q] = b[bOff + q * n + j]!;
+    }
+    let i = 0;
+    for (; i + 3 < m; i += 4) {
+      const a0 = aOff + i * k;
+      const a1 = a0 + k;
+      const a2 = a1 + k;
+      const a3 = a2 + k;
+      let s0 = 0;
+      let s1 = 0;
+      let s2 = 0;
+      let s3 = 0;
+      for (let q = 0; q < k; q++) {
+        const b0 = bCol0[q]!;
+        s0 += a[a0 + q]! * b0;
+        s1 += a[a1 + q]! * b0;
+        s2 += a[a2 + q]! * b0;
+        s3 += a[a3 + q]! * b0;
+      }
+      const o0 = outOff + i * n + j;
+      out[o0] = s0;
+      out[o0 + n] = s1;
+      out[o0 + 2 * n] = s2;
+      out[o0 + 3 * n] = s3;
+    }
+    for (; i < m; i++) {
+      const ai = aOff + i * k;
+      let s = 0;
+      for (let q = 0; q < k; q++) {
+        s += a[ai + q]! * bCol0[q]!;
+      }
+      out[outOff + i * n + j] = s;
+    }
+  }
 }
 
 /**
@@ -137,11 +329,14 @@ function computeBatchSlabStrides(ownBatchShape: ReadonlyArray<number>): number[]
 }
 
 /**
- * Attempt to execute a 2-operand float64 einsum contraction via batched GEMM
- * (`backendManager.multiply`).
+ * Attempt to execute a 2-operand float64 einsum contraction via batched GEMM.
  *
- * Returns the row-major output `Float64Array` (matching `outputLabels` order)
- * when the contraction is GEMM-shaped and `backendManager` selects `'wasm'`,
+ * Uses `backendManager.multiply` (AssemblyScript WASM SIMD GEMM) when WASM is
+ * ready and per-GEMM flops meet the configured `'multiply'` threshold, and
+ * otherwise executes a zero-copy pure-JS `Float64Array` GEMM (`jsGemmInto`)
+ * whenever total flops meet `JS_GEMM_MIN_FLOPS`.
+ *
+ * Returns the row-major output `Float64Array` (matching `outputLabels` order),
  * or `null` to fall through to the pure TypeScript einsum kernel.
  */
 export function tryBinaryEinsumGemm(
@@ -150,69 +345,74 @@ export function tryBinaryEinsumGemm(
   labelsA: ReadonlyArray<number>,
   labelsB: ReadonlyArray<number>,
   outputLabels: ReadonlyArray<number>,
-  labelDims: ReadonlyArray<number>
+  labelDims: ReadonlyArray<number>,
+  kOrderById = false
 ): Float64Array | null {
-  if (!isWasmGemmReady()) {
+  if (isDeterministic()) {
     return null;
   }
 
+  const nLabels = labelDims.length;
   // Reject repeated labels within either operand (diagonals / traces).
-  const aPos = new Map<number, number>();
+  const aPos = new Int32Array(nLabels).fill(-1);
   for (let ax = 0; ax < labelsA.length; ax++) {
     const id = labelsA[ax]!;
-    if (aPos.has(id)) return null;
-    aPos.set(id, ax);
+    if (aPos[id] !== -1) return null;
+    aPos[id] = ax;
   }
-  const bPos = new Map<number, number>();
+  const bPos = new Int32Array(nLabels).fill(-1);
   for (let ax = 0; ax < labelsB.length; ax++) {
     const id = labelsB[ax]!;
-    if (bPos.has(id)) return null;
-    bPos.set(id, ax);
+    if (bPos[id] !== -1) return null;
+    bPos[id] = ax;
   }
 
   // Partition output labels into batch (A ∩ B ∩ Out), M ((A \ B) ∩ Out), N ((B \ A) ∩ Out),
   // preserving output order within each group to avoid output permutation when possible.
-  const outSet = new Set<number>();
+  const outSeen = new Uint8Array(nLabels);
   const batchLabels: number[] = [];
   const mLabels: number[] = [];
-  const nLabels: number[] = [];
+  const nLabelsOut: number[] = [];
   for (let i = 0; i < outputLabels.length; i++) {
     const id = outputLabels[i]!;
-    if (outSet.has(id)) return null;
-    outSet.add(id);
-    const inA = aPos.has(id);
-    const inB = bPos.has(id);
+    if (outSeen[id] !== 0) return null;
+    outSeen[id] = 1;
+    const inA = aPos[id] !== -1;
+    const inB = bPos[id] !== -1;
     if (inA && inB) {
       batchLabels.push(id);
     } else if (inA) {
       mLabels.push(id);
     } else if (inB) {
-      nLabels.push(id);
+      nLabelsOut.push(id);
     } else {
       return null;
     }
   }
 
-  // Collect contracted labels (A ∩ B) \ Out in operand-A axis order (matches TS accumulation order).
-  // Reject solo-reduced axes (labels in only one operand and absent from output).
+  // Collect contracted labels (A ∩ B) \ Out. Reject solo-reduced axes (labels in only one operand
+  // and absent from output).
   const kLabels: number[] = [];
   for (let ax = 0; ax < labelsA.length; ax++) {
     const id = labelsA[ax]!;
-    if (!outSet.has(id)) {
-      if (!bPos.has(id)) return null;
+    if (outSeen[id] === 0) {
+      if (bPos[id] === -1) return null;
       kLabels.push(id);
     }
   }
   for (let ax = 0; ax < labelsB.length; ax++) {
     const id = labelsB[ax]!;
-    if (!outSet.has(id) && !aPos.has(id)) {
+    if (outSeen[id] === 0 && aPos[id] === -1) {
       return null;
     }
+  }
+  if (kOrderById && kLabels.length > 1) {
+    kLabels.sort((x, y) => x - y);
   }
 
   // Require at least one contracted axis (excludes Hadamard & outer products)
   // and at least one free M/N axis (excludes pure inner/dot products).
-  if (kLabels.length === 0 || (mLabels.length === 0 && nLabels.length === 0)) {
+  if (kLabels.length === 0 || (mLabels.length === 0 && nLabelsOut.length === 0)) {
     return null;
   }
 
@@ -229,15 +429,15 @@ export function tryBinaryEinsumGemm(
   for (let i = 0; i < mLabels.length; i++) {
     const id = mLabels[i]!;
     const d = labelDims[id]!;
-    if (a.shape[aPos.get(id)!] !== d) return null;
+    if (a.shape[aPos[id]!] !== d) return null;
     m *= d;
   }
 
   let n = 1;
-  for (let i = 0; i < nLabels.length; i++) {
-    const id = nLabels[i]!;
+  for (let i = 0; i < nLabelsOut.length; i++) {
+    const id = nLabelsOut[i]!;
     const d = labelDims[id]!;
-    if (b.shape[bPos.get(id)!] !== d) return null;
+    if (b.shape[bPos[id]!] !== d) return null;
     n *= d;
   }
 
@@ -245,7 +445,7 @@ export function tryBinaryEinsumGemm(
   for (let i = 0; i < kLabels.length; i++) {
     const id = kLabels[i]!;
     const d = labelDims[id]!;
-    if (a.shape[aPos.get(id)!] !== d || b.shape[bPos.get(id)!] !== d) return null;
+    if (a.shape[aPos[id]!] !== d || b.shape[bPos[id]!] !== d) return null;
     k *= d;
   }
 
@@ -253,18 +453,17 @@ export function tryBinaryEinsumGemm(
     return null;
   }
 
-  // Guard DenseMatrix allocation limits before computing flops or packing.
-  if (
-    m > DENSE_MATRIX_MAX_ELEMENTS / k ||
-    k > DENSE_MATRIX_MAX_ELEMENTS / n ||
-    m > DENSE_MATRIX_MAX_ELEMENTS / n
-  ) {
-    return null;
-  }
-
-  // Gate per GEMM call against BackendManager's live multiply threshold (13,824 default).
   const flopsPerGemm = m * k * n;
-  if (backendManager.selectBackend(flopsPerGemm, 'multiply').type !== 'wasm') {
+  const fitsDenseMatrix =
+    m <= DENSE_MATRIX_MAX_ELEMENTS / k &&
+    k <= DENSE_MATRIX_MAX_ELEMENTS / n &&
+    m <= DENSE_MATRIX_MAX_ELEMENTS / n;
+  const useWasm =
+    fitsDenseMatrix &&
+    wasmBackend.isReady() &&
+    backendManager.selectBackend(flopsPerGemm, 'multiply').type === 'wasm';
+
+  if (!useWasm && batchSize * flopsPerGemm < JS_GEMM_MIN_FLOPS) {
     return null;
   }
 
@@ -275,19 +474,19 @@ export function tryBinaryEinsumGemm(
   const aDstShape = new Array<number>(aOrderLabels.length);
   let aTotalSize = 1;
   for (let i = 0; i < aOrderLabels.length; i++) {
-    const ax = aPos.get(aOrderLabels[i]!)!;
+    const ax = aPos[aOrderLabels[i]!]!;
     aPerm[i] = ax;
     const dim = a.shape[ax]!;
     aDstShape[i] = dim;
     aTotalSize *= dim;
   }
 
-  const bOrderLabels = [...batchLabels, ...kLabels, ...nLabels];
+  const bOrderLabels = [...batchLabels, ...kLabels, ...nLabelsOut];
   const bPerm = new Array<number>(bOrderLabels.length);
   const bDstShape = new Array<number>(bOrderLabels.length);
   let bTotalSize = 1;
   for (let i = 0; i < bOrderLabels.length; i++) {
-    const ax = bPos.get(bOrderLabels[i]!)!;
+    const ax = bPos[bOrderLabels[i]!]!;
     bPerm[i] = ax;
     const dim = b.shape[ax]!;
     bDstShape[i] = dim;
@@ -299,11 +498,18 @@ export function tryBinaryEinsumGemm(
 
   let gemmOut: Float64Array;
   if (batchSize === 1) {
-    const c = backendManager.multiply(
-      new DenseMatrix(m, k, aPacked),
-      new DenseMatrix(k, n, bPacked)
-    );
-    gemmOut = c.toFloat64Array();
+    if (useWasm) {
+      const c = backendManager.multiply(
+        new DenseMatrix(m, k, aPacked),
+        new DenseMatrix(k, n, bPacked)
+      );
+      gemmOut = c.toFloat64Array();
+    } else {
+      gemmOut = new Float64Array(m * n);
+      const bCol0 = m > 1 && n > 1 ? new Float64Array(k) : EMPTY_F64;
+      const bCol1 = m > 1 && n > 1 ? new Float64Array(k) : EMPTY_F64;
+      jsGemmInto(aPacked, 0, bPacked, 0, gemmOut, 0, m, k, n, bCol0, bCol1);
+    }
   } else {
     const mk = m * k;
     const kn = k * n;
@@ -316,15 +522,33 @@ export function tryBinaryEinsumGemm(
     const batchCoords = new Array<number>(batchRank).fill(0);
     let aSlab = 0;
     let bSlab = 0;
+    const bCol0 = !useWasm && m > 1 && n > 1 ? new Float64Array(k) : EMPTY_F64;
+    const bCol1 = !useWasm && m > 1 && n > 1 ? new Float64Array(k) : EMPTY_F64;
 
     for (let batch = 0; batch < batchSize; batch++) {
-      const aSlice = aPacked.subarray(aSlab * mk, aSlab * mk + mk);
-      const bSlice = bPacked.subarray(bSlab * kn, bSlab * kn + kn);
-      const c = backendManager.multiply(
-        new DenseMatrix(m, k, aSlice),
-        new DenseMatrix(k, n, bSlice)
-      );
-      gemmOut.set(c.toFloat64Array(), batch * mn);
+      if (useWasm) {
+        const aSlice = aPacked.subarray(aSlab * mk, aSlab * mk + mk);
+        const bSlice = bPacked.subarray(bSlab * kn, bSlab * kn + kn);
+        const c = backendManager.multiply(
+          new DenseMatrix(m, k, aSlice),
+          new DenseMatrix(k, n, bSlice)
+        );
+        gemmOut.set(c.toFloat64Array(), batch * mn);
+      } else {
+        jsGemmInto(
+          aPacked,
+          aSlab * mk,
+          bPacked,
+          bSlab * kn,
+          gemmOut,
+          batch * mn,
+          m,
+          k,
+          n,
+          bCol0,
+          bCol1
+        );
+      }
 
       for (let ax = batchRank - 1; ax >= 0; ax--) {
         if (++batchCoords[ax]! < batchDims[ax]!) {
@@ -340,19 +564,19 @@ export function tryBinaryEinsumGemm(
   }
 
   // Reorder GEMM output [...batch, ...M, ...N] into requested outputLabels (zero-copy when already aligned).
-  const gemmOutLabels = [...batchLabels, ...mLabels, ...nLabels];
-  const gemmLabelPos = new Map<number, number>();
+  const gemmOutLabels = [...batchLabels, ...mLabels, ...nLabelsOut];
+  const gemmLabelPos = new Int32Array(nLabels).fill(-1);
   const gemmOutShape = new Array<number>(gemmOutLabels.length);
   for (let i = 0; i < gemmOutLabels.length; i++) {
     const id = gemmOutLabels[i]!;
-    gemmLabelPos.set(id, i);
+    gemmLabelPos[id] = i;
     gemmOutShape[i] = labelDims[id]!;
   }
   const outPerm = new Array<number>(outputLabels.length);
   const outShape = new Array<number>(outputLabels.length);
   for (let i = 0; i < outputLabels.length; i++) {
     const id = outputLabels[i]!;
-    outPerm[i] = gemmLabelPos.get(id)!;
+    outPerm[i] = gemmLabelPos[id]!;
     outShape[i] = labelDims[id]!;
   }
 
@@ -365,3 +589,5 @@ export function tryBinaryEinsumGemm(
     gemmOut.length
   );
 }
+
+const EMPTY_F64 = new Float64Array(0);

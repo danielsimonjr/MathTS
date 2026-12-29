@@ -1,13 +1,13 @@
 import { prefixedDomainError } from '@danielsimonjr/mathts-core/factory-substrate';
 import { _lgamma, betaincClosedScalar, digammaScalar } from '@danielsimonjr/mathts-core/special';
-import { invertContinuousQuantile } from './scalars.js';
+import { fIsfCore, fQuantileCore } from './family-core/scalar-quantiles.js';
 import { type f64, type SampleNOptions, type Distribution } from './types.js';
 import { _sampleNDispatch } from './sampling.js';
 import { _noIgnoredOptions, _numberArg } from './arguments.js';
 import { _gammaRandom, _gammaRandomRng } from './random.js';
 import { buildDistribution } from './family-core/distribution-builder.js';
 import { SADDLE_POINT_FROM, logBetaKernel } from './shape-families/saddle-point.js';
-import { invertContinuousSf, logBetaincScalar } from './family-core/tail-math.js';
+import { logBetaincScalar } from './family-core/tail-math.js';
 
 // ======================================================================// fDist
 // ======================================================================
@@ -52,7 +52,6 @@ export function fDist(d1: f64, d2: f64): Distribution {
     if (x === Infinity) return 0;
     return betaincClosedScalar(d2 / (d1 * x + d2), h2, h1, (d1 * x) / (d1 * x + d2));
   };
-  const tails = { cdf: cdfFn, sf: sfFn };
 
   const mean = d2 > 2 ? d2 / (d2 - 2) : NaN;
   const variance = d2 > 4 ? (2 * d2 * d2 * (d1 + d2 - 2)) / (d1 * (d2 - 2) ** 2 * (d2 - 4)) : NaN;
@@ -114,18 +113,8 @@ export function fDist(d1: f64, d2: f64): Distribution {
       if (x === Infinity) return -Infinity;
       return logBetaincScalar(d2 / (d1 * x + d2), h2, h1, (d1 * x) / (d1 * x + d2));
     },
-    quantile: (p: f64) => {
-      if (Number.isNaN(d1) || Number.isNaN(d2) || Number.isNaN(p)) return NaN;
-      if (p <= 0) return 0;
-      if (p >= 1) return Infinity;
-      return invertContinuousQuantile(p, tails, 'positive', { lo: 0, hi: 1 });
-    },
-    isf: (q: f64) => {
-      if (Number.isNaN(d1) || Number.isNaN(d2) || Number.isNaN(q) || q < 0 || q > 1) return NaN;
-      if (q === 0) return Infinity;
-      if (q === 1) return 0;
-      return invertContinuousSf(q, tails, 'positive', { lo: 0, hi: 1 });
-    },
+    quantile: (p: f64) => fQuantileCore(p, d1, d2, lnB, logConst),
+    isf: (q: f64) => fIsfCore(q, d1, d2, lnB, logConst),
     mean,
     variance,
     skewness,

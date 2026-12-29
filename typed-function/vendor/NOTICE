@@ -3,3 +3,7 @@ Tarball integrity (sha512):
   sha512-8frL4OQGbB2v9NnKf4Uc92GBQZ9p9F8HbkfJlceiTEkpgJU7DWCC1x4evdxRdsW/tKyJkEqNQX9z3dueUEea1g==
 Source entry vendored: build/typed-function.mjs
 Upstream project: https://github.com/josdejong/typed-function (forked at @danielsimonjr/typed-function)
+
+MathTS modifies the vendored dispatcher to specialize calls by arity and
+argument type while preserving creation-time signature metadata.
+The integrity value above identifies the original upstream tarball.

@@ -6,7 +6,7 @@ export * from './descriptive-measures/kendall-exact.js';
 export * from './mad.js';
 export * from './max.js';
 export * from './mean.js';
-export * from './median.js';
+export { createMedian } from './median.js';
 export * from './min.js';
 export * from './mode.js';
 export * from './descriptive-measures/moments.js';

@@ -15,7 +15,28 @@ import { tmpdir } from 'node:os';
 import { extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
-import { parse } from '@danielsimonjr/mathts-functions';
+import { Unit } from '@danielsimonjr/mathts-core';
+import {
+  AccessorNode,
+  ArrayNode,
+  AssignmentNode,
+  BlockNode,
+  ConditionalNode,
+  ConstantNode,
+  FunctionAssignmentNode,
+  IndexNode,
+  Node,
+  ObjectNode,
+  OperatorNode,
+  ParenthesisNode,
+  RangeNode,
+  RelationalNode,
+  createFunctionNode,
+  createParse,
+  createSymbolNode,
+  defaultMathScope,
+  parse as parseExpression,
+} from '@danielsimonjr/mathts-expression';
 import {
   buildDependencyGraph,
   buildRenderDoc,
@@ -38,6 +59,87 @@ import {
 import { sizeLimit, validated, validatedWorkbook } from './documents.mjs';
 
 const execFileAsync = promisify(execFile);
+
+let cachedTexParse: ((expr: string) => unknown) | undefined;
+
+interface TexAstNode {
+  isConstantNode?: boolean;
+  isSymbolNode?: boolean;
+  value?: unknown;
+  name?: string;
+  toTex(): string;
+  toString(): string;
+}
+
+/**
+ * Build a lightweight expression parser with `Unit` + `derivative.toTex` wired so
+ * in-process TeX export matches `@danielsimonjr/mathts-functions`'s `parse().toTex()`
+ * byte-for-byte without loading the full 7,000-export functions package (~1.16 s).
+ */
+function getTexParse(): (expr: string) => unknown {
+  if (!cachedTexParse) {
+    const formatDeriv = (expr: string, x: string, order: number): string => {
+      const d = order === 1 ? `{d\\over d${x}}` : `{d^{${order}}\\over d${x}^{${order}}}`;
+      return `${d}\\left[${expr}\\right]`;
+    };
+    let parseTex: (expr: string) => unknown;
+    const derivativeStub = Object.assign(() => undefined, {
+      toTex(deriv: { args: unknown[] }): string {
+        const [a0, a1, a2] = deriv.args as Array<TexAstNode | undefined>;
+        if (a0 && a1) {
+          let sym = a1;
+          if (sym.isConstantNode && typeof sym.value === 'string') {
+            sym = parseTex(sym.value) as TexAstNode;
+          }
+          if (sym.isSymbolNode) {
+            if (a2 && a2.isConstantNode && typeof a2.value === 'number') {
+              return formatDeriv(a0.toString(), sym.name ?? sym.toString(), a2.value);
+            }
+            if (!a2) {
+              const exprTex =
+                a0.isConstantNode && typeof a0.value === 'string'
+                  ? (parseTex(a0.value) as TexAstNode).toString()
+                  : a0.toTex();
+              return formatDeriv(exprTex, sym.toString(), 1);
+            }
+          }
+        }
+        throw new Error("The second parameter to 'derivative' is a non-string constant");
+      },
+    });
+    // `chain`, `min`, and `sec` are functions in mathts-functions whose names collide
+    // with units in Unit.UNITS; defining them here keeps SymbolNode._toTex() identical.
+    const mathScope: Record<string, unknown> = {
+      ...defaultMathScope,
+      Unit,
+      chain: () => undefined,
+      min: () => undefined,
+      sec: () => undefined,
+      derivative: derivativeStub,
+    };
+    const SymbolNode = createSymbolNode({ math: mathScope, Unit, Node });
+    const FunctionNode = createFunctionNode({ math: mathScope, Node, SymbolNode });
+    parseTex = createParse({
+      AccessorNode,
+      ArrayNode,
+      AssignmentNode,
+      BlockNode,
+      ConditionalNode,
+      ConstantNode,
+      FunctionAssignmentNode,
+      FunctionNode,
+      IndexNode,
+      ObjectNode,
+      OperatorNode,
+      ParenthesisNode,
+      RangeNode,
+      RelationalNode,
+      SymbolNode,
+    });
+    cachedTexParse = parseTex;
+  }
+  return cachedTexParse;
+}
 
 /** All export formats supported by the Workbench multi-format I/O engine (§10.4). */
 export type ExportFormat =
@@ -376,13 +478,23 @@ function renderValidatedInMemory(
     case 'mermaid':
       return toMermaid(buildDependencyGraph(snapshot.cells));
     case 'html':
-      return toHTML(buildRenderDoc(snapshot, null, staticArchive), { parse });
+      return toHTML(buildRenderDoc(snapshot, null, staticArchive), { parse: parseExpression });
     case 'ipynb':
       return toIpynb(buildRenderDoc(snapshot, null, staticArchive));
-    case 'tex':
-      return toTeX(buildRenderDoc(snapshot, null, staticArchive), { parse, fragment: false });
-    case 'tex-fragment':
-      return toTeX(buildRenderDoc(snapshot, null, staticArchive), { parse, fragment: true });
+    case 'tex': {
+      const hasEq = snapshot.cells.some((c) => c.type === 'equation');
+      return toTeX(buildRenderDoc(snapshot, null, staticArchive), {
+        parse: hasEq ? getTexParse() : undefined,
+        fragment: false,
+      });
+    }
+    case 'tex-fragment': {
+      const hasEq = snapshot.cells.some((c) => c.type === 'equation');
+      return toTeX(buildRenderDoc(snapshot, null, staticArchive), {
+        parse: hasEq ? getTexParse() : undefined,
+        fragment: true,
+      });
+    }
     case 'json':
       return buildStaticJsonReport(snapshot, staticArchive);
   }
@@ -579,6 +691,24 @@ function checkAborted(signal?: AbortSignal): void {
 export async function exportWorkbookToFormat(
   options: ExportWorkbookOptions
 ): Promise<ExportWorkbookResult> {
+  return runExportWorkbookToFormat(options);
+}
+
+/**
+ * Internal entry point for callers (e.g. {@link DesktopHost}) that already ran
+ * {@link validatedWorkbook} prior to prompting for a destination path.
+ */
+export async function exportValidatedWorkbookToFormat(
+  options: ExportWorkbookOptions,
+  snapshot: Workbook
+): Promise<ExportWorkbookResult> {
+  return runExportWorkbookToFormat(options, snapshot);
+}
+
+async function runExportWorkbookToFormat(
+  options: ExportWorkbookOptions,
+  prevalidatedSnapshot?: Workbook
+): Promise<ExportWorkbookResult> {
   const startedAt = performance.now();
   if (!options || typeof options !== 'object') {
     throw new Error('Invalid export options.');
@@ -602,7 +732,7 @@ export async function exportWorkbookToFormat(
   }
 
   const target = assertOutputPath(options.outputPath, format);
-  const snapshot = validatedWorkbook(options.workbook);
+  const snapshot = prevalidatedSnapshot ?? validatedWorkbook(options.workbook);
   checkAborted(signal);
 
   // Fast in-process path: zero subprocess overhead for graph and static HTML/TeX/Jupyter/JSON exports.

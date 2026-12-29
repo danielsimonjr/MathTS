@@ -11,10 +11,11 @@ import {
   extractWorkbook,
   packWorkbook,
   readSource,
+  readSourceDocument,
   readYamlDocument,
 } from '../../src/document/mdz.js';
 import { stripOutputs } from '../../src/document/parser.js';
-import { updateSource } from '../../src/document/update-source.js';
+import { updateSource, updateSourceDetailed } from '../../src/document/update-source.js';
 
 const example = Buffer.from(
   '\ufeff' +
@@ -41,6 +42,24 @@ const example = Buffer.from(
 );
 
 describe('MDZ source updates', () => {
+  it('takes the verified tree once on the first edit and reparses for subsequent edits', () => {
+    const { workbook, document } = readSourceDocument(example);
+    let reads = 0;
+    const prior = {
+      workbook,
+      takeDocument: () => (++reads === 1 ? document : undefined),
+    };
+    expect(updateSourceDetailed(example, workbook, prior).unchanged).toBe(true);
+    expect(reads).toBe(0);
+
+    const first = setMetadata(workbook, { title: 'One' });
+    expect(readSource(updateSourceDetailed(example, first, prior).source)).toStrictEqual(first);
+    expect(reads).toBe(1);
+    const second = editCell(workbook, 'n', { content: '33' });
+    expect(readSource(updateSourceDetailed(example, second, prior).source)).toStrictEqual(second);
+    expect(reads).toBe(2);
+  });
+
   it('keeps unchanged source byte-for-byte, even with an explicit empty list or undefined cache', () => {
     const next = readSource(example);
     next.cells[0].dependsOn = [];

@@ -129,6 +129,13 @@ export interface CanonicalRule {
     l: MathNode;
     r: MathNode;
   };
+  /** True when every wildcard placeholder in `l` appears at most once (internal). */
+  allDistinctPlaceholders?: boolean;
+  /** Precomputed root OperatorNode op/fn for O(1) rejection in `applyRule` (internal). */
+  rootOp?: string;
+  rootFn?: string;
+  /** Precomputed root FunctionNode name for O(1) rejection in `applyRule` (internal). */
+  rootFnName?: string;
 }
 
 /** A parsed rewrite or a callback ready to apply to a node. */

@@ -31,19 +31,57 @@ export const OPERATOR_SYMBOLS: Readonly<Record<string, string>> = Object.freeze(
   '−': '-',
 });
 
-/** High surrogate of every mathematical digit (U+1D7CE to U+1D7FF). */
-const MATH_DIGIT_HIGH = /^\uD835$/;
-/** Low surrogate of every mathematical digit: U+1D7CE is 𝟎. */
-const MATH_DIGIT_LOW = /^[\uDFCE-\uDFFF]$/;
+/** High surrogate code unit of every mathematical alphanumeric/digit pair (U+1D400..U+1D7FF). */
+const MATH_ALNUM_HIGH = 0xd835;
+
+/** Unassigned low-surrogate code units in U+1D400..U+1D7FF (paired with high surrogate 0xD835). */
+const UNASSIGNED_MATH_LETTER_LOW: ReadonlySet<number> = /* @__PURE__ */ new Set([
+  0xdc55, 0xdc9d, 0xdca0, 0xdca1, 0xdca3, 0xdca4, 0xdca7, 0xdca8, 0xdcad, 0xdcba, 0xdcbc, 0xdcc4,
+  0xdd06, 0xdd0b, 0xdd0c, 0xdd15, 0xdd1d, 0xdd3a, 0xdd3f, 0xdd45, 0xdd47, 0xdd48, 0xdd49, 0xdd51,
+  0xdea6, 0xdea7, 0xdfcc, 0xdfcd,
+]);
+
+/** True when two UTF-16 code units form a mathematical digit (U+1D7CE to U+1D7FF). */
+export function isMathDigitCodePair(high: number, low: number): boolean {
+  return high === MATH_ALNUM_HIGH && low >= 0xdfce && low <= 0xdfff;
+}
 
 /** True when the two code units start a mathematical digit (U+1D7CE to U+1D7FF). */
 export function isMathDigitPair(high: string, low: string): boolean {
-  return MATH_DIGIT_HIGH.test(high) && MATH_DIGIT_LOW.test(low);
+  return (
+    high.length === 1 &&
+    low.length === 1 &&
+    isMathDigitCodePair(high.charCodeAt(0), low.charCodeAt(0))
+  );
+}
+
+/** True for a Latin, Greek or letter-like UTF-16 code unit, excluding the operator signs × and ÷. */
+export function isLatinOrGreekCode(code: number): boolean {
+  if (code < 128) {
+    return (code >= 97 && code <= 122) || (code >= 65 && code <= 90) || code === 95 || code === 36;
+  }
+  return (
+    (code >= 0x00c0 && code <= 0x00d6) ||
+    (code >= 0x00d8 && code <= 0x00f6) ||
+    (code >= 0x00f8 && code <= 0x02af) ||
+    (code >= 0x0370 && code <= 0x03ff) ||
+    (code >= 0x2100 && code <= 0x214f)
+  );
 }
 
 /** True for a Latin, Greek or letter-like code unit, excluding the operator signs × and ÷. */
 export function isLatinOrGreekLetter(c: string): boolean {
-  return /^[a-zA-Z_$À-ÖØ-öø-ʯͰ-Ͽ℀-⅏]$/.test(c);
+  return c.length === 1 && isLatinOrGreekCode(c.charCodeAt(0));
+}
+
+/** True when two UTF-16 code units form an assigned mathematical alphanumeric letter pair. */
+export function isMathLetterCodePair(high: number, low: number): boolean {
+  return (
+    high === MATH_ALNUM_HIGH &&
+    low >= 0xdc00 &&
+    low <= 0xdfcd &&
+    !UNASSIGNED_MATH_LETTER_LOW.has(low)
+  );
 }
 
 /**
@@ -52,11 +90,8 @@ export function isLatinOrGreekLetter(c: string): boolean {
  */
 export function isMathLetterPair(high: string, low: string): boolean {
   return (
-    /^\uD835$/.test(high) &&
-    /^[\uDC00-\uDFFF]$/.test(low) &&
-    !MATH_DIGIT_LOW.test(low) &&
-    !/^[\uDC55\uDC9D\uDCA0\uDCA1\uDCA3\uDCA4\uDCA7\uDCA8\uDCAD\uDCBA\uDCBC\uDCC4\uDD06\uDD0B\uDD0C\uDD15\uDD1D\uDD3A\uDD3F\uDD45\uDD47-\uDD49\uDD51\uDEA6\uDEA7\uDFCC\uDFCD]$/.test(
-      low
-    )
+    high.length === 1 &&
+    low.length === 1 &&
+    isMathLetterCodePair(high.charCodeAt(0), low.charCodeAt(0))
   );
 }

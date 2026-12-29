@@ -64,16 +64,31 @@ import {
 
 const UNIT_ZERO_SCALE: ExactScale = ratioExactScale(0);
 
+const offsetShiftCache = new WeakMap<UnitDef, WeakMap<UnitDef, ExactScale | null>>();
+
 /**
  * `scale_from × offset_from − scale_to × offset_to`: what converting between two
  * affine units adds to the offset-free value. Null unless both have exact scales.
  */
 function exactOffsetShift(from: UnitDef, to: UnitDef): ExactScale | null {
-  if (from.exact === undefined || to.exact === undefined) return null;
-  return addExactScales(
-    multiplyExactScales(from.exact, from.exactOffset ?? UNIT_ZERO_SCALE),
-    multiplyExactScales(ratioExactScale(-1), to.exact, to.exactOffset ?? UNIT_ZERO_SCALE)
-  );
+  let inner = offsetShiftCache.get(from);
+  if (inner !== undefined) {
+    const cached = inner.get(to);
+    if (cached !== undefined) return cached;
+  }
+  const result =
+    from.exact === undefined || to.exact === undefined
+      ? null
+      : addExactScales(
+          multiplyExactScales(from.exact, from.exactOffset ?? UNIT_ZERO_SCALE),
+          multiplyExactScales(ratioExactScale(-1), to.exact, to.exactOffset ?? UNIT_ZERO_SCALE)
+        );
+  if (inner === undefined) {
+    inner = new WeakMap();
+    offsetShiftCache.set(from, inner);
+  }
+  inner.set(to, result);
+  return result;
 }
 
 /**
@@ -104,7 +119,8 @@ function attachExactScale(def: UnitDef, exact: ExactScale, exactOffset: ExactSca
 function liveExactSI(unit: UnitInstance): ExactScale | undefined {
   const exact = unit._exactSI;
   if (exact === undefined || typeof unit.value !== 'number') return undefined;
-  return unit.value === roundExactScale(exact) ? exact : undefined;
+  const expected = roundExactScale(exact);
+  return unit.value === expected ? exact : undefined;
 }
 
 /**
@@ -154,6 +170,38 @@ function identityOf(def: object): number {
     definitionIds.set(def, id);
   }
   return id;
+}
+
+/** True when every code unit in `s` is ASCII (< 128). */
+function isPureAscii(s: string): boolean {
+  for (let i = 0; i < s.length; i++) {
+    if (s.charCodeAt(i) >= 128) return false;
+  }
+  return true;
+}
+
+/** Clone a component list without `.map()` closure overhead for 1- and 2-component units. */
+function cloneUnitComponents(units: readonly UnitComponent[]): UnitComponent[] {
+  const n = units.length;
+  if (n === 0) return [];
+  if (n === 1) {
+    const u0 = units[0]!;
+    return [{ unit: u0.unit, prefix: u0.prefix, power: u0.power }];
+  }
+  if (n === 2) {
+    const u0 = units[0]!;
+    const u1 = units[1]!;
+    return [
+      { unit: u0.unit, prefix: u0.prefix, power: u0.power },
+      { unit: u1.unit, prefix: u1.prefix, power: u1.power },
+    ];
+  }
+  const out: UnitComponent[] = new Array(n);
+  for (let i = 0; i < n; i++) {
+    const u = units[i]!;
+    out[i] = { unit: u.unit, prefix: u.prefix, power: u.power };
+  }
+  return out;
 }
 
 /** The most unit lists whose exact scale is memoized (oldest entry leaves first). */
@@ -274,6 +322,7 @@ function snapLogReading(kind: LogarithmicUnitKind, linear: number, raw: number):
  * only, never as the unit `u`.
  */
 function normalizeUnitSpellings(s: string): string {
+  if (isPureAscii(s)) return s;
   return SPELLING_REWRITES.reduce(
     (text, [pattern, canonical]) => text.replace(pattern, canonical),
     s
@@ -523,6 +572,45 @@ const buildUnitClass =
       if (useExactScales) unit.cycles = cycles;
     }
 
+    /** Cached template for a parsed valueless unit string (e.g. `'psi'`, `'mi/h'`, `'kg*m/s^2'`). */
+    interface ValuelessUnitTemplate {
+      readonly units: readonly UnitComponent[];
+      readonly dimensions: readonly number[];
+      readonly hasLogarithmic: boolean;
+    }
+    const VALUELESS_TEMPLATE_CACHE_LIMIT = 512;
+    const valuelessTemplateCache = new Map<string, ValuelessUnitTemplate>();
+
+    function lookupValuelessTemplate(str: string): ValuelessUnitTemplate | undefined {
+      const tpl = valuelessTemplateCache.get(str);
+      if (tpl === undefined) return undefined;
+      // Guard against direct mutations to `Unit.UNITS[name]` that bypassed `createUnit`/`deleteUnit`.
+      for (let i = 0; i < tpl.units.length; i++) {
+        const u = tpl.units[i]!.unit;
+        if (UNITS[u.name] !== u) {
+          valuelessTemplateCache.delete(str);
+          return undefined;
+        }
+      }
+      return tpl;
+    }
+
+    function storeValuelessTemplate(str: string, unit: UnitInstance): void {
+      if (valuelessTemplateCache.size >= VALUELESS_TEMPLATE_CACHE_LIMIT) {
+        const oldest = valuelessTemplateCache.keys().next().value;
+        if (oldest !== undefined) valuelessTemplateCache.delete(oldest);
+      }
+      valuelessTemplateCache.set(str, {
+        units: cloneUnitComponents(unit.units),
+        dimensions: unit.dimensions.slice(0),
+        hasLogarithmic: unit.units.some((u) => u.unit.logarithmic !== undefined),
+      });
+    }
+
+    function zeroDimensions(): number[] {
+      return new Array<number>(BASE_DIMENSIONS.length).fill(0);
+    }
+
     function Unit(
       this: UnitInstance,
       value?: Numeric | null,
@@ -532,14 +620,14 @@ const buildUnitClass =
         throw new Error('Constructor must be called with the new operator');
       }
 
-      if (!(value === null || value === undefined || isNumeric(value) || isComplex(value))) {
+      if (typeof value === 'number') {
+        if (!Number.isFinite(value)) {
+          throw new TypeError('Unit value must be finite');
+        }
+      } else if (!(value === null || value === undefined || isNumeric(value) || isComplex(value))) {
         throw new TypeError(
           'First parameter in Unit constructor must be number, BigNumber, Fraction, Complex, or undefined'
         );
-      }
-
-      if (typeof value === 'number' && !Number.isFinite(value)) {
-        throw new TypeError('Unit value must be finite');
       }
 
       this.fixPrefix = fixPrefixDefault; // if true, function format will not search for the
@@ -551,19 +639,30 @@ const buildUnitClass =
       this.skipAutomaticSimplification = skipAutomaticSimplificationDefault;
       storeCycles(this, 0);
 
+      let knownHasLog: boolean | undefined;
       if (valuelessUnit === undefined) {
         this.units = [];
-        this.dimensions = BASE_DIMENSIONS.map((_x) => 0);
+        this.dimensions = zeroDimensions();
       } else if (typeof valuelessUnit === 'string') {
-        const u = Unit.parse(valuelessUnit);
-        this.units = u.units;
-        this.dimensions = u.dimensions;
+        const cached =
+          useExactScales && Unit.isValidAlpha === defaultIsValidAlpha
+            ? lookupValuelessTemplate(valuelessUnit)
+            : undefined;
+        if (cached !== undefined) {
+          this.units = cloneUnitComponents(cached.units);
+          this.dimensions = cached.dimensions.slice(0);
+          knownHasLog = cached.hasLogarithmic;
+        } else {
+          const u = Unit.parse(valuelessUnit);
+          this.units = u.units;
+          this.dimensions = u.dimensions;
+        }
       } else if (isUnit(valuelessUnit) && valuelessUnit.value === null) {
         // clone from valuelessUnit
         this.fixPrefix = valuelessUnit.fixPrefix;
         this.skipAutomaticSimplification = valuelessUnit.skipAutomaticSimplification;
         this.dimensions = valuelessUnit.dimensions.slice(0);
-        this.units = valuelessUnit.units.map((u) => Object.assign({}, u));
+        this.units = cloneUnitComponents(valuelessUnit.units);
       } else {
         throw new TypeError(
           'Second parameter in Unit constructor must be a string or valueless Unit'
@@ -573,7 +672,7 @@ const buildUnitClass =
       // A number reading keeps its exact SI quantity so A→B conversions can round the exact
       // ratio once instead of rounding through an SI double. The normalized value is that
       // quantity rounded once (what _normalize gives), so the scale and product are built once.
-      setReading(this, value);
+      setReading(this, value, knownHasLog);
     }
     const construct = Unit;
     assertConstructor(construct);
@@ -588,22 +687,34 @@ const buildUnitClass =
      * A bigint reading is held as the equal Fraction: the scalar operations a unit uses take
      * no bigint, and every member threw `Unsupported type "bigint"`.
      */
-    function setReading(unit: UnitInstance, reading: Numeric | null | undefined): void {
+    function setReading(
+      unit: UnitInstance,
+      reading: Numeric | null | undefined,
+      knownHasLog?: boolean
+    ): void {
       const value =
         useExactScales && typeof reading === 'bigint' ? new Fraction(reading, 1n) : reading;
-      storeExactSI(unit, undefined);
-      const hasLogarithmicUnit = unit.units.some((u) => u.unit.logarithmic !== undefined);
-      const scale =
-        !hasLogarithmicUnit && Number.isFinite(value) && value !== 0 && unit.units.length > 0
-          ? unit.exactScale()
-          : null;
-      if (scale !== null) {
-        const exactReading = multiplyExactScales(exactScaleOf(value as number), scale);
-        storeExactSI(unit, exactReading);
-        unit.value = roundExactScale(exactReading);
-      } else {
+      if (value === null || value === undefined || value === 0 || unit.units.length === 0) {
+        storeExactSI(unit, undefined);
         unit.value = unit._normalize(value);
+        return;
       }
+      if (typeof value === 'number' && Number.isFinite(value)) {
+        const hasLogarithmicUnit =
+          knownHasLog !== undefined
+            ? knownHasLog
+            : unit.units.some((u) => u.unit.logarithmic !== undefined);
+        const scale = !hasLogarithmicUnit ? unit.exactScale() : null;
+        if (scale !== null) {
+          const exactReading = multiplyExactScales(exactScaleOf(value), scale);
+          const rounded = roundExactScale(exactReading);
+          storeExactSI(unit, exactReading);
+          unit.value = rounded;
+          return;
+        }
+      }
+      storeExactSI(unit, undefined);
+      unit.value = unit._normalize(value);
     }
 
     /**
@@ -726,19 +837,49 @@ const buildUnitClass =
         return '%';
       }
 
-      let unitName = '';
+      const start = index;
+      const defaultAlpha = Unit.isValidAlpha === defaultIsValidAlpha;
+      if (defaultAlpha) {
+        while (index < text.length) {
+          const code = text.charCodeAt(index);
+          if (
+            (code >= 65 && code <= 90) ||
+            (code >= 97 && code <= 122) ||
+            (code >= 48 && code <= 57) ||
+            code === 0x00b5 ||
+            code === 0x03bc ||
+            (index > start && code === 95)
+          ) {
+            index++;
+          } else {
+            break;
+          }
+        }
+        c = text.charAt(index);
+        if (index === start) return null;
+        const firstCode = text.charCodeAt(start);
+        if (
+          (firstCode >= 65 && firstCode <= 90) ||
+          (firstCode >= 97 && firstCode <= 122) ||
+          firstCode === 0x00b5 ||
+          firstCode === 0x03bc
+        ) {
+          return text.slice(start, index);
+        }
+        return null;
+      }
 
       // Alphanumeric, plus `_` after the first character (`Msun_iau`).
       // A micro sign is a letter of a unit name: `_findUnit` reads it as the micro prefix.
       const isUnitLetter = (ch: string): boolean => Unit.isValidAlpha(ch) || MICRO_SIGN.test(ch);
-      while (isDigit(c) || isUnitLetter(c) || (unitName.length > 0 && c === '_')) {
-        unitName += c;
+      while (isDigit(c) || isUnitLetter(c) || (index > start && c === '_')) {
         next();
       }
 
+      if (index === start) return null;
+      const unitName = text.slice(start, index);
       // The unit name must begin with [a-zA-Z] or a micro sign.
-      const firstC = unitName.charAt(0);
-      if (isUnitLetter(firstC)) {
+      if (isUnitLetter(unitName.charAt(0))) {
         return unitName;
       } else {
         return null;
@@ -797,6 +938,7 @@ const buildUnitClass =
     // Examples: 'K²' -> 'K^2', 'm⁻¹' -> 'm^-1', 'm⁺²' -> 'm^+2'. The rule keeps a sign with no
     // following digit unchanged.
     function expandSuperscripts(input: string): string {
+      if (isPureAscii(input)) return input;
       return expandSuperscriptsTracked({ text: input, from: [] }).text;
     }
     // expandSuperscripts with the source position of each character of the result.
@@ -976,8 +1118,6 @@ const buildUnitClass =
      * @return unit
      */
     Unit.parse = function (str: string, options?: ParseOptions): UnitInstance {
-      options = options || {};
-
       if (typeof str !== 'string') {
         throw new TypeError('Invalid argument in Unit.parse, string expected');
       }
@@ -987,6 +1127,27 @@ const buildUnitClass =
           'Unit string exceeds maximum length of ' + MAX_UNIT_STRING_LENGTH.toString()
         );
       }
+
+      const canUseCache =
+        useExactScales &&
+        Unit.isValidAlpha === defaultIsValidAlpha &&
+        (options === undefined || (!options.allowNoUnits && options.affine === undefined));
+      if (canUseCache) {
+        const cached = lookupValuelessTemplate(str);
+        if (cached !== undefined) {
+          const unit = Object.create(Unit.prototype) as UnitInstance;
+          unit.fixPrefix = fixPrefixDefault;
+          unit.skipAutomaticSimplification = skipAutomaticSimplificationDefault;
+          storeCycles(unit, 0);
+          unit.units = cloneUnitComponents(cached.units);
+          unit.dimensions = cached.dimensions.slice(0);
+          storeExactSI(unit, undefined);
+          unit.value = null;
+          return unit;
+        }
+      }
+
+      options = options || {};
 
       text = expandSuperscripts(normalizeUnitSpellings(str));
       index = -1;
@@ -1272,6 +1433,9 @@ const buildUnitClass =
       }
 
       setReading(unit, value);
+      if (canUseCache && value === null) {
+        storeValuelessTemplate(str, unit);
+      }
       return unit;
     };
 
@@ -1281,16 +1445,16 @@ const buildUnitClass =
      * @return Returns a cloned version of the unit
      */
     Unit.prototype.clone = function (this: UnitInstance): UnitInstance {
-      const unit = new Ctor();
+      const unit = Object.create(Unit.prototype) as UnitInstance;
 
+      // Match the constructor's property order, also observable on compatibility units.
       unit.fixPrefix = this.fixPrefix;
       unit.skipAutomaticSimplification = this.skipAutomaticSimplification;
-
-      unit.value = clone(this.value);
-      storeExactSI(unit, this._exactSI);
       storeCycles(unit, this.cycles);
+      unit.units = cloneUnitComponents(this.units);
       unit.dimensions = this.dimensions.slice(0);
-      unit.units = this.units.map((component) => ({ ...component }));
+      storeExactSI(unit, this._exactSI);
+      unit.value = clone(this.value);
 
       return unit;
     };
@@ -1335,8 +1499,17 @@ const buildUnitClass =
      */
     Unit.prototype.exactScale = function (this: UnitInstance): ExactScale | null {
       if (!useExactScales) return null;
+      const units = this.units;
+      const len = units.length;
+      if (len === 1) {
+        const c0 = units[0]!;
+        if (c0.power === 1 && c0.prefix.value === 1) {
+          return c0.unit.exact ?? null;
+        }
+      }
       let key = '';
-      for (const component of this.units) {
+      for (let i = 0; i < len; i++) {
+        const component = units[i]!;
         key += `${identityOf(component.unit)}:${identityOf(component.prefix)}^${component.power};`;
       }
       const cached = unitListScales.get(key);
@@ -1579,6 +1752,7 @@ const buildUnitClass =
     function invalidateUnitIndex(): void {
       unitIndex = undefined;
       scanHits.clear();
+      valuelessTemplateCache.clear();
     }
 
     function getUnitIndex(): UnitIndex {
@@ -2364,8 +2538,9 @@ const buildUnitClass =
         const exact = liveExactSI(this);
         if (exact) {
           const exactReading = multiplyExactScales(exact, factor);
+          const rounded = roundExactScale(exactReading);
           storeExactSI(other, exactReading);
-          other.value = roundExactScale(exactReading);
+          other.value = rounded;
         } else {
           other.value = value === null ? null : multiplyScalar(value, roundExactScale(factor));
           storeExactSI(other, undefined);
@@ -2384,11 +2559,12 @@ const buildUnitClass =
         this.units[0].unit.offset === other.units[0].unit.offset
       ) {
         other.value = bridgeLogLinear(
-          clone(value),
+          typeof value === 'number' ? value : clone(value),
           logarithmicKindOf(this),
           logarithmicKindOf(other)
         );
-        storeExactSI(other, liveExactSI(this));
+        const live = liveExactSI(this);
+        storeExactSI(other, live);
       } else {
         /* Need to adjust value by difference in offset to convert */
         // With exact scales on both units: value + scale_from × offset_from −
@@ -2400,8 +2576,9 @@ const buildUnitClass =
         if (shift !== null && exactSI) {
           const sum = addExactScales(exactSI, shift);
           if (sum !== null) {
+            const rounded = roundExactScale(sum);
             storeExactSI(other, sum);
-            other.value = roundExactScale(sum);
+            other.value = rounded;
             other.fixPrefix = true;
             other.skipAutomaticSimplification = true;
             return other;
@@ -3221,30 +3398,154 @@ const buildUnitClass =
 
     /**
      * The built-in units, built from the one unit table (`unit-table.ts`). Each
-     * row's `value` is its exact scale rounded once; `exact` keeps the exact
-     * scale so conversions multiply exactly and round once at the end. A VAR's
-     * value is imaginary, so it has no real exact scale.
+     * row's `value` and `exact` scale are resolved lazily on first access so
+     * importing `@danielsimonjr/mathts-core` does not parse & reduce ~170+ exact
+     * scales before any unit is used. Once resolved, getters replace themselves
+     * with plain data properties.
      */
     const UNITS: Record<string, UnitDef> = {};
+
+    function defineLazyUnitScale(
+      def: UnitDef,
+      scaleExpr: string,
+      offsetExpr: string | undefined,
+      isImaginary: boolean,
+      isCompatTemp59: boolean
+    ): void {
+      let resolvedExact: ExactScale | undefined;
+      let resolvedOffset: ExactScale | undefined;
+      let resolvedValue: Numeric | undefined;
+      let resolvedOffsetNum: number | undefined;
+
+      const resolveScale = (): void => {
+        if (resolvedExact !== undefined) return;
+        resolvedExact = readUnitScale(scaleExpr);
+        const scaled = roundExactScale(resolvedExact);
+        resolvedValue = isCompatTemp59
+          ? new Fraction(5, 9)
+          : isImaginary
+            ? imaginaryValue(scaled)
+            : scaled;
+      };
+
+      const resolveOffset = (): void => {
+        if (resolvedOffset !== undefined) return;
+        resolvedOffset = offsetExpr === undefined ? UNIT_ZERO_SCALE : readUnitScale(offsetExpr);
+        resolvedOffsetNum = offsetExpr === undefined ? 0 : roundExactScale(resolvedOffset);
+      };
+
+      Object.defineProperty(def, 'value', {
+        enumerable: true,
+        configurable: true,
+        get() {
+          resolveScale();
+          Object.defineProperty(def, 'value', {
+            value: resolvedValue,
+            enumerable: true,
+            writable: true,
+            configurable: true,
+          });
+          return resolvedValue;
+        },
+        set(v: Numeric) {
+          Object.defineProperty(def, 'value', {
+            value: v,
+            enumerable: true,
+            writable: true,
+            configurable: true,
+          });
+        },
+      });
+
+      if (offsetExpr === undefined) {
+        def.offset = 0;
+      } else {
+        Object.defineProperty(def, 'offset', {
+          enumerable: true,
+          configurable: true,
+          get() {
+            resolveOffset();
+            Object.defineProperty(def, 'offset', {
+              value: resolvedOffsetNum,
+              enumerable: true,
+              writable: true,
+              configurable: true,
+            });
+            return resolvedOffsetNum;
+          },
+          set(v: number) {
+            Object.defineProperty(def, 'offset', {
+              value: v,
+              enumerable: true,
+              writable: true,
+              configurable: true,
+            });
+          },
+        });
+      }
+
+      if (!isImaginary) {
+        Object.defineProperty(def, 'exact', {
+          enumerable: false,
+          configurable: true,
+          get() {
+            resolveScale();
+            Object.defineProperty(def, 'exact', {
+              value: resolvedExact,
+              enumerable: false,
+              writable: true,
+              configurable: true,
+            });
+            return resolvedExact;
+          },
+          set(v: ExactScale | undefined) {
+            Object.defineProperty(def, 'exact', {
+              value: v,
+              enumerable: false,
+              writable: true,
+              configurable: true,
+            });
+          },
+        });
+        Object.defineProperty(def, 'exactOffset', {
+          enumerable: false,
+          configurable: true,
+          get() {
+            resolveOffset();
+            Object.defineProperty(def, 'exactOffset', {
+              value: resolvedOffset,
+              enumerable: false,
+              writable: true,
+              configurable: true,
+            });
+            return resolvedOffset;
+          },
+          set(v: ExactScale | undefined) {
+            Object.defineProperty(def, 'exactOffset', {
+              value: v,
+              enumerable: false,
+              writable: true,
+              configurable: true,
+            });
+          },
+        });
+      }
+    }
+
     for (const key of Object.keys(UNIT_ROWS)) {
       const row = UNIT_ROWS[key]!;
-      const exact = readUnitScale(row.scale);
-      const scaled = roundExactScale(exact);
-      const exactOffset = row.offset === undefined ? UNIT_ZERO_SCALE : readUnitScale(row.offset);
+      const isCompatTemp59 = !useExactScales && row.base === 'TEMPERATURE' && row.scale === '5/9';
       const def: UnitDef = {
         name: row.name ?? key,
         base: BASE_UNITS[row.base],
         prefixes: PREFIXES[row.prefixes],
-        value: row.imaginary ? imaginaryValue(scaled) : scaled,
-        offset: roundExactScale(exactOffset),
+        value: 0,
+        offset: 0,
       };
-      if (!useExactScales && row.base === 'TEMPERATURE' && row.scale === '5/9') {
-        def.value = new Fraction(5, 9);
-      }
       if (row.reciprocal) def.reciprocal = true;
       if (row.cycles) def.cycles = 1;
       if (row.logarithmic) def.logarithmic = row.logarithmic;
-      if (!row.imaginary) attachExactScale(def, exact, exactOffset);
+      defineLazyUnitScale(def, row.scale, row.offset, row.imaginary === true, isCompatTemp59);
       UNITS[key] = def;
     }
 
@@ -3264,10 +3565,12 @@ const buildUnitClass =
       try {
         for (const key in UNITS) {
           if (!hasOwnProperty(UNITS, key)) continue;
-          const exact = UNITS[key].exact;
+          const unitDef = UNITS[key];
+          if (unitDef === undefined) continue;
+          const exact = unitDef.exact;
           if (exact === undefined || irrationalPower(exact, 'pi') === 0) continue;
           const value = config.number === 'BigNumber' ? exactToBigNumber(exact) : undefined;
-          UNITS[key].value =
+          unitDef.value =
             value === undefined
               ? roundExactScale(exact)
               : guardDigits
@@ -3327,8 +3630,19 @@ const buildUnitClass =
       },
     };
 
+    function cloneUnitSystem(sys: UnitSystem): UnitSystem {
+      const out: UnitSystem = {};
+      for (const k in sys) {
+        if (hasOwnProperty(sys, k)) {
+          const entry = sys[k]!;
+          out[k] = { unit: entry.unit, prefix: entry.prefix };
+        }
+      }
+      return out;
+    }
+
     // Clone to create the other unit systems
-    UNIT_SYSTEMS.cgs = JSON.parse(JSON.stringify(UNIT_SYSTEMS.si));
+    UNIT_SYSTEMS.cgs = cloneUnitSystem(UNIT_SYSTEMS.si);
     UNIT_SYSTEMS.cgs.LENGTH = { unit: UNITS.m, prefix: PREFIXES.SHORT.c };
     UNIT_SYSTEMS.cgs.MASS = { unit: UNITS.g, prefix: PREFIXES.SHORT[''] };
     UNIT_SYSTEMS.cgs.FORCE = { unit: UNITS.dyn, prefix: PREFIXES.SHORT[''] };
@@ -3336,7 +3650,7 @@ const buildUnitClass =
     // there are wholly 4 unique cgs systems for electricity and magnetism,
     // so let's not worry about it unless somebody complains
 
-    UNIT_SYSTEMS.us = JSON.parse(JSON.stringify(UNIT_SYSTEMS.si));
+    UNIT_SYSTEMS.us = cloneUnitSystem(UNIT_SYSTEMS.si);
     UNIT_SYSTEMS.us.LENGTH = { unit: UNITS.ft, prefix: PREFIXES.NONE[''] };
     UNIT_SYSTEMS.us.MASS = { unit: UNITS.lbm, prefix: PREFIXES.NONE[''] };
     UNIT_SYSTEMS.us.TEMPERATURE = {
@@ -3350,12 +3664,12 @@ const buildUnitClass =
 
     // Add additional unit systems here (native only; compat stays pinned to mathjs si/cgs/us/auto).
     if (useExactScales) {
-      UNIT_SYSTEMS.mks = JSON.parse(JSON.stringify(UNIT_SYSTEMS.si));
-      UNIT_SYSTEMS.uscs = JSON.parse(JSON.stringify(UNIT_SYSTEMS.us));
+      UNIT_SYSTEMS.mks = cloneUnitSystem(UNIT_SYSTEMS.si);
+      UNIT_SYSTEMS.uscs = cloneUnitSystem(UNIT_SYSTEMS.us);
     }
 
     // Choose a unit system to seed the auto unit system.
-    UNIT_SYSTEMS.auto = JSON.parse(JSON.stringify(UNIT_SYSTEMS.si));
+    UNIT_SYSTEMS.auto = cloneUnitSystem(UNIT_SYSTEMS.si);
 
     // Set the current unit system
     let currentUnitSystem = UNIT_SYSTEMS.auto;
@@ -3470,19 +3784,34 @@ const buildUnitClass =
       }
     }
 
-    // Create aliases
+    // Create aliases lazily so alias construction does not trigger scale evaluation on startup
     for (const name in UNIT_ROW_ALIASES) {
       if (hasOwnProperty(UNIT_ROW_ALIASES, name)) {
-        const unit = UNITS[UNIT_ROW_ALIASES[name]!];
-        const alias = { ...unit, name };
-        if (unit.exact !== undefined) attachExactScale(alias, unit.exact, unit.exactOffset!);
+        const canonicalKey = UNIT_ROW_ALIASES[name]!;
+        const row = UNIT_ROWS[canonicalKey]!;
+        const unit = UNITS[canonicalKey]!;
+        const isCompatTemp59 = !useExactScales && row.base === 'TEMPERATURE' && row.scale === '5/9';
+        const alias: UnitDef = {
+          name,
+          base: unit.base,
+          prefixes: unit.prefixes,
+          value: 0,
+          offset: 0,
+          dimensions: unit.dimensions,
+        };
+        if (unit.reciprocal) alias.reciprocal = true;
+        if (unit.cycles !== undefined) alias.cycles = unit.cycles;
+        if (unit.logarithmic !== undefined) alias.logarithmic = unit.logarithmic;
+        defineLazyUnitScale(alias, row.scale, row.offset, row.imaginary === true, isCompatTemp59);
         UNITS[name] = alias;
       }
     }
     invalidateUnitIndex();
 
-    // apply the angle values now, to the rows and their aliases
-    calculateAngleValues(config);
+    // apply the angle values now, to the rows and their aliases (only when non-default config needs it)
+    if (config.number === 'BigNumber') {
+      calculateAngleValues(config);
+    }
 
     /**
      * Checks if a character is a valid latin letter (upper or lower case).
@@ -3491,9 +3820,12 @@ const buildUnitClass =
      * @param c - Tested character
      * @return true if the character is a latin letter
      */
-    Unit.isValidAlpha = function isValidAlpha(c: string): boolean {
-      return /^[a-zA-Z]$/.test(c);
+    const defaultIsValidAlpha = function isValidAlpha(c: string): boolean {
+      if (c.length !== 1) return false;
+      const code = c.charCodeAt(0);
+      return (code >= 65 && code <= 90) || (code >= 97 && code <= 122);
     };
+    Unit.isValidAlpha = defaultIsValidAlpha;
 
     function assertUnitNameIsValid(name: string): void {
       for (let i = 0; i < name.length; i++) {

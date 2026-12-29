@@ -4,7 +4,20 @@
  * to plain numbers, then delegates all rendering (scales/axes/marks/SVG) to the
  * plot package. Never throws. Replaces workbook's former private SVG plotter.
  */
-import { line, scatter, bar } from '@danielsimonjr/mathts-plot';
+import { createRequire } from 'node:module';
+import type * as MathPlot from '@danielsimonjr/mathts-plot';
+
+type MathPlotModule = Pick<typeof MathPlot, 'line' | 'scatter' | 'bar'>;
+
+let plotModule: MathPlotModule | undefined;
+
+function getPlotModule(): MathPlotModule {
+  if (!plotModule) {
+    const req = createRequire(import.meta.url);
+    plotModule = req('@danielsimonjr/mathts-plot') as MathPlotModule;
+  }
+  return plotModule;
+}
 
 /**
  * Chart settings for `renderChart()`. The default `type` is `line`.
@@ -62,6 +75,7 @@ export function renderChart(
           tikz: { standalone: false },
         }
       : { title: spec.title, xLabel: spec.xLabel, yLabel: spec.yLabel };
+  const { line, scatter, bar } = getPlotModule();
   if (spec.type === 'scatter') return scatter(xs, ys, opts);
   if (spec.type === 'bar') return bar(xs, ys, opts);
   return line(xs, ys, opts);

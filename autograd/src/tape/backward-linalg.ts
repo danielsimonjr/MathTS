@@ -482,10 +482,9 @@ export function _scatterToOriginalAxes(
  * `aShape` is [...batch, m, k], `bShape` is [...batch, k, n].
  * Returns Y with shape [...batch, m, n].
  *
- * P7-10 tried a shared strided `contractBatchedMatmul` here. The public
- * `TapedTensor.matmul` gate missed ≤0.95 on both engines (Node 2×64×64×64
- * 1.089 / 1×128×96×112 1.111; Bun 4×32×16×24 1.016), so the helper was
- * reverted. These specialized loops stay.
+ * Uses cache-friendly `i-q-j` row-major loops with 4-way `j` unrolling so both
+ * `B[q, j]` and `Y[i, j]` are unit-stride and accumulation order over `q = 0..k-1`
+ * stays bit-identical to `i-j-q`.
  */
 export function _batchedMatmul(
   aData: Float64Array,
@@ -499,28 +498,99 @@ export function _batchedMatmul(
   const k = aShape[rank - 1];
   const n = bShape[rank - 1];
 
-  // Total number of batch elements.
   let batchSize = 1;
   for (let b = 0; b < batchRank; b++) batchSize *= aShape[b];
 
   const yData = new Float64Array(batchSize * m * n);
+  const mk = m * k;
+  const kn = k * n;
+  const mn = m * n;
 
   for (let batch = 0; batch < batchSize; batch++) {
-    const aOff = batch * m * k;
-    const bOff = batch * k * n;
-    const yOff = batch * m * n;
+    const aOff = batch * mk;
+    const bOff = batch * kn;
+    const yOff = batch * mn;
     for (let i = 0; i < m; i++) {
-      for (let j = 0; j < n; j++) {
-        let sum = 0;
-        for (let q = 0; q < k; q++) {
-          sum += aData[aOff + i * k + q] * bData[bOff + q * n + j];
+      const aRow = aOff + i * k;
+      const yRow = yOff + i * n;
+      for (let q = 0; q < k; q++) {
+        const aiq = aData[aRow + q];
+        const bRow = bOff + q * n;
+        let j = 0;
+        for (; j + 3 < n; j += 4) {
+          yData[yRow + j] += aiq * bData[bRow + j];
+          yData[yRow + j + 1] += aiq * bData[bRow + j + 1];
+          yData[yRow + j + 2] += aiq * bData[bRow + j + 2];
+          yData[yRow + j + 3] += aiq * bData[bRow + j + 3];
         }
-        yData[yOff + i * n + j] = sum;
+        for (; j < n; j++) {
+          yData[yRow + j] += aiq * bData[bRow + j];
+        }
       }
     }
   }
 
   return yData;
+}
+
+/**
+ * In-place accumulation of batched matmul gradient w.r.t. A:
+ *   outSlot[...ik] += Σ_j dY[...ij] * B[...kj]   (= dY @ Bᵀ per batch slice)
+ *
+ * Uses 2-column blocking across `q` so `dY[i, j]` is loaded once per two `B` rows
+ * while preserving exact left-to-right `j = 0..n-1` dot-product order.
+ */
+export function _batchedMatmulGradAInto(
+  dYData: Float64Array,
+  bData: Float64Array,
+  yShape: ReadonlyArray<number>,
+  bShape: ReadonlyArray<number>,
+  outSlot: Float64Array
+): void {
+  const rank = yShape.length;
+  const batchRank = rank - 2;
+  const m = yShape[rank - 2];
+  const n = yShape[rank - 1];
+  const k = bShape[rank - 2];
+
+  let batchSize = 1;
+  for (let b = 0; b < batchRank; b++) batchSize *= yShape[b];
+
+  const mn = m * n;
+  const kn = k * n;
+  const mk = m * k;
+
+  for (let batch = 0; batch < batchSize; batch++) {
+    const dYOff = batch * mn;
+    const bOff = batch * kn;
+    const dAOff = batch * mk;
+    for (let i = 0; i < m; i++) {
+      const dYRow = dYOff + i * n;
+      const dARow = dAOff + i * k;
+      let q = 0;
+      for (; q + 1 < k; q += 2) {
+        const bRow0 = bOff + q * n;
+        const bRow1 = bRow0 + n;
+        let s0 = 0;
+        let s1 = 0;
+        for (let j = 0; j < n; j++) {
+          const dy = dYData[dYRow + j];
+          s0 += dy * bData[bRow0 + j];
+          s1 += dy * bData[bRow1 + j];
+        }
+        outSlot[dARow + q] += s0;
+        outSlot[dARow + q + 1] += s1;
+      }
+      if (q < k) {
+        const bRow0 = bOff + q * n;
+        let s0 = 0;
+        for (let j = 0; j < n; j++) {
+          s0 += dYData[dYRow + j] * bData[bRow0 + j];
+        }
+        outSlot[dARow + q] += s0;
+      }
+    }
+  }
 }
 
 /**
@@ -539,36 +609,69 @@ export function _batchedMatmulGradA(
   const rank = yShape.length;
   const batchRank = rank - 2;
   const m = yShape[rank - 2];
-  const n = yShape[rank - 1];
   const k = bShape[rank - 2];
-
   let batchSize = 1;
   for (let b = 0; b < batchRank; b++) batchSize *= yShape[b];
-
   const dAData = new Float64Array(batchSize * m * k);
-
-  for (let batch = 0; batch < batchSize; batch++) {
-    const dYOff = batch * m * n;
-    const bOff = batch * k * n;
-    const dAOff = batch * m * k;
-    for (let i = 0; i < m; i++) {
-      for (let q = 0; q < k; q++) {
-        let sum = 0;
-        for (let j = 0; j < n; j++) {
-          // dY[i,j] * B[q,j]  (B transposed: B^T[j,q] = B[q,j])
-          sum += dYData[dYOff + i * n + j] * bData[bOff + q * n + j];
-        }
-        dAData[dAOff + i * k + q] = sum;
-      }
-    }
-  }
-
+  _batchedMatmulGradAInto(dYData, bData, yShape, bShape, dAData);
   return dAData;
 }
 
 /**
+ * In-place accumulation of batched matmul gradient w.r.t. B:
+ *   outSlot[...kj] += Σ_i A[...ik] * dY[...ij]   (= Aᵀ @ dY per batch slice)
+ *
+ * Uses cache-friendly `i-q-j` row-major loops with 4-way `j` unrolling so `A`,
+ * `dY`, and `outSlot` are all accessed with unit stride.
+ */
+export function _batchedMatmulGradBInto(
+  aData: Float64Array,
+  dYData: Float64Array,
+  aShape: ReadonlyArray<number>,
+  yShape: ReadonlyArray<number>,
+  outSlot: Float64Array
+): void {
+  const rank = aShape.length;
+  const batchRank = rank - 2;
+  const m = aShape[rank - 2];
+  const k = aShape[rank - 1];
+  const n = yShape[rank - 1];
+
+  let batchSize = 1;
+  for (let b = 0; b < batchRank; b++) batchSize *= aShape[b];
+
+  const mk = m * k;
+  const mn = m * n;
+  const kn = k * n;
+
+  for (let batch = 0; batch < batchSize; batch++) {
+    const aOff = batch * mk;
+    const dYOff = batch * mn;
+    const dBOff = batch * kn;
+    for (let i = 0; i < m; i++) {
+      const aRow = aOff + i * k;
+      const dYRow = dYOff + i * n;
+      for (let q = 0; q < k; q++) {
+        const aiq = aData[aRow + q];
+        const dBRow = dBOff + q * n;
+        let j = 0;
+        for (; j + 3 < n; j += 4) {
+          outSlot[dBRow + j] += aiq * dYData[dYRow + j];
+          outSlot[dBRow + j + 1] += aiq * dYData[dYRow + j + 1];
+          outSlot[dBRow + j + 2] += aiq * dYData[dYRow + j + 2];
+          outSlot[dBRow + j + 3] += aiq * dYData[dYRow + j + 3];
+        }
+        for (; j < n; j++) {
+          outSlot[dBRow + j] += aiq * dYData[dYRow + j];
+        }
+      }
+    }
+  }
+}
+
+/**
  * Gradient of batched matmul w.r.t. B:
- *   dB[...kj] = Σ_i A[...ki] * dY[...ij]   (= Aᵀ @ dY per batch slice)
+ *   dB[...kj] = Σ_i A[...ik] * dY[...ij]   (= Aᵀ @ dY per batch slice)
  *
  * `aShape` is [...batch, m, k], `yShape` is [...batch, m, n].
  * Returns dB with shape [...batch, k, n].
@@ -581,30 +684,11 @@ export function _batchedMatmulGradB(
 ): Float64Array {
   const rank = aShape.length;
   const batchRank = rank - 2;
-  const m = aShape[rank - 2];
   const k = aShape[rank - 1];
   const n = yShape[rank - 1];
-
   let batchSize = 1;
   for (let b = 0; b < batchRank; b++) batchSize *= aShape[b];
-
   const dBData = new Float64Array(batchSize * k * n);
-
-  for (let batch = 0; batch < batchSize; batch++) {
-    const aOff = batch * m * k;
-    const dYOff = batch * m * n;
-    const dBOff = batch * k * n;
-    for (let q = 0; q < k; q++) {
-      for (let j = 0; j < n; j++) {
-        let sum = 0;
-        for (let i = 0; i < m; i++) {
-          // A[i,q] * dY[i,j]  (A transposed: A^T[q,i] = A[i,q])
-          sum += aData[aOff + i * k + q] * dYData[dYOff + i * n + j];
-        }
-        dBData[dBOff + q * n + j] = sum;
-      }
-    }
-  }
-
+  _batchedMatmulGradBInto(aData, dYData, aShape, yShape, dBData);
   return dBData;
 }

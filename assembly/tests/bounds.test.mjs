@@ -160,5 +160,39 @@ check('pointer-ABI kernels reject out-of-bounds linear memory ranges and aliasin
   assert.throws(() => glue.pairwise_sq_dist_ptr(memBytes + 64, 0, 0, 2, 2, 2));
 });
 
+check('unrolled CSR products preserve cancellation and the final partial row', () => {
+  const base = glue.__new(8 * 9 + 4 * 9 + 4 * 3 + 8 * 5 + 8 * 2, 1);
+  const col = base + 8 * 9;
+  const row = col + 4 * 9;
+  const x = row + 4 * 3;
+  const y = x + 8 * 5;
+  const { buffer } = glue.memory;
+  new Float64Array(buffer, base, 9).set([1e308, -1e308, 1e308, -1e308, 1e16, -1e16, 1, 1, 3]);
+  new Int32Array(buffer, col, 9).set([0, 1, 2, 3, 0, 1, 2, 3, 4]);
+  new Int32Array(buffer, row, 3).set([0, 4, 9]);
+  new Float64Array(buffer, x, 5).fill(1);
+  glue.csr_matvec_ptr(base, col, row, x, y, 2);
+  assert.deepEqual([...new Float64Array(buffer, y, 2)], [0, 5]);
+});
+
+check('tiled SIMD multiply handles partial blocks in every dimension', () => {
+  const m = 5;
+  const k = 129;
+  const n = 67;
+  const a = Float64Array.from({ length: m * k }, (_, i) => (i % 11) - 5);
+  const b = Float64Array.from({ length: k * n }, (_, i) => (i % 19) - 9);
+  const expected = new Float64Array(m * n);
+  glue.matrix_multiply(a, m, k, b, n, expected);
+  const aPtr = glue.__new(a.byteLength + b.byteLength + expected.byteLength, 1);
+  const bPtr = aPtr + a.byteLength;
+  const cPtr = bPtr + b.byteLength;
+  const { buffer } = glue.memory;
+  new Float64Array(buffer, aPtr, a.length).set(a);
+  new Float64Array(buffer, bPtr, b.length).set(b);
+  const out = new Float64Array(buffer, cPtr, expected.length).fill(NaN);
+  glue.matrix_multiply_simd_ptr(aPtr, m, k, bPtr, n, cPtr);
+  assert.deepEqual(out, expected);
+});
+
 console.log(`\nbounds: ${passed} passed, ${failed} failed`);
 process.exit(failed > 0 ? 1 : 0);

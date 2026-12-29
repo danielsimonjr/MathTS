@@ -116,28 +116,48 @@ export interface SosFiltfiltOptions {
   axis?: number;
 }
 
+/** Extend a 1-D signal `xx` at both ends by `pad` samples into a flat `Float64Array`. */
+function extendSignalF64(
+  xx: ArrayLike<number>,
+  pad: number,
+  padtype: FiltfiltPadType
+): Float64Array {
+  const n = xx.length;
+  const total = pad === 0 || padtype === null ? n : n + 2 * pad;
+  const ext = new Float64Array(total);
+  if (n === 0) return ext;
+  if (pad === 0 || padtype === null) {
+    for (let i = 0; i < n; i++) ext[i] = xx[i];
+    return ext;
+  }
+  const first = xx[0];
+  const last = xx[n - 1];
+  const rightOff = pad + n;
+  if (padtype === 'odd') {
+    const twoFirst = 2 * first;
+    const twoLast = 2 * last;
+    for (let i = 0; i < pad; i++) ext[i] = twoFirst - xx[pad - i];
+    for (let i = 0; i < n; i++) ext[pad + i] = xx[i];
+    for (let i = 0; i < pad; i++) ext[rightOff + i] = twoLast - xx[n - 2 - i];
+  } else if (padtype === 'even') {
+    for (let i = 0; i < pad; i++) ext[i] = xx[pad - i];
+    for (let i = 0; i < n; i++) ext[pad + i] = xx[i];
+    for (let i = 0; i < pad; i++) ext[rightOff + i] = xx[n - 2 - i];
+  } else {
+    // 'constant'
+    for (let i = 0; i < pad; i++) ext[i] = first;
+    for (let i = 0; i < n; i++) ext[pad + i] = xx[i];
+    for (let i = 0; i < pad; i++) ext[rightOff + i] = last;
+  }
+  return ext;
+}
+
 /** Extend a 1-D signal `xx` at both ends by `pad` samples using `padtype`. */
 function extendSignal(xx: readonly number[], pad: number, padtype: FiltfiltPadType): number[] {
-  const n = xx.length;
-  if (pad === 0 || padtype === null) return xx.slice();
-  if (padtype === 'odd') {
-    return Array.from({ length: n + 2 * pad }, (_, i) =>
-      i < pad
-        ? 2 * xx[0] - xx[pad - i]
-        : i < pad + n
-          ? xx[i - pad]
-          : 2 * xx[n - 1] - xx[2 * n + pad - 2 - i]
-    );
-  }
-  if (padtype === 'even') {
-    return Array.from({ length: n + 2 * pad }, (_, i) =>
-      i < pad ? xx[pad - i] : i < pad + n ? xx[i - pad] : xx[2 * n + pad - 2 - i]
-    );
-  }
-  // 'constant'
-  return Array.from({ length: n + 2 * pad }, (_, i) =>
-    i < pad ? xx[0] : i < pad + n ? xx[i - pad] : xx[n - 1]
-  );
+  const ext = extendSignalF64(xx, pad, padtype);
+  const out = new Array<number>(ext.length);
+  for (let i = 0; i < ext.length; i++) out[i] = ext[i];
+  return out;
 }
 
 /**
@@ -280,23 +300,52 @@ function filtfilt1D(bb: number[], aa: number[], xx: number[], opts?: PadlenOptio
     }
   }
 
-  const ext = extendSignal(xx, pad, padtype);
-  if (ext.length === 0) return [];
-  const zi = lfilterZi(bb, aa);
-  const fwd = lfilterState(
-    bb,
-    aa,
-    ext,
-    zi.map((v) => v * ext[0])
-  ).y;
-  const rev = fwd.slice().reverse();
-  const back = lfilterState(
-    bb,
-    aa,
-    rev,
-    zi.map((v) => v * rev[0])
-  ).y.reverse();
-  return back.slice(pad, pad + n);
+  const ext = extendSignalF64(xx, pad, padtype);
+  const extLen = ext.length;
+  if (extLen === 0) return [];
+  const { b: bn, a: an, n: coeffLen } = padCoeffs(bb, aa);
+  const b0 = bn[0];
+  const out = new Array<number>(n);
+
+  if (coeffLen <= 1) {
+    const g = b0 * b0;
+    for (let i = 0; i < n; i++) out[i] = ext[pad + i] * g;
+    return out;
+  }
+
+  const zi = lfilterZiValue(bb, aa);
+  const order = coeffLen - 1;
+  const last = order - 1;
+  const bLast = bn[order];
+  const aLast = an[order];
+  const z = new Float64Array(order);
+
+  // Forward pass in-place on `ext` (Direct-Form II transposed never re-reads ext[m]).
+  const x0 = ext[0];
+  for (let i = 0; i < order; i++) z[i] = zi[i] * x0;
+  for (let m = 0; m < extLen; m++) {
+    const xm = ext[m];
+    const ym = b0 * xm + z[0];
+    for (let i = 0; i < last; i++) z[i] = bn[i + 1] * xm + z[i + 1] - an[i + 1] * ym;
+    z[last] = bLast * xm - aLast * ym;
+    ext[m] = ym;
+  }
+
+  // Backward pass walking `ext` in reverse — no `.slice().reverse()` copies — writing
+  // the interior slice [pad .. pad + n - 1] directly into `out`.
+  const xEnd = ext[extLen - 1];
+  for (let i = 0; i < order; i++) z[i] = zi[i] * xEnd;
+  const hiIdx = pad + n;
+  for (let m = extLen - 1; m >= 0; m--) {
+    const xm = ext[m];
+    const ym = b0 * xm + z[0];
+    for (let i = 0; i < last; i++) z[i] = bn[i + 1] * xm + z[i + 1] - an[i + 1] * ym;
+    z[last] = bLast * xm - aLast * ym;
+    if (m >= pad && m < hiIdx) {
+      out[m - pad] = ym;
+    }
+  }
+  return out;
 }
 
 function filtfiltRun(

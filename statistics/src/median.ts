@@ -55,6 +55,14 @@ const dependencies = [
 
 type NumberCompare = (a: number, b: number) => number;
 
+// Only this factory's median uses the overflow-safe midpoint in medianInPlace.
+const nativeMedians = new WeakSet<object>();
+
+/** Whether a reduction can use the native in-place kernel for this median. */
+export function hasNativeMedianKernel(median: TypedFunction): boolean {
+  return nativeMedians.has(median);
+}
+
 export const createMedian = /* #__PURE__ */ factory(
   name,
   dependencies,
@@ -279,84 +287,94 @@ export const createMedian = /* #__PURE__ */ factory(
       return _median(array) as number;
     }
 
-    /**
-     * Compute the median of a matrix or a list with values. The values are
-     * sorted and the middle value is returned. In case of an even number of
-     * values, the average of the two middle values is returned.
-     * Supported types of values are: Number, BigNumber, Unit
-     *
-     * In case of a (multi dimensional) array or matrix, the median of all
-     * elements will be calculated.
-     *
-     * Syntax:
-     *
-     *     math.median(a, b, c, ...)
-     *     math.median(A)
-     *
-     * Examples:
-     *
-     *     math.median(5, 2, 7)        // returns 5
-     *     math.median([3, -1, 5, 7])  // returns 4
-     *
-     * See also:
-     *
-     *     mean, min, max, sum, prod, std, variance, quantileSeq
-     *
-     * @param {... *} args  A single matrix or or multiple scalar values
-     * @return {*} The median
-     */
-    return typed(name, {
-      'Array | Matrix': (array: unknown[] | MatrixType): number => _median(array) as number,
-      'Float64Array | Float32Array': (array: FloatTyped): number => _median(array) as number,
-      'Array | Matrix, string': (array: unknown[] | MatrixType, flag: string): number =>
-        medianWithFlag(array, undefined, flag) as number,
-      'Array | Matrix, string, string': (
-        array: unknown[] | MatrixType,
-        first: string,
-        second: string
-      ): number => {
-        const f1 = parseReductionFlag(first);
-        const f2 = parseReductionFlag(second);
-        return medianWithFlag(
-          array,
-          undefined,
-          f1.skipNaN || f2.skipNaN ? 'omitnan' : 'all'
-        ) as number;
-      },
-      'Float64Array | Float32Array, string': (array: FloatTyped, flag: string): number =>
-        medianWithFlag(array, undefined, flag) as number,
-      'Array | Matrix, Object': (array: unknown[] | MatrixType, opts: AxisReduceOptions): number =>
-        medianWithOpts(array, undefined, opts) as number,
-      'Float64Array | Float32Array, Object': (array: FloatTyped, opts: AxisReduceOptions): number =>
-        medianWithOpts(array, undefined, opts) as number,
+    /** Build the typed median with the dependencies of this factory instance. */
+    function buildMedian() {
+      /**
+       * Compute the median of a matrix or a list with values. The values are
+       * sorted and the middle value is returned. In case of an even number of
+       * values, the average of the two middle values is returned.
+       * Supported types of values are: Number, BigNumber, Unit
+       *
+       * In case of a (multi dimensional) array or matrix, the median of all
+       * elements will be calculated.
+       *
+       * Syntax:
+       *
+       *     math.median(a, b, c, ...)
+       *     math.median(A)
+       *
+       * Examples:
+       *
+       *     math.median(5, 2, 7)        // returns 5
+       *     math.median([3, -1, 5, 7])  // returns 4
+       *
+       * See also:
+       *
+       *     mean, min, max, sum, prod, std, variance, quantileSeq
+       *
+       * @param {... *} args  A single matrix or multiple scalar values
+       * @return {*} The median
+       */
+      return typed(name, {
+        'Array | Matrix': (array: unknown[] | MatrixType): number => _median(array) as number,
+        'Float64Array | Float32Array': (array: FloatTyped): number => _median(array) as number,
+        'Array | Matrix, string': (array: unknown[] | MatrixType, flag: string): number =>
+          medianWithFlag(array, undefined, flag) as number,
+        'Array | Matrix, string, string': (
+          array: unknown[] | MatrixType,
+          first: string,
+          second: string
+        ): number => {
+          const f1 = parseReductionFlag(first);
+          const f2 = parseReductionFlag(second);
+          return medianWithFlag(
+            array,
+            undefined,
+            f1.skipNaN || f2.skipNaN ? 'omitnan' : 'all'
+          ) as number;
+        },
+        'Float64Array | Float32Array, string': (array: FloatTyped, flag: string): number =>
+          medianWithFlag(array, undefined, flag) as number,
+        'Array | Matrix, Object': (
+          array: unknown[] | MatrixType,
+          opts: AxisReduceOptions
+        ): number => medianWithOpts(array, undefined, opts) as number,
+        'Float64Array | Float32Array, Object': (
+          array: FloatTyped,
+          opts: AxisReduceOptions
+        ): number => medianWithOpts(array, undefined, opts) as number,
 
-      // median([a, b, c, d, ...], dim)
-      'Array | Matrix, number | BigNumber': (
-        _array: unknown[] | MatrixType,
-        _dim: number | { valueOf(): number }
-      ): number | number[] => medianAlong(_array, _dim, false) as number | number[],
+        // median([a, b, c, d, ...], dim)
+        'Array | Matrix, number | BigNumber': (
+          _array: unknown[] | MatrixType,
+          _dim: number | { valueOf(): number }
+        ): number | number[] => medianAlong(_array, _dim, false) as number | number[],
 
-      'Array | Matrix, number | BigNumber, string': (
-        _array: unknown[] | MatrixType,
-        _dim: number | { valueOf(): number },
-        flag: string
-      ): number | number[] => medianWithFlag(_array, _dim, flag),
+        'Array | Matrix, number | BigNumber, string': (
+          _array: unknown[] | MatrixType,
+          _dim: number | { valueOf(): number },
+          flag: string
+        ): number | number[] => medianWithFlag(_array, _dim, flag),
 
-      // median(A, dim, { skipNaN }) — NaNs omitted per slice (NumPy nanmedian axis)
-      'Array | Matrix, number | BigNumber, Object': (
-        _array: unknown[] | MatrixType,
-        _dim: number | { valueOf(): number },
-        opts: AxisReduceOptions
-      ): number | number[] => medianWithOpts(_array, _dim, opts),
+        // median(A, dim, { skipNaN }) — NaNs omitted per slice (NumPy nanmedian axis)
+        'Array | Matrix, number | BigNumber, Object': (
+          _array: unknown[] | MatrixType,
+          _dim: number | { valueOf(): number },
+          opts: AxisReduceOptions
+        ): number | number[] => medianWithOpts(_array, _dim, opts),
 
-      // median(a, b, c, d, ...)
-      '...': function (args: unknown[]): unknown {
-        if (containsCollections(args)) {
-          throw new TypeError('Scalar values expected in function median');
-        }
+        // median(a, b, c, d, ...)
+        '...': function (args: unknown[]): unknown {
+          if (containsCollections(args)) {
+            throw new TypeError('Scalar values expected in function median');
+          }
 
-        return _median(args);
-      },
-    });
+          return _median(args);
+        },
+      });
+    }
+    const median = buildMedian();
+    nativeMedians.add(median);
+    return median;
   }
 );

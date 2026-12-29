@@ -74,11 +74,118 @@ export class DualTensor {
     return new Tensor(this.shape, new Float64Array(this.tangent));
   }
 
+  private _hasSameShape(other: DualTensor): boolean {
+    const a = this.shape;
+    const b = other.shape;
+    if (a.length !== b.length) return false;
+    for (let i = 0; i < a.length; i++) {
+      if (a[i] !== b[i]) return false;
+    }
+    return true;
+  }
+
+  /**
+   * Fused broadcast binary op for dual numbers (only 2 output Float64Array
+   * allocations, zero intermediate Tensor copies).
+   */
+  private _broadcastBinary(other: DualTensor, op: 'add' | 'mul'): DualTensor {
+    const outShape = Tensor.broadcastShape(this.shape, other.shape);
+    const rank = outShape.length;
+    const outSize = Tensor.sizeOf(outShape);
+    const p = new Float64Array(outSize);
+    const t = new Float64Array(outSize);
+    if (outSize === 0) return new DualTensor(outShape, p, t);
+
+    const ap = this.primal;
+    const at = this.tangent;
+    const bp = other.primal;
+    const bt = other.tangent;
+
+    if (rank === 0) {
+      if (op === 'add') {
+        p[0] = ap[0] + bp[0];
+        t[0] = at[0] + bt[0];
+      } else {
+        p[0] = ap[0] * bp[0];
+        t[0] = at[0] * bp[0] + ap[0] * bt[0];
+      }
+      return new DualTensor(outShape, p, t);
+    }
+
+    const aStrides = Tensor.rowMajorStrides(this.shape);
+    const bStrides = Tensor.rowMajorStrides(other.shape);
+    const aRankOffset = rank - this.shape.length;
+    const bRankOffset = rank - other.shape.length;
+    const aEff = new Int32Array(rank);
+    const bEff = new Int32Array(rank);
+    for (let i = 0; i < rank; i++) {
+      const ai = i - aRankOffset;
+      if (ai >= 0 && this.shape[ai] !== 1) aEff[i] = aStrides[ai];
+      const bi = i - bRankOffset;
+      if (bi >= 0 && other.shape[bi] !== 1) bEff[i] = bStrides[bi];
+    }
+
+    const innerLen = outShape[rank - 1];
+    const aIn = aEff[rank - 1];
+    const bIn = bEff[rank - 1];
+    const outerRank = rank - 1;
+    const outerCount = outSize / innerLen;
+    const coords = new Int32Array(outerRank);
+    let aBase = 0;
+    let bBase = 0;
+    let outBase = 0;
+
+    for (let outer = 0; outer < outerCount; outer++) {
+      if (op === 'add') {
+        for (let j = 0; j < innerLen; j++) {
+          const ai = aBase + j * aIn;
+          const bi = bBase + j * bIn;
+          p[outBase + j] = ap[ai] + bp[bi];
+          t[outBase + j] = at[ai] + bt[bi];
+        }
+      } else {
+        for (let j = 0; j < innerLen; j++) {
+          const ai = aBase + j * aIn;
+          const bi = bBase + j * bIn;
+          const av = ap[ai];
+          const bv = bp[bi];
+          p[outBase + j] = av * bv;
+          t[outBase + j] = at[ai] * bv + av * bt[bi];
+        }
+      }
+      outBase += innerLen;
+      for (let k = outerRank - 1; k >= 0; k--) {
+        if (++coords[k] < outShape[k]) {
+          aBase += aEff[k];
+          bBase += bEff[k];
+          break;
+        }
+        aBase -= aEff[k] * (outShape[k] - 1);
+        bBase -= bEff[k] * (outShape[k] - 1);
+        coords[k] = 0;
+      }
+    }
+
+    return new DualTensor(outShape, p, t);
+  }
+
   /** Elementwise addition following dual-number rule: (a+b, a'+b'); broadcasts like Tensor. */
   add(other: DualTensor): DualTensor {
-    const p = this.toPrimalTensor().add(other.toPrimalTensor());
-    const t = this.toTangentTensor().add(other.toTangentTensor());
-    return new DualTensor([...p.shape], new Float64Array(p.data), new Float64Array(t.data));
+    if (this._hasSameShape(other)) {
+      const n = this.primal.length;
+      const p = new Float64Array(n);
+      const t = new Float64Array(n);
+      const ap = this.primal;
+      const bp = other.primal;
+      const at = this.tangent;
+      const bt = other.tangent;
+      for (let i = 0; i < n; i++) {
+        p[i] = ap[i] + bp[i];
+        t[i] = at[i] + bt[i];
+      }
+      return new DualTensor(this.shape, p, t);
+    }
+    return this._broadcastBinary(other, 'add');
   }
 
   /** Elementwise subtraction following dual-number rule: (a-b, a'-b'). */
@@ -100,13 +207,23 @@ export class DualTensor {
    * 2·a·a'. Operands of different shapes broadcast, as in `Tensor.mul`.
    */
   mul(other: DualTensor): DualTensor {
-    const p = this.toPrimalTensor().mul(other.toPrimalTensor());
-    const aTan = this.toTangentTensor();
-    const bTan = other.toTangentTensor();
-    const bPrim = other.toPrimalTensor();
-    const aPrim = this.toPrimalTensor();
-    const t = aTan.mul(bPrim).add(aPrim.mul(bTan));
-    return new DualTensor([...p.shape], new Float64Array(p.data), new Float64Array(t.data));
+    if (this._hasSameShape(other)) {
+      const n = this.primal.length;
+      const p = new Float64Array(n);
+      const t = new Float64Array(n);
+      const ap = this.primal;
+      const bp = other.primal;
+      const at = this.tangent;
+      const bt = other.tangent;
+      for (let i = 0; i < n; i++) {
+        const a = ap[i];
+        const b = bp[i];
+        p[i] = a * b;
+        t[i] = at[i] * b + a * bt[i];
+      }
+      return new DualTensor(this.shape, p, t);
+    }
+    return this._broadcastBinary(other, 'mul');
   }
 
   /** Scalar multiplication following dual-number rule: (k·a, k·a'). */

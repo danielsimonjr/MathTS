@@ -76,27 +76,27 @@ function getMemory(wasm: Record<string, unknown>): WebAssembly.Memory | null {
 const MAX_CSR_SCRATCH_BYTES = 0x7fffffff;
 
 /**
- * Validate CSR index arrays so the pointer-ABI WASM kernels never read or write outside
- * the allocated scratch buffers.
+ * Fast 4×-unrolled unsigned column-bound check for `csrMatvecWasm` (required because
+ * `csr_matvec_ptr` does not take `x.length` as an argument; WASM validates `rowPointers`
+ * monotonicity and linear-memory bounds directly).
  */
-function hasValidCsrIndices(
-  rowPointers: Int32Array,
-  colIndices: Int32Array,
-  rows: number,
-  nnz: number,
-  colBound: number
-): boolean {
-  if (colIndices.length !== nnz || rowPointers.length !== rows + 1) return false;
-  const first = rowPointers[0]!;
-  if (first < 0 || first > nnz) return false;
-  for (let i = 0; i < rows; i++) {
-    const start = rowPointers[i]!;
-    const end = rowPointers[i + 1]!;
-    if (start < 0 || end < start || end > nnz) return false;
+function hasValidMatvecCols(colIndices: Int32Array, nnz: number, colBound: number): boolean {
+  if (colIndices.length !== nnz) return false;
+  const lim = colBound >>> 0;
+  let k = 0;
+  const kEnd4 = nnz & ~3;
+  for (; k < kEnd4; k += 4) {
+    if (
+      colIndices[k]! >>> 0 >= lim ||
+      colIndices[k + 1]! >>> 0 >= lim ||
+      colIndices[k + 2]! >>> 0 >= lim ||
+      colIndices[k + 3]! >>> 0 >= lim
+    ) {
+      return false;
+    }
   }
-  for (let k = 0; k < nnz; k++) {
-    const col = colIndices[k]!;
-    if (col < 0 || col >= colBound) return false;
+  for (; k < nnz; k++) {
+    if (colIndices[k]! >>> 0 >= lim) return false;
   }
   return true;
 }
@@ -122,7 +122,8 @@ export function csrMatvecWasm(
   ) {
     return null;
   }
-  if (!hasValidCsrIndices(rowPointers, colIndices, rows, nnz, x.length)) return null;
+  if (rowPointers.length !== rows + 1 || rowPointers[rows] !== nnz) return null;
+  if (!hasValidMatvecCols(colIndices, nnz, x.length)) return null;
   const valBytes = nnz * 8;
   const xBytes = x.length * 8;
   const yBytes = rows * 8;
@@ -182,7 +183,9 @@ export function csrPageRankWasm(
     return null;
   }
   if (outDegree.length !== n || initRank.length !== n) return null;
-  if (!hasValidCsrIndices(rowPointers, colIndices, n, nnz, n)) return null;
+  if (colIndices.length !== nnz || rowPointers.length !== n + 1 || rowPointers[n] !== nnz) {
+    return null;
+  }
   const valBytes = nnz * 8;
   const vecBytes = n * 8;
   const colBytes = nnz * 4;
@@ -253,7 +256,9 @@ export function csrEigenvectorCentralityWasm(
     return null;
   }
   if (initVec.length !== n) return null;
-  if (!hasValidCsrIndices(rowPointers, colIndices, n, nnz, n)) return null;
+  if (colIndices.length !== nnz || rowPointers.length !== n + 1 || rowPointers[n] !== nnz) {
+    return null;
+  }
   const valBytes = nnz * 8;
   const vecBytes = n * 8;
   const colBytes = nnz * 4;

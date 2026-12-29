@@ -16,7 +16,8 @@ import { mathTyped } from '@danielsimonjr/mathts-core';
 import { logNoncentralChi2Density } from '../families/shape-families/noncentral-kernels.js';
 import * as saddlePoint from '../families/shape-families/saddle-point.js';
 import { _lgamma, erfcSelfContained, normalCDFScalar } from '@danielsimonjr/mathts-core/special';
-import { gammaDist, type GammaDistOptions } from '../families/gamma.js';
+import { gammaPdfScalar, resolveGammaParams } from '../families/family-core/scalar-quantiles.js';
+import { type GammaDistOptions } from '../families/gamma.js';
 import { geometricFailuresOption } from '../families/parametric-families/counting-families.js';
 import { f64Unary } from '@danielsimonjr/mathts-matrix/internal';
 import {
@@ -491,14 +492,33 @@ export const betaPDF = mathTyped('betaPDF', {
 // Gamma Distribution
 // =============================================================================
 
-function gammaDensity(shape: f64, rateOrOptions: f64 | GammaDistOptions = 1): (x: f64) => f64 {
+function gammaDensity(shapeIn: f64, rateOrOptions: f64 | GammaDistOptions = 1): (x: f64) => f64 {
   if (
-    !Number.isFinite(shape) ||
+    !Number.isFinite(shapeIn) ||
     (typeof rateOrOptions === 'number' && !Number.isFinite(rateOrOptions))
   ) {
     return () => NaN;
   }
-  return gammaDist(shape, rateOrOptions).pdf;
+  const { shape, rate } = resolveGammaParams(shapeIn, rateOrOptions);
+  if (shape >= SADDLE_POINT_FROM) {
+    return (x: f64): f64 => {
+      if (Number.isNaN(x)) return NaN;
+      if (x < 0 || x === Infinity) return 0;
+      if (x === 0) return 0;
+      return Math.exp(Math.log(shape / x) + saddlePoint.logPoissonMass(x * rate, shape));
+    };
+  }
+  const logNormalizer = shape * Math.log(rate) - _lgamma(shape);
+  return (x: f64): f64 => {
+    if (Number.isNaN(x)) return NaN;
+    if (x < 0 || x === Infinity) return 0;
+    if (x === 0) {
+      if (shape < 1) return Infinity;
+      if (shape === 1) return rate;
+      return 0;
+    }
+    return Math.exp((shape - 1) * Math.log(x) - x * rate + logNormalizer);
+  };
 }
 
 /**
@@ -510,12 +530,12 @@ function gammaDensity(shape: f64, rateOrOptions: f64 | GammaDistOptions = 1): (x
  * @returns PDF value(s)
  */
 export const gammaPDF = mathTyped('gammaPDF', {
-  'number, number': (x: f64, shape: f64): f64 => gammaDensity(shape)(x),
+  'number, number': (x: f64, shape: f64): f64 => gammaPdfScalar(x, shape),
   'number, number, number | Object': (
     x: f64,
     shape: f64,
     rateOrOptions: f64 | GammaDistOptions
-  ): f64 => gammaDensity(shape, rateOrOptions)(x),
+  ): f64 => gammaPdfScalar(x, shape, rateOrOptions),
   'Float64Array, number': (x: Float64Array, shape: f64): Float64Array =>
     f64Unary(x, gammaDensity(shape)),
   'Float64Array, number, number | Object': (

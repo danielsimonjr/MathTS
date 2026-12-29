@@ -4,7 +4,7 @@
  */
 import { createHash, randomUUID } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
-import { isMap, isScalar, parseDocument, visit } from 'yaml';
+import { isMap, isScalar, parseDocument, visit, type Document } from 'yaml';
 import type { Workbook } from '../types.js';
 import { validateChartSpecs } from './charts.js';
 import { buildDependencyGraph } from './graph.js';
@@ -26,7 +26,7 @@ function mapping(value: unknown): value is Record<string, unknown> {
 }
 
 /** Reject ambiguous YAML before converting scalars, expanding aliases or walking the model. */
-function decodeYaml(text: string) {
+export function decodeYaml(text: string) {
   const document = parseDocument(text, {
     schema: 'core',
     merge: false,
@@ -65,9 +65,8 @@ export function readSource(source: Buffer): Workbook {
   return readSourceDocument(source).workbook;
 }
 
-/** Validate once and retain the original YAML tree for selective copying. */
-export function readSourceDocument(source: Buffer) {
-  const { document, value: raw } = decodeYaml(utf8.decode(source));
+/** Validate a decoded YAML workbook against the closed MDZ v1 source profile. */
+export function validateSourceModel(raw: unknown, parsedWorkbook?: Workbook): Workbook {
   if (!mapping(raw) || !Array.isArray(raw.cells))
     throw new Error('Expected a workbook with a cells list');
   if (
@@ -85,9 +84,12 @@ export function readSourceDocument(source: Buffer) {
       throw new Error('Expected depends_on to contain string identifiers');
     }
   }
-  const parsed = parseWorkbookDocument(raw);
-  if (!parsed.workbook) throw new Error(parsed.errors?.[0] ?? 'Invalid workbook');
-  const workbook = parsed.workbook;
+  let workbook = parsedWorkbook;
+  if (!workbook) {
+    const parsed = parseWorkbookDocument(raw);
+    if (!parsed.workbook) throw new Error(parsed.errors?.[0] ?? 'Invalid workbook');
+    workbook = parsed.workbook;
+  }
   // A topological order exists iff every dependency precedes its consumer.
   // Avoid materializing every cycle path on dense, untrusted graphs.
   const graph = buildDependencyGraph(workbook.cells);
@@ -100,6 +102,13 @@ export function readSourceDocument(source: Buffer) {
   }
   const chartProblem = validateChartSpecs(workbook, (text) => decodeYaml(text).value)[0];
   if (chartProblem) throw new Error(chartProblem);
+  return workbook;
+}
+
+/** Validate once and retain the original YAML tree for selective copying. */
+export function readSourceDocument(source: Buffer) {
+  const { document, value: raw } = decodeYaml(utf8.decode(source));
+  const workbook = validateSourceModel(raw);
   return { workbook, document };
 }
 
@@ -143,12 +152,22 @@ function digest(bytes: Buffer): string {
   return 'sha256:' + createHash('sha256').update(bytes).digest('hex');
 }
 
-interface DocumentInfo {
+/** Internal MDZ document identity metadata. */
+export interface DocumentInfo {
   id: string;
   title: string;
   language?: string;
   created: string;
   modified: string;
+}
+
+/** Verified MDZ distribution members returned by verifyDistribution and encodeDistributionDetailed. */
+export interface VerifiedDistribution {
+  source: Buffer;
+  info: DocumentInfo;
+  preview: Buffer;
+  workbook: Workbook;
+  document?: Document;
 }
 
 /** Closed shape shared by the writer and reader. Only document metadata can vary. */
@@ -263,11 +282,24 @@ export function packWorkbook(source: Uint8Array): Buffer {
   return encodeDistribution(source);
 }
 
-/** Regenerate the derived projection and hashes, preserving the identity of an existing document. */
-export function encodeDistribution(source: Uint8Array, original?: DocumentInfo): Buffer {
+/** Regenerate the derived projection and hashes, returning archive bytes and verified metadata. */
+export function encodeDistributionDetailed(
+  source: Uint8Array,
+  original?: DocumentInfo,
+  validated?: { raw: unknown; workbook: Workbook; document?: Document }
+): VerifiedDistribution & { bytes: Buffer } {
   if (source.byteLength > MAX_SOURCE_BYTES) throw new Error('Workbook exceeds 8 MiB');
   const bytes = Buffer.from(source);
-  const workbook = readSource(bytes);
+  let workbook: Workbook;
+  let document: Document | undefined;
+  if (validated) {
+    workbook = validateSourceModel(validated.raw, validated.workbook);
+    document = validated.document;
+  } else {
+    const read = readSourceDocument(bytes);
+    workbook = read.workbook;
+    document = read.document;
+  }
   const preview = sourcePreview(workbook);
   const timestamp = new Date().toISOString();
   const sourceTitle = workbook.metadata.title;
@@ -286,7 +318,13 @@ export function encodeDistribution(source: Uint8Array, original?: DocumentInfo):
         modified: timestamp,
       };
   const manifest = distributionManifest(info, bytes, preview);
-  return writeWorkbookZip(Buffer.from(JSON.stringify(manifest, null, 2)), preview, bytes);
+  const archive = writeWorkbookZip(Buffer.from(JSON.stringify(manifest, null, 2)), preview, bytes);
+  return { bytes: archive, source: bytes, info, preview, workbook, document };
+}
+
+/** Regenerate the derived projection and hashes, preserving the identity of an existing document. */
+export function encodeDistribution(source: Uint8Array, original?: DocumentInfo): Buffer {
+  return encodeDistributionDetailed(source, original).bytes;
 }
 
 /**
@@ -302,11 +340,12 @@ export function extractWorkbook(archive: Uint8Array): Buffer {
 }
 
 /** Only return an archive identity after verification of all three members. */
-export function verifyDistribution(archive: Uint8Array) {
+export function verifyDistribution(archive: Uint8Array): VerifiedDistribution {
   if (archive.byteLength > MAX_ARCHIVE_BYTES) throw new Error('Archive exceeds 32 MiB');
   const { manifest, source, preview } = readWorkbookZip(Buffer.from(archive));
   const info = verifyManifest(manifest, source, preview);
-  if (!preview.equals(sourcePreview(readSource(source))))
+  const { workbook, document } = readSourceDocument(source);
+  if (!preview.equals(sourcePreview(workbook)))
     throw new Error('MDZ preview disagrees with the workbook source');
-  return { source, info, preview };
+  return { source, info, preview, workbook, document };
 }
