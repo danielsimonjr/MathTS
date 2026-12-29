@@ -3041,15 +3041,14 @@ function createGenericDispatcher(name, signatures, startIndex, onMismatch) {
         }
     }
     return function generic(args, context) {
-        const argsArray = Array.prototype.slice.call(args);
         for (let i = iStart; i < iEnd; i++) {
             const test = tests[i];
             const fn = fns[i];
-            if (test && fn && test(argsArray)) {
+            if (test && fn && test(args)) {
                 return fn.apply(context, args);
             }
         }
-        return onMismatch(name, argsArray, signatures);
+        return onMismatch(name, Array.prototype.slice.call(args), signatures);
     };
 }
 /**
@@ -3073,15 +3072,14 @@ function createSimpleDispatcher(name, signatures, onMismatch) {
     }
     const len = tests.length;
     const dispatcher = function () {
-        const args = Array.prototype.slice.call(arguments);
         for (let i = 0; i < len; i++) {
             const test = tests[i];
             const fn = fns[i];
-            if (test && fn && test(args)) {
-                return fn.apply(this, args);
+            if (test && fn && test(arguments)) {
+                return fn.apply(this, arguments);
             }
         }
-        return onMismatch(name, args, signatures);
+        return onMismatch(name, Array.prototype.slice.call(arguments), signatures);
     };
     try {
         Object.defineProperty(dispatcher, 'name', { value: name });
@@ -3722,6 +3720,42 @@ function combineMasks(...masks) {
  * @param options - Creation options
  * @returns The created typed function
  */
+// Built-in type test references used to soundly classify primitive-only and Array-only params
+// for arity-specialized fast dispatch without changing dispatch priority for custom/any types.
+const BUILTIN_NUMBER_TEST = BUILTIN_TYPES[0].test;
+const BUILTIN_ARRAY_TEST = BUILTIN_TYPES[4].test;
+const BUILTIN_NON_OBJECT_TESTS = new Set([
+    BUILTIN_TYPES[0].test, // number
+    BUILTIN_TYPES[1].test, // string
+    BUILTIN_TYPES[2].test, // boolean
+    BUILTIN_TYPES[3].test, // Function
+    BUILTIN_TYPES[8].test, // null
+    BUILTIN_TYPES[9].test, // undefined
+    BUILTIN_TYPES[10].test, // BigInt
+    BUILTIN_TYPES[11].test, // Symbol
+]);
+function classifyParamKind(param) {
+    if (!param || param.hasAny || !param.types || param.types.length === 0) {
+        return 'other';
+    }
+    const types = param.types;
+    if (types.length === 1) {
+        const t = types[0].test;
+        if (t === BUILTIN_NUMBER_TEST) return 'number';
+        if (t === BUILTIN_ARRAY_TEST) return 'array';
+        if (BUILTIN_NON_OBJECT_TESTS.has(t)) return 'primitive';
+        return 'other';
+    }
+    let allNonObject = true;
+    for (let i = 0; i < types.length; i++) {
+        if (!BUILTIN_NON_OBJECT_TESTS.has(types[i].test)) {
+            allNonObject = false;
+            break;
+        }
+    }
+    return allNonObject ? 'primitive' : 'other';
+}
+
 function createTypedFunction(name, rawSignaturesMap, options) {
     const { registry, conversions, warnAgainstDeprecatedThis = true, useWasm = false, registrySnapshot } = options;
     // Create a wrapper that dynamically calls options.onMismatch
@@ -3781,60 +3815,16 @@ function createTypedFunction(name, rawSignaturesMap, options) {
     let lazyResolvedFunctions = null;
     let lazySnapshot = registrySnapshot || null;
     const wasmDispatchEnabled = useWasm && isWasmAvailable();
-    // Fast-path slot variables for 10 slots with 3 params each
-    // These are assigned once upon compilation, then used via closure
-    /* eslint-disable prefer-const */
-    let slot0Test0;
-    let slot0Test1;
-    let slot0Test2;
-    let slot0Len;
-    let slot0Fn;
-    let slot1Test0;
-    let slot1Test1;
-    let slot1Test2;
-    let slot1Len;
-    let slot1Fn;
-    let slot2Test0;
-    let slot2Test1;
-    let slot2Test2;
-    let slot2Len;
-    let slot2Fn;
-    let slot3Test0;
-    let slot3Test1;
-    let slot3Test2;
-    let slot3Len;
-    let slot3Fn;
-    let slot4Test0;
-    let slot4Test1;
-    let slot4Test2;
-    let slot4Len;
-    let slot4Fn;
-    let slot5Test0;
-    let slot5Test1;
-    let slot5Test2;
-    let slot5Len;
-    let slot5Fn;
-    let slot6Test0;
-    let slot6Test1;
-    let slot6Test2;
-    let slot6Len;
-    let slot6Fn;
-    let slot7Test0;
-    let slot7Test1;
-    let slot7Test2;
-    let slot7Len;
-    let slot7Fn;
-    let slot8Test0;
-    let slot8Test1;
-    let slot8Test2;
-    let slot8Len;
-    let slot8Fn;
-    let slot9Test0;
-    let slot9Test1;
-    let slot9Test2;
-    let slot9Len;
-    let slot9Fn;
-    /* eslint-enable prefer-const */
+    // Arity-specialized compiled dispatch state (populated once in compileLazy)
+    let fn0 = null;
+    let num1Fn = null;
+    let num2Fn = null;
+    let arity1Entries = null;
+    let arity1NonArrayObjEntries = null;
+    let arity2Groups = null;
+    let arity2ArrayGroups = null;
+    let arity2NonArrayObjGroups = null;
+    let compiledSignatures = null;
     function compileLazy() {
         if (compiled) {
             return compiledData;
@@ -3928,81 +3918,130 @@ function createTypedFunction(name, rawSignaturesMap, options) {
         const sigCount = uniquePrelims.length;
         const signatures = new Array(sigCount);
         const internalSignatureMap = new Map();
+        const a1 = [];
+        const a1NonArrayObj = [];
+        const a2 = [];
+        const a2Array = [];
+        const a2NonArrayObj = [];
+        let num1Decided = false;
+        let num2Decided = false;
+        let fn0Decided = false;
         for (let i = 0; i < sigCount; i++) {
             const s = uniquePrelims[i];
             const resolvedFn = resolvedFns[s.fn] ?? null;
+            const impl = resolvedFn ? compileArgsPreprocessing(s.params, resolvedFn, compileReg) : null;
+            const compiledTest = compileTests(s.params, compileReg);
             const signature = {
                 params: s.params,
                 fn: resolvedFn,
-                test: compileTests(s.params, compileReg),
-                implementation: resolvedFn ? compileArgsPreprocessing(s.params, resolvedFn, compileReg) : null,
+                test: compiledTest,
+                implementation: impl,
             };
             signatures[i] = signature;
             internalSignatureMap.set(s.name, signature);
+            if (!impl) continue;
+            const pLen = s.params.length;
+            if (!s.hasRest) {
+                if (pLen === 0) {
+                    if (!fn0Decided) {
+                        fn0 = impl;
+                        fn0Decided = true;
+                    }
+                }
+                else if (pLen === 1) {
+                    const k0 = classifyParamKind(s.params[0]);
+                    if (!num1Decided) {
+                        if (k0 === 'number') {
+                            num1Fn = impl;
+                            num1Decided = true;
+                        }
+                        else if (k0 === 'other') {
+                            num1Decided = true;
+                        }
+                    }
+                    const entry = {
+                        isRest: false,
+                        test: compileTest(s.params[0], compileReg),
+                        fn: impl,
+                    };
+                    a1.push(entry);
+                    if (k0 === 'other') {
+                        a1NonArrayObj.push(entry);
+                    }
+                }
+                else if (pLen === 2) {
+                    const k0 = classifyParamKind(s.params[0]);
+                    const k1 = classifyParamKind(s.params[1]);
+                    if (!num2Decided) {
+                        if (k0 === 'number' && k1 === 'number') {
+                            num2Fn = impl;
+                            num2Decided = true;
+                        }
+                        else if ((k0 === 'number' || k0 === 'other') && (k1 === 'number' || k1 === 'other')) {
+                            num2Decided = true;
+                        }
+                    }
+                    const t0 = compileTest(s.params[0], compileReg);
+                    const t1 = compileTest(s.params[1], compileReg);
+                    const item = { test1: t1, kind1: k1, fn: impl };
+                    const lastGrp = a2.length > 0 ? a2[a2.length - 1] : null;
+                    if (lastGrp !== null && lastGrp.test0 === t0) {
+                        lastGrp.items.push(item);
+                        if (k1 === 'other') {
+                            lastGrp.nonArrayObjItems.push(item);
+                        }
+                    }
+                    else {
+                        const grp = {
+                            test0: t0,
+                            kind0: k0,
+                            items: [item],
+                            nonArrayObjItems: k1 === 'other' ? [item] : [],
+                            test: null,
+                            fn: null,
+                        };
+                        a2.push(grp);
+                        if (k0 === 'other') {
+                            a2Array.push(grp);
+                            a2NonArrayObj.push(grp);
+                        }
+                        else if (k0 === 'array') {
+                            a2Array.push(grp);
+                        }
+                    }
+                }
+            }
+            else {
+                // Rest parameter requires at least 1 argument in the rest slot (minArgs === pLen).
+                if (pLen === 1) {
+                    num1Decided = true;
+                    const entry = { isRest: true, test: compiledTest, fn: impl };
+                    a1.push(entry);
+                    a1NonArrayObj.push(entry);
+                }
+                if (pLen <= 2) {
+                    num2Decided = true;
+                    const restGrp = {
+                        test0: null,
+                        kind0: 'other',
+                        items: null,
+                        nonArrayObjItems: null,
+                        test: compiledTest,
+                        fn: impl,
+                    };
+                    a2.push(restGrp);
+                    a2Array.push(restGrp);
+                    a2NonArrayObj.push(restGrp);
+                }
+            }
         }
-        const fpData = createFastPathDispatcher(signatures);
-        const inactiveSlot = createInactiveSlot();
-        const s0 = fpData.slots[0] || inactiveSlot;
-        const s1 = fpData.slots[1] || inactiveSlot;
-        const s2 = fpData.slots[2] || inactiveSlot;
-        const s3 = fpData.slots[3] || inactiveSlot;
-        const s4 = fpData.slots[4] || inactiveSlot;
-        const s5 = fpData.slots[5] || inactiveSlot;
-        const s6 = fpData.slots[6] || inactiveSlot;
-        const s7 = fpData.slots[7] || inactiveSlot;
-        const s8 = fpData.slots[8] || inactiveSlot;
-        const s9 = fpData.slots[9] || inactiveSlot;
-        slot0Test0 = s0.test0;
-        slot0Test1 = s0.test1;
-        slot0Test2 = s0.test2;
-        slot0Len = s0.length;
-        slot0Fn = s0.fn;
-        slot1Test0 = s1.test0;
-        slot1Test1 = s1.test1;
-        slot1Test2 = s1.test2;
-        slot1Len = s1.length;
-        slot1Fn = s1.fn;
-        slot2Test0 = s2.test0;
-        slot2Test1 = s2.test1;
-        slot2Test2 = s2.test2;
-        slot2Len = s2.length;
-        slot2Fn = s2.fn;
-        slot3Test0 = s3.test0;
-        slot3Test1 = s3.test1;
-        slot3Test2 = s3.test2;
-        slot3Len = s3.length;
-        slot3Fn = s3.fn;
-        slot4Test0 = s4.test0;
-        slot4Test1 = s4.test1;
-        slot4Test2 = s4.test2;
-        slot4Len = s4.length;
-        slot4Fn = s4.fn;
-        slot5Test0 = s5.test0;
-        slot5Test1 = s5.test1;
-        slot5Test2 = s5.test2;
-        slot5Len = s5.length;
-        slot5Fn = s5.fn;
-        slot6Test0 = s6.test0;
-        slot6Test1 = s6.test1;
-        slot6Test2 = s6.test2;
-        slot6Len = s6.length;
-        slot6Fn = s6.fn;
-        slot7Test0 = s7.test0;
-        slot7Test1 = s7.test1;
-        slot7Test2 = s7.test2;
-        slot7Len = s7.length;
-        slot7Fn = s7.fn;
-        slot8Test0 = s8.test0;
-        slot8Test1 = s8.test1;
-        slot8Test2 = s8.test2;
-        slot8Len = s8.length;
-        slot8Fn = s8.fn;
-        slot9Test0 = s9.test0;
-        slot9Test1 = s9.test1;
-        slot9Test2 = s9.test2;
-        slot9Len = s9.length;
-        slot9Fn = s9.fn;
-        genericDispatch = createGenericDispatcher(name, signatures, fpData.genericStartIndex, onMismatch);
+        arity1Entries = a1;
+        arity1NonArrayObjEntries = a1NonArrayObj;
+        arity2Groups = a2;
+        arity2ArrayGroups = a2Array;
+        arity2NonArrayObjGroups = a2NonArrayObj;
+        compiledSignatures = signatures;
+        genericDispatch = createGenericDispatcher(name, signatures, 0, onMismatch);
         fastPathReady = true;
         if (wasmDispatchEnabled) {
             try {
@@ -4036,52 +4075,92 @@ function createTypedFunction(name, rawSignaturesMap, options) {
         });
         return compiledData;
     }
-    function theTypedFn(arg0, arg1, arg2) {
+    function theTypedFn(arg0, arg1, _arg2) {
+        if (!fastPathReady) {
+            if (!compiled && resolvedReady) {
+                compileLazy();
+            }
+            else if (!genericDispatch) {
+                throw new Error('Typed function not initialized');
+            }
+        }
         const argc = arguments.length;
-        if (fastPathReady) {
-            // Fast path checks for first 10 signatures with 3-param support
-            if (argc === slot0Len && slot0Test0(arg0) && slot0Test1(arg1) && slot0Test2(arg2)) {
-                return slot0Fn.apply(this, arguments);
+        if (argc === 2) {
+            if (typeof arg0 === 'number') {
+                if (typeof arg1 === 'number' && num2Fn !== null) {
+                    return num2Fn.call(this, arg0, arg1);
+                }
             }
-            if (argc === slot1Len && slot1Test0(arg0) && slot1Test1(arg1) && slot1Test2(arg2)) {
-                return slot1Fn.apply(this, arguments);
+            else if (typeof arg0 === 'object' && arg0 !== null) {
+                const groups = Array.isArray(arg0) ? arity2ArrayGroups : arity2NonArrayObjGroups;
+                const gLen = groups.length;
+                const arg1NonArrayObj = typeof arg1 === 'object' && arg1 !== null && !Array.isArray(arg1);
+                for (let g = 0; g < gLen; g++) {
+                    const grp = groups[g];
+                    if (grp.test0 === null) {
+                        if (grp.test(arguments)) {
+                            return grp.fn.apply(this, arguments);
+                        }
+                    }
+                    else if (grp.test0(arg0)) {
+                        const items = arg1NonArrayObj ? grp.nonArrayObjItems : grp.items;
+                        const iLen = items.length;
+                        for (let j = 0; j < iLen; j++) {
+                            const item = items[j];
+                            if (item.test1(arg1)) {
+                                return item.fn.call(this, arg0, arg1);
+                            }
+                        }
+                    }
+                }
+                return onMismatch(name, [arg0, arg1], compiledSignatures);
             }
-            if (argc === slot2Len && slot2Test0(arg0) && slot2Test1(arg1) && slot2Test2(arg2)) {
-                return slot2Fn.apply(this, arguments);
+            const gLen = arity2Groups.length;
+            for (let g = 0; g < gLen; g++) {
+                const grp = arity2Groups[g];
+                if (grp.test0 === null) {
+                    if (grp.test(arguments)) {
+                        return grp.fn.apply(this, arguments);
+                    }
+                }
+                else if (grp.test0(arg0)) {
+                    const items = grp.items;
+                    const iLen = items.length;
+                    for (let j = 0; j < iLen; j++) {
+                        const item = items[j];
+                        if (item.test1(arg1)) {
+                            return item.fn.call(this, arg0, arg1);
+                        }
+                    }
+                }
             }
-            if (argc === slot3Len && slot3Test0(arg0) && slot3Test1(arg1) && slot3Test2(arg2)) {
-                return slot3Fn.apply(this, arguments);
-            }
-            if (argc === slot4Len && slot4Test0(arg0) && slot4Test1(arg1) && slot4Test2(arg2)) {
-                return slot4Fn.apply(this, arguments);
-            }
-            if (argc === slot5Len && slot5Test0(arg0) && slot5Test1(arg1) && slot5Test2(arg2)) {
-                return slot5Fn.apply(this, arguments);
-            }
-            if (argc === slot6Len && slot6Test0(arg0) && slot6Test1(arg1) && slot6Test2(arg2)) {
-                return slot6Fn.apply(this, arguments);
-            }
-            if (argc === slot7Len && slot7Test0(arg0) && slot7Test1(arg1) && slot7Test2(arg2)) {
-                return slot7Fn.apply(this, arguments);
-            }
-            if (argc === slot8Len && slot8Test0(arg0) && slot8Test1(arg1) && slot8Test2(arg2)) {
-                return slot8Fn.apply(this, arguments);
-            }
-            if (argc === slot9Len && slot9Test0(arg0) && slot9Test1(arg1) && slot9Test2(arg2)) {
-                return slot9Fn.apply(this, arguments);
-            }
+            return onMismatch(name, [arg0, arg1], compiledSignatures);
         }
-        // Trigger one-time lazy compilation on first invocation
-        if (!compiled && resolvedReady) {
-            compileLazy();
-            return theTypedFn.apply(this, arguments);
+        if (argc === 1) {
+            if (typeof arg0 === 'number' && num1Fn !== null) {
+                return num1Fn.call(this, arg0);
+            }
+            const entries = (typeof arg0 === 'object' && arg0 !== null && !Array.isArray(arg0))
+                ? arity1NonArrayObjEntries
+                : arity1Entries;
+            const eLen = entries.length;
+            for (let i = 0; i < eLen; i++) {
+                const e = entries[i];
+                if (e.isRest) {
+                    if (e.test(arguments)) {
+                        return e.fn.apply(this, arguments);
+                    }
+                }
+                else if (e.test(arg0)) {
+                    return e.fn.call(this, arg0);
+                }
+            }
+            return onMismatch(name, [arg0], compiledSignatures);
         }
-        // Fall back to generic dispatch
-        if (genericDispatch) {
-            return genericDispatch(arguments, this);
+        if (argc === 0 && fn0 !== null) {
+            return fn0.call(this);
         }
-        // Should never happen - function not fully initialized
-        throw new Error('Typed function not initialized');
+        return genericDispatch(arguments, this);
     }
     // Set the function name
     try {

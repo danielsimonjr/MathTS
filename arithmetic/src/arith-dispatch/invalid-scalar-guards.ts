@@ -7,7 +7,16 @@
  * Two numbers skip the scan. That is the hot path (`add(1, 2)`); the checks exist
  * for values typed-function would convert or report as a missing argument.
  */
-import { isBigNumber, isComplex, isDual, isFraction, mathTyped } from '@danielsimonjr/mathts-core';
+import {
+  BigNumber,
+  Complex,
+  Fraction,
+  isBigNumber,
+  isComplex,
+  isDual,
+  isFraction,
+  mathTyped,
+} from '@danielsimonjr/mathts-core';
 import { safeNumberType, type ConfigOptions } from '@danielsimonjr/mathts-core/internal';
 import { factoryScope } from '../factory-scope/scope.js';
 import { isNativeMatrix } from '@danielsimonjr/mathts-matrix';
@@ -46,6 +55,11 @@ function isAllowedObject(value: object): boolean {
   return proto?.isUnit === true || proto?.isMatrix === true;
 }
 
+function isValidBinaryOperand(v: unknown): boolean {
+  if (typeof v === 'number' || typeof v === 'bigint' || typeof v === 'boolean') return true;
+  return typeof v === 'object' && v !== null && isAllowedObject(v);
+}
+
 /**
  * Reject binary operands that typed-function would convert or mis-dispatch.
  * Numbers, bigints, and booleans pass. Objects must be an array, a typed array,
@@ -55,8 +69,7 @@ export function rejectInvalidBinaryScalars(fn: string, args: unknown[]): void {
   const n = Math.min(args.length, 2);
   for (let i = 0; i < n; i++) {
     const v = args[i];
-    if (typeof v === 'number' || typeof v === 'bigint' || typeof v === 'boolean') continue;
-    if (typeof v === 'object' && v !== null && isAllowedObject(v)) continue;
+    if (isValidBinaryOperand(v)) continue;
     unexpectedArgumentType(fn, v, i);
   }
 }
@@ -67,16 +80,12 @@ const isQuantity = (x: unknown): boolean =>
 const isPlainScalar = (x: unknown): boolean =>
   typeof x !== 'object' || isBigNumber(x) || isFraction(x) || isComplex(x);
 
-/**
- * Reject the sum of a quantity with a unit and a number. Without this check typed-function
- * tries the variadic signature and reports "Too few arguments" (#1711).
- */
-function rejectQuantityPlusNumber(args: unknown[]): void {
-  const [a, b] = args;
-  if ((isQuantity(a) && isPlainScalar(b)) || (isPlainScalar(a) && isQuantity(b))) {
-    throw new TypeError(`add: cannot add ${String(a)} and ${String(b)}: one of them has no unit`);
-  }
-}
+const isFastNonUnitScalar = (x: unknown): boolean =>
+  typeof x === 'number' ||
+  typeof x === 'bigint' ||
+  x instanceof Complex ||
+  x instanceof Fraction ||
+  x instanceof BigNumber;
 
 /** Convert numeric text through the registered scalar conversions before arithmetic dispatch. */
 export function numericOperand(text: string, other?: unknown): unknown {
@@ -94,29 +103,52 @@ export function numericOperand(text: string, other?: unknown): unknown {
 
 /**
  * Run invalid-scalar checks before typed-function dispatch (incl. conversions).
- * Two numbers skip conversion and call `typedFn` directly.
+ * Binary scalar hot paths skip rest-array allocation, denseMatrix probing, and redundant guards.
  */
 export function withBinaryScalarGuards<T extends (...args: never[]) => unknown>(
   name: string,
   typedFn: T,
   denseBinary: (a: unknown, b: unknown) => unknown
 ): T {
-  const guarded = function (this: unknown, ...args: Parameters<T>) {
-    const operands: unknown[] = args;
-    const a = args[0];
-    const b = args[1];
-    if (typeof a === 'number' && typeof b === 'number') {
-      return typedFn.apply(this, args);
-    }
-    if (args.length === 2) {
+  const isAdd = name === 'add';
+  const invoke: Function = typedFn;
+  const guarded = function (this: unknown): unknown {
+    const argc = arguments.length;
+    if (argc === 2) {
+      const a: unknown = arguments[0];
+      const b: unknown = arguments[1];
+      if (typeof a === 'number' && typeof b === 'number') {
+        return invoke.call(this, a, b);
+      }
+      if (isFastNonUnitScalar(a) && isFastNonUnitScalar(b)) {
+        return invoke.call(this, a, b);
+      }
       const result = denseBinary(a, b);
       if (result !== undefined) return result;
+      const op0 = typeof a === 'string' ? numericOperand(a, b) : a;
+      const op1 = typeof b === 'string' ? numericOperand(b, a) : b;
+      if (!isValidBinaryOperand(op0)) unexpectedArgumentType(name, op0, 0);
+      if (!isValidBinaryOperand(op1)) unexpectedArgumentType(name, op1, 1);
+      if (
+        isAdd &&
+        ((isQuantity(op0) && isPlainScalar(op1)) || (isPlainScalar(op0) && isQuantity(op1)))
+      ) {
+        throw new TypeError(
+          `add: cannot add ${String(op0)} and ${String(op1)}: one of them has no unit`
+        );
+      }
+      return invoke.call(this, op0, op1);
     }
-    if (typeof a === 'string') operands[0] = numericOperand(a, b);
-    if (typeof b === 'string') operands[1] = numericOperand(b, a);
+    const operands: unknown[] = new Array(argc);
+    for (let i = 0; i < argc; i++) operands[i] = arguments[i];
+    if (argc >= 1 && typeof operands[0] === 'string') {
+      operands[0] = numericOperand(operands[0], operands[1]);
+    }
+    if (argc >= 2 && typeof operands[1] === 'string') {
+      operands[1] = numericOperand(operands[1], operands[0]);
+    }
     rejectInvalidBinaryScalars(name, operands);
-    if (args.length === 2 && name === 'add') rejectQuantityPlusNumber(operands);
-    return typedFn.apply(this, args);
+    return invoke.apply(this, operands);
   };
   Object.defineProperty(guarded, 'name', { value: name });
   return Object.assign(guarded, typedFn) as T;
