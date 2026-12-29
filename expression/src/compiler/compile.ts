@@ -207,9 +207,8 @@ export function compile(node: MathNode, mathScope: Record<string, unknown>): Com
         scope = new ObjectWrappingMap({});
       } else if (isScope(userScope)) {
         scope = userScope;
-      } else if (isPlainObject(userScope) && userScope !== Object.prototype) {
-        scope = new FastPlainScope(userScope);
       } else {
+        // Captured scopes can back recursive functions. Keep their original map semantics.
         scope = new ObjectWrappingMap(userScope);
       }
       return evalFn(scope, EMPTY_ARGS, undefined);

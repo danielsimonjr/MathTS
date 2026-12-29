@@ -182,7 +182,7 @@ function rankAndCutoff(M: number[][]): { rank: i32; cut: f64 } {
 }
 
 /** Dot product of two row prefixes. Independent sums avoid a long dependency chain. */
-function rowDot(a: Float64Array, b: Float64Array, n: number): number {
+function rowDot(a: number[], b: number[], n: number): number {
   let p = 0,
     q = 0,
     r = 0,
@@ -206,16 +206,16 @@ function rowDot(a: Float64Array, b: Float64Array, n: number): number {
  * to scaled pivoted QR and SVD. A failed pivot never establishes rank deficiency.
  */
 function fullRowRank(A: number[][], m: number, n: number): boolean {
-  const rows = new Array<Float64Array>(m);
-  const lower = new Array<Float64Array>(m);
+  const rows = new Array<number[]>(m);
+  const lower = new Array<number[]>(m);
   let norm2 = 0;
   // Form only the lower triangle of the Gram matrix. The diagonal blocks
   // supply its trace, so we can check the scale before the larger products.
   for (let i = 0; i < m; i++) {
     if (A[i].length !== n) return false;
-    const x = new Float64Array(A[i]);
+    const x = A[i].slice();
     rows[i] = x;
-    const li = new Float64Array(i + 1);
+    const li = new Array<number>(i + 1);
     lower[i] = li;
     for (let j = i - (i % 3); j <= i; j++) li[j] = rowDot(x, rows[j], n);
     norm2 += li[i];

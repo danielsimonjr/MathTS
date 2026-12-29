@@ -141,11 +141,13 @@ export function withBinaryScalarGuards<T extends (...args: never[]) => unknown>(
     }
     const operands: unknown[] = new Array(argc);
     for (let i = 0; i < argc; i++) operands[i] = arguments[i];
-    if (argc >= 1 && typeof operands[0] === 'string') {
-      operands[0] = numericOperand(operands[0], operands[1]);
+    // A fallback chosen for the first string must not override the second string's type.
+    const first = operands[0];
+    if (argc >= 1 && typeof first === 'string') {
+      operands[0] = numericOperand(first, operands[1]);
     }
     if (argc >= 2 && typeof operands[1] === 'string') {
-      operands[1] = numericOperand(operands[1], operands[0]);
+      operands[1] = numericOperand(operands[1], first);
     }
     rejectInvalidBinaryScalars(name, operands);
     return invoke.apply(this, operands);

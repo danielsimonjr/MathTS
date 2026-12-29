@@ -67,6 +67,13 @@ it('converts decimal arithmetic strings under the active number configuration', 
   expect(() => multiply('i', 2)).toThrow();
 });
 
+it('converts both numeric strings independently in variadic arithmetic', () => {
+  runWithConfig({ number: 'bigint', numberFallback: 'BigNumber' }, () => {
+    expect(add('0.4', '0x2', 1)).toEqual(bignumber('3.4'));
+    expect(multiply('0.4', '0b10', 1)).toEqual(bignumber('0.8'));
+  });
+});
+
 it('uses configured scalar types for unary plus of text and booleans', () => {
   const exact = '9007199254740993';
   expect(runWithConfig({ number: 'bigint' }, () => unaryPlus(exact))).toBe(9007199254740993n);

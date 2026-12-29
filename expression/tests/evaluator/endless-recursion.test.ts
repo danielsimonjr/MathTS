@@ -18,6 +18,34 @@ describe('endless recursion', () => {
     expect(() => run(text)).toThrow(/call stack/);
   });
 
+  it('checks the current binding of a function that forwards all its arguments', () => {
+    const scope: Record<string, unknown> = {};
+    const forward = evaluate('f(x, y) = f(x, y)', scope, { unsafe: true }) as (
+      x: number,
+      y: number
+    ) => number;
+    expect(() => forward(3, 4)).toThrow(RangeError);
+    scope.f = (x: number, y: number) => x + y;
+    expect(forward(3, 4)).toBe(7);
+
+    let reads = 0;
+    Object.defineProperty(scope, 'f', {
+      get: () => (++reads < 3 ? forward : (x: number, y: number) => x * y),
+    });
+    expect(forward(3, 4)).toBe(12);
+    expect(reads).toBe(3);
+  });
+
+  it('keeps parameter shadowing, method receivers and dynamic scopes', () => {
+    expect(String(run('f(f) = f(f); g(x) = 7; f(g)'))).toBe('7');
+    const scope = { obj: { f: (x: number) => x + 1 } };
+    expect(String(evaluate('f(x) = obj.f(x); f(2)', scope, { unsafe: true }))).toBe('3');
+    const map = new Map<string, unknown>();
+    const forward = evaluate('f(x) = f(x)', map, { unsafe: true }) as (x: number) => number;
+    map.set('f', (x: number) => x * 2);
+    expect(forward(4)).toBe(8);
+  });
+
   it('the node classes use the same wrapper, which keeps arguments, result and errors', () => {
     const loop: (n: number) => number = withStackFrame((n: number) => loop(n));
     expect(() => loop(1)).toThrow(/call stack/);
