@@ -2,20 +2,20 @@
   "schemaVersion": 1,
   "note": "One record per (name, sourceFile, canonicalName) on any user surface. signatures holds at most 8 rendered call/constructor signatures (each capped at 240 chars); a constant has none. sourceFile is null when the checker cannot tie a name to a declaration (the kind then comes from runtime typeof). surfaces.packageRoot is true when a public entry point that docs/api/README.md lists exports the name. Classification: function = a callable whose surface name is its own declaration name; alias = a re-export of a differently named declaration; helper = a class, constant or unresolved name.",
   "summary": {
-    "records": 9166,
+    "records": 9167,
     "surfaces": {
       "functionsExport": 7006,
       "expressionScope": 1441,
       "compatAll": 402,
-      "packageRoot": 8411
+      "packageRoot": 8412
     },
     "byClassification": {
-      "function": 7676,
+      "function": 7677,
       "alias": 461,
       "helper": 1029
     },
     "byKind": {
-      "function": 7924,
+      "function": 7925,
       "class": 337,
       "constant": 782,
       "type-guard": 123
@@ -46,7 +46,7 @@
       "topology": 35,
       "trigonometry": 66,
       "typed-function": 44,
-      "workbook": 63
+      "workbook": 64
     },
     "byPackageAndCategory": [
       {
@@ -1652,9 +1652,9 @@
       {
         "package": "workbook",
         "category": "document",
-        "total": 28,
+        "total": 29,
         "byClassification": {
-          "function": 24,
+          "function": 25,
           "alias": 0,
           "helper": 4
         }
@@ -47999,6 +47999,25 @@
       "surfaces": {
         "functionsExport": true,
         "expressionScope": true,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "capabilitiesInfo",
+      "package": "workbook",
+      "category": "document",
+      "sourceFile": "workbook/src/document/introspect.ts",
+      "kind": "function",
+      "canonicalName": "capabilitiesInfo",
+      "aliasOf": null,
+      "signatures": [
+        "(): { name: string; version: string; schemaVersion: typeof SCHEMA_VERSION; formats: { supported: string[]; default: 'mdz' | 'mtsw'; requiresTrust: string[]; }; cellTypes: { supported: string[]; deferred: string[]; }; cellSchemas: Record<..."
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
         "compatAll": false,
         "packageRoot": true
       },

@@ -8,6 +8,14 @@
  */
 export const SCHEMA_VERSION = { major: 1, minor: 1 } as const;
 
+/** Resolve the v1 creation policy per request. Browser clients have no process environment. */
+export function defaultWorkbookFormat(): 'mdz' | 'mtsw' {
+  const format = globalThis.process?.env?.MATHTS_WORKBOOK_DEFAULT_FORMAT;
+  if (format === undefined || format === 'mdz') return 'mdz';
+  if (format === 'mtsw') return 'mtsw';
+  throw new Error('MATHTS_WORKBOOK_DEFAULT_FORMAT must be mdz or mtsw.');
+}
+
 /** Package/engine version reported by `--version`, `capabilities`, and serve. */
 // Injected at build time by tsdown's `define` (see tsdown.config.ts) from this
 // package's package.json version, so VERSION can never drift (and `mtsw

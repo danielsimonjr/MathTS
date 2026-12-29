@@ -3,6 +3,7 @@ import { mkdtempSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { dispatch } from '../src/cli.js';
+import { readDocument } from '../src/execution/document-file.js';
 
 let dir: string;
 let counter = 0;
@@ -39,10 +40,10 @@ describe('mtsw new (templates + -o path)', () => {
     expect((await dispatch(['validate', out])).exitCode).toBe(0); // a valid chart spec
   });
 
-  it('-o accepts an explicit path (not just CWD) and appends .mtsw', async () => {
+  it('-o appends .mdz for a new bare template name', async () => {
     const out = join(dir, 'noext');
     expect((await dispatch(['new', '--empty', '-o', out])).exitCode).toBe(0);
-    expect(readFileSync(`${out}.mtsw`, 'utf-8')).toContain('cells: []');
+    expect(readDocument(`${out}.mdz`).content).toContain('cells: []');
   });
 });
 

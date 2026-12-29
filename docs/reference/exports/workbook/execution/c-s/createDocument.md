@@ -21,8 +21,10 @@ Create a local workbook from YAML without evaluating any cells.
 
 ## Details
 
-The destination selects the format. Use a `.mdz` suffix for a verified archive
-with a static Markdown preview or `.mtsw` for a text workbook. The returned
+For a new v1 document, a bare name such as `study` creates `study.mdz`.
+Use a `.mdz` suffix for a verified archive with a static Markdown preview
+or `.mtsw` for a text workbook. With `MATHTS_WORKBOOK_DEFAULT_FORMAT=mtsw`,
+the library keeps extensionless YAML paths literal. The returned
 `DocumentFile` includes the file path, the exact source bytes and the hash of
 the file on disk.
 

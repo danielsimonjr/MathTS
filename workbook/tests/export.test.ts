@@ -1,7 +1,15 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
-import { mkdtempSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
+import {
+  existsSync,
+  linkSync,
+  mkdtempSync,
+  writeFileSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { basename, join, relative } from 'node:path';
 import { dispatch } from '../src/cli.js';
 
 let dir: string;
@@ -67,6 +75,82 @@ describe('mtsw export', () => {
     const r = await dispatch(['export', fixture(WB), '--format', 'bogus']);
     expect(r.exitCode).toBe(1);
     expect(r.stderr).toContain('Unknown format');
+  });
+
+  it('protects the input and aliases before rendering or running cells', async () => {
+    const nested = mkdtempSync(join(dir, 'source-'));
+    const file = join(nested, 'book.mtsw');
+    writeFileSync(file, WB);
+    const link = join(dir, 'linked.pdf');
+    linkSync(file, link);
+    const alias = join(dir, 'alias');
+    symlinkSync(nested, alias, 'junction');
+    try {
+      for (const [format, output] of [
+        ['html', file],
+        ['tex', relative(process.cwd(), file)],
+        ['ipynb', join(alias, basename(file))],
+        ['json', link],
+        ['pdf', link],
+        ['lean', file],
+      ]) {
+        const result = await dispatch([
+          'export',
+          file,
+          '-f',
+          format,
+          '--output=' + output,
+          '--json',
+        ]);
+        expect(result.exitCode, format).toBe(1);
+        expect(JSON.parse(result.stdout).problems[0]).toMatch(/input workbook/);
+        expect(readFileSync(file, 'utf8')).toBe(WB);
+        expect(readFileSync(link, 'utf8')).toBe(WB);
+      }
+    } finally {
+      rmSync(alias, { force: true });
+    }
+  });
+
+  it('accepts attached output arguments and replaces a separate existing export', async () => {
+    const file = fixture(WB);
+    const out = join(dir, 'results β.html');
+    for (const option of ['--output=', '-o', '-o=']) {
+      writeFileSync(out, 'stale');
+      const result = await dispatch([
+        'export',
+        file,
+        '-f=html',
+        option + out,
+        '--no-run',
+        '--json',
+      ]);
+      expect(result.exitCode).toBe(0);
+      expect(JSON.parse(result.stdout).data.path).toBe(out);
+      expect(readFileSync(out, 'utf8')).toMatch(/^<!doctype html>/i);
+      expect(readFileSync(file, 'utf8')).toBe(WB);
+    }
+  });
+
+  it('refuses ambiguous output, input and format arguments before writing', async () => {
+    const file = fixture(WB);
+    const out = join(dir, 'invalid.html');
+    for (const flags of [
+      ['-o', out, '--output=' + file],
+      ['--output=' + out, '--output=' + out],
+      ['-o', out, '--format=html', '-ftex'],
+      ['-o', out, file],
+      ['-o', out, '--format='],
+      ['-o', out, '--no-rnu'],
+      ['-o', '--json'],
+      ['--output='],
+    ]) {
+      const result = await dispatch(['export', file, ...flags, '--json']);
+      expect(result.exitCode, flags.join(' ')).toBe(1);
+      expect(JSON.parse(result.stdout).ok).toBe(false);
+      expect(existsSync(out)).toBe(false);
+      expect(readFileSync(file, 'utf8')).toBe(WB);
+    }
   });
 
   it('--no-run still renders display-only equations', async () => {

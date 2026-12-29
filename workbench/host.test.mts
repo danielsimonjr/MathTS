@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { linkSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test, { type TestContext } from 'node:test';
@@ -129,6 +129,89 @@ test('the lightspeed example opens and a version 1 empty workbook can round-trip
   assert.deepEqual((await host.open())?.workbook.cells, []);
 });
 
+test('first save uses the live MDZ default, preserves explicit formats and supports YAML rollback', async (t) => {
+  const { host, dir, dialog } = setup(t);
+  const previous = process.env.MATHTS_WORKBOOK_DEFAULT_FORMAT;
+  t.after(() => {
+    if (previous === undefined) delete process.env.MATHTS_WORKBOOK_DEFAULT_FORMAT;
+    else process.env.MATHTS_WORKBOOK_DEFAULT_FORMAT = previous;
+  });
+  delete process.env.MATHTS_WORKBOOK_DEFAULT_FORMAT;
+  dialog.save = async (name, extension) => join(dir, name + '.' + extension);
+  const workbook = series();
+  const first = await host.save({ name: 'Study', workbook, saveAs: false });
+  assert.ok(first);
+  assert.equal(first.name, 'Study.mdz');
+  const archive = join(dir, first.name);
+  assert.equal(extractWorkbook(readFileSync(archive)).toString(), serializeWorkbook(workbook));
+  await assert.rejects(
+    host.run({ id: 'requires-consent', workbook, token: first.token }),
+    /cancelled/
+  );
+
+  process.env.MATHTS_WORKBOOK_DEFAULT_FORMAT = 'mtsw';
+  const legacy = await host.save({ name: 'Rollback', workbook, saveAs: true });
+  assert.ok(legacy);
+  assert.equal(legacy.name, 'Rollback.mtsw');
+  assert.equal(readFileSync(join(dir, legacy.name), 'utf8'), serializeWorkbook(workbook));
+  assert.equal(
+    (await host.save({ name: 'Explicit.MDZ', workbook, saveAs: false }))?.name,
+    'Explicit.mdz'
+  );
+  workbook.metadata.title = 'Revised';
+  assert.equal((await host.save({ ...first, workbook, saveAs: false }))?.name, first.name);
+  assert.match(extractWorkbook(readFileSync(archive)).toString(), /Revised/);
+
+  process.env.MATHTS_WORKBOOK_DEFAULT_FORMAT = 'mdz';
+  assert.equal((await host.save({ ...legacy, workbook, saveAs: false }))?.name, legacy.name);
+  assert.match(readFileSync(join(dir, legacy.name), 'utf8'), /Revised/);
+  assert.equal(
+    (await host.save({ name: 'Named.mtsw', workbook, saveAs: false }))?.name,
+    'Named.mtsw'
+  );
+  dialog.save = async () => join(dir, 'Typed.mtsw');
+  assert.equal(
+    (await host.save({ name: 'Untitled', workbook, saveAs: false }))?.name,
+    'Typed.mtsw'
+  );
+  await assert.rejects(
+    host.save({ name: 'Explicit', workbook, saveAs: true, format: 'mdz' }),
+    /Expected a .mdz file/
+  );
+
+  process.env.MATHTS_WORKBOOK_DEFAULT_FORMAT = 'unsupported';
+  dialog.save = async (name, extension) => join(dir, name + '.' + extension);
+  await assert.rejects(
+    host.save({ name: 'Untitled', workbook, saveAs: false }),
+    /MATHTS_WORKBOOK_DEFAULT_FORMAT/
+  );
+  assert.equal(
+    (await host.save({ name: 'Choice', workbook, saveAs: true, format: 'mtsw' }))?.name,
+    'Choice.mtsw'
+  );
+  assert.equal((await host.save({ ...first, workbook, saveAs: false }))?.name, first.name);
+  const upgraded = { ...workbook, version: '2.0' };
+  assert.equal(
+    (await host.save({ name: 'Upgrade', workbook: upgraded, saveAs: false }))?.name,
+    'Upgrade.mtsw'
+  );
+  await assert.rejects(
+    host.save({ name: 'Upgrade', workbook: upgraded, saveAs: true, format: 'mdz' }),
+    /MDZ supports version 1.0/
+  );
+});
+
+test('structured imports have no invented suffix and keep explicit legacy names', async (t) => {
+  const { host, dir, dialog } = setup(t);
+  dialog.path = join(dir, 'Imported.json');
+  writeFileSync(dialog.path, JSON.stringify(series()));
+  const imported = await host.importStructured();
+  assert.equal(imported?.name, 'Imported');
+  dialog.path = join(dir, 'Original.mtsw');
+  writeFileSync(dialog.path, serializeWorkbook(series()));
+  assert.equal((await host.importStructured())?.name, 'Original.mtsw');
+});
+
 test('editing noncanonical YAML requires consent once and checks disk changes after the dialog', async (t) => {
   const { host, dir, dialog } = setup(t);
   const file = (dialog.path = join(dir, 'notes.mtsw'));
@@ -208,6 +291,10 @@ test('validation runs on both files and snapshots before writing or running them
   await assert.rejects(host.open());
   writeFileSync(dialog.path, 'project: {calibration: [1, 2, 3]}');
   await assert.rejects(host.open(), /no cells/);
+  writeFileSync(dialog.path, 'cells: [private-value\n');
+  await assert.rejects(host.open(), {
+    message: 'Invalid workbook YAML at line 2. Check the document syntax.',
+  });
   writeFileSync(dialog.path, 'version: "3.0"\ncells: []');
   await assert.rejects(host.open(), /Unsupported workbook version/);
   writeFileSync(dialog.path, 'invalid');
@@ -612,11 +699,22 @@ test('v3.0 host supports v2.0 workbooks, multi-format export, structured import,
       [0, 1, 0],
     ],
   };
+  const source = join(dir, 'original.mtsw');
+  const yaml = serializeWorkbook(series());
+  writeFileSync(source, yaml);
   for (const fmt of ['gltf', 'glb', 'usda', 'svg'] as const) {
     dialog.path = join(dir, `surface.${fmt}`);
+    linkSync(source, dialog.path);
     assert.equal(await host.exportScene(spec, fmt, 'Surface'), true);
+    assert.equal(readFileSync(source, 'utf8'), yaml);
     assert.ok(readFileSync(dialog.path).length > 32);
   }
+  dialog.path = join(dir, 'archive.svg');
+  const archive = packWorkbook(Buffer.from(yaml));
+  writeFileSync(dialog.path, archive);
+  await assert.rejects(host.exportScene(spec, 'svg'), /ZIP archive/);
+  await assert.rejects(host.exportFormat(series(), 'graph-svg'), /ZIP archive/);
+  assert.deepEqual(readFileSync(dialog.path), Buffer.from(archive));
 
   // 6. Backend controls and diagnostics
   const diag = await host.configureBackend('js');

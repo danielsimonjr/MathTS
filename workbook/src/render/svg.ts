@@ -63,6 +63,16 @@ export function renderChart(
   yRaw: unknown,
   format: 'svg' | 'tikz' = 'svg'
 ): string {
+  return renderChartWithData(spec, xRaw, yRaw, format).markup;
+}
+
+/** Keep the table and image on the same normalized values, including matrices and units. */
+export function renderChartWithData(
+  spec: ChartSpec,
+  xRaw: unknown,
+  yRaw: unknown,
+  format: 'svg' | 'tikz' = 'svg'
+): { markup: string; xs: number[]; ys: number[] } {
   const xs = toNums(xRaw);
   const ys = toNums(yRaw);
   const opts =
@@ -76,7 +86,6 @@ export function renderChart(
         }
       : { title: spec.title, xLabel: spec.xLabel, yLabel: spec.yLabel };
   const { line, scatter, bar } = getPlotModule();
-  if (spec.type === 'scatter') return scatter(xs, ys, opts);
-  if (spec.type === 'bar') return bar(xs, ys, opts);
-  return line(xs, ys, opts);
+  const render = spec.type === 'scatter' ? scatter : spec.type === 'bar' ? bar : line;
+  return { markup: render(xs, ys, opts), xs, ys };
 }

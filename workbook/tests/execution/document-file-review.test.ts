@@ -14,6 +14,7 @@ import { parseWorkbook, serializeWorkbook } from '../../src/document/parser.js';
 import { createDocument, readDocument, saveDocument } from '../../src/execution/document-file.js';
 import { writeFileAtomic } from '../../src/execution/fs-atomic.js';
 import { Session } from '../../src/execution/session.js';
+import { dispatch } from '../../src/cli.js';
 
 const source =
   '\uFEFF# retain me\r\ncustom: value\r\ncells:\r\n  - {id: x, code: "1", depends_on: []}\r\n';
@@ -26,6 +27,33 @@ beforeEach(() => {
 afterEach(() => rmSync(dir, { force: true, recursive: true }));
 
 describe('saving existing workbooks', () => {
+  it.each(['cells: [\n', 'cells: []\ncells: []\n'])(
+    'refuses to open, import or replace broken YAML: %s',
+    async (invalid) => {
+      const good = createDocument(join(dir, 'good.mtsw'), source);
+      const session = new Session();
+      session.open(good.path);
+      writeFileSync(path, invalid);
+      expect(() => readDocument(path)).toThrow(/sequence|unique/i);
+      expect(() => session.open(path)).toThrow(/sequence|unique/i);
+      expect(session.path).toBe(good.path);
+      expect(session.workbook?.cells[0].id).toBe('x');
+      const target = join(dir, 'recovery.mdz');
+      for (const args of [
+        ['validate', path],
+        ['run', path, '--write'],
+        ['new', '--force', '-o', path],
+        ['import', path, '-o', target],
+      ]) {
+        const result = await dispatch([...args, '--json']);
+        expect(result.exitCode).toBe(1);
+        expect(JSON.parse(result.stdout).problems.join(' ')).toMatch(/sequence|unique/i);
+      }
+      expect(existsSync(target)).toBe(false);
+      expect(readFileSync(path, 'utf8')).toBe(invalid);
+    }
+  );
+
   it('names the sibling lock and requires confirming writer inactivity before removal', () => {
     const original = createDocument(path, source);
     const model = parseWorkbook(original.content).workbook!;

@@ -1,6 +1,6 @@
 # @danielsimonjr/mathts-workbook
 
-Headless runtime for MathTS scientific notebooks in YAML (`.mtsw`) or the opt-in MDZ workbook profile (`.mdz`). Load a workbook, run its cells in dependency order, and verify results — all from the terminal or programmatically.
+Headless runtime for MathTS scientific notebooks in YAML (`.mtsw`) or the MDZ workbook profile (`.mdz`). Load a workbook, run its cells in dependency order, and verify results — all from the terminal or programmatically.
 
 > **Scope:** This is the headless v1 — a CLI and runtime. Code cells evaluate **MathTS expressions** (via the sandboxed expression engine), not arbitrary TypeScript. A desktop GUI is a separate, later project that builds on this runtime.
 
@@ -37,7 +37,7 @@ mtsw graph example.mtsw -f dot          # Graphviz `digraph deps { ... }`
 mtsw capabilities --json                # version, supported cell types, feature flags
 mtsw templates --json                   # available `new` templates
 
-# Scaffold a new workbook (<name>.mtsw) from a template.
+# Scaffold a new workbook (<name>.mdz) from a template.
 mtsw new my-notebook                    # basic template; refuses to overwrite
 mtsw new my-notebook -t basic --force   # overwrite an existing file
 
@@ -63,7 +63,7 @@ mtsw meta get example.mtsw             # show workbook metadata
 mtsw meta set example.mtsw --title "My Notebook" --author Ada --tags physics,demo
 
 # Scaffold a workbook (templates: basic | empty | chart; -o writes to any path).
-mtsw new notebook                        # notebook.mtsw in the CWD (basic template)
+mtsw new notebook                        # notebook.mdz in the CWD (basic template)
 mtsw new draft --empty -o docs/draft.mtsw    # blank workbook at an explicit path
 mtsw new demo -t chart                       # a line-chart example workbook
 
@@ -122,8 +122,9 @@ outputs); a whole-run failure such as a dependency cycle fails loudly rather tha
 emitting a misleading document.
 
 **`export --format ipynb` (Jupyter notebook).** Renders the same run report to a
-structurally conformant **nbformat v4** JSON document: `markdown` cells map to
-notebook markdown cells; every other cell type (`code`, `equation`, `test`, `data`,
+**nbformat 4.5** JSON document. Each cell has a unique ID. Valid source IDs are
+retained and missing or duplicate IDs receive deterministic replacements.
+Markdown cells remain Markdown. Every other cell type (`code`, `equation`, `test`, `data`,
 `visualization`) maps to a notebook code cell, with a computed result becoming an
 `execute_result` output (`data['text/plain']`), an error becoming an `error` output,
 and a chart becoming a `display_data` output (inline SVG). Shares the same
@@ -171,14 +172,15 @@ the document ID and creation time, and regenerate the preview and both digests. 
 ambiguous or lossy edit fails before replacement. Extract the source for a manual edit
 if this happens. Changes to cells invalidate stale dependent outputs.
 
-## Native MDZ preview
+## Native MDZ workbooks
 
-Use an explicit `.mdz` suffix or `--format mdz`. A bare `mtsw new study` still creates
-`study.mtsw`. Editing an existing file keeps its format. The [desktop workbench](https://github.com/danielsimonjr/MathTS/tree/main/workbench)
+`mtsw new study` creates `study.mdz`. For a text file, use `mtsw new study.mtsw`
+or `mtsw new study --format mtsw`. A conflicting suffix and flag fail before writing.
+Editing an existing file keeps its format. The [desktop workbench](https://github.com/danielsimonjr/MathTS/tree/main/workbench)
 also has **Save as MDZ** and **Save as YAML** commands.
 
 ```sh
-mtsw new study.mdz
+mtsw new study
 mtsw validate study.mdz
 mtsw describe study.mdz --preview
 mtsw describe study.mdz --json
@@ -251,7 +253,7 @@ try {
 
 Share a workbook as one `.mdz` file that includes an offline Markdown preview
 and the exact original YAML. [The MDZ adoption plan](https://github.com/danielsimonjr/MathTS/issues/3168)
-tracks the remaining work to make MDZ the default for new workbooks.
+records the rollout, compatibility checks and recovery tests.
 
 ```sh
 mtsw pack example.mtsw -o example.mdz
@@ -314,35 +316,61 @@ A generic ZIP with a YAML attachment cannot be extracted as a workbook.
 Extraction checks the envelope, manifest binding, permissions, both SHA-256
 digests and the regenerated preview before writing any source.
 
-### Preview limits and rollout
+### Compatibility, recovery and rollback
 
-The preview keeps the YAML creation default. Use the same file extensions with
-the Node API, CLI, JSON-RPC sessions and desktop editor. Legacy clients that
+The default applies to **new version 1 workbooks**. It changes the output filename
+and the execution policy. Inspect an archive before running it with `--trust`.
+Opening, inspecting, extracting or saving it never grants execution permission.
+
+| Workflow                                                 | New file                 | Keep YAML                                               |
+| -------------------------------------------------------- | ------------------------ | ------------------------------------------------------- |
+| `mtsw new study` or v1 `mtsw import -o study`            | `study.mdz`              | Use `study.mtsw` or `--format mtsw`                     |
+| Library creation or session Save As with a new bare name | `study.mdz`              | Supply a `.mtsw` filename                               |
+| Workbench first Save                                     | Suggests `.mdz`          | Choose **Save as YAML**                                 |
+| Existing file or in-place edit                           | Original format and path | No conversion required                                  |
+| Version 2.0                                              | YAML only                | Save a separate YAML copy before upgrading a v1 archive |
+
+Set `MATHTS_WORKBOOK_DEFAULT_FORMAT=mtsw` before starting the CLI, server or
+desktop app to restore YAML creation. Remove it or set it to `mdz` to switch back.
+Explicit filenames take precedence. The library preserves literal extensionless
+YAML paths on rollback and for v2. Use the returned path for subsequent reads.
+Check `mtsw capabilities --json` or `capabilitiesInfo().formats.default` for the
+effective v1 setting. Rollback leaves archives readable and editable.
+
+Workbook 0.9 and Workbench 0.2 use the previous YAML default and support explicit
+v1 MDZ files. Both formats remain supported in this release with no scheduled
+YAML removal. Scripts pinned to older versions can request `.mtsw` explicitly.
+For Git reviews, use YAML as the working file or extract old and new archives
+into separate paths and run `git diff --no-index old.mtsw new.mtsw`.
+Merge the source and pack a new archive. Keep the originals until validation
+and extraction succeed.
+
+Legacy clients that
 only understand YAML can continue to edit an extracted copy. Keep the last
 verified document and the original archive as separate backups. If recovery
 fails validation, restore a known good revision. A `.mtsw.lock` next to a
 document may indicate another writer. Confirm that no writer is active before
 removing a lock left behind by an interrupted save.
 
-The initial Linux x64 measurements below used locally packed packages on a
-shared four-CPU host. Times are median milliseconds to read and parse, then
-to save one title edit. Each process ran one warm-up and five measured pairs.
-Peak memory includes imports and the untimed reopen and recovery checks.
+### Performance and verification
 
-| Source                               | Node 22.24 read / save | Node 24.22 read / save | Peak process memory |
-| ------------------------------------ | ---------------------: | ---------------------: | ------------------: |
-| basic-workbook, 13 cells             |                 5 / 16 |                 8 / 30 |             418 MiB |
-| lightspeed, 20 cells                 |                 6 / 28 |                 6 / 19 |             422 MiB |
-| 1,024 annotated cells, 526,692 bytes |            349 / 1,259 |            856 / 1,601 |           1,217 MiB |
+On a shared four-CPU Linux x64 host, two runs of the optimized workbook build
+on Node 22.24 and 24.22 met the warm median budgets. Each process discarded
+one warm-up pair and timed five reads with parsing and five title saves.
+Reopen, stable document identity and byte-exact recovery checks ran after every
+save. Peak process memory includes those checks and package imports.
 
-For the preview, aim for under 100 ms per operation on the two examples and
-under one second per operation and 1 GiB peak memory on the larger input.
-Large saves exceeded both targets. Keep large edits off the UI thread.
-The installed-package checks cover Linux on Node 22 and macOS and Windows on
-Node 24. Review performance on dedicated machines, keyboard and screen reader
-access to previews and charts, and feedback from workbook users before changing
-the default. Follow [the adoption review](https://github.com/danielsimonjr/MathTS/issues/3168)
-for test results and remaining limits.
+| Input                                          | Median read | Median save | Peak memory |
+| ---------------------------------------------- | ----------: | ----------: | ----------: |
+| Basic and lightspeed examples                  |      ≤15 ms |      ≤15 ms |      86 MiB |
+| 1,024 annotated cells (526,692 bytes), Node 22 |  323–406 ms |  300–304 ms |     277 MiB |
+| Same document, Node 24                         |  250–309 ms |  260–307 ms |     349 MiB |
+
+Targets are under 100 ms per example operation and under one second per large
+operation with peak memory below 1 GiB on the large file. A cold operation
+took 1.24 seconds. These figures describe the measured host. Latency can vary
+with load. See [the adoption review](https://github.com/danielsimonjr/MathTS/issues/3168)
+for the test matrix and limitations.
 
 ## Programmatic API
 

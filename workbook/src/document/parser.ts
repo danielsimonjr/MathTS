@@ -277,17 +277,19 @@ function mapCell(raw: unknown, index: number, errors: string[], v2: boolean): Ce
  */
 export function parseWorkbook(content: string): ParseResult {
   try {
-    if (!content.trim()) {
-      return { success: false, errors: ['Empty workbook content'] };
-    }
-
-    return parseWorkbookDocument(parseYamlHardened(content));
+    return parseWorkbookSource(content);
   } catch (error) {
     return {
       success: false,
       errors: [`Parse error: ${error instanceof Error ? error.message : String(error)}`],
     };
   }
+}
+
+/** Let syntax errors abort file reads before a partial snapshot can be opened or replaced. */
+export function parseWorkbookSource(content: string): ParseResult {
+  if (!content.trim()) return { success: false, errors: ['Empty workbook content'] };
+  return parseWorkbookDocument(parseYamlHardened(content));
 }
 
 /** Apply the same model rules to a prevalidated YAML document from a distribution package. */
@@ -625,7 +627,13 @@ export function importWorkbook(input: string): ParseResult {
     root.runtime && typeof root.runtime === 'object' && !Array.isArray(root.runtime)
       ? (root.runtime as RuntimeConfig)
       : ({ engine: 'mathts', execution: 'reactive' } as RuntimeConfig);
-  const version = typeof root.version === 'string' ? root.version : '1.0';
+  // Structured imports generate fresh source. Normalize v1 to the MDZ profile
+  // spelling and retain numeric v2 so it always stays on the YAML path.
+  const importedVersion =
+    typeof root.version === 'string' || typeof root.version === 'number'
+      ? String(root.version)
+      : '1.0';
+  const version = importedVersion === '1' ? '1.0' : importedVersion;
 
   const workbook: Workbook = { version, metadata, runtime, cells };
   // The hardened reader has already decoded the entire input. Validate the

@@ -40,9 +40,9 @@ Usage:
   mtsw graph <file> [-f mermaid|dot]        Print the dependency graph
   mtsw strip <file> [-w|--write]            Strip outputs (stdout, or -w to rewrite)
   mtsw new <name> [-t basic|empty|chart] [--empty] [-o <path>] [--force] [--json]
-                  [--format mtsw|mdz]        Scaffold YAML by default. Use a .mdz name
-                                            or --format mdz to create an archive.
-  mtsw import [<file>] [-o out.mtsw|out.mdz] [--json]
+                  [--format mtsw|mdz]        Create a v1 workbook (default .mdz).
+                                            Use .mtsw or --format mtsw for YAML.
+  mtsw import [<file>] [-o <path> [--format mtsw|mdz]] [--json]
                                             Create a workbook from an MDZ file or a
                                             structured JSON/YAML document (file or
                                             stdin). Print YAML if -o is absent.
@@ -94,6 +94,9 @@ Options:
   -V, --version  Show version
 
 Notes:
+  Bare v1 names default to MDZ. Set MATHTS_WORKBOOK_DEFAULT_FORMAT=mtsw to
+  restore YAML creation. Version 2 requires YAML. Existing files keep their
+  format. See capabilities for the active default.
   --json output is a single envelope on stdout: { schemaVersion, command, ok,
   data, problems }. The envelope is emitted even on failure; exit code mirrors
   'ok' (GUI clients should read 'ok', not the exit code).

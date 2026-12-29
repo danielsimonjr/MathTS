@@ -36,6 +36,7 @@ const WB = [
 ].join('\n');
 
 interface RawCell {
+  id: string;
   cell_type: string;
   source: unknown;
   metadata: unknown;
@@ -70,6 +71,33 @@ describe('toIpynb — nbformat v4 structural conformance', () => {
   it('(a) parses as JSON', () => {
     const text = toIpynb(buildDoc());
     expect(() => JSON.parse(text)).not.toThrow();
+  });
+
+  it('emits stable, unique nbformat 4.5 IDs without taking another cell’s ID', () => {
+    const doc = buildDoc();
+    doc.cells.push(
+      { type: 'code', content: '1', id: 'cell-1' },
+      { type: 'code', content: '2', id: 'x' },
+      { type: 'markdown', content: 'Text', id: 'not valid' },
+      { type: 'code', content: '3', id: 'a'.repeat(65) },
+      { type: 'code', content: '4', id: 'Z_'.repeat(32) }
+    );
+    const nb = JSON.parse(toIpynb(doc)) as RawNotebook;
+    expect(nb.nbformat_minor).toBe(5);
+    const ids = nb.cells.map((cell) => cell.id);
+    expect(ids).toEqual([
+      'cell-2',
+      'x',
+      't',
+      'bad',
+      'cell-1',
+      'cell-3',
+      'cell-4',
+      'cell-5',
+      'Z_'.repeat(32),
+    ]);
+    expect(new Set(ids).size).toBe(nb.cells.length);
+    expect(toIpynb(doc)).toEqual(JSON.stringify(nb, null, 2));
   });
 
   it('(b) has valid top-level nbformat v4 structure', () => {

@@ -8,8 +8,8 @@ const workbench: Workbench = {
   importStructured: () => ipcRenderer.invoke('workbench:importStructured'),
   save: (file) => ipcRenderer.invoke('workbench:save', file),
   exportHtml: (workbook, token) => ipcRenderer.invoke('workbench:exportHtml', workbook, token),
-  exportFormat: (workbook, format, token) =>
-    ipcRenderer.invoke('workbench:exportFormat', workbook, format, token),
+  exportFormat: (workbook, format, token, statuses) =>
+    ipcRenderer.invoke('workbench:exportFormat', workbook, format, token, statuses),
   exportScene: (spec, format, title) =>
     ipcRenderer.invoke('workbench:exportScene', spec, format, title),
   renderGraph: (cells, statuses, format) =>

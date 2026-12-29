@@ -52,6 +52,17 @@ describe('toHTML', () => {
     expect(out).toContain('Undefined symbol');
   });
 
+  it.each([
+    [{ passed: true }, 'Passed'],
+    [{ passed: false }, 'Failed'],
+    [{}, 'Not run'],
+    [{ error: 'invalid input', passed: true }, 'Error'],
+  ] as const)('labels test status %o in words and hides the decorative glyph', (result, label) => {
+    const out = toHTML(doc([{ type: 'test', content: '2 + 2 == 4', ...result }]));
+    expect(out).toContain('<span class="badge" aria-hidden="true">');
+    expect(out).toContain('>' + label + '</span>');
+  });
+
   it('escapes all user content (XSS-safe)', () => {
     const out = toHTML(
       doc(

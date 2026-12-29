@@ -18,7 +18,9 @@ const POLLUTION_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
  * callers that should fail closed use {@link parseYamlSafe}.
  */
 export function parseYamlHardened(content: string): unknown {
-  return parseYaml(content, { schema: 'core', merge: false, logLevel: 'silent' });
+  // yaml's "silent" mode also returns partial documents after syntax errors.
+  // Keep warnings quiet while rejecting truncation, duplicate keys and extra documents.
+  return parseYaml(content, { schema: 'core', merge: false, logLevel: 'error' });
 }
 
 /**

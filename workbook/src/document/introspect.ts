@@ -5,7 +5,7 @@
  */
 
 import { getFunctionsSync } from '../execution/lazy-functions.js';
-import { VERSION, SCHEMA_VERSION, COMMAND_NAMES } from './contract.js';
+import { VERSION, SCHEMA_VERSION, COMMAND_NAMES, defaultWorkbookFormat } from './contract.js';
 import { SUPPORTED_CELL_TYPES } from './parser.js';
 
 let functionsCache: { functions: string[]; constants: string[] } | undefined;
@@ -40,12 +40,17 @@ const CELL_SCHEMAS: Record<string, string> = {
     'data = a dependency cell id (numeric array) or an inline array',
 };
 
-/** Capabilities payload — version, cell types, command list, feature flags. */
+/**
+ * Report CLI and session capabilities, including the current v1 creation default.
+ * Version 2 workbooks always require YAML. Explicit filenames override the default.
+ * @returns Engine version, document formats, cell types, commands and feature flags.
+ * @throws If MATHTS_WORKBOOK_DEFAULT_FORMAT is set to an unsupported value.
+ */
 export function capabilitiesInfo(): {
   name: string;
   version: string;
   schemaVersion: typeof SCHEMA_VERSION;
-  formats: { supported: string[]; default: string; requiresTrust: string[] };
+  formats: { supported: string[]; default: 'mdz' | 'mtsw'; requiresTrust: string[] };
   cellTypes: { supported: string[]; deferred: string[] };
   cellSchemas: Record<string, string>;
   commands: string[];
@@ -55,7 +60,11 @@ export function capabilitiesInfo(): {
     name: 'mtsw',
     version: VERSION,
     schemaVersion: SCHEMA_VERSION,
-    formats: { supported: ['mtsw', 'mdz'], default: 'mtsw', requiresTrust: ['mdz'] },
+    formats: {
+      supported: ['mtsw', 'mdz'],
+      default: defaultWorkbookFormat(),
+      requiresTrust: ['mdz'],
+    },
     cellTypes: {
       supported: [...SUPPORTED_CELL_TYPES],
       deferred: ['tensor', 'export'],

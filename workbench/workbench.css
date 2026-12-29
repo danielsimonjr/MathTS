@@ -397,7 +397,7 @@ h1 {
 }
 .editor textarea::placeholder {
   color: var(--muted);
-  opacity: 0.75;
+  opacity: 1;
 }
 .editor textarea:focus {
   background: white;

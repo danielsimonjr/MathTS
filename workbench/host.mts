@@ -1,11 +1,13 @@
 import { randomUUID } from 'node:crypto';
-import { lstatSync, readFileSync, writeFileSync } from 'node:fs';
+import { lstatSync, readFileSync } from 'node:fs';
 import { basename, extname, resolve } from 'node:path';
 import { Worker } from 'node:worker_threads';
 import { Unit } from '@danielsimonjr/mathts-core';
 import {
+  capabilitiesInfo,
   configureBackend,
   getBackendDiagnostics,
+  isV2Version,
   type BackendDiagnostics,
   type WorkbookBackendPreference,
   type Cell,
@@ -36,6 +38,7 @@ import {
   exportValidatedWorkbookToFormat,
   importStructuredWorkbook,
   isExportFormat,
+  writeVisualizationExport,
   type ExportFormat,
 } from './export-io.mjs';
 import { disposePreviewWorker, preview } from './preview.mjs';
@@ -210,8 +213,13 @@ export class DesktopHost implements Workbench {
     checkPath(path, '.json', '.yaml', '.yml', '.mtsw');
     const source = readFileSync(path, 'utf8');
     const workbook = importStructuredWorkbook(source);
-    const stem = basename(path, extname(path));
-    return { name: stem + '.mtsw', token: '', workbook };
+    // A structured import is an unsaved tab. Keep an explicit workbook suffix,
+    // but do not invent one for JSON/YAML or treat a .mdz.json file as an archive.
+    const name =
+      extname(path).toLowerCase() === '.mtsw'
+        ? basename(path)
+        : basename(path, extname(path)).replace(/\.(mdz|mtsw)$/i, '');
+    return { name, token: '', workbook };
   }
 
   async save(file: SaveFile) {
@@ -229,13 +237,18 @@ export class DesktopHost implements Workbench {
     });
     if (!prepared || this.disposed) return null;
     const { snapshot, normalize } = prepared;
-    const extension = saveAs && format ? format : (current?.format ?? 'mtsw');
+    // A linked tab owns its format. Only a fresh, unqualified v1 save needs
+    // the live creation default, including the operator's YAML rollback.
+    const named = extname(name.trim()).toLowerCase().slice(1);
+    const explicit =
+      current && !saveAs
+        ? current.format
+        : (format ?? current?.format ?? (named === 'mdz' || named === 'mtsw' ? named : undefined));
+    const v2 = isV2Version(snapshot.version);
+    const extension = explicit ?? (v2 ? 'mtsw' : capabilitiesInfo().formats.default);
     if (extension !== 'mdz' && extension !== 'mtsw')
       throw new Error('Unsupported workbook format.');
-    if (
-      (extension === 'mdz' || current?.format === 'mdz') &&
-      ['2', '2.0'].includes(snapshot.version)
-    ) {
+    if ((extension === 'mdz' || current?.format === 'mdz') && v2) {
       throw new Error('MDZ supports version 1.0. Save a YAML (.mtsw) copy before upgrading.');
     }
     const suggested = suggestedName(name.trim().replace(/\.(mdz|mtsw)$/i, ''));
@@ -253,7 +266,10 @@ export class DesktopHost implements Workbench {
     // Recheck both ownership and disk contents after the last dialog.
     if (token && this.documents.get(token) !== current)
       throw new Error('The document changed while saving.');
-    const info = checkPath(path, '.' + extension);
+    // A user may type either supported suffix into an unqualified first-save
+    // dialog. Explicit format choices and existing document links stay strict.
+    const info =
+      explicit || v2 ? checkPath(path, '.' + extension) : checkPath(path, '.mdz', '.mtsw');
     const createOnly = !sameTarget;
     if (createOnly) {
       if ([...this.documents.values()].some((entry) => samePath(entry.path, path))) {
@@ -285,10 +301,15 @@ export class DesktopHost implements Workbench {
     return this.exportFormat(workbook, 'html', token);
   }
 
-  async exportFormat(workbook: Workbook, format: ExportFormat, token?: string): Promise<boolean> {
+  async exportFormat(
+    workbook: Workbook,
+    format: ExportFormat | 'graph-svg',
+    token?: string,
+    statuses?: Record<string, CellGraphStatus>
+  ): Promise<boolean> {
     if (this.disposed) return false;
     if (this.exporting) throw new Error('An export is already running.');
-    if (typeof format !== 'string' || !isExportFormat(format)) {
+    if (format !== 'graph-svg' && (typeof format !== 'string' || !isExportFormat(format))) {
       throw new Error('Unsupported export format.');
     }
     const file = token !== undefined ? this.documents.get(token) : undefined;
@@ -300,11 +321,20 @@ export class DesktopHost implements Workbench {
       if (this.disposed) return false;
       const title =
         typeof snapshot.metadata.title === 'string' ? snapshot.metadata.title : undefined;
-      const ext = EXPORT_FORMATS[format].extension as SaveDialogExtension;
+      const ext =
+        format === 'graph-svg' ? 'svg' : (EXPORT_FORMATS[format].extension as SaveDialogExtension);
       const rawPath = await this.dialogs.save(suggestedName(title) + '.' + ext, ext);
       if (!rawPath || this.disposed) return false;
       const path = resolve(rawPath);
       checkPath(path, '.' + ext);
+      if (format === 'graph-svg') {
+        // Use the same diagram renderer as the displayed graph. Do not accept SVG
+        // bytes from the renderer process or route a graph to the 3D exporter.
+        const graph = await this.renderGraph(snapshot.cells, statuses, 'svg');
+        if (this.disposed || controller.signal.aborted) return false;
+        writeVisualizationExport(path, 'svg', graph.data);
+        return true;
+      }
       await exportValidatedWorkbookToFormat(
         {
           workbook: snapshot,
@@ -346,18 +376,13 @@ export class DesktopHost implements Workbench {
     try {
       const rawPath = await this.dialogs.save(suggestedName(title, 'Scene') + '.' + format, format);
       if (!rawPath || this.disposed) return false;
-      const path = resolve(rawPath);
-      checkPath(path, '.' + format);
-      if (format === 'glb') {
-        const bytes = exportSceneGlb(spec);
-        writeFileSync(path, bytes);
-      } else if (format === 'gltf') {
-        writeFileSync(path, exportSceneGltf(spec), 'utf8');
-      } else if (format === 'usda') {
-        writeFileSync(path, exportSceneUsda(spec), 'utf8');
-      } else {
-        writeFileSync(path, exportSceneSvg(spec), 'utf8');
-      }
+      const render = {
+        glb: exportSceneGlb,
+        gltf: exportSceneGltf,
+        usda: exportSceneUsda,
+        svg: exportSceneSvg,
+      }[format];
+      writeVisualizationExport(rawPath, format, render(spec));
       return true;
     } finally {
       this.exporting = undefined;

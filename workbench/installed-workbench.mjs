@@ -8,10 +8,19 @@ import { readDocument } from '@danielsimonjr/mathts-workbook';
 
 const dir = mkdtempSync(join(tmpdir(), 'MathTS Workbench '));
 const path = join(dir, 'Sample.mdz');
-const host = new DesktopHost({ open: async () => path, save: async () => path });
+const host = new DesktopHost({
+  open: async () => path,
+  save: async (name, extension) => join(dir, name + '.' + extension),
+});
+const previous = process.env.MATHTS_WORKBOOK_DEFAULT_FORMAT;
 try {
-  assert.ok(await host.save({ name: 'Sample', workbook: starter(), saveAs: true, format: 'mdz' }));
+  delete process.env.MATHTS_WORKBOOK_DEFAULT_FORMAT;
+  assert.ok(await host.save({ name: 'Sample', workbook: starter(), saveAs: false }));
   const first = readDocument(path);
+  assert.equal(first.format, 'mdz');
+  process.env.MATHTS_WORKBOOK_DEFAULT_FORMAT = 'mtsw';
+  assert.ok(await host.save({ name: 'Fallback', workbook: starter(), saveAs: false }));
+  assert.equal(readDocument(join(dir, 'Fallback.mtsw')).format, 'mtsw');
   const opened = await host.open();
   assert.ok(opened);
   opened.workbook.metadata.title = 'Updated by Workbench';
@@ -20,6 +29,8 @@ try {
   assert.equal(readDocument(path).documentId, first.documentId);
   console.log('Installed Workbench document worker OK', process.platform, process.version);
 } finally {
+  if (previous === undefined) delete process.env.MATHTS_WORKBOOK_DEFAULT_FORMAT;
+  else process.env.MATHTS_WORKBOOK_DEFAULT_FORMAT = previous;
   host.dispose();
   rmSync(dir, { recursive: true, force: true });
 }

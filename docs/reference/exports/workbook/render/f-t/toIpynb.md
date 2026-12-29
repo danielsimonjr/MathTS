@@ -21,7 +21,7 @@ Convert a workbook export document to a Jupyter notebook and return its JSON tex
 ## Details
 
 - `toIpynb(doc)` accepts a `RenderDoc`. Use `buildRenderDoc(workbook, null)` to include stored workbook results. The export copies the supplied values without running cells.
-- The notebook uses nbformat 4.5. Markdown cells remain Markdown. Other cells become code cells with MathTS source, and rendered charts use SVG display data.
+- The notebook uses nbformat 4.5. Every cell has a unique ID of up to 64 characters. Valid source IDs are preserved. Missing, duplicate or invalid IDs receive stable replacements. Markdown cells remain Markdown. Other cells become code cells with MathTS source, and rendered charts use SVG display data.
 - Ordinary outputs and completed assertions receive sequential execution counts. A cell without a result has a null count. Failed computations can carry a Jupyter error output.
 - The notebook stores title, author, description and tags under `metadata.mathts` when supplied.
 

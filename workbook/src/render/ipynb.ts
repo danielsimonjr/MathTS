@@ -140,7 +140,21 @@ function renderIpynbCell(cell: RenderCell, counter: Counter): IpynbCell {
 /** Render a document structure to a Jupyter notebook (nbformat v4) JSON string. */
 export function toIpynb(doc: RenderDoc): string {
   const counter: Counter = { n: 1 };
-  const cells = doc.cells.map((cell) => renderIpynbCell(cell, counter));
+  // nbformat 4.5 requires a unique ID on every cell, including Markdown.
+  // Reserve later source IDs before assigning fallbacks to anonymous cells.
+  const reserved = new Set(doc.cells.map((cell) => cell.id));
+  const assigned = new Set<string>();
+  let next = 1;
+  const cells = doc.cells.map((cell) => {
+    let id = cell.id;
+    if (!id || !/^[a-zA-Z0-9_-]{1,64}$/.test(id) || assigned.has(id)) {
+      do {
+        id = `cell-${next++}`;
+      } while (reserved.has(id));
+    }
+    assigned.add(id);
+    return { id, ...renderIpynbCell(cell, counter) };
+  });
 
   const mathts: Record<string, unknown> = {};
   if (doc.title !== undefined) mathts.title = doc.title;

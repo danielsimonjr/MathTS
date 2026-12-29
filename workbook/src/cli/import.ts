@@ -1,8 +1,9 @@
 import { readFileSync } from 'node:fs';
-import { saveDocument, type DocumentFile } from '../execution/document-file.js';
+import { parseArgs } from 'node:util';
+import { saveDocument, savedPath, type DocumentFile } from '../execution/document-file.js';
 import { serializeWorkbook, importWorkbook, parseWorkbook } from '../document/parser.js';
 import { type CommandResult } from './types.js';
-import { jsonEnvelope, firstPositional, flagValue, readFile, errMessage } from './helpers.js';
+import { jsonEnvelope, readFile, errMessage, workbookTarget } from './helpers.js';
 
 /**
  * Convert structured JSON/YAML or verified MDZ into a workbook (`mtsw import`). Input comes from a
@@ -20,7 +21,30 @@ export function importCommand(args: string[]): CommandResult {
       ? { stdout: jsonEnvelope('import', false, null, problems), stderr: '', exitCode: 1 }
       : { stdout: '', stderr: problems.join('\n'), exitCode: 1 };
 
-  const file = firstPositional(args);
+  let file: string | undefined;
+  let outPath: string | undefined;
+  try {
+    const { values, positionals } = parseArgs({
+      args,
+      allowPositionals: true,
+      options: {
+        output: { type: 'string', short: 'o', multiple: true },
+        format: { type: 'string', short: 'f', multiple: true },
+        json: { type: 'boolean' },
+      },
+    });
+    if (positionals.length > 1 || (values.output?.length ?? 0) > 1)
+      return fail(['Specify one input and at most one output path']);
+    file = positionals[0];
+    outPath = values.output?.[0];
+    if (values.output && !outPath?.trim()) return fail(['Missing import output path']);
+    if (values.format) {
+      if (!outPath) return fail(['--format requires an import output path (-o)']);
+      outPath = workbookTarget(outPath, values.format).target;
+    }
+  } catch (error) {
+    return fail([errMessage(error)]);
+  }
   let original: DocumentFile | undefined;
   let input: string;
   if (!file || file === '-') {
@@ -41,12 +65,10 @@ export function importCommand(args: string[]): CommandResult {
   if (!result.success || !result.workbook) return fail(result.errors ?? ['Import failed']);
   const count = result.workbook.cells.length;
 
-  const outPath = flagValue(args, '-o') ?? flagValue(args, '--output');
-  if (!outPath && (args.includes('-o') || args.includes('--output')))
-    return fail(['Missing import output path']);
   if (outPath) {
     try {
-      saveDocument(outPath, result.workbook, original, { createOnly: true });
+      const saved = saveDocument(outPath, result.workbook, original, { createOnly: true });
+      outPath = savedPath(outPath, saved);
     } catch (error) {
       return fail([`Failed to write '${outPath}': ${errMessage(error)}`]);
     }

@@ -155,11 +155,14 @@ port.on('message', (request: DocumentRequest) => {
   try {
     reply = { ok: true, value: processDocument(request) };
   } catch (error) {
-    // Native errors can expose paths. Send only a safe diagnostic, without the cause.
-    const message =
-      error instanceof Error && !('code' in error)
-        ? error.message
-        : 'The operation failed. Check the selected file and permissions.';
+    // Native errors can expose paths and YAML errors can quote private cell data.
+    let message = 'The operation failed. Check the selected file and permissions.';
+    if (error instanceof Error && error.name === 'YAMLParseError') {
+      const positions = 'linePos' in error ? error.linePos : undefined;
+      const line = Array.isArray(positions) ? positions[0]?.line : undefined;
+      const location = Number.isInteger(line) ? ' at line ' + line : '';
+      message = 'Invalid workbook YAML' + location + '. Check the document syntax.';
+    } else if (error instanceof Error && !('code' in error)) message = error.message;
     reply = { ok: false, error: message };
   }
   port.postMessage(reply);

@@ -12,7 +12,7 @@
 
 import { mathMLDocument, mathMLError } from '@danielsimonjr/mathts-expression';
 import { markdownToHtml } from './markdown.js';
-import { renderChart, type ChartSpec } from './svg.js';
+import { renderChartWithData, type ChartSpec } from './svg.js';
 
 /**
  * The chart of a `chart` cell: the chart settings and the raw x and y data.
@@ -94,13 +94,33 @@ function renderEquation(content: string, parse?: (expr: string) => unknown): str
   return `<figure class="cell cell-eq">${math}</figure>`;
 }
 
-function chartImage({ spec, x, y }: RenderChart, id?: string): string {
+function chartWithTable({ spec, x, y }: RenderChart, id?: string): string {
   const title = typeof spec.title === 'string' && spec.title.trim();
   const kind =
     spec.type === 'bar' ? 'Bar chart' : spec.type === 'scatter' ? 'Scatter plot' : 'Line chart';
   const label = title || id?.trim() || kind;
-  // The plot SVG has role="img". A callback keeps $& and $' in user labels literal.
-  return renderChart(spec, x, y, 'svg').replace(/^<svg\b/, () => `<svg aria-label="${esc(label)}"`);
+  const { markup, xs, ys } = renderChartWithData(spec, x, y);
+  // A callback keeps $& and $' in user labels literal.
+  const image = markup.replace(/^<svg\b/, () => `<svg aria-label="${esc(label)}"`);
+  // Match the plot package's positional pairing. A missing coordinate must not
+  // shift a later point onto a different row.
+  const rows: string[] = [];
+  const count = Math.min(xs.length, ys.length);
+  for (let i = 0; i < count; i++) {
+    if (Number.isFinite(xs[i]) && Number.isFinite(ys[i])) {
+      rows.push(`<tr><td>${xs[i]}</td><td>${ys[i]}</td></tr>`);
+    }
+  }
+  if (!rows.length) return image + '<p class="note">No chart data available.</p>';
+  const xLabel = (typeof spec.xLabel === 'string' && spec.xLabel.trim()) || 'X';
+  const yLabel = (typeof spec.yLabel === 'string' && spec.yLabel.trim()) || 'Y';
+  return (
+    image +
+    `<details class="chart-data"><summary>Data for ${esc(label)}</summary>` +
+    `<table><caption>${esc(label)}</caption><thead><tr>` +
+    `<th scope="col">${esc(xLabel)}</th><th scope="col">${esc(yLabel)}</th>` +
+    `</tr></thead><tbody>${rows.join('')}</tbody></table></details>`
+  );
 }
 
 function renderCell(cell: RenderCell, parse?: (expr: string) => unknown): string {
@@ -122,21 +142,26 @@ function renderCell(cell: RenderCell, parse?: (expr: string) => unknown): string
       const err = cell.error;
       let badge: string;
       let cls: string;
+      let status: string;
       if (err !== undefined) {
         badge = '⚠';
+        status = 'Error';
         cls = 'err';
       } else if (cell.passed === true) {
         badge = '✓';
+        status = 'Passed';
         cls = 'pass';
       } else if (cell.passed === false) {
         badge = '✗';
+        status = 'Failed';
         cls = 'fail';
       } else {
         badge = '○'; // never run / no cached result
+        status = 'Not run';
         cls = 'nrun';
       }
       const note = err !== undefined ? ` <span class="note">${esc(err)}</span>` : '';
-      return `<figure class="cell cell-test ${cls}"><span class="badge">${badge}</span> <code>${esc(cell.content)}</code>${note}</figure>`;
+      return `<figure class="cell cell-test ${cls}"><span class="badge" aria-hidden="true">${badge}</span><span>${status}</span> <code>${esc(cell.content)}</code>${note}</figure>`;
     }
     case 'data': {
       const val = cell.error !== undefined ? esc(cell.error) : esc(cell.output ?? '');
@@ -145,7 +170,9 @@ function renderCell(cell: RenderCell, parse?: (expr: string) => unknown): string
     case 'chart': {
       // Note is a <p>, not a second <figcaption> (a <figure> permits only one).
       const note = cell.note ? `<p class="note">⚠ ${esc(cell.note)}</p>` : '';
-      const image = cell.chart ? chartImage(cell.chart, cell.id) : '<p class="note">no chart</p>';
+      const image = cell.chart
+        ? chartWithTable(cell.chart, cell.id)
+        : '<p class="note">no chart</p>';
       return `<figure class="cell cell-chart">${cap}${image}${note}</figure>`;
     }
     default:
@@ -172,14 +199,18 @@ const STATIC_CSS = [
   '.cell-error{background:#fff0f0;border:1px solid #f3c0c0;color:var(--fail);border-radius:6px;padding:.5rem .9rem;margin-top:.4rem}',
   '.cell-eq{text-align:center;margin:1.3rem 0}',
   'math{font-size:1.15rem}',
-  '.cell-test{display:flex;align-items:center;gap:.5rem;font-size:.95rem}',
+  '.cell-test{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;font-size:.95rem}',
   '.cell-test .badge{font-weight:700;width:1.4rem;height:1.4rem;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;color:#fff}',
   '.cell-test.pass .badge{background:var(--pass)}',
   '.cell-test.fail .badge{background:var(--fail)}',
   '.cell-test.err .badge{background:#9a6700}',
-  '.cell-test.nrun .badge{background:#8a8a9a}',
+  '.cell-test.nrun .badge{background:var(--muted)}',
   '.cell-test .note{color:var(--fail);font-size:.85rem}',
   '.cell-chart{text-align:center}',
+  '.chart-data{overflow-wrap:anywhere}',
+  '.chart-data summary{cursor:pointer;color:var(--accent)}',
+  '.chart-data table{border-collapse:collapse;margin:1rem auto;font-variant-numeric:tabular-nums}',
+  '.chart-data th,.chart-data td{border:1px solid var(--border);padding:.25rem .75rem;text-align:right}',
   '.note{color:var(--muted)}',
 ].join('');
 

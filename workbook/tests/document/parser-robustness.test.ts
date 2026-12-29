@@ -1,15 +1,58 @@
 import { describe, it, expect } from 'vitest';
-import { parseWorkbook, stripOutputs, detectCellType } from '../../src/document/parser.js';
+import {
+  importWorkbook,
+  parseWorkbook,
+  stripOutputs,
+  detectCellType,
+} from '../../src/document/parser.js';
+import { validateChartSpecs } from '../../src/document/charts.js';
+import { dataCellHandler } from '../../src/execution/cell-registry.js';
 import type { Workbook } from '../../src/types.js';
 
 /**
  * Robustness / error-path coverage for the workbook parser.
  *
- * These exercise the defensive `catch` branch in `parseWorkbook` (which is
- * otherwise unreachable through normal string input) and edge cases of the
- * cell-type detection + output-stripping helpers.
+ * Exercise syntax failures, defensive input checks and edge cases of the
+ * cell-type detection and output-stripping helpers.
  */
 describe('parseWorkbook - error handling', () => {
+  it.each([
+    'cells: [\n',
+    'cells: [{id: x, code: "1"}',
+    'cells: []\ncells: []',
+    'cells: [{id: x, code: "1", code: "2"}]',
+    'metadata: {title: a, title: b}\ncells: []',
+    'cells: []\n---\ncells: []',
+    'cells: [*missing]',
+  ])('rejects malformed source without returning a partial document: %s', (input) => {
+    const result = parseWorkbook(input);
+    expect(result.success).toBe(false);
+    expect(result.workbook).toBeUndefined();
+    expect(result.errors?.[0]).toMatch(/^Parse error:/);
+    const imported = importWorkbook(input);
+    expect(imported.success).toBe(false);
+    expect(imported.errors?.[0]).toMatch(/^Invalid JSON\/YAML:/);
+  });
+
+  it('keeps valid BOM, CRLF, Unicode, comments, aliases and empty workbooks readable', () => {
+    const input =
+      '\uFEFF# note\r\nmetadata: {title: &title "α"}\r\ncells: [{id: a, markdown: *title}]\r\n';
+    expect(parseWorkbook(input).workbook?.cells[0].content).toBe('α');
+    expect(parseWorkbook('cells: []').success).toBe(true);
+  });
+
+  it('rejects malformed embedded YAML instead of using recovered data or chart values', () => {
+    const parseData = (content: string) =>
+      dataCellHandler.parse!(content, { id: 'xs', type: 'data', content });
+    expect(() => parseData('[1, 2')).toThrow(/sequence/i);
+    expect(() => parseData('{a: 1, a: 2}')).toThrow(/unique/i);
+    expect(parseData('[1, 2]')).toEqual([1, 2]);
+    const chart = parseWorkbook(
+      'cells: [{id: plot, visualization: "type: line\\ntype: bar"}]'
+    ).workbook!;
+    expect(validateChartSpecs(chart)[0]).toMatch(/invalid chart spec.*unique/i);
+  });
+
   it('should catch and report errors when content is null', () => {
     // `null.trim()` throws a TypeError, which must be caught and surfaced as a
     // structured parse failure rather than propagating.

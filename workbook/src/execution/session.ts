@@ -11,7 +11,7 @@ import type { Workbook, Cell, DependencyGraph, CellResult, RunResult, CellType }
 import { parseWorkbook } from '../document/parser.js';
 import { WorkbookExecutor } from './executor.js';
 import { buildDependencyGraph, getAncestors, getDependentsOfMany } from '../document/graph.js';
-import { readDocument, saveDocument, type DocumentFile } from './document-file.js';
+import { readDocument, saveDocument, savedPath, type DocumentFile } from './document-file.js';
 import { updateWorkbookResults } from './worker-protocol.js';
 import * as edit from '../document/edit.js';
 
@@ -213,7 +213,8 @@ export class Session {
 
   /**
    * Save atomically in the current format, or convert to a new destination by
-   * extension. A conflicting write leaves this session unchanged. Set
+   * extension. A new bare v1 destination defaults to .mdz. A conflicting write
+   * leaves this session unchanged. Set
    * `includeOutputs` to persist the current run cache alongside the source.
    */
   save(path?: string, options?: { includeOutputs?: boolean }): string {
@@ -227,9 +228,9 @@ export class Session {
     const saved = saveDocument(target, snapshot, this.file);
     this.file = saved;
     this.workbook = snapshot;
-    this.path = target;
+    this.path = savedPath(target, saved);
     this.dirty = false;
-    return target;
+    return this.path;
   }
 }
 

@@ -243,17 +243,15 @@ The runtime analyzes `import ... from '#cell-id'` patterns to build the dependen
 ## CLI Commands
 
 ```bash
-# Create new workbook
-mtsw new "My Workbook" --template tensor-physics
+# Create a v1 archive and review its source before granting consent
+mtsw new study
+mtsw describe study.mdz --preview
+mtsw run study.mdz --trust
 
-# Run workbook
+# Choose YAML explicitly for a text-based workflow
+mtsw new workbook.mtsw
 mtsw run workbook.mtsw
-
-# Run specific cell
-mtsw run workbook.mtsw --cell metric-def
-
-# Watch mode
-mtsw watch workbook.mtsw
+mtsw run workbook.mtsw --cell example
 
 # Validate
 mtsw validate workbook.mtsw
