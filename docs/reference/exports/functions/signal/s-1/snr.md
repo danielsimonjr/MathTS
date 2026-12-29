@@ -29,10 +29,15 @@ Signal-to-noise ratio.
 
 ### Basic Examples
 
+Measure a 16 Hz tone with a 43 Hz interferer at 1% of its amplitude. The interferer is outside the harmonic series, so it counts toward noise.
+
 ```ts
 const x = [];
-for (let k = 0; k < 64; k++) x.push(Math.sin((2 * Math.PI * k) / 8));
-snr(x, { fs: 64 }).snr; // => 293.7497160885298
+for (let k = 0; k < 256; k++) {
+  const t = k / 128;
+  x.push(Math.sin(2 * Math.PI * 16 * t) + 0.01 * Math.sin(2 * Math.PI * 43 * t));
+}
+Math.round(snr(x, { fs: 128 }).snr * 100) / 100; // => 40
 ```
 
 ## See Also

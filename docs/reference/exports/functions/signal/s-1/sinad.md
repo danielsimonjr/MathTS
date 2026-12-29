@@ -27,10 +27,15 @@ Signal to noise and distortion ratio.
 
 ### Basic Examples
 
+Add a second harmonic at 1% of the 16 Hz fundamental’s amplitude. The resulting distortion limits the ratio to 40 dB.
+
 ```ts
 const x = [];
-for (let k = 0; k < 64; k++) x.push(Math.sin((2 * Math.PI * k) / 8));
-sinad(x, { fs: 64 }).sinad; // => 294.4916446818252
+for (let k = 0; k < 256; k++) {
+  const t = k / 128;
+  x.push(Math.sin(2 * Math.PI * 16 * t) + 0.01 * Math.sin(2 * Math.PI * 32 * t));
+}
+Math.round(sinad(x, { fs: 128 }).sinad * 100) / 100; // => 40
 ```
 
 ## See Also
