@@ -204,20 +204,6 @@ function valuation(n: bigint, e: bigint): bigint {
   return k;
 }
 
-/** Reduce `num/den` to lowest terms with a positive denominator. */
-function reducePair(num: bigint, den: bigint): [bigint, bigint] {
-  if (den === 0n) {
-    throw new Error('Fraction denominator cannot be zero');
-  }
-  if (den < 0n) {
-    num = -num;
-    den = -den;
-  }
-  if (num === 0n) return [0n, 1n];
-  const g = gcd(num, den);
-  return [num / g, den / g];
-}
-
 /**
  * Set by {@link Fraction.fromReduced} for the duration of one constructor call: the arguments
  * are already in lowest terms with a positive denominator, so the constructor skips the gcd.
@@ -247,24 +233,75 @@ export class Fraction implements IFraction {
       return;
     }
     // Hot path: both arguments already integers. Every arithmetic method lands
-    // here, so skip the toRatio closure / type walk / cross-multiply.
+    // here, so skip the toRatio closure / type walk / cross-multiply / tuple alloc.
     if (typeof numerator === 'bigint' && typeof denominator === 'bigint') {
-      const [num, den] = reducePair(numerator, denominator);
-      this.numerator = num;
-      this.denominator = den;
+      if (denominator === 0n) throw new Error('Fraction denominator cannot be zero');
+      let num = numerator;
+      let den = denominator;
+      if (den < 0n) {
+        num = -num;
+        den = -den;
+      }
+      if (num === 0n) {
+        this.numerator = 0n;
+        this.denominator = 1n;
+        return;
+      }
+      if (den === 1n) {
+        this.numerator = num;
+        this.denominator = 1n;
+        return;
+      }
+      const g = gcd(num, den);
+      this.numerator = g === 1n ? num : num / g;
+      this.denominator = g === 1n ? den : den / g;
       return;
     }
     if (typeof numerator === 'number' && Number.isInteger(numerator)) {
       if (typeof denominator === 'bigint') {
-        const [num, den] = reducePair(BigInt(numerator), denominator);
-        this.numerator = num;
-        this.denominator = den;
+        if (denominator === 0n) throw new Error('Fraction denominator cannot be zero');
+        let num = BigInt(numerator);
+        let den = denominator;
+        if (den < 0n) {
+          num = -num;
+          den = -den;
+        }
+        if (num === 0n) {
+          this.numerator = 0n;
+          this.denominator = 1n;
+          return;
+        }
+        if (den === 1n) {
+          this.numerator = num;
+          this.denominator = 1n;
+          return;
+        }
+        const g = gcd(num, den);
+        this.numerator = g === 1n ? num : num / g;
+        this.denominator = g === 1n ? den : den / g;
         return;
       }
       if (typeof denominator === 'number' && Number.isInteger(denominator)) {
-        const [num, den] = reducePair(BigInt(numerator), BigInt(denominator));
-        this.numerator = num;
-        this.denominator = den;
+        if (denominator === 0) throw new Error('Fraction denominator cannot be zero');
+        let num = BigInt(numerator);
+        let den = BigInt(denominator);
+        if (den < 0n) {
+          num = -num;
+          den = -den;
+        }
+        if (num === 0n) {
+          this.numerator = 0n;
+          this.denominator = 1n;
+          return;
+        }
+        if (den === 1n) {
+          this.numerator = num;
+          this.denominator = 1n;
+          return;
+        }
+        const g = gcd(num, den);
+        this.numerator = g === 1n ? num : num / g;
+        this.denominator = g === 1n ? den : den / g;
         return;
       }
     }
@@ -273,9 +310,26 @@ export class Fraction implements IFraction {
       typeof denominator === 'number' &&
       Number.isInteger(denominator)
     ) {
-      const [num, den] = reducePair(numerator, BigInt(denominator));
-      this.numerator = num;
-      this.denominator = den;
+      if (denominator === 0) throw new Error('Fraction denominator cannot be zero');
+      let num = numerator;
+      let den = BigInt(denominator);
+      if (den < 0n) {
+        num = -num;
+        den = -den;
+      }
+      if (num === 0n) {
+        this.numerator = 0n;
+        this.denominator = 1n;
+        return;
+      }
+      if (den === 1n) {
+        this.numerator = num;
+        this.denominator = 1n;
+        return;
+      }
+      const g = gcd(num, den);
+      this.numerator = g === 1n ? num : num / g;
+      this.denominator = g === 1n ? den : den / g;
       return;
     }
 
@@ -634,32 +688,29 @@ export class Fraction implements IFraction {
   // ============================================================
 
   /**
-   * Shared add/subtract core: same-denominator or cross-multiply, with a bigint combiner.
-   */
-  private addSub(other: Scalar, combine: (a: bigint, b: bigint) => bigint): Fraction {
-    if (isFraction(other)) {
-      if (this.denominator === other.denominator) {
-        return new Fraction(combine(this.numerator, other.numerator), this.denominator);
-      }
-      const num = combine(this.numerator * other.denominator, other.numerator * this.denominator);
-      const den = this.denominator * other.denominator;
-      return new Fraction(num, den);
-    }
-    return this.addSub(Fraction.fromNumber(Number(other.valueOf())), combine);
-  }
-
-  /**
    * Addition: a/b + c/d = (ad + bc) / bd
    */
   add(other: Scalar): Fraction {
-    return this.addSub(other, (a, b) => a + b);
+    const rhs = isFraction(other) ? other : Fraction.fromNumber(Number(other.valueOf()));
+    const d1 = this.denominator;
+    const d2 = rhs.denominator;
+    if (d1 === d2) {
+      return new Fraction(this.numerator + rhs.numerator, d1);
+    }
+    return new Fraction(this.numerator * d2 + rhs.numerator * d1, d1 * d2);
   }
 
   /**
    * Subtraction: a/b - c/d = (ad - bc) / bd
    */
   subtract(other: Scalar): Fraction {
-    return this.addSub(other, (a, b) => a - b);
+    const rhs = isFraction(other) ? other : Fraction.fromNumber(Number(other.valueOf()));
+    const d1 = this.denominator;
+    const d2 = rhs.denominator;
+    if (d1 === d2) {
+      return new Fraction(this.numerator - rhs.numerator, d1);
+    }
+    return new Fraction(this.numerator * d2 - rhs.numerator * d1, d1 * d2);
   }
 
   /**
@@ -671,11 +722,16 @@ export class Fraction implements IFraction {
    */
   multiply(other: Scalar): Fraction {
     if (isFraction(other)) {
-      const g1 = gcd(this.numerator, other.denominator);
-      const g2 = gcd(other.numerator, this.denominator);
+      const a = this.numerator;
+      const b = this.denominator;
+      const c = other.numerator;
+      const d = other.denominator;
+      if (a === 0n || c === 0n) return Fraction.fromReduced(0n, 1n);
+      const g1 = d === 1n ? 1n : gcd(a, d);
+      const g2 = b === 1n ? 1n : gcd(c, b);
       return Fraction.fromReduced(
-        (this.numerator / g1) * (other.numerator / g2),
-        (this.denominator / g2) * (other.denominator / g1)
+        (g1 === 1n ? a : a / g1) * (g2 === 1n ? c : c / g2),
+        (g2 === 1n ? b : b / g2) * (g1 === 1n ? d : d / g1)
       );
     }
     return this.multiply(Fraction.fromNumber(Number(other.valueOf())));
@@ -690,14 +746,17 @@ export class Fraction implements IFraction {
         throw new Error('Division by zero');
       }
       // a/b ÷ c/d = a/b * d/c, with the sign of c moved onto the numerator of d/c.
+      const a = this.numerator;
+      const b = this.denominator;
+      if (a === 0n) return Fraction.fromReduced(0n, 1n);
       const negative = other.numerator < 0n;
       const p = negative ? -other.denominator : other.denominator;
       const q = negative ? -other.numerator : other.numerator;
-      const g1 = gcd(this.numerator, q);
-      const g2 = gcd(p, this.denominator);
+      const g1 = q === 1n ? 1n : gcd(a, q);
+      const g2 = b === 1n ? 1n : gcd(p, b);
       return Fraction.fromReduced(
-        (this.numerator / g1) * (p / g2),
-        (this.denominator / g2) * (q / g1)
+        (g1 === 1n ? a : a / g1) * (g2 === 1n ? p : p / g2),
+        (g2 === 1n ? b : b / g2) * (g1 === 1n ? q : q / g1)
       );
     }
     return this.divide(Fraction.fromNumber(Number(other.valueOf())));

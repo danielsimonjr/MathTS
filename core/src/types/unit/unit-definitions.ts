@@ -105,12 +105,57 @@ export const BASE_UNITS: Record<string, UnitDef> = {
 function tableUnit(name: string, dimensions: Dimensions, prefixable?: boolean): UnitDef {
   const row = getUnitRow(name);
   if (row === undefined) throw new Error(`unit-definitions: '${name}' is not in the unit table`);
-  const scale = readUnitScale(row.scale);
-  const def: UnitDef = { multiplier: exactScaleToNumber(scale), dimensions };
-  if (row.offset !== undefined) {
-    def.offset = exactScaleToNumber(multiplyExactScales(scale, readUnitScale(row.offset)));
-  }
+  const def: UnitDef = { multiplier: 0, dimensions };
   if (prefixable) def.prefixable = true;
+  Object.defineProperty(def, 'multiplier', {
+    enumerable: true,
+    configurable: true,
+    get() {
+      const value = exactScaleToNumber(readUnitScale(row.scale));
+      Object.defineProperty(def, 'multiplier', {
+        value,
+        enumerable: true,
+        writable: true,
+        configurable: true,
+      });
+      return value;
+    },
+    set(value: number) {
+      Object.defineProperty(def, 'multiplier', {
+        value,
+        enumerable: true,
+        writable: true,
+        configurable: true,
+      });
+    },
+  });
+  if (row.offset !== undefined) {
+    const offsetExpr = row.offset;
+    Object.defineProperty(def, 'offset', {
+      enumerable: true,
+      configurable: true,
+      get() {
+        const value = exactScaleToNumber(
+          multiplyExactScales(readUnitScale(row.scale), readUnitScale(offsetExpr))
+        );
+        Object.defineProperty(def, 'offset', {
+          value,
+          enumerable: true,
+          writable: true,
+          configurable: true,
+        });
+        return value;
+      },
+      set(value: number | undefined) {
+        Object.defineProperty(def, 'offset', {
+          value,
+          enumerable: true,
+          writable: true,
+          configurable: true,
+        });
+      },
+    });
+  }
   return def;
 }
 

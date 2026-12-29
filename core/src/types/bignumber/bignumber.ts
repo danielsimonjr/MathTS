@@ -163,7 +163,13 @@ let largePow10: { exponent: number; value: bigint } | undefined;
  * ones come from a cache (#1118).
  */
 function pow10(n: number): bigint {
-  if (n < POW10_CACHE_SIZE) return (pow10Cache[n] ??= 10n ** BigInt(n));
+  if (n < POW10_CACHE_SIZE) {
+    const cached = pow10Cache[n];
+    if (cached !== undefined) return cached;
+    const val = 10n ** BigInt(n);
+    pow10Cache[n] = val;
+    return val;
+  }
   if (largePow10?.exponent !== n) largePow10 = { exponent: n, value: 10n ** BigInt(n) };
   return largePow10.value;
 }
@@ -172,8 +178,14 @@ const pow10HalfCache: bigint[] = [];
 
 /** `10^n / 2` for `n >= 1`: the half of a rounding divisor. */
 function pow10Half(n: number): bigint {
-  if (n < POW10_CACHE_SIZE) return (pow10HalfCache[n] ??= pow10(n) / 2n);
-  return pow10(n) / 2n;
+  if (n < POW10_CACHE_SIZE) {
+    const cached = pow10HalfCache[n];
+    if (cached !== undefined) return cached;
+    const val = pow10(n) >> 1n;
+    pow10HalfCache[n] = val;
+    return val;
+  }
+  return pow10(n) >> 1n;
 }
 
 const LOG10_2 = Math.log10(2);
@@ -186,8 +198,10 @@ const NUMBER_DIGIT_LIMIT = 10n ** 300n;
  * one digit. A comparison with a power of ten then makes the count exact (#1118).
  */
 function digitCount(coefficient: bigint, min = 1): number {
-  // A sum has a few digits more than the precision: compare with the next powers of ten first.
-  for (let d = min; d < min + 3; d++) if (coefficient < pow10(d)) return d;
+  if (min > 1 || coefficient < 1000n) {
+    // A sum has a few digits more than the precision: compare with the next powers of ten first.
+    for (let d = min; d < min + 3; d++) if (coefficient < pow10(d)) return d;
+  }
   if (coefficient < NUMBER_DIGIT_LIMIT) {
     // A double holds the value to about 16 digits, so log10 gives the count to within one digit.
     let digits = Math.floor(Math.log10(Number(coefficient))) + 1;
@@ -225,24 +239,31 @@ const LARGE_ROUNDING_COEFFICIENT = pow10(POW10_CACHE_SIZE - 1);
 
 /** `floor(value^(1/n))` of a positive bigint, by Newton steps that fall onto the root. */
 function integerRoot(value: bigint, n: 2 | 3): bigint {
-  const exponent = BigInt(n);
-  const bits = value.toString(2).length;
-  let x = 1n << BigInt(Math.ceil(bits / n));
+  const hex = value.toString(16);
+  const bits = (hex.length - 1) * 4 + (32 - Math.clz32(parseInt(hex[0], 16)));
+  if (n === 2) {
+    let x = 1n << BigInt((bits + 1) >> 1);
+    for (;;) {
+      const y = (x + value / x) >> 1n;
+      if (y >= x) return x;
+      x = y;
+    }
+  }
+  let x = 1n << BigInt(Math.ceil(bits / 3));
   for (;;) {
-    const y = ((exponent - 1n) * x + value / x ** (exponent - 1n)) / exponent;
+    const y = ((x << 1n) + value / (x * x)) / 3n;
     if (y >= x) return x;
     x = y;
   }
 }
 
-/** At or above this coefficient, `normalize` tests the low bit before it divides by ten. */
+/** At or above this coefficient, `stripTrailingZeros` uses binary-splitting powers of ten. */
 const BIT_TEST_LIMIT = 10n ** 40n;
 
 /** True when a positive coefficient ends in a decimal zero. */
 function endsInZero(coefficient: bigint): boolean {
-  // An odd coefficient has no trailing zero. For a long coefficient the bit test is much
-  // cheaper than a division. For a short one the division is cheaper than the bit test.
-  return (coefficient < BIT_TEST_LIMIT || (coefficient & 1n) === 0n) && coefficient % 10n === 0n;
+  // An odd coefficient can never end in 0; the low-bit test is O(1) for any bigint size.
+  return (coefficient & 1n) === 0n && coefficient % 10n === 0n;
 }
 
 /**
