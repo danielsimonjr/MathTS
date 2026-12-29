@@ -624,6 +624,24 @@ describe('cli run --write', () => {
 describe('cli strip', () => {
   const WITH_OUTPUTS = 'cells:\n  - code: "2 + 3"\n    id: a\n    output: 5';
 
+  it('rejects --json before stripping outputs, even with --write', async () => {
+    const yaml = fixture(WITH_OUTPUTS);
+    const archive = join(dir, 'strip.mdz');
+    expect((await dispatch(['pack', yaml, '-o', archive])).exitCode).toBe(0);
+    for (const path of [yaml, archive]) {
+      const before = readFileSync(path);
+      for (const flags of [[], ['--write']]) {
+        const result = await dispatch(['strip', path, ...flags, '--json']);
+        expect(result.exitCode).toBe(1);
+        expect(result.stderr).toBe('');
+        const envelope = JSON.parse(result.stdout);
+        expect(envelope).toMatchObject({ command: 'strip', ok: false, data: null });
+        expect(envelope.problems[0]).toContain('--json');
+        expect(readFileSync(path)).toEqual(before);
+      }
+    }
+  });
+
   it('should strip outputs to stdout by default (file unchanged)', async () => {
     const path = fixture(WITH_OUTPUTS);
     const r = await dispatch(['strip', path]);

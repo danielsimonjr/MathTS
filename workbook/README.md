@@ -42,6 +42,7 @@ mtsw new my-notebook                    # basic template; refuses to overwrite
 mtsw new my-notebook -t basic --force   # overwrite an existing file
 
 # Strip cell outputs (for git): prints to stdout, or -w to rewrite in place.
+# Like graph, strip rejects --json with an error envelope and leaves the file unchanged.
 mtsw strip example.mtsw
 mtsw strip example.mtsw -w
 

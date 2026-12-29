@@ -388,29 +388,40 @@ function update() {
   if (!vizDrawer.hidden && vizPane?.getActiveTab() !== '3D View') void refreshVisualizationPane();
 }
 
-function renderTabs() {
+const tabOwners = new WeakMap<Element, Sheet>();
+
+function renderTabs(keepFocus = true) {
   const tabs = getControl('tabs');
+  // Follow the focused control at redraw time. A save can rename a sheet, and
+  // the user may have moved to a different button or editor while it ran.
+  const focused = keepFocus ? document.activeElement : null;
+  const owner = focused && tabOwners.get(focused);
+  let restore: HTMLButtonElement | undefined;
   tabs.replaceChildren();
   for (const s of sheets) {
     const tab = el('div', '', 'tab' + (s === current ? ' current' : ''));
     const activate = action(s.name, () => show(s, true), '', FileText);
+    const close = action('Close ' + s.name, () => closeTab(s), 'close', X);
+    tabOwners.set(activate, s);
+    tabOwners.set(close, s);
+    if (owner === s) restore = focused?.classList.contains('close') ? close : activate;
     activate.append(el('span'));
     if (s === current) activate.setAttribute('aria-current', 'page');
-    tab.append(
-      activate,
-      action('Close ' + s.name, () => closeTab(s), 'close', X)
-    );
+    tab.append(activate, close);
     tabs.append(tab);
   }
   const add = action('New tab', create, '', Plus);
   add.id = 'new-tab';
   tabs.append(add);
   tabs.querySelector('.current')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  // If the focused tab was just closed, return to the current workbook.
+  if (owner) (restore ?? tabs.querySelector<HTMLButtonElement>('[aria-current]'))?.focus();
+  else if (focused?.id === 'new-tab') add.focus();
 }
 
 function show(sheet: Sheet, focus = false) {
   current = sheet;
-  renderTabs();
+  renderTabs(false);
   view = new WorksheetView(sheet, update, () => showTiming);
   view.draw(focus);
   message(

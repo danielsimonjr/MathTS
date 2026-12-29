@@ -214,6 +214,17 @@ try {
   assert.match(report, /Stored values may be stale/);
   assert.doesNotMatch(report, /cell-test pass/);
 
+  // Saving from the tab strip keeps the focused control on the same sheet.
+  // Closing that inactive sheet returns focus to the current workbook button.
+  const inactiveClose = page.locator('#tabs .tab:not(.current) .close');
+  await inactiveClose.focus();
+  await page.keyboard.press('Control+s');
+  await state(/Saved Series\.mdz/);
+  assert.ok(await focused(inactiveClose));
+  await page.keyboard.press('Enter');
+  await inactiveClose.waitFor({ state: 'detached' });
+  assert.ok(await focused(page.locator('#tabs [aria-current="page"]')));
+
   await writeFile(empty, 'version: "1.0"\ncells: []\n');
   await app.evaluate(({ dialog }, path) => {
     dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [path] });
@@ -463,6 +474,7 @@ try {
   await state(/^Saved Notes\.mtsw · Newer edits unsaved$/);
   assert.match(await readFile(notes, 'utf8'), /8 \* 7/);
   assert.equal(await editor('base').inputValue(), '9 * 9');
+  assert.ok(await focused(editor('base')));
   assert.match(await page.title(), /•/);
   await page.keyboard.press('Control+s');
   await state(/^Saved Notes\.mtsw$/);
