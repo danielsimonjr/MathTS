@@ -155,18 +155,25 @@ export class JSBackend implements MatrixBackend {
   }
 
   /**
-   * Matrix transpose
+   * Matrix transpose (32×32 cache-tiled to avoid power-of-2 cache-set thrashing).
    */
   transpose(a: DenseMatrix): DenseMatrix {
     const rows = a.rows;
     const cols = a.cols;
     const ad = denseContiguousData(a);
     const result = new Float64Array(cols * rows);
+    const TILE = 32;
 
-    for (let i = 0; i < rows; i++) {
-      const ai = i * cols;
-      for (let j = 0; j < cols; j++) {
-        result[j * rows + i] = ad[ai + j];
+    for (let i0 = 0; i0 < rows; i0 += TILE) {
+      const iEnd = i0 + TILE < rows ? i0 + TILE : rows;
+      for (let j0 = 0; j0 < cols; j0 += TILE) {
+        const jEnd = j0 + TILE < cols ? j0 + TILE : cols;
+        for (let i = i0; i < iEnd; i++) {
+          const ai = i * cols;
+          for (let j = j0; j < jEnd; j++) {
+            result[j * rows + i] = ad[ai + j];
+          }
+        }
       }
     }
 

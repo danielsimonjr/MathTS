@@ -191,6 +191,97 @@ const buildInv =
     });
 
     /**
+     * Plain-number flat `Float64Array` Gauss-Jordan matrix inverse with partial
+     * pivoting. Bypasses per-element typed-function dispatch (`addScalar`,
+     * `multiply`, `divideScalar`, `abs`) while preserving exact singularity errors
+     * and IEEE arithmetic.
+     */
+    function _invPlainNumbers(nums: number[][], n: number): number[][] {
+      if (n === 1) {
+        const v = nums[0][0];
+        if (v === 0) throw failure();
+        return [[1 / v]];
+      }
+      if (n === 2) {
+        const a00 = nums[0][0];
+        const a01 = nums[0][1];
+        const a10 = nums[1][0];
+        const a11 = nums[1][1];
+        const d = a00 * a11 - a01 * a10;
+        if (d === 0) throw failure();
+        return [
+          [a11 / d, -a01 / d],
+          [-a10 / d, a00 / d],
+        ];
+      }
+
+      const A = new Float64Array(n * n);
+      const B = new Float64Array(n * n);
+      for (let i = 0; i < n; i++) {
+        const row = nums[i];
+        const off = i * n;
+        for (let j = 0; j < n; j++) A[off + j] = row[j];
+        B[off + i] = 1;
+      }
+
+      for (let c = 0; c < n; c++) {
+        let aBig = Math.abs(A[c * n + c]);
+        let rBig = c;
+        for (let r = c + 1; r < n; r++) {
+          const v = Math.abs(A[r * n + c]);
+          if (v > aBig) {
+            aBig = v;
+            rBig = r;
+          }
+        }
+        if (aBig === 0) {
+          throw failure();
+        }
+
+        const cOff = c * n;
+        if (rBig !== c) {
+          const rOff = rBig * n;
+          for (let s = c; s < n; s++) {
+            const tmp = A[cOff + s];
+            A[cOff + s] = A[rOff + s];
+            A[rOff + s] = tmp;
+          }
+          for (let s = 0; s < n; s++) {
+            const tmp = B[cOff + s];
+            B[cOff + s] = B[rOff + s];
+            B[rOff + s] = tmp;
+          }
+        }
+
+        // Normalize pivot row c first so elimination rows simply subtract f * row_c.
+        const pivot = A[cOff + c];
+        A[cOff + c] = 1;
+        for (let s = c + 1; s < n; s++) A[cOff + s] /= pivot;
+        for (let s = 0; s < n; s++) B[cOff + s] /= pivot;
+
+        for (let r = 0; r < n; r++) {
+          if (r === c) continue;
+          const rOff = r * n;
+          const f = A[rOff + c];
+          if (f !== 0) {
+            A[rOff + c] = 0;
+            for (let s = c + 1; s < n; s++) A[rOff + s] -= f * A[cOff + s];
+            for (let s = 0; s < n; s++) B[rOff + s] -= f * B[cOff + s];
+          }
+        }
+      }
+
+      const out = new Array<number[]>(n);
+      for (let i = 0; i < n; i++) {
+        const row = new Array<number>(n);
+        const off = i * n;
+        for (let j = 0; j < n; j++) row[j] = B[off + j];
+        out[i] = row;
+      }
+      return out;
+    }
+
+    /**
      * `_inv` of a matrix of plain numbers, scaled by an exact power of 2 when the largest
      * entry is outside [2^-400, 2^400]: the 2 x 2 determinant forms products of entries,
      * which underflow or overflow there. inv(2^e A) = 2^-e inv(A) (#1122). An ordinary
@@ -211,10 +302,10 @@ const buildInv =
         -SQUARED,
         SQUARED,
         (e) => {
-          if (e === 0) return _inv(mat, rows, cols);
+          if (e === 0) return _invPlainNumbers(nums, rows);
           try {
             const scaled = nums.map((row) => row.map((v) => ldexp(v, e)));
-            const inverse = _inv(scaled, rows, cols) as number[][];
+            const inverse = _invPlainNumbers(scaled, rows);
             return inverse.map((row) => row.map((v) => ldexp(v, e)));
           } catch (err) {
             scaledError = err;
