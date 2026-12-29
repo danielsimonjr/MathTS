@@ -17,7 +17,7 @@ is private. See the [package guides](docs/api/README.md) for imports and example
 
 <!-- BEGIN GENERATED FUNCTIONS STATS (tools/sync-readme-functions-stats.mjs) -->
 
-The function layer (`@danielsimonjr/mathts-functions` 0.94.2) exposes **7,006 exports** in
+The function layer (`@danielsimonjr/mathts-functions` 0.94.3) exposes **7,006 exports** in
 30 categories — arithmetic through CAS, special functions, statistics and hypothesis tests,
 quadrature and optimisation, number theory, signal processing, linear algebra and geometry.
 <!-- END GENERATED FUNCTIONS STATS -->

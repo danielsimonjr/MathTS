@@ -1,6 +1,6 @@
 {
   "name": "@danielsimonjr/mathts-statistics",
-  "version": "0.9.1",
+  "version": "0.9.2",
   "description": "MathTS statistics, probability distributions, hypothesis tests and combinatorics",
   "author": "Daniel Simon Jr.",
   "license": "MIT",
@@ -44,11 +44,11 @@
     "dts": "tsc -p tsconfig.dts.json && node ../tools/ensure-js-sourcemaps.mjs"
   },
   "dependencies": {
-    "@danielsimonjr/mathts-arithmetic": "^0.4.1",
-    "@danielsimonjr/mathts-core": "^0.33.2",
+    "@danielsimonjr/mathts-arithmetic": "^0.4.2",
+    "@danielsimonjr/mathts-core": "^0.33.4",
     "@danielsimonjr/mathts-geometry": "^0.3.1",
-    "@danielsimonjr/mathts-matrix": "^0.16.3",
-    "@danielsimonjr/mathts-parallel": "^0.15.0"
+    "@danielsimonjr/mathts-matrix": "^0.16.4",
+    "@danielsimonjr/mathts-parallel": "^0.15.1"
   },
   "devDependencies": {
     "@types/node": "^26.4.0",

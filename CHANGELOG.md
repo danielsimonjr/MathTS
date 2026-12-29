@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Workbook creation (#3168)** now suggests MDZ for new version 1 documents. Use an explicit `.mtsw` filename or set `MATHTS_WORKBOOK_DEFAULT_FORMAT=mtsw` to retain YAML creation. Existing files and version 2 YAML workbooks keep their formats.
+- **Workbench** rejects truncated YAML, restores keyboard focus after dialogs, reports the active execution backend and announces results after a run. Graph SVG exports match the displayed diagram. Static HTML includes accessible chart data and test verdicts.
+- **Workbook exports (#3185)** protect the source against accidental replacement. Jupyter notebooks retain valid cell IDs and assign unique IDs to anonymous or duplicate cells.
+
+### Changed
+
+- Workbook and Workbench load rendering and evaluation modules on demand and reuse unchanged previews and document data. Saving an edited document preserves source edits and checks for changes on disk.
+- Typed dispatch, expression compilation, unit conversions and exact fraction arithmetic do less repeated work. Compiled expressions still read the current bindings, and typed functions expose their signature metadata at creation.
+- Matrix and tensor operations use blocked multiplication, flat SVD storage and sparse row traversal. Numerical rank can now certify full row rank with a shifted Cholesky factorization before trying pivoted QR or SVD.
+- Statistical functions use specialized scalar quantiles and selection. Signal transforms combine FFT stages while preserving worker rounding order. Symbolic simplification reuses parsed rules within compatible numeric configurations.
+- The WebAssembly backend accelerates matrix multiplication, decompositions, sorting and array operations. Sparse matrix-vector multiplication preserves the order of each row's sum.
+
 ### Added
 
 - **MathTS Workbench v3.0.0 Specification**:
