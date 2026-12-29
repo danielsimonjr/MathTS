@@ -1,5 +1,16 @@
 # @danielsimonjr/mathts-workbench
 
+## 0.2.0
+
+### Minor Changes
+
+- Add version 2.0 YAML workbooks with tensor, import and export cells. Workbench adds cached scientific rendering, scene builders, additional export formats and execution controls. Existing version 1.0 workbooks and MDZ archives retain their original format.
+
+### Patch Changes
+
+- Updated dependencies
+  - @danielsimonjr/mathts-workbook@0.9.0
+
 ## 0.1.1
 
 ### Patch Changes
