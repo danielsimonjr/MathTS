@@ -414,6 +414,227 @@ export const createSolveODE = /* #__PURE__ */ factory(
           h = unitState ? span : divide(span, 100);
         }
         const onStep = _resolveStepMonitor(options);
+
+        // Fast plain-number RK23/RK45 path: avoids per-stage typed-function dispatch and
+        // intermediate array allocations while keeping exact tableau, error norm, step-size
+        // adaptation, underflow, budget, and step-monitor semantics.
+        if (
+          !hasBigNumbers &&
+          !unitState &&
+          typeof t0 === 'number' &&
+          typeof tf === 'number' &&
+          typeof h === 'number' &&
+          (minStep === undefined || typeof minStep === 'number') &&
+          (maxStep === undefined || typeof maxStep === 'number') &&
+          y0.every((v): v is number => typeof v === 'number')
+        ) {
+          const t0Num = t0;
+          const tfNumFast = tf;
+          const isFwd = tfNumFast > t0Num;
+          const minStepNum = minStep as number | undefined;
+          const maxStepNum = maxStep as number | undefined;
+          const dim = y0.length;
+          const numStages = c.length;
+          const aNum = a as number[][];
+          const cNum = c as (number | null)[];
+          const bNum = b as number[];
+          const bpNum = bp as number[];
+          const deltaBNum = new Float64Array(numStages);
+          for (let j = 0; j < numStages; j++) deltaBNum[j] = bNum[j] - bpNum[j];
+
+          const kBuf: Float64Array[] = new Array<Float64Array>(numStages);
+          for (let s = 0; s < numStages; s++) kBuf[s] = new Float64Array(dim);
+
+          const readDeriv = (dst: Float64Array, val: unknown): boolean => {
+            if (Array.isArray(val)) {
+              if (val.length !== dim) return false;
+              for (let d = 0; d < dim; d++) {
+                const v = val[d];
+                if (typeof v !== 'number') return false;
+                dst[d] = v;
+              }
+              return true;
+            }
+            if (typeof val === 'number' && dim === 1) {
+              dst[0] = val;
+              return true;
+            }
+            return false;
+          };
+
+          let hNum = h;
+          let tCurr = t0Num;
+          let yCurr: number[] = y0;
+          const tFast: number[] = [t0Num];
+          const yFast: number[][] = [y0];
+          let nFast = 0;
+          let attemptsFast = 0;
+          let lastRejectedFast: number | undefined;
+          let lastStepMagFast = 0;
+          let fellBack = false;
+
+          while (isFwd ? tCurr < tfNumFast : tCurr > tfNumFast) {
+            if (nFast >= maxIter) {
+              throw odeMaxStepsError({
+                method: rkMethod,
+                maxIter,
+                acceptedSteps: nFast,
+                attempts: attemptsFast,
+                tStart: t0Num,
+                tCurrent: tCurr,
+                tFinal: tfNumFast,
+                lastStepMag: lastStepMagFast,
+                fastestDecayRate: _rkDecayRate(f, tCurr, yCurr, tfNumFast),
+              });
+            }
+
+            const f0Val = f(tCurr, yCurr);
+            if (!readDeriv(kBuf[0], f0Val)) {
+              if (nFast === 0 && attemptsFast === 0) {
+                fellBack = true;
+                break;
+              }
+              throw new TypeError(
+                `${rkMethod}: forcing function returned a non-numeric derivative`
+              );
+            }
+            for (let d = 0; d < dim; d++) {
+              if (!Number.isFinite(kBuf[0][d])) {
+                throw _notFiniteError(rkMethod, tCurr);
+              }
+            }
+
+            // Trim step so it does not overshoot tf
+            const nextT = tCurr + hNum;
+            if (isFwd ? nextT > tfNumFast : nextT < tfNumFast) {
+              hNum = tfNumFast - tCurr;
+            }
+            if (hNum === 0 || !Number.isFinite(hNum) || tCurr + hNum === tCurr) {
+              throw _underflowError(rkMethod, tCurr, hNum, lastRejectedFast);
+            }
+
+            // Remaining RK stages
+            let stageNonNumeric = false;
+            for (let s = 1; s < numStages; s++) {
+              const aRow = aNum[s];
+              const yStage = new Array<number>(dim);
+              for (let d = 0; d < dim; d++) {
+                let acc = 0;
+                for (let j = 0; j < s; j++) {
+                  const aij = aRow[j];
+                  if (aij !== 0) acc += aij * kBuf[j][d];
+                }
+                yStage[d] = yCurr[d] + hNum * acc;
+              }
+              const fsVal = f(tCurr + cNum[s]! * hNum, yStage);
+              if (!readDeriv(kBuf[s], fsVal)) {
+                stageNonNumeric = true;
+                break;
+              }
+            }
+            if (stageNonNumeric) {
+              if (nFast === 0 && attemptsFast === 0) {
+                fellBack = true;
+                break;
+              }
+              throw new TypeError(
+                `${rkMethod}: forcing function returned a non-numeric derivative`
+              );
+            }
+
+            // Candidate next state and normalized embedded error in one pass
+            const absH = Math.abs(hNum);
+            const yCand = new Array<number>(dim);
+            let error = 0;
+            for (let d = 0; d < dim; d++) {
+              let bSum = 0;
+              let eSum = 0;
+              for (let j = 0; j < numStages; j++) {
+                const kjd = kBuf[j][d];
+                const bj = bNum[j];
+                if (bj !== 0) bSum += bj * kjd;
+                const dbj = deltaBNum[j];
+                if (dbj !== 0) eSum += dbj * kjd;
+              }
+              const yd = yCurr[d] + hNum * bSum;
+              yCand[d] = yd;
+              const e = Math.abs(eSum);
+              const bAbs = Math.abs(yd);
+              if (!Number.isFinite(e) || !Number.isFinite(bAbs)) {
+                error = Infinity;
+              } else if (e !== 0 && error !== Infinity) {
+                const aAbs = Math.abs(yCurr[d]);
+                const magnitude = aAbs > bAbs ? aAbs : bAbs;
+                const scale = atol + tol * magnitude;
+                const localError = e * absH;
+                const ratio =
+                  Number.isFinite(localError) &&
+                  localError !== 0 &&
+                  scale > 0 &&
+                  Number.isFinite(scale)
+                    ? localError / scale
+                    : Math.exp(
+                        Math.log(e) + Math.log(absH) - Math.log(tol) - Math.log(1e-3 + magnitude)
+                      );
+                if (ratio > error) error = ratio;
+              }
+            }
+            if (!Number.isFinite(error)) error = Infinity;
+            if (
+              error >= 1 &&
+              minStepNum !== undefined &&
+              minStepNum !== 0 &&
+              !(absH > minStepNum)
+            ) {
+              throw _underflowError(rkMethod, tCurr, hNum, error);
+            }
+
+            if (error < 1) {
+              tCurr = tCurr + hNum;
+              yCurr = yCand;
+              tFast.push(tCurr);
+              yFast.push(yCurr);
+              nFast++;
+              onStep?.(tCurr, yCurr.slice(), nFast);
+              lastRejectedFast = undefined;
+            } else {
+              lastRejectedFast = error;
+            }
+
+            let deltaNum = safety * (1 / error) ** errorExponent;
+            if (deltaNum < minDelta) deltaNum = minDelta;
+            else if (deltaNum > maxDelta) deltaNum = maxDelta;
+
+            hNum = hNum * deltaNum;
+            const newAbsH = Math.abs(hNum);
+            if (maxStepNum !== undefined && maxStepNum !== 0 && newAbsH > maxStepNum) {
+              hNum = isFwd ? maxStepNum : -maxStepNum;
+            } else if (minStepNum !== undefined && minStepNum !== 0 && newAbsH < minStepNum) {
+              hNum = isFwd ? minStepNum : -minStepNum;
+            }
+            lastStepMagFast = Math.abs(hNum);
+
+            attemptsFast++;
+            if (attemptsFast >= attemptCap && (isFwd ? tCurr < tfNumFast : tCurr > tfNumFast)) {
+              throw odeMaxStepsError({
+                method: rkMethod,
+                maxIter,
+                acceptedSteps: nFast,
+                attempts: attemptsFast,
+                tStart: t0Num,
+                tCurrent: tCurr,
+                tFinal: tfNumFast,
+                lastStepMag: lastStepMagFast,
+                fastestDecayRate: _rkDecayRate(f, tCurr, yCurr, tfNumFast),
+              });
+            }
+          }
+
+          if (!fellBack) {
+            return { t: tFast, y: yFast };
+          }
+        }
+
         const t: unknown[] = [t0]; // start the time array
         const y: unknown[] = [y0]; // start the solution array
 

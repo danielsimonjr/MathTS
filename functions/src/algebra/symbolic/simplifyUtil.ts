@@ -80,11 +80,17 @@ export const createUtil = /* #__PURE__ */ factory(
       if (typeof nodeOrName === 'string') {
         name = nodeOrName;
       } else if (isOperatorNode(nodeOrName)) {
-        name = nodeOrName.fn.toString();
+        name = typeof nodeOrName.fn === 'string' ? nodeOrName.fn : String(nodeOrName.fn);
       } else if (isFunctionNode(nodeOrName)) {
         name = nodeOrName.name;
       } else if (isParenthesisNode(nodeOrName)) {
         name = 'paren';
+      }
+      if (context === defaultContext) {
+        const props = hasOwnProperty(defaultContext, name)
+          ? defaultContext[name]
+          : defaultContext[defaultName];
+        return props[property];
       }
       if (hasOwnProperty(context, name)) {
         const properties = context[name];
@@ -135,10 +141,12 @@ export const createUtil = /* #__PURE__ */ factory(
       primary: OperatorContext | undefined,
       secondary: OperatorContext | undefined
     ): OperatorContext {
+      if (!primary) return secondary ?? {};
+      if (!secondary) return primary;
       const merged: OperatorContext = { ...primary };
       for (const prop in secondary) {
         if (hasOwnProperty(primary, prop)) {
-          merged[prop] = { ...secondary[prop], ...primary![prop] };
+          merged[prop] = { ...secondary[prop], ...primary[prop] };
         } else {
           merged[prop] = secondary[prop];
         }
