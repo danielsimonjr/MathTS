@@ -70,7 +70,12 @@ export interface Workbench {
   open(): Promise<OpenFile | null>;
   save(file: SaveFile): Promise<{ token: string; name: string } | null>;
   exportHtml(workbook: Workbook, token?: string): Promise<boolean>;
-  exportFormat(workbook: Workbook, format: ExportFormat, token?: string): Promise<boolean>;
+  exportFormat(
+    workbook: Workbook,
+    format: ExportFormat | 'graph-svg',
+    token?: string,
+    statuses?: Record<string, CellGraphStatus>
+  ): Promise<boolean>;
   exportScene(spec: Scene3DSpec, format: SceneExportFormat, title?: string): Promise<boolean>;
   importStructured(): Promise<OpenFile | null>;
   renderGraph(

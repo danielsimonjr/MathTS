@@ -25,6 +25,8 @@ Pass the snapshot returned by `readDocument` or the last successful save for
 an in-place update. A changed file causes the write to fail. Reopen the file
 to reconcile the changes or use a fresh path to preserve both versions.
 
+In-place saves retain the file format. A new bare v1 destination defaults
+to an archive with the `.mdz` suffix. Consult the returned path for future reads.
 Unchanged documents retain their bytes. An edited MDZ archive keeps its
 document ID and gets a new preview. To convert formats, supply the original
 snapshot and a new path ending in `.mdz` or `.mtsw`. Use

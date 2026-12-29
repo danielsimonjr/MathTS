@@ -9,7 +9,7 @@
 > whose members are listed individually. Each export links to its reference
 > page under `docs/reference/exports`.
 
-Totals: **13,415** entries across 31 indexed surfaces. Excluded: 546 `create*` DI factories, 24 namespace aggregates, 1 `default` re-exports.
+Totals: **13,416** entries across 31 indexed surfaces. Excluded: 546 `create*` DI factories, 24 namespace aggregates, 1 `default` re-exports.
 
 ## @danielsimonjr/mathts-core
 
@@ -9096,7 +9096,7 @@ Root exports: 83. Excluded here: 49 `create*` DI factories, 0 namespace aggregat
 
 `.mtsw` reactive notebook runtime + `mtsw` CLI
 
-Root exports: 63. Excluded here: 0 `create*` DI factories, 0 namespace aggregates, 0 `default` re-exports.
+Root exports: 64. Excluded here: 0 `create*` DI factories, 0 namespace aggregates, 0 `default` re-exports.
 
 ### (root) (2)
 
@@ -9107,10 +9107,11 @@ Root exports: 63. Excluded here: 0 `create*` DI factories, 0 namespace aggregate
 
 - [`buildRenderDoc`](../reference/exports/workbook/buildRenderDoc.md) · function · `buildRenderDoc(workbook: Workbook, byId: Map<string, CellResult> | null, staticArchive?: boolean): RenderDoc`
 
-### document (28)
+### document (29)
 
 - [`addCell`](../reference/exports/workbook/document/a-v/addCell.md) · function · `(wb: Workbook, spec: { id: string; type: CellType; content?: string; dependsOn?: string[]; }, position?: CellPosition): Workbook`
 - [`buildDependencyGraph`](../reference/exports/workbook/document/a-v/buildDependencyGraph.md) · function · `(cells: Cell[]): DependencyGraph`
+- [`capabilitiesInfo`](../reference/exports/workbook/document/a-v/capabilitiesInfo.md) · function · `(): { name: string; version: string; schemaVersion: typeof SCHEMA_VERSION; formats: { supported: string[]; default: 'mdz' | 'mtsw'; requiresTrust: string[]; }; cellTypes: { supported: string[]; deferred: string[]; }; cellSchemas: Record<...`
 - [`detectCellType`](../reference/exports/workbook/document/a-v/detectCellType.md) · function · `(cell: Record<string, unknown>): CellType`
 - [`detectCycles`](../reference/exports/workbook/document/a-v/detectCycles.md) · function · `(graph: DependencyGraph): string[][]`
 - [`editCell`](../reference/exports/workbook/document/a-v/editCell.md) · function · `(wb: Workbook, id: string, changes: { content?: string; type?: CellType; dependsOn?: string[]; }): Workbook`

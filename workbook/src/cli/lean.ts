@@ -2,7 +2,7 @@ import { parse } from '@danielsimonjr/mathts-functions';
 import { parseWorkbook } from '../document/parser.js';
 import { writeFileAtomic } from '../execution/fs-atomic.js';
 import type { Cell } from '../types.js';
-import { errMessage, firstPositional, flagValue, jsonEnvelope, readFile } from './helpers.js';
+import { errMessage, firstPositional, jsonEnvelope, readFile } from './helpers.js';
 import type { CommandResult } from './types.js';
 
 interface Identity {
@@ -51,8 +51,9 @@ function identity(cell: Cell): Identity {
 /** Preview. Neither branch instantiates an executor or reads stored results. */
 export async function leanCommand(
   args: string[],
-  command: 'export' | 'prove'
+  request: 'prove' | { file: string; outPath?: string }
 ): Promise<CommandResult> {
+  const command = request === 'prove' ? 'prove' : 'export';
   const json = args.includes('--json');
   function failure(problems: string[]): CommandResult {
     return {
@@ -61,7 +62,7 @@ export async function leanCommand(
       stderr: json ? '' : problems.join('\n'),
     };
   }
-  const file = firstPositional(args);
+  const file = request === 'prove' ? firstPositional(args) : request.file;
   if (!file)
     return failure([
       command === 'export'
@@ -70,9 +71,7 @@ export async function leanCommand(
     ]);
   if (command === 'prove' && args.some((x) => x !== file && x !== '--json' && x !== '--trust'))
     return failure(['Usage: mtsw prove <file> [--trust] [--json]']);
-  const outPath = flagValue(args, '-o') ?? flagValue(args, '--output');
-  if ((args.includes('-o') || args.includes('--output')) && !outPath)
-    return failure(['Missing output path']);
+  const outPath = request === 'prove' ? undefined : request.outPath;
   const input = readFile(file);
   if ('error' in input) return failure([input.error]);
   if (command === 'prove' && input.format === 'mdz' && !args.includes('--trust')) {

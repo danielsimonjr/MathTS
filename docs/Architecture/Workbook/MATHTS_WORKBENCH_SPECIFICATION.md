@@ -41,7 +41,7 @@ The **MathTS Scientific Workbench** (`@danielsimonjr/mathts-workbench`, located 
 
 The architecture combines four pillars:
 
-1. **Portable workbooks** — The workbook runtime and desktop host support YAML (`.mtsw`) by default and opt-in MathTS MDZ 2.0.0 archives (`.mdz`).
+1. **Portable workbooks** — The workbook runtime and desktop host default to MathTS MDZ 2.0.0 archives (`.mdz`) for new v1 documents. YAML (`.mtsw`) supports both v1 and v2.
 2. **Sandboxed Reactive Computation** — Explicit dependency graphs, deterministic execution ordering, stale-result invalidation, and worker-thread isolation using the MathTS expression engine (**Shipped**).
 3. **FourJS desktop and scene rendering** — `@danielsimonjr/fourjs-core` dispatches commands. `@danielsimonjr/fourjs-ui` supplies widgets for the library, keypad, visualization pane, export picker and backend controls. The scene and rendering packages power the interactive 3D viewport and scene exports (**Shipped**).
 4. **SciEngJS Scientific Rendering Engine (`@danielsimonjr/sciengjs`)** — Offline, zero-network scientific rendering via a persistent warm worker pool with SHA-256 LRU caching and zero-copy `ArrayBuffer` transfer (`preview-worker.mts`, `scieng-worker.mts`, `diagram.mts`) covering MathML equations (SVG/PNG), Graphviz `.dot` dependency graphs and diagrams, SMILES/MOL chemistry, and Manifold CAD (**Shipped**).
@@ -235,7 +235,7 @@ cells:
 
 #### Static review and execution
 
-`mtsw new study.mdz` opts into an archive. `mtsw new study` defaults to YAML. `mtsw describe study.mdz --preview` shows the verified static source preview. `mtsw describe study.mdz --json` exposes the whole-file `sha256` and the separate `sourceSha256`. Use the whole-file hash with `run --expect-hash` to check that a reviewed file is unchanged.
+`mtsw new study` creates `study.mdz`. Use `mtsw new study.mtsw` to select YAML or set `MATHTS_WORKBOOK_DEFAULT_FORMAT=mtsw` before startup to restore YAML creation. `mtsw describe study.mdz --preview` shows the verified static source preview. `mtsw describe study.mdz --json` exposes the whole-file `sha256` and the separate `sourceSha256`. Use the whole-file hash with `run --expect-hash` to check that a reviewed file is unchanged.
 
 Opening, editing and saving an archive never runs cells. Review all source before using `mtsw run study.mdz --trust` or `mtsw prove study.mdz --trust`. MDZ document exports default to static rendering. To execute during a rendered export or produce a JSON run report, supply `--run --trust`. Lean source and MDZ distribution exports stay static.
 
@@ -558,10 +558,10 @@ Workbench imports each FourJS package directly. The desktop package pins these v
 `workbench/scene3d.mts` exposes three stages:
 
 1. **Scene construction.** `buildScientificScene(spec)` accepts a `Scene3DSpec`. The six supported kinds are `surface` for a height field, `parametric` for a parametric surface, `curve3d` for a tube or polyline, `vectorField` for arrows, `tensorGlyph` for ellipsoids and `spacetime` for light cones and worldlines. The builders use typed arrays for geometry and support `viridis`, `plasma`, `coolwarm` and `grayscale` colormaps.
-2. **Backend selection.** `negotiateBackend` probes WebGPU, WebGL2, Canvas 2D and SVG in priority order, honoring a supported preference. `mountSceneViewport` tries lower-priority backends if initialization fails. `renderSceneToSvg` projects a scene on the CPU for headless use.
+2. **Backend selection.** `negotiateBackend` probes WebGPU, WebGL2, Canvas 2D and SVG in priority order, honoring a supported preference. `mountSceneViewport` tries lower-priority backends if initialization fails. For scenes with vertex colors or guides that Canvas 2D cannot reproduce, the fallback uses SVG. `renderSceneToSvg` projects a scene on the CPU for headless use.
 3. **Interaction and export.** The sandboxed renderer handles orbit, pan, zoom and double-click reset locally. `DesktopHost.exportScene` receives a structured scene specification and uses the Workbench exporters in `scene-export.mts` (Section 14).
 
-**Desktop scope.** The Graph tab shows the active workbook’s dependency graph. The 3D View tab currently opens a 25 × 25 sample surface from `defaultDemoScene()` in `renderer.mts`. SVG, glTF, GLB and USDA export use that scene. Choose DOT to export the dependency graph. Reading a scene from the selected `visualization` cell remains **Target / Planned**.
+**Desktop scope.** The Graph tab shows the active workbook’s dependency graph. The 3D View tab currently opens a 25 × 25 sample surface from `defaultDemoScene()` in `renderer.mts`. SVG, glTF, GLB and USDA export use that scene. On the Graph tab, SVG exports the displayed dependency diagram and DOT saves its source. Reading a scene from the selected `visualization` cell remains **Target / Planned**.
 
 ---
 

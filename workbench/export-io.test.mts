@@ -470,6 +470,17 @@ test('importStructuredWorkbook handles JSON, structured YAML, and standard .mtsw
   assert.deepEqual(fromMtsw, simpleWorkbook());
 });
 
+test('structured imports reject truncation and duplicate keys before normalization', () => {
+  for (const source of [
+    'cells: [\n',
+    'cells: []\n---\ncells: []\n',
+    '{"cells":[{"id":"base","type":"code","content":"1"}],"cells":[]}',
+    '{"cells":[{"id":"base","type":"code","content":"1","content":"2"}]}',
+  ]) {
+    assert.throws(() => importStructuredWorkbook(source), /^Error: Parse error: [^\n]+$/);
+  }
+});
+
 test('importStructuredWorkbook rejects cycles, prototype pollution, bad ids, reserved types, and oversized input', () => {
   // Oversized (> 4 MiB)
   assert.throws(

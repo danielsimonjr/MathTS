@@ -4,7 +4,8 @@
  */
 import { createHash } from 'node:crypto';
 import { closeSync, lstatSync, openSync, unlinkSync } from 'node:fs';
-import { basename, relative, resolve } from 'node:path';
+import { basename, extname, relative, resolve } from 'node:path';
+import { defaultWorkbookFormat } from '../document/contract.js';
 import {
   encodeDistributionDetailed,
   readSource,
@@ -14,7 +15,13 @@ import {
   type VerifiedDistribution,
 } from '../document/mdz.js';
 import { MAX_ARCHIVE_BYTES, MAX_SOURCE_BYTES } from '../document/mdz-zip.js';
-import { parseWorkbook, serializeWorkbook, validateWorkbookObject } from '../document/parser.js';
+import {
+  isV2Version,
+  parseWorkbook,
+  parseWorkbookSource,
+  serializeWorkbook,
+  validateWorkbookObject,
+} from '../document/parser.js';
 import { updateSourceDetailed } from '../document/update-source.js';
 import type { Document } from 'yaml';
 import type { ParseResult, Workbook } from '../types.js';
@@ -113,6 +120,27 @@ function fileFormat(path: string): DocumentFile['format'] {
   return 'mdz';
 }
 
+/**
+ * Choose a filename only for a new destination. Text API clients have always
+ * been able to use literal extensionless paths. Keep those on rollback, for
+ * version 2 and for existing files (including dangling symlinks). A missing
+ * suffix must never redirect a read or an in-place write to a sibling.
+ */
+function creationPath(path: string, version: string): string {
+  const name = basename(path);
+  if (!name.trim() || name === '.' || name === '..' || /[\\/]$/.test(path)) {
+    throw new Error('Expected a workbook filename');
+  }
+  if (extname(path) || name.startsWith('.') || isV2Version(version)) return path;
+  if (lstatSync(path, { throwIfNoEntry: false })) return path;
+  return defaultWorkbookFormat() === 'mdz' ? path + '.mdz' : path;
+}
+
+/** Retain a caller's relative spelling when reporting a newly appended suffix. */
+export function savedPath(requested: string, saved: DocumentFile): string {
+  return resolve(requested) === saved.path ? requested : requested + '.mdz';
+}
+
 function snapshot(
   path: string,
   bytes: Buffer,
@@ -130,7 +158,7 @@ function snapshot(
   if (!mdz) {
     if (content.includes('\0')) throw new Error('Unexpected binary data in a text workbook');
     if (!prevalidated) {
-      parsedResult = parseWorkbook(content);
+      parsedResult = parseWorkbookSource(content);
       assertSupportedVersion(parsedResult.workbook?.version);
     }
   } else {
@@ -232,8 +260,9 @@ function publish(
 }
 
 /**
- * Create a local workbook from YAML source. A .mdz suffix explicitly selects MDZ.
- * @param path - Document destination.
+ * Create a workbook without execution. A new bare v1 name defaults to .mdz.
+ * Use .mtsw for YAML. Version 2 and existing paths retain their text filename.
+ * @param path - Document destination. Use the returned path for subsequent writes.
  * @param source - Workbook YAML to store, without evaluating it.
  * @param overwrite - Allow explicit replacement of an existing document of the same format.
  * @returns The persisted file snapshot.
@@ -243,21 +272,32 @@ export function createDocument(path: string, source: string, overwrite = false):
   if (!parsed.workbook || parsed.warnings?.length)
     throw new Error(parsed.errors?.[0] ?? 'Expected workbook cells');
   assertSupportedVersion(parsed.workbook.version);
+  const target = creationPath(path, parsed.workbook.version);
   const bytes = Buffer.from(source);
   const previous =
-    overwrite && lstatSync(path, { throwIfNoEntry: false }) ? readDocument(path) : undefined;
-  if (fileFormat(path) === 'mdz') {
-    const encoded = encodeDistributionDetailed(bytes);
-    return publish(path, encoded.bytes, previous, true, encoded);
+    overwrite && target === path && lstatSync(path, { throwIfNoEntry: false })
+      ? readDocument(path)
+      : undefined;
+  // A .yaml or .yml path may belong to another application. Verify the same
+  // snapshot used for replacement before accepting an explicit overwrite.
+  if (previous && /\.ya?ml$/i.test(path)) {
+    const existing = parseWorkbook(previous.content);
+    if (!existing.workbook || existing.warnings?.length) {
+      throw new Error('Refusing to replace a YAML file without valid workbook cells.');
+    }
   }
-  return publish(path, bytes, previous, true);
+  if (fileFormat(target) === 'mdz') {
+    const encoded = encodeDistributionDetailed(bytes);
+    return publish(target, encoded.bytes, previous, true, encoded);
+  }
+  return publish(target, bytes, previous, true);
 }
 
 /**
  * Persist approved edits without evaluating cells. Pass the original readDocument snapshot
  * for in-place writes. Save As and format conversions require a new destination.
  * Unchanged source and unmodified archives retain their exact bytes.
- * @param path - Output filename. A .mdz suffix selects the verified binary format.
+ * @param path - Destination. New bare v1 names default to .mdz. Use .mtsw for YAML.
  * @param workbook - Edited model, including any explicitly retained results.
  * @param original - Snapshot read before the edit.
  * @param options - Set createOnly to prohibit any replacement.
@@ -269,9 +309,11 @@ export function saveDocument(
   original?: DocumentFile,
   options: { createOnly?: boolean } = {}
 ): DocumentFile {
-  const format = fileFormat(path);
   // Node's native relative() resolves both paths and folds case on Windows.
+  // Determine replacement rights before appending an inferred extension.
   const same = original && relative(original.path, path) === '';
+  const target = same ? path : creationPath(path, workbook.version);
+  const format = fileFormat(target);
   const originalBytesHash = original ? hash(original.bytes) : undefined;
   const originalSourceHash = original ? hash(original.source) : undefined;
   if (
@@ -379,7 +421,7 @@ export function saveDocument(
     preverifiedMdz = encoded;
   }
   const written = publish(
-    path,
+    target,
     bytes,
     same && !options.createOnly ? original : undefined,
     prevalidated,

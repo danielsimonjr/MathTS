@@ -10,6 +10,7 @@ import {
 } from '../../src/cli.js';
 import { capabilitiesInfo, listFunctions } from '../../src/document/introspect.js';
 import { SCHEMA_VERSION } from '../../src/document/contract.js';
+import { readDocument } from '../../src/execution/document-file.js';
 
 let dir: string;
 let counter = 0;
@@ -192,7 +193,7 @@ describe('cli capabilities / templates', () => {
       `supported cells: ${data.cellTypes.supported.join(', ')}`,
       `deferred cells: ${data.cellTypes.deferred.join(', ')}`,
       `commands: ${data.commands.join(', ')}`,
-      'workbooks: mtsw, mdz (default mtsw, execution requires --trust for mdz)',
+      'workbooks: mtsw, mdz (default mdz, execution requires --trust for mdz)',
     ].join('\n');
     const r = capabilitiesCommand([]);
     expect(r.stdout).toBe(expected);
@@ -623,6 +624,24 @@ describe('cli run --write', () => {
 describe('cli strip', () => {
   const WITH_OUTPUTS = 'cells:\n  - code: "2 + 3"\n    id: a\n    output: 5';
 
+  it('rejects --json before stripping outputs, even with --write', async () => {
+    const yaml = fixture(WITH_OUTPUTS);
+    const archive = join(dir, 'strip.mdz');
+    expect((await dispatch(['pack', yaml, '-o', archive])).exitCode).toBe(0);
+    for (const path of [yaml, archive]) {
+      const before = readFileSync(path);
+      for (const flags of [[], ['--write']]) {
+        const result = await dispatch(['strip', path, ...flags, '--json']);
+        expect(result.exitCode).toBe(1);
+        expect(result.stderr).toBe('');
+        const envelope = JSON.parse(result.stdout);
+        expect(envelope).toMatchObject({ command: 'strip', ok: false, data: null });
+        expect(envelope.problems[0]).toContain('--json');
+        expect(readFileSync(path)).toEqual(before);
+      }
+    }
+  });
+
   it('should strip outputs to stdout by default (file unchanged)', async () => {
     const path = fixture(WITH_OUTPUTS);
     const r = await dispatch(['strip', path]);
@@ -656,10 +675,11 @@ describe('cli new', () => {
   it('should scaffold a runnable workbook', async () => {
     const created = await inDir(dir, () => dispatch(['new', 'demo']));
     expect(created.exitCode).toBe(0);
-    const content = readFileSync(join(dir, 'demo.mtsw'), 'utf-8');
-    expect(content).toContain('cells:');
-    // the scaffold must itself parse + run clean
-    const run = await inDir(dir, () => dispatch(['run', 'demo.mtsw']));
+    const file = readDocument(join(dir, 'demo.mdz'));
+    expect(file.format).toBe('mdz');
+    expect(file.content).toContain('mtsw run demo.mdz --trust');
+    expect((await inDir(dir, () => dispatch(['run', 'demo.mdz']))).exitCode).toBe(1);
+    const run = await inDir(dir, () => dispatch(['run', 'demo.mdz', '--trust']));
     expect(run.exitCode).toBe(0);
   });
 

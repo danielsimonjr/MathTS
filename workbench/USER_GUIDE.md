@@ -432,14 +432,14 @@ Located along the bottom of the main workspace (above the footer), **Convert** l
 
 Use **Open** (`Ctrl/⌘+O`) to choose a regular `.mtsw` or `.mdz` file. Workbench rejects symbolic links and directories. It checks UTF-8 source, cell IDs and dependencies, and limits decoded source to **4 MiB**.
 
-- **YAML (`.mtsw`)** is the default format. The parser defaults to version 1.0 if you omit `version`. Use `version: '1.0'` with quotes for compatibility with both formats. YAML also supports `version: '2.0'`.
-- **MDZ (`.mdz`)** stores the editable YAML and a static preview. Workbench checks the MathTS workbook v1 profile, file structure, digests and preview. A generic ZIP or a renamed YAML file will fail these checks.
+- **YAML (`.mtsw`)** keeps your workbook in a text file for source review and Git diffs. The parser defaults to version 1.0 if you omit `version`. Use `version: '1.0'` with quotes for compatibility with both formats. YAML also supports `version: '2.0'`.
+- **MDZ (`.mdz`)** is the default for new version 1 tabs. It stores the editable YAML and a static preview. Workbench checks the MathTS workbook v1 profile, file structure, digests and preview. A generic ZIP or a renamed YAML file will fail these checks.
 
 Opening a file does not run any cells. An MDZ tab displays **MDZ · Stored values may be stale** and suppresses stored test verdicts. Integrity checks cannot identify the author. Review the source before running it, including after conversion to YAML.
 
 ### Saving & Save As
 
-- **Save** (`Ctrl/⌘+S`) keeps the current format. For a new tab it suggests a YAML filename. Saving unchanged content preserves the original bytes.
+- **Save** (`Ctrl/⌘+S`) keeps the current format. For a new v1 tab it suggests an MDZ filename. To start new tabs in YAML, set `MATHTS_WORKBOOK_DEFAULT_FORMAT=mtsw` before launching Workbench. Remove the setting and restart to switch back. Saving unchanged content preserves the original bytes.
 - **Save as** (`Ctrl/⌘+Shift+S`) saves a copy in the current format. To convert a v1.0 workbook, use the arrow beside **Save** and choose **Save as MDZ (.mdz)…** or **Save as YAML (.mtsw)…**. Version 2.0 workbooks can only be saved as YAML.
 - Choose a new filename. After a successful save, the tab follows the new file and the original stays untouched. If saving fails, the tab retains the previous file and your edits.
 
@@ -521,14 +521,16 @@ See [`examples/lightspeed.mtsw`](../examples/lightspeed.mtsw) in the repository 
 
 Click **Export** in the top command bar for an offline HTML report. The chevron beside **Export** opens **Export & I/O formats**.
 
-- **Document formats:** Static HTML (`.html`), standalone LaTeX (`.tex`), LaTeX `\input` fragment (`.tex`), PDF (`.pdf` via local LaTeX), Jupyter Notebook (`.ipynb`, nbformat v4), JSON execution/status report (`.json`), and Lean 4 identity preview (`.lean`).
+- **Document formats:** Static HTML (`.html`), standalone LaTeX (`.tex`), LaTeX `\input` fragment (`.tex`), PDF (`.pdf` via local LaTeX), Jupyter Notebook (`.ipynb`, nbformat 4.5), JSON execution/status report (`.json`), and Lean 4 identity preview (`.lean`).
 - **Dependency graph formats** include Graphviz DOT (`.dot`) and Mermaid (`.mmd`).
 - **3D scientific scene formats (FourJS):** Diffable glTF 2.0 JSON (`.gltf`), compact binary GLB (`.glb`), OpenUSD ASCII (`.usda`), and projected vector `.svg`.
 - **Structured import:** Choose **Import structured JSON / YAML workbook…** to open a structured `mtsw import` document directly into a new tab.
 
 ### What the 3D View exports
 
-Choose **Visualize** and open **3D View** to orbit, pan or zoom around a sample surface. The surface is independent of the selected worksheet cell. SVG, glTF, GLB and USDA exports use this sample. Even on the **Graph** tab, **.svg** saves the sample surface. Choose **.dot** to save the dependency graph.
+Choose **Visualize** and open **3D View** to orbit, pan or zoom around a sample surface. The surface is independent of the selected worksheet cell. SVG, glTF, GLB and USDA exports use this sample. In **Graph**, **.svg** saves the displayed dependency diagram and **.dot** saves its Graphviz source. The **Output** tab disables both buttons. It follows your selected cell. After editing a calculation, run it again to refresh stale results.
+
+On machines without WebGPU or WebGL2, the sample surface uses SVG so the color scale and guide lines remain visible. Double-click to reset the camera. Switching to another visualization tab and back retains the view. The projected SVG uses the active camera. glTF and GLB include the camera position and rotation. USDA stores geometry and colors only.
 
 ### How workbook export works
 
@@ -543,9 +545,9 @@ Choose **Visualize** and open **3D View** to orbit, pan or zoom around a sample 
 - **`markdown` cells:** Rendered to formatted HTML prose.
 - **`equation` cells:** Parsed into native **MathML** (`<math>`).
 - **`code` cells:** Source code block plus stored output (or red error box).
-- **`test` cells** show the assertion and a badge. A stored YAML Boolean produces `✓` or `✗`. Without a Boolean the badge is gray `○`, even if the test has a stored error. MDZ reports always use `○`. Check the worksheet for error details.
+- **`test` cells** include text for screen readers. A stored YAML Boolean produces **Passed** or **Failed**. A stored error can display **Error**. Static MDZ exports suppress stored verdicts and show **Not run**.
 - **`data` cells:** Formatted output (or error) block.
-- **`visualization` cells:** Pre-rendered inline **SVG** charts (`line`, `scatter`, or `bar`) resolved from referenced cell outputs or inline arrays. If a referenced cell has no cached output, the chart shows a diagnostic note naming the unresolved cell IDs (re-run the workbook before exporting to fix it).
+- **`visualization` cells:** Pre-rendered inline **SVG** charts (`line`, `scatter`, or `bar`) resolved from referenced cell outputs or inline arrays. Open **Data for …** with Enter or Space to read the plotted values in a table with axis headers. If a referenced cell has no cached output, the chart shows a diagnostic note naming the unresolved cell IDs (re-run the workbook before exporting to fix it).
 
 ---
 
@@ -557,7 +559,7 @@ Click the **Settings** gear icon (`#settings`) in the top command bar to adjust:
 
 - **Result precision:** `5 significant digits` (default), `8 significant digits`, `12 significant digits`, or `Full precision`. Affects display only—underlying values and stored outputs are unchanged.
 - **Keypad angles:** `Radians` (default) or `Degrees`. Controls only the explicit angle units inserted by Keypad trigonometric buttons (`sin`, `cos`, `tan`); existing expressions retain their units.
-- **Execution backend & timing (§15.2)** lets you choose `JS (f64)`, `WASM` or `WebGPU (f32)`, view diagnostics and turn on **Cell timing**. The calculation backend is independent of the 3D viewport renderer.
+- **Execution backend & timing (§15.2)** lets you choose `JS (f64)`, `WASM` or `WebGPU (f32)`, view diagnostics and turn on **Cell timing**. The calculation backend is independent of the 3D viewport renderer. After a run, check the active backend and any reason for fallback. Selecting a preference alone does not confirm hardware availability.
 - **Upgrade workbook to .mtsw v2.0** enables `tensor`, `import` and `export` cells in a v1.0 YAML tab. This action is hidden for MDZ archives. First choose **Save options → Save as YAML (.mtsw)…**, then open **Settings** in the v1.0 YAML copy and upgrade it. The original MDZ file stays intact.
 
 Workbench stores precision, angle, execution backend and timing preferences locally. Precision and angle are also available in the bottom status bar. The schema version belongs to the workbook.

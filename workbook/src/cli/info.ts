@@ -25,10 +25,18 @@ function renderInfoCommand(
  * and the command list (`mtsw capabilities`).
  *
  * @param args - Command arguments. Only `--json` has an effect.
- * @returns Always exit code 0.
+ * @returns Exit code 0 for a valid configuration, or 1 for an invalid format setting.
  */
 export function capabilitiesCommand(args: string[]): CommandResult {
-  const data = capabilitiesInfo();
+  let data: ReturnType<typeof capabilitiesInfo>;
+  try {
+    data = capabilitiesInfo();
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    return args.includes('--json')
+      ? { stdout: jsonEnvelope('capabilities', false, null, [message]), stderr: '', exitCode: 1 }
+      : { stdout: '', stderr: message, exitCode: 1 };
+  }
   const lines = [
     `mtsw ${data.version} (schema ${SCHEMA_VERSION.major}.${SCHEMA_VERSION.minor})`,
     `supported cells: ${data.cellTypes.supported.join(', ')}`,

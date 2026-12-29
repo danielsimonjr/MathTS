@@ -165,7 +165,7 @@ pow(a: Float64Array, b: Float64Array, force?: DispatchOptions): Promise<Parallel
 sign(data: Float64Array, force?: DispatchOptions): Promise<ParallelResult<Float64Array>>
 // General tensor contraction (tensordot) over specified axis pairs.
 tensordot(a: Float64Array, aShape: readonly number[], b: Float64Array, bShape: readonly number[], axesA: readonly number[], axesB: readonly number[], force?: DispatchOptions): Promise<ParallelResult<{ data: Float64Array; shape: number[]; }>>
-// Compute mean in parallel (uses variance internally)
+// Compute mean in parallel (or via direct pairwiseSum on the sequential path).
 mean(data: Float64Array, force?: DispatchOptions): Promise<ParallelResult<number>>
 // Compute standard deviation in parallel
 std(data: Float64Array, force?: DispatchOptions): Promise<ParallelResult<number>>

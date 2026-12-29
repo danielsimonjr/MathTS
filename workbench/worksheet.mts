@@ -115,11 +115,18 @@ function configure(sheet: Sheet, cell: Cell, refresh: () => void) {
   const error = el('p', '', 'error');
   error.role = 'alert';
   error.hidden = true;
+  function finish() {
+    // Closing restores focus to the old row before the worksheet is redrawn.
+    // Its focus handler must not select a renamed or deleted cell.
+    const selected = sheet.selected;
+    modal.close();
+    sheet.selected = selected;
+    refresh();
+  }
   function change(apply: () => void) {
     try {
       apply();
-      modal.close();
-      refresh();
+      finish();
     } catch (e) {
       error.textContent = explain(e);
       error.hidden = false;
@@ -153,7 +160,7 @@ function configure(sheet: Sheet, cell: Cell, refresh: () => void) {
         .map((x) => x.trim())
         .filter(Boolean),
     });
-    refresh();
+    finish();
   });
 }
 
@@ -250,8 +257,11 @@ export class WorksheetView {
     const rows = getControl('rows');
     rows.replaceChildren();
     this.entries.clear();
-    if (!this.sheet.workbook.cells.length)
-      rows.append(action('Add your first cell', () => this.add(), 'outline empty'));
+    if (!this.sheet.workbook.cells.length) {
+      const add = action('Add your first cell', () => this.add(), 'outline empty');
+      rows.append(add);
+      if (focus) add.focus();
+    }
     this.sheet.workbook.cells.forEach((cell, index) => {
       const id = cell.id;
       const row = el('div', '', 'row');

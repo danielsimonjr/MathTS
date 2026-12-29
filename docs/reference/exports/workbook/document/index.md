@@ -7,6 +7,7 @@ Generated index of every function in this category. See
 
 - [`addCell`](a-v/addCell.md)
 - [`buildDependencyGraph`](a-v/buildDependencyGraph.md)
+- [`capabilitiesInfo`](a-v/capabilitiesInfo.md)
 - [`detectCellType`](a-v/detectCellType.md)
 - [`detectCycles`](a-v/detectCycles.md)
 - [`editCell`](a-v/editCell.md)

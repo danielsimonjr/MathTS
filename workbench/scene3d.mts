@@ -1841,7 +1841,8 @@ export function buildScientificScene(spec: Scene3DSpec): BuiltScientificScene {
       color: [0.76, 0.8, 0.85],
       centerColor: [0.45, 0.52, 0.62],
     });
-    const gridMat = new UnlitMaterial({ color: [1, 1, 1, 1], vertexColors: true });
+    // SVG uses the material color for lines even with per-vertex colors enabled.
+    const gridMat = new UnlitMaterial({ color: [0.76, 0.8, 0.85, 1], vertexColors: true });
     const gridNode = new Renderable<Material>(gridGeo, gridMat);
     gridNode.name = 'reference_grid';
     gridNode.position.set(bounds.center[0], bounds.min[1], bounds.center[2]);
@@ -1856,7 +1857,7 @@ export function buildScientificScene(spec: Scene3DSpec): BuiltScientificScene {
 
   if (spec.axes) {
     const axesGeo = axesGeometry(guideExtent);
-    const axesMat = new UnlitMaterial({ color: [1, 1, 1, 1], vertexColors: true });
+    const axesMat = new UnlitMaterial({ color: [0.35, 0.42, 0.52, 1], vertexColors: true });
     const axesNode = new Renderable<Material>(axesGeo, axesMat);
     axesNode.name = 'coordinate_axes';
     meshes.push({
@@ -2237,6 +2238,14 @@ export async function mountSceneViewport(
   let surfaceEl: HTMLCanvasElement | SVGSVGElement | null = null;
 
   for (const candidate of candidates) {
+    // FourJS Canvas2D only applies a flat material to triangles. Let SVG
+    // draw vertex color maps and line guides when no GPU is available.
+    if (
+      candidate === 'canvas' &&
+      options.preferred !== 'canvas' &&
+      built.meshes.some(({ geometry }) => geometry.colors || geometry.mode !== 'triangles')
+    )
+      continue;
     if (candidate === 'svg') {
       const { SVG_NAMESPACE, SvgRenderer, isSvgSurface } = await fourRenderSvgAsync();
       const svgEl = doc.createElementNS(SVG_NAMESPACE, 'svg');

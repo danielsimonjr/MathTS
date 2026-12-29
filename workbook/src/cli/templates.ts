@@ -9,8 +9,9 @@ cells:
   - markdown: |
       # <NAME>
 
-      A new MathTS workbook. Edit the cells, then run:
-      mtsw run <NAME>.mtsw
+      Review the cells first. From the workbook directory, run in <SHELL>:
+
+          mtsw run <NAME>.mtsw
     id: intro
 
   - code: "1 + 1"

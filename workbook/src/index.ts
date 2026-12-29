@@ -113,6 +113,7 @@ export type { CellPosition, RemoveResult } from './document/edit.js';
 
 // Machine contract
 export { SCHEMA_VERSION, VERSION } from './document/contract.js';
+export { capabilitiesInfo } from './document/introspect.js';
 
 // Serve session + JSON-RPC router
 export { Session } from './execution/session.js';

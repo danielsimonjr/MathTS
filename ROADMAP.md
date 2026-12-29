@@ -106,11 +106,11 @@ The runtime stays independently testable. Signed installers and automatic update
 
 ### Workbook release-readiness
 
-[The workbook runtime](workbook/README.md#native-mdz-preview) supports an opt-in MDZ
-preview across the CLI, Node library, sessions and desktop app. New workbooks default
-to YAML while [#3168](https://github.com/danielsimonjr/MathTS/issues/3168) tracks
-installed-package testing, platform and accessibility checks, and user feedback on
-editing, sharing and recovery. Review that evidence before any default change.
+[The workbook runtime](workbook/README.md#native-mdz-workbooks) creates version 1
+documents as MDZ by default across the CLI, library, sessions and desktop app.
+Explicit YAML creation, version 2 workbooks and existing files keep their formats.
+See [#3168](https://github.com/danielsimonjr/MathTS/issues/3168) for rollout tests,
+recovery and rollback.
 
 ## Explicitly out of scope (documented non-decisions)
 

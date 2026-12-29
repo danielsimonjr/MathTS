@@ -1,7 +1,7 @@
 import { saveDocument } from '../execution/document-file.js';
 import { parseWorkbook, serializeWorkbook, stripOutputs } from '../document/parser.js';
 import { type CommandResult } from './types.js';
-import { firstPositional, readFile, bullets, errMessage } from './helpers.js';
+import { firstPositional, readFile, bullets, errMessage, jsonEnvelope } from './helpers.js';
 
 /**
  * Remove the stored outputs from a workbook file (`mtsw strip`). The command prints the
@@ -12,6 +12,16 @@ import { firstPositional, readFile, bullets, errMessage } from './helpers.js';
  * @returns Exit code 0 on success. Exit code 1 for a usage, read, parse or write error.
  */
 export function stripCommand(args: string[]): CommandResult {
+  if (args.includes('--json')) {
+    return {
+      stdout: jsonEnvelope('strip', false, null, [
+        'strip has no --json output. Omit --json to strip workbook outputs.',
+      ]),
+      stderr: '',
+      exitCode: 1,
+    };
+  }
+
   const file = firstPositional(args);
   if (!file) {
     return { stdout: '', stderr: 'Usage: mtsw strip <file> [-w|--write]', exitCode: 1 };

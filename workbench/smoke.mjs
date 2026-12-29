@@ -1,6 +1,6 @@
 /** Exercise the built desktop app. Only native OS dialogs are stubbed. */
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,11 +11,17 @@ const temp = await mkdtemp(join(tmpdir(), 'mathts-workbench-'));
 const file = join(temp, 'Series.mtsw');
 const html = join(temp, 'Series.html');
 const dot = join(temp, 'Series.dot');
+const graphSvg = join(temp, 'Series.svg');
 const archive = join(temp, 'Series.mdz');
+const first = join(temp, 'First.mdz');
+const empty = join(temp, 'Empty.mtsw');
 let app;
 try {
+  const env = { ...process.env };
+  delete env.MATHTS_WORKBOOK_DEFAULT_FORMAT;
   app = await electron.launch({
     executablePath,
+    env,
     args: [
       ...(process.platform === 'linux'
         ? ['--ozone-platform=headless', '--screen-info={1360x940}']
@@ -29,7 +35,7 @@ try {
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   const settings = await app.evaluate(
-    ({ BrowserWindow, dialog }, { file, html, dot, archive }) => {
+    ({ BrowserWindow, dialog }, { file, html, dot, graphSvg, archive, first }) => {
       dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [file] });
       dialog.showSaveDialog = async (_win, options) => ({
         canceled: false,
@@ -37,16 +43,20 @@ try {
           ? html
           : options.defaultPath.endsWith('.dot')
             ? dot
-            : options.defaultPath.endsWith('.mdz')
-              ? archive
-              : file,
+            : options.defaultPath.endsWith('.svg')
+              ? graphSvg
+              : options.defaultPath === 'Getting started.mdz'
+                ? first
+                : options.defaultPath.endsWith('.mdz')
+                  ? archive
+                  : file,
       });
       const { webContents } = BrowserWindow.getAllWindows()[0];
       const { sandbox, nodeIntegration, contextIsolation, webSecurity } =
         webContents.getLastWebPreferences();
       return { sandbox, nodeIntegration, contextIsolation, webSecurity };
     },
-    { file, html, dot, archive }
+    { file, html, dot, graphSvg, archive, first }
   );
   assert.deepEqual(settings, {
     sandbox: true,
@@ -59,6 +69,7 @@ try {
   const result = (id, hasText) => row(id).locator('.result').filter({ hasText }).waitFor();
   const click = (selector) => page.locator(selector).click();
   const state = (hasText) => page.locator('#state').filter({ hasText }).waitFor();
+  const focused = (locator) => locator.evaluate((element) => element === document.activeElement);
   await result('sum', /^55$/);
   await result('check', /Passed/);
   await page.locator('#convert-result').filter({ hasText: '1,024 B' }).waitFor();
@@ -96,8 +107,10 @@ try {
   await result('root', /Stale/);
   await result('check', /Stale/);
   await editor('sum').click();
-  await click('#run-cell');
+  await page.keyboard.press('Control+Enter');
   await result('sum', /^66$/);
+  await state(/Completed .*sum = 66/);
+  assert.ok(await focused(editor('sum')));
   await result('check', /Stale/);
   await click('#run-all');
   await result('check', /Failed/);
@@ -105,11 +118,15 @@ try {
   // Ctrl+S while editing preserves active textarea focus.
   await editor('sum').focus();
   await page.keyboard.press('Control+s');
-  await state(/saved/i);
+  await state(/Saved First\.mdz/);
+  assert.equal((await readFile(first)).subarray(0, 2).toString(), 'PK');
   assert.equal(
     await page.evaluate(() => document.activeElement?.closest('.row')?.getAttribute('data-id')),
     'sum'
   );
+  await click('#save-options');
+  await modal.getByRole('button', { name: /Save as YAML/ }).click();
+  await state(/Saved Series\.mtsw/);
   assert.match(await readFile(file, 'utf8'), /output: 66/);
 
   await click('#export');
@@ -119,9 +136,11 @@ try {
   await page.getByRole('searchbox').focus();
   await page.keyboard.press('Control+s');
   await state(/saved/i);
+  assert.ok(await focused(page.getByRole('searchbox')));
   await click('#tabs .tab.current .close');
   await click('#open');
   await result('sum', /^66$/);
+  assert.ok(await focused(editor('n')));
   assert.equal(await editor('n').inputValue(), '11');
 
   await click('#save-options');
@@ -134,9 +153,44 @@ try {
     dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [path] });
     dialog.showMessageBoxSync = (_win, options) => (options.buttons.includes('Run once') ? 0 : 1);
   }, archive);
-  await click('#open');
+  await page.keyboard.press('Control+o');
   await result('sum', /^66$/);
+  assert.ok(await focused(editor('n')));
+  assert.equal(await page.locator('#state').textContent(), 'MDZ · Stored values may be stale');
   await editor('n').fill('10');
+
+  // Opening a damaged document must leave the unsaved editor and its original file intact.
+  const savedBytes = await readFile(archive);
+  const tabCount = await page.locator('#tabs .tab').count();
+  const damagedYaml = join(temp, 'Truncated.mtsw');
+  const damagedArchive = join(temp, 'Truncated.mdz');
+  await writeFile(damagedYaml, 'cells: [\n');
+  await writeFile(damagedArchive, savedBytes.subarray(0, -12));
+  for (const path of [damagedYaml, damagedArchive]) {
+    await app.evaluate(({ dialog }, target) => {
+      dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [target] });
+    }, path);
+    await page.keyboard.press('Control+o');
+    await page.waitForFunction(
+      (count) =>
+        document.querySelector('#modal').open ||
+        document.querySelectorAll('#tabs .tab').length !== count,
+      tabCount
+    );
+    assert.equal(await page.locator('#tabs .tab').count(), tabCount);
+    assert.ok(await focused(modal.getByRole('button', { name: 'Close', exact: true })));
+    const reason = await modal.locator('p.error:visible').textContent();
+    assert.match(reason, path === damagedYaml ? /YAML|parse|sequence/i : /MDZ|ZIP/i);
+    assert.equal(await page.locator('#state').textContent(), reason);
+    await page.keyboard.press('Escape');
+    await modal.waitFor({ state: 'hidden' });
+    assert.ok(await focused(editor('n')));
+    assert.equal(await editor('n').inputValue(), '10');
+    assert.deepEqual(await readFile(archive), savedBytes);
+  }
+  await app.evaluate(({ dialog }, path) => {
+    dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [path] });
+  }, archive);
   await click('#run-all');
   await state(/Run cancelled/);
   await result('sum', /Stale/);
@@ -160,8 +214,32 @@ try {
   assert.match(report, /Stored values may be stale/);
   assert.doesNotMatch(report, /cell-test pass/);
 
-  await click('#new');
+  // Saving from the tab strip keeps the focused control on the same sheet.
+  // Closing that inactive sheet returns focus to the current workbook button.
+  const inactiveClose = page.locator('#tabs .tab:not(.current) .close');
+  await inactiveClose.focus();
+  await page.keyboard.press('Control+s');
+  await state(/Saved Series\.mdz/);
+  assert.ok(await focused(inactiveClose));
+  await page.keyboard.press('Enter');
+  await inactiveClose.waitFor({ state: 'detached' });
+  assert.ok(await focused(page.locator('#tabs [aria-current="page"]')));
+
+  await writeFile(empty, 'version: "1.0"\ncells: []\n');
+  await app.evaluate(({ dialog }, path) => {
+    dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [path] });
+  }, empty);
+  await page.keyboard.press('Control+o');
+  const firstCell = page.getByRole('button', { name: 'Add your first cell' });
+  await firstCell.waitFor();
+  assert.ok(await focused(firstCell));
+  await click('#tabs .tab.current .close');
+  await result('sum', /^55$/);
+  assert.ok(await focused(editor('n')));
+
+  await page.keyboard.press('Control+n');
   const input = editor('cell1');
+  assert.ok(await focused(input));
   await input.fill('1 + ');
   await input.press('End');
   await page.getByRole('searchbox').fill('abs(x)');
@@ -175,6 +253,10 @@ try {
   assert.equal(await input.inputValue(), '1 + abs(7)');
   await input.press('Control+Enter');
   await result('cell1', /^8$/);
+  assert.ok(await focused(input));
+  await click('#run-cell');
+  await state(/Completed .*cell1 = 8/);
+  assert.ok(await focused(page.locator('#run-cell')));
 
   // Enter in converter input focuses Insert; Markdown cells stay clean after Run all;
   // Ctrl+Z / Ctrl+Shift+Z undo and redo worksheet mutations.
@@ -186,6 +268,7 @@ try {
   await editor('cell2').fill('# Heading note');
   await click('#run-all');
   await state(/Completed · 2 cells/);
+  assert.ok(await focused(page.locator('#run-all')));
   assert.equal(await row('cell2').locator('.result').textContent(), '—');
   assert.equal(await row('cell2').locator('.result').isDisabled(), true);
   await page.keyboard.press('Control+z');
@@ -212,18 +295,110 @@ try {
   await page.keyboard.press('Escape');
   await modal.waitFor({ state: 'hidden' });
   assert.equal(await input.inputValue(), '1 + abs(7)');
-  await click('#tabs .tab.current .close');
+  await page.getByRole('button', { name: 'Edit cell1', exact: true }).click();
+  const cellId = modal.getByLabel('Cell ID');
+  await cellId.fill('1bad');
+  await cellId.press('Enter');
+  assert.ok(await focused(cellId));
+  await cellId.fill('base');
+  await cellId.press('Enter');
+  assert.ok(await focused(editor('base')));
+  await page.keyboard.press('Control+w');
   await modal.getByRole('button', { name: /discard/i }).click();
   await result('sum', /^55$/);
+  assert.ok(await focused(editor('n')));
 
   // v3.0.0 UI flows: Visualization Pane (SciEngJS Graphviz + FourJS 3D), Export picker, Backend controls
   await click('#viz-toggle');
-  await page.locator('#viz-drawer img[alt="Workbook dependency graph"]').waitFor();
+  const graph = page.locator('#viz-drawer img[alt="Workbook dependency graph"]');
+  const svgButton = page.locator('#viz-drawer').getByRole('button', { name: '.svg', exact: true });
+  const checkGraph = async (expected, count = 1) => {
+    await graph.waitFor();
+    assert.ok(
+      (await page.locator('#viz-panel-graph .viz-meta').textContent()).startsWith(count + ' cell')
+    );
+    const visibleGraph = await graph.getAttribute('src');
+    await svgButton.click();
+    await state(/Exported SVG graph/);
+    const savedGraph = await readFile(graphSvg);
+    assert.equal(visibleGraph, 'data:image/svg+xml;base64,' + savedGraph.toString('base64'));
+    assert.match(savedGraph.toString(), expected);
+  };
+  await checkGraph(/sum/, 6);
+  // Inspect the loading state synchronously, before even a cached render can complete.
+  assert.ok(
+    await page.evaluate(() => {
+      document.getElementById('new').click();
+      const buttons = [
+        ...document.querySelectorAll(
+          '#viz-drawer .viz-toolbar [role=button], #viz-drawer .viz-toolbar button'
+        ),
+      ];
+      return (
+        buttons.length > 0 &&
+        buttons.every(
+          (button) => button.disabled || button.getAttribute('aria-disabled') === 'true'
+        )
+      );
+    })
+  );
+  await checkGraph(/cell1/);
+  await page.getByRole('button', { name: 'Edit cell1', exact: true }).click();
+  await cellId.fill('renamed');
+  await cellId.press('Enter');
+  await checkGraph(/renamed/);
+  await click('#add');
+  await modal.getByRole('button', { name: 'Code', exact: true }).click();
+  await checkGraph(/cell1/, 2);
+  for (const name of ['cell1', 'renamed']) {
+    await page.getByRole('button', { name: 'Edit ' + name, exact: true }).click();
+    await modal.getByRole('button', { name: 'Delete cell' }).click();
+    if (name === 'cell1') await checkGraph(/renamed/);
+  }
+  assert.ok(await svgButton.isDisabled());
+  assert.equal(await graph.count(), 0);
+  assert.ok(await focused(firstCell));
+  await page.keyboard.press('Control+z');
+  await checkGraph(/renamed/);
+  await page.locator('#viz-drawer [role="tab"]').filter({ hasText: 'Output' }).click();
+  assert.equal(await svgButton.isDisabled(), true);
+  await page.keyboard.press('Control+w');
+  await modal.getByRole('button', { name: /discard/i }).click();
+  const output = page.locator('#viz-panel-output');
+  await editor('sum').click();
+  assert.match(await output.textContent(), /sum \(code\).*55/);
+  await editor('check').click();
+  assert.match(await output.textContent(), /check \(test\).*Not run/);
+  await editor('n').fill('11');
+  await editor('sum').click();
+  assert.match(await output.textContent(), /sum \(code\).*Stale/);
+  await page.keyboard.press('Control+z');
   await page.locator('#viz-drawer [role="tab"]').filter({ hasText: '3D View' }).click();
   await page
     .locator('#viz-drawer [data-viz-badge]')
     .filter({ hasText: /FourJS/ })
     .waitFor();
+  const viewport = page.locator('.fourjs-viewport');
+  const saveScene = async () => {
+    await svgButton.click();
+    await state(/Exported SVG scene/);
+    return readFile(graphSvg, 'utf8');
+  };
+  const home = await saveScene();
+  assert.match(home, /<svg/);
+  const bounds = await viewport.boundingBox();
+  assert.ok(bounds);
+  const x = bounds.x + bounds.width / 2;
+  const y = bounds.y + bounds.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 45, y - 24);
+  await page.mouse.up();
+  await page.locator('#viz-tab-output').click();
+  await page.locator('#viz-tab-3d-view').click();
+  assert.ok((await saveScene()) !== home, 'Orbit and tab switch must retain the camera on export');
+  await viewport.dblclick();
+  assert.ok((await saveScene()) === home, 'Reset must restore the original camera');
   await click('#viz-toggle');
 
   await click('#export-options');
@@ -234,7 +409,77 @@ try {
   await click('#settings');
   await modal.locator('[data-backend-option="js"]').waitFor();
   await modal.locator('[data-control="timing-overlay"]').waitFor();
-  await page.keyboard.press('Escape');
+  await modal.locator('[data-backend-option="webgpu"]').click();
+  await modal.getByRole('button', { name: 'Apply' }).click();
+  await state(/Using (JS|WebGPU)/);
+  assert.equal(await page.evaluate(() => localStorage.getItem('backend')), 'webgpu');
+  const diagnostics = await page.evaluate(() => window.workbench.backendDiagnostics());
+  assert.equal(diagnostics.requested, 'webgpu');
+  if (diagnostics.active === 'js') await state(/WebGPU.*falling back to js/i);
+  await page.keyboard.press('Control+n');
+  await editor('cell1').fill('6 * 7');
+  await page.keyboard.press('Control+Enter');
+  await state(/Completed .*cell1 = 42/);
+  if (diagnostics.active === 'js') await state(/Completed .*WebGPU.*falling back to js/i);
+  await click('#settings');
+  await modal.locator('[data-backend-option="webgpu"][aria-checked="true"]').waitFor();
+  if (diagnostics.active === 'js') {
+    await modal
+      .locator('[data-control="backend-diagnostics"]')
+      .filter({ hasText: /falling back to js/i })
+      .waitFor();
+  }
+  await modal.locator('[data-backend-option="js"]').click();
+  await modal.getByRole('button', { name: 'Apply' }).click();
+  await state(/Using JS/);
+  await click('#tabs .tab.current .close');
+  await modal.getByRole('button', { name: /discard/i }).click();
+
+  // Hold the native YAML rewrite prompt open while the user closes or edits the sheet.
+  const notes = join(temp, 'Notes.mtsw');
+  const source = '# Keep this note\nversion: "1.0"\ncells:\n  - id: base\n    code: "1 + 2"\n';
+  await writeFile(notes, source);
+  await app.evaluate(({ dialog }, path) => {
+    dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [path] });
+  }, notes);
+  await page.keyboard.press('Control+o');
+  await editor('base').fill('8 * 7');
+  const confirmRewrite = async (response, duringSave) => {
+    const prompt = await app.evaluateHandle(({ dialog }) => {
+      const original = dialog.showMessageBox;
+      const ready = Promise.withResolvers();
+      const answer = Promise.withResolvers();
+      const timeout = setTimeout(ready.reject, 30_000, new Error('Missing YAML rewrite prompt'));
+      dialog.showMessageBox = async () => {
+        clearTimeout(timeout);
+        dialog.showMessageBox = original;
+        ready.resolve();
+        return answer.promise;
+      };
+      return { shown: ready.promise, choose: answer.resolve };
+    });
+    await page.keyboard.press('Control+s');
+    await prompt.evaluate(({ shown }) => shown);
+    await duringSave();
+    await prompt.evaluate(({ choose }, response) => choose({ response }), response);
+    await prompt.dispose();
+  };
+  await confirmRewrite(0, async () => {
+    await page.keyboard.press('Control+w');
+    await state(/Wait for the save to finish/);
+  });
+  await state(/^Save cancelled$/);
+  assert.equal(await readFile(notes, 'utf8'), source);
+  await confirmRewrite(1, () => editor('base').fill('9 * 9'));
+  await state(/^Saved Notes\.mtsw · Newer edits unsaved$/);
+  assert.match(await readFile(notes, 'utf8'), /8 \* 7/);
+  assert.equal(await editor('base').inputValue(), '9 * 9');
+  assert.ok(await focused(editor('base')));
+  assert.match(await page.title(), /•/);
+  await page.keyboard.press('Control+s');
+  await state(/^Saved Notes\.mtsw$/);
+  assert.match(await readFile(notes, 'utf8'), /9 \* 9/);
+  await page.keyboard.press('Control+w');
 
   await app.evaluate(({ BrowserWindow }) =>
     BrowserWindow.getAllWindows()[0].setContentSize(820, 620)

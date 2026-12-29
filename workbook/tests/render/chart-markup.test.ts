@@ -85,6 +85,46 @@ describe('toHTML chart cell', () => {
     assertNoActiveContent(root);
   });
 
+  it.each(['line', 'bar', 'scatter'] as const)(
+    'offers a %s chart table with exactly the plotted coordinate pairs and units',
+    (type) => {
+      let reads = 0;
+      const cell: RenderCell = {
+        type: 'chart',
+        content: '',
+        chart: {
+          spec: { type, title: 'Motion & time', xLabel: 'Time (s)', yLabel: 'Distance (m)' },
+          x: {
+            toArray: () => {
+              reads++;
+              return [
+                [1, 2],
+                [3, 4, 5],
+              ];
+            },
+          },
+          y: [{ toNumeric: () => 21 }, NaN, 42, Infinity],
+        },
+      };
+      const root = chartFigure(toHTML(doc([cell])));
+      const elements = all(root);
+      expect(reads).toBe(1);
+      expect(elements.find((e) => e.localName === 'summary')?.textContent).toContain(
+        'Motion & time'
+      );
+      expect(elements.find((e) => e.localName === 'caption')?.textContent).toBe('Motion & time');
+      const headers = elements.filter((e) => e.localName === 'th');
+      expect(headers.map((e) => e.getAttribute('scope'))).toEqual(['col', 'col']);
+      expect(headers.map((e) => e.textContent)).toEqual(['Time (s)', 'Distance (m)']);
+      expect(elements.filter((e) => e.localName === 'td').map((e) => e.textContent)).toEqual([
+        '1',
+        '21',
+        '3',
+        '42',
+      ]);
+    }
+  );
+
   it('uses the escaped cell id when a chart has a blank title', () => {
     const id = `$& $' & ${H}`;
     const cell: RenderCell = {
@@ -108,6 +148,8 @@ describe('toHTML chart cell', () => {
     const root = chartFigure(toHTML(doc([cell])));
     const svg = all(root).find((e) => e.localName === 'svg');
     expect(svg?.getAttribute('aria-label')).toBe('Scatter plot');
+    expect(root.textContent).toContain('No chart data available.');
+    expect(all(root).some((e) => e.localName === 'table')).toBe(false);
   });
 });
 

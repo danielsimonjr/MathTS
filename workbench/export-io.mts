@@ -56,6 +56,7 @@ import {
   type Workbook,
   type WorkbookMetadata,
 } from '@danielsimonjr/mathts-workbook';
+import type { SceneExportFormat } from './contract.mjs';
 import { sizeLimit, validated, validatedWorkbook } from './documents.mjs';
 
 const execFileAsync = promisify(execFile);
@@ -538,7 +539,8 @@ function hasZipHeader(bytes: Buffer): boolean {
   );
 }
 
-function assertOutputPath(outputPath: string, format: ExportFormat): string {
+/** Validate the extension, file type and existing contents before an export. */
+function assertOutputPath(outputPath: string, format: ExportFormat | SceneExportFormat): string {
   if (typeof outputPath !== 'string' || !outputPath.trim()) {
     throw new Error('Export output path is required.');
   }
@@ -546,7 +548,7 @@ function assertOutputPath(outputPath: string, format: ExportFormat): string {
   if (isMdzPath(target)) {
     throw new Error('Use Save As MDZ to create an MDZ archive.');
   }
-  const expectedExt = '.' + EXPORT_FORMATS[format].extension;
+  const expectedExt = '.' + (isExportFormat(format) ? EXPORT_FORMATS[format].extension : format);
   if (extname(target).toLowerCase() !== expectedExt) {
     throw new Error(`Expected a ${expectedExt} file for ${format} export.`);
   }
@@ -560,7 +562,7 @@ function assertOutputPath(outputPath: string, format: ExportFormat): string {
       try {
         const header = Buffer.alloc(4);
         if (readSync(fd, header, 0, 4, 0) === 4 && hasZipHeader(header)) {
-          throw new Error('Refusing to overwrite a ZIP archive with text.');
+          throw new Error('Refusing to overwrite a ZIP archive with an export.');
         }
       } finally {
         closeSync(fd);
@@ -574,8 +576,18 @@ function sleepSync(ms: number): void {
   Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 }
 
-function writeFileAtomic(target: string, content: string): number {
-  const bytes = Buffer.from(content, 'utf8');
+/** Validate and atomically save the rendered graph or scene in the selected format. */
+export function writeVisualizationExport(
+  path: string,
+  format: SceneExportFormat,
+  content: string | Uint8Array
+): void {
+  writeFileAtomic(assertOutputPath(path, format), content);
+}
+
+/** Replace one directory entry after writing all bytes, leaving hard-linked sources intact. */
+function writeFileAtomic(target: string, content: string | Uint8Array): number {
+  const bytes = typeof content === 'string' ? Buffer.from(content, 'utf8') : content;
   const tmp = `${target}.${process.pid}.${++atomicCounter}.tmp`;
   const previous = lstatSync(target, { throwIfNoEntry: false });
   const fd = openSync(tmp, 'wx', 0o600);
@@ -958,7 +970,16 @@ export function importStructuredWorkbook(sourceText: string): Workbook {
   const clean = sourceText.replace(/^\uFEFF/, '');
   const trimmed = clean.trim();
 
-  // Fast path: strict JSON document (structured `mtsw import` shape or `.mtsw` JSON).
+  // Validate the original bytes before JSON.parse can discard duplicate keys
+  // or a structured fallback can reinterpret a partial document as valid.
+  const direct = parseWorkbook(clean);
+  const syntax = direct.errors?.find((error) => error.startsWith('Parse error:'));
+  if (syntax) throw new Error(syntax.split('\n', 1)[0]);
+  if (direct.errors?.some((error) => error.includes('prototype pollution'))) {
+    throw new Error(direct.errors.join('\n'));
+  }
+
+  // Strict JSON document (structured `mtsw import` shape or `.mtsw` JSON).
   if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
     let parsedJson: unknown;
     let isJson = false;
@@ -981,10 +1002,6 @@ export function importStructuredWorkbook(sourceText: string): Workbook {
   }
 
   // Standard `.mtsw` YAML path first.
-  const direct = parseWorkbook(clean);
-  if (direct.errors?.some((e) => e.includes('prototype pollution'))) {
-    throw new Error(direct.errors.join('\n'));
-  }
   if (direct.success && direct.workbook) {
     if (direct.warnings?.length) {
       throw new Error(direct.warnings.join('\n'));

@@ -2,15 +2,27 @@ import { basename } from 'node:path';
 import { parseArgs } from 'node:util';
 import { createDocument } from '../execution/document-file.js';
 import { type CommandResult } from './types.js';
-import { errMessage, jsonEnvelope } from './helpers.js';
+import { errMessage, jsonEnvelope, workbookTarget } from './helpers.js';
 import { TEMPLATES } from './templates.js';
 
 /** Windows device names are reserved even when followed by a file extension. */
 const DEVICE_NAME = /^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i;
 
+/** The scaffold shows a command to copy from Markdown. Keep the filename one literal argument. */
+function runArgument(filename: string): string {
+  const arg = filename.startsWith('-') ? './' + filename : filename;
+  if (/^[A-Za-z0-9._/-]+$/.test(arg)) return arg;
+  // PowerShell treats typographic apostrophes as quote delimiters too.
+  const escaped =
+    process.platform === 'win32'
+      ? arg.replace(/['\u2018-\u201b]/g, "'$&")
+      : arg.replaceAll("'", "'\\''");
+  return "'" + escaped + "'";
+}
+
 /**
- * Create a workbook file from a template. Explicit .mdz filenames and --format mdz
- * opt in to an archive. A bare name still creates a YAML workbook by default.
+ * Create a v1 workbook from a template. Bare names default to MDZ. Use a
+ * .mtsw filename or --format mtsw for a text workbook.
  *
  * @param args - Command arguments after `new`.
  * @returns Exit code 0 if the file is created or 1 for a usage or write error.
@@ -47,18 +59,12 @@ export function newCommand(args: string[]): CommandResult {
         `Unknown template '${templateName}'. Available: ${Object.keys(TEMPLATES).join(', ')}`
       );
 
-    const requested = values.format?.[0];
-    if (
-      (values.format?.length ?? 0) > 1 ||
-      (requested !== undefined && requested !== 'mtsw' && requested !== 'mdz')
-    )
-      return fail('Specify one workbook format: --format mtsw or --format mdz');
-    const suffix = /\.(mdz|mtsw)$/i.exec(path)?.[1].toLowerCase();
-    if (suffix && requested && suffix !== requested)
-      return fail('Workbook filename and --format disagree');
-    const format = requested ?? suffix ?? 'mtsw';
-    const target = suffix ? path : `${path}.${format}`;
-    const bare = basename(target).slice(0, -format.length - 1);
+    const { format, target, suffix } = workbookTarget(
+      path,
+      values.format,
+      outPath ? name : undefined
+    );
+    const bare = basename(target).slice(0, -suffix.length);
     // A bare name cannot select another directory or a Windows device.
     if (
       !outPath &&
@@ -67,13 +73,17 @@ export function newCommand(args: string[]): CommandResult {
       return fail(
         `Invalid name '${name}': must be a bare filename — or use -o <path> for an explicit location`
       );
-    if (!bare || /[\r\n]/.test(bare)) return fail('Invalid workbook filename');
+    if (!bare.trim() || /[\p{Cc}\p{Zl}\p{Zp}]/u.test(bare))
+      return fail('Invalid workbook filename');
 
     const content = TEMPLATES[templateName].content.replace(
-      /"<NAME>"|<NAME>\.mtsw|<NAME>/g,
+      /"<NAME>"|<NAME>\.mtsw|<NAME>|<SHELL>/g,
       (token) => {
         if (token === '"<NAME>"') return JSON.stringify(bare);
-        if (token === '<NAME>.mtsw') return basename(target) + (format === 'mdz' ? ' --trust' : '');
+        if (token === '<SHELL>')
+          return process.platform === 'win32' ? 'PowerShell' : 'a POSIX shell';
+        if (token === '<NAME>.mtsw')
+          return runArgument(basename(target)) + (format === 'mdz' ? ' --trust' : '');
         return bare;
       }
     );

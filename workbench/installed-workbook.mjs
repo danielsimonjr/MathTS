@@ -5,7 +5,7 @@ import { readFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readDocument, Session } from '@danielsimonjr/mathts-workbook';
+import { capabilitiesInfo, readDocument, Session } from '@danielsimonjr/mathts-workbook';
 
 const dir = mkdtempSync(join(tmpdir(), 'MathTS workbooks '));
 const name = 'sample.mdz';
@@ -16,9 +16,17 @@ const cli = fileURLToPath(
 const mtsw = (...args) =>
   execFileSync(process.execPath, [cli, ...args], { cwd: dir, encoding: 'utf8', timeout: 60_000 });
 try {
-  mtsw('new', 'legacy');
+  assert.equal(capabilitiesInfo().formats.default, 'mdz');
+  assert.equal(JSON.parse(mtsw('capabilities', '--json')).data.formats.default, 'mdz');
+  mtsw('new', 'legacy.mtsw');
   assert.equal(readDocument(join(dir, 'legacy.mtsw')).format, 'mtsw');
-  mtsw('new', name);
+  execFileSync(process.execPath, [cli, 'new', 'rollback'], {
+    cwd: dir,
+    env: { ...process.env, MATHTS_WORKBOOK_DEFAULT_FORMAT: 'mtsw' },
+    timeout: 60_000,
+  });
+  assert.equal(readDocument(join(dir, 'rollback.mtsw')).format, 'mtsw');
+  mtsw('new', 'sample');
   const first = readDocument(file);
   assert.equal(first.format, 'mdz');
   assert.equal(JSON.parse(mtsw('describe', name, '--json')).data.sha256, first.sha256);

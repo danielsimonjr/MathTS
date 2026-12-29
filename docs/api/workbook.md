@@ -50,8 +50,13 @@ import { parseWorkbook, WorkbookExecutor, createExecutor } from '@danielsimonjr/
 
 ## Local documents
 
-Use `createDocument(path, source)` for a new workbook. A `.mdz` filename opts into
-the MathTS workbook profile. A `.mtsw` filename selects YAML. Creation refuses an
+Use `createDocument(path, source)` for a new workbook. A bare v1 name such as
+`study` becomes `study.mdz`. Use the returned path for later reads. A `.mtsw`
+filename selects YAML. Version 2.0 requires YAML. Check
+[`capabilitiesInfo().formats.default`](../reference/exports/workbook/document/a-v/capabilitiesInfo.md)
+for the effective v1 setting. Set
+`MATHTS_WORKBOOK_DEFAULT_FORMAT=mtsw` before startup to restore the old default
+and literal extensionless paths. Creation refuses an
 existing destination unless you explicitly request replacement.
 
 `readDocument(path)` returns a `DocumentFile` snapshot with raw bytes, decoded
@@ -264,13 +269,14 @@ if (success && workbook) {
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-workbook` (63 exports).
+> `@danielsimonjr/mathts-workbook` (64 exports).
 
-### Functions (46)
+### Functions (47)
 
 `addCell`
 `buildDependencyGraph`
 `buildRenderDoc`
+`capabilitiesInfo`
 `clearExpressionCache`
 `compileExpressionCached`
 `configureBackend`

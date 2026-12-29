@@ -1,5 +1,37 @@
 import { readDocument, type DocumentFile } from '../execution/document-file.js';
-import { SCHEMA_VERSION } from '../document/contract.js';
+import { SCHEMA_VERSION, defaultWorkbookFormat } from '../document/contract.js';
+
+function workbookSuffix(path: string) {
+  if (/\.(mdz|mtsw|ya?ml)[. ]+$/i.test(path)) {
+    throw new Error('Ambiguous workbook filename. Remove trailing dots and spaces.');
+  }
+  const suffix = /\.(mdz|mtsw|ya?ml)$/i.exec(path)?.[0];
+  if (!suffix) return undefined;
+  return { suffix, format: suffix.toLowerCase() === '.mdz' ? 'mdz' : 'mtsw' };
+}
+
+/** Resolve a scaffold name or an explicit import format without overriding a filename. */
+export function workbookTarget(path: string, formats?: string[], name?: string) {
+  const requested = formats?.[0];
+  if (
+    (formats?.length ?? 0) > 1 ||
+    (requested !== undefined && requested !== 'mtsw' && requested !== 'mdz')
+  ) {
+    throw new Error('Specify one workbook format: --format mtsw or --format mdz');
+  }
+  const output = workbookSuffix(path);
+  const named = name ? workbookSuffix(name)?.format : undefined;
+  if (named && output && named !== output.format) {
+    throw new Error('Workbook name and output filename disagree');
+  }
+  const explicit = output?.format ?? named;
+  if (explicit && requested && explicit !== requested) {
+    throw new Error('Workbook filename and --format disagree');
+  }
+  const format = requested ?? explicit ?? defaultWorkbookFormat();
+  const suffix = output?.suffix;
+  return { format, target: suffix ? path : `${path}.${format}`, suffix: suffix ?? '.' + format };
+}
 
 /**
  * Build the unified --json envelope as a string. Uses a cycle- and BigInt-safe
@@ -87,17 +119,6 @@ export function firstPositional(args: string[]): string | undefined {
 export function flagValue(args: string[], flag: string): string | undefined {
   const i = args.indexOf(flag);
   return i >= 0 ? args[i + 1] : undefined;
-}
-
-/** Count only standalone flags. A filename or a cell ID cannot confer execution consent. */
-export function hasCliFlag(args: string[], flag: string): boolean {
-  for (let i = 0; i < args.length; i++) {
-    const arg = args[i];
-    if (arg === '--') break;
-    if (VALUE_FLAGS.has(arg)) i++;
-    else if (arg === flag) return true;
-  }
-  return false;
 }
 
 /** Verify an input file once and retain its identity for conditional write-back. */

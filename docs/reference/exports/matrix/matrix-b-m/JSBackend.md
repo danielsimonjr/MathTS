@@ -67,7 +67,7 @@ abs(a: DenseMatrix): DenseMatrix
 negate(a: DenseMatrix): DenseMatrix
 // Matrix multiplication using the naive O(n³) algorithm
 multiply(a: DenseMatrix, b: DenseMatrix): DenseMatrix
-// Matrix transpose
+// Matrix transpose (32×32 cache-tiled to avoid power-of-2 cache-set thrashing).
 transpose(a: DenseMatrix): DenseMatrix
 // Sum of all elements
 sum(a: DenseMatrix): number

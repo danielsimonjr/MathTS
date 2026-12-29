@@ -38,13 +38,13 @@ describe('MDZ command-line authoring', () => {
     const { data } = JSON.parse((await dispatch(['capabilities', '--json'])).stdout);
     expect(data.formats).toEqual({
       supported: ['mtsw', 'mdz'],
-      default: 'mtsw',
+      default: 'mdz',
       requiresTrust: ['mdz'],
     });
     expect(data.features).toMatchObject({ mdzRead: true, mdzWrite: true, mdzTransfer: true });
   });
 
-  it('creates native archives only on opt-in and rejects conflicts without overwrites', async () => {
+  it('honors explicit MDZ requests and rejects conflicts without overwrites', async () => {
     for (const template of ['basic', 'empty', 'chart']) {
       const path = join(dir, template + '.mdz');
       const result = await dispatch(['new', '-o', path, '-t', template, '--json']);

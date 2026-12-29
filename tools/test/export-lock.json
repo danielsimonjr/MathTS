@@ -79869,6 +79869,9 @@
       "buildRenderDoc": {
         "kind": "function"
       },
+      "capabilitiesInfo": {
+        "kind": "function"
+      },
       "clearExpressionCache": {
         "kind": "function"
       },

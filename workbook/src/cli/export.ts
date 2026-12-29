@@ -1,3 +1,5 @@
+import { statSync } from 'node:fs';
+import { parseArgs } from 'node:util';
 import { leanCommand } from './lean.js';
 import { assertTextTarget, writeFileAtomic } from '../execution/fs-atomic.js';
 import { transferCommand } from './transfer.js';
@@ -11,15 +13,41 @@ import { toTeX } from '../render/tex.js';
 import { toPDF } from '../render/pdf.js';
 import { toIpynb } from '../render/ipynb.js';
 import { type CommandResult } from './types.js';
-import {
-  jsonEnvelope,
-  firstPositional,
-  flagValue,
-  hasCliFlag,
-  readFile,
-  errMessage,
-} from './helpers.js';
+import { jsonEnvelope, readFile, errMessage } from './helpers.js';
 import { buildRenderDoc } from './render.js';
+
+/** Keep existing abbreviated formats and single-dash output names (e.g. -o -final.html). */
+function normalizeExportArgs(args: string[]): string[] {
+  const normalized: string[] = [];
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i];
+    if (arg === '--') return normalized.concat(args.slice(i));
+    const next = args[i + 1];
+    if (
+      (arg === '-o' || arg === '--output') &&
+      next &&
+      /^-[^-].+/.test(next) &&
+      !/^-([of]=|f(?:html|tex|json|pdf|ipynb|lean|mdz)$)/.test(next)
+    ) {
+      normalized.push('--output=' + next);
+      i++;
+    } else {
+      normalized.push(arg.replace(/^-f=/, '--format=').replace(/^-o=/, '--output='));
+    }
+  }
+  return normalized;
+}
+
+/** Compare the actual files, including relative names, linked directories and hard links. */
+function assertExportTarget(input: string, output: string): void {
+  assertTextTarget(output);
+  const target = statSync(output, { bigint: true, throwIfNoEntry: false });
+  if (!target) return;
+  const source = statSync(input, { bigint: true });
+  if (source.dev === target.dev && source.ino === target.ino) {
+    throw new Error('Export output must be different from the input workbook.');
+  }
+}
 
 /**
  * Export a workbook as HTML, TeX, JSON, PDF, ipynb, Lean or MDZ (`mtsw export`).
@@ -41,39 +69,46 @@ export async function exportCommand(args: string[]): Promise<CommandResult> {
       ? { stdout: jsonEnvelope('export', false, null, problems), stderr: '', exitCode: 1 }
       : { stdout: '', stderr: problems.join('\n'), exitCode: 1 };
 
-  // Resolve static requests before any default HTML execution, including mixed flags.
-  const formats: string[] = [];
-  for (let i = 0; i < args.length; i++) {
-    const arg = args[i];
-    if (arg === '-o' || arg === '--output') {
-      // An output name such as -final.html is a value, not a -f shorthand.
-      const path = args[++i];
-      if (!path || path === '-f' || path === '--format' || path.startsWith('--format='))
-        return fail(['Missing export output path']);
-    } else if (arg === '--format' || arg === '-f') {
-      const format = args[++i];
-      if (!format) return fail(['Missing export format']);
-      formats.push(format);
-    } else if (arg.startsWith('--format=')) {
-      formats.push(arg.slice(9));
-    } else if (arg.startsWith('-f')) {
-      formats.push(arg.slice(2).replace(/^=/, ''));
-    }
+  // Resolve output, format and consent together before any default HTML execution.
+  const normalized = normalizeExportArgs(args);
+  let options;
+  try {
+    options = parseArgs({
+      args: normalized,
+      allowPositionals: true,
+      options: {
+        output: { type: 'string', short: 'o', multiple: true },
+        format: { type: 'string', short: 'f', multiple: true },
+        fragment: { type: 'boolean' },
+        'no-run': { type: 'boolean' },
+        run: { type: 'boolean' },
+        trust: { type: 'boolean' },
+        json: { type: 'boolean' },
+      },
+    });
+  } catch (error) {
+    return fail([errMessage(error)]);
   }
-  if (formats.length > 1 && (formats.includes('lean') || formats.includes('mdz'))) {
-    return fail(['Conflicting export formats']);
-  }
-  if (formats.includes('mdz')) return transferCommand('export', args);
-  const outPath = flagValue(args, '-o') ?? flagValue(args, '--output');
+  const { values, positionals } = options;
+  if (positionals.length !== 1)
+    return fail([
+      'Usage: mtsw export <file> [--format html|tex|json|pdf|ipynb|lean|mdz] [--fragment] [-o out] [--no-run]',
+    ]);
+  if ((values.format?.length ?? 0) > 1) return fail(['Conflicting export formats']);
+  if ((values.output?.length ?? 0) > 1) return fail(['Specify only one export output path']);
+  const file = positionals[0];
+  const outPath = values.output?.[0];
+  if (values.output && !outPath?.trim()) return fail(['Missing export output path']);
+  const format = values.format?.[0] ?? 'html';
+  if (format === 'mdz') return transferCommand('export', normalized);
   if (outPath) {
     try {
-      assertTextTarget(outPath);
+      assertExportTarget(file, outPath);
     } catch (error) {
       return fail([errMessage(error)]);
     }
   }
-  const format = formats[0] ?? 'html';
-  if (format === 'lean') return leanCommand(args, 'export');
+  if (format === 'lean') return leanCommand(args, { file, outPath });
   if (
     format !== 'html' &&
     format !== 'tex' &&
@@ -84,22 +119,16 @@ export async function exportCommand(args: string[]): Promise<CommandResult> {
     return fail([`Unknown format '${format}' (supported: html, tex, json, pdf, ipynb, lean, mdz)`]);
   }
 
-  const file = firstPositional(args);
-  if (!file)
-    return fail([
-      'Usage: mtsw export <file> [--format html|tex|json|pdf|ipynb|lean|mdz] [--fragment] [-o out] [--no-run]',
-    ]);
-
   const read = readFile(file);
   if ('error' in read) return fail([read.error]);
   const parsed = parseWorkbook(read.content);
   if (!parsed.success) return fail(parsed.errors ?? ['Parse error']);
   const workbook = parsed.workbook!;
-  const requested = hasCliFlag(args, '--run');
-  const noRun = hasCliFlag(args, '--no-run');
+  const requested = values.run;
+  const noRun = values['no-run'];
   const mdz = read.format === 'mdz';
   if (requested && noRun) return fail(['Choose either --run or --no-run']);
-  if (mdz && requested && !hasCliFlag(args, '--trust')) {
+  if (mdz && requested && !values.trust) {
     return fail(['Use --run --trust only after reviewing the MDZ workbook.']);
   }
 
@@ -176,7 +205,7 @@ export async function exportCommand(args: string[]): Promise<CommandResult> {
       : { stdout: '', stderr: `Exported ${file} -> ${outPath}`, exitCode: 0 };
   }
 
-  const fragment = args.includes('--fragment');
+  const fragment = values.fragment;
   const rendered =
     format === 'tex'
       ? toTeX(document, { parse, fragment })
