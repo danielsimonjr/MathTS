@@ -51,6 +51,7 @@ import { renderFunctionPages, listFunctionPages } from './site-function-pages.mj
 import { renderExportPages, surfaceSlug } from './site-export-pages.mjs';
 import { THEME_CSS } from './site-theme.mjs';
 import {
+  BUY_ME_A_COFFEE_PAGE,
   DEFAULT_REF,
   DEFAULT_REPO_FILE,
   DEFAULT_VERSION_FILE,
@@ -171,7 +172,7 @@ async function runMain() {
       : { href: NPM, label: 'npm' };
     const up = '../'.repeat(depth);
     return `<footer>
-  <p>Generated ${today} from <a href="${up}API.html">the MathTS API index</a> · <a href="${GITHUB}">GitHub</a> · <a href="${esc(home.href)}">${home.label}</a></p>
+  <p>Generated ${today} from <a href="${up}API.html">the MathTS API index</a> · <a href="${GITHUB}">GitHub</a> · <a href="${esc(home.href)}">${home.label}</a> · <a href="${BUY_ME_A_COFFEE_PAGE}" target="_blank" rel="noopener">Buy me a coffee</a></p>
 </footer>`;
   };
 
