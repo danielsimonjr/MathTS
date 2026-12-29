@@ -50,12 +50,10 @@ export function createPreviewQueue(render: (source: string) => Promise<string>) 
   };
 }
 
-const requestPreview = createPreviewQueue((source) => window.workbench.preview(source));
-
-/** Request a foreground preview without running the expression. */
-export function previewEquation(source: string): Promise<string> {
-  return requestPreview(source);
-}
+/** Queue a foreground preview or an abortable notebook row without running the expression. */
+export const queueEquationPreview = createPreviewQueue((source) =>
+  window.workbench.preview(source)
+);
 
 // Notes allow a small set of typographic marks. All other input, including
 // arbitrary HTML, URLs and image references, remains inert text.
@@ -136,7 +134,7 @@ export function renderCell(target: HTMLElement, cell: Cell, fallback = cell.cont
   }
   async function display(signal: AbortSignal) {
     try {
-      const url = await requestPreview(source, signal);
+      const url = await queueEquationPreview(source, signal);
       if (signal.aborted || !target.isConnected || !url.startsWith('data:image/png;base64,'))
         return;
       const image = target.ownerDocument.createElement('img');

@@ -3,7 +3,7 @@ import { Ellipsis } from 'lucide';
 import { action, dialog, el, explain, field, getControl, modal } from './controls.mjs';
 import { displayResult, type Sheet } from './model.mjs';
 import { SourceEditor } from './source-editor.mjs';
-import { previewEquation, renderCell } from './typeset.mjs';
+import { queueEquationPreview, renderCell } from './typeset.mjs';
 
 const v1Types = ['code', 'test', 'data', 'equation', 'markdown', 'visualization'] as const;
 const v2Types = [
@@ -42,7 +42,7 @@ function preview(source: string) {
   const state = el('p', 'Rendering equation locally…');
   state.role = 'status';
   dialog('Equation preview', [details, state]);
-  void previewEquation(source)
+  void queueEquationPreview(source)
     .then((url) => {
       if (!state.isConnected) return;
       const image = el('img');
