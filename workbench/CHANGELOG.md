@@ -1,5 +1,11 @@
 # @danielsimonjr/mathts-workbench
 
+## 0.4.0
+
+### Minor Changes
+
+- c021cc1: Switch between a typeset notebook and a FourJS source editor. Find cells, follow dependencies and jump to problems in Navigator. Use MathTS completions, hover help, search, replacement and workbook commands without leaving the active cell.
+
 ## 0.3.0
 
 ### Minor Changes
