@@ -275,6 +275,56 @@ describe('#763 reshape and grad on ranked tensors', () => {
 });
 
 describe('#754 softmax / CE finite differences', () => {
+  // Shape [batch, class, position]. Each strided class group has a different
+  // distribution and a large common offset that cancels under normalization.
+  const shape = [2, 3, 2];
+  const groups = [
+    [0, 2, 4],
+    [1, 3, 5],
+    [6, 8, 10],
+    [7, 9, 11],
+  ];
+  const p = [0.1, 0.5, 0.3, 0.2, 0.6, 0.3, 0.7, 0.2, 0.2, 0.4, 0.1, 0.4];
+  const logits = Float64Array.from(p, (v, i) => Math.log(v) + (i % 2 ? -1000 : 1000));
+
+  for (const op of ['softmax', 'logSoftmax'] as const) {
+    it(`${op} normalizes a middle axis and differentiates nonuniform weights`, () => {
+      const tape = new Tape();
+      const x = TapedTensor.fromTensorAsInput(new Tensor(shape, logits), tape);
+      const y = x[op](1);
+      const weights = Float64Array.of(2, 3, -4, 1, 7, 0, 5, -2, 1, 4, -3, 2);
+      expect(y.shape).toEqual(shape);
+      tape.backward(y.id, weights);
+      const grad = tape.getInputGrad(x.id)!;
+      for (const group of groups) {
+        const total = group.reduce((sum, i) => sum + weights[i] * (op === 'softmax' ? p[i] : 1), 0);
+        for (const i of group) {
+          expect(y.primal[i]).toBeCloseTo(op === 'softmax' ? p[i] : Math.log(p[i]), 10);
+          const expected =
+            op === 'softmax' ? p[i] * (weights[i] - total) : weights[i] - p[i] * total;
+          expect(grad[i]).toBeCloseTo(expected, 10);
+        }
+      }
+    });
+  }
+
+  it('crossEntropy removes only the class axis and applies each position’s own target and weight', () => {
+    const tape = new Tape();
+    const x = TapedTensor.fromTensorAsInput(new Tensor(shape, logits), tape);
+    const loss = x.crossEntropy([2, 0, 1, 2], 1);
+    expect(loss.shape).toEqual([2, 2]);
+    const weights = Float64Array.of(3, -1, 0, 2);
+    const targets = [4, 1, 8, 11]; // flat positions of the four chosen classes
+    tape.backward(loss.id, weights);
+    const grad = tape.getInputGrad(x.id)!;
+    groups.forEach((group, g) => {
+      expect(loss.primal[g]).toBeCloseTo(-Math.log(p[targets[g]]), 10);
+      for (const i of group) {
+        expect(grad[i]).toBeCloseTo(weights[g] * (p[i] - Number(i === targets[g])), 10);
+      }
+    });
+  });
+
   it('softmax weighted sum matches finite differences', () => {
     const x = new Float64Array([1, 2, 3]);
     const w = new Float64Array([1, -2, 0.5]);
