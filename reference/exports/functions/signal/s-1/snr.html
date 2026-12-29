@@ -119,9 +119,13 @@ th { background: var(--highlight); }
 <section><h2 id="import">Import</h2><pre><code class="language-ts">import { snr } from '@danielsimonjr/mathts-functions';</code></pre><details><summary>Other imports (1)</summary><pre><code class="language-ts">import { snr } from '@danielsimonjr/mathts-signal';</code></pre></details></section>
 <section><h2 id="details">Details</h2><ul><li><code>snr(x, opts?)</code> returns <code>{ snr }</code> in dBc of the strongest tone against everything that is not DC, the tone or a harmonic, measured on the Kaiser (<code>beta = 38</code>) periodogram (MATLAB <code>snr</code>).</li><li>With a noise vector <code>y</code> the ratio is <code>20 log10(rssq(x) / rssq(y))</code>, and both vectors must have the same length.</li><li><code>harmonics</code> counts the tones of the fundamental (default 6), and <code>aliased</code> folds them.</li></ul><details><summary>TypeScript signature</summary><pre><code class="language-ts">snr(x: SignalOrSpectrum, opts?: HarmonicOptions | SignalInput): SnrResult</code></pre></details></section>
 <section><h2 id="examples">Examples</h2><h3 id="basic-examples">Basic Examples</h3>
+<p>Measure a 16 Hz tone with a 43 Hz interferer at 1% of its amplitude. The interferer is outside the harmonic series, so it counts toward noise.</p>
 <div class="example"><div class="cell input"><span class="prompt">In[1]:=</span><pre><code>const x = [];
-for (let k = 0; k &lt; 64; k++) x.push(Math.sin((2 * Math.PI * k) / 8));
-snr(x, { fs: 64 }).snr;</code></pre></div><div class="cell output"><span class="prompt">Out[1]=</span><pre><code>293.7497160885298</code></pre></div></div></section>
+for (let k = 0; k &lt; 256; k++) {
+  const t = k / 128;
+  x.push(Math.sin(2 * Math.PI * 16 * t) + 0.01 * Math.sin(2 * Math.PI * 43 * t));
+}
+Math.round(snr(x, { fs: 128 }).snr * 100) / 100;</code></pre></div><div class="cell output"><span class="prompt">Out[1]=</span><pre><code>40</code></pre></div></div></section>
 <section><h2 id="see-also">See Also</h2><p><a href="../t/thd.html"><code>thd</code></a> keeps the harmonics inside the distortion budget, and <a href="../s-1/sinad.html"><code>sinad</code></a> folds them into the noise.</p><ul class="related"><li><a href="sfdr.html"><code>sfdr</code></a></li><li><a href="sinad.html"><code>sinad</code></a></li><li><a href="../t/toi.html"><code>toi</code></a></li></ul></section>
 <section><details><summary><h2 id="reference">Reference</h2></summary><div class="metadata"><p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/measurements/harmonic-distortion.ts"><code>signal/src/signal/measurements/harmonic-distortion.ts</code></a></p>

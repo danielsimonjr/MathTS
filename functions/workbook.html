@@ -60,7 +60,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
 <div class="container">
 <header>
   <div class="breadcrumb"><a href="../index.html">MathTS Reference</a> &rsaquo; @danielsimonjr/mathts-workbook</div>
-  <h1><span>@danielsimonjr/mathts-workbook</span> (63)</h1>
+  <h1><span>@danielsimonjr/mathts-workbook</span> (64)</h1>
   <p><a href="../API.html">Public API index</a> · <a href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/workbook.md">Package guide</a></p>
   <p class="cat-desc">`.mtsw` reactive notebook runtime + `mtsw` CLI</p>
 </header>
@@ -92,7 +92,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
     <div class="example">buildRenderDoc(workbook: Workbook, byId: Map&lt;string, CellResult&gt; | null, staticArchive?: boolean): RenderDoc</div>
   </div>
 </div>
-<h2 class="cat-heading" id="cat-document">document <span class="cat-count">28</span></h2>
+<h2 class="cat-heading" id="cat-document">document <span class="cat-count">29</span></h2>
 <div class="func-card" id="addCell" data-name="addcell">
   <div class="func-name"><a href="../reference/exports/workbook/document/a-v/addCell.html">addCell</a></div>
   <div class="func-desc">Add a cell to a workbook and return a new workbook.</div>
@@ -107,6 +107,14 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">buildDependencyGraph(cells)</div>
+  </div>
+</div>
+<div class="func-card" id="capabilitiesInfo" data-name="capabilitiesinfo">
+  <div class="func-name"><a href="../reference/exports/workbook/document/a-v/capabilitiesInfo.html">capabilitiesInfo</a></div>
+  <div class="func-desc">Find out which workbook formats the installed engine supports, which one it uses for new documents and when a calculation needs explicit consent.</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">capabilitiesInfo()</div>
   </div>
 </div>
 <div class="func-card" id="detectCellType" data-name="detectcelltype">
@@ -314,7 +322,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Version of the workbook engine reported by the command line, server and capabilities API.</div>
   <div class="func-section">
     <div class="func-section-title">Value</div>
-    <div class="example">VERSION  // &quot;0.9.0&quot;</div>
+    <div class="example">VERSION  // &quot;0.10.0&quot;</div>
   </div>
 </div>
 <h2 class="cat-heading" id="cat-execution">execution <span class="cat-count">27</span></h2>

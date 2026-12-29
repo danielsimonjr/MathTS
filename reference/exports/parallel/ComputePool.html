@@ -188,7 +188,7 @@ try {
 <li><code>pow(a: Float64Array, b: Float64Array, force?: DispatchOptions): Promise&lt;ParallelResult&lt;Float64Array&gt;&gt;</code><p>Parallel element-wise exponentiation.</p></li>
 <li><code>sign(data: Float64Array, force?: DispatchOptions): Promise&lt;ParallelResult&lt;Float64Array&gt;&gt;</code><p>Parallel element-wise sign function.</p></li>
 <li><code>tensordot(a: Float64Array, aShape: readonly number[], b: Float64Array, bShape: readonly number[], axesA: readonly number[], axesB: readonly number[], force?: DispatchOptions): Promise&lt;ParallelResult&lt;{ data: Float64Array; shape: number[]; }&gt;&gt;</code><p>General tensor contraction (tensordot) over specified axis pairs.</p></li>
-<li><code>mean(data: Float64Array, force?: DispatchOptions): Promise&lt;ParallelResult&lt;number&gt;&gt;</code><p>Compute mean in parallel (uses variance internally)</p></li>
+<li><code>mean(data: Float64Array, force?: DispatchOptions): Promise&lt;ParallelResult&lt;number&gt;&gt;</code><p>Compute mean in parallel (or via direct pairwiseSum on the sequential path).</p></li>
 <li><code>std(data: Float64Array, force?: DispatchOptions): Promise&lt;ParallelResult&lt;number&gt;&gt;</code><p>Compute standard deviation in parallel</p></li>
 <li><code>min(data: Float64Array, force?: DispatchOptions): Promise&lt;ParallelResult&lt;number&gt;&gt;</code><p>Find minimum value in parallel</p></li>
 <li><code>max(data: Float64Array, force?: DispatchOptions): Promise&lt;ParallelResult&lt;number&gt;&gt;</code><p>Find maximum value in parallel</p></li>

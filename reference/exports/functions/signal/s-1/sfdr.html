@@ -119,9 +119,13 @@ th { background: var(--highlight); }
 <section><h2 id="import">Import</h2><pre><code class="language-ts">import { sfdr } from '@danielsimonjr/mathts-functions';</code></pre><details><summary>Other imports (1)</summary><pre><code class="language-ts">import { sfdr } from '@danielsimonjr/mathts-signal';</code></pre></details></section>
 <section><h2 id="details">Details</h2><ul><li><code>sfdr(x, opts?)</code> returns <code>{ sfdr, spurPower, spurFrequency }</code>: the ratio of the strongest tone to the strongest other component of the spectrum, with DC removed, in dB (MATLAB <code>sfdr</code>).</li><li><code>minSpurDistance</code> ignores the spur candidates that lie closer than its distance to the tone.</li><li>A short signal reads as constant to this measure; it needs enough samples that the Kaiser window's main lobe stays inside one tone.</li></ul><details><summary>TypeScript signature</summary><pre><code class="language-ts">sfdr(x: SignalOrSpectrum, opts?: SfdrOptions): SfdrResult</code></pre></details></section>
 <section><h2 id="examples">Examples</h2><h3 id="basic-examples">Basic Examples</h3>
+<p>A 43 Hz spur at 1% of the 16 Hz carrier’s amplitude gives 40 dB of spurious-free dynamic range.</p>
 <div class="example"><div class="cell input"><span class="prompt">In[1]:=</span><pre><code>const x = [];
-for (let k = 0; k &lt; 64; k++) x.push(Math.sin((2 * Math.PI * k) / 8));
-sfdr(x, { fs: 64 }).sfdr;</code></pre></div><div class="cell output"><span class="prompt">Out[1]=</span><pre><code>300.2826272842755</code></pre></div></div></section>
+for (let k = 0; k &lt; 256; k++) {
+  const t = k / 128;
+  x.push(Math.sin(2 * Math.PI * 16 * t) + 0.01 * Math.sin(2 * Math.PI * 43 * t));
+}
+Math.round(sfdr(x, { fs: 128 }).sfdr * 100) / 100;</code></pre></div><div class="cell output"><span class="prompt">Out[1]=</span><pre><code>40</code></pre></div></div></section>
 <section><h2 id="see-also">See Also</h2><p><a href="../s-1/snr.html"><code>snr</code></a> sums the whole rest of the spectrum instead of taking its peak.</p><ul class="related"><li><a href="sinad.html"><code>sinad</code></a></li><li><a href="snr.html"><code>snr</code></a></li><li><a href="../t/thd.html"><code>thd</code></a></li><li><a href="../t/toi.html"><code>toi</code></a></li></ul></section>
 <section><details><summary><h2 id="reference">Reference</h2></summary><div class="metadata"><p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/measurements/harmonic-distortion.ts"><code>signal/src/signal/measurements/harmonic-distortion.ts</code></a></p>

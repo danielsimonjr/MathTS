@@ -136,7 +136,7 @@ console.log(jsBackend.scale(a, 2).get(1, 1));</code></pre></div><div class="cell
 <li><code>abs(a: DenseMatrix): DenseMatrix</code><p>Element-wise absolute value</p></li>
 <li><code>negate(a: DenseMatrix): DenseMatrix</code><p>Element-wise negation</p></li>
 <li><code>multiply(a: DenseMatrix, b: DenseMatrix): DenseMatrix</code><p>Matrix multiplication using the naive O(n³) algorithm</p></li>
-<li><code>transpose(a: DenseMatrix): DenseMatrix</code><p>Matrix transpose</p></li>
+<li><code>transpose(a: DenseMatrix): DenseMatrix</code><p>Matrix transpose (32×32 cache-tiled to avoid power-of-2 cache-set thrashing).</p></li>
 <li><code>sum(a: DenseMatrix): number</code><p>Sum of all elements</p></li>
 <li><code>sumAxis(a: DenseMatrix, axis: 0 | 1): DenseMatrix</code><p>Sum along an axis axis=0: sum columns (result is 1×n row vector) axis=1: sum rows (result is m×1 column vector)</p></li>
 <li><code>norm(a: DenseMatrix): number</code><p>Frobenius norm: sqrt(sum of squared elements)</p></li>

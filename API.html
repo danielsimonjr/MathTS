@@ -53,7 +53,7 @@ h1 span { color: var(--accent); }
 <div class="container">
 <header>
   <h1><span>MathTS</span> Public API</h1>
-  <p class="subtitle">13,415 entries across 31 indexed surfaces. Excluded: 546 <code>create*</code> DI factories, 24 namespace aggregates, 1 <code>default</code> re-exports. The maintainer copy is the <a href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/API.md">generated API.md</a> in the repository.</p>
+  <p class="subtitle">13,416 entries across 31 indexed surfaces. Excluded: 546 <code>create*</code> DI factories, 24 namespace aggregates, 1 <code>default</code> re-exports. The maintainer copy is the <a href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/API.md">generated API.md</a> in the repository.</p>
   <p class="nav"><a href="index.html">Function reference</a></p>
 </header>
 <input type="text" class="search-box" id="search" placeholder="Search exports... (e.g. DenseMatrix, fft, quartiles)" oninput="filterRows()">
@@ -63,7 +63,7 @@ h1 span { color: var(--accent); }
     <p class="pkg-meta"><a href="functions/core.html">Browse descriptions</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-core">npm</a> · <a href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/core.md">docs page</a> · runtime root namespace · excluded: 0 create* DI, 0 namespace aggregates, 0 default</p>
         <h3>(root) <span class="cat-count">1</span></h3>
         <div class="cat-rows">
-          <div class="entry-row" data-name="version"><a href="reference/exports/core/VERSION.html" class="entry-name"><code>VERSION</code></a><span class="kind kind-constant">constant</span><span class="sig">VERSION  // &quot;0.33.3&quot;</span></div>
+          <div class="entry-row" data-name="version"><a href="reference/exports/core/VERSION.html" class="entry-name"><code>VERSION</code></a><span class="kind kind-constant">constant</span><span class="sig">VERSION  // &quot;0.33.4&quot;</span></div>
         </div>
 
         <h3>collections <span class="cat-count">2</span></h3>
@@ -9222,7 +9222,7 @@ h1 span { color: var(--accent); }
         </div>
   </section>
   <section class="pkg" id="pkg--danielsimonjr-mathts-workbook">
-    <h2>@danielsimonjr/mathts-workbook <span class="pkg-count">63</span></h2>
+    <h2>@danielsimonjr/mathts-workbook <span class="pkg-count">64</span></h2>
     <p class="pkg-desc">`.mtsw` reactive notebook runtime + `mtsw` CLI</p>
     <p class="pkg-meta"><a href="functions/workbook.html">Browse descriptions</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-workbook">npm</a> · <a href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/workbook.md">docs page</a> · runtime root namespace · excluded: 0 create* DI, 0 namespace aggregates, 0 default</p>
         <h3>(root) <span class="cat-count">2</span></h3>
@@ -9236,10 +9236,11 @@ h1 span { color: var(--accent); }
           <div class="entry-row" data-name="buildrenderdoc"><a href="reference/exports/workbook/buildRenderDoc.html" class="entry-name"><code>buildRenderDoc</code></a><span class="kind kind-function">function</span><span class="sig">buildRenderDoc(workbook: Workbook, byId: Map&lt;string, CellResult&gt; | null, staticArchive?: boolean): RenderDoc</span></div>
         </div>
 
-        <h3>document <span class="cat-count">28</span></h3>
+        <h3>document <span class="cat-count">29</span></h3>
         <div class="cat-rows">
           <div class="entry-row" data-name="addcell"><a href="reference/exports/workbook/document/a-v/addCell.html" class="entry-name"><code>addCell</code></a><span class="kind kind-function">function</span><span class="sig">(wb: Workbook, spec: { id: string; type: CellType; content?: string; dependsOn?: string[]; }, position?: CellPosition): Workbook</span></div>
           <div class="entry-row" data-name="builddependencygraph"><a href="reference/exports/workbook/document/a-v/buildDependencyGraph.html" class="entry-name"><code>buildDependencyGraph</code></a><span class="kind kind-function">function</span><span class="sig">(cells: Cell[]): DependencyGraph</span></div>
+          <div class="entry-row" data-name="capabilitiesinfo"><a href="reference/exports/workbook/document/a-v/capabilitiesInfo.html" class="entry-name"><code>capabilitiesInfo</code></a><span class="kind kind-function">function</span><span class="sig">(): { name: string; version: string; schemaVersion: typeof SCHEMA_VERSION; formats: { supported: string[]; default: 'mdz' | 'mtsw'; requiresTrust: string[]; }; cellTypes: { supported: string[]; deferred: string[]; }; cellSchemas: Record&lt;...</span></div>
           <div class="entry-row" data-name="detectcelltype"><a href="reference/exports/workbook/document/a-v/detectCellType.html" class="entry-name"><code>detectCellType</code></a><span class="kind kind-function">function</span><span class="sig">(cell: Record&lt;string, unknown&gt;): CellType</span></div>
           <div class="entry-row" data-name="detectcycles"><a href="reference/exports/workbook/document/a-v/detectCycles.html" class="entry-name"><code>detectCycles</code></a><span class="kind kind-function">function</span><span class="sig">(graph: DependencyGraph): string[][]</span></div>
           <div class="entry-row" data-name="editcell"><a href="reference/exports/workbook/document/a-v/editCell.html" class="entry-name"><code>editCell</code></a><span class="kind kind-function">function</span><span class="sig">(wb: Workbook, id: string, changes: { content?: string; type?: CellType; dependsOn?: string[]; }): Workbook</span></div>
@@ -9265,7 +9266,7 @@ h1 span { color: var(--accent); }
           <div class="entry-row" data-name="v2_supported_cell_types"><a href="reference/exports/workbook/V2_SUPPORTED_CELL_TYPES.html" class="entry-name"><code>V2_SUPPORTED_CELL_TYPES</code></a><span class="kind kind-constant">constant</span></div>
           <div class="entry-row" data-name="validatechartspecs"><a href="reference/exports/workbook/document/a-v/validateChartSpecs.html" class="entry-name"><code>validateChartSpecs</code></a><span class="kind kind-function">function</span><span class="sig">(workbook: Workbook, parseChart?: typeof parseYamlSafe): string[]</span></div>
           <div class="entry-row" data-name="validateworkbookobject"><a href="reference/exports/workbook/document/a-v/validateWorkbookObject.html" class="entry-name"><code>validateWorkbookObject</code></a><span class="kind kind-function">function</span><span class="sig">(input: unknown): ParseResult</span></div>
-          <div class="entry-row" data-name="version"><a href="reference/exports/workbook/VERSION.html" class="entry-name"><code>VERSION</code></a><span class="kind kind-constant">constant</span><span class="sig">VERSION  // &quot;0.9.0&quot;</span></div>
+          <div class="entry-row" data-name="version"><a href="reference/exports/workbook/VERSION.html" class="entry-name"><code>VERSION</code></a><span class="kind kind-constant">constant</span><span class="sig">VERSION  // &quot;0.10.0&quot;</span></div>
         </div>
 
         <h3>execution <span class="cat-count">27</span></h3>
@@ -10281,7 +10282,7 @@ h1 span { color: var(--accent); }
           <div class="entry-row" data-name="__collect"><a href="reference/exports/assembly/(root)/_-h/__collect.html" class="entry-name"><code>__collect</code></a><span class="kind kind-function">function</span></div>
           <div class="entry-row" data-name="__new"><a href="reference/exports/assembly/(root)/_-h/__new.html" class="entry-name"><code>__new</code></a><span class="kind kind-function">function</span></div>
           <div class="entry-row" data-name="__pin"><a href="reference/exports/assembly/(root)/_-h/__pin.html" class="entry-name"><code>__pin</code></a><span class="kind kind-function">function</span></div>
-          <div class="entry-row" data-name="__rtti_base"><a href="reference/exports/assembly/__rtti_base.html" class="entry-name"><code>__rtti_base</code></a><span class="kind kind-constant">constant</span><span class="sig">__rtti_base.value  // 2944</span></div>
+          <div class="entry-row" data-name="__rtti_base"><a href="reference/exports/assembly/__rtti_base.html" class="entry-name"><code>__rtti_base</code></a><span class="kind kind-constant">constant</span><span class="sig">__rtti_base.value  // 113536</span></div>
           <div class="entry-row" data-name="__unpin"><a href="reference/exports/assembly/(root)/_-h/__unpin.html" class="entry-name"><code>__unpin</code></a><span class="kind kind-function">function</span></div>
           <div class="entry-row" data-name="abort_column"><a href="reference/exports/assembly/(root)/_-h/abort_column.html" class="entry-name"><code>abort_column</code></a><span class="kind kind-function">function</span><span class="sig">(): u32</span></div>
           <div class="entry-row" data-name="abort_file"><a href="reference/exports/assembly/(root)/_-h/abort_file.html" class="entry-name"><code>abort_file</code></a><span class="kind kind-function">function</span><span class="sig">(): usize</span></div>
