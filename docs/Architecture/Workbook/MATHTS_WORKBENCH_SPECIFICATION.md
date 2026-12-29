@@ -130,7 +130,7 @@ Electron, FourJS, and SciEngJS are deliberately isolated inside `@danielsimonjr/
 
 ### Desktop rendering and export (**Shipped**)
 
-- `library.mts` and `fourjs-shell.mts` mount FourJS widgets. The worksheet uses native `<textarea>` inputs for text editing, selection and clipboard support.
+- `library.mts` and `fourjs-shell.mts` mount FourJS widgets. `worksheet.mts` presents the notebook and `source-editor.mts` hosts the FourJS editor. Both use the same workbook, history, execution and trust checks.
 - `diagram.mts` renders the workbook dependency graph through a SciEngJS worker. `scene3d.mts` builds and displays a separate interactive scene.
 - `export-io.mts` handles structured import and workbook exports. `scene-export.mts` encodes a scene as SVG, glTF, GLB or OpenUSD ASCII. Choosing the workbook format (`.mtsw` or `.mdz`) remains a separate **Save options** action.
 
@@ -539,19 +539,19 @@ In `workbook/src/render/svg.ts` and `workbook/src/document/charts.ts`, `visualiz
 
 Workbench imports each FourJS package directly. The desktop package pins these versions in `workbench/package.json`.
 
-| Direct dependency                     | Version | Workbench use                                                          |
-| ------------------------------------- | ------- | ---------------------------------------------------------------------- |
-| `@danielsimonjr/fourjs-core`          | `0.2.1` | `EventEmitter` for command dispatch in `renderer.mts`                  |
-| `@danielsimonjr/fourjs-ui`            | `0.3.0` | Retained widgets and `mountUI` in `library.mts` and `fourjs-shell.mts` |
-| `@danielsimonjr/fourjs-geometry`      | `0.5.0` | `BufferGeometry`, axes, grids and `exportMeshHierarchyGlb`             |
-| `@danielsimonjr/fourjs-materials`     | `0.2.2` | `StandardMaterial` and `UnlitMaterial`                                 |
-| `@danielsimonjr/fourjs-math`          | `0.3.0` | `Vector3` and color conversions                                        |
-| `@danielsimonjr/fourjs-scene`         | `0.3.0` | `Scene`, `PerspectiveCamera` and lighting                              |
-| `@danielsimonjr/fourjs-render`        | `0.4.0` | `Mesh`, `Renderable` and the `Renderer` interface                      |
-| `@danielsimonjr/fourjs-render-webgpu` | `0.4.0` | WebGPU adapter probing and rendering                                   |
-| `@danielsimonjr/fourjs-render-webgl`  | `0.4.0` | WebGL2 context probing and rendering                                   |
-| `@danielsimonjr/fourjs-render-canvas` | `0.4.0` | Canvas 2D rendering                                                    |
-| `@danielsimonjr/fourjs-render-svg`    | `0.4.0` | SVG viewport and CPU projection for standalone SVG export              |
+| Direct dependency                     | Version | Workbench use                                                |
+| ------------------------------------- | ------- | ------------------------------------------------------------ |
+| `@danielsimonjr/fourjs-core`          | `0.2.2` | `EventEmitter` for command dispatch in `renderer.mts`        |
+| `@danielsimonjr/fourjs-ui`            | `0.4.0` | Widgets, `mountUI` and the `/editor` subpath for Source mode |
+| `@danielsimonjr/fourjs-geometry`      | `0.5.1` | `BufferGeometry`, axes, grids and `exportMeshHierarchyGlb`   |
+| `@danielsimonjr/fourjs-materials`     | `0.2.3` | `StandardMaterial` and `UnlitMaterial`                       |
+| `@danielsimonjr/fourjs-math`          | `0.3.1` | `Vector3` and color conversions                              |
+| `@danielsimonjr/fourjs-scene`         | `0.3.1` | `Scene`, `PerspectiveCamera` and lighting                    |
+| `@danielsimonjr/fourjs-render`        | `0.4.1` | `Mesh`, `Renderable` and the `Renderer` interface            |
+| `@danielsimonjr/fourjs-render-webgpu` | `0.4.1` | WebGPU adapter probing and rendering                         |
+| `@danielsimonjr/fourjs-render-webgl`  | `0.4.1` | WebGL2 context probing and rendering                         |
+| `@danielsimonjr/fourjs-render-canvas` | `0.4.1` | Canvas 2D rendering                                          |
+| `@danielsimonjr/fourjs-render-svg`    | `0.4.1` | SVG viewport and CPU projection for standalone SVG export    |
 
 ### 9.2 Interactive 3D visualization pipeline (**Shipped**)
 
@@ -737,7 +737,7 @@ The browser bundle (`dist/renderer.js`) imports commands and widgets from the tw
 
 4. **Intentional Hybrid DOM Boundary**:
    - `mountUI(..., { styles: false, auto: false, decorate })` projects semantic ARIA roles/elements while delegating visual styling entirely to `workbench.css` and `library.css`.
-   - Worksheet cells intentionally use native `<textarea>` elements layered over an `aria-hidden="true"` syntax-highlighting `<pre>` overlay (`workbench/worksheet.mts`) so OS input methods (IME), text selection, clipboard, and native caret navigation remain rock-solid without pulling in Monaco or React.
+   - Notebook uses a native `<textarea>` over an `aria-hidden` syntax layer. Visible cells request local SciEngJS equation previews through a single queue. A failed preview leaves the source readable. Notes use text nodes and a small set of formatting elements.
 
 ---
 
@@ -760,7 +760,8 @@ The browser bundle (`dist/renderer.js`) imports commands and widgets from the tw
 - **Tabbed Visualization Pane (`mountVisualizationPane`)**: Docked `#viz-drawer` with `Output | Graph | 3D View` tabs, live backend badge, and quick `.svg`/`.gltf`/`.glb`/`.usda`/`.dot` export controls.
 - **Multi-Format Export Picker (`mountExportPicker`)**: Retained modal format list covering all document, diagram, and 3D export formats plus structured JSON/YAML import.
 - **Execution Backend & Timing Controls (`mountBackendControls`)**: Retained radiogroup (`JS (f64)`, `WASM`, `WebGPU (f32)`), per-cell timing overlay switch, and live diagnostics readout embedded in the Settings dialog.
-- Native `<textarea>` cell editors remain untouched for zero-overhead startup, IME, selection, and keyboard accessibility.
+- **Source editor** uses `createEditor` from `@danielsimonjr/fourjs-ui/editor` for one cell at a time. The renderer registers a local MathTS language provider with completions and hover help for catalog entries, units and explicit inputs. Disposing the view releases its observer, model, language registry and preview requests. The build includes the stylesheet digest from the pinned editor in the content security policy.
+- **Navigator** searches cell IDs, source, types and row numbers. It links direct inputs and dependents, lists missing references and current failures, and clears outdated results after edits. Switching between Notebook and Source keeps the selection without changing the file format.
 
 ---
 

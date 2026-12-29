@@ -1,4 +1,6 @@
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { EDITOR_BASE_CSS } from '@danielsimonjr/fourjs-ui/editor';
 import { copyFile, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -9,6 +11,10 @@ const outdir = resolve(root, 'dist');
 const minify = process.argv.includes('--minify');
 
 await mkdir(outdir, { recursive: true });
+// FourJS mounts a scoped style element per editor. Permit only its exact bytes.
+const styleDigest = createHash('sha256').update(EDITOR_BASE_CSS).digest('base64');
+const html = await readFile(resolve(root, 'index.html'), 'utf8');
+await writeFile(resolve(outdir, 'index.html'), html.replace('FOURJS_STYLE_HASH', styleDigest));
 const tests = (await readdir(root))
   .filter((file) => file.endsWith('.test.mts'))
   .map((file) => resolve(root, file));
@@ -66,7 +72,7 @@ await Promise.all([
     sourcemap: true,
     minify,
   }),
-  ...['index.html', 'workbench.css', 'library.css'].map((file) =>
+  ...['workbench.css', 'library.css', 'navigator.css', 'notebook.css'].map((file) =>
     copyFile(resolve(root, file), resolve(outdir, file))
   ),
 ]);

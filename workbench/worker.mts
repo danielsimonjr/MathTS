@@ -1,4 +1,5 @@
 import { parentPort } from 'node:worker_threads';
+import { isUnit } from '@danielsimonjr/mathts-core';
 import {
   buildDependencyGraph,
   configureBackend,
@@ -257,6 +258,16 @@ function maybePromoteTransferable(rawOutput: unknown, cell: Cell | undefined): u
   return rawOutput;
 }
 
+function numericUnit(value: unknown) {
+  return (
+    value !== null &&
+    typeof value === 'object' &&
+    isUnit(value) &&
+    'value' in value &&
+    typeof value.value === 'number'
+  );
+}
+
 function formatTypedResult(
   id: string,
   type: Cell['type'],
@@ -276,6 +287,7 @@ function formatTypedResult(
   if (backend !== undefined) result.backend = backend;
   if (rawOutput !== undefined) {
     result.output = formatResult(rawOutput);
+    if (numericUnit(rawOutput)) result.numericUnit = true;
     const candidate = maybePromoteTransferable(rawOutput, cell);
     const retain = retainOriginal && candidate === rawOutput;
     const value = plainValue(candidate, transferList, seenBuffers, retain);
@@ -301,6 +313,7 @@ function formatCachedResult(
     if (hit.error !== undefined) result.error = hit.error;
     if (hit.backend !== undefined) result.backend = hit.backend;
     if (hit.formattedOutput !== undefined) result.output = hit.formattedOutput;
+    if (numericUnit(hit.rawOutput)) result.numericUnit = true;
     if (hit.cachedPlainValue !== undefined) result.value = hit.cachedPlainValue;
     return result;
   }

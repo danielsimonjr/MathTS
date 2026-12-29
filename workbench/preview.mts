@@ -181,10 +181,10 @@ export async function previewEquation(source: string, options?: PreviewOptions):
   }
 
   cacheMisses++;
-  busy = true;
   const worker = acquireWorker();
   // Hold the event loop only while a render is actively in flight.
   worker.ref();
+  busy = true;
 
   const requestId = nextRequestId++;
   let timer: ReturnType<typeof setTimeout> | undefined;

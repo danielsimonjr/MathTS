@@ -1,6 +1,22 @@
 import type { Cell, Workbook } from '@danielsimonjr/mathts-workbook';
 import type { Result, Run } from './contract.mjs';
 
+/** Format a live result for display without changing the inspector, clipboard or snapshot. */
+export function displayResult(result: Result, digits: number): string | undefined {
+  const { value, output } = result;
+  const format = (n: number) =>
+    String(digits && Number.isFinite(n) ? Number(n.toPrecision(digits)) : n);
+  if (typeof value === 'number') return format(value);
+  // Only reformat confirmed numeric units. Saved strings and user text are literal.
+  if (digits && result.numericUnit && output) {
+    const scalar = /^(-?\d+(?:\.\d+)?(?:e[+-]?\d+)?)\s/i.exec(output);
+    if (scalar && Number.isFinite(Number(scalar[1]))) {
+      return format(Number(scalar[1])) + output.slice(scalar[1].length);
+    }
+  }
+  return output;
+}
+
 /** New documents start with one editable expression. */
 export function blank(): Workbook {
   return {

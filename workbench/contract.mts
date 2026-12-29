@@ -26,7 +26,11 @@ export interface SaveFile {
   cellChanges?: { from: string | null; to: string }[];
 }
 
-export type Result = Omit<CellResult, 'output'> & { output?: string; value?: unknown };
+export type Result = Omit<CellResult, 'output'> & {
+  output?: string;
+  value?: unknown;
+  numericUnit?: true;
+};
 
 export interface Run {
   id: string;

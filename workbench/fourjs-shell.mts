@@ -3,8 +3,7 @@
  *
  * Projects retained FourJS widget trees into the sandboxed
  * Electron DOM via @danielsimonjr/fourjs-ui's mountUI(..., { styles: false, auto: false })
- * so workbench.css controls all visual styling and native <textarea> cell editors
- * remain completely untouched.
+ * so the shell stays independent of the notebook and FourJS source editor.
  */
 import {
   Button,

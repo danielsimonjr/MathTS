@@ -494,17 +494,17 @@
         "mathts-workbench": "dist/cli.js",
       },
       "dependencies": {
-        "@danielsimonjr/fourjs-core": "0.2.1",
-        "@danielsimonjr/fourjs-geometry": "0.5.0",
-        "@danielsimonjr/fourjs-materials": "0.2.2",
-        "@danielsimonjr/fourjs-math": "0.3.0",
-        "@danielsimonjr/fourjs-render": "0.4.0",
-        "@danielsimonjr/fourjs-render-canvas": "0.4.0",
-        "@danielsimonjr/fourjs-render-svg": "0.4.0",
-        "@danielsimonjr/fourjs-render-webgl": "0.4.0",
-        "@danielsimonjr/fourjs-render-webgpu": "0.4.0",
-        "@danielsimonjr/fourjs-scene": "0.3.0",
-        "@danielsimonjr/fourjs-ui": "0.3.0",
+        "@danielsimonjr/fourjs-core": "0.2.2",
+        "@danielsimonjr/fourjs-geometry": "0.5.1",
+        "@danielsimonjr/fourjs-materials": "0.2.3",
+        "@danielsimonjr/fourjs-math": "0.3.1",
+        "@danielsimonjr/fourjs-render": "0.4.1",
+        "@danielsimonjr/fourjs-render-canvas": "0.4.1",
+        "@danielsimonjr/fourjs-render-svg": "0.4.1",
+        "@danielsimonjr/fourjs-render-webgl": "0.4.1",
+        "@danielsimonjr/fourjs-render-webgpu": "0.4.1",
+        "@danielsimonjr/fourjs-scene": "0.3.1",
+        "@danielsimonjr/fourjs-ui": "0.4.0",
         "@danielsimonjr/mathts-core": "^0.33.4",
         "@danielsimonjr/mathts-expression": "^0.16.2",
         "@danielsimonjr/mathts-functions": "^0.94.3",
@@ -611,31 +611,33 @@
 
     "@clack/prompts": ["@clack/prompts@1.7.0", "", { "dependencies": { "@clack/core": "1.4.3", "fast-string-width": "^3.0.2", "fast-wrap-ansi": "^0.2.0", "sisteransi": "^1.0.5" } }, "sha512-y7/yvZ2TPAnR9+jnc00klvNNLkJiXFFrQA/hlLCcxA9a2A4zQIOimyFQ9XfwYKiGD1fb5GY8vbKIIgO8d5Tb2A=="],
 
-    "@danielsimonjr/fourjs-core": ["@danielsimonjr/fourjs-core@0.2.1", "", {}, "sha512-fPeMLdBkx09nBHCIMVef2j5SRvBjYDh9dXc5o4zDxv6zZFbv/oSJqjNtjeMJX1OhznteMb7yYBMRd/mEjx+f+w=="],
+    "@danielsimonjr/fourjs-core": ["@danielsimonjr/fourjs-core@0.2.2", "", {}, "sha512-GA+sd4FtFP3EubF+2REkuIQVTsPJ8YQpM1K3V3ZTxymyYNIApRpdPvpUgpcBDN8iv30zx/qjs8HYrJ/EMtzz9w=="],
 
-    "@danielsimonjr/fourjs-geometry": ["@danielsimonjr/fourjs-geometry@0.5.0", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.1", "@danielsimonjr/fourjs-math": "0.3.0" } }, "sha512-DgkqE+0IedhLD0HyJFROnvuHzyiLYBfN8Fofcqaza9SU9GBZfmJGvudCaxAwQwvNAz0zdmTkxLQvWABBbl66iw=="],
+    "@danielsimonjr/fourjs-geometry": ["@danielsimonjr/fourjs-geometry@0.5.1", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.2", "@danielsimonjr/fourjs-math": "0.3.1", "@danielsimonjr/fourjs-wasm-kernels": "0.1.0" } }, "sha512-/InGAmIgBxNTVZXGc+IWm0yRyGzdfLwaNn4furCrxxVytqMmUnlrynajOUs+GCR0fHisAq4ZycM/3KkVA0s7LQ=="],
 
-    "@danielsimonjr/fourjs-input": ["@danielsimonjr/fourjs-input@0.3.2", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.1", "@danielsimonjr/fourjs-geometry": "0.5.0", "@danielsimonjr/fourjs-math": "0.3.0", "@danielsimonjr/fourjs-scene": "0.3.0" } }, "sha512-ZtfX7o1XOVMiOMTZPOTKuqcDf+AXj68YqdVC+MuJZl/6z8d1WqI5GbvHSVrkyfYxNodlISMUwWEYFNllOKKweA=="],
+    "@danielsimonjr/fourjs-input": ["@danielsimonjr/fourjs-input@0.3.3", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.2", "@danielsimonjr/fourjs-geometry": "0.5.1", "@danielsimonjr/fourjs-math": "0.3.1", "@danielsimonjr/fourjs-scene": "0.3.1" } }, "sha512-c4WilJI4+zW5raNVpy/FK4c/JZX6ev9WV24Tli7yaPkBkCjMg71LdgV3mA0rqR0cjJtrYr1Dz7GynH0VFF8t7Q=="],
 
-    "@danielsimonjr/fourjs-materials": ["@danielsimonjr/fourjs-materials@0.2.2", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.1", "@danielsimonjr/fourjs-math": "0.3.0" } }, "sha512-Gf6ZIA3QEaPZDDUP9sDE5M2p/yAU3nND+AX8tvvg6Ez3Hiwb6iitpSJURlMhKuKcwelaYOv23Ou7yO43e98e3A=="],
+    "@danielsimonjr/fourjs-materials": ["@danielsimonjr/fourjs-materials@0.2.3", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.2", "@danielsimonjr/fourjs-math": "0.3.1" } }, "sha512-oxrRygR8usYWQVZUHO6FNrXV2lekSSixJzS9/22a8SJFQ1osl3AIgTpel75muFawfBizYlJMEQ529bKFktiPgA=="],
 
-    "@danielsimonjr/fourjs-math": ["@danielsimonjr/fourjs-math@0.3.0", "", {}, "sha512-GAklIClBF5Pva0ILU4beE63Jkbmt7exmOfRueL+J4rrWiJvNB4JJFXum28R8rqgiv8TwmRAgNglDm/XdE90ATw=="],
+    "@danielsimonjr/fourjs-math": ["@danielsimonjr/fourjs-math@0.3.1", "", {}, "sha512-ZWqwkK8Je91x2LRUP6JLTjpEyuP/xbevBV92ezAlGRspCqILsqPMpuPpEOaEeu6Gr246k2X6ctxHk3QsZUA7og=="],
 
-    "@danielsimonjr/fourjs-render": ["@danielsimonjr/fourjs-render@0.4.0", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.1", "@danielsimonjr/fourjs-geometry": "0.5.0", "@danielsimonjr/fourjs-materials": "0.2.2", "@danielsimonjr/fourjs-math": "0.3.0", "@danielsimonjr/fourjs-scene": "0.3.0" } }, "sha512-0OZ7uIjFTpDNWaxQ49EFAnElkf272yRJdmvCm0xTfcdsnFM7ntTepYoEiMvm2Hyy+OBInUPv9YCGC7C8DF6Hjw=="],
+    "@danielsimonjr/fourjs-render": ["@danielsimonjr/fourjs-render@0.4.1", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.2", "@danielsimonjr/fourjs-geometry": "0.5.1", "@danielsimonjr/fourjs-materials": "0.2.3", "@danielsimonjr/fourjs-math": "0.3.1", "@danielsimonjr/fourjs-scene": "0.3.1", "@danielsimonjr/fourjs-wasm-kernels": "0.1.0" } }, "sha512-MZrRMTKYSqkxNVGOLNa1De4tZT0XgOKuXHH4b/+N24DGtl37/KeJSML3IJZp+J4Ff7DMK0QbRMegcxhAW3VwdA=="],
 
-    "@danielsimonjr/fourjs-render-canvas": ["@danielsimonjr/fourjs-render-canvas@0.4.0", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.1", "@danielsimonjr/fourjs-math": "0.3.0", "@danielsimonjr/fourjs-render": "0.4.0" } }, "sha512-aa1WrM0ZPSlQBYrp2AD1RWKN4f28WLR2deI2A7bToptOd3pkKm13x/lPuuA61ckLyZdtHbxLYAhxUBRNZ1WglA=="],
+    "@danielsimonjr/fourjs-render-canvas": ["@danielsimonjr/fourjs-render-canvas@0.4.1", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.2", "@danielsimonjr/fourjs-math": "0.3.1", "@danielsimonjr/fourjs-render": "0.4.1" } }, "sha512-AowR+fDRw9kxQaQKzK9w7YC0/Kckgo/GG9tMqPyfxybopmfv5RpxPCNewSdMmdoJMXOsafp8p9XJcHxFVMjWEg=="],
 
-    "@danielsimonjr/fourjs-render-svg": ["@danielsimonjr/fourjs-render-svg@0.4.0", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.1", "@danielsimonjr/fourjs-math": "0.3.0", "@danielsimonjr/fourjs-render": "0.4.0" } }, "sha512-Q4K2ari+unnA2VOLrsEneAiv8v2nXKuxkWNxcPcnVzhhp2jckpf4IQhcw8Ge267TNM+yqwF+ZRQ0M8XjkaO2YQ=="],
+    "@danielsimonjr/fourjs-render-svg": ["@danielsimonjr/fourjs-render-svg@0.4.1", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.2", "@danielsimonjr/fourjs-math": "0.3.1", "@danielsimonjr/fourjs-render": "0.4.1" } }, "sha512-PqTkJ+fbKh9YC4SXnG1FxWe60TMehG/10gwEsKTg143uqMVgTLoQ3+wGH/HL+b+52Pqomvm33Kd2zmZCk+zGzg=="],
 
-    "@danielsimonjr/fourjs-render-webgl": ["@danielsimonjr/fourjs-render-webgl@0.4.0", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.1", "@danielsimonjr/fourjs-math": "0.3.0", "@danielsimonjr/fourjs-render": "0.4.0" } }, "sha512-bzwN1YWvf4iUiXVeE9leRYJwzDmiRaF4f7yn+AHyrJqKB291svPON0r8dUfE26uRNwJaDys1gCAPIK+kI2DQ4Q=="],
+    "@danielsimonjr/fourjs-render-webgl": ["@danielsimonjr/fourjs-render-webgl@0.4.1", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.2", "@danielsimonjr/fourjs-math": "0.3.1", "@danielsimonjr/fourjs-render": "0.4.1" } }, "sha512-F9Okv2S5ZJpGTfhi/4X5ZD9CsPOmHOQDb9/woNBf7AuGT7h56spy632YosA0/WoFv2KACXPHdRb1au0WxJZ9Gw=="],
 
-    "@danielsimonjr/fourjs-render-webgpu": ["@danielsimonjr/fourjs-render-webgpu@0.4.0", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.1", "@danielsimonjr/fourjs-math": "0.3.0", "@danielsimonjr/fourjs-render": "0.4.0" } }, "sha512-R3hGtzuWpvIJy9SDq+kaGUUtXXaAasSMukHGIp8rJFq4+ZKbcUQDiB7JrcwZk1PHNsk/+c7YuroWRFWL8qI/Fw=="],
+    "@danielsimonjr/fourjs-render-webgpu": ["@danielsimonjr/fourjs-render-webgpu@0.4.1", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.2", "@danielsimonjr/fourjs-math": "0.3.1", "@danielsimonjr/fourjs-render": "0.4.1" } }, "sha512-FJrqrciPabp5MZVvNlU2iVRV8QHJenI8rnaQ8LX+QLAbxP93EnyB5mTh85/ClH6vByqCNrDXDwkHuRXmAlTL3A=="],
 
-    "@danielsimonjr/fourjs-scene": ["@danielsimonjr/fourjs-scene@0.3.0", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.1", "@danielsimonjr/fourjs-math": "0.3.0" } }, "sha512-bopRNlNuxpEL3pi8RDutqpZga2aue6kUx7G7Ie8G6Eh/lecTIV2d1iSUWtoGo9Gw8tqy0+p3wfglorqAI1ENeg=="],
+    "@danielsimonjr/fourjs-scene": ["@danielsimonjr/fourjs-scene@0.3.1", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.2", "@danielsimonjr/fourjs-math": "0.3.1" } }, "sha512-rWjNBkvUwACq5eYa8ONzdQeIdDICuH6s+qFid9mpOf3ztIXY0KEHd5VV8uAaDjlkkyQQVXlCzyMgK0+IEGaAgg=="],
 
-    "@danielsimonjr/fourjs-text": ["@danielsimonjr/fourjs-text@1.0.0", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.1", "@danielsimonjr/fourjs-geometry": "0.5.0", "@danielsimonjr/fourjs-math": "0.3.0" } }, "sha512-k6rIjLR2rwWdf4ZMdSEa8wG4hlOqsFqvrJ9L/JsQ6NFNMKLIv3BeE8EmbipYXhqskEgShsnw9LIDrlZWWez2ww=="],
+    "@danielsimonjr/fourjs-text": ["@danielsimonjr/fourjs-text@1.0.1", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.2", "@danielsimonjr/fourjs-geometry": "0.5.1", "@danielsimonjr/fourjs-math": "0.3.1" } }, "sha512-SLmXtor0Vbcs2JhA1U8bpD5c6ILM8/qpBUbJ4QxYqvxDIxqVkHjBlknlvpUlCzDIMofkoA/OD0MHk11JbeZQiQ=="],
 
-    "@danielsimonjr/fourjs-ui": ["@danielsimonjr/fourjs-ui@0.3.0", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.1", "@danielsimonjr/fourjs-input": "0.3.2", "@danielsimonjr/fourjs-math": "0.3.0", "@danielsimonjr/fourjs-scene": "0.3.0", "@danielsimonjr/fourjs-text": "1.0.0" } }, "sha512-NdbiZsnDIKlrxUSU4SRZI0y6my5ATlVySFm7MGRI9PvCdDf6dLrCQfrz2usDpejCQKdpATbiRONJe0hChEDUUA=="],
+    "@danielsimonjr/fourjs-ui": ["@danielsimonjr/fourjs-ui@0.4.0", "", { "dependencies": { "@danielsimonjr/fourjs-core": "0.2.2", "@danielsimonjr/fourjs-input": "0.3.3", "@danielsimonjr/fourjs-math": "0.3.1", "@danielsimonjr/fourjs-scene": "0.3.1", "@danielsimonjr/fourjs-text": "1.0.1" } }, "sha512-4lK14DFPUFx11KLcqvMPDyiFyCdDANVBW18M57XsMg2hz4dvfkI26sMYWSgumMJJ6Vu5drQVpJe3GpoJtnJjDA=="],
+
+    "@danielsimonjr/fourjs-wasm-kernels": ["@danielsimonjr/fourjs-wasm-kernels@0.1.0", "", {}, "sha512-6HGwl9OOtyS8KsSQHV2yFTdCYmZudwG6oC0BAzrkmo8TDvvbL3OeMSQ2yx2NvgFB8DKTXeu3muyzhkOY2DyoAQ=="],
 
     "@danielsimonjr/mathts-algebra": ["@danielsimonjr/mathts-algebra@workspace:algebra"],
 

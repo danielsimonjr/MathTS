@@ -3,7 +3,7 @@ import test from 'node:test';
 import { Worker } from 'node:worker_threads';
 import type { Workbook } from '@danielsimonjr/mathts-workbook';
 import { validated, validatedWorkbook } from './documents.mjs';
-import { Sheet, blank, starter } from './model.mjs';
+import { Sheet, blank, displayResult, starter } from './model.mjs';
 import type { WorkerReply, WorkerRequest } from './worker.mjs';
 
 function spawnCalcWorker(): Worker {
@@ -126,6 +126,29 @@ test('Sheet keeps v1.0 strict, enables tensor/import/export on v2.0, and preserv
   assert.equal(undoSheet.workbook.version, '2.0');
   undoSheet.undo();
   assert.equal(undoSheet.workbook.version, '1.0');
+});
+
+test('live and cached quantities respect display precision without rewriting text or saved results', async (t) => {
+  const worker = spawnCalcWorker();
+  t.after(() => worker.terminate());
+  const workbook = blank();
+  workbook.cells[0].content = '1 m / 3 to cm';
+  for (const id of ['first', 'cached']) {
+    const reply = await sendWorker(worker, {
+      id,
+      workbook,
+      sessionKey: 'quantities',
+      incremental: true,
+    });
+    assert.ok(reply.ok);
+    const result = reply.report.cells[0];
+    assert.ok(result.numericUnit);
+    const full = result.output;
+    assert.equal(displayResult(result, 5), '33.333 cm');
+    assert.equal(displayResult(result, 0), full);
+    assert.equal(result.output, full);
+    assert.equal(displayResult({ ...result, numericUnit: undefined, value: full }, 5), full);
+  }
 });
 
 test('worker supports incremental per-session caching without leaking across sessions', async (t) => {
