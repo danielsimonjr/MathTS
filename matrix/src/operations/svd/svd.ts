@@ -8,21 +8,9 @@
  *   - V: n x n orthogonal matrix (right singular vectors)
  */
 
-import {
-  eye,
-  householder,
-  applyHouseholderLeft,
-  applyHouseholderRight,
-  ldexp,
-  ldexpMatrix,
-  entryRange,
-  withPow2Scale,
-  SQUARED,
-  FOURTH,
-} from '../common.js';
+import { eye, ldexp, ldexpMatrix, entryRange, withPow2Scale, SQUARED, FOURTH } from '../common.js';
 import { SQUARES_SAFE_MIN } from '@danielsimonjr/mathts-core';
 import { sqrtOfSumSquares } from '../../types/dense/reduction.js';
-import { applyGivensCols, givensRotation } from '../qr/givens.js';
 import {
   decompositionSource,
   type DecompositionMatrixInput,
@@ -90,75 +78,238 @@ const DEFAULT_MAX_ITERATIONS = 1000;
 const DEFAULT_TOLERANCE = 1e-12;
 
 /**
- * Bidiagonalize the working copy B in place to B' = U' * A * V, where A is the
- * input. B must be a fresh copy: this function overwrites it.
- * Returns bidiagonal B, and orthogonal U, V
+ * Compute Householder reflector `(v, beta)` in-place in `v[off .. off + len - 1]`.
+ *
+ * Preserves the exact degenerate branch (`sigma === 0 && x0 < 0` → `beta = 2`,
+ * so `H = I - 2 e_0 e_0^T` is orthogonal and flips the sign of `x0`, #1082).
  */
-function bidiagonalize(B: number[][]): { B: number[][]; U: number[][]; V: number[][] } {
-  const m = B.length;
-  const n = B[0].length;
-  const U = eye(m);
-  const V = eye(n);
+function householderInPlace(v: Float64Array, off: number, len: number): number {
+  let sigma = 0;
+  for (let i = 1; i < len; i++) {
+    const xi = v[off + i];
+    sigma += xi * xi;
+  }
+  const x0 = v[off];
+  v[off] = 1;
 
-  const minMN = Math.min(m, n);
-
-  for (let k = 0; k < minMN; k++) {
-    // Left Householder to zero out column below diagonal
-    if (k < m - 1) {
-      const col: number[] = [];
-      for (let i = k; i < m; i++) {
-        col.push(B[i][k]);
-      }
-
-      const { v, beta } = householder(col);
-
-      if (beta !== 0) {
-        applyHouseholderLeft(B, v, beta, k, k);
-        applyHouseholderRight(U, v, beta, 0, k);
-      }
-    }
-
-    // Right Householder to zero out row past superdiagonal
-    if (k < n - 2) {
-      const row: number[] = [];
-      for (let j = k + 1; j < n; j++) {
-        row.push(B[k][j]);
-      }
-
-      const { v, beta } = householder(row);
-
-      if (beta !== 0) {
-        applyHouseholderRight(B, v, beta, k, k + 1);
-        applyHouseholderRight(V, v, beta, 0, k + 1);
-      }
-    }
+  if (sigma === 0) {
+    return x0 < 0 ? 2 : 0;
   }
 
-  // Clean up small values
-  for (let i = 0; i < m; i++) {
-    for (let j = 0; j < n; j++) {
-      if (i !== j && !(i + 1 === j && i < m - 1)) {
-        B[i][j] = 0;
-      }
-    }
+  const mu = Math.sqrt(x0 * x0 + sigma);
+  const v0 = x0 <= 0 ? x0 - mu : -sigma / (x0 + mu);
+  const v0Sq = v0 * v0;
+  const beta = (2 * v0Sq) / (sigma + v0Sq);
+  for (let i = 1; i < len; i++) {
+    v[off + i] /= v0;
   }
-
-  return { B, U, V };
+  return beta;
 }
 
 /**
- * Golub-Kahan SVD step (implicit zero-shift QR)
+ * Apply a Givens rotation `(c, s)` to columns `colA` and `colB` of a column-major
+ * `rows × cols` flat `Float64Array` `A`:
+ *   A[:, colA] = c * A[:, colA] - s * A[:, colB]
+ *   A[:, colB] = s * A[:, colA] + c * A[:, colB]
  */
-function svdStep(
-  d: number[],
-  e: number[],
-  U: number[][],
-  V: number[][],
+function applyGivensColsFlat(
+  A: Float64Array,
+  rows: number,
+  c: number,
+  s: number,
+  colA: number,
+  colB: number
+): void {
+  const offA = colA * rows;
+  const offB = colB * rows;
+  for (let j = 0; j < rows; j++) {
+    const a = A[offA + j];
+    const b = A[offB + j];
+    A[offA + j] = c * a - s * b;
+    A[offB + j] = s * a + c * b;
+  }
+}
+
+/**
+ * Flat `Float64Array` Golub-Reinsch bidiagonalization of `B` (`m × n`, `m >= n`,
+ * row-major, overwritten in place).
+ *
+ * - Uses row-major AXPY updates for left Householders (unit-stride reads/writes).
+ * - When `computeUv === true`, accumulates thin `U` (`m × n`) and `V` (`n × n`)
+ *   in column-major `Float64Array` storage via backward Householder accumulation
+ *   (`O(m n²)` for `U` instead of `O(m² n)`, and `(2/3) n³` for `V` instead of `2 n³`).
+ * - When `computeUv === false`, skips all `U` and `V` storage and work.
+ */
+function bidiagonalizeFlat(
+  B: Float64Array,
+  m: number,
+  n: number,
+  computeUv: boolean
+): {
+  d: Float64Array;
+  e: Float64Array;
+  U: Float64Array | null;
+  V: Float64Array | null;
+} {
+  const leftCount = Math.min(n, m - 1);
+  const rightCount = Math.max(0, n - 2);
+
+  const leftV = computeUv
+    ? new Float64Array(leftCount * m - ((leftCount * (leftCount - 1)) >> 1))
+    : new Float64Array(m);
+  const leftOffs = computeUv ? new Int32Array(leftCount) : null;
+  const leftBetas = computeUv ? new Float64Array(leftCount) : null;
+
+  const rightV = computeUv
+    ? new Float64Array(rightCount * (n - 1) - ((rightCount * (rightCount - 1)) >> 1))
+    : new Float64Array(n);
+  const rightOffs = computeUv ? new Int32Array(rightCount) : null;
+  const rightBetas = computeUv ? new Float64Array(rightCount) : null;
+
+  const w = new Float64Array(n);
+  let leftCursor = 0;
+  let rightCursor = 0;
+
+  for (let k = 0; k < n; k++) {
+    // Left Householder to zero column k below diagonal
+    if (k < m - 1) {
+      const len = m - k;
+      const vOff = computeUv ? leftCursor : 0;
+      for (let i = 0; i < len; i++) {
+        leftV[vOff + i] = B[(k + i) * n + k];
+      }
+      const beta = householderInPlace(leftV, vOff, len);
+      if (computeUv) {
+        leftOffs![k] = vOff;
+        leftBetas![k] = beta;
+        leftCursor += len;
+      }
+
+      if (beta !== 0) {
+        for (let j = k; j < n; j++) w[j] = 0;
+        for (let i = 0; i < len; i++) {
+          const vi = leftV[vOff + i];
+          const row = (k + i) * n;
+          for (let j = k; j < n; j++) {
+            w[j] += vi * B[row + j];
+          }
+        }
+        for (let i = 0; i < len; i++) {
+          const f = beta * leftV[vOff + i];
+          const row = (k + i) * n;
+          for (let j = k; j < n; j++) {
+            B[row + j] -= f * w[j];
+          }
+        }
+      }
+    }
+
+    // Right Householder to zero row k past superdiagonal
+    if (k < n - 2) {
+      const colStart = k + 1;
+      const len = n - colStart;
+      const rvOff = computeUv ? rightCursor : 0;
+      const kRowOff = k * n + colStart;
+      for (let j = 0; j < len; j++) {
+        rightV[rvOff + j] = B[kRowOff + j];
+      }
+      const beta = householderInPlace(rightV, rvOff, len);
+      if (computeUv) {
+        rightOffs![k] = rvOff;
+        rightBetas![k] = beta;
+        rightCursor += len;
+      }
+
+      if (beta !== 0) {
+        for (let i = k; i < m; i++) {
+          const rowOff = i * n + colStart;
+          let dot = 0;
+          for (let j = 0; j < len; j++) {
+            dot += B[rowOff + j] * rightV[rvOff + j];
+          }
+          dot *= beta;
+          for (let j = 0; j < len; j++) {
+            B[rowOff + j] -= dot * rightV[rvOff + j];
+          }
+        }
+      }
+    }
+  }
+
+  const d = new Float64Array(n);
+  const e = new Float64Array(Math.max(0, n - 1));
+  for (let i = 0; i < n; i++) {
+    d[i] = B[i * n + i];
+    if (i < n - 1) {
+      e[i] = B[i * n + i + 1];
+    }
+  }
+
+  if (!computeUv) {
+    return { d, e, U: null, V: null };
+  }
+
+  // Backward-accumulate thin U (m × n, column-major: U[col * m + row]).
+  const U = new Float64Array(m * n);
+  for (let j = 0; j < n; j++) U[j * m + j] = 1;
+  for (let k = leftCount - 1; k >= 0; k--) {
+    const beta = leftBetas![k];
+    if (beta === 0) continue;
+    const vOff = leftOffs![k];
+    const len = m - k;
+    for (let j = k; j < n; j++) {
+      const colOff = j * m + k;
+      let dot = 0;
+      for (let i = 0; i < len; i++) {
+        dot += leftV[vOff + i] * U[colOff + i];
+      }
+      dot *= beta;
+      for (let i = 0; i < len; i++) {
+        U[colOff + i] -= dot * leftV[vOff + i];
+      }
+    }
+  }
+
+  // Backward-accumulate V (n × n, column-major: V[col * n + row]).
+  const V = new Float64Array(n * n);
+  for (let j = 0; j < n; j++) V[j * n + j] = 1;
+  for (let k = rightCount - 1; k >= 0; k--) {
+    const beta = rightBetas![k];
+    if (beta === 0) continue;
+    const vOff = rightOffs![k];
+    const start = k + 1;
+    const len = n - start;
+    for (let j = start; j < n; j++) {
+      const colOff = j * n + start;
+      let dot = 0;
+      for (let i = 0; i < len; i++) {
+        dot += rightV[vOff + i] * V[colOff + i];
+      }
+      dot *= beta;
+      for (let i = 0; i < len; i++) {
+        V[colOff + i] -= dot * rightV[vOff + i];
+      }
+    }
+  }
+
+  return { d, e, U, V };
+}
+
+/**
+ * Golub-Kahan SVD step (implicit zero-shift QR) on flat arrays.
+ * When `U` and `V` are null (`computeUv === false`), skips all column rotations.
+ */
+function svdStepFlat(
+  d: Float64Array,
+  e: Float64Array,
+  U: Float64Array | null,
+  V: Float64Array | null,
+  m: number,
+  n: number,
   start: number,
   end: number
 ): void {
-  const n = end - start + 1;
-  if (n < 2) return;
+  if (end - start + 1 < 2) return;
 
   // Wilkinson shift from trailing 2x2 of B'*B
   const dm1 = d[end - 1];
@@ -182,15 +333,23 @@ function svdStep(
   let g = d[start] * e[start];
 
   for (let k = start; k < end; k++) {
-    // Right rotation to zero g
-    const { c: cs, s: sn } = givensRotation(f, g);
+    // Inline Givens rotation to zero g without allocating { c, s }
+    let cs: number;
+    let sn: number;
+    if (g === 0) {
+      cs = 1;
+      sn = 0;
+    } else if (Math.abs(g) > Math.abs(f)) {
+      const t = -f / g;
+      sn = 1 / Math.sqrt(1 + t * t);
+      cs = sn * t;
+    } else {
+      const t = -g / f;
+      cs = 1 / Math.sqrt(1 + t * t);
+      sn = cs * t;
+    }
 
     if (k > start) {
-      // The rotated value is the SIGNED quantity `cs*f - sn*g`, not its
-      // magnitude. `givens` normalizes so that `cs*a - sn*b = ±sqrt(a^2+b^2)`;
-      // storing the unsigned `sqrt(...)` here desynchronizes the bidiagonal
-      // `d`/`e` representation from the actual rotated matrix that `U`/`V`
-      // accumulate, which silently corrupts the decomposition.
       e[k - 1] = cs * f - sn * g;
     }
 
@@ -199,13 +358,26 @@ function svdStep(
     g = -sn * d[k + 1];
     d[k + 1] = cs * d[k + 1];
 
-    // Update V
-    applyGivensCols(V, cs, sn, k, k + 1, 0, V.length);
+    if (V !== null) {
+      applyGivensColsFlat(V, n, cs, sn, k, k + 1);
+    }
 
     // Left rotation to zero g
-    const { c: cs2, s: sn2 } = givensRotation(f, g);
+    let cs2: number;
+    let sn2: number;
+    if (g === 0) {
+      cs2 = 1;
+      sn2 = 0;
+    } else if (Math.abs(g) > Math.abs(f)) {
+      const t = -f / g;
+      sn2 = 1 / Math.sqrt(1 + t * t);
+      cs2 = sn2 * t;
+    } else {
+      const t = -g / f;
+      cs2 = 1 / Math.sqrt(1 + t * t);
+      sn2 = cs2 * t;
+    }
 
-    // Signed rotated value (see the e[k-1] comment above).
     d[k] = cs2 * f - sn2 * g;
     f = cs2 * e[k] - sn2 * d[k + 1];
     d[k + 1] = sn2 * e[k] + cs2 * d[k + 1];
@@ -215,42 +387,53 @@ function svdStep(
       e[k + 1] = cs2 * e[k + 1];
     }
 
-    // Update U
-    applyGivensCols(U, cs2, sn2, k, k + 1, 0, U.length);
+    if (U !== null) {
+      applyGivensColsFlat(U, m, cs2, sn2, k, k + 1);
+    }
   }
 
   e[end - 1] = f;
 }
 
 /**
- * Handle zero on diagonal or superdiagonal
+ * Handle zero on diagonal: chase superdiagonal to zero with Givens rotations.
  */
-function handleZero(
-  d: number[],
-  e: number[],
-  _U: number[][],
-  V: number[][],
-  zeroIdx: number,
-  isDiagonal: boolean,
-  _tolerance: number
+function handleZeroFlat(
+  d: Float64Array,
+  e: Float64Array,
+  V: Float64Array | null,
+  n: number,
+  zeroIdx: number
 ): void {
-  const n = d.length;
+  for (let k = zeroIdx; k < n - 1; k++) {
+    const ga = d[k + 1];
+    const gb = e[k];
+    let c: number;
+    let s: number;
+    if (gb === 0) {
+      c = 1;
+      s = 0;
+    } else if (Math.abs(gb) > Math.abs(ga)) {
+      const t = -ga / gb;
+      s = 1 / Math.sqrt(1 + t * t);
+      c = s * t;
+    } else {
+      const t = -gb / ga;
+      c = 1 / Math.sqrt(1 + t * t);
+      s = c * t;
+    }
 
-  if (isDiagonal) {
-    // Zero on diagonal - use Givens to chase superdiagonal to zero
-    for (let k = zeroIdx; k < n - 1; k++) {
-      const { c, s } = givensRotation(d[k + 1], e[k]);
+    d[k + 1] = c * d[k + 1] - s * e[k];
+    e[k] = 0;
 
-      d[k + 1] = c * d[k + 1] - s * e[k];
-      e[k] = 0;
+    if (k < n - 2) {
+      const temp = e[k + 1];
+      e[k + 1] = c * temp;
+      e[k] = -s * temp;
+    }
 
-      if (k < n - 2) {
-        const temp = e[k + 1];
-        e[k + 1] = c * temp;
-        e[k] = -s * temp;
-      }
-
-      applyGivensCols(V, c, s, k + 1, k, 0, V.length);
+    if (V !== null) {
+      applyGivensColsFlat(V, n, c, s, k + 1, k);
     }
   }
 }
@@ -474,8 +657,8 @@ export function svd(
 export function svdOfSource(source: DecompositionSource, options: SVDOptions = {}): SVDResult {
   return svdScaled(
     source,
-    (src) => {
-      const r = svdKernel(src, options);
+    (rows) => {
+      const r = svdKernel(rows, options, true);
       return { value: r, S: r.S };
     },
     (r, e) => ({ ...r, S: r.S.map((v) => ldexp(v, -e)) })
@@ -490,15 +673,12 @@ interface WithS<T> {
 
 /**
  * Run `call` on the SVD kernel with the input scaled into [2^-SQUARED, 2^FOURTH] (#1104).
- * The bidiagonal QR step forms fourth powers of the entries; its absolute deflation
- * cutoffs set no lower bound beyond the squared one. `call` returns its result and the
- * singular values of its kernel run. `unscale(r, e)` takes the result for 2^e · A back
- * to the result for A. The rank comes from the scaled values, so a singular value that
- * underflows when it is scaled back still counts.
+ * Copies the input rows once and reuses them directly when `e === 0` (avoiding a second
+ * `source.copyRows` inside the kernel).
  */
 function svdScaled<T>(
   source: DecompositionSource,
-  call: (src: DecompositionSource) => WithS<T>,
+  call: (rows: number[][]) => WithS<T>,
   unscale: (r: T, e: number) => T
 ): T {
   const rows = source.copyRows(false);
@@ -507,10 +687,10 @@ function svdScaled<T>(
     -SQUARED,
     FOURTH,
     (e) => {
-      if (e === 0) return call(source);
+      if (e === 0) return call(rows);
       const scaledRows = rows.map((row) => row.slice());
       ldexpMatrix(scaledRows, e);
-      const r = call(decompositionSource(scaledRows));
+      const r = call(scaledRows);
       return { value: unscale(r.value, e), S: r.S.map((v) => ldexp(v, -e)) };
     },
     false,
@@ -528,8 +708,21 @@ function singularValuesAgree(Su: readonly number[], Ss: readonly number[]): bool
   return Su.every((v, i) => Math.abs(v - Ss[i]) <= tol);
 }
 
-/** The SVD kernel, without scaling. */
-function svdKernel(source: DecompositionSource, options: SVDOptions): SVDResult {
+/** Transpose a nested `m × n` matrix into an `n × m` nested copy. */
+function transposeNested(rows: number[][]): number[][] {
+  const r = rows.length;
+  const c = r === 0 ? 0 : rows[0].length;
+  const out = new Array<number[]>(c);
+  for (let j = 0; j < c; j++) {
+    const col = new Array<number>(r);
+    for (let i = 0; i < r; i++) col[i] = rows[i][j];
+    out[j] = col;
+  }
+  return out;
+}
+
+/** The SVD kernel, without scaling. `rows` is not modified. */
+function svdKernel(rows: number[][], options: SVDOptions, computeUv: boolean): SVDResult {
   const {
     maxIterations = DEFAULT_MAX_ITERATIONS,
     tolerance = DEFAULT_TOLERANCE,
@@ -537,38 +730,39 @@ function svdKernel(source: DecompositionSource, options: SVDOptions): SVDResult 
   } = options;
   const fullMatrices = options.fullMatrices ?? options.full_matrices ?? false;
 
-  let m = source.rows;
-  let n = source.cols;
+  const origM = rows.length;
+  const origN = origM === 0 ? 0 : rows[0].length;
 
-  if (m === 0 || n === 0) {
+  if (origM === 0 || origN === 0) {
     return { U: [], S: [], V: [], rank: 0 };
   }
 
-  // Transpose if m < n for better numerical behavior. The kernel works on one
-  // fresh copy of the input, which bidiagonalize overwrites in place.
-  const transposed = m < n;
-  if (transposed) {
-    [m, n] = [n, m];
-  }
+  // Transpose if origM < origN so the working matrix always has m >= n.
+  const transposed = origM < origN;
+  const m = transposed ? origN : origM;
+  const n = transposed ? origM : origN;
 
-  // Bidiagonalize
-  const { B, U, V } = bidiagonalize(source.copyRows(transposed));
-
-  // Extract diagonal and superdiagonal
-  const minMN = Math.min(m, n);
-  const d = new Array(minMN).fill(0);
-  const e = new Array(minMN - 1).fill(0);
-
-  for (let i = 0; i < minMN; i++) {
-    d[i] = B[i][i];
-    if (i < minMN - 1) {
-      e[i] = B[i][i + 1];
+  // Pack rows into flat row-major Float64Array (transposing on the fly if needed).
+  const B = new Float64Array(m * n);
+  if (!transposed) {
+    for (let i = 0; i < m; i++) {
+      const row = rows[i];
+      const off = i * n;
+      for (let j = 0; j < n; j++) B[off + j] = row[j];
+    }
+  } else {
+    for (let i = 0; i < origM; i++) {
+      const row = rows[i];
+      for (let j = 0; j < origN; j++) B[j * n + i] = row[j];
     }
   }
 
+  // Bidiagonalize on flat Float64Arrays (thin U and V accumulated only when computeUv).
+  const { d, e, U, V } = bidiagonalizeFlat(B, m, n, computeUv);
+
   // Implicit QR iteration on bidiagonal
   let iter = 0;
-  let end = minMN - 1;
+  let end = n - 1;
 
   while (end > 0 && iter < maxIterations) {
     iter++; // Always increment to prevent infinite loops
@@ -593,7 +787,7 @@ function svdKernel(source: DecompositionSource, options: SVDOptions): SVDResult 
     for (let i = 0; i <= end; i++) {
       if (Math.abs(d[i]) <= tolerance) {
         d[i] = 0;
-        handleZero(d, e, U, V, i, true, tolerance);
+        handleZeroFlat(d, e, V, n, i);
         zeroFound = true;
         break;
       }
@@ -611,59 +805,135 @@ function svdKernel(source: DecompositionSource, options: SVDOptions): SVDResult 
     }
 
     // SVD step
-    svdStep(d, e, U, V, start, end);
+    svdStepFlat(d, e, U, V, m, n, start, end);
   }
 
-  // Rank-deficiency fallback. The bidiagonal QR's exact-zero deflation
-  // (`handleZero`) is unreliable — for a matrix with an exactly-zero singular
-  // value it can leave the superdiagonal unfolded, yielding a wrong σ and V (it
-  // returns σ₁ = √5 instead of 5 for [[1,2],[2,4]]). When we detect a zero
-  // singular value, recompute the whole decomposition with the robust one-sided
-  // Jacobi SVD, which is correct for rank-deficient inputs. Full-rank matrices
-  // (the overwhelmingly common case) never trigger this and keep the fast path.
-  let dFinal = d;
-  let uFinal = U;
-  let vFinal = V;
-  const maxAbsD = d.reduce((mx, x) => Math.max(mx, Math.abs(x)), 0);
-  if (maxAbsD > 0 && d.some((x) => Math.abs(x) <= rankTolerance * maxAbsD)) {
-    // bidiagonalize consumed its copy, so the fallback takes a new one from the source.
-    const jac = jacobiSVD(source.copyRows(transposed));
-    dFinal = jac.d;
-    uFinal = jac.U;
-    vFinal = jac.V;
+  // Rank-deficiency fallback: when an exact/near-zero singular value is detected,
+  // recompute with one-sided Jacobi SVD (robust for rank-deficient inputs).
+  let maxAbsD = 0;
+  for (let i = 0; i < n; i++) {
+    const ad = Math.abs(d[i]);
+    if (ad > maxAbsD) maxAbsD = ad;
+  }
+  let hasNearZero = false;
+  if (maxAbsD > 0) {
+    const cutoff = rankTolerance * maxAbsD;
+    for (let i = 0; i < n; i++) {
+      if (Math.abs(d[i]) <= cutoff) {
+        hasNearZero = true;
+        break;
+      }
+    }
   }
 
-  // Ensure positive singular values
-  for (let i = 0; i < dFinal.length; i++) {
-    if (dFinal[i] < 0) {
-      dFinal[i] = -dFinal[i];
-      for (let j = 0; j < vFinal.length; j++) {
-        vFinal[j][i] = -vFinal[j][i];
+  if (hasNearZero) {
+    const jac = jacobiSVD(transposed ? transposeNested(rows) : rows);
+    const dFinal = jac.d;
+    const uFinal = jac.U;
+    const vFinal = jac.V;
+
+    for (let i = 0; i < dFinal.length; i++) {
+      if (dFinal[i] < 0) {
+        dFinal[i] = -dFinal[i];
+        if (computeUv) {
+          for (let j = 0; j < vFinal.length; j++) {
+            vFinal[j][i] = -vFinal[j][i];
+          }
+        }
+      }
+    }
+
+    const indices = Array.from({ length: dFinal.length }, (_, i) => i);
+    indices.sort((a, b) => dFinal[b] - dFinal[a]);
+
+    const sortedS = indices.map((i) => dFinal[i]);
+    const maxS = sortedS[0] || 0;
+    let rank = 0;
+    for (const s of sortedS) {
+      if (s > rankTolerance * maxS) rank++;
+    }
+    if (!computeUv) {
+      return { U: [], S: sortedS, V: [], rank };
+    }
+    const sortedU = uFinal.map((row) => indices.map((i) => row[i]));
+    const sortedV = vFinal.map((row) => indices.map((i) => row[i]));
+    if (transposed) {
+      return {
+        U: sortedV,
+        S: sortedS,
+        V:
+          fullMatrices && sortedU.length > (sortedU[0]?.length ?? 0)
+            ? completeOrthonormalBasis(sortedU, sortedU.length)
+            : sortedU,
+        rank,
+      };
+    }
+    return {
+      U:
+        fullMatrices && sortedU.length > (sortedU[0]?.length ?? 0)
+          ? completeOrthonormalBasis(sortedU, sortedU.length)
+          : sortedU,
+      S: sortedS,
+      V: sortedV,
+      rank,
+    };
+  }
+
+  // Ensure positive singular values (flip sign of corresponding V column when computeUv).
+  for (let i = 0; i < n; i++) {
+    if (d[i] < 0) {
+      d[i] = -d[i];
+      if (V !== null) {
+        const off = i * n;
+        for (let j = 0; j < n; j++) V[off + j] = -V[off + j];
       }
     }
   }
 
   // Sort singular values in descending order
-  const indices = Array.from({ length: dFinal.length }, (_, i) => i);
-  indices.sort((a, b) => dFinal[b] - dFinal[a]);
+  const indices = new Array<number>(n);
+  for (let i = 0; i < n; i++) indices[i] = i;
+  indices.sort((a, b) => d[b] - d[a]);
 
-  const sortedS = indices.map((i) => dFinal[i]);
-  const sortedU = uFinal.map((row) => indices.map((i) => row[i]));
-  const sortedV = vFinal.map((row) => indices.map((i) => row[i]));
+  const sortedS = new Array<number>(n);
+  for (let i = 0; i < n; i++) sortedS[i] = d[indices[i]];
 
-  // Compute rank
   const maxS = sortedS[0] || 0;
   let rank = 0;
-  for (const s of sortedS) {
-    if (s > rankTolerance * maxS) {
-      rank++;
-    }
+  for (let i = 0; i < n; i++) {
+    if (sortedS[i] > rankTolerance * maxS) rank++;
   }
 
-  // Handle transposition. The thin factor is always the larger-dimension side
-  // (internally m ≥ n, so sortedU is m×n thin and sortedV is n×n square);
-  // fullMatrices completes it to a square orthonormal basis — the extra columns
-  // multiply zero rows of the rectangular Σ, so A = U·Σ·Vᵀ holds exactly.
+  if (!computeUv) {
+    return { U: [], S: sortedS, V: [], rank };
+  }
+
+  // Materialize sorted thin U (m × n) and V (n × n) from column-major Float64Arrays.
+  const uFlat = U!;
+  const vFlat = V!;
+  const uColOffs = new Int32Array(n);
+  const vColOffs = new Int32Array(n);
+  for (let j = 0; j < n; j++) {
+    uColOffs[j] = indices[j] * m;
+    vColOffs[j] = indices[j] * n;
+  }
+
+  const sortedU = new Array<number[]>(m);
+  for (let r = 0; r < m; r++) {
+    const row = new Array<number>(n);
+    for (let j = 0; j < n; j++) row[j] = uFlat[uColOffs[j] + r];
+    sortedU[r] = row;
+  }
+
+  const sortedV = new Array<number[]>(n);
+  for (let r = 0; r < n; r++) {
+    const row = new Array<number>(n);
+    for (let j = 0; j < n; j++) row[j] = vFlat[vColOffs[j] + r];
+    sortedV[r] = row;
+  }
+
+  // Handle transposition. Internally m >= n, so sortedU is m×n thin and sortedV is n×n square;
+  // fullMatrices completes the thin factor to a square orthonormal basis.
   if (transposed) {
     return {
       U: sortedV,
@@ -688,7 +958,7 @@ function svdKernel(source: DecompositionSource, options: SVDOptions): SVDResult 
 }
 
 /**
- * Compute only singular values (faster than full SVD)
+ * Compute only singular values (faster than full SVD: skips U and V accumulation).
  */
 export function singularValues(
   matrix: DecompositionMatrixInput,
@@ -696,8 +966,8 @@ export function singularValues(
 ): number[] {
   return svdScaled(
     decompositionSource(matrix),
-    (src) => {
-      const S = svdKernel(src, { ...options }).S;
+    (rows) => {
+      const S = svdKernel(rows, { ...options }, false).S;
       return { value: S, S };
     },
     (S, e) => S.map((v) => ldexp(v, -e))
@@ -711,9 +981,11 @@ export function pinv(matrix: DecompositionMatrixInput, options?: SVDOptions): nu
   // pinv(2^e · A) = 2^-e · pinv(A).
   return svdScaled(
     decompositionSource(matrix),
-    (src) => {
-      const r = svdKernel(src, options ?? {});
-      return { value: pinvOfSvd(r, src.rows, src.cols, options), S: r.S };
+    (rows) => {
+      const r = svdKernel(rows, options ?? {}, true);
+      const m = rows.length;
+      const n = m === 0 ? 0 : rows[0].length;
+      return { value: pinvOfSvd(r, m, n, options), S: r.S };
     },
     (P, e) => {
       ldexpMatrix(P, e);
@@ -771,9 +1043,11 @@ export function lowRankApprox(
 ): number[][] {
   return svdScaled(
     decompositionSource(matrix),
-    (src) => {
-      const res = svdKernel(src, options ?? {});
-      return { value: lowRankOfSvd(res, src.rows, src.cols, r), S: res.S };
+    (rows) => {
+      const res = svdKernel(rows, options ?? {}, true);
+      const m = rows.length;
+      const n = m === 0 ? 0 : rows[0].length;
+      return { value: lowRankOfSvd(res, m, n, r), S: res.S };
     },
     (M, e) => {
       ldexpMatrix(M, -e);
@@ -861,8 +1135,8 @@ export function cond(
     // The condition number does not change when A is scaled.
     return svdScaled(
       source,
-      (src) => {
-        const S = svdKernel(src, { ...svdOpts }).S;
+      (rows) => {
+        const S = svdKernel(rows, { ...svdOpts }, false).S;
         let c: number;
         if (S.length === 0) {
           c = Infinity;
@@ -936,8 +1210,8 @@ export function cond(
 export function norm2(matrix: DecompositionMatrixInput, options?: SVDOptions): number {
   return svdScaled(
     decompositionSource(matrix),
-    (src) => {
-      const S = svdKernel(src, { ...options }).S;
+    (rows) => {
+      const S = svdKernel(rows, { ...options }, false).S;
       return { value: S[0] || 0, S };
     },
     (s, e) => ldexp(s, -e)
