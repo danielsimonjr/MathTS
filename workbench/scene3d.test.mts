@@ -44,11 +44,7 @@ test('negotiateBackend falls back gracefully to svg in headless Node', async () 
   assert.match(prefSvg.reason, /preferred/i);
 });
 
-test('surface builder produces exact vertex/triangle counts, unit normals, and builds 50x50 in < 20 ms', () => {
-  // Warm up JIT once before measuring 50x50 build time
-  const warm = buildScientificScene(makeSurfaceSpec(10, 10));
-  warm.dispose();
-
+test('surface builder produces exact vertex/triangle counts, unit normals, and overlays', () => {
   const built = buildScientificScene(makeSurfaceSpec(50, 50, true));
   try {
     const surface = built.meshes.find((m) => m.kind === 'surface');
@@ -77,15 +73,37 @@ test('surface builder produces exact vertex/triangle counts, unit normals, and b
     assert.ok(built.meshes.some((m) => m.kind === 'wireframe'));
     assert.ok(built.meshes.some((m) => m.kind === 'axes'));
     assert.ok(built.meshes.some((m) => m.kind === 'grid'));
-
-    // Performance budget: 50x50 surface build < 20 ms
-    assert.ok(
-      built.stats.buildMs < 20,
-      `50x50 surface build took ${built.stats.buildMs.toFixed(2)} ms (limit 20 ms)`
-    );
   } finally {
     built.dispose();
   }
+});
+
+test('a warm 50x50 surface with wireframe has a median build time below 20 ms', (t) => {
+  const spec = makeSurfaceSpec(50, 50, true);
+  const measure = () => {
+    const scene = buildScientificScene(spec);
+    try {
+      assert.equal(
+        scene.meshes.find((mesh) => mesh.kind === 'surface')?.geometry.vertexCount,
+        2500
+      );
+      assert.ok(scene.meshes.some((mesh) => mesh.kind === 'wireframe'));
+      const ms = scene.stats.buildMs;
+      assert.ok(Number.isFinite(ms) && ms > 0);
+      return ms;
+    } finally {
+      scene.dispose();
+    }
+  };
+  // Exercise the same geometry and overlays during warm-up and measurement.
+  // Keep the shared runner's occasional scheduling pauses visible in the samples.
+  for (let i = 0; i < 5; i++) measure();
+  const samples = Array.from({ length: 9 }, measure);
+  const median = [...samples].sort((a, b) => a - b)[4];
+  t.diagnostic(
+    `50x50 median ${median.toFixed(2)} ms, samples in ms: ${samples.map((n) => n.toFixed(2)).join(', ')}`
+  );
+  assert.ok(median < 20, `50x50 median build took ${median.toFixed(2)} ms (limit 20 ms)`);
 });
 
 test('parametric builder constructs torus surface from 2D sampled grids', () => {

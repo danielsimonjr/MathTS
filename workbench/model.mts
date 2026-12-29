@@ -47,14 +47,57 @@ function dependents(cells: Cell[], ids: string[]): Set<string> {
   return affected;
 }
 
-function withoutOutput(cell: Cell): Cell {
+// Keep row identity local to the tab. Undo and redo retain their own cell objects.
+// Neither workbook serialization nor a renderer-supplied field can set these keys.
+const rows = new WeakMap<Cell, symbol>();
+function row(cell: Cell) {
+  const prior = rows.get(cell);
+  if (prior) return prior;
+  const key = Symbol();
+  rows.set(cell, key);
+  return key;
+}
+
+function copyWorkbook(workbook: Workbook): Workbook {
+  const copy = structuredClone(workbook);
+  copy.cells.forEach((cell, i) => rows.set(cell, row(workbook.cells[i])));
+  return copy;
+}
+
+function withoutOutput(cell: Cell, original = cell): Cell {
   const { output: _output, error: _error, ...source } = cell;
+  rows.set(source, row(original));
   return source;
 }
 
 function persistedValue(result: Result): unknown {
   if (result.status === 'pass' || result.status === 'fail') return result.status === 'pass';
+  // Typed arrays transfer efficiently between workers, but YAML represents
+  // their indexed properties as a map. Save the values as a sequence.
+  if (
+    result.value instanceof Float64Array ||
+    result.value instanceof Float32Array ||
+    result.value instanceof Uint8Array
+  ) {
+    return Array.from(result.value);
+  }
   return result.value === undefined ? result.output : result.value;
+}
+
+// Workbook snapshots contain plain data. JSON would collapse NaN and both infinities to null.
+function sameValue(left: unknown, right: unknown): boolean {
+  if (Object.is(left, right)) return true;
+  if (!left || !right || typeof left !== 'object' || typeof right !== 'object') return false;
+  if (Array.isArray(left) !== Array.isArray(right)) return false;
+  if (Array.isArray(left) && Array.isArray(right) && left.length !== right.length) return false;
+  const keys = Object.keys(left);
+  return (
+    keys.length === Object.keys(right).length &&
+    keys.every(
+      (key) =>
+        Object.hasOwn(right, key) && sameValue(Reflect.get(left, key), Reflect.get(right, key))
+    )
+  );
 }
 
 const V1_CELL_TYPES: readonly Cell['type'][] = [
@@ -96,22 +139,42 @@ export class Sheet {
   #storedTests = new WeakSet<Result>();
   #typing?: string;
   #acceptReply = false;
-  #saved: string;
+  #saved: Workbook;
 
   constructor(workbook: Workbook, name: string, token?: string) {
     this.workbook = structuredClone(workbook);
     this.name = name;
     this.token = token;
     this.selected = workbook.cells[0]?.id ?? '';
-    this.#saved = JSON.stringify(this.workbook);
+    this.#saved = copyWorkbook(this.workbook);
     this.#readResults();
   }
 
   get dirty() {
-    return JSON.stringify(this.workbook) !== this.#saved;
+    return (
+      !sameValue(this.workbook, this.#saved) ||
+      this.workbook.cells.some((cell, i) => row(cell) !== row(this.#saved.cells[i]))
+    );
+  }
+
+  /** Compute changes against the last completed save, including after undo during a dialog. */
+  get cellChanges() {
+    const previous = new Map(this.#saved.cells.map((cell) => [row(cell), cell.id]));
+    const ids = new Set(previous.values());
+    const changes: { from: string | null; to: string }[] = [];
+    for (const cell of this.workbook.cells) {
+      const from = previous.get(row(cell));
+      if (from !== cell.id && (from !== undefined || ids.has(cell.id))) {
+        changes.push({ from: from ?? null, to: cell.id });
+      }
+    }
+    return changes;
   }
   get isArchive() {
     return this.name.toLowerCase().endsWith('.mdz');
+  }
+  get isV2() {
+    return isV2Version(this.workbook.version);
   }
   get canUndo() {
     return this.#past.length > 0;
@@ -127,7 +190,12 @@ export class Sheet {
       if (this.isArchive && type === 'test') continue;
       let status: Result['status'] = error === undefined ? 'success' : 'error';
       if (type === 'test' && typeof value === 'boolean') status = value ? 'pass' : 'fail';
-      const output = typeof value === 'string' ? value : JSON.stringify(value);
+      const output =
+        typeof value === 'string' || typeof value === 'number'
+          ? String(value)
+          : JSON.stringify(value, (_key, item: unknown) =>
+              typeof item === 'number' && !Number.isFinite(item) ? String(item) : item
+            );
       const result = { id, type, status, output, value, error };
       if (type === 'test') this.#storedTests.add(result);
       this.results.set(id, result);
@@ -195,14 +263,16 @@ export class Sheet {
     stale.delete(id);
     stale.add(cell.id);
     const cells = this.workbook.cells.map((c) =>
-      affected.has(c.id) ? withoutOutput(c.id === id ? cell : c) : c
+      affected.has(c.id) ? withoutOutput(c.id === id ? cell : c, c) : c
     );
     this.#change(cells, cell.id, stale, typing);
   }
 
   /** Upgrade this sheet's schema version to `'2.0'` (undoable) to enable v2.0 cell types. */
   upgradeToV2() {
-    if (isV2Version(this.workbook.version)) return;
+    if (this.isArchive)
+      throw new Error('Save a YAML (.mtsw) copy before upgrading this MDZ workbook.');
+    if (this.isV2) return;
     this.#change(
       this.workbook.cells,
       this.selected,
@@ -313,7 +383,7 @@ export class Sheet {
 
   snapshot(): Workbook {
     this.endEdit();
-    return structuredClone(this.workbook);
+    return copyWorkbook(this.workbook);
   }
 
   saved(token: string, name: string, source: Workbook) {
@@ -329,7 +399,7 @@ export class Sheet {
       }
     }
     // An edit made while a dialog was open still needs saving.
-    this.#saved = JSON.stringify(source);
+    this.#saved = copyWorkbook(source);
   }
 
   start(requestId: string, only?: string): Run {
@@ -357,10 +427,7 @@ export class Sheet {
     // A partial rerun can change a dependency even when the source is identical.
     const changed = reply.cells.filter((r) => {
       const prior = this.results.get(r.id);
-      return (
-        prior?.status !== r.status ||
-        JSON.stringify(persistedValue(prior)) !== JSON.stringify(persistedValue(r))
-      );
+      return prior?.status !== r.status || !sameValue(persistedValue(prior), persistedValue(r));
     });
     const affected = dependents(
       this.workbook.cells,

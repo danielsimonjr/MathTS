@@ -63,8 +63,8 @@ Use `parseWorkbook(file.content)` to obtain the model, apply edits and call
 `saveDocument(file.path, edited, file)`. Keep the returned snapshot for the next
 edit. A competing write causes the save to fail. Reopen the latest version or
 save to a fresh path. For byte-preserving transfer between formats, see
-[`packWorkbook`](../reference/exports/workbook/document/a-t/packWorkbook.md) and
-[`extractWorkbook`](../reference/exports/workbook/document/a-t/extractWorkbook.md).
+[`packWorkbook`](../reference/exports/workbook/document/a-v/packWorkbook.md) and
+[`extractWorkbook`](../reference/exports/workbook/document/a-v/extractWorkbook.md).
 
 ## Parser
 

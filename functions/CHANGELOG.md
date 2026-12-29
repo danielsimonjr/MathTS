@@ -1,5 +1,13 @@
 # @danielsimonjr/mathts-functions
 
+## 0.94.2
+
+### Patch Changes
+
+- 382ed92: Allow TypeScript callers to pass core's `typed` dispatcher directly to `importFactory`. Signature tables belong to the functions that the dispatcher creates.
+- Updated dependencies [382ed92]
+  - @danielsimonjr/mathts-core@0.33.3
+
 ## 0.94.1
 
 ### Patch Changes

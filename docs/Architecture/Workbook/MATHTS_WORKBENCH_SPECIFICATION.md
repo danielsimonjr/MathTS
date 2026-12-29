@@ -27,7 +27,7 @@ This specification strictly separates **what is shipped in the repository today*
 | **Partially Shipped** | Core foundation or subset is shipped; expanded desktop UI wiring or additional capabilities remain planned.                                    |
 | **Target / Planned**  | Architectural direction not yet implemented in `workbench/` or `workbook/`. Never treat these sections as shipped behavior.                    |
 
-> **Dependency Installation Note:** Package names, pinned versions, and transitive dependency graphs documented below are verified directly against `workbench/package.json`, `workbook/package.json`, and the root `bun.lock` lockfile. In a fresh checkout prior to running `bun install`, `node_modules/` is not present on disk; all API usage (`@danielsimonjr/fourjs/core`, `@danielsimonjr/fourjs/ui`, `@danielsimonjr/fourjs-ui`, `@danielsimonjr/sciengjs`) is verified against the TypeScript sources and tests in `workbench/`.
+> **Dependency versions** come from `workbench/package.json`, `workbook/package.json` and the workspace `bun.lock`. Section 9 lists the direct FourJS packages for widgets, scene construction and rendering. Section 7 describes the SciEngJS workers.
 
 ---
 
@@ -43,32 +43,32 @@ The architecture combines four pillars:
 
 1. **Portable workbooks** — The workbook runtime and desktop host support YAML (`.mtsw`) by default and opt-in MathTS MDZ 2.0.0 archives (`.mdz`).
 2. **Sandboxed Reactive Computation** — Explicit dependency graphs, deterministic execution ordering, stale-result invalidation, and worker-thread isolation using the MathTS expression engine (**Shipped**).
-3. **FourJS UI & Rendering Engine (`@danielsimonjr/fourjs`, `@danielsimonjr/fourjs-ui`)** — Retained UI widget models, unified command event bus, browser DOM projection (`library.mts`, `fourjs-shell.mts` for library tabs, scientific keypad, visualization pane, multi-format export picker, and backend controls), and interactive 2D/3D scientific scene rendering (`scene3d.mts`, `scene-export.mts`) (**Shipped**).
+3. **FourJS desktop and scene rendering** — `@danielsimonjr/fourjs-core` dispatches commands. `@danielsimonjr/fourjs-ui` supplies widgets for the library, keypad, visualization pane, export picker and backend controls. The scene and rendering packages power the interactive 3D viewport and scene exports (**Shipped**).
 4. **SciEngJS Scientific Rendering Engine (`@danielsimonjr/sciengjs`)** — Offline, zero-network scientific rendering via a persistent warm worker pool with SHA-256 LRU caching and zero-copy `ArrayBuffer` transfer (`preview-worker.mts`, `scieng-worker.mts`, `diagram.mts`) covering MathML equations (SVG/PNG), Graphviz `.dot` dependency graphs and diagrams, SMILES/MOL chemistry, and Manifold CAD (**Shipped**).
 
 ### Design Philosophy
 
-| Principle                       | Shipped Realization                                                                                                                 | Target Evolution                                                               |
-| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| **Human-First & Git-Friendly**  | Plain UTF-8 `.mtsw` YAML workbooks; `mtsw strip` removes outputs for clean diffs                                                    | CST-preserving serializer that retains YAML comments and key order             |
-| **Safe by Default**             | Opening never executes cells; sandboxed Electron renderer; MathTS expression sandbox (no `eval`/`vm`); zero-network SciEngJS worker | Signed `.mdz` provenance verification and workspace trust profiles             |
-| **Explicit Dependencies**       | Direct-only `depends_on` graph; cycle rejection; transitive stale invalidation                                                      | Optional auto-dependency inference hints alongside authoritative `depends_on`  |
-| **Decoupled Library Graph**     | Electron, FourJS, and SciEngJS stay strictly inside `@danielsimonjr/mathts-workbench`                                               | Keep `@danielsimonjr/mathts-workbook` headless and dependency-minimal          |
-| **Offline & Publication-Ready** | Self-contained HTML (native MathML + inline SVG charts), LaTeX/TikZ, PDF, Jupyter (`.ipynb`), `.mdz`, Lean 4 preview                | Unified desktop export UI + FourJS 3D scene exports (`.gltf`, `.glb`, `.usda`) |
+| Principle                       | Shipped Realization                                                                                                                 | Target Evolution                                                              |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| **Human-First & Git-Friendly**  | Plain UTF-8 `.mtsw` YAML, `mtsw strip` for clean diffs and `updateWorkbookCst` for targeted source updates                          | Use CST-preserving updates for ordinary desktop YAML edits                    |
+| **Safe by Default**             | Opening never executes cells; sandboxed Electron renderer; MathTS expression sandbox (no `eval`/`vm`); zero-network SciEngJS worker | Signed `.mdz` provenance verification and workspace trust profiles            |
+| **Explicit Dependencies**       | Direct-only `depends_on` graph; cycle rejection; transitive stale invalidation                                                      | Optional auto-dependency inference hints alongside authoritative `depends_on` |
+| **Decoupled Library Graph**     | Electron, FourJS, and SciEngJS stay strictly inside `@danielsimonjr/mathts-workbench`                                               | Keep `@danielsimonjr/mathts-workbook` headless and dependency-minimal         |
+| **Offline & Publication-Ready** | Self-contained HTML, LaTeX/TikZ, PDF, Jupyter, Lean 4 preview and scene export                                                      | Bind the 3D viewport and its exports to workbook data                         |
 
 ### Shipped vs. Target Capability Matrix
 
-| Capability                                                                                                                     | `@danielsimonjr/mathts-workbook` (`workbook/`)                                                       | `@danielsimonjr/mathts-workbench` (`workbench/`)                                                                                                           | Status      |
-| ------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| `.mtsw` v1.0 & v2.0 YAML parse, validate, CST-preserving update, serialize, atomic write                                       | Yes (`parseWorkbook`, `validateWorkbookObject`, `updateWorkbookCst`, `Session`)                      | Yes (`DesktopHost.open`, `DesktopHost.save`, `Sheet.upgradeToV2`)                                                                                          | **Shipped** |
-| Cell types: `code`, `markdown`, `data`, `test`, `equation`, `visualization` + v2.0 `tensor`, `import`, `export`                | Yes (all 6 in v1.0; `tensor`, `import`, `export` unlocked in v2.0 via `CellHandlerRegistry`)         | Yes (editable & executable in worksheet; v2.0 upgrade in Settings)                                                                                         | **Shipped** |
-| Sandboxed MathTS expression evaluation, compiled AST cache, parallel DAG waves, incremental sessions                           | Yes (`WorkbookExecutor`, `CellHandlerRegistry`, `CompiledExpressionCache`, `runWorkbookWithTimeout`) | Yes (`worker.mts` per-session incremental cache, zero-copy TypedArray transfer, 512 MB cap)                                                                | **Shipped** |
-| Multi-tab desktop editor, undo/redo, stale invalidation                                                                        | Stateful single-doc `Session` (`mtsw serve`)                                                         | Yes (`Sheet` in `model.mts`, 100-frame history)                                                                                                            | **Shipped** |
-| FourJS command bus, FourJS-UI shell widgets & 2D/3D scene viewport                                                             | Not used (headless)                                                                                  | `EventEmitter`, library tabs, keypad, Visualization Pane, Export Picker, Backend Controls (`fourjs-shell.mts`), interactive 2D/3D viewport (`scene3d.mts`) | **Shipped** |
-| SciEngJS offline rendering (warm worker pool, LRU cache, equations, Graphviz, chemistry, CAD)                                  | Not used (`toHTML` emits native MathML; `mathMLToSVG` wraps MathML)                                  | Yes (`preview.mts`, `scieng-worker.mts`, `diagram.mts` via `@danielsimonjr/sciengjs`)                                                                      | **Shipped** |
-| Multi-format export (`.html`, `.tex`, `.tex` fragment, `.pdf`, `.ipynb`, `.json`, `.lean`, `.dot`, `.mmd`) & structured import | Yes (`mtsw export`, `toHTML`, `toTeX`, `toIpynb`, `toPDF`, `toDOT`, `toMermaid`, `mtsw import`)      | Yes (`DesktopHost.exportFormat`, `importStructured`, fast in-process HTML/TeX/Jupyter/JSON/DOT/Mermaid + **Export & I/O formats** picker)                  | **Shipped** |
-| `.mdz` workbook archives                                                                                                       | Yes (`readDocument`, `saveDocument`, `packWorkbook`, `extractWorkbook`)                              | Open, edit, save and convert with **Save options**                                                                                                         | **Shipped** |
-| Canonical 3D & vector scene exports (`.gltf`, `.glb`, `.usda`, `.svg`) & WASM/WebGPU backend controls                          | Backend controls (`configureBackend`, `getBackendDiagnostics`, `MATHTS_BACKEND`)                     | Yes (`scene-export.mts`, `DesktopHost.exportScene`, Settings backend selector & cell timing overlay)                                                       | **Shipped** |
+| Capability                                                                                                                     | `@danielsimonjr/mathts-workbook` (`workbook/`)                                                       | `@danielsimonjr/mathts-workbench` (`workbench/`)                                                                                          | Status      |
+| ------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| `.mtsw` v1.0 and v2.0 YAML parsing, validation and saving                                                                      | `parseWorkbook`, `validateWorkbookObject`, `Session` and the standalone `updateWorkbookCst` helper   | `DesktopHost.open`, `DesktopHost.save` and `Sheet.upgradeToV2`. Editing a YAML file may normalize its formatting (see Section 3.4).       | **Shipped** |
+| Cell types: `code`, `markdown`, `data`, `test`, `equation`, `visualization` + v2.0 `tensor`, `import`, `export`                | Yes (all 6 in v1.0; `tensor`, `import`, `export` unlocked in v2.0 via `CellHandlerRegistry`)         | Yes (editable & executable in worksheet; v2.0 upgrade in Settings)                                                                        | **Shipped** |
+| Sandboxed MathTS expression evaluation, compiled AST cache, parallel DAG waves, incremental sessions                           | Yes (`WorkbookExecutor`, `CellHandlerRegistry`, `CompiledExpressionCache`, `runWorkbookWithTimeout`) | Yes (`worker.mts` per-session incremental cache, zero-copy TypedArray transfer, 512 MB cap)                                               | **Shipped** |
+| Multi-tab desktop editor, undo/redo, stale invalidation                                                                        | Stateful single-doc `Session` (`mtsw serve`)                                                         | Yes (`Sheet` in `model.mts`, 100-frame history)                                                                                           | **Shipped** |
+| FourJS command bus, UI widgets and 3D viewport                                                                                 | Headless runtime                                                                                     | Command events, library, keypad, visualization pane, export picker, backend controls and an interactive sample surface                    | **Shipped** |
+| SciEngJS offline rendering (warm worker pool, LRU cache, equations, Graphviz, chemistry, CAD)                                  | Not used (`toHTML` emits native MathML; `mathMLToSVG` wraps MathML)                                  | Yes (`preview.mts`, `scieng-worker.mts`, `diagram.mts` via `@danielsimonjr/sciengjs`)                                                     | **Shipped** |
+| Multi-format export (`.html`, `.tex`, `.tex` fragment, `.pdf`, `.ipynb`, `.json`, `.lean`, `.dot`, `.mmd`) & structured import | Yes (`mtsw export`, `toHTML`, `toTeX`, `toIpynb`, `toPDF`, `toDOT`, `toMermaid`, `mtsw import`)      | Yes (`DesktopHost.exportFormat`, `importStructured`, fast in-process HTML/TeX/Jupyter/JSON/DOT/Mermaid + **Export & I/O formats** picker) | **Shipped** |
+| `.mdz` workbook archives                                                                                                       | Yes (`readDocument`, `saveDocument`, `packWorkbook`, `extractWorkbook`)                              | Open, edit, save and convert with **Save options**                                                                                        | **Shipped** |
+| Canonical 3D & vector scene exports (`.gltf`, `.glb`, `.usda`, `.svg`) & WASM/WebGPU backend controls                          | Backend controls (`configureBackend`, `getBackendDiagnostics`, `MATHTS_BACKEND`)                     | Yes (`scene-export.mts`, `DesktopHost.exportScene`, Settings backend selector & cell timing overlay)                                      | **Shipped** |
 
 ---
 
@@ -80,10 +80,12 @@ The architecture combines four pillars:
 flowchart TD
   subgraph Renderer["Electron Sandboxed Renderer (workbench/index.html + renderer.js)"]
     UI["HTML/CSS Chrome & Worksheet (renderer.mts, worksheet.mts, controls.mts)"]
-    FourBus["FourJS Core EventEmitter (@danielsimonjr/fourjs/core)"]
-    FourWidgets["FourJS UI Widgets & DOM Projection (@danielsimonjr/fourjs/ui + @danielsimonjr/fourjs-ui)"]
+    FourBus["Command events (@danielsimonjr/fourjs-core)"]
+    FourWidgets["Library, keypad and shell (@danielsimonjr/fourjs-ui)"]
     Model["Per-Tab Document Model (Sheet in model.mts: undo/redo, stale set)"]
     Catalog["Static Scientific Catalog (catalog.mts: Functions, Constants, Units)"]
+    Viewport["3D View (scene3d.mts)"]
+    UI --> Viewport
     UI --> FourBus
     FourWidgets --> UI
     UI --> Model
@@ -91,7 +93,7 @@ flowchart TD
   end
 
   subgraph Preload["Context-Isolated Preload Bridge (preload.cjs)"]
-    Bridge["window.workbench (open, save, exportHtml, run, cancel, release, preview, convert, dirty)"]
+    Bridge["window.workbench (documents, calculation, rendering, export, settings)"]
   end
 
   subgraph Main["Electron Main Process (main.mts + host.mts)"]
@@ -104,7 +106,8 @@ flowchart TD
     FileWorker["Document worker (document-worker.mts, 512 MiB, one request per window)"]
     CalcWorker["Calculation Worker (worker.mts: worker_threads, 512 MB, 30 s, createExecutor)"]
     PrevWorker["Equation Preview Worker (preview-worker.mts: 384 MB, @danielsimonjr/sciengjs render)"]
-    ExportProc["Static HTML Export Subprocess (ELECTRON_RUN_AS_NODE=1, mtsw export --format html --no-run)"]
+    SciWorker["SciEngJS diagram workers (scieng-worker.mts)"]
+    ExportProc["Workbook CLI subprocess (PDF and Lean export)"]
   end
 
   Renderer -->|"IPC invoke/send"| Bridge
@@ -112,6 +115,7 @@ flowchart TD
   Host --> FileWorker
   Host --> CalcWorker
   Host --> PrevWorker
+  Host --> SciWorker
   Host --> ExportProc
 ```
 
@@ -119,19 +123,16 @@ flowchart TD
 
 Electron, FourJS, and SciEngJS are deliberately isolated inside `@danielsimonjr/mathts-workbench` (`workbench/package.json`) so library consumers of `@danielsimonjr/mathts-workbook` and core MathTS packages never pull desktop or rendering dependencies into their dependency graph.
 
-| Package                           | Manifest                                           | Key dependencies                                                                                                               |
-| --------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `@danielsimonjr/mathts-workbench` | [Desktop package](../../../workbench/package.json) | FourJS, FourJS UI, SciEngJS, Lucide, MathTS core, expression, functions and workbook. Electron is optional for Node consumers. |
-| `@danielsimonjr/mathts-workbook`  | [Workbook package](../../../workbook/package.json) | MathTS core, expression, functions, plot and YAML. Lean support uses an optional peer.                                         |
+| Package                           | Manifest                                           | Key dependencies                                                                                                                                           |
+| --------------------------------- | -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@danielsimonjr/mathts-workbench` | [Desktop package](../../../workbench/package.json) | FourJS core, UI, scene and rendering packages, SciEngJS, Lucide, MathTS core, expression, functions and workbook. Electron is optional for Node consumers. |
+| `@danielsimonjr/mathts-workbook`  | [Workbook package](../../../workbook/package.json) | MathTS core, expression, functions, plot and YAML. Lean support uses an optional peer.                                                                     |
 
-### Target Integrated Architecture (**Target / Planned**)
+### Desktop rendering and export (**Shipped**)
 
-In the target architecture, the renderer expands its use of **FourJS** and **SciEngJS**:
-
-- **FourJS UI Shell & Layout**: Additional workbench panes (command bar, tab bar, cell inspector, output drawer, export dialog) adopt retained `@danielsimonjr/fourjs/ui` widgets projected via `@danielsimonjr/fourjs-ui`, while keeping native `<textarea>` inputs for IME, selection, and clipboard fidelity.
-- **FourJS 2D/3D Viewport**: Interactive `visualization` cells render through `@danielsimonjr/fourjs` (`fourjs-scene`, `fourjs-render-webgpu`, `fourjs-render-webgl`, `fourjs-render-canvas`, `fourjs-render-svg`, `fourjs-input`) with camera controls and canonical 3D export (`fourjs-serialization`).
-- **SciEngJS Multi-Modal Scientific Rendering**: Beyond MathML → PNG previews, SciEngJS supplies offline SVG/PNG equation typesetting (`@mathjax/src`, `@resvg/resvg-wasm`), Graphviz `.dot` diagrams (`@viz-js/viz`), CAD geometry (`manifold-3d`, `occt-import-js`), and molecular diagrams (`openchemlib`).
-- **Multi-format export** would extend the current HTML export dialog to LaTeX, PDF, Jupyter, JSON and Lean. Format conversion between `.mtsw` and `.mdz` is already available under **Save options**.
+- `library.mts` and `fourjs-shell.mts` mount FourJS widgets. The worksheet uses native `<textarea>` inputs for text editing, selection and clipboard support.
+- `diagram.mts` renders the workbook dependency graph through a SciEngJS worker. `scene3d.mts` builds and displays a separate interactive scene.
+- `export-io.mts` handles structured import and workbook exports. `scene-export.mts` encodes a scene as SVG, glTF, GLB or OpenUSD ASCII. Choosing the workbook format (`.mtsw` or `.mdz`) remains a separate **Save options** action.
 
 ---
 
@@ -201,7 +202,7 @@ cells:
 
 #### Canonical Rules (Enforced by `parseWorkbook` & `DesktopHost`)
 
-1. **Version and encoding** — Workbench accepts regular files with up to **4 MiB** of UTF-8 source. Missing `version` defaults to `'1.0'`. Use the quoted string `'1.0'` for both formats. Only legacy YAML accepts numeric `1` or `1.0`.
+1. **Version and encoding** — Workbench accepts regular files with up to **4 MiB** of UTF-8 source. Missing `version` defaults to `'1.0'`. Use the quoted string `'1.0'` for compatibility with both formats. YAML also accepts version `'2.0'` (Section 3.3).
 2. **YAML Hardening**: Parsed with YAML core schema, prototype-pollution key checks (`__proto__`, `constructor`, `prototype`), and duplicate-key / alias rejection in strict MDZ ingestion.
 3. **Cell Identity**: Every cell requires an `id` matching `^[A-Za-z_][A-Za-z0-9_]*$`. Duplicate IDs are rejected.
 4. **Exactly One Type Key**: Each cell mapping must contain **exactly one** recognized type key (`code`, `markdown`, `data`, `test`, `equation`, `visualization`, or the reserved keys `tensor`, `export`), whose value is coerced to string content. Extra non-reserved keys (such as `leanWitness`) are preserved in `cell.metadata`.
@@ -210,16 +211,17 @@ cells:
 
 #### Shipped vs. Reserved Cell Types
 
-| Type Key        | Status                 | Runtime & Workbench Behavior                                                                                                                                                                                                                                      |
-| --------------- | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `code`          | **Shipped**            | Evaluated via `@danielsimonjr/mathts-functions` `evaluate()`; last expression value is the output. Supports SciEngJS equation preview in Workbench.                                                                                                               |
-| `markdown`      | **Shipped**            | Documentation prose; passed through verbatim without evaluation. Rendered to HTML/LaTeX/Jupyter on export.                                                                                                                                                        |
-| `data`          | **Shipped**            | Structured YAML payload parsed with hardened `parseYamlSafe()` into a value usable by dependent cells.                                                                                                                                                            |
-| `test`          | **Shipped**            | Boolean assertion evaluated via MathTS expression engine (`true` → `pass`, `false` → `fail`, non-boolean → `error`). Supports SciEngJS equation preview.                                                                                                          |
-| `equation`      | **Shipped**            | Display-only MathTS expression syntax (not raw LaTeX; never evaluated). Rendered via SciEngJS PNG preview in Workbench, MathML in HTML export, and `.toTex()` in LaTeX export.                                                                                    |
-| `visualization` | **Shipped**            | Display-only YAML chart specification (`type: line \| scatter \| bar`, `x: { label, data }`, `y: { label, data }`, optional `title`) validated by `validateChartSpecs()` and rendered via `@danielsimonjr/mathts-plot` to SVG (HTML/Jupyter) or TikZ (LaTeX/PDF). |
-| `tensor`        | **Reserved / Planned** | Rejected at parse time (`type 'tensor' is reserved but not yet supported`). Planned for Einstein-notation tensor algebra in v2.0.                                                                                                                                 |
-| `export`        | **Reserved / Planned** | Rejected at parse time (`type 'export' is reserved but not yet supported`). Planned for declarative save/export hooks in v2.0.                                                                                                                                    |
+| Type Key        | Status               | Runtime & Workbench Behavior                                                                                                                                                                                                                                      |
+| --------------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `code`          | **Shipped**          | Evaluated via `@danielsimonjr/mathts-functions` `evaluate()`; last expression value is the output. Supports SciEngJS equation preview in Workbench.                                                                                                               |
+| `markdown`      | **Shipped**          | Documentation prose; passed through verbatim without evaluation. Rendered to HTML/LaTeX/Jupyter on export.                                                                                                                                                        |
+| `data`          | **Shipped**          | Structured YAML payload parsed with hardened `parseYamlSafe()` into a value usable by dependent cells.                                                                                                                                                            |
+| `test`          | **Shipped**          | Boolean assertion evaluated via MathTS expression engine (`true` → `pass`, `false` → `fail`, non-boolean → `error`). Supports SciEngJS equation preview.                                                                                                          |
+| `equation`      | **Shipped**          | Display-only MathTS expression syntax (not raw LaTeX; never evaluated). Rendered via SciEngJS PNG preview in Workbench, MathML in HTML export, and `.toTex()` in LaTeX export.                                                                                    |
+| `visualization` | **Shipped**          | Display-only YAML chart specification (`type: line \| scatter \| bar`, `x: { label, data }`, `y: { label, data }`, optional `title`) validated by `validateChartSpecs()` and rendered via `@danielsimonjr/mathts-plot` to SVG (HTML/Jupyter) or TikZ (LaTeX/PDF). |
+| `tensor`        | **Reserved in v1.0** | Use v2.0 for Einstein-notation tensor algebra.                                                                                                                                                                                                                    |
+| `import`        | **Reserved in v1.0** | Use v2.0 for declarative import descriptors.                                                                                                                                                                                                                      |
+| `export`        | **Reserved in v1.0** | Use v2.0 for declarative export descriptors.                                                                                                                                                                                                                      |
 
 ---
 
@@ -258,11 +260,13 @@ An MDZ MathTS Workbook v1 archive is a single-disk ZIP 2.0 archive containing **
 
 ### 3.3 `.mtsw` v2.0 Format Extensions (**Shipped**)
 
+`Sheet.isV2` reports the active schema. In a v1.0 YAML tab, **Settings** offers the undoable `Sheet.upgradeToV2()` operation. MDZ archives use the workbook v1 profile. To upgrade an MDZ workbook, choose **Save as YAML (.mtsw)…** first and upgrade the v1.0 YAML copy. Workbench hides the upgrade action for archives and rejects saving a v2.0 workbook as MDZ.
+
 `.mtsw` version `'2.0'` extends the format without breaking v1.0 workbooks (`version: '1.0'` retains strict reserved-type checks for full backward compatibility):
 
 - **`tensor` cells**: Deterministic Einstein summation contraction (`C_{ik} := A_{ij} * B_{jk}`, traces, outer products, upper/lower and Unicode Greek indices, plus structured `coordinates`/`metric`/`components`/`expression` YAML specs) executed via `tensorCellHandler` in `workbook/src/execution/cell-registry.ts`.
 - **`import` and `export` cells**: Safe local declarative import descriptors (rejecting URI schemes, absolute paths, and `..` traversal) and declarative export artifact descriptors (`format`, `target`, `sourceCell`) without performing untrusted disk I/O during evaluation.
-- **Rich `visualization` specifications**: Declarative FourJS 2D/3D scenes (`renderer: fourjs`, supporting `surface`, `parametric`, `curve3d`, `vectorField`, `tensorGlyph`, `spacetime`, `custom`) and SciEngJS diagrams (`renderer: sciengjs`, supporting `dot`, `smiles`, `mol`, `mathml`, `cad`) validated in `workbook/src/document/charts.ts` alongside classic `line`/`scatter`/`bar` charts.
+- **Rich `visualization` specifications**: Declarative FourJS 2D/3D scenes (`renderer: fourjs`, supporting `surface`, `parametric`, `curve3d`, `vectorField`, `tensorGlyph`, `spacetime`, `custom`) and SciEngJS diagrams (`renderer: sciengjs`, supporting `dot`, `smiles`, `mol`, `mathml`, `cad`) validated in `workbook/src/document/charts.ts` alongside classic `line`/`scatter`/`bar` charts. The workbook validator accepts `sceneType: custom`. The Workbench scene builder implements the six named kinds in Section 9.2.
 - **Richer Document Header & Metadata**: Optional `metadata.bibliography` (`BibliographyEntry[]` for BibTeX/CSL), `runtime.backend` (`js | wasm | webgpu`), `runtime.parallel`, `runtime.coordinates`, and per-cell `display` metadata.
 - **CST-Preserving Serialization**: `updateWorkbookCst(originalYaml, next)` (`workbook/src/document/cst-update.ts`) patches YAML via `yaml`'s `parseDocument()` AST/CST to preserve comments, key order, CRLF/LF endings, BOM, and unedited numeric tokens.
 
@@ -302,26 +306,32 @@ Workbench preserves the original bytes on an unchanged save. Editing an existing
 
 The workbench package lives at **`workbench/`** (replacing legacy pre-workspace paths such as `tools/workbench`) and builds via `workbench/build.mjs` (`esbuild` + `tsc -p tsconfig.dts.json`):
 
-| Source File                                  | Build Output                            | Runtime Environment      | Responsibility                                                                                                 |
-| -------------------------------------------- | --------------------------------------- | ------------------------ | -------------------------------------------------------------------------------------------------------------- |
-| `workbench/index.mts`                        | `dist/index.js`, `dist/index.d.ts`      | Node.js (ESM)            | Pure-Node programmatic API (no Electron required at import time)                                               |
-| `workbench/cli.mts`                          | `dist/cli.js` (`mathts-workbench` bin)  | Node.js (ESM)            | Resolves `electron` binary and spawns `dist/main.mjs`                                                          |
-| `workbench/main.mts`                         | `dist/main.mjs`                         | Electron Main            | Window creation, security lockdown, native dialogs, IPC routing                                                |
-| `workbench/preload.mts`                      | `dist/preload.cjs`                      | Electron Preload (CJS)   | Context-isolated `window.workbench` bridge                                                                     |
-| `workbench/host.mts`                         | Bundled into `index.js` & `main.mjs`    | Node / Electron Main     | `DesktopHost`: file handles, validation, worker lifecycle, HTML export, unit conversion                        |
-| `workbench/documents.mts`                    | Bundled into host and document worker   | Node / Electron Main     | `DocumentWorker`, request types and shared snapshot validation                                                 |
-| `workbench/document-worker.mts`              | `dist/document-worker.mjs`              | Node `worker_threads`    | Read and validate documents, prepare snapshots and write YAML or MDZ files                                     |
-| `workbench/worker.mts`                       | `dist/worker.mjs`                       | Node `worker_threads`    | Isolated workbook execution via `createExecutor().runReport()`                                                 |
-| `workbench/preview.mts`                      | Bundled into `index.js` & `main.mjs`    | Node / Electron Main     | Single-slot `AbortSignal`-aware equation preview worker coordinator                                            |
-| `workbench/preview-worker.mts`               | `dist/preview-worker.mjs`               | Node `worker_threads`    | Offline MathTS → MathML → `@danielsimonjr/sciengjs` PNG renderer                                               |
-| `workbench/renderer.mts`                     | `dist/renderer.js`                      | Browser (Chrome 130 ESM) | Top-level desktop UI controller, FourJS `EventEmitter` command bus, keyboard shortcuts                         |
-| `workbench/worksheet.mts`                    | Bundled into `renderer.js`              | Browser                  | `WorksheetView` manages the active worksheet DOM, highlighting, cell settings and previews                     |
-| `workbench/library.mts`                      | Bundled into `renderer.js`              | Browser                  | FourJS-UI (`mountUI`) library category tabs, searchable catalog, scientific keypad, unit converter             |
-| `workbench/controls.mts`                     | Bundled into `renderer.js`              | Browser                  | `getControl`, text-only DOM builders, Lucide icons and native `<dialog>` helper                                |
-| `workbench/catalog.mts`                      | Bundled into `index.js` & `renderer.js` | Node & Browser           | Static catalog (Functions, Constants, Units), keypad layout, `insertion()`, `validPair()`, `conversionValue()` |
-| `workbench/model.mts`                        | Bundled into `index.js` & `renderer.js` | Node & Browser           | Immutable per-tab `Sheet` model, undo/redo, invalidation, `blank()`, `starter()`                               |
-| `workbench/contract.mts`                     | Declarations (`dist/contract.d.ts`)     | Shared Types             | `Workbench`, `OpenFile`, `SaveFile`, `Run`, `Result`                                                           |
-| `index.html`, `workbench.css`, `library.css` | Copied to `dist/`                       | Browser                  | Trusted HTML shell with strict CSP and application stylesheets                                                 |
+| Source File                                  | Build Output                                          | Runtime Environment      | Responsibility                                                                                                 |
+| -------------------------------------------- | ----------------------------------------------------- | ------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| `workbench/index.mts`                        | `dist/index.js`, `dist/index.d.ts`                    | Node.js (ESM)            | Pure-Node programmatic API (no Electron required at import time)                                               |
+| `workbench/cli.mts`                          | `dist/cli.js` (`mathts-workbench` bin)                | Node.js (ESM)            | Resolves `electron` binary and spawns `dist/main.mjs`                                                          |
+| `workbench/main.mts`                         | `dist/main.mjs`                                       | Electron Main            | Window creation, security lockdown, native dialogs, IPC routing                                                |
+| `workbench/preload.mts`                      | `dist/preload.cjs`                                    | Electron Preload (CJS)   | Context-isolated `window.workbench` bridge                                                                     |
+| `workbench/host.mts`                         | Bundled into `index.js` & `main.mjs`                  | Node / Electron Main     | `DesktopHost`: file handles, validation, worker lifecycle, HTML export, unit conversion                        |
+| `workbench/documents.mts`                    | Bundled into host and document worker                 | Node / Electron Main     | `DocumentWorker`, request types and shared snapshot validation                                                 |
+| `workbench/document-worker.mts`              | `dist/document-worker.mjs`                            | Node `worker_threads`    | Read and validate documents, prepare snapshots and write YAML or MDZ files                                     |
+| `workbench/worker.mts`                       | `dist/worker.mjs`                                     | Node `worker_threads`    | Isolated workbook execution via `createExecutor().runReport()`                                                 |
+| `workbench/preview.mts`                      | Bundled into `index.js` & `main.mjs`                  | Node / Electron Main     | Persistent equation preview worker coordinator, cache and cancellation                                         |
+| `workbench/preview-worker.mts`               | `dist/preview-worker.mjs`                             | Node `worker_threads`    | Offline MathTS → MathML → `@danielsimonjr/sciengjs` PNG or SVG renderer                                        |
+| `workbench/scieng-worker.mts`                | `dist/scieng-worker.mjs`                              | Node `worker_threads`    | Offline SciEngJS rendering for the diagram pool                                                                |
+| `workbench/diagram.mts`                      | Bundled into `index.js` and `main.mjs`                | Node / Electron Main     | Diagram rendering, dependency graphs and worker pool management                                                |
+| `workbench/export-io.mts`                    | Bundled into `index.js` and `main.mjs`                | Node / Electron Main     | Structured imports and workbook export                                                                         |
+| `workbench/scene-export.mts`                 | Bundled into `index.js` and `main.mjs`                | Node / Electron Main     | SVG, glTF, GLB and OpenUSD ASCII export                                                                        |
+| `workbench/scene3d.mts`                      | Bundled into `index.js`, `main.mjs` and `renderer.js` | Node and Browser         | Scientific scene builders, SVG projection and browser viewport                                                 |
+| `workbench/fourjs-shell.mts`                 | Bundled into `renderer.js`                            | Browser                  | Visualization tabs, export picker and backend controls                                                         |
+| `workbench/renderer.mts`                     | `dist/renderer.js`                                    | Browser (Chrome 130 ESM) | Top-level desktop UI controller, FourJS `EventEmitter` command bus, keyboard shortcuts                         |
+| `workbench/worksheet.mts`                    | Bundled into `renderer.js`                            | Browser                  | `WorksheetView` manages the active worksheet DOM, highlighting, cell settings and previews                     |
+| `workbench/library.mts`                      | Bundled into `renderer.js`                            | Browser                  | FourJS-UI (`mountUI`) library category tabs, searchable catalog, scientific keypad, unit converter             |
+| `workbench/controls.mts`                     | Bundled into `renderer.js`                            | Browser                  | `getControl`, text-only DOM builders, Lucide icons and native `<dialog>` helper                                |
+| `workbench/catalog.mts`                      | Bundled into `index.js` & `renderer.js`               | Node & Browser           | Static catalog (Functions, Constants, Units), keypad layout, `insertion()`, `validPair()`, `conversionValue()` |
+| `workbench/model.mts`                        | Bundled into `index.js` & `renderer.js`               | Node & Browser           | Immutable per-tab `Sheet` model, undo/redo, invalidation, `blank()`, `starter()`                               |
+| `workbench/contract.mts`                     | Declarations (`dist/contract.d.ts`)                   | Shared Types             | `Workbench`, `OpenFile`, `SaveFile`, `Run`, `Result`                                                           |
+| `index.html`, `workbench.css`, `library.css` | Copied to `dist/`                                     | Browser                  | Trusted HTML shell with strict CSP and application stylesheets                                                 |
 
 ---
 
@@ -374,7 +384,7 @@ Each open tab in `@danielsimonjr/mathts-workbench` is managed by an instance of 
      default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'
      ```
 2. **Minimal Context Bridge** (`workbench/preload.mts`, `workbench/contract.mts`):
-   - Exposes only the 9 methods of `window.workbench`: `open`, `save`, `exportHtml`, `run`, `cancel`, `release`, `preview`, `convert`, and `dirty`. No raw `ipcRenderer`, `fs`, `child_process`, or file paths enter the renderer.
+   - Exposes the typed `window.workbench` methods listed in Section 12.1 for documents, calculation, rendering, exports and settings. No raw `ipcRenderer`, `fs`, `child_process`, or file paths enter the renderer.
    - Every IPC handler verifies `trusted(event)` (matching `event.sender`, `event.senderFrame === mainFrame`, and exact local page URL) and sanitizes OS errors containing filesystem paths.
 3. **Opaque Document Tokens & Disk Conflict Checks** (`workbench/host.mts`):
    - Each token identifies a host-side `Snapshot` with the format, original bytes and whole-file SHA-256 digest. Only the token, name and workbook pass to the renderer on open. Windows path comparisons ignore case. Opening the same path twice creates separate tokens.
@@ -387,7 +397,7 @@ Each open tab in `@danielsimonjr/mathts-workbench` is managed by an instance of 
 5. **Isolated Calculation Worker** (`workbench/worker.mts` + `DesktopHost.run()`):
    - Runs in Node `worker_threads` with `maxOldGenerationSizeMb: 512`, a default 30-second timeout, a maximum of 2 concurrent runs per window, and a 4 MiB serialized response cap.
    - Reuses an idle worker thread for loaded modules, but instantiates a fresh `createExecutor(workbook)` per run so evaluation scopes never leak across tabs or runs.
-   - `result.output` contains formatted text. `result.value` preserves numbers (including infinities and `NaN`), strings, Booleans, `null`, arrays and plain objects. The worker copies repeated references independently to avoid YAML aliases. Cyclic values and class instances use the formatted text.
+   - `result.output` contains formatted text. `result.value` preserves numbers (including infinities and `NaN`), strings, Booleans, `null`, arrays and plain objects. When a worker returns a `Float64Array`, `Float32Array` or `Uint8Array` as a cell result, `Sheet.finish` converts the vector to a plain array for storage as a YAML sequence. The worker copies repeated references independently to avoid YAML aliases. Cyclic values and class instances use the formatted text.
 
 ---
 
@@ -408,12 +418,12 @@ Each open tab in `@danielsimonjr/mathts-workbench` is managed by an instance of 
 
 MathTS divides rendering cleanly across four specialized layers, replacing the legacy single-process draft (which assumed direct `mathjax-full`, `katex`, `@hpcc-js/wasm`, `D3.js`, `Three.js`, and `Puppeteer` dependencies):
 
-| Layer                            | Package                                                                  | Shipped Role                                                                                             | Target / Planned Role                                                                          |
-| -------------------------------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| **Scientific Rendering Engine**  | `@danielsimonjr/sciengjs` (`1.4.0`)                                      | Offline worker MathML → PNG equation preview in `workbench/`                                             | Inline SVG/PNG math, Graphviz `.dot` diagrams, CAD & molecular rendering                       |
-| **UI & 2D/3D Graphics Engine**   | `@danielsimonjr/fourjs` (`1.0.0`) + `@danielsimonjr/fourjs-ui` (`0.3.0`) | Command `EventEmitter`, library tabs (`OptionGroup`), scientific keypad (`Panel`/`Button`) via `mountUI` | Expanded UI shell + interactive 2D/3D WebGPU/WebGL/Canvas/SVG scene viewport & glTF/USD export |
-| **Headless Plot Engine**         | `@danielsimonjr/mathts-plot` (`^0.6.2`)                                  | Zero-dependency SVG & TikZ 2D charts (`line`, `scatter`, `bar`) and `latexToPdf()` in `workbook/`        | Additional 2D plot types (histograms, heatmaps, contour plots, error bars)                     |
-| **Native Expression Formatting** | `@danielsimonjr/mathts-expression` (`^0.16.1`)                           | `.toMathML()`, `.toTex()`, `mathMLDocument()` for HTML/TeX exports and SciEngJS preview input            | Expanded symbolic notation (tensors, piecewise, integrals, matrices)                           |
+| Layer                            | Package                                        | Shipped Role                                                                                      | Target / Planned Role                                                      |
+| -------------------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| **Scientific Rendering Engine**  | `@danielsimonjr/sciengjs` (`1.4.0`)            | Offline PNG and SVG previews, dependency graphs, chemistry and CAD rendering APIs                 | Inline scientific diagrams in worksheet cells                              |
+| **Desktop UI and scenes**        | Direct FourJS dependencies in Section 9.1      | Command events, retained widgets, interactive 3D viewport and scene export                        | Resolve scene data from selected visualization cells                       |
+| **Headless Plot Engine**         | `@danielsimonjr/mathts-plot` (`^0.6.2`)        | Zero-dependency SVG & TikZ 2D charts (`line`, `scatter`, `bar`) and `latexToPdf()` in `workbook/` | Additional 2D plot types (histograms, heatmaps, contour plots, error bars) |
+| **Native Expression Formatting** | `@danielsimonjr/mathts-expression` (`^0.16.1`) | `.toMathML()`, `.toTex()`, `mathMLDocument()` for HTML/TeX exports and SciEngJS preview input     | Expanded symbolic notation (tensors, piecewise, integrals, matrices)       |
 
 ---
 
@@ -434,7 +444,7 @@ sequenceDiagram
   User->>Host: window.workbench.preview(source)
   Host->>Coord: preview(source, abortController.signal)
   Note over Coord: Validate non-empty, <= 2,048 chars, enforce single in-flight slot
-  Coord->>Worker: Spawn worker_threads (heap <= 384 MB, 30 s timeout)
+  Coord->>Worker: Acquire worker on cache miss (heap <= 384 MB, 30 s timeout)
   Worker->>Worker: parse(source) -> mathMLDocument(ast)
   Note over Worker: Never evaluates expression; rejects raw HTML/SVG/MathML input
   Worker->>SciEng: render({ type: 'mathml', source: mathml, format: 'png', options: { scale: 2 } }, limits)
@@ -445,14 +455,14 @@ sequenceDiagram
   Host-->>User: Data URL rendered in native image with source alt text
 ```
 
-#### Exact Shipped Call & Security Bounds (`workbench/preview-worker.mts`)
+#### PNG preview example and security bounds (`workbench/preview-worker.mts`)
 
 ```ts
 import { render } from '@danielsimonjr/sciengjs';
 import { mathMLDocument } from '@danielsimonjr/mathts-expression';
 import { parse } from '@danielsimonjr/mathts-functions';
 
-const mathml = mathMLDocument(parse(workerData));
+const mathml = mathMLDocument(parse(request.source));
 const { bytes, mime } = await render(
   { type: 'mathml', source: mathml, format: 'png', options: { scale: 2 } },
   {
@@ -481,12 +491,12 @@ Key invariants verified by `workbench/preview.test.mts` and `workbench/smoke.mjs
 
 Inspecting `bun.lock` for `@danielsimonjr/sciengjs@1.4.0` shows the following bundled scientific engines already present in the workbench dependency tree:
 
-| Bundled Engine in `@danielsimonjr/sciengjs@1.4.0` | Version            | Planned Workbench Role                                                                                                                                                        |
+| Bundled Engine in `@danielsimonjr/sciengjs@1.4.0` | Version            | Workbench role and planned extensions                                                                                                                                         |
 | ------------------------------------------------- | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `@mathjax/src` + `@mathjax/mathjax-newcm-font`    | `4.1.3`            | Offline MathML/LaTeX equation typesetting (currently backs `render({ type: 'mathml', format: 'png' })`; planned for inline SVG/PNG cell output rendering and equation blocks) |
 | `@resvg/resvg-wasm`                               | `2.6.2`            | Offline WASM SVG-to-PNG rasterization (currently backs scale-2 PNG previews; planned for figure snapshot export)                                                              |
 | `@viz-js/viz`                                     | `3.32.0`           | Offline Graphviz layout & SVG/PNG rendering for `.dot` diagram cells and interactive workbook dependency graph visualization                                                  |
-| `manifold-3d` & `occt-import-js`                  | `4.0.0` / `0.0.23` | Solid modeling & STEP/IGES/BREP CAD geometry import/tessellation feeding FourJS 3D viewports                                                                                  |
+| `manifold-3d` & `occt-import-js`                  | `4.0.0` / `0.0.23` | CAD rendering. Feeding imported CAD geometry into the desktop 3D viewport remains planned.                                                                                    |
 | `openchemlib`                                     | `9.26.0`           | 2D chemical structure / molecular rendering for chemistry & materials science cells                                                                                           |
 | `parse5`                                          | `8.1.1`            | Safe HTML/MathML fragment parsing inside SciEngJS                                                                                                                             |
 
@@ -523,31 +533,35 @@ In `workbook/src/render/svg.ts` and `workbook/src/document/charts.ts`, `visualiz
 
 ---
 
-## 9. FourJS 2D/3D Rendering Engine (`@danielsimonjr/fourjs`)
+## 9. FourJS UI and 3D rendering
 
-### 9.1 Installed FourJS Subpackage Architecture (**Shipped Dependency Foundation**)
+### 9.1 Desktop dependencies (**Shipped**)
 
-`@danielsimonjr/mathts-workbench` pins **`@danielsimonjr/fourjs@1.0.0`** and **`@danielsimonjr/fourjs-ui@0.3.0`**. As recorded in `bun.lock`, `@danielsimonjr/fourjs@1.0.0` composes a modular rendering and UI stack:
+Workbench imports each FourJS package directly. The desktop package pins these versions in `workbench/package.json`.
 
-| Subpackage                                                                            | Version                                         | Role in MathTS Workbench                                                                                                                                                                                   |
-| ------------------------------------------------------------------------------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@danielsimonjr/fourjs-core`                                                          | `0.2.1`                                         | **Shipped**: `EventEmitter` (`@danielsimonjr/fourjs/core`) powers the Workbench command bus (`renderer.mts`).                                                                                              |
-| `@danielsimonjr/fourjs-ui`                                                            | `0.3.0`                                         | **Shipped**: `Button`, `OptionGroup`, `Panel` (`@danielsimonjr/fourjs/ui`) + `mountUI` (`@danielsimonjr/fourjs-ui`) power library tabs & scientific keypad (`library.mts`). **Target**: expanded UI shell. |
-| `@danielsimonjr/fourjs-scene`                                                         | `0.3.0`                                         | **Target**: Scene graph, cameras, transforms, and lighting for 2D/3D visualization cells.                                                                                                                  |
-| `@danielsimonjr/fourjs-render` + backends (`-webgpu`, `-webgl`, `-canvas`, `-svg`)    | `0.4.0`                                         | **Target**: Multi-backend rendering pipeline with automatic fallback (`WebGPU → WebGL → Canvas → SVG`) for interactive and static visual outputs.                                                          |
-| `@danielsimonjr/fourjs-geometry`, `-materials`, `-math`, `-text`                      | `0.5.0` / `0.2.2` / `0.3.0` / `1.0.0`           | **Target**: Parametric meshes, scientific colormaps/materials, linear transforms, and crisp 3D axis/annotation text.                                                                                       |
-| `@danielsimonjr/fourjs-input`                                                         | `0.3.2`                                         | **Target**: Orbit/pan/zoom camera controls and pointer/keyboard picking inside visual viewports.                                                                                                           |
-| `@danielsimonjr/fourjs-animation`, `-motion`, `-particles`, `-diagnostics`, `-assets` | `0.3.1` / `0.2.2` / `0.4.0` / `0.3.0` / `0.5.0` | **Target**: Parameter-sweep animations, trajectory playback, particle/field visualizations, and frame diagnostics.                                                                                         |
-| `@danielsimonjr/fourjs-serialization`                                                 | `0.3.0`                                         | **Target**: Scene persistence, snapshot export, and glTF/GLB/USD export pipelines.                                                                                                                         |
-| `@danielsimonjr/fourjs-physics` (`-box2d`, `-physjs`, `-rapier`, `-soft`)             | `0.3.0` / `0.1.3`                               | **Target**: Optional interactive physics simulation cells.                                                                                                                                                 |
+| Direct dependency                     | Version | Workbench use                                                          |
+| ------------------------------------- | ------- | ---------------------------------------------------------------------- |
+| `@danielsimonjr/fourjs-core`          | `0.2.1` | `EventEmitter` for command dispatch in `renderer.mts`                  |
+| `@danielsimonjr/fourjs-ui`            | `0.3.0` | Retained widgets and `mountUI` in `library.mts` and `fourjs-shell.mts` |
+| `@danielsimonjr/fourjs-geometry`      | `0.5.0` | `BufferGeometry`, axes, grids and `exportMeshHierarchyGlb`             |
+| `@danielsimonjr/fourjs-materials`     | `0.2.2` | `StandardMaterial` and `UnlitMaterial`                                 |
+| `@danielsimonjr/fourjs-math`          | `0.3.0` | `Vector3` and color conversions                                        |
+| `@danielsimonjr/fourjs-scene`         | `0.3.0` | `Scene`, `PerspectiveCamera` and lighting                              |
+| `@danielsimonjr/fourjs-render`        | `0.4.0` | `Mesh`, `Renderable` and the `Renderer` interface                      |
+| `@danielsimonjr/fourjs-render-webgpu` | `0.4.0` | WebGPU adapter probing and rendering                                   |
+| `@danielsimonjr/fourjs-render-webgl`  | `0.4.0` | WebGL2 context probing and rendering                                   |
+| `@danielsimonjr/fourjs-render-canvas` | `0.4.0` | Canvas 2D rendering                                                    |
+| `@danielsimonjr/fourjs-render-svg`    | `0.4.0` | SVG viewport and CPU projection for standalone SVG export              |
 
-### 9.2 Interactive 3D Visualization Pipeline (**Shipped**)
+### 9.2 Interactive 3D visualization pipeline (**Shipped**)
 
-Implemented in `workbench/scene3d.mts` on top of `@danielsimonjr/fourjs@1.0.0`, superseding the legacy Three.js draft:
+`workbench/scene3d.mts` exposes three stages:
 
-- **Backend Negotiation (`negotiateBackend`)**: Probes `'webgpu' → 'webgl' → 'canvas' → 'svg'` using `@danielsimonjr/fourjs/render-{webgpu,webgl,canvas,svg}` with automatic fallback to headless SVG projection (`renderSceneToSvg`) in Node or SwiftShader environments.
-- **Scientific Visualization Primitives (`buildScientificScene`)**: TypedArray-backed (`Float32Array`/`Uint16Array`/`Uint32Array`) builders for heightfield `surface` ($z = f(x,y)$), `parametric` surfaces, `curve3d` tubes/polylines, `vectorField` arrows, `tensorGlyph` principal-axis ellipsoids, and `spacetime` Minkowski cones/worldlines with `viridis`, `plasma`, `coolwarm`, and `grayscale` colormaps (50×50 surface builds in **~3.4 ms**).
-- **Security & Interactive Viewport (`mountSceneViewport`)**: Structured declarative `Scene3DSpec` data passes across the context-isolated bridge (never evaluating arbitrary JS); interactive orbit, pan, zoom, and double-click reset run locally inside the sandboxed renderer with a live backend status badge.
+1. **Scene construction.** `buildScientificScene(spec)` accepts a `Scene3DSpec`. The six supported kinds are `surface` for a height field, `parametric` for a parametric surface, `curve3d` for a tube or polyline, `vectorField` for arrows, `tensorGlyph` for ellipsoids and `spacetime` for light cones and worldlines. The builders use typed arrays for geometry and support `viridis`, `plasma`, `coolwarm` and `grayscale` colormaps.
+2. **Backend selection.** `negotiateBackend` probes WebGPU, WebGL2, Canvas 2D and SVG in priority order, honoring a supported preference. `mountSceneViewport` tries lower-priority backends if initialization fails. `renderSceneToSvg` projects a scene on the CPU for headless use.
+3. **Interaction and export.** The sandboxed renderer handles orbit, pan, zoom and double-click reset locally. `DesktopHost.exportScene` receives a structured scene specification and uses the Workbench exporters in `scene-export.mts` (Section 14).
+
+**Desktop scope.** The Graph tab shows the active workbook’s dependency graph. The 3D View tab currently opens a 25 × 25 sample surface from `defaultDemoScene()` in `renderer.mts`. SVG, glTF, GLB and USDA export use that scene. Choose DOT to export the dependency graph. Reading a scene from the selected `visualization` cell remains **Target / Planned**.
 
 ---
 
@@ -559,32 +573,26 @@ Implemented in `workbench/scene3d.mts` on top of `@danielsimonjr/fourjs@1.0.0`, 
 
 ### 10.1 Shipped Format Matrix (Workbench GUI vs. Workbook CLI/API) (**Shipped**)
 
-| Format                 | Direction       | `@danielsimonjr/mathts-workbench` (Desktop GUI)                                   | `@danielsimonjr/mathts-workbook` (CLI & API)                                                | Engine / Notes                                                                                                                                         |
-| ---------------------- | --------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `.mtsw` (v1.0)         | Input & Output  | **Shipped** (Open, Save, Save As; 4 MiB limit; atomic write; disk conflict check) | **Shipped** (`parseWorkbook`, `serializeWorkbook`, `mtsw new`/`cell`/`strip`/`run --write`) | Hardened `yaml@2.9.0`; comments dropped on canonical rewrite                                                                                           |
-| `.mdz` (MDZ 2.0.0)     | Input & Output  | **Shipped** (Open, Save and Save As)                                              | **Shipped** (`readDocument`, `saveDocument`, `mtsw pack`, `mtsw extract`)                   | Verified source and preview. Explicit consent for each run.                                                                                            |
-| `.html` (Static HTML5) | Output          | **Shipped** (Export button → `DesktopHost.exportHtml`)                            | **Shipped** (`mtsw export --format html`, default)                                          | Offline single-file HTML; native MathML (`@danielsimonjr/mathts-expression`), inline SVG charts (`@danielsimonjr/mathts-plot`), zero external requests |
-| `.tex` (LaTeX)         | Output          | **Target / Planned** (expose in GUI Export menu)                                  | **Shipped** (`toTeX`, `mtsw export --format tex [--fragment]`)                              | Standalone `.tex` or `\input` fragment; `.toTex()` equations + native vector TikZ charts                                                               |
-| `.pdf` (PDF)           | Output          | **Target / Planned** (expose in GUI Export menu)                                  | **Shipped** (`mtsw export --format pdf -o out.pdf`)                                         | `toTeX(standalone)` → `latexToPdf()` (`@danielsimonjr/mathts-plot/render`); requires local LaTeX engine (does **not** use Puppeteer)                   |
-| `.ipynb` (Jupyter)     | Output          | **Target / Planned** (expose in GUI Export menu)                                  | **Shipped** (`mtsw export --format ipynb`)                                                  | Structurally conformant nbformat v4 JSON; inline SVG charts in `display_data`                                                                          |
-| `.json` (Run Report)   | Output          | **Target / Planned**                                                              | **Shipped** (`mtsw export --format json`, requires execution)                               | Executed `{ ok, cells }` report; MDZ requires `--run --trust`                                                                                          |
-| JSON / YAML Doc        | Input           | **Target / Planned**                                                              | **Shipped** (`mtsw import`)                                                                 | Creates a new YAML or MDZ workbook from a structured document.                                                                                         |
-| `.lean` (Lean 4)       | Output & Prove  | **Target / Planned**                                                              | **Shipped (Preview)** (`mtsw export --format lean`, `mtsw prove`)                           | Optional `@danielsimonjr/mathts-lean`; static rational-identity export + isolated Bubblewrap Linux comparator                                          |
-| Mermaid / DOT          | Output          | **Target / Planned**                                                              | **Shipped** (`toMermaid`, `toDOT`, `mtsw graph -f mermaid\|dot`)                            | Dependency graph export                                                                                                                                |
-| PNG Equation Preview   | Output (In-App) | **Shipped** (`preview.mts` / `preview-worker.mts`)                                | Not in `workbook/` (`mathMLToSVG` wraps MathML in `<svg>`)                                  | Offline `@danielsimonjr/sciengjs` MathML → PNG (scale 2)                                                                                               |
+| Format                  | Direction       | `@danielsimonjr/mathts-workbench` (Desktop GUI)                                   | `@danielsimonjr/mathts-workbook` (CLI & API)                                                | Engine / Notes                                                                                                                                         |
+| ----------------------- | --------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `.mtsw` (v1.0 and v2.0) | Input & Output  | **Shipped** (Open, Save, Save As; 4 MiB limit; atomic write; disk conflict check) | **Shipped** (`parseWorkbook`, `serializeWorkbook`, `mtsw new`/`cell`/`strip`/`run --write`) | Hardened `yaml@2.9.0`; comments dropped on canonical rewrite                                                                                           |
+| `.mdz` (MDZ 2.0.0)      | Input & Output  | **Shipped** (Open, Save and Save As for workbook v1.0)                            | **Shipped** (`readDocument`, `saveDocument`, `mtsw pack`, `mtsw extract`)                   | Verified source and preview. Explicit consent for each run.                                                                                            |
+| `.html` (Static HTML5)  | Output          | **Shipped** (Export button → `DesktopHost.exportHtml`)                            | **Shipped** (`mtsw export --format html`, default)                                          | Offline single-file HTML; native MathML (`@danielsimonjr/mathts-expression`), inline SVG charts (`@danielsimonjr/mathts-plot`), zero external requests |
+| `.tex` (LaTeX)          | Output          | **Shipped** (standalone or fragment)                                              | **Shipped** (`toTeX`, `mtsw export --format tex [--fragment]`)                              | Standalone `.tex` or `\input` fragment; `.toTex()` equations + native vector TikZ charts                                                               |
+| `.pdf` (PDF)            | Output          | **Shipped** (requires a local LaTeX engine)                                       | **Shipped** (`mtsw export --format pdf -o out.pdf`)                                         | `toTeX(standalone)` → `latexToPdf()` (`@danielsimonjr/mathts-plot/render`); requires local LaTeX engine (does **not** use Puppeteer)                   |
+| `.ipynb` (Jupyter)      | Output          | **Shipped**                                                                       | **Shipped** (`mtsw export --format ipynb`)                                                  | Structurally conformant nbformat v4 JSON; inline SVG charts in `display_data`                                                                          |
+| `.json` (Run Report)    | Output          | **Shipped** (static status report)                                                | **Shipped** (`mtsw export --format json`, requires execution)                               | The desktop reads cached results. CLI execution of an MDZ archive requires `--run --trust`.                                                            |
+| JSON / YAML Doc         | Input           | **Shipped** (structured import)                                                   | **Shipped** (`mtsw import`)                                                                 | Creates a new YAML or MDZ workbook from a structured document.                                                                                         |
+| `.lean` (Lean 4)        | Output & Prove  | **Shipped** (export only)                                                         | **Shipped (Preview)** (`mtsw export --format lean`, `mtsw prove`)                           | Optional `@danielsimonjr/mathts-lean`; static rational-identity export + isolated Bubblewrap Linux comparator                                          |
+| Mermaid / DOT           | Output          | **Shipped**                                                                       | **Shipped** (`toMermaid`, `toDOT`, `mtsw graph -f mermaid\|dot`)                            | Dependency graph export                                                                                                                                |
+| PNG Equation Preview    | Output (In-App) | **Shipped** (`preview.mts` / `preview-worker.mts`)                                | Not in `workbook/` (`mathMLToSVG` wraps MathML in `<svg>`)                                  | Offline `@danielsimonjr/sciengjs` MathML → PNG (scale 2)                                                                                               |
 
 ### 10.2 Shipped Static HTML Export (**Shipped**)
 
-When a user clicks **Export** in `@danielsimonjr/mathts-workbench`:
-
-1. The renderer sends `current.snapshot()` and `current.token` to `DesktopHost.exportHtml()`, including unsaved edits. The document worker prepares and validates the snapshot.
-2. The host opens a native save dialog filtered to `.html`. The document worker writes `snapshot.mtsw` or `snapshot.mdz` in a private temporary directory, preserving the current format. The host then runs the workbook CLI (`dist/cli.js`).
-   ```text
-   export <snapshot> --format html --no-run -o <target.html>
-   ```
-   The subprocess runs with `ELECTRON_RUN_AS_NODE=1` and `windowsHide: true`. The host aborts it on close or terminates it on timeout.
-3. `--no-run` keeps the export static. For MDZ the report carries a warning and leaves test badges neutral, even when cached values are available.
-4. `toHTML()` emits one offline HTML document with escaped content, native MathML and inline SVG plots. Desktop YAML exports use a cached Boolean for a pass or fail badge. A test with only a stored error gets a neutral `○`. The amber `⚠` badge requires an error from a live CLI export run.
+1. The renderer sends `current.snapshot()` and `current.token` to `DesktopHost.exportHtml()`, including unsaved edits. This delegates to `exportFormat` with format `html`.
+2. The host validates the workbook, opens the native save dialog and calls `exportWorkbookToFormat` with `runBeforeExport: false`.
+3. `export-io.mts` renders the report in memory and writes it atomically. No cells execute. For MDZ the report carries a warning and leaves test badges neutral, even when cached values are available.
+4. `toHTML()` emits one offline HTML document with escaped content, native MathML and inline SVG plots. Desktop YAML exports use a cached Boolean for a pass or fail badge. A test with only a stored error gets a neutral `○`.
 
 ### 10.3 Shipped LaTeX, PDF, Jupyter, JSON & Lean Exporters (**Shipped in `workbook/`**)
 
@@ -662,14 +670,14 @@ The shipped desktop interface (`workbench/index.html`, `workbench/workbench.css`
 
 ---
 
-### 11.2 Shipped FourJS & FourJS-UI Widget Integration (**Partially Shipped**)
+### 11.2 FourJS command bus and widgets (**Shipped**)
 
-`@danielsimonjr/mathts-workbench` uses **FourJS** and **FourJS-UI** directly in the browser renderer bundle (`dist/renderer.js`):
+The browser bundle (`dist/renderer.js`) imports commands and widgets from the two direct dependencies in Section 9.1.
 
 1. **Unified Command Event Bus (`workbench/renderer.mts`)**:
 
    ```ts
-   import { EventEmitter } from '@danielsimonjr/fourjs/core';
+   import { EventEmitter } from '@danielsimonjr/fourjs-core';
 
    const commands = new EventEmitter<{ command: string }>();
    commands.on('command', (id) => {
@@ -677,13 +685,12 @@ The shipped desktop interface (`workbench/index.html`, `workbench/workbench.css`
    });
    ```
 
-   All top command bar buttons, worksheet toolbar buttons, modal actions, keypad Run button, and keyboard shortcuts emit through this single `EventEmitter`.
+   The command bar, worksheet toolbar, keypad Run button and keyboard shortcuts dispatch commands through this `EventEmitter`.
 
 2. **Library Category Tabs (`workbench/library.mts`)**:
 
    ```ts
-   import { OptionGroup } from '@danielsimonjr/fourjs/ui';
-   import { mountUI } from '@danielsimonjr/fourjs-ui';
+   import { OptionGroup, mountUI } from '@danielsimonjr/fourjs-ui';
 
    const group = new OptionGroup({
      role: 'tablist',
@@ -708,8 +715,7 @@ The shipped desktop interface (`workbench/index.html`, `workbench/workbench.css`
 3. **Collapsible 4-Row Scientific Keypad (`workbench/library.mts`)**:
 
    ```ts
-   import { Button, Panel } from '@danielsimonjr/fourjs/ui';
-   import { mountUI } from '@danielsimonjr/fourjs-ui';
+   import { Button, Panel, mountUI } from '@danielsimonjr/fourjs-ui';
 
    const root = new Panel({ role: 'group', label: 'Scientific keypad' });
    for (const [index, items] of keypadRows.entries()) {
@@ -749,7 +755,7 @@ The shipped desktop interface (`workbench/index.html`, `workbench/workbench.css`
 
 ### 11.4 FourJS-UI Shell Expansion (**Shipped**)
 
-Implemented in `workbench/fourjs-shell.mts` using `@danielsimonjr/fourjs/ui` (`Button`, `Label`, `OptionGroup`, `Panel`, `Toggle`) projected through `@danielsimonjr/fourjs-ui` (`mountUI(..., { styles: false, auto: false })`):
+`workbench/fourjs-shell.mts` imports `Button`, `Label`, `OptionGroup`, `Panel`, `Toggle` and `mountUI` directly from `@danielsimonjr/fourjs-ui`. It mounts the widgets with `{ styles: false, auto: false }` so the desktop stylesheet controls their appearance.
 
 - **Tabbed Visualization Pane (`mountVisualizationPane`)**: Docked `#viz-drawer` with `Output | Graph | 3D View` tabs, live backend badge, and quick `.svg`/`.gltf`/`.glb`/`.usda`/`.dot` export controls.
 - **Multi-Format Export Picker (`mountExportPicker`)**: Retained modal format list covering all document, diagram, and 3D export formats plus structured JSON/YAML import.
@@ -762,7 +768,7 @@ Implemented in `workbench/fourjs-shell.mts` using `@danielsimonjr/fourjs/ui` (`B
 
 ### 12.1 `@danielsimonjr/mathts-workbench` Programmatic API (**Shipped**)
 
-Exported from `workbench/index.mts` (`@danielsimonjr/mathts-workbench`) without requiring Electron at import time:
+Selected exports from `workbench/index.mts` (`@danielsimonjr/mathts-workbench`) are available without Electron at import time.
 
 ```ts
 // Host & file dialog abstraction
@@ -772,7 +778,18 @@ export { DesktopHost, suggestedName, type Dialogs } from './host.mjs';
 export { Sheet, blank, starter } from './model.mjs';
 
 // Isolated SciEngJS equation preview worker wrapper
-export { preview } from './preview.mjs';
+export { preview, previewEquation } from './preview.mjs';
+
+// Scientific rendering and I/O
+export { renderDependencyGraph, renderSciEngDiagram } from './diagram.mjs';
+export { exportWorkbookToFormat, importStructuredWorkbook } from './export-io.mjs';
+export { buildScientificScene, mountSceneViewport, renderSceneToSvg } from './scene3d.mjs';
+export {
+  exportSceneGltf,
+  exportSceneGlb,
+  exportSceneUsda,
+  exportSceneSvg,
+} from './scene-export.mjs';
 
 // Static scientific catalog & keypad helpers
 export {
@@ -795,11 +812,22 @@ Core bridge interface (`workbench/contract.mts`):
 
 ```ts
 export interface Workbench {
-  preview: (source: string) => Promise<string>;
+  preview(source: string): Promise<string>;
   open(): Promise<OpenFile | null>;
   save(file: SaveFile): Promise<{ token: string; name: string } | null>;
   exportHtml(workbook: Workbook, token?: string): Promise<boolean>;
-  run(request: Run): Promise<{ ok: boolean; cells: Result[] }>;
+  exportFormat(workbook: Workbook, format: ExportFormat, token?: string): Promise<boolean>;
+  exportScene(spec: Scene3DSpec, format: SceneExportFormat, title?: string): Promise<boolean>;
+  importStructured(): Promise<OpenFile | null>;
+  renderGraph(
+    cells: Cell[],
+    statuses?: Record<string, CellGraphStatus>,
+    format?: 'svg' | 'png'
+  ): Promise<GraphRenderReply>;
+  renderDiagram(spec: SciEngDiagramSpec, format?: 'svg' | 'png'): Promise<DiagramRenderReply>;
+  configureBackend(preference: WorkbookBackendPreference): Promise<BackendDiagnostics>;
+  backendDiagnostics(): Promise<BackendDiagnostics>;
+  run(request: Run): Promise<RunReply>;
   cancel(id: string): Promise<void>;
   release(token: string): Promise<void>;
   dirty(count: number): void;
@@ -845,26 +873,26 @@ The Workbook desktop workflow checks three parts of `@danielsimonjr/mathts-workb
 
 ---
 
-# Part 5: Planned 3D Scene Export Formats & Acceleration Backends
+# Part 5: 3D Scene Export Formats & Acceleration Backends
 
 ---
 
 ## 14. Canonical Visualization & 3D Scene Export Formats (**Shipped**)
 
-Implemented in `workbench/scene-export.mts` alongside `workbench/export-io.mts`:
+`workbench/scene-export.mts` implements `exportSceneGltf`, `exportSceneGlb`, `exportSceneUsda` and `exportSceneSvg`. The functions read FourJS geometry and use the geometry package’s `exportMeshHierarchyGlb` helper for binary glTF. SVG export delegates to `renderSceneToSvg`. Workbook exports go through `workbench/export-io.mts`.
 
-| Format            | Extension | MIME Type             | Engine                                                                  | Status      | Primary Use                                                   |
-| ----------------- | --------- | --------------------- | ----------------------------------------------------------------------- | ----------- | ------------------------------------------------------------- |
-| LaTeX             | `.tex`    | `application/x-latex` | `@danielsimonjr/mathts-expression` + `mathts-workbook`                  | **Shipped** | Symbolic equations, publication documents, TikZ figures       |
-| Graphviz DOT      | `.dot`    | `text/vnd.graphviz`   | `mathts-workbook` (`toDOT`) + `@danielsimonjr/sciengjs` (`@viz-js/viz`) | **Shipped** | Dependency graphs, tensor networks, structured diagrams       |
-| SVG               | `.svg`    | `image/svg+xml`       | `@danielsimonjr/mathts-plot` + `@danielsimonjr/fourjs-render-svg`       | **Shipped** | Scalable 2D charts and projected 3D vector graphics           |
-| glTF (JSON)       | `.gltf`   | `model/gltf+json`     | `@danielsimonjr/fourjs` (`exportSceneGltf`)                             | **Shipped** | Human-readable, Git-diffable 3D scientific scenes             |
-| GLB (Binary glTF) | `.glb`    | `model/gltf-binary`   | `@danielsimonjr/fourjs` (`exportSceneGlb`)                              | **Shipped** | Compact binary 3D scenes for web/report delivery              |
-| USD ASCII         | `.usda`   | `application/vnd.usd` | FourJS scene graph → OpenUSD ASCII (`exportSceneUsda`)                  | **Shipped** | Production rendering, layered composition, physics simulation |
+| Format            | Extension | MIME Type             | Engine                                                                  | Status      | Primary Use                                             |
+| ----------------- | --------- | --------------------- | ----------------------------------------------------------------------- | ----------- | ------------------------------------------------------- |
+| LaTeX             | `.tex`    | `application/x-latex` | `@danielsimonjr/mathts-expression` + `mathts-workbook`                  | **Shipped** | Symbolic equations, publication documents, TikZ figures |
+| Graphviz DOT      | `.dot`    | `text/vnd.graphviz`   | `mathts-workbook` (`toDOT`) + `@danielsimonjr/sciengjs` (`@viz-js/viz`) | **Shipped** | Dependency graphs, tensor networks, structured diagrams |
+| SVG               | `.svg`    | `image/svg+xml`       | `@danielsimonjr/mathts-plot` + `@danielsimonjr/fourjs-render-svg`       | **Shipped** | Scalable 2D charts and projected 3D vector graphics     |
+| glTF (JSON)       | `.gltf`   | `model/gltf+json`     | `@danielsimonjr/fourjs-geometry` (`exportSceneGltf`)                    | **Shipped** | Human-readable, Git-diffable 3D scientific scenes       |
+| GLB (Binary glTF) | `.glb`    | `model/gltf-binary`   | `@danielsimonjr/fourjs-geometry` (`exportSceneGlb`)                     | **Shipped** | Compact binary 3D scenes for web/report delivery        |
+| USD ASCII         | `.usda`   | `application/vnd.usd` | `@danielsimonjr/fourjs-geometry` (`exportSceneUsda`)                    | **Shipped** | Exchange scene geometry with OpenUSD tools              |
 
 `selectCanonicalFormat(artifactType, targetWorkflow?)` implements the decision tree programmatically.
 
-### Format Selection Decision Tree (**Target / Planned**)
+### Format Selection Decision Tree (**Shipped**)
 
 ```mermaid
 flowchart TD
@@ -892,7 +920,7 @@ Across the MathTS monorepo, computation acceleration follows a measured four-tie
 
 - **AssemblyScript WASM (`assembly/src/`, `mathts-as.wasm`)**: The **sole** WASM backend for MathTS (SHA-384 verified before instantiation). `@danielsimonjr/mathts-matrix` loads it via `backendManager.initialize()` for SIMD matrix multiplication (`>= 13,824` flops). `@danielsimonjr/mathts-functions` ships WASM bridges governed by measured dispatch thresholds (`functions/src/wasm/policy.ts`), remaining on JS by default unless loaded.
 - **WebGPU (`@danielsimonjr/mathts-gpu`)**: Strictly opt-in (`enableGpu()`), trading `f64` for `f32` precision only above per-kernel measured thresholds (`GPU_MIN_ELEMENTS = 65,536` for fused element-wise chains; `262,144` for FFT), with never-throw fallback to CPU.
-- **Current Workbook / Workbench Execution**: `@danielsimonjr/mathts-workbook` and `@danielsimonjr/mathts-workbench` currently evaluate cell expressions on the deterministic JS expression engine inside `@danielsimonjr/mathts-functions` (isolated in `worker.mts` for desktop runs). No WASM/WebGPU toggle UI or benchmark overlay is currently shipped in `workbench/`.
+- **Workbook and Workbench execution** — The default backend uses the MathTS JavaScript expression engine. The execution preference in Settings is separate from the viewport rendering backend selected in Section 9.2.
 
 ### 15.2 Workbench Backend Controls & Diagnostics (**Shipped**)
 
@@ -900,7 +928,7 @@ Implemented in `workbook/src/execution/backend.ts`, `workbench/fourjs-shell.mts`
 
 - **Per-Session Backend Preference**: Users choose `JS (f64)` (default bit-identical `f64`), `WASM` (AssemblyScript `mathts-as.wasm` where measured faster), or `WebGPU (f32)` (explicit opt-in to `f32` compute shaders with precision notice) in **Settings**, stored strictly in local session preferences (`localStorage`) without mutating workbook mathematical source.
 - **Per-Cell Timing Overlay**: Optional wall-clock execution duration (`durationMs`) toggle in **Settings** and detailed timing readout in the result inspection dialog and Output pane.
-- **Environment Variable Override (`MATHTS_BACKEND`)**: Startup override (`js` | `wasm` | `webgpu`) resolved by `configureBackend()` / `getEnvBackendOverride()` in both `workbook` and `workbench` workers, falling back safely to `js` whenever WASM or WebGPU is unavailable and reporting the reason via `getBackendDiagnostics()`.
+- **Backend default** — `configureBackend()` consults `MATHTS_BACKEND` (`js`, `wasm` or `webgpu`) when called without an explicit preference. An explicit preference takes priority. When a requested backend is unavailable, `getBackendDiagnostics()` reports the fallback to JavaScript.
 
 ---
 

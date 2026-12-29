@@ -1,4 +1,4 @@
-import { EventEmitter } from '@danielsimonjr/fourjs/core';
+import { EventEmitter } from '@danielsimonjr/fourjs-core';
 import './fourjs-loader.browser.mjs';
 import type { WorkbookBackendPreference } from '@danielsimonjr/mathts-workbook';
 import {
@@ -355,6 +355,7 @@ async function save(sheet: Sheet, saveAs = false, format?: 'mdz' | 'mtsw') {
     const workbook = sheet.snapshot();
     const file = await host.save({
       workbook,
+      cellChanges: sheet.cellChanges,
       name: sheet.name,
       token: sheet.token,
       saveAs,
@@ -549,7 +550,11 @@ function settings() {
     ),
   ];
 
-  if (current.workbook.version !== '2.0') {
+  if (current.isArchive) {
+    parts.push(
+      el('p', 'To upgrade to version 2.0, first save a YAML (.mtsw) copy of this MDZ workbook.')
+    );
+  } else if (!current.isV2) {
     parts.push(
       action(
         'Upgrade workbook to .mtsw v2.0 (enables tensor, import, export cells)',
@@ -622,14 +627,16 @@ async function command(id: string) {
           },
           'choice'
         ),
-        action(
-          'Save as MDZ (.mdz)…',
-          () => {
-            modal.close();
-            commands.emit('command', 'save-mdz');
-          },
-          'choice'
-        ),
+        current.isV2
+          ? el('p', 'MDZ supports version 1.0. Save this version 2.0 workbook as YAML.')
+          : action(
+              'Save as MDZ (.mdz)…',
+              () => {
+                modal.close();
+                commands.emit('command', 'save-mdz');
+              },
+              'choice'
+            ),
       ]);
     case 'export': {
       const snapshot = current.snapshot();

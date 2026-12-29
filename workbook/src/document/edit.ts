@@ -8,8 +8,15 @@
  * file on a throw.
  */
 
+import { isMap, isScalar, isSeq, parseDocument } from 'yaml';
 import type { Workbook, Cell, CellType } from '../types.js';
-import { isValidIdentifier, SUPPORTED_CELL_TYPES } from './parser.js';
+import { copyCell, markAdded, recordRename } from './cell-history.js';
+import {
+  isValidIdentifier,
+  isV2Version,
+  SUPPORTED_CELL_TYPES,
+  V2_SUPPORTED_CELL_TYPES,
+} from './parser.js';
 import { buildDependencyGraph, detectCycles, getDependentsOfMany } from './graph.js';
 
 /**
@@ -33,44 +40,24 @@ export interface RemoveResult {
   changedCells: string[];
 }
 
-// Keep rename intent local to the edit operations. A serialized snapshot (including
-// an IPC round trip) cannot claim another cell's source annotations.
-const renameHistory = new WeakMap<Cell, readonly string[]>();
-
-/**
- * Check whether a cell can retain annotations from its original source row.
- * @param cell - The edited cell.
- * @param sourceId - The id in the source being updated.
- * @returns Whether an explicit rename led from the source id to the current id.
- */
-export function renamedFrom(cell: Cell, sourceId: string): boolean {
-  const ids = renameHistory.get(cell);
-  return ids?.at(-1) === cell.id && ids.includes(sourceId);
-}
-
 function cloneWorkbook(wb: Workbook): Workbook {
   return {
     ...wb,
     metadata: { ...wb.metadata },
     runtime: { ...wb.runtime },
-    cells: wb.cells.map((c) => {
-      const copy = {
-        ...c,
+    cells: wb.cells.map((c) =>
+      copyCell(c, {
         ...(c.dependsOn ? { dependsOn: [...c.dependsOn] } : {}),
         ...(c.metadata ? { metadata: { ...c.metadata } } : {}),
-      };
-      const ids = renameHistory.get(c);
-      if (ids) renameHistory.set(copy, ids);
-      return copy;
-    }),
+      })
+    ),
   };
 }
 
-function assertSupportedType(type: string): asserts type is CellType {
-  if (!(SUPPORTED_CELL_TYPES as string[]).includes(type)) {
-    throw new Error(
-      `Unsupported cell type '${type}' (supported: ${SUPPORTED_CELL_TYPES.join(', ')})`
-    );
+function assertSupportedType(type: string, version: string): asserts type is CellType {
+  const supported = isV2Version(version) ? V2_SUPPORTED_CELL_TYPES : SUPPORTED_CELL_TYPES;
+  if (!(supported as string[]).includes(type)) {
+    throw new Error(`Unsupported cell type '${type}' (supported: ${supported.join(', ')})`);
   }
 }
 
@@ -163,12 +150,11 @@ export function addCell(
   if (wb.cells.some((c) => c.id === spec.id)) {
     throw new Error(`Duplicate cell id '${spec.id}'`);
   }
-  assertSupportedType(spec.type);
+  assertSupportedType(spec.type, wb.version);
 
   const next = cloneWorkbook(wb);
   const cell: Cell = { id: spec.id, type: spec.type, content: spec.content ?? '' };
-  // An empty history means this cell has no source row, even if renamed later.
-  renameHistory.set(cell, []);
+  markAdded(cell);
   const deps = spec.dependsOn ? validateDeps(next, spec.dependsOn, spec.id) : undefined;
   if (deps && deps.length > 0) cell.dependsOn = deps;
 
@@ -199,7 +185,7 @@ export function editCell(
 
   let touched = false;
   if (changes.type !== undefined && changes.type !== cell.type) {
-    assertSupportedType(changes.type);
+    assertSupportedType(changes.type, wb.version);
     cell.type = changes.type;
     touched = true;
   }
@@ -281,12 +267,62 @@ export function moveCell(wb: Workbook, id: string, position: CellPosition): Work
   return next;
 }
 
+/** Rewrite tensor operands, leaving comments and index labels such as the i in A_{i,i} alone. */
+function renameOperand(text: string, deps: Set<string>, oldId: string, newId: string): string {
+  const tokens = /#[^\r\n]*|\{[^}\r\n]*\}|\^[\p{L}\p{N}]|[\p{L}\p{N}_]+/gu;
+  return text.replace(tokens, (token, offset: number) => {
+    const brace = token.endsWith('_') && text[offset + token.length] === '{';
+    if (brace) return token === oldId + '_' ? newId + '_' : token;
+    if (token === oldId) return newId;
+    // As in parseIndexedRefAt, an exact dependency A_i wins over indexing A.
+    const split = token.lastIndexOf('_');
+    if (split < 1 || token.slice(0, split) !== oldId || deps.has(token)) return token;
+    const indices = token.slice(split + 1);
+    if (!indices) return token;
+    return deps.has(newId + '_' + indices) ? newId + '_{' + indices + '}' : newId + '_' + indices;
+  });
+}
+
+/** A v2 descriptor can contain literal paths, coordinates and options alongside references. */
+function renameDescriptor(cell: Cell, oldId: string, newId: string): string {
+  const { content, type } = cell;
+  if (type === 'import') return content;
+  const deps = new Set(cell.dependsOn);
+  if (type === 'tensor' && !/^\s*\w+\s*:(?!=)/m.test(content)) {
+    return renameOperand(content, deps, oldId, newId);
+  }
+  const doc = parseDocument(content, { schema: 'core', merge: false, logLevel: 'silent' });
+  if (doc.errors.length || !isMap(doc.contents)) return content;
+  let changed = false;
+  function rewrite(node: unknown): void {
+    if (isSeq(node)) {
+      for (const item of node.items) rewrite(item);
+    } else if (isScalar(node) && typeof node.value === 'string') {
+      const next = renameOperand(node.value, deps, oldId, newId);
+      if (next !== node.value) {
+        node.value = next;
+        changed = true;
+      }
+    }
+  }
+  if (type === 'export') {
+    if (doc.get('source') !== oldId) return content;
+    doc.set('source', newId);
+  } else {
+    for (const key of ['expression', 'einstein', 'contraction', 'values', 'components', 'metric']) {
+      rewrite(doc.get(key, true));
+    }
+    if (!changed) return content;
+  }
+  return doc.toString({ lineWidth: 0 }).trimEnd();
+}
+
 /**
  * Rename a cell and return a new workbook. The input workbook does not change.
  *
  * Each dependent cell gets the new id in its `dependsOn` list. The function also
- * replaces each whole-word match of the old id in the content of those dependent
- * cells. This replacement can also change the old id inside a string literal.
+ * updates tensor operands and export sources in v2. Ordinary cell content uses
+ * whole-word matching, which can also change the old id inside a string literal.
  * Preserve the renamed cell's result and invalidate the rewritten dependents.
  *
  * @param wb - The workbook to start from.
@@ -307,8 +343,7 @@ export function renameCell(wb: Workbook, oldId: string, newId: string): Workbook
     throw new Error(`Duplicate cell id '${newId}'`);
   }
 
-  const ids = renameHistory.get(cell) ?? [oldId];
-  if (ids.at(-1) === oldId) renameHistory.set(cell, [...ids, newId]);
+  recordRename(cell, newId);
   cell.id = newId;
   // A dependent references its dependency by id as a variable in its content,
   // so renaming must rewrite BOTH the depends_on edge AND those by-id references
@@ -320,8 +355,12 @@ export function renameCell(wb: Workbook, oldId: string, newId: string): Workbook
   const rewritten: string[] = [];
   for (const c of next.cells) {
     if (c.dependsOn?.includes(oldId)) {
+      c.content =
+        isV2Version(wb.version) &&
+        (c.type === 'tensor' || c.type === 'import' || c.type === 'export')
+          ? renameDescriptor(c, oldId, newId)
+          : c.content.replace(reference, newId);
       c.dependsOn = c.dependsOn.map((d) => (d === oldId ? newId : d));
-      c.content = c.content.replace(reference, newId);
       rewritten.push(c.id);
     }
   }

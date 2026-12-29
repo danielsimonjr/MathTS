@@ -1,15 +1,19 @@
 # MathTS Scientific Workbook Format Specification
 
-> **Status:** Design draft (December 2025). The shipped v1 runtime is the headless
-> `mtsw` CLI and `@danielsimonjr/mathts-workbook` library — YAML notebooks, MathTS
-> expression cells, SVG charts via `@danielsimonjr/mathts-plot`, and no browser/WebGPU
-> GUI, Three.js, or plugin registry in `workbook/src`. See `workbook/README.md`.
+> **Status:** Design draft (December 2025; revised December 28, 2026 to align rendering
+> with FourJS and SciEngJS). The shipped v1 runtime is the headless `mtsw` CLI and
+> `@danielsimonjr/mathts-workbook` library — YAML notebooks, MathTS expression cells,
+> SVG/TikZ charts via `@danielsimonjr/mathts-plot`, and no browser/WebGPU GUI, FourJS,
+> SciEngJS, or plugin registry in `workbook/src` (desktop UI and FourJS/SciEngJS
+> rendering live in `@danielsimonjr/mathts-workbench`; see
+> [MATHTS_WORKBENCH_SPECIFICATION.md](./MATHTS_WORKBENCH_SPECIFICATION.md) and
+> `workbook/README.md`).
 
 ## `.mtsw` — MathTS Scientific Workbook
 
-**Version**: 1.0.0-draft  
+**Version**: 1.1.0-draft  
 **Author**: Daniel Simon Jr. (@danielsimonjr)  
-**Date**: December 2025  
+**Date**: December 2025 (revised December 28, 2026)  
 **Inspired by**: ipyaml, Maple, Mathematica, Observable, marimo
 
 ---
@@ -19,7 +23,7 @@
 The MathTS Scientific Workbook (`.mtsw`) is a YAML-based, human-readable, Git-friendly document format designed for scientific computing. It combines:
 
 - **Maple/Mathematica-style** symbolic and numeric computation
-- **Three.js-quality** 3D visualization
+- **FourJS** 3D visualization and **SciEngJS** 2D scientific graphics (with headless SVG/TikZ 2D charts via `@danielsimonjr/mathts-plot`)
 - **Reactive execution** (à la Observable/marimo)
 - **Publication-ready output** (LaTeX, PDF, HTML)
 - **TypeScript-native** runtime (no Python dependency)
@@ -34,7 +38,7 @@ The format is designed for theoretical physics research, tensor mathematics, and
 2. **Git-Friendly**: Clean diffs, mergeable, no binary blobs
 3. **Web-Native**: Runs in browser via MathTS + WebGPU/WASM
 4. **Reactive**: Cell dependency graph with automatic re-execution
-5. **Beautiful**: LaTeX math, Three.js visuals, publication quality
+5. **Beautiful**: LaTeX math, FourJS 3D visuals and SciEngJS 2D scientific graphics, publication quality
 6. **Extensible**: Plugin system for custom cell types and renderers
 
 ---
@@ -134,20 +138,42 @@ outputs:
   numbered: true
 ```
 
-### 5. Visualization Cell (Three.js / D3)
+### 5. Visualization Cell (FourJS / SciEngJS / `@danielsimonjr/mathts-plot`)
+
+**Shipped v1 (2D charts via `@danielsimonjr/mathts-plot`):** Headless declarative YAML specs (`type: line | scatter | bar`, validated by `validateChartSpecs()`) rendered to inline SVG (HTML/Jupyter) or TikZ (LaTeX/PDF):
 
 ```yaml
 - visualization: |
-    import { Scene, Mesh } from '@danielsimonjr/mathts-viz';
-
-    const scene = new Scene({ renderer: 'webgpu' });
-    scene.add(Mesh.sphere({ radius: 1 }));
-    scene.render();
-  id: viz-3d
-  renderer: threejs
-  interactive: true
-  export_formats: [png, svg, gltf]
+    type: line
+    title: "Vacuum: frequency vs wavelength"
+    x: { label: "wavelength λ (m)", data: lambdas }
+    y: { label: "frequency ν (Hz)", data: nus }
+  id: dispersionChart
+  depends_on: [lambdas, nus]
 ```
+
+**Target v2 (FourJS 3D scenes & SciEngJS scientific graphics):** As specified in the [Workbench v3.0.0 Specification](./MATHTS_WORKBENCH_SPECIFICATION.md) (§3.3, §7–§9, §14), future `visualization` cells select **FourJS** (`github.com/danielsimonjr/fourJS`, `@danielsimonjr/fourjs-*`) for interactive 3D scenes (WebGPU-first backend fallback and planned `.gltf`/`.glb`/`.usda` scene exports) and **SciEngJS** (`github.com/danielsimonjr/SciengJS`, `@danielsimonjr/sciengjs`) for 2D scientific graphics, Graphviz diagrams, and offline equation/figure rendering:
+
+```yaml
+# Target 3D scene cell (renderer: fourjs; scene cell schema/API not yet finalized)
+- visualization: |
+    # FourJS 3D scene specification (surfaces, geodesics, vector fields, tensor glyphs)
+  id: viz-3d
+  renderer: fourjs
+  interactive: true
+  export_formats: [png, svg, gltf, glb, usda]
+```
+
+```yaml
+# Target 2D scientific graphic / diagram cell (renderer: sciengjs; cell schema not yet finalized)
+- visualization: |
+    # SciEngJS 2D scientific graphic or diagram specification (e.g., Graphviz DOT, plots, figures)
+  id: viz-2d
+  renderer: sciengjs
+  export_formats: [png, svg]
+```
+
+> **Implementation status:** `@danielsimonjr/mathts-workbench` currently ships `@danielsimonjr/fourjs-core` (command bus), `@danielsimonjr/fourjs-ui` (library tabs and scientific keypad), and `@danielsimonjr/sciengjs` (offline worker MathML → PNG equation previews). Interactive FourJS 3D viewports (`@danielsimonjr/fourjs-scene`, `@danielsimonjr/fourjs-render-webgpu`, `@danielsimonjr/fourjs-serialization`) and in-app SciEngJS diagram/2D graphic rendering remain target/planned.
 
 ### 6. Data Cell
 
@@ -274,15 +300,15 @@ mtsw serve workbook.mtsw --port 3000
 
 ## Comparison with Existing Formats
 
-| Feature           | `.mtsw`     | ipyaml  | Jupyter  | Maple     | Observable |
-| ----------------- | ----------- | ------- | -------- | --------- | ---------- |
-| Human-readable    | ✅ YAML     | ✅ YAML | ❌ JSON  | ❌ Binary | ✅ JS      |
-| Git-friendly      | ✅          | ✅      | ❌       | ❌        | ✅         |
-| Reactive          | ✅          | ❌      | ❌       | Partial   | ✅         |
-| Tensor notation   | ✅ Native   | ❌      | ❌       | ✅        | ❌         |
-| 3D Visualization  | ✅ Three.js | ❌      | Via libs | ✅        | Via libs   |
-| WASM/GPU accel    | ✅          | ❌      | ❌       | ❌        | ❌         |
-| TypeScript native | ✅          | ❌      | ❌       | ❌        | ✅         |
+| Feature           | `.mtsw`   | ipyaml  | Jupyter  | Maple     | Observable |
+| ----------------- | --------- | ------- | -------- | --------- | ---------- |
+| Human-readable    | ✅ YAML   | ✅ YAML | ❌ JSON  | ❌ Binary | ✅ JS      |
+| Git-friendly      | ✅        | ✅      | ❌       | ❌        | ✅         |
+| Reactive          | ✅        | ❌      | ❌       | Partial   | ✅         |
+| Tensor notation   | ✅ Native | ❌      | ❌       | ✅        | ❌         |
+| 3D Visualization  | ✅ FourJS | ❌      | Via libs | ✅        | Via libs   |
+| WASM/GPU accel    | ✅        | ❌      | ❌       | ❌        | ❌         |
+| TypeScript native | ✅        | ❌      | ❌       | ❌        | ✅         |
 
 ---
 
@@ -297,7 +323,7 @@ The scaffolding includes:
 - [x] **CLI tool** (`src/cli.ts`)
 - [x] **Example workbook** (`examples/schwarzschild-geodesics.mtsw`)
 - [ ] MathTS integration
-- [ ] Three.js visualization bindings
+- [ ] FourJS 3D visualization viewport & expanded SciEngJS 2D/scientific graphics bindings (`@danielsimonjr/fourjs-core`/`fourjs-ui` and `@danielsimonjr/sciengjs` equation previews are shipped in `@danielsimonjr/mathts-workbench`; headless 2D SVG/TikZ charts via `@danielsimonjr/mathts-plot` are shipped in `@danielsimonjr/mathts-workbook`)
 - [ ] Web UI (Monaco + reactive rendering)
 - [ ] LaTeX/PDF export
 
@@ -308,5 +334,12 @@ The scaffolding includes:
 1. **Review this spec** — Does it capture the vision?
 2. **Create the MathTS repo** — Integrate workbook package
 3. **Build tensor engine** — WASM-accelerated computation
-4. **Add visualization** — Three.js bindings
+4. **Add visualization** — FourJS 3D viewport bindings and expanded SciEngJS 2D/scientific graphics integration (see [Workbench v3.0.0 Specification](./MATHTS_WORKBENCH_SPECIFICATION.md))
 5. **Build web UI** — Monaco editor + reactive cells
+
+---
+
+## Revision History
+
+- **1.1.0-draft (December 28, 2026)**: Replaced third-party Three.js and D3 references with **FourJS** (`github.com/danielsimonjr/fourJS`, npm scope `@danielsimonjr`) for 3D visualization and **SciEngJS** (`github.com/danielsimonjr/SciengJS`, `@danielsimonjr/sciengjs`) for 2D scientific graphics and rendering, aligned with [MATHTS_WORKBENCH_SPECIFICATION.md](./MATHTS_WORKBENCH_SPECIFICATION.md) (v3.0.0) and the shipped `@danielsimonjr/mathts-workbook` / `@danielsimonjr/mathts-workbench` packages.
+- **1.0.0-draft (December 2025)**: Initial `.mtsw` format design draft.

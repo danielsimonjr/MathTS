@@ -3,6 +3,7 @@
  */
 
 import { stringify as stringifyYaml } from 'yaml';
+import { copyCell } from './cell-history.js';
 import { parseYamlHardened, findPollutionKeys } from './yaml-safe.js';
 import { buildDependencyGraph, detectCycles } from './graph.js';
 import type {
@@ -34,7 +35,14 @@ const CELL_TYPE_KEYS: CellType[] = [
 ];
 
 /** Non-type cell keys that are handled explicitly and excluded from metadata. */
-const RESERVED_CELL_KEYS = ['id', 'depends_on', 'language', 'format', 'output', 'error', 'display'];
+const RESERVED_CELL_KEYS = ['id', 'depends_on', 'language', 'format', 'output', 'error'];
+
+// Existing v1 workbooks may carry custom fields named import and display.
+// Only v2 assigns them structural meaning.
+function isReservedCellKey(key: string, v2: boolean): boolean {
+  if (key === 'display' || key === 'import') return v2;
+  return RESERVED_CELL_KEYS.includes(key) || (CELL_TYPE_KEYS as string[]).includes(key);
+}
 
 /** Valid MathTS identifier — required for cell ids so by-id dependency refs work. */
 const IDENTIFIER_RE = /^[A-Za-z_][A-Za-z0-9_]*$/;
@@ -98,7 +106,7 @@ function toContent(raw: unknown): string {
   return stringifyYaml(raw).trim();
 }
 
-function normalizeRuntime(raw: unknown, errors: string[]): RuntimeConfig {
+function normalizeRuntime(raw: unknown, errors: string[], v2: boolean): RuntimeConfig {
   const rt = isPlainObject(raw) ? raw : {};
   const runtime: RuntimeConfig = {
     engine: rt.engine === 'custom' ? 'custom' : 'mathts',
@@ -108,6 +116,7 @@ function normalizeRuntime(raw: unknown, errors: string[]): RuntimeConfig {
         : 'reactive',
   };
   if (typeof rt.timeout === 'number') runtime.timeout = rt.timeout;
+  if (!v2) return runtime;
   if (rt.backend !== undefined) {
     if (
       typeof rt.backend === 'string' &&
@@ -140,10 +149,10 @@ function normalizeRuntime(raw: unknown, errors: string[]): RuntimeConfig {
   return runtime;
 }
 
-function validateMetadata(raw: unknown, errors: string[]): WorkbookMetadata {
+function validateMetadata(raw: unknown, errors: string[], v2: boolean): WorkbookMetadata {
   if (!isPlainObject(raw)) return {};
   const metadata = { ...raw } as WorkbookMetadata;
-  if (raw.bibliography !== undefined) {
+  if (v2 && raw.bibliography !== undefined) {
     if (!Array.isArray(raw.bibliography)) {
       errors.push('Metadata "bibliography" must be a list of entries');
     } else {
@@ -186,12 +195,7 @@ function validateMetadata(raw: unknown, errors: string[]): WorkbookMetadata {
  * Map and validate a single raw cell. Pushes any problems into `errors` and
  * returns a best-effort `Cell` (so downstream dependency checks still have ids).
  */
-function mapCell(
-  raw: unknown,
-  index: number,
-  errors: string[],
-  allowedTypes: readonly CellType[]
-): Cell {
+function mapCell(raw: unknown, index: number, errors: string[], v2: boolean): Cell {
   if (!isPlainObject(raw)) {
     errors.push(`Cell at index ${index}: must be a mapping`);
     return { id: `#${index}`, type: 'code', content: '' };
@@ -209,9 +213,13 @@ function mapCell(
     id = rawId;
   }
 
-  const presentTypeKeys = CELL_TYPE_KEYS.filter((k) =>
-    Object.prototype.hasOwnProperty.call(raw, k)
+  const allowedTypes = v2 ? V2_SUPPORTED_CELL_TYPES : SUPPORTED_CELL_TYPES;
+  const presentTypeKeys = CELL_TYPE_KEYS.filter(
+    (k) => (v2 || k !== 'import') && Object.hasOwn(raw, k)
   );
+  // An import on its own is an unsupported v2 cell, not a v1 annotation.
+  if (!v2 && !presentTypeKeys.length && Object.hasOwn(raw, 'import'))
+    presentTypeKeys.push('import');
   if (presentTypeKeys.length === 0) {
     errors.push(
       `Cell "${id}": no recognized type key (expected one of ${CELL_TYPE_KEYS.join(', ')})`
@@ -241,7 +249,7 @@ function mapCell(
   }
 
   let display: CellDisplayMetadata | undefined;
-  if (raw.display !== undefined) {
+  if (v2 && raw.display !== undefined) {
     if (!isPlainObject(raw.display)) {
       errors.push(`Cell "${id}": display must be a mapping`);
     } else {
@@ -251,7 +259,7 @@ function mapCell(
 
   const metadata: Record<string, unknown> = {};
   for (const key of Object.keys(raw)) {
-    if (RESERVED_CELL_KEYS.includes(key) || (CELL_TYPE_KEYS as string[]).includes(key)) continue;
+    if (isReservedCellKey(key, v2)) continue;
     metadata[key] = raw[key];
   }
 
@@ -296,12 +304,12 @@ export function parseWorkbookDocument(doc: unknown): ParseResult {
   }
 
   const version = doc.version != null ? String(doc.version) : '1.0';
-  const allowedTypes = isV2Version(version) ? V2_SUPPORTED_CELL_TYPES : SUPPORTED_CELL_TYPES;
-  const metadata = validateMetadata(doc.metadata, errors);
+  const v2 = isV2Version(version);
+  const metadata = validateMetadata(doc.metadata, errors, v2);
   const workbook: Workbook = {
     version,
     metadata,
-    runtime: normalizeRuntime(doc.runtime, errors),
+    runtime: normalizeRuntime(doc.runtime, errors, v2),
     cells: [],
   };
 
@@ -312,7 +320,7 @@ export function parseWorkbookDocument(doc: unknown): ParseResult {
   } else {
     const idSet = new Set<string>();
     const cells = doc.cells.map((raw, i) => {
-      const cell = mapCell(raw, i, errors, allowedTypes);
+      const cell = mapCell(raw, i, errors, v2);
       if (IDENTIFIER_RE.test(cell.id)) {
         if (idSet.has(cell.id)) {
           errors.push(`Duplicate cell id: "${cell.id}"`);
@@ -362,9 +370,10 @@ export function validateWorkbookObject(input: unknown): ParseResult {
   }
 
   const version = input.version != null ? String(input.version) : '1.0';
-  const allowedTypes = isV2Version(version) ? V2_SUPPORTED_CELL_TYPES : SUPPORTED_CELL_TYPES;
-  const metadata = validateMetadata(input.metadata, errors);
-  const runtime = normalizeRuntime(input.runtime, errors);
+  const v2 = isV2Version(version);
+  const allowedTypes = v2 ? V2_SUPPORTED_CELL_TYPES : SUPPORTED_CELL_TYPES;
+  const metadata = validateMetadata(input.metadata, errors, v2);
+  const runtime = normalizeRuntime(input.runtime, errors, v2);
 
   const cells: Cell[] = [];
   if (input.cells === undefined) {
@@ -431,7 +440,7 @@ export function validateWorkbookObject(input: unknown): ParseResult {
       }
 
       let display: CellDisplayMetadata | undefined;
-      if (raw.display !== undefined) {
+      if (v2 && raw.display !== undefined) {
         if (!isPlainObject(raw.display)) {
           errors.push(`Cell "${id}": display must be a mapping`);
         } else if (Object.keys(raw.display).length > 0) {
@@ -446,9 +455,7 @@ export function validateWorkbookObject(input: unknown): ParseResult {
         } else {
           const safeMeta: Record<string, unknown> = {};
           for (const [k, v] of Object.entries(raw.metadata)) {
-            if ((CELL_TYPE_KEYS as string[]).includes(k) || RESERVED_CELL_KEYS.includes(k)) {
-              continue;
-            }
+            if (isReservedCellKey(k, v2)) continue;
             safeMeta[k] = v;
           }
           if (Object.keys(safeMeta).length > 0) cellMetadata = safeMeta;
@@ -484,16 +491,16 @@ export function validateWorkbookObject(input: unknown): ParseResult {
 }
 
 /** Serialize one cell to its YAML mapping shape (round-trips through mapCell). */
-function serializeCell(cell: Cell): Record<string, unknown> {
+function serializeCell(cell: Cell, v2: boolean): Record<string, unknown> {
   // Structural keys come from the cell fields, never from metadata.
   const out: Record<string, unknown> = { [cell.type]: cell.content, id: cell.id };
   if (cell.dependsOn && cell.dependsOn.length > 0) out.depends_on = cell.dependsOn;
-  if (cell.display && Object.keys(cell.display).length > 0) out.display = cell.display;
+  if (v2 && cell.display && Object.keys(cell.display).length > 0) out.display = cell.display;
 
   if (cell.metadata) {
     for (const [key, value] of Object.entries(cell.metadata)) {
       // Never let metadata clobber a structural/type key (would brick re-parse).
-      if ((CELL_TYPE_KEYS as string[]).includes(key) || RESERVED_CELL_KEYS.includes(key)) continue;
+      if (isReservedCellKey(key, v2)) continue;
       out[key] = value;
     }
   }
@@ -533,11 +540,12 @@ function workbookMapping(workbook: Workbook) {
     runtime.coordinates = workbook.runtime.coordinates;
   }
 
+  const v2 = isV2Version(workbook.version);
   return {
     version: String(workbook.version ?? '1.0'),
     metadata: workbook.metadata ?? {},
     runtime,
-    cells: workbook.cells.map(serializeCell),
+    cells: workbook.cells.map((cell) => serializeCell(cell, v2)),
   };
 }
 
@@ -547,11 +555,7 @@ function workbookMapping(workbook: Workbook) {
 export function stripOutputs(workbook: Workbook): Workbook {
   return {
     ...workbook,
-    cells: workbook.cells.map((cell) => ({
-      ...cell,
-      output: undefined,
-      error: undefined,
-    })),
+    cells: workbook.cells.map((cell) => copyCell(cell, { output: undefined, error: undefined })),
   };
 }
 

@@ -7,4 +7,6 @@ Generated index of every function in this category. See
 
 - [`formatResult`](f-t/formatResult.md)
 - [`mathMLToSVG`](f-t/mathMLToSVG.md)
+- [`toHTML`](f-t/toHTML.md)
+- [`toIpynb`](f-t/toIpynb.md)
 - [`toTeX`](f-t/toTeX.md)

@@ -1,5 +1,5 @@
 /**
- * Interactive 2D/3D Scientific Visualization Pipeline built on @danielsimonjr/fourjs.
+ * Interactive 2D/3D Scientific Visualization Pipeline built on FourJS.
  *
  * Implements §9.2 of the MathTS Scientific Workbench Specification:
  * - Backend negotiation: WebGPU -> WebGL2 -> Canvas2D -> SVG
@@ -9,10 +9,10 @@
  * - Interactive browser viewport with orbit/pan/zoom camera controls
  * - Headless SVG vector rendering via FourJS scene projection
  */
-import type { BufferGeometry, GeometryIndexArray } from '@danielsimonjr/fourjs/geometry';
-import type { Material } from '@danielsimonjr/fourjs/materials';
-import type { Renderable, Renderer } from '@danielsimonjr/fourjs/render';
-import type { PerspectiveCamera, Scene } from '@danielsimonjr/fourjs/scene';
+import type { BufferGeometry, GeometryIndexArray } from '@danielsimonjr/fourjs-geometry';
+import type { Material } from '@danielsimonjr/fourjs-materials';
+import type { Renderable, Renderer } from '@danielsimonjr/fourjs-render';
+import type { PerspectiveCamera, Scene } from '@danielsimonjr/fourjs-scene';
 import {
   fourGeometry,
   fourMaterials,
@@ -2027,7 +2027,7 @@ export function isBuiltScientificScene(
 }
 
 /**
- * Project a FourJS scientific 3D scene to standalone SVG using @danielsimonjr/fourjs/render-svg.
+ * Project a FourJS scientific 3D scene to standalone SVG using @danielsimonjr/fourjs-render-svg.
  * Works identically in Node (headless) and browsers without requiring a GPU.
  */
 export function renderSceneToSvg(

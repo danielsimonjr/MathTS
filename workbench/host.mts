@@ -232,6 +232,12 @@ export class DesktopHost implements Workbench {
     const extension = saveAs && format ? format : (current?.format ?? 'mtsw');
     if (extension !== 'mdz' && extension !== 'mtsw')
       throw new Error('Unsupported workbook format.');
+    if (
+      (extension === 'mdz' || current?.format === 'mdz') &&
+      ['2', '2.0'].includes(snapshot.version)
+    ) {
+      throw new Error('MDZ supports version 1.0. Save a YAML (.mtsw) copy before upgrading.');
+    }
     const suggested = suggestedName(name.trim().replace(/\.(mdz|mtsw)$/i, ''));
     const selection =
       current && !saveAs ? current.path : await this.dialogs.save(suggested, extension);
@@ -260,6 +266,7 @@ export class DesktopHost implements Workbench {
       path,
       snapshot,
       original: current,
+      cellChanges: file.cellChanges,
       createOnly,
     });
     // Closing a tab or window during a committed write must never restore a released token.

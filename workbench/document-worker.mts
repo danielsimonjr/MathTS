@@ -1,6 +1,8 @@
 import { parentPort } from 'node:worker_threads';
 import {
+  addCell,
   readDocument,
+  renameCell,
   saveDocument,
   serializeWorkbook,
   type DocumentFile,
@@ -52,6 +54,49 @@ function restore(file: Snapshot): DocumentFile {
   };
 }
 
+// A workbook sent through IPC cannot carry the editor's private source-row history.
+// Replay explicit edits here, against the host's original, immediately before saving.
+// The source patcher independently checks content, type and hidden annotations.
+function applyCellChanges(request: Extract<DocumentRequest, { kind: 'write' }>) {
+  const { cellChanges, original, snapshot } = request;
+  if (cellChanges === undefined) return;
+  if (!Array.isArray(cellChanges) || cellChanges.length > snapshot.cells.length)
+    throw new Error('Invalid cell changes.');
+  if (!cellChanges.length || !original) return;
+  const before = validated(original.content);
+  const source = new Map(before.cells.map((cell) => [cell.id, cell]));
+  const targets = new Map(snapshot.cells.map((cell, i) => [cell.id, i]));
+  const used = new Set<string>();
+  const assigned = new Set<string>();
+  for (const { from, to } of cellChanges) {
+    const index = targets.get(to);
+    const prior = source.get(from ?? to);
+    if (
+      !prior ||
+      index === undefined ||
+      used.has(prior.id) ||
+      assigned.has(to) ||
+      (from !== null && (targets.has(from) || source.has(to)))
+    )
+      throw new Error('Invalid cell changes. Save each rename separately.');
+    used.add(prior.id);
+    assigned.add(to);
+    const next = snapshot.cells[index];
+    // Only the row identity is needed. Dependencies and values already passed
+    // validation as a complete snapshot. Keep the edit API's actual cell object.
+    const edited =
+      from === null
+        ? addCell({ ...before, cells: [] }, { id: to, type: next.type })
+        : renameCell({ ...before, cells: [prior] }, from, to);
+    const cell = edited.cells[0];
+    delete cell.output;
+    delete cell.error;
+    delete cell.dependsOn;
+    delete cell.metadata;
+    snapshot.cells[index] = Object.assign(cell, next);
+  }
+}
+
 function processDocument(request: DocumentRequest) {
   if (request.kind === 'open') {
     const file = readDocument(request.path);
@@ -86,6 +131,7 @@ function processDocument(request: DocumentRequest) {
     const normalize = meta.canonicalYaml !== serializeWorkbook(snapshot);
     return { snapshot, normalize };
   }
+  applyCellChanges(request);
   const saved = saveDocument(request.path, request.snapshot, original, {
     createOnly: request.createOnly,
   });

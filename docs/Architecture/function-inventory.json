@@ -2,20 +2,20 @@
   "schemaVersion": 1,
   "note": "One record per (name, sourceFile, canonicalName) on any user surface. signatures holds at most 8 rendered call/constructor signatures (each capped at 240 chars); a constant has none. sourceFile is null when the checker cannot tie a name to a declaration (the kind then comes from runtime typeof). surfaces.packageRoot is true when a public entry point that docs/api/README.md lists exports the name. Classification: function = a callable whose surface name is its own declaration name; alias = a re-export of a differently named declaration; helper = a class, constant or unresolved name.",
   "summary": {
-    "records": 9165,
+    "records": 9166,
     "surfaces": {
       "functionsExport": 7006,
       "expressionScope": 1441,
       "compatAll": 402,
-      "packageRoot": 8410
+      "packageRoot": 8411
     },
     "byClassification": {
-      "function": 7675,
+      "function": 7676,
       "alias": 461,
       "helper": 1029
     },
     "byKind": {
-      "function": 7923,
+      "function": 7924,
       "class": 337,
       "constant": 782,
       "type-guard": 123
@@ -46,7 +46,7 @@
       "topology": 35,
       "trigonometry": 66,
       "typed-function": 44,
-      "workbook": 62
+      "workbook": 63
     },
     "byPackageAndCategory": [
       {
@@ -1662,9 +1662,9 @@
       {
         "package": "workbook",
         "category": "execution",
-        "total": 26,
+        "total": 27,
         "byClassification": {
-          "function": 13,
+          "function": 14,
           "alias": 0,
           "helper": 13
         }
@@ -60496,6 +60496,25 @@
         "expressionScope": true,
         "compatAll": false,
         "packageRoot": false
+      },
+      "classification": "function"
+    },
+    {
+      "name": "createDefaultCellRegistry",
+      "package": "workbook",
+      "category": "execution",
+      "sourceFile": "workbook/src/execution/cell-registry.ts",
+      "kind": "function",
+      "canonicalName": "createDefaultCellRegistry",
+      "aliasOf": null,
+      "signatures": [
+        "(): CellHandlerRegistry"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
       },
       "classification": "function"
     },

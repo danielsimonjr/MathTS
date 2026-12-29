@@ -1,6 +1,6 @@
 {
   "name": "@danielsimonjr/mathts-workbench",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Desktop scientific workbook editor and runner for MathTS (.mtsw and .mdz formats)",
   "author": "Daniel Simon Jr.",
   "license": "MIT",
@@ -38,12 +38,21 @@
     "smoke": "bun run build && node smoke.mjs"
   },
   "dependencies": {
-    "@danielsimonjr/fourjs": "1.0.0",
+    "@danielsimonjr/fourjs-core": "0.2.1",
+    "@danielsimonjr/fourjs-geometry": "0.5.0",
+    "@danielsimonjr/fourjs-materials": "0.2.2",
+    "@danielsimonjr/fourjs-math": "0.3.0",
+    "@danielsimonjr/fourjs-render": "0.4.0",
+    "@danielsimonjr/fourjs-render-canvas": "0.4.0",
+    "@danielsimonjr/fourjs-render-svg": "0.4.0",
+    "@danielsimonjr/fourjs-render-webgl": "0.4.0",
+    "@danielsimonjr/fourjs-render-webgpu": "0.4.0",
+    "@danielsimonjr/fourjs-scene": "0.3.0",
     "@danielsimonjr/fourjs-ui": "0.3.0",
-    "@danielsimonjr/mathts-core": "^0.33.2",
+    "@danielsimonjr/mathts-core": "^0.33.3",
     "@danielsimonjr/mathts-expression": "^0.16.1",
-    "@danielsimonjr/mathts-functions": "^0.94.1",
-    "@danielsimonjr/mathts-workbook": "^0.7.1",
+    "@danielsimonjr/mathts-functions": "^0.94.2",
+    "@danielsimonjr/mathts-workbook": "^0.8.0",
     "@danielsimonjr/sciengjs": "1.4.0",
     "lucide": "^0.577.0"
   },

@@ -1,5 +1,14 @@
 # @danielsimonjr/mathts-compat
 
+## 0.8.7
+
+### Patch Changes
+
+- 212add0: Pass the compatibility instance's typed dispatcher and loader directly to `importFactory`. TypeScript now checks both arguments without the previous `as never` casts (#3171).
+- Updated dependencies [382ed92]
+  - @danielsimonjr/mathts-core@0.33.3
+  - @danielsimonjr/mathts-functions@0.94.2
+
 ## 0.8.6
 
 ### Patch Changes

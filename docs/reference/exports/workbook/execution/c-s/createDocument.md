@@ -26,6 +26,9 @@ with a static Markdown preview or `.mtsw` for a text workbook. The returned
 `DocumentFile` includes the file path, the exact source bytes and the hash of
 the file on disk.
 
+Use `.mtsw` for version 2.0 workbooks. The MDZ profile requires
+`version: "1.0"` or an omitted version field.
+
 Creation fails if the destination already exists. Set `overwrite` to `true`
 only to replace an existing document with a new one. To keep its identity and
 detect another editor's changes, read the file and use `saveDocument` instead.

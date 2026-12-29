@@ -30,6 +30,10 @@ document ID and gets a new preview. To convert formats, supply the original
 snapshot and a new path ending in `.mdz` or `.mtsw`. Use
 `{ createOnly: true }` to require a new destination even for the original path.
 
+The MDZ profile accepts version 1.0 only. To upgrade an archive, save the
+version 1.0 workbook to a new `.mtsw` path first. Use the returned text
+snapshot for the version 2.0 edit and save.
+
 ## Examples
 
 Change the expression in a temporary workbook. Check the document ID and
@@ -54,4 +58,4 @@ fs.rmSync(dir, { recursive: true });
 ## See Also
 
 Use [`readDocument`](readDocument.md) to open the saved file, or
-[`packWorkbook`](../../document/a-t/packWorkbook.md) to package YAML in memory.
+[`packWorkbook`](../../document/a-v/packWorkbook.md) to package YAML in memory.

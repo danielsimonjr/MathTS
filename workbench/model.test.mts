@@ -17,6 +17,36 @@ test('a cancelled request cannot take over the status of a stopped or newer run'
   assert.equal(sheet.running, undefined);
 });
 
+test('upgrade an MDZ sheet only after saving a version 1 YAML copy', () => {
+  const sheet = new Sheet(blank(), 'shared.mdz', 'mdz');
+  assert.throws(() => sheet.upgradeToV2(), /YAML/);
+  assert.equal(sheet.dirty, false);
+  sheet.saved('copy', 'copy.mtsw', sheet.snapshot());
+  sheet.upgradeToV2();
+  assert.equal(sheet.isV2, true);
+  sheet.undo();
+  assert.equal(sheet.dirty, false);
+});
+
+test('transferable numeric vectors remain sequences on YAML round trips', () => {
+  const sheet = new Sheet(blank(), 'science.mtsw');
+  sheet.upgradeToV2();
+  sheet.start('vector');
+  sheet.finish('vector', {
+    ok: true,
+    cells: [
+      { id: 'cell1', type: 'code', status: 'success', value: new Float64Array([2, NaN, Infinity]) },
+    ],
+  });
+  const snapshot = sheet.snapshot();
+  assert.deepEqual(snapshot.cells[0].output, [2, NaN, Infinity]);
+  assert.deepEqual(parseWorkbook(serializeWorkbook(snapshot)).workbook?.cells[0].output, [
+    2,
+    NaN,
+    Infinity,
+  ]);
+});
+
 test('MDZ cached assertions never mark a test as passed on open', () => {
   const sheet = new Sheet(starter(), 'Shared.MDZ', 'archive');
   assert.equal(sheet.results.has('check'), false);
@@ -81,6 +111,48 @@ test('worker snapshots keep non-finite numbers and expand shared rows without YA
   assert.ok(Array.isArray(rows.output));
   assert.notEqual(rows.output[0], rows.output[1]);
   assert.equal(loop.output, '["[Circular]"]');
+});
+
+test('partial runs distinguish null and non-finite values in saved and dependent cells', () => {
+  for (const [before, value] of [
+    [null, Infinity],
+    [Infinity, -Infinity],
+    [-Infinity, NaN],
+    [{ rows: [NaN] }, { rows: [null] }],
+  ]) {
+    const source = blank();
+    source.cells[0].output = before;
+    source.cells.push({ id: 'next', type: 'code', content: 'cell1', dependsOn: ['cell1'] });
+    const sheet = new Sheet(source, 'Data');
+    if (typeof before === 'number')
+      assert.equal(sheet.results.get('cell1')?.output, String(before));
+    sheet.start('changed', 'cell1');
+    assert.ok(
+      sheet.finish('changed', {
+        ok: true,
+        cells: [{ id: 'cell1', type: 'code', status: 'success', value }],
+      })
+    );
+    assert.equal(sheet.dirty, true);
+    assert.deepEqual(sheet.stale, new Set(['next']));
+    assert.deepEqual(sheet.snapshot().cells[0].output, value);
+    sheet.saved('file', 'Data.mtsw', sheet.snapshot());
+    assert.equal(sheet.dirty, false);
+  }
+});
+
+test('repeating a nested NaN result keeps the saved sheet and its dependents current', () => {
+  const source = starter();
+  source.cells[0].output = [{ value: NaN }];
+  const sheet = new Sheet(source, 'Data');
+  sheet.start('same', 'n');
+  sheet.finish('same', {
+    ok: true,
+    cells: [{ id: 'n', type: 'code', status: 'success', value: [{ value: NaN }] }],
+  });
+  assert.equal(sheet.dirty, false);
+  assert.equal(sheet.stale.size, 0);
+  assert.equal(sheet.results.get('sum')?.value, 55);
 });
 
 test('the starter, selected run, and failing assertion round-trip through the real engine', async (t) => {

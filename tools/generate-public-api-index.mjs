@@ -97,7 +97,7 @@ export const CREATE_FACTORY_KEEP = {
     'createSharedBuffer',
     'createSharedFloat64Array',
   ],
-  workbook: ['createDocument', 'createExecutor'], // file creation and execution helpers, no factory scope
+  workbook: ['createDefaultCellRegistry', 'createDocument', 'createExecutor'], // public builders without a factory scope
   plot: ['createMesh', 'createSpace'], // documented mesh/space builders (docs/api/plot.md)
   evaluator: ['createEvaluate'], // documented standalone-evaluator builder (docs/api/evaluator.md)
   'typed-function': [
