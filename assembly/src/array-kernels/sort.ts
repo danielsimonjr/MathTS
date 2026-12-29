@@ -272,6 +272,223 @@ function _introsortIdx(data: Float64Array, idx: Int32Array, lo: i32, hi: i32, de
 }
 
 // ---------------------------------------------------------------------------
+// O(n) 8-bit LSD Radix Sort for f64 values & stable argsort (n >= 256)
+// ---------------------------------------------------------------------------
+
+/** Minimum length for LSD radix sort (below this, introsort avoids scratch alloc). */
+const RADIX_MIN_N: i32 = 256;
+
+/** Static 8 × 256 × 4 = 8 KiB histogram table (stripped to 0 bytes by wasm-opt). */
+const RADIX_HIST_PTR: usize = memory.data(8 * 256 * 4);
+
+/**
+ * Bijective order-preserving f64 -> u64 key for value sort (NaN-last).
+ * Non-NaN values invert cleanly via `sortKeyToF64`; any NaN maps to canonical qNaN
+ * after +Infinity so NaNs sort strictly last.
+ */
+@inline
+function f64ToSortKey(u: u64): u64 {
+  if ((u & 0x7FFFFFFFFFFFFFFF) > 0x7FF0000000000000) return 0xFFF8000000000000;
+  const mask: u64 = (<u64>(<i64>u >> 63)) | 0x8000000000000000;
+  return u ^ mask;
+}
+
+/** Inverse of `f64ToSortKey`. */
+@inline
+function sortKeyToF64(k: u64): u64 {
+  const mask: u64 = (<u64>(<i64>(~k) >> 63)) | 0x8000000000000000;
+  return k ^ mask;
+}
+
+/**
+ * Order-preserving f64 -> u64 key for STABLE argsort (NaN-last).
+ * Maps -0.0 and +0.0 to the same key (0x8000000000000000) and ALL NaNs to
+ * 0xFFFFFFFFFFFFFFFF so equal values under JS `cmpNanLast` preserve original index order.
+ */
+@inline
+function f64ToStableKey(u: u64): u64 {
+  const absBits: u64 = u & 0x7FFFFFFFFFFFFFFF;
+  if (absBits > 0x7FF0000000000000) return 0xFFFFFFFFFFFFFFFF;
+  if (absBits == 0) return 0x8000000000000000;
+  const mask: u64 = (<u64>(<i64>u >> 63)) | 0x8000000000000000;
+  return u ^ mask;
+}
+
+/**
+ * In-place O(n) 8-bit LSD radix sort on `data` (ascending, NaN-last).
+ * Computes all 8 byte histograms in one pass, skips constant bytes automatically.
+ */
+function _radixSortF64(data: Float64Array): void {
+  const n: i32 = data.length;
+  const dataPtr: usize = data.dataStart;
+  const tmpArr = new Uint64Array(n);
+  const tmpPtr: usize = tmpArr.dataStart;
+
+  memory.fill(RADIX_HIST_PTR, 0, 8 * 256 * 4);
+
+  const h0: usize = RADIX_HIST_PTR;
+  const h1: usize = RADIX_HIST_PTR + 1024;
+  const h2: usize = RADIX_HIST_PTR + 2048;
+  const h3: usize = RADIX_HIST_PTR + 3072;
+  const h4: usize = RADIX_HIST_PTR + 4096;
+  const h5: usize = RADIX_HIST_PTR + 5120;
+  const h6: usize = RADIX_HIST_PTR + 6144;
+  const h7: usize = RADIX_HIST_PTR + 7168;
+
+  // Single scan: convert f64 -> u64 key in place and populate all 8 histograms.
+  for (let i: i32 = 0; i < n; i++) {
+    const off: usize = (<usize>i) << 3;
+    const key: u64 = f64ToSortKey(load<u64>(dataPtr + off));
+    store<u64>(dataPtr + off, key);
+
+    let b: usize = (<usize>(key & 0xFF)) << 2;
+    store<i32>(h0 + b, load<i32>(h0 + b) + 1);
+    b = (<usize>((key >> 8) & 0xFF)) << 2;
+    store<i32>(h1 + b, load<i32>(h1 + b) + 1);
+    b = (<usize>((key >> 16) & 0xFF)) << 2;
+    store<i32>(h2 + b, load<i32>(h2 + b) + 1);
+    b = (<usize>((key >> 24) & 0xFF)) << 2;
+    store<i32>(h3 + b, load<i32>(h3 + b) + 1);
+    b = (<usize>((key >> 32) & 0xFF)) << 2;
+    store<i32>(h4 + b, load<i32>(h4 + b) + 1);
+    b = (<usize>((key >> 40) & 0xFF)) << 2;
+    store<i32>(h5 + b, load<i32>(h5 + b) + 1);
+    b = (<usize>((key >> 48) & 0xFF)) << 2;
+    store<i32>(h6 + b, load<i32>(h6 + b) + 1);
+    b = (<usize>(key >> 56)) << 2;
+    store<i32>(h7 + b, load<i32>(h7 + b) + 1);
+  }
+
+  let srcPtr: usize = dataPtr;
+  let dstPtr: usize = tmpPtr;
+
+  for (let pass: i32 = 0; pass < 8; pass++) {
+    const hist: usize = RADIX_HIST_PTR + ((<usize>pass) << 10);
+    const shift: u64 = <u64>(pass << 3);
+
+    // Check if all elements share a single bucket -> skip pass!
+    const firstByte: usize = (<usize>((load<u64>(srcPtr) >> shift) & 0xFF)) << 2;
+    if (load<i32>(hist + firstByte) == n) continue;
+
+    // Exclusive prefix sum over 256 buckets.
+    let sum: i32 = 0;
+    for (let b: i32 = 0; b < 256; b++) {
+      const bOff: usize = (<usize>b) << 2;
+      const c: i32 = load<i32>(hist + bOff);
+      store<i32>(hist + bOff, sum);
+      sum += c;
+    }
+
+    // Scatter src -> dst.
+    for (let i: i32 = 0; i < n; i++) {
+      const key: u64 = load<u64>(srcPtr + ((<usize>i) << 3));
+      const bOff: usize = (<usize>((key >> shift) & 0xFF)) << 2;
+      const pos: i32 = load<i32>(hist + bOff);
+      store<i32>(hist + bOff, pos + 1);
+      store<u64>(dstPtr + ((<usize>pos) << 3), key);
+    }
+
+    const swap: usize = srcPtr;
+    srcPtr = dstPtr;
+    dstPtr = swap;
+  }
+
+  // Un-flip keys back into `data` (directly from `srcPtr` whether it is `dataPtr` or `tmpPtr`).
+  for (let i: i32 = 0; i < n; i++) {
+    const off: usize = (<usize>i) << 3;
+    store<u64>(dataPtr + off, sortKeyToF64(load<u64>(srcPtr + off)));
+  }
+}
+
+/**
+ * Stable O(n) 8-bit LSD radix argsort on `data` (NaN-last).
+ * Preserves original index order on all ties (including -0.0/+0.0 and NaN ties).
+ */
+function _radixArgsortF64(data: Float64Array, idxOut: Int32Array): Int32Array {
+  const n: i32 = data.length;
+  const dataPtr: usize = data.dataStart;
+  const keysA = new Uint64Array(n);
+  const keysB = new Uint64Array(n);
+  const idxB = new Int32Array(n);
+
+  const keysAPtr: usize = keysA.dataStart;
+  const keysBPtr: usize = keysB.dataStart;
+  const idxAPtr: usize = idxOut.dataStart;
+  const idxBPtr: usize = idxB.dataStart;
+
+  memory.fill(RADIX_HIST_PTR, 0, 8 * 256 * 4);
+
+  const h0: usize = RADIX_HIST_PTR;
+  const h1: usize = RADIX_HIST_PTR + 1024;
+  const h2: usize = RADIX_HIST_PTR + 2048;
+  const h3: usize = RADIX_HIST_PTR + 3072;
+  const h4: usize = RADIX_HIST_PTR + 4096;
+  const h5: usize = RADIX_HIST_PTR + 5120;
+  const h6: usize = RADIX_HIST_PTR + 6144;
+  const h7: usize = RADIX_HIST_PTR + 7168;
+
+  for (let i: i32 = 0; i < n; i++) {
+    const off8: usize = (<usize>i) << 3;
+    const key: u64 = f64ToStableKey(load<u64>(dataPtr + off8));
+    store<u64>(keysAPtr + off8, key);
+    store<i32>(idxAPtr + ((<usize>i) << 2), i);
+
+    let b: usize = (<usize>(key & 0xFF)) << 2;
+    store<i32>(h0 + b, load<i32>(h0 + b) + 1);
+    b = (<usize>((key >> 8) & 0xFF)) << 2;
+    store<i32>(h1 + b, load<i32>(h1 + b) + 1);
+    b = (<usize>((key >> 16) & 0xFF)) << 2;
+    store<i32>(h2 + b, load<i32>(h2 + b) + 1);
+    b = (<usize>((key >> 24) & 0xFF)) << 2;
+    store<i32>(h3 + b, load<i32>(h3 + b) + 1);
+    b = (<usize>((key >> 32) & 0xFF)) << 2;
+    store<i32>(h4 + b, load<i32>(h4 + b) + 1);
+    b = (<usize>((key >> 40) & 0xFF)) << 2;
+    store<i32>(h5 + b, load<i32>(h5 + b) + 1);
+    b = (<usize>((key >> 48) & 0xFF)) << 2;
+    store<i32>(h6 + b, load<i32>(h6 + b) + 1);
+    b = (<usize>(key >> 56)) << 2;
+    store<i32>(h7 + b, load<i32>(h7 + b) + 1);
+  }
+
+  let kSrc: usize = keysAPtr;
+  let kDst: usize = keysBPtr;
+  let iSrc: usize = idxAPtr;
+  let iDst: usize = idxBPtr;
+
+  for (let pass: i32 = 0; pass < 8; pass++) {
+    const hist: usize = RADIX_HIST_PTR + ((<usize>pass) << 10);
+    const shift: u64 = <u64>(pass << 3);
+
+    const firstByte: usize = (<usize>((load<u64>(kSrc) >> shift) & 0xFF)) << 2;
+    if (load<i32>(hist + firstByte) == n) continue;
+
+    let sum: i32 = 0;
+    for (let b: i32 = 0; b < 256; b++) {
+      const bOff: usize = (<usize>b) << 2;
+      const c: i32 = load<i32>(hist + bOff);
+      store<i32>(hist + bOff, sum);
+      sum += c;
+    }
+
+    for (let i: i32 = 0; i < n; i++) {
+      const key: u64 = load<u64>(kSrc + ((<usize>i) << 3));
+      const idx: i32 = load<i32>(iSrc + ((<usize>i) << 2));
+      const bOff: usize = (<usize>((key >> shift) & 0xFF)) << 2;
+      const pos: i32 = load<i32>(hist + bOff);
+      store<i32>(hist + bOff, pos + 1);
+      store<u64>(kDst + ((<usize>pos) << 3), key);
+      store<i32>(iDst + ((<usize>pos) << 2), idx);
+    }
+
+    const ks: usize = kSrc; kSrc = kDst; kDst = ks;
+    const is_: usize = iSrc; iSrc = iDst; iDst = is_;
+  }
+
+  return iSrc == idxAPtr ? idxOut : idxB;
+}
+
+// ---------------------------------------------------------------------------
 // Public exports (typed-array ABI)
 // ---------------------------------------------------------------------------
 
@@ -281,7 +498,11 @@ function _introsortIdx(data: Float64Array, idx: Int32Array, lo: i32, hi: i32, de
  */
 export function sort_f64(data: Float64Array): Float64Array {
   const n: i32 = data.length;
-  if (n > 1) _introsort(data, 0, n - 1, 2 * ilog2(n));
+  if (n >= RADIX_MIN_N) {
+    _radixSortF64(data);
+  } else if (n > 1) {
+    _introsort(data, 0, n - 1, 2 * ilog2(n));
+  }
   return data;
 }
 
@@ -293,6 +514,9 @@ export function sort_f64(data: Float64Array): Float64Array {
 export function argsort_f64(data: Float64Array): Int32Array {
   const n: i32 = data.length;
   const idx = new Int32Array(n);
+  if (n >= RADIX_MIN_N) {
+    return _radixArgsortF64(data, idx);
+  }
   for (let i: i32 = 0; i < n; i++) idx[i] = i;
   if (n > 1) _introsortIdx(data, idx, 0, n - 1, 2 * ilog2(n));
   return idx;

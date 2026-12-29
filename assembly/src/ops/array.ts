@@ -6,6 +6,11 @@
  */
 
 import { f64Add, f64Div, f64Max, f64Min, f64Mul, f64Sub } from './f64-buffer';
+import {
+  _absPtrUnchecked,
+  _expPtrUnchecked,
+  _logPtrUnchecked,
+} from '../array-kernels/elementwise';
 
 // =============================================================================
 // Reduction Operations
@@ -240,9 +245,7 @@ export function array_neg(a: Float64Array, result: Float64Array): void {
  */
 export function array_abs(a: Float64Array, result: Float64Array): void {
   const len = min(a.length, result.length);
-  for (let i = 0; i < len; i++) {
-    unchecked((result[i] = abs(unchecked(a[i]))));
-  }
+  _absPtrUnchecked(a.dataStart, result.dataStart, len);
 }
 
 /**
@@ -271,9 +274,7 @@ export function array_square(a: Float64Array, result: Float64Array): void {
  */
 export function array_exp(a: Float64Array, result: Float64Array): void {
   const len = min(a.length, result.length);
-  for (let i = 0; i < len; i++) {
-    unchecked((result[i] = Math.exp(unchecked(a[i]))));
-  }
+  _expPtrUnchecked(a.dataStart, result.dataStart, len);
 }
 
 /**
@@ -281,9 +282,7 @@ export function array_exp(a: Float64Array, result: Float64Array): void {
  */
 export function array_log(a: Float64Array, result: Float64Array): void {
   const len = min(a.length, result.length);
-  for (let i = 0; i < len; i++) {
-    unchecked((result[i] = Math.log(unchecked(a[i]))));
-  }
+  _logPtrUnchecked(a.dataStart, result.dataStart, len);
 }
 
 /**
