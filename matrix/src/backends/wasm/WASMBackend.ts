@@ -435,6 +435,25 @@ export class WASMBackend implements MatrixBackend {
   /** Pooled allocations — see `AsAllocCache` for rationale. */
   private allocCache = new AsAllocCache();
   private int32Cache = new AsInt32Cache();
+  /** Persistent grow-only flat scratch buffer for pointer-ABI kernels (e.g. matmul). */
+  private flatScratchPtr = 0;
+  private flatScratchCap = 0;
+
+  private ensureFlatScratch(mod: AsModule, needBytes: number): number {
+    if (
+      this.flatScratchPtr !== 0 &&
+      needBytes <= this.flatScratchCap &&
+      this.flatScratchPtr + needBytes <= mod.memory.buffer.byteLength
+    ) {
+      return this.flatScratchPtr;
+    }
+    const cap = Math.min(MAX_AS_BYTE_LENGTH, Math.max(needBytes, this.flatScratchCap * 2, 4096));
+    const ptr = mod.__new(cap, 1) >>> 0;
+    mod.__pin(ptr);
+    this.flatScratchPtr = ptr;
+    this.flatScratchCap = cap;
+    return ptr;
+  }
 
   constructor(config: WASMBackendConfig = {}) {
     this.config = { ...DEFAULT_CONFIG, ...config };
@@ -612,28 +631,31 @@ export class WASMBackend implements MatrixBackend {
     }
 
     const mod = this.wasmModule!;
-    const aAlloc = writeAsFloat64Array(this.allocCache, mod, denseContiguousData(a));
-    const bAlloc = writeAsFloat64Array(this.allocCache, mod, denseContiguousData(b));
-    const rAlloc = allocAsFloat64Array(this.allocCache, mod, outElems);
-    try {
-      // Use the SIMD (f64x2) ptr kernel — ~4-5x the scalar matrix_multiply and the JS
-      // backend at 256²+. Pointer ABI takes raw data pointers (bufferPtr), not headers.
-      // aCols == bRows is implied by the math; no bRows arg is needed.
-      mod.matrix_multiply_simd_ptr(
-        aAlloc.bufferPtr,
-        a.rows,
-        a.cols,
-        bAlloc.bufferPtr,
-        b.cols,
-        rAlloc.bufferPtr
-      );
-      const result = readAsFloat64Array(mod, rAlloc);
-      return new DenseMatrix(a.rows, b.cols, result);
-    } finally {
-      this.allocCache.release(aAlloc);
-      this.allocCache.release(bAlloc);
-      this.allocCache.release(rAlloc);
+    const aData = denseContiguousData(a);
+    const bData = denseContiguousData(b);
+    const aBytes = aData.length * 8;
+    const bBytes = bData.length * 8;
+    const cBytes = outElems * 8;
+    // Align each sub-region to 16 bytes for v128 loads/stores.
+    const aOff = 0;
+    const bOff = (aBytes + 15) & ~15;
+    const cOff = (bOff + bBytes + 15) & ~15;
+    const totalBytes = cOff + cBytes;
+    if (totalBytes > MAX_AS_BYTE_LENGTH) {
+      return jsBackend.multiply(a, b);
     }
+    const base = this.ensureFlatScratch(mod, totalBytes);
+    const aPtr = base + aOff;
+    const bPtr = base + bOff;
+    const cPtr = base + cOff;
+    const buf = mod.memory.buffer;
+    new Float64Array(buf, aPtr, aData.length).set(aData);
+    new Float64Array(buf, bPtr, bData.length).set(bData);
+    // Pointer-ABI cache-tiled 4x4 f64x2 SIMD GEMM; raw 16-byte-aligned linear memory pointers.
+    mod.matrix_multiply_simd_ptr(aPtr, a.rows, a.cols, bPtr, b.cols, cPtr);
+    const result = new Float64Array(outElems);
+    result.set(new Float64Array(mod.memory.buffer, cPtr, outElems));
+    return new DenseMatrix(a.rows, b.cols, result);
   }
 
   // transpose is memory-bound (like element-wise) — retired from WASM, runs on JS.

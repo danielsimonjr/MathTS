@@ -245,11 +245,261 @@ export function matrix_multiply(
   }
 }
 
+// Cache-blocking & packing constants for `matrix_multiply_simd_ptr`.
+// 4x4 register-blocked f64x2 microkernel (8 v128 accumulators -> 12 live XMM regs, zero spills).
+// PACK_B holds up to KC x NC packed in contiguous (KC x 4) micro-panels (64 KiB, fits L2).
+// PACK_A holds one 4 x KC strip interleaved per k (4 KiB, fits L1, reused across NC/4=16 panels).
+// Both live in static zero-initialized memory (stripped by wasm-opt; untouched by heap_reset).
+const GEMM_KC: i32 = 128;
+const GEMM_NC: i32 = 64;
+const GEMM_PACK_B_PTR: usize = memory.data(GEMM_KC * GEMM_NC * 8);
+const GEMM_PACK_A_PTR: usize = memory.data(4 * GEMM_KC * 8);
+
+/** Pack B[k0..k0+kc, j0..j0+nc] into contiguous (kc x 4) micro-panels at GEMM_PACK_B_PTR. */
+@inline
+function packBPanel(
+  bPtr: usize,
+  bCols: i32,
+  k0: i32,
+  kc: i32,
+  j0: i32,
+  nc: i32
+): void {
+  const bStride: usize = (<usize>bCols) << 3;
+  const bBase: usize = bPtr + (<usize>k0) * bStride + ((<usize>j0) << 3);
+  let dst: usize = GEMM_PACK_B_PTR;
+  let j: i32 = 0;
+  for (; j + 3 < nc; j += 4) {
+    let src: usize = bBase + ((<usize>j) << 3);
+    for (let k: i32 = 0; k < kc; k++) {
+      v128.store(dst, v128.load(src));
+      v128.store(dst + 16, v128.load(src + 16));
+      src += bStride;
+      dst += 32;
+    }
+  }
+  const rem: i32 = nc - j;
+  if (rem > 0) {
+    let src: usize = bBase + ((<usize>j) << 3);
+    for (let k: i32 = 0; k < kc; k++) {
+      store<f64>(dst, load<f64>(src));
+      store<f64>(dst + 8, rem > 1 ? load<f64>(src + 8) : 0.0);
+      store<f64>(dst + 16, rem > 2 ? load<f64>(src + 16) : 0.0);
+      store<f64>(dst + 24, 0.0);
+      src += bStride;
+      dst += 32;
+    }
+  }
+}
+
+/** Pack 4 rows of A[i..i+3, k0..k0+kc] interleaved per k at GEMM_PACK_A_PTR. */
+@inline
+function packAStrip4(
+  aPtr: usize,
+  aCols: i32,
+  i: i32,
+  k0: i32,
+  kc: i32
+): void {
+  const aStride: usize = (<usize>aCols) << 3;
+  const r0: usize = aPtr + (<usize>i) * aStride + ((<usize>k0) << 3);
+  const r1: usize = r0 + aStride;
+  const r2: usize = r1 + aStride;
+  const r3: usize = r2 + aStride;
+  let dst: usize = GEMM_PACK_A_PTR;
+  for (let k: i32 = 0; k < kc; k++) {
+    const off: usize = (<usize>k) << 3;
+    store<f64>(dst, load<f64>(r0 + off));
+    store<f64>(dst + 8, load<f64>(r1 + off));
+    store<f64>(dst + 16, load<f64>(r2 + off));
+    store<f64>(dst + 24, load<f64>(r3 + off));
+    dst += 32;
+  }
+}
+
+/** 4x4 register-blocked f64x2 microkernel (accumulates in ascending k order). */
+@inline
+function gemmMicro4x4(
+  kc: i32,
+  packBPanel: usize,
+  cPtr: usize,
+  cStride: usize,
+  jCols: i32,
+  firstK: bool
+): void {
+  const cRow0: usize = cPtr;
+  const cRow1: usize = cRow0 + cStride;
+  const cRow2: usize = cRow1 + cStride;
+  const cRow3: usize = cRow2 + cStride;
+
+  let c00: v128;
+  let c01: v128;
+  let c10: v128;
+  let c11: v128;
+  let c20: v128;
+  let c21: v128;
+  let c30: v128;
+  let c31: v128;
+
+  if (firstK) {
+    const z = f64x2.splat(0.0);
+    c00 = z; c01 = z;
+    c10 = z; c11 = z;
+    c20 = z; c21 = z;
+    c30 = z; c31 = z;
+  } else if (jCols == 4) {
+    c00 = v128.load(cRow0); c01 = v128.load(cRow0 + 16);
+    c10 = v128.load(cRow1); c11 = v128.load(cRow1 + 16);
+    c20 = v128.load(cRow2); c21 = v128.load(cRow2 + 16);
+    c30 = v128.load(cRow3); c31 = v128.load(cRow3 + 16);
+  } else if (jCols == 3) {
+    c00 = v128.load(cRow0); c01 = f64x2(load<f64>(cRow0 + 16), 0.0);
+    c10 = v128.load(cRow1); c11 = f64x2(load<f64>(cRow1 + 16), 0.0);
+    c20 = v128.load(cRow2); c21 = f64x2(load<f64>(cRow2 + 16), 0.0);
+    c30 = v128.load(cRow3); c31 = f64x2(load<f64>(cRow3 + 16), 0.0);
+  } else if (jCols == 2) {
+    const z = f64x2.splat(0.0);
+    c00 = v128.load(cRow0); c01 = z;
+    c10 = v128.load(cRow1); c11 = z;
+    c20 = v128.load(cRow2); c21 = z;
+    c30 = v128.load(cRow3); c31 = z;
+  } else {
+    const z = f64x2.splat(0.0);
+    c00 = f64x2(load<f64>(cRow0), 0.0); c01 = z;
+    c10 = f64x2(load<f64>(cRow1), 0.0); c11 = z;
+    c20 = f64x2(load<f64>(cRow2), 0.0); c21 = z;
+    c30 = f64x2(load<f64>(cRow3), 0.0); c31 = z;
+  }
+
+  let ap: usize = GEMM_PACK_A_PTR;
+  let bp: usize = packBPanel;
+  const apEnd2: usize = ap + ((<usize>(kc & ~1)) << 5);
+  while (ap < apEnd2) {
+    let b0 = v128.load(bp);
+    let b1 = v128.load(bp + 16);
+    let a = v128.load64_splat(ap);
+    c00 = f64x2.add(c00, f64x2.mul(a, b0));
+    c01 = f64x2.add(c01, f64x2.mul(a, b1));
+    a = v128.load64_splat(ap + 8);
+    c10 = f64x2.add(c10, f64x2.mul(a, b0));
+    c11 = f64x2.add(c11, f64x2.mul(a, b1));
+    a = v128.load64_splat(ap + 16);
+    c20 = f64x2.add(c20, f64x2.mul(a, b0));
+    c21 = f64x2.add(c21, f64x2.mul(a, b1));
+    a = v128.load64_splat(ap + 24);
+    c30 = f64x2.add(c30, f64x2.mul(a, b0));
+    c31 = f64x2.add(c31, f64x2.mul(a, b1));
+
+    b0 = v128.load(bp + 32);
+    b1 = v128.load(bp + 48);
+    a = v128.load64_splat(ap + 32);
+    c00 = f64x2.add(c00, f64x2.mul(a, b0));
+    c01 = f64x2.add(c01, f64x2.mul(a, b1));
+    a = v128.load64_splat(ap + 40);
+    c10 = f64x2.add(c10, f64x2.mul(a, b0));
+    c11 = f64x2.add(c11, f64x2.mul(a, b1));
+    a = v128.load64_splat(ap + 48);
+    c20 = f64x2.add(c20, f64x2.mul(a, b0));
+    c21 = f64x2.add(c21, f64x2.mul(a, b1));
+    a = v128.load64_splat(ap + 56);
+    c30 = f64x2.add(c30, f64x2.mul(a, b0));
+    c31 = f64x2.add(c31, f64x2.mul(a, b1));
+
+    ap += 64;
+    bp += 64;
+  }
+  if ((kc & 1) != 0) {
+    const b0 = v128.load(bp);
+    const b1 = v128.load(bp + 16);
+    let a = v128.load64_splat(ap);
+    c00 = f64x2.add(c00, f64x2.mul(a, b0));
+    c01 = f64x2.add(c01, f64x2.mul(a, b1));
+    a = v128.load64_splat(ap + 8);
+    c10 = f64x2.add(c10, f64x2.mul(a, b0));
+    c11 = f64x2.add(c11, f64x2.mul(a, b1));
+    a = v128.load64_splat(ap + 16);
+    c20 = f64x2.add(c20, f64x2.mul(a, b0));
+    c21 = f64x2.add(c21, f64x2.mul(a, b1));
+    a = v128.load64_splat(ap + 24);
+    c30 = f64x2.add(c30, f64x2.mul(a, b0));
+    c31 = f64x2.add(c31, f64x2.mul(a, b1));
+  }
+
+  if (jCols == 4) {
+    v128.store(cRow0, c00); v128.store(cRow0 + 16, c01);
+    v128.store(cRow1, c10); v128.store(cRow1 + 16, c11);
+    v128.store(cRow2, c20); v128.store(cRow2 + 16, c21);
+    v128.store(cRow3, c30); v128.store(cRow3 + 16, c31);
+  } else if (jCols == 3) {
+    v128.store(cRow0, c00); store<f64>(cRow0 + 16, f64x2.extract_lane(c01, 0));
+    v128.store(cRow1, c10); store<f64>(cRow1 + 16, f64x2.extract_lane(c11, 0));
+    v128.store(cRow2, c20); store<f64>(cRow2 + 16, f64x2.extract_lane(c21, 0));
+    v128.store(cRow3, c30); store<f64>(cRow3 + 16, f64x2.extract_lane(c31, 0));
+  } else if (jCols == 2) {
+    v128.store(cRow0, c00);
+    v128.store(cRow1, c10);
+    v128.store(cRow2, c20);
+    v128.store(cRow3, c30);
+  } else {
+    store<f64>(cRow0, f64x2.extract_lane(c00, 0));
+    store<f64>(cRow1, f64x2.extract_lane(c10, 0));
+    store<f64>(cRow2, f64x2.extract_lane(c20, 0));
+    store<f64>(cRow3, f64x2.extract_lane(c30, 0));
+  }
+}
+
+/** 1x4 f64x2 microkernel for trailing rows (< 4 remaining). */
+@inline
+function gemmMicro1x4(
+  aRow: usize,
+  kc: i32,
+  packBPanel: usize,
+  cRow: usize,
+  jCols: i32,
+  firstK: bool
+): void {
+  let c0: v128;
+  let c1: v128;
+  if (firstK) {
+    const z = f64x2.splat(0.0);
+    c0 = z; c1 = z;
+  } else if (jCols == 4) {
+    c0 = v128.load(cRow); c1 = v128.load(cRow + 16);
+  } else if (jCols == 3) {
+    c0 = v128.load(cRow); c1 = f64x2(load<f64>(cRow + 16), 0.0);
+  } else if (jCols == 2) {
+    c0 = v128.load(cRow); c1 = f64x2.splat(0.0);
+  } else {
+    c0 = f64x2(load<f64>(cRow), 0.0); c1 = f64x2.splat(0.0);
+  }
+
+  let ap: usize = aRow;
+  let bp: usize = packBPanel;
+  for (let k: i32 = 0; k < kc; k++) {
+    const av = v128.load64_splat(ap);
+    c0 = f64x2.add(c0, f64x2.mul(av, v128.load(bp)));
+    c1 = f64x2.add(c1, f64x2.mul(av, v128.load(bp + 16)));
+    ap += 8;
+    bp += 32;
+  }
+
+  if (jCols == 4) {
+    v128.store(cRow, c0); v128.store(cRow + 16, c1);
+  } else if (jCols == 3) {
+    v128.store(cRow, c0); store<f64>(cRow + 16, f64x2.extract_lane(c1, 0));
+  } else if (jCols == 2) {
+    v128.store(cRow, c0);
+  } else {
+    store<f64>(cRow, f64x2.extract_lane(c0, 0));
+  }
+}
+
 /**
  * SIMD matrix multiplication over raw linear memory (pointer ABI): C = A * B.
  * A is (aRows x aCols) at aPtr, B is (aCols x bCols) at bPtr, C is (aRows x bCols) at cPtr;
- * all row-major f64. ikj order (cache-friendly: streams B and C rows) with an f64x2 inner
- * loop (2 columns per instruction). Caller owns the buffers; nothing is allocated here.
+ * all row-major f64. Cache-tiled (KC x NC) with contiguous B/A packing and a 4x4 f64x2
+ * register-blocked microkernel. Preserves exact ascending-k accumulation order.
+ * Caller owns the buffers; nothing is allocated on the heap here.
  */
 export function matrix_multiply_simd_ptr(
   aPtr: usize,
@@ -269,29 +519,46 @@ export function matrix_multiply_simd_ptr(
   const c1: u64 = c0 + ((<u64>clen) << 3);
   if (c0 < (<u64>aPtr) + ((<u64>aLen) << 3) && (<u64>aPtr) < c1 && aLen > 0 && clen > 0) failBounds();
   if (c0 < (<u64>bPtr) + ((<u64>bLen) << 3) && (<u64>bPtr) < c1 && bLen > 0 && clen > 0) failBounds();
-  // Zero C.
-  for (let t = 0; t < clen; t++) {
-    store<f64>(cPtr + ((<usize>t) << 3), 0.0);
+
+  if (clen == 0) return;
+  if (aCols == 0) {
+    memory.fill(cPtr, 0, (<usize>clen) << 3);
+    return;
   }
 
-  const jSimd = bCols & ~1; // largest even column count
-  for (let i = 0; i < aRows; i++) {
-    const cRow = cPtr + ((<usize>(i * bCols)) << 3);
-    const aRow = aPtr + ((<usize>(i * aCols)) << 3);
-    for (let k = 0; k < aCols; k++) {
-      const aik = load<f64>(aRow + ((<usize>k) << 3));
-      const av = f64x2.splat(aik);
-      const bRow = bPtr + ((<usize>(k * bCols)) << 3);
-      let j = 0;
-      for (; j < jSimd; j += 2) {
-        const off = (<usize>j) << 3;
-        const cv = v128.load(cRow + off);
-        const bv = v128.load(bRow + off);
-        v128.store(cRow + off, f64x2.add(cv, f64x2.mul(av, bv)));
+  const aStride: usize = (<usize>aCols) << 3;
+  const cStride: usize = (<usize>bCols) << 3;
+  const iMain: i32 = aRows & ~3;
+
+  for (let j0: i32 = 0; j0 < bCols; j0 += GEMM_NC) {
+    const nc: i32 = min(GEMM_NC, bCols - j0);
+    for (let k0: i32 = 0; k0 < aCols; k0 += GEMM_KC) {
+      const kc: i32 = min(GEMM_KC, aCols - k0);
+      const firstK: bool = k0 == 0;
+      const panelBytes: usize = (<usize>kc) << 5; // kc * 4 * 8 bytes
+
+      packBPanel(bPtr, bCols, k0, kc, j0, nc);
+
+      for (let i: i32 = 0; i < iMain; i += 4) {
+        packAStrip4(aPtr, aCols, i, k0, kc);
+        const cRowBase: usize = cPtr + (<usize>i) * cStride + ((<usize>j0) << 3);
+        let bp: usize = GEMM_PACK_B_PTR;
+        for (let jr: i32 = 0; jr < nc; jr += 4) {
+          const jCols: i32 = min(4, nc - jr);
+          gemmMicro4x4(kc, bp, cRowBase + ((<usize>jr) << 3), cStride, jCols, firstK);
+          bp += panelBytes;
+        }
       }
-      if (j < bCols) {
-        const off = (<usize>j) << 3;
-        store<f64>(cRow + off, load<f64>(cRow + off) + aik * load<f64>(bRow + off));
+
+      for (let i: i32 = iMain; i < aRows; i++) {
+        const aRow: usize = aPtr + (<usize>i) * aStride + ((<usize>k0) << 3);
+        const cRowBase: usize = cPtr + (<usize>i) * cStride + ((<usize>j0) << 3);
+        let bp: usize = GEMM_PACK_B_PTR;
+        for (let jr: i32 = 0; jr < nc; jr += 4) {
+          const jCols: i32 = min(4, nc - jr);
+          gemmMicro1x4(aRow, kc, bp, cRowBase + ((<usize>jr) << 3), jCols, firstK);
+          bp += panelBytes;
+        }
       }
     }
   }
