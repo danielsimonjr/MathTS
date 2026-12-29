@@ -55,7 +55,7 @@ manifest('tools', {
     playwright: createRequire(import.meta.url)('playwright/package.json').version,
   },
 });
-for (const file of ['package.mjs', 'smoke.mjs', 'platform.mjs', 'setup.iss']) {
+for (const file of ['package.mjs', 'smoke.mjs', 'platform.mjs', 'sign-mac.mjs', 'setup.iss']) {
   copyFileSync(new URL(file, import.meta.url), join(out, file));
 }
 copyFileSync(new URL('../web/icon-512.png', import.meta.url), join(out, 'icon.png'));

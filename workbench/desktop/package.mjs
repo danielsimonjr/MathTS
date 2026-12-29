@@ -12,6 +12,7 @@ import {
 } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { artifact, executable, folder, linux, mac, root, title, windows } from './platform.mjs';
+import { signMacApp } from './sign-mac.mjs';
 
 const runtime = join(root, 'runtime');
 const tools = join(root, 'tools');
@@ -100,10 +101,7 @@ if (mac) {
     }
   }
   run('iconutil', ['-c', 'icns', icons, '-o', join(resources, 'electron.icns')]);
-  // Preserve the signed Electron framework and helper apps. This outer ad-hoc
-  // signature supports local launch. Public notarization requires developer credentials.
-  run('codesign', ['--force', '--sign', '-', '--timestamp=none', appDir]);
-  run('codesign', ['--verify', '--deep', '--strict', appDir]);
+  signMacApp(appDir, run);
   symlinkSync('/Applications', join(stage, 'Applications'));
   run('hdiutil', ['create', '-volname', title, '-srcfolder', stage, '-format', 'UDZO', artifact]);
 } else if (windows) {
