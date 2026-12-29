@@ -116,7 +116,7 @@ th { background: var(--highlight); }
 <h1 id="readdocument">readDocument</h1>
 <div class="usage"><code class="call">readDocument(path)</code><p>Open a local workbook and return its source and disk snapshot without running cells.</p></div>
 <section><h2 id="import">Import</h2><pre><code class="language-ts">import { readDocument } from '@danielsimonjr/mathts-workbook';</code></pre></section>
-<section><h2 id="details">Details</h2><p>For a <code>.mdz</code> file, this checks the MathTS profile, digests, graph and generated preview. An invalid archive produces an error. A valid digest alone cannot authenticate an author or confirm cached answers.</p>
+<section><h2 id="details">Details</h2><p>Text workbooks (<code>.mtsw</code>) can use version 1.0 or 2.0. The MDZ profile accepts only version 1.0 source, including workbooks that omit the version field. For a <code>.mdz</code> file, this checks the MathTS profile, digests, graph and generated preview. An invalid archive produces an error. A valid digest alone cannot authenticate an author or confirm cached answers.</p>
 <p>The <code>sha256</code> field covers the complete file. Compare <code>sourceSha256</code> to check whether two files contain identical YAML. Use <code>parseWorkbook(file.content)</code> for YAML diagnostics and the editable model.</p><details><summary>TypeScript signature</summary><pre><code class="language-ts">readDocument(path: string): DocumentFile</code></pre></details></section>
 <section><h2 id="examples">Examples</h2><p>Open a freshly created workbook and read the expression behind its first cell.</p>
 <div class="example"><div class="cell input"><span class="prompt">In[1]:=</span><pre><code>const fs = await import('node:fs');
@@ -129,7 +129,7 @@ const file = readDocument(path);
 const result = parseWorkbook(file.content);
 result.workbook?.cells[0]?.content;</code></pre></div><div class="cell output"><span class="prompt">Out[1]=</span><pre><code>'6 * 7'</code></pre></div></div>
 <div class="example"><div class="cell input"><span class="prompt">In[2]:=</span><pre><code>fs.rmSync(dir, { recursive: true });</code></pre></div></div></section>
-<section><h2 id="see-also">See Also</h2><p>Pass the snapshot to <a href="saveDocument.html"><code>saveDocument</code></a> to detect concurrent edits. Use <a href="../../document/a-t/extractWorkbook.html"><code>extractWorkbook</code></a> to recover the original source directly from archive bytes.</p><ul class="related"><li><a href="createDocument.html"><code>createDocument</code></a></li></ul></section>
+<section><h2 id="see-also">See Also</h2><p>Pass the snapshot to <a href="saveDocument.html"><code>saveDocument</code></a> to detect concurrent edits. Use <a href="../../document/a-v/extractWorkbook.html"><code>extractWorkbook</code></a> to recover the original source directly from archive bytes.</p><ul class="related"><li><a href="createDocument.html"><code>createDocument</code></a></li></ul></section>
 <section><details><summary><h2 id="reference">Reference</h2></summary><div class="metadata"><p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-workbook"><code>@danielsimonjr/mathts-workbook</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/workbook/src/execution/document-file.ts"><code>workbook/src/execution/document-file.ts</code></a></p>
 <p><strong>Surfaces:</strong> package root</p></div></details></section>

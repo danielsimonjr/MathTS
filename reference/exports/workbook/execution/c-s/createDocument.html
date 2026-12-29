@@ -117,6 +117,7 @@ th { background: var(--highlight); }
 <div class="usage"><code class="call">createDocument(path, source, overwrite?)</code><p>Create a local workbook from YAML without evaluating any cells.</p></div>
 <section><h2 id="import">Import</h2><pre><code class="language-ts">import { createDocument } from '@danielsimonjr/mathts-workbook';</code></pre></section>
 <section><h2 id="details">Details</h2><p>The destination selects the format. Use a <code>.mdz</code> suffix for a verified archive with a static Markdown preview or <code>.mtsw</code> for a text workbook. The returned <code>DocumentFile</code> includes the file path, the exact source bytes and the hash of the file on disk.</p>
+<p>Use <code>.mtsw</code> for version 2.0 workbooks. The MDZ profile requires <code>version: &quot;1.0&quot;</code> or an omitted version field.</p>
 <p>Creation fails if the destination already exists. Set <code>overwrite</code> to <code>true</code> only to replace an existing document with a new one. To keep its identity and detect another editor's changes, read the file and use <code>saveDocument</code> instead.</p><details><summary>TypeScript signature</summary><pre><code class="language-ts">createDocument(path: string, source: string, overwrite?: boolean): DocumentFile</code></pre></details></section>
 <section><h2 id="examples">Examples</h2><p>Create a calculation in a temporary directory and inspect the preview.</p>
 <div class="example"><div class="cell input"><span class="prompt">In[1]:=</span><pre><code>const fs = await import('node:fs');

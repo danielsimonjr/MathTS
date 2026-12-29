@@ -60,7 +60,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
 <div class="container">
 <header>
   <div class="breadcrumb"><a href="../index.html">MathTS Reference</a> &rsaquo; @danielsimonjr/mathts-workbook</div>
-  <h1><span>@danielsimonjr/mathts-workbook</span> (33)</h1>
+  <h1><span>@danielsimonjr/mathts-workbook</span> (63)</h1>
   <p><a href="../API.html">Public API index</a> · <a href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/workbook.md">Package guide</a></p>
   <p class="cat-desc">`.mtsw` reactive notebook runtime + `mtsw` CLI</p>
 </header>
@@ -83,9 +83,18 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
     <div class="example">new WorkbookTimeoutError(timeoutMs: number)</div>
   </div>
 </div>
-<h2 class="cat-heading" id="cat-document">document <span class="cat-count">21</span></h2>
+<h2 class="cat-heading" id="cat-cli">cli <span class="cat-count">1</span></h2>
+<div class="func-card" id="buildRenderDoc" data-name="buildrenderdoc">
+  <div class="func-name"><a href="../reference/exports/workbook/buildRenderDoc.html">buildRenderDoc</a></div>
+  <div class="func-desc">Prepare a workbook for export using results keyed by cell ID. Pass null for the results to use the outputs stored in the workbook.</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">buildRenderDoc(workbook: Workbook, byId: Map&lt;string, CellResult&gt; | null, staticArchive?: boolean): RenderDoc</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-document">document <span class="cat-count">28</span></h2>
 <div class="func-card" id="addCell" data-name="addcell">
-  <div class="func-name"><a href="../reference/exports/workbook/document/a-t/addCell.html">addCell</a></div>
+  <div class="func-name"><a href="../reference/exports/workbook/document/a-v/addCell.html">addCell</a></div>
   <div class="func-desc">Add a cell to a workbook and return a new workbook.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
@@ -93,7 +102,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   </div>
 </div>
 <div class="func-card" id="buildDependencyGraph" data-name="builddependencygraph">
-  <div class="func-name"><a href="../reference/exports/workbook/document/a-t/buildDependencyGraph.html">buildDependencyGraph</a></div>
+  <div class="func-name"><a href="../reference/exports/workbook/document/a-v/buildDependencyGraph.html">buildDependencyGraph</a></div>
   <div class="func-desc">Build the dependency graph of a cell list.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
@@ -101,7 +110,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   </div>
 </div>
 <div class="func-card" id="detectCellType" data-name="detectcelltype">
-  <div class="func-name"><a href="../reference/exports/workbook/document/a-t/detectCellType.html">detectCellType</a></div>
+  <div class="func-name"><a href="../reference/exports/workbook/document/a-v/detectCellType.html">detectCellType</a></div>
   <div class="func-desc">Detect the type of a cell from its YAML mapping and return the type key.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
@@ -109,7 +118,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   </div>
 </div>
 <div class="func-card" id="detectCycles" data-name="detectcycles">
-  <div class="func-name"><a href="../reference/exports/workbook/document/a-t/detectCycles.html">detectCycles</a></div>
+  <div class="func-name"><a href="../reference/exports/workbook/document/a-v/detectCycles.html">detectCycles</a></div>
   <div class="func-desc">Detect the circular dependencies of a dependency graph.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
@@ -117,7 +126,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   </div>
 </div>
 <div class="func-card" id="editCell" data-name="editcell">
-  <div class="func-name"><a href="../reference/exports/workbook/document/a-t/editCell.html">editCell</a></div>
+  <div class="func-name"><a href="../reference/exports/workbook/document/a-v/editCell.html">editCell</a></div>
   <div class="func-desc">Change the content, type or dependencies of a cell and return a new workbook.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
@@ -125,7 +134,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   </div>
 </div>
 <div class="func-card" id="extractWorkbook" data-name="extractworkbook">
-  <div class="func-name"><a href="../reference/exports/workbook/document/a-t/extractWorkbook.html">extractWorkbook</a></div>
+  <div class="func-name"><a href="../reference/exports/workbook/document/a-v/extractWorkbook.html">extractWorkbook</a></div>
   <div class="func-desc">Recover the original MathTS YAML bytes from an MDZ workbook without running cells.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
@@ -133,7 +142,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   </div>
 </div>
 <div class="func-card" id="getAncestors" data-name="getancestors">
-  <div class="func-name"><a href="../reference/exports/workbook/document/a-t/getAncestors.html">getAncestors</a></div>
+  <div class="func-name"><a href="../reference/exports/workbook/document/a-v/getAncestors.html">getAncestors</a></div>
   <div class="func-desc">Return the ancestor closure of a cell: the cell and everything it depends on.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
@@ -141,15 +150,23 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   </div>
 </div>
 <div class="func-card" id="getDependents" data-name="getdependents">
-  <div class="func-name"><a href="../reference/exports/workbook/document/a-t/getDependents.html">getDependents</a></div>
+  <div class="func-name"><a href="../reference/exports/workbook/document/a-v/getDependents.html">getDependents</a></div>
   <div class="func-desc">Return every cell that transitively depends on a cell.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">getDependents(graph, id)</div>
   </div>
 </div>
+<div class="func-card" id="isV2Version" data-name="isv2version">
+  <div class="func-name"><a href="../reference/exports/workbook/document/a-v/isV2Version.html">isV2Version</a></div>
+  <div class="func-desc">Check whether a workbook version selects the version 2 cell format.</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isV2Version(version)</div>
+  </div>
+</div>
 <div class="func-card" id="moveCell" data-name="movecell">
-  <div class="func-name"><a href="../reference/exports/workbook/document/a-t/moveCell.html">moveCell</a></div>
+  <div class="func-name"><a href="../reference/exports/workbook/document/a-v/moveCell.html">moveCell</a></div>
   <div class="func-desc">Move a cell to a new position and return a new workbook.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
@@ -157,7 +174,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   </div>
 </div>
 <div class="func-card" id="packWorkbook" data-name="packworkbook">
-  <div class="func-name"><a href="../reference/exports/workbook/document/a-t/packWorkbook.html">packWorkbook</a></div>
+  <div class="func-name"><a href="../reference/exports/workbook/document/a-v/packWorkbook.html">packWorkbook</a></div>
   <div class="func-desc">Package the original UTF-8 YAML bytes and a static Markdown preview in an MDZ workbook.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
@@ -165,15 +182,23 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   </div>
 </div>
 <div class="func-card" id="parseWorkbook" data-name="parseworkbook">
-  <div class="func-name"><a href="../reference/exports/workbook/document/a-t/parseWorkbook.html">parseWorkbook</a></div>
+  <div class="func-name"><a href="../reference/exports/workbook/document/a-v/parseWorkbook.html">parseWorkbook</a></div>
   <div class="func-desc">Parse a workbook from <code>.mtsw</code> YAML source and return a parse result.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">parseWorkbook(content)</div>
   </div>
 </div>
+<div class="func-card" id="parseWorkbookDocument" data-name="parseworkbookdocument">
+  <div class="func-name"><a href="../reference/exports/workbook/document/a-v/parseWorkbookDocument.html">parseWorkbookDocument</a></div>
+  <div class="func-desc">Convert a decoded YAML mapping into a workbook and report any structural problems.</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parseWorkbookDocument(doc)</div>
+  </div>
+</div>
 <div class="func-card" id="removeCell" data-name="removecell">
-  <div class="func-name"><a href="../reference/exports/workbook/document/a-t/removeCell.html">removeCell</a></div>
+  <div class="func-name"><a href="../reference/exports/workbook/document/a-v/removeCell.html">removeCell</a></div>
   <div class="func-desc">Remove a cell from a workbook and return the new workbook.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
@@ -181,7 +206,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   </div>
 </div>
 <div class="func-card" id="renameCell" data-name="renamecell">
-  <div class="func-name"><a href="../reference/exports/workbook/document/a-t/renameCell.html">renameCell</a></div>
+  <div class="func-name"><a href="../reference/exports/workbook/document/a-v/renameCell.html">renameCell</a></div>
   <div class="func-desc">Rename a cell and return a new workbook.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
@@ -197,7 +222,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   </div>
 </div>
 <div class="func-card" id="serializeWorkbook" data-name="serializeworkbook">
-  <div class="func-name"><a href="../reference/exports/workbook/document/a-t/serializeWorkbook.html">serializeWorkbook</a></div>
+  <div class="func-name"><a href="../reference/exports/workbook/document/a-v/serializeWorkbook.html">serializeWorkbook</a></div>
   <div class="func-desc">Serialize a workbook to YAML that round-trips through <code>parseWorkbook</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
@@ -205,7 +230,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   </div>
 </div>
 <div class="func-card" id="setMetadata" data-name="setmetadata">
-  <div class="func-name"><a href="../reference/exports/workbook/document/a-t/setMetadata.html">setMetadata</a></div>
+  <div class="func-name"><a href="../reference/exports/workbook/document/a-v/setMetadata.html">setMetadata</a></div>
   <div class="func-desc">Set workbook-level metadata fields and return a new workbook.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
@@ -213,15 +238,23 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   </div>
 </div>
 <div class="func-card" id="stripOutputs" data-name="stripoutputs">
-  <div class="func-name"><a href="../reference/exports/workbook/document/a-t/stripOutputs.html">stripOutputs</a></div>
+  <div class="func-name"><a href="../reference/exports/workbook/document/a-v/stripOutputs.html">stripOutputs</a></div>
   <div class="func-desc">Strip the cached outputs and errors from a workbook and return a new workbook.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">stripOutputs(workbook)</div>
   </div>
 </div>
+<div class="func-card" id="SUPPORTED_CELL_TYPES" data-name="supported_cell_types">
+  <div class="func-name"><a href="../reference/exports/workbook/SUPPORTED_CELL_TYPES.html">SUPPORTED_CELL_TYPES</a></div>
+  <div class="func-desc">The six cell types available in version 1 workbooks are code, markdown, data, test, equation and visualization.</div>
+  <div class="func-section">
+    <div class="func-section-title">Import</div>
+    <div class="example">import { SUPPORTED_CELL_TYPES } from '@danielsimonjr/mathts-workbook';</div>
+  </div>
+</div>
 <div class="func-card" id="toDOT" data-name="todot">
-  <div class="func-name"><a href="../reference/exports/workbook/document/a-t/toDOT.html">toDOT</a></div>
+  <div class="func-name"><a href="../reference/exports/workbook/document/a-v/toDOT.html">toDOT</a></div>
   <div class="func-desc">Render a dependency graph as a Graphviz DOT source.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
@@ -229,7 +262,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   </div>
 </div>
 <div class="func-card" id="toMermaid" data-name="tomermaid">
-  <div class="func-name"><a href="../reference/exports/workbook/document/a-t/toMermaid.html">toMermaid</a></div>
+  <div class="func-name"><a href="../reference/exports/workbook/document/a-v/toMermaid.html">toMermaid</a></div>
   <div class="func-desc">Render a dependency graph as a Mermaid <code>graph TD</code> source.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
@@ -244,15 +277,103 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
     <div class="example">topologicalSort(nodes: Map&lt;string, DependencyNode&gt;): string[]</div>
   </div>
 </div>
+<div class="func-card" id="updateWorkbookCst" data-name="updateworkbookcst">
+  <div class="func-name"><a href="../reference/exports/workbook/document/a-v/updateWorkbookCst.html">updateWorkbookCst</a></div>
+  <div class="func-desc">Apply workbook edits to YAML while keeping comments and unchanged numeric literals.</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">updateWorkbookCst(originalYaml, next)</div>
+  </div>
+</div>
+<div class="func-card" id="V2_SUPPORTED_CELL_TYPES" data-name="v2_supported_cell_types">
+  <div class="func-name"><a href="../reference/exports/workbook/V2_SUPPORTED_CELL_TYPES.html">V2_SUPPORTED_CELL_TYPES</a></div>
+  <div class="func-desc">The cell types available in version 2 workbooks include all six version 1 types plus tensor, import and export.</div>
+  <div class="func-section">
+    <div class="func-section-title">Import</div>
+    <div class="example">import { V2_SUPPORTED_CELL_TYPES } from '@danielsimonjr/mathts-workbook';</div>
+  </div>
+</div>
+<div class="func-card" id="validateChartSpecs" data-name="validatechartspecs">
+  <div class="func-name"><a href="../reference/exports/workbook/document/a-v/validateChartSpecs.html">validateChartSpecs</a></div>
+  <div class="func-desc">Check the visualization cells in a workbook and return a list of problems with their specifications and data references.</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">validateChartSpecs(workbook, parseChart?)</div>
+  </div>
+</div>
+<div class="func-card" id="validateWorkbookObject" data-name="validateworkbookobject">
+  <div class="func-name"><a href="../reference/exports/workbook/document/a-v/validateWorkbookObject.html">validateWorkbookObject</a></div>
+  <div class="func-desc">Check an in-memory workbook and return its normalized cells, warnings and errors.</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">validateWorkbookObject(input)</div>
+  </div>
+</div>
 <div class="func-card" id="VERSION" data-name="version">
   <div class="func-name"><a href="../reference/exports/workbook/VERSION.html">VERSION</a></div>
   <div class="func-desc">Version of the workbook engine reported by the command line, server and capabilities API.</div>
   <div class="func-section">
     <div class="func-section-title">Value</div>
-    <div class="example">VERSION  // &quot;0.8.0&quot;</div>
+    <div class="example">VERSION  // &quot;0.9.0&quot;</div>
   </div>
 </div>
-<h2 class="cat-heading" id="cat-execution">execution <span class="cat-count">7</span></h2>
+<h2 class="cat-heading" id="cat-execution">execution <span class="cat-count">27</span></h2>
+<div class="func-card" id="CellHandlerRegistry" data-name="cellhandlerregistry">
+  <div class="func-name"><a href="../reference/exports/workbook/CellHandlerRegistry.html">CellHandlerRegistry</a></div>
+  <div class="func-desc">Register, replace and look up execution handlers by workbook cell type.</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">new CellHandlerRegistry()</div>
+  </div>
+</div>
+<div class="func-card" id="clearExpressionCache" data-name="clearexpressioncache">
+  <div class="func-name"><a href="../reference/exports/workbook/execution/c-s/clearExpressionCache.html">clearExpressionCache</a></div>
+  <div class="func-desc">Remove every compiled expression from the shared workbook cache.</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">clearExpressionCache()</div>
+  </div>
+</div>
+<div class="func-card" id="codeCellHandler" data-name="codecellhandler">
+  <div class="func-name"><a href="../reference/exports/workbook/codeCellHandler.html">codeCellHandler</a></div>
+  <div class="func-desc">Compiles a code cell and evaluates its MathTS expression using the values of its dependencies.</div>
+  <div class="func-section">
+    <div class="func-section-title">Import</div>
+    <div class="example">import { codeCellHandler } from '@danielsimonjr/mathts-workbook';</div>
+  </div>
+</div>
+<div class="func-card" id="CompiledExpressionCache" data-name="compiledexpressioncache">
+  <div class="func-name"><a href="../reference/exports/workbook/CompiledExpressionCache.html">CompiledExpressionCache</a></div>
+  <div class="func-desc">Reuse compiled MathTS expressions by source text. When the cache fills, it evicts the least recently used expression.</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">new CompiledExpressionCache(maxEntries?: number)</div>
+  </div>
+</div>
+<div class="func-card" id="compileExpressionCached" data-name="compileexpressioncached">
+  <div class="func-name"><a href="../reference/exports/workbook/execution/c-s/compileExpressionCached.html">compileExpressionCached</a></div>
+  <div class="func-desc">Compile a MathTS expression once and evaluate it with different variable values.</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">compileExpressionCached(source)</div>
+  </div>
+</div>
+<div class="func-card" id="configureBackend" data-name="configurebackend">
+  <div class="func-name"><a href="../reference/exports/workbook/execution/c-s/configureBackend.html">configureBackend</a></div>
+  <div class="func-desc">Request a computation backend and return the backend and precision available to the workbook.</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">configureBackend(preference?)</div>
+  </div>
+</div>
+<div class="func-card" id="createDefaultCellRegistry" data-name="createdefaultcellregistry">
+  <div class="func-name"><a href="../reference/exports/workbook/execution/c-s/createDefaultCellRegistry.html">createDefaultCellRegistry</a></div>
+  <div class="func-desc">Create a registry containing the built-in handlers for all nine workbook cell types.</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">createDefaultCellRegistry()</div>
+  </div>
+</div>
 <div class="func-card" id="createDocument" data-name="createdocument">
   <div class="func-name"><a href="../reference/exports/workbook/execution/c-s/createDocument.html">createDocument</a></div>
   <div class="func-desc">Create a local workbook from YAML without evaluating any cells.</div>
@@ -266,7 +387,55 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc">Create a <code>WorkbookExecutor</code> for a workbook.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">createExecutor(workbook)</div>
+    <div class="example">createExecutor(workbook, options?)</div>
+  </div>
+</div>
+<div class="func-card" id="dataCellHandler" data-name="datacellhandler">
+  <div class="func-name"><a href="../reference/exports/workbook/dataCellHandler.html">dataCellHandler</a></div>
+  <div class="func-desc">Parses a data cell’s YAML and returns the resulting value for use by dependent cells.</div>
+  <div class="func-section">
+    <div class="func-section-title">Import</div>
+    <div class="example">import { dataCellHandler } from '@danielsimonjr/mathts-workbook';</div>
+  </div>
+</div>
+<div class="func-card" id="equationCellHandler" data-name="equationcellhandler">
+  <div class="func-name"><a href="../reference/exports/workbook/equationCellHandler.html">equationCellHandler</a></div>
+  <div class="func-desc">Returns the equation source unchanged so a renderer can display it without evaluating it.</div>
+  <div class="func-section">
+    <div class="func-section-title">Import</div>
+    <div class="example">import { equationCellHandler } from '@danielsimonjr/mathts-workbook';</div>
+  </div>
+</div>
+<div class="func-card" id="exportCellHandler" data-name="exportcellhandler">
+  <div class="func-name"><a href="../reference/exports/workbook/exportCellHandler.html">exportCellHandler</a></div>
+  <div class="func-desc">Checks an export cell’s format, relative target path and optional source cell, then returns an export descriptor without writing a file.</div>
+  <div class="func-section">
+    <div class="func-section-title">Import</div>
+    <div class="example">import { exportCellHandler } from '@danielsimonjr/mathts-workbook';</div>
+  </div>
+</div>
+<div class="func-card" id="getBackendDiagnostics" data-name="getbackenddiagnostics">
+  <div class="func-name"><a href="../reference/exports/workbook/execution/c-s/getBackendDiagnostics.html">getBackendDiagnostics</a></div>
+  <div class="func-desc">Return a snapshot of the requested backend, the active backend and the precision in use.</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">getBackendDiagnostics()</div>
+  </div>
+</div>
+<div class="func-card" id="getEnvBackendOverride" data-name="getenvbackendoverride">
+  <div class="func-name"><a href="../reference/exports/workbook/execution/c-s/getEnvBackendOverride.html">getEnvBackendOverride</a></div>
+  <div class="func-desc">Read the workbook backend preference from the <code>MATHTS_BACKEND</code> environment variable.</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">getEnvBackendOverride()</div>
+  </div>
+</div>
+<div class="func-card" id="getExpressionCacheSize" data-name="getexpressioncachesize">
+  <div class="func-name"><a href="../reference/exports/workbook/execution/c-s/getExpressionCacheSize.html">getExpressionCacheSize</a></div>
+  <div class="func-desc">Count the expressions currently stored in the shared workbook cache.</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">getExpressionCacheSize()</div>
   </div>
 </div>
 <div class="func-card" id="handleRequest" data-name="handlerequest">
@@ -277,12 +446,44 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
     <div class="example">handleRequest(session, request)</div>
   </div>
 </div>
+<div class="func-card" id="importCellHandler" data-name="importcellhandler">
+  <div class="func-name"><a href="../reference/exports/workbook/importCellHandler.html">importCellHandler</a></div>
+  <div class="func-desc">Validates a relative import path and requested symbols. The import remains unresolved unless the caller supplies a resolver.</div>
+  <div class="func-section">
+    <div class="func-section-title">Import</div>
+    <div class="example">import { importCellHandler } from '@danielsimonjr/mathts-workbook';</div>
+  </div>
+</div>
+<div class="func-card" id="markdownCellHandler" data-name="markdowncellhandler">
+  <div class="func-name"><a href="../reference/exports/workbook/markdownCellHandler.html">markdownCellHandler</a></div>
+  <div class="func-desc">Returns the Markdown source of a cell unchanged for display.</div>
+  <div class="func-section">
+    <div class="func-section-title">Import</div>
+    <div class="example">import { markdownCellHandler } from '@danielsimonjr/mathts-workbook';</div>
+  </div>
+</div>
+<div class="func-card" id="parseWorkbookBackendPreference" data-name="parseworkbookbackendpreference">
+  <div class="func-name"><a href="../reference/exports/workbook/execution/c-s/parseWorkbookBackendPreference.html">parseWorkbookBackendPreference</a></div>
+  <div class="func-desc">Normalize a backend name and return <code>'js'</code>, <code>'wasm'</code> or <code>'webgpu'</code> when the name is recognized.</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parseWorkbookBackendPreference(raw)</div>
+  </div>
+</div>
 <div class="func-card" id="readDocument" data-name="readdocument">
   <div class="func-name"><a href="../reference/exports/workbook/execution/c-s/readDocument.html">readDocument</a></div>
   <div class="func-desc">Open a local workbook and return its source and disk snapshot without running cells.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">readDocument(path)</div>
+  </div>
+</div>
+<div class="func-card" id="resetBackendState" data-name="resetbackendstate">
+  <div class="func-name"><a href="../reference/exports/workbook/execution/c-s/resetBackendState.html">resetBackendState</a></div>
+  <div class="func-desc">Restore JavaScript execution with double precision and clear the previous backend diagnostics.</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">resetBackendState()</div>
   </div>
 </div>
 <div class="func-card" id="saveDocument" data-name="savedocument">
@@ -301,15 +502,39 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
     <div class="example">new Session()</div>
   </div>
 </div>
+<div class="func-card" id="tensorCellHandler" data-name="tensorcellhandler">
+  <div class="func-name"><a href="../reference/exports/workbook/tensorCellHandler.html">tensorCellHandler</a></div>
+  <div class="func-desc">Evaluates Einstein summation expressions and structured tensor definitions in a version 2 workbook.</div>
+  <div class="func-section">
+    <div class="func-section-title">Import</div>
+    <div class="example">import { tensorCellHandler } from '@danielsimonjr/mathts-workbook';</div>
+  </div>
+</div>
+<div class="func-card" id="testCellHandler" data-name="testcellhandler">
+  <div class="func-name"><a href="../reference/exports/workbook/testCellHandler.html">testCellHandler</a></div>
+  <div class="func-desc">Evaluates a test cell in its dependency scope and raises an error if the result is not a boolean.</div>
+  <div class="func-section">
+    <div class="func-section-title">Import</div>
+    <div class="example">import { testCellHandler } from '@danielsimonjr/mathts-workbook';</div>
+  </div>
+</div>
+<div class="func-card" id="visualizationCellHandler" data-name="visualizationcellhandler">
+  <div class="func-name"><a href="../reference/exports/workbook/visualizationCellHandler.html">visualizationCellHandler</a></div>
+  <div class="func-desc">Returns a visualization cell’s specification unchanged for a chart or scene renderer.</div>
+  <div class="func-section">
+    <div class="func-section-title">Import</div>
+    <div class="example">import { visualizationCellHandler } from '@danielsimonjr/mathts-workbook';</div>
+  </div>
+</div>
 <div class="func-card" id="WorkbookExecutor" data-name="workbookexecutor">
   <div class="func-name"><a href="../reference/exports/workbook/WorkbookExecutor.html">WorkbookExecutor</a></div>
   <div class="func-desc">Runs workbook cells and recomputes affected results when their dependencies change.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">new WorkbookExecutor(workbook: Workbook)</div>
+    <div class="example">new WorkbookExecutor(workbook: Workbook, options?: WorkbookExecutorOptions)</div>
   </div>
 </div>
-<h2 class="cat-heading" id="cat-render">render <span class="cat-count">3</span></h2>
+<h2 class="cat-heading" id="cat-render">render <span class="cat-count">5</span></h2>
 <div class="func-card" id="formatResult" data-name="formatresult">
   <div class="func-name"><a href="../reference/exports/workbook/render/f-t/formatResult.html">formatResult</a></div>
   <div class="func-desc">Convert a cell result to text for the terminal.</div>
@@ -326,6 +551,22 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
     <div class="example">mathMLToSVG(mathml, options?)</div>
   </div>
 </div>
+<div class="func-card" id="toHTML" data-name="tohtml">
+  <div class="func-name"><a href="../reference/exports/workbook/render/f-t/toHTML.html">toHTML</a></div>
+  <div class="func-desc">Render a workbook export document as a self-contained HTML page with an embedded stylesheet.</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">toHTML(doc, options?)</div>
+  </div>
+</div>
+<div class="func-card" id="toIpynb" data-name="toipynb">
+  <div class="func-name"><a href="../reference/exports/workbook/render/f-t/toIpynb.html">toIpynb</a></div>
+  <div class="func-desc">Convert a workbook export document to a Jupyter notebook and return its JSON text.</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">toIpynb(doc)</div>
+  </div>
+</div>
 <div class="func-card" id="toTeX" data-name="totex">
   <div class="func-name"><a href="../reference/exports/workbook/render/f-t/toTeX.html">toTeX</a></div>
   <div class="func-desc">Render a render document to a self-contained LaTeX document.</div>
@@ -336,7 +577,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
 </div>
 
 <footer>
-  <p>Generated 2026-12-28 from <a href="../API.html">the MathTS API index</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-workbook">npm</a></p>
+  <p>Generated 2026-12-29 from <a href="../API.html">the MathTS API index</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-workbook">npm</a></p>
 </footer>
 </div>
 <script>

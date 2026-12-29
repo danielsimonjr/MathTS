@@ -117,9 +117,9 @@ th { background: var(--highlight); }
 <a href="#reference">Reference</a></nav>
 <article>
 <h1 id="createexecutor">createExecutor</h1>
-<div class="usage"><code class="call">createExecutor(workbook)</code><p>Create a <code>WorkbookExecutor</code> for a workbook.</p></div>
+<div class="usage"><code class="call">createExecutor(workbook, options?)</code><p>Create a <code>WorkbookExecutor</code> for a workbook.</p></div>
 <section><h2 id="import">Import</h2><pre><code class="language-ts">import { createExecutor } from '@danielsimonjr/mathts-workbook';</code></pre></section>
-<section><h2 id="details">Details</h2><ul><li><code>createExecutor(workbook)</code> returns a new <code>WorkbookExecutor</code> that indexes the cells and builds the dependency graph at construction. Build a new executor after changing the cell list or dependencies.</li><li>The executor runs the cells in dependency order. <code>runAll()</code> streams events, throws on the first cell error, and emits <code>workbook:complete</code>; <code>runReport()</code> is the continue-on-error form that returns a structured run report and never throws on a cell failure.</li><li>A cell reads the result of each direct dependency by the dependency's cell id, as a variable in the cell's content. Non-transitive by design: a dependency of a dependency is not injected.</li><li>Code cells evaluate through the MathTS expression engine, and test cells must evaluate to a boolean. The result of a run is also readable per cell with <code>getOutput</code>.</li></ul><details><summary>TypeScript signature</summary><pre><code class="language-ts">createExecutor(workbook: Workbook): WorkbookExecutor</code></pre></details></section>
+<section><h2 id="details">Details</h2><ul><li><code>createExecutor(workbook, options?)</code> returns a new <code>WorkbookExecutor</code> that indexes the cells and builds the dependency graph at construction. Build a new executor after changing the cell list or dependencies.</li><li>Use <code>options.registry</code> to supply cell handlers, <code>options.backend</code> to request a compute backend and <code>options.importResolver</code> to resolve local imports. Without a resolver, the built-in version 2.0 import handler returns a descriptor with <code>resolved: false</code> and reads no file.</li><li><code>runReport({ parallel: true })</code> runs independent cells in groups. Each group waits for its prerequisites, and the report follows dependency order.</li><li>The executor runs the cells in dependency order. <code>runAll()</code> streams events, throws on the first cell error, and emits <code>workbook:complete</code>; <code>runReport()</code> is the continue-on-error form that returns a structured run report and never throws on a cell failure.</li><li>A cell reads the result of each direct dependency by the dependency's cell id, as a variable in the cell's content. Non-transitive by design: a dependency of a dependency is not injected.</li><li>Code cells evaluate through the MathTS expression engine, and test cells must evaluate to a boolean. The result of a run is also readable per cell with <code>getOutput</code>.</li></ul><details><summary>TypeScript signature</summary><pre><code class="language-ts">createExecutor(workbook: Workbook, options?: WorkbookExecutorOptions): WorkbookExecutor</code></pre></details></section>
 <section><h2 id="examples">Examples</h2><h3 id="basic-examples">Basic Examples</h3>
 <div class="example"><div class="cell input"><span class="prompt">In[1]:=</span><pre><code>const wb = parseWorkbook('version: &quot;1.0&quot;\ncells:\n  - id: a\n    code: 1 + 1').workbook;
 const executor = createExecutor(wb);
@@ -132,13 +132,19 @@ const executor = createExecutor(wb);
 executor.seedOutputs(new Map([['a', 2]]));
 executor.getOutput('a');</code></pre></div><div class="cell output"><span class="prompt">Out[3]=</span><pre><code>2</code></pre></div></div>
 <h3 id="applications">Applications</h3>
+<p>Inspect an import declaration without opening the file it names.</p>
+<div class="example"><div class="cell input"><span class="prompt">In[4]:=</span><pre><code>const source = 'version: &quot;2.0&quot;\ncells: [{ id: lib, import: &quot;./constants.mtsw&quot; }]';
+const executor = createExecutor(parseWorkbook(source).workbook, { backend: 'js' });
+const report = await executor.runReport();
+report.ok;</code></pre></div><div class="cell output"><span class="prompt">Out[4]=</span><pre><code>true</code></pre></div></div>
+<div class="example"><div class="cell input"><span class="prompt">In[5]:=</span><pre><code>executor.getOutput('lib');</code></pre></div><div class="cell output"><span class="prompt">Out[5]=</span><pre><code>{ from: './constants.mtsw', symbols: [], resolved: false }</code></pre></div></div>
 <p>Run one target with its prerequisites. The second cell reads the first result by its cell ID.</p>
-<div class="example"><div class="cell input"><span class="prompt">In[4]:=</span><pre><code>const source =
+<div class="example"><div class="cell input"><span class="prompt">In[6]:=</span><pre><code>const source =
   'version: &quot;1.0&quot;\ncells:\n  - id: a\n    code: 1 + 1\n  - id: b\n    code: a * 3\n    depends_on: [a]';
 const executor = createExecutor(parseWorkbook(source).workbook);
 const report = await executor.runReport({ only: 'b' });
-report.cells.map((cell) =&gt; cell.id);</code></pre></div><div class="cell output"><span class="prompt">Out[4]=</span><pre><code>['a', 'b']</code></pre></div></div>
-<div class="example"><div class="cell input"><span class="prompt">In[5]:=</span><pre><code>executor.getOutput('b');</code></pre></div><div class="cell output"><span class="prompt">Out[5]=</span><pre><code>6</code></pre></div></div></section>
+report.cells.map((cell) =&gt; cell.id);</code></pre></div><div class="cell output"><span class="prompt">Out[6]=</span><pre><code>['a', 'b']</code></pre></div></div>
+<div class="example"><div class="cell input"><span class="prompt">In[7]:=</span><pre><code>executor.getOutput('b');</code></pre></div><div class="cell output"><span class="prompt">Out[7]=</span><pre><code>6</code></pre></div></div></section>
 <section><h2 id="see-also">See Also</h2><p><a href="handleRequest.html"><code>handleRequest</code></a> routes JSON-RPC requests for a workbook session. <a href="../../(root)/r/runWorkbookWithTimeout.html"><code>runWorkbookWithTimeout</code></a> runs the report form in a worker thread with a hard timeout.</p></section>
 <section><details><summary><h2 id="reference">Reference</h2></summary><div class="metadata"><p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-workbook"><code>@danielsimonjr/mathts-workbook</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/workbook/src/execution/executor.ts"><code>workbook/src/execution/executor.ts</code></a></p>

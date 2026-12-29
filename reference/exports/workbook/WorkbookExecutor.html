@@ -114,9 +114,9 @@ th { background: var(--highlight); }
 <a href="#reference">Reference</a></nav>
 <article>
 <h1>WorkbookExecutor</h1>
-<div class="usage"><code class="call">new WorkbookExecutor(workbook: Workbook)</code><p>Runs workbook cells and recomputes affected results when their dependencies change.</p></div>
+<div class="usage"><code class="call">new WorkbookExecutor(workbook: Workbook, options?: WorkbookExecutorOptions)</code><p>Runs workbook cells and recomputes affected results when their dependencies change.</p></div>
 <section><h2 id="import">Import</h2><pre><code>import { WorkbookExecutor } from '@danielsimonjr/mathts-workbook';</code></pre></section>
-<section><h2 id="usage">Usage</h2><pre><code>new WorkbookExecutor(workbook: Workbook)</code></pre></section>
+<section><h2 id="usage">Usage</h2><pre><code>new WorkbookExecutor(workbook: Workbook, options?: WorkbookExecutorOptions)</code></pre></section>
 <section><h2 id="examples">Examples</h2><p>Execute a single calculation and read the result by cell ID.</p><div class="example"><div class="cell input"><span class="prompt">In[1]:=</span><pre><code>import { parseWorkbook } from '@danielsimonjr/mathts-workbook';
 
 const { workbook } = parseWorkbook('cells: [{ id: total, code: &quot;6 * 7&quot; }]');
@@ -127,8 +127,8 @@ console.log(executor.getOutput('total'));</code></pre></div><div class="cell out
 <section><h2 id="members">Public members</h2><ul><li><code>on(handler: EventHandler): () =&gt; void</code><p>Subscribe to execution events</p></li>
 <li><code>runAll(): Promise&lt;void&gt;</code><p>Run all cells in order</p></li>
 <li><code>runCell(cellId: string): Promise&lt;unknown&gt;</code><p>Run a specific cell</p></li>
-<li><code>seedOutputs(entries: Map&lt;string, unknown&gt;): void</code><p>Run every cell in dependency order and return a structured report.</p></li>
-<li><code>runReport(options?: { only?: string; runIds?: Set&lt;string&gt;; }): Promise&lt;RunResult&gt;</code></li>
+<li><code>seedOutputs(entries: Map&lt;string, unknown&gt;): void</code></li>
+<li><code>runReport(options?: RunReportOptions): Promise&lt;RunResult&gt;</code><p>Run every cell in dependency order and return a structured report.</p></li>
 <li><code>getOutput(cellId: string): unknown</code><p>Get output from a previous cell</p></li></ul></section>
 <section><h2 id="reference">Reference</h2><ul><li><a href="../../../API.html">Public API index</a></li>
 <li><a href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/workbook.md">@danielsimonjr/mathts-workbook package guide</a></li>
