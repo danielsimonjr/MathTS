@@ -1,8 +1,10 @@
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-// Electron's binaries can carry a linker signature without the resource seal
-// of the enclosing framework. Sign nested code before sealing each bundle.
+/**
+ * Sign nested code before sealing each macOS bundle, then verify the complete app.
+ * Electron binaries can carry a linker signature without the enclosing framework's resource seal.
+ */
 export function signMacApp(appDir, run) {
   const sign = (path) => run('codesign', ['--force', '--sign', '-', '--timestamp=none', path]);
   const helpers = new Set(['app_shim_loader', 'chrome_crashpad_handler', 'ShipIt']);
