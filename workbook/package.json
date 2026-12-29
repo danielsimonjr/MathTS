@@ -1,6 +1,6 @@
 {
   "name": "@danielsimonjr/mathts-workbook",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "Scientific workbook runtime for MathTS (.mtsw and .mdz formats)",
   "author": "Daniel Simon Jr.",
   "license": "MIT",
