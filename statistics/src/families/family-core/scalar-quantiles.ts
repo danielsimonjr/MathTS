@@ -20,16 +20,16 @@ import {
   gammaincScalar,
   gammaincpScalar,
 } from '@danielsimonjr/mathts-core/special';
-import { _numberArg } from './arguments.js';
-import { invertMonotoneTail } from './scalars.js';
-import { normalQuantileStdAccurate } from './family-core/tail-math.js';
+import { _numberArg } from '../arguments.js';
+import { invertMonotoneTail } from '../scalars.js';
+import { normalQuantileStdAccurate } from './tail-math.js';
 import {
   SADDLE_POINT_FROM,
   logBetaKernel,
   logPoissonMass,
   logStudentTNorm,
-} from './shape-families/saddle-point.js';
-import { type f64 } from './types.js';
+} from '../shape-families/saddle-point.js';
+import { type f64 } from '../types.js';
 
 const MIN_NORMAL = 2.2250738585072014e-308;
 
@@ -37,6 +37,7 @@ const MIN_NORMAL = 2.2250738585072014e-308;
 // Normal
 // =============================================================================
 
+/** Return the normal quantile at probability `p` for mean `mu` and standard deviation `sigma`. */
 export function normalQuantileScalar(p: f64, mu: f64 = 0, sigma: f64 = 1): f64 {
   mu = _numberArg('normalDist', 'mu', mu);
   sigma = _numberArg('normalDist', 'sigma', sigma);
@@ -51,6 +52,7 @@ export function normalQuantileScalar(p: f64, mu: f64 = 0, sigma: f64 = 1): f64 {
 // Student-t
 // =============================================================================
 
+/** Evaluate the lower-tail probability of Student’s t distribution with `nu` degrees of freedom. */
 export function studentTCdfScalar(x: f64, nu: f64): f64 {
   nu = _numberArg('tDist', 'nu', nu);
   if (nu <= 0) throw prefixedDomainError('tDist', 'nu must be positive');
@@ -127,6 +129,7 @@ export function studentTPositiveTailQuantile(
   });
 }
 
+/** Return the Student’s t quantile for probability `p` and `nu` degrees of freedom. */
 export function studentTQuantileScalar(p: f64, nu: f64): f64 {
   if (Number.isNaN(p) || Number.isNaN(nu)) return NaN;
   nu = _numberArg('tDist', 'nu', nu);
@@ -157,6 +160,7 @@ export function studentTQuantileScalar(p: f64, nu: f64): f64 {
 // Gamma & Chi-squared
 // =============================================================================
 
+/** Specify a gamma rate directly or choose exactly one of rate and scale, which are reciprocals. */
 export type GammaRateInput = f64 | { rate: f64; scale?: never } | { scale: f64; rate?: never };
 
 function _gammaPositiveFinite(name: string, value: f64): void {
@@ -286,6 +290,7 @@ export function gammaIsfStdCore(q: f64, shape: f64, lgShape: f64): f64 {
   );
 }
 
+/** Evaluate the gamma density at `x` using the specified shape and rate or scale. */
 export function gammaPdfScalar(x: f64, shapeIn: f64, rateOrOptions: GammaRateInput = 1): f64 {
   if (
     !Number.isFinite(shapeIn) ||
@@ -307,6 +312,7 @@ export function gammaPdfScalar(x: f64, shapeIn: f64, rateOrOptions: GammaRateInp
   return Math.exp((shape - 1) * Math.log(x) - x * rate + shape * Math.log(rate) - _lgamma(shape));
 }
 
+/** Evaluate the lower-tail gamma probability at `x` using a rate or scale. */
 export function gammaCdfScalar(x: f64, shapeIn: f64, rateOrOptions: GammaRateInput = 1): f64 {
   if (
     !Number.isFinite(shapeIn) ||
@@ -321,6 +327,7 @@ export function gammaCdfScalar(x: f64, shapeIn: f64, rateOrOptions: GammaRateInp
   return gammaincScalar(shape, x * rate);
 }
 
+/** Return the gamma quantile at probability `p` for the supplied shape and rate or scale. */
 export function gammaQuantileScalar(p: f64, shapeIn: f64, rateOrOptions: GammaRateInput = 1): f64 {
   if (
     Number.isNaN(p) ||
@@ -336,6 +343,7 @@ export function gammaQuantileScalar(p: f64, shapeIn: f64, rateOrOptions: GammaRa
   return rate === 1 ? y : y / rate;
 }
 
+/** Evaluate the chi-squared lower-tail probability at `x`. */
 export function chiSquaredCdfScalar(x: f64, df: f64): f64 {
   df = _numberArg('chiSquaredDist', 'k', df);
   if (df <= 0) throw prefixedDomainError('chiSquaredDist', 'k must be positive');
@@ -344,6 +352,7 @@ export function chiSquaredCdfScalar(x: f64, df: f64): f64 {
   return gammaincScalar(df * 0.5, x * 0.5);
 }
 
+/** Return the chi-squared quantile at probability `p`. */
 export function chiSquaredQuantileScalar(p: f64, df: f64): f64 {
   df = _numberArg('chiSquaredDist', 'k', df);
   if (df <= 0) throw prefixedDomainError('chiSquaredDist', 'k must be positive');
@@ -455,6 +464,7 @@ export function betaIsfCore(q: f64, alpha: f64, beta_: f64, lnB: f64): f64 {
   );
 }
 
+/** Evaluate the beta lower-tail probability at `x` for the two shape parameters. */
 export function betaCdfScalar(x: f64, alpha: f64, beta_: f64): f64 {
   alpha = _numberArg('betaDist', 'alpha', alpha);
   beta_ = _numberArg('betaDist', 'beta_', beta_);
@@ -467,6 +477,7 @@ export function betaCdfScalar(x: f64, alpha: f64, beta_: f64): f64 {
   return betaincClosedScalar(x, alpha, beta_);
 }
 
+/** Return the beta quantile at probability `p` for the two shape parameters. */
 export function betaQuantileScalar(p: f64, alpha: f64, beta_: f64): f64 {
   alpha = _numberArg('betaDist', 'alpha', alpha);
   beta_ = _numberArg('betaDist', 'beta_', beta_);
@@ -488,6 +499,7 @@ export function betaQuantileScalar(p: f64, alpha: f64, beta_: f64): f64 {
 // Fisher-F
 // =============================================================================
 
+/** Evaluate the F distribution CDF with numerator and denominator degrees of freedom `d1` and `d2`. */
 export function fCdfScalar(x: f64, d1: f64, d2: f64): f64 {
   d1 = _numberArg('fDist', 'd1', d1);
   d2 = _numberArg('fDist', 'd2', d2);
@@ -578,6 +590,7 @@ export function fIsfCore(q: f64, d1: f64, d2: f64, lnB: f64, logConst: f64): f64
   );
 }
 
+/** Return the F quantile at probability `p` for degrees of freedom `d1` and `d2`. */
 export function fQuantileScalar(p: f64, d1: f64, d2: f64): f64 {
   if (Number.isNaN(p) || Number.isNaN(d1) || Number.isNaN(d2)) return NaN;
   d1 = _numberArg('fDist', 'd1', d1);

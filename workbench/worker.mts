@@ -351,7 +351,7 @@ port.on('message', async (request: WorkerRequest) => {
         if (!cellsById.has(staleId)) cache.delete(staleId);
       }
 
-      const coordsKey = workbook.runtime.coordinates ? workbook.runtime.coordinates.join(',') : '';
+      const coordsKey = JSON.stringify(workbook.runtime.coordinates ?? null);
       let targetOrder = graph.executionOrder;
       if (only !== undefined) {
         const allowed = new Set(getAncestors(graph, only));
@@ -404,7 +404,9 @@ port.on('message', async (request: WorkerRequest) => {
           if (!deps) continue;
           for (let j = 0; j < deps.length; j++) {
             const depId = deps[j]!;
-            if (cachedIds.has(depId) && !seeded.has(depId)) {
+            // A verified session hit takes precedence over caller-supplied
+            // outputs, which can describe an earlier state of the same cell.
+            if (cachedIds.has(depId)) {
               seeded.set(depId, cache.get(depId)!.rawOutput);
             }
           }

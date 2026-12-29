@@ -99,6 +99,61 @@ describe('@danielsimonjr/mathts-typed-function', () => {
       expect(add(10, -5)).toBe(5);
     });
 
+    it('exposes signature metadata as a data property before first use', () => {
+      const twice = typed('twice', { number: (value: number) => 2 * value });
+      const descriptor = Object.getOwnPropertyDescriptor(twice, '_typedFunctionData');
+      expect(descriptor).toEqual({
+        value: twice._typedFunctionData,
+        writable: true,
+        enumerable: true,
+        configurable: true,
+      });
+      expect(twice(3)).toBe(6);
+      expect(twice._typedFunctionData).toBe(descriptor?.value);
+    });
+
+    it('supports sealing or freezing a dispatcher before first use', () => {
+      const make = () => typed('twice', { number: (value: number) => 2 * value });
+      const frozen = make();
+      Object.freeze(frozen);
+      expect(frozen(3)).toBe(6);
+      expect(frozen(4)).toBe(8);
+      expect(frozen._typedFunctionData.signatures).toHaveLength(1);
+
+      const sealed = make();
+      Object.seal(sealed);
+      const data = sealed._typedFunctionData;
+      expect(sealed(5)).toBe(10);
+      expect(sealed._typedFunctionData).toBe(data);
+    });
+
+    it('keeps fixed overloads ahead of overlapping rest arguments in the fast slots', () => {
+      const local = create();
+      const choose = local('choose', {
+        any: () => 'one',
+        'any, any': () => 'two',
+        'any, any, any': () => 'three',
+        '...number': () => 'rest',
+      });
+      expect(choose(1)).toBe('one');
+      expect(choose(1, 2)).toBe('two');
+      expect(choose(1, 2, 3)).toBe('three');
+      expect(choose(1, 2, 3, 4)).toBe('rest');
+      expect(choose._typedFunctionData.signatures[0].params[0].restParam).toBe(true);
+    });
+
+    it('keeps conversions captured at function creation', () => {
+      const local = create();
+      local.addConversion({ from: 'string', to: 'number', convert: Number });
+      const f = local('f', {
+        number: (n: number) => n + 1,
+        '...string': () => 'rest',
+      });
+      local.clearConversions();
+      expect(f('4')).toBe(5);
+      expect(f('4', '5')).toBe('rest');
+    });
+
     it('should create a custom typed instance using create', () => {
       const myTyped = create();
 

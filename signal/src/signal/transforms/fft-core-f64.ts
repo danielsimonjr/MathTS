@@ -192,11 +192,10 @@ function forwardTwiddles(n: i32): { cos: Float64Array; sin: Float64Array } {
 }
 
 /**
- * Radix-4 / mixed-radix Cooley-Tukey FFT core on flat Float64Arrays.
- *
- * Uses standard radix-2 bit-reversed order fused with the first stage (size 4 when log2(n) is
- * even, size 2 when odd), followed by radix-4 DIT stages. Uses cached exact cos/sin twiddles
- * from `forwardTwiddles(n)` so twiddle error stays bounded independent of index.
+ * Fuse pairs of radix-2 stages to halve the number of buffer passes. Keep
+ * the worker pool's exact operation order, including the quarter-turn twiddle.
+ * Replacing cos(pi/2) with zero or combining twiddles changes rounded results
+ * between the synchronous transform and computePool.fftBatch.
  */
 export function fftCoreFloat64(
   realIn: Float64Array,
@@ -213,335 +212,69 @@ export function fftCoreFloat64(
     return { real, imag };
   }
 
-  const bits: i32 = Math.round(Math.log2(n)) as i32;
-  const hasImag = imagIn !== undefined;
-
-  // Fused bit-reversal + initial trivial-twiddle stage:
-  // - even bits: fused bit-reversal + radix-4 stage (size = 4, 0 multiplications)
-  // - odd bits:  fused bit-reversal + radix-2 stage (size = 2, 0 multiplications)
-  let size: i32;
-  if ((bits & 1) === 0) {
-    const q = n >>> 2;
-    const h = n >>> 1;
-    const t3 = h + q;
-    const shiftBits = bits - 2;
-    if (!inverse) {
-      if (hasImag) {
-        for (let idx = 0, out = 0; idx < q; idx++, out += 4) {
-          const r = bitReverse(idx, shiftBits);
-          const i0 = r;
-          const i1 = r + h;
-          const i2 = r + q;
-          const i3 = r + t3;
-          const r0 = realIn[i0];
-          const m0 = imagIn[i0];
-          const r1 = realIn[i1];
-          const m1 = imagIn[i1];
-          const r2 = realIn[i2];
-          const m2 = imagIn[i2];
-          const r3 = realIn[i3];
-          const m3 = imagIn[i3];
-          const a0Re = r0 + r1;
-          const a0Im = m0 + m1;
-          const a1Re = r0 - r1;
-          const a1Im = m0 - m1;
-          const b0Re = r2 + r3;
-          const b0Im = m2 + m3;
-          const b1Re = r2 - r3;
-          const b1Im = m2 - m3;
-          real[out] = a0Re + b0Re;
-          imag[out] = a0Im + b0Im;
-          real[out + 1] = a1Re + b1Im;
-          imag[out + 1] = a1Im - b1Re;
-          real[out + 2] = a0Re - b0Re;
-          imag[out + 2] = a0Im - b0Im;
-          real[out + 3] = a1Re - b1Im;
-          imag[out + 3] = a1Im + b1Re;
-        }
-      } else {
-        for (let idx = 0, out = 0; idx < q; idx++, out += 4) {
-          const r = bitReverse(idx, shiftBits);
-          const r0 = realIn[r];
-          const r1 = realIn[r + h];
-          const r2 = realIn[r + q];
-          const r3 = realIn[r + t3];
-          const a0Re = r0 + r1;
-          const a1Re = r0 - r1;
-          const b0Re = r2 + r3;
-          const b1Re = r2 - r3;
-          real[out] = a0Re + b0Re;
-          imag[out] = 0;
-          real[out + 1] = a1Re;
-          imag[out + 1] = -b1Re;
-          real[out + 2] = a0Re - b0Re;
-          imag[out + 2] = 0;
-          real[out + 3] = a1Re;
-          imag[out + 3] = b1Re;
-        }
-      }
-    } else if (hasImag) {
-      for (let idx = 0, out = 0; idx < q; idx++, out += 4) {
-        const r = bitReverse(idx, shiftBits);
-        const i0 = r;
-        const i1 = r + h;
-        const i2 = r + q;
-        const i3 = r + t3;
-        const r0 = realIn[i0];
-        const m0 = imagIn[i0];
-        const r1 = realIn[i1];
-        const m1 = imagIn[i1];
-        const r2 = realIn[i2];
-        const m2 = imagIn[i2];
-        const r3 = realIn[i3];
-        const m3 = imagIn[i3];
-        const a0Re = r0 + r1;
-        const a0Im = m0 + m1;
-        const a1Re = r0 - r1;
-        const a1Im = m0 - m1;
-        const b0Re = r2 + r3;
-        const b0Im = m2 + m3;
-        const b1Re = r2 - r3;
-        const b1Im = m2 - m3;
-        real[out] = a0Re + b0Re;
-        imag[out] = a0Im + b0Im;
-        real[out + 1] = a1Re - b1Im;
-        imag[out + 1] = a1Im + b1Re;
-        real[out + 2] = a0Re - b0Re;
-        imag[out + 2] = a0Im - b0Im;
-        real[out + 3] = a1Re + b1Im;
-        imag[out + 3] = a1Im - b1Re;
-      }
-    } else {
-      for (let idx = 0, out = 0; idx < q; idx++, out += 4) {
-        const r = bitReverse(idx, shiftBits);
-        const r0 = realIn[r];
-        const r1 = realIn[r + h];
-        const r2 = realIn[r + q];
-        const r3 = realIn[r + t3];
-        const a0Re = r0 + r1;
-        const a1Re = r0 - r1;
-        const b0Re = r2 + r3;
-        const b1Re = r2 - r3;
-        real[out] = a0Re + b0Re;
-        imag[out] = 0;
-        real[out + 1] = a1Re;
-        imag[out + 1] = b1Re;
-        real[out + 2] = a0Re - b0Re;
-        imag[out + 2] = 0;
-        real[out + 3] = a1Re;
-        imag[out + 3] = -b1Re;
-      }
-    }
-    size = 16;
-  } else {
-    const h = n >>> 1;
-    const shiftBits = bits - 1;
-    if (hasImag) {
-      for (let idx = 0, out = 0; idx < h; idx++, out += 2) {
-        const r = bitReverse(idx, shiftBits);
-        const r0 = realIn[r];
-        const m0 = imagIn[r];
-        const r1 = realIn[r + h];
-        const m1 = imagIn[r + h];
-        real[out] = r0 + r1;
-        imag[out] = m0 + m1;
-        real[out + 1] = r0 - r1;
-        imag[out + 1] = m0 - m1;
-      }
-    } else {
-      for (let idx = 0, out = 0; idx < h; idx++, out += 2) {
-        const r = bitReverse(idx, shiftBits);
-        const r0 = realIn[r];
-        const r1 = realIn[r + h];
-        real[out] = r0 + r1;
-        imag[out] = 0;
-        real[out + 1] = r0 - r1;
-        imag[out + 1] = 0;
-      }
-    }
-    size = 8;
+  const bits = Math.log2(n);
+  const sign = inverse ? -1 : 1;
+  const { cos, sin } = forwardTwiddles(n);
+  for (let i = 0; i < n; i++) {
+    const j = bitReverse(i, bits);
+    real[j] = realIn[i];
+    if (imagIn !== undefined) imag[j] = imagIn[i];
   }
 
-  // Remaining radix-4 DIT stages (two radix-2 stages per memory pass).
-  if (size <= n) {
-    const { cos: twRe, sin: twIm } = forwardTwiddles(n);
-    for (; size <= n; size <<= 2) {
-      const q: i32 = size >>> 2;
-      const h: i32 = size >>> 1;
-      const t3: i32 = h + q;
-      const stride1: i32 = n / size;
-      const stride2: i32 = stride1 << 1;
+  // An odd stage count needs one unpaired butterfly pass.
+  if (bits & 1) {
+    const wi = sign * sin[0];
+    for (let i = 0; i < n; i += 2) {
+      const a = real[i];
+      const b = imag[i];
+      const c = real[i + 1] - imag[i + 1] * wi;
+      const d = real[i + 1] * wi + imag[i + 1];
+      real[i] = a + c;
+      imag[i] = b + d;
+      real[i + 1] = a - c;
+      imag[i + 1] = b - d;
+    }
+  }
 
-      if (!inverse) {
-        for (let start: i32 = 0; start < n; start += size) {
-          // j = 0: all twiddles are 1
-          {
-            const i0 = start;
-            const i1 = start + q;
-            const i2 = start + h;
-            const i3 = start + t3;
-            const r0 = real[i0];
-            const m0 = imag[i0];
-            const r1 = real[i1];
-            const m1 = imag[i1];
-            const r2 = real[i2];
-            const m2 = imag[i2];
-            const r3 = real[i3];
-            const m3 = imag[i3];
-            const a0Re = r0 + r1;
-            const a0Im = m0 + m1;
-            const a1Re = r0 - r1;
-            const a1Im = m0 - m1;
-            const b0Re = r2 + r3;
-            const b0Im = m2 + m3;
-            const b1Re = r2 - r3;
-            const b1Im = m2 - m3;
-            real[i0] = a0Re + b0Re;
-            imag[i0] = a0Im + b0Im;
-            real[i1] = a1Re + b1Im;
-            imag[i1] = a1Im - b1Re;
-            real[i2] = a0Re - b0Re;
-            imag[i2] = a0Im - b0Im;
-            real[i3] = a1Re - b1Im;
-            imag[i3] = a1Im + b1Re;
-          }
-          for (
-            let j: i32 = 1, k1 = stride1, k2 = stride2;
-            j < q;
-            j++, k1 += stride1, k2 += stride2
-          ) {
-            const i0 = start + j;
-            const i1 = i0 + q;
-            const i2 = i0 + h;
-            const i3 = i0 + t3;
+  for (let size = bits & 1 ? 8 : 4; size <= n; size *= 4) {
+    const q = size / 4;
+    const stride = n / size;
+    for (let start = 0; start < n; start += size) {
+      for (let j = 0, k = 0; j < q; j++, k += stride) {
+        const a = start + j;
+        const b = a + q;
+        const c = b + q;
+        const d = c + q;
 
-            const w1Re = twRe[k1];
-            const w1Im = twIm[k1];
-            const w2Re = twRe[k2];
-            const w2Im = twIm[k2];
-            const w3Re = w1Re * w2Re - w1Im * w2Im;
-            const w3Im = w1Re * w2Im + w1Im * w2Re;
+        // Transform the two half-blocks with the same twiddle.
+        const wr = cos[2 * k];
+        const wi = sign * sin[2 * k];
+        const br = real[b] * wr - imag[b] * wi;
+        const bi = real[b] * wi + imag[b] * wr;
+        const dr = real[d] * wr - imag[d] * wi;
+        const di = real[d] * wi + imag[d] * wr;
+        const ar = real[a];
+        const ai = imag[a];
+        const cr = real[c];
+        const ci = imag[c];
 
-            const r0 = real[i0];
-            const m0 = imag[i0];
-            const x1Re = real[i1];
-            const x1Im = imag[i1];
-            const x2Re = real[i2];
-            const x2Im = imag[i2];
-            const x3Re = real[i3];
-            const x3Im = imag[i3];
-
-            const p1Re = x1Re * w2Re - x1Im * w2Im;
-            const p1Im = x1Re * w2Im + x1Im * w2Re;
-            const p2Re = x2Re * w1Re - x2Im * w1Im;
-            const p2Im = x2Re * w1Im + x2Im * w1Re;
-            const p3Re = x3Re * w3Re - x3Im * w3Im;
-            const p3Im = x3Re * w3Im + x3Im * w3Re;
-
-            const a0Re = r0 + p1Re;
-            const a0Im = m0 + p1Im;
-            const a1Re = r0 - p1Re;
-            const a1Im = m0 - p1Im;
-            const b0Re = p2Re + p3Re;
-            const b0Im = p2Im + p3Im;
-            const b1Re = p2Re - p3Re;
-            const b1Im = p2Im - p3Im;
-
-            real[i0] = a0Re + b0Re;
-            imag[i0] = a0Im + b0Im;
-            real[i1] = a1Re + b1Im;
-            imag[i1] = a1Im - b1Re;
-            real[i2] = a0Re - b0Re;
-            imag[i2] = a0Im - b0Im;
-            real[i3] = a1Re - b1Im;
-            imag[i3] = a1Im + b1Re;
-          }
-        }
-      } else {
-        for (let start: i32 = 0; start < n; start += size) {
-          // j = 0: all twiddles are 1
-          {
-            const i0 = start;
-            const i1 = start + q;
-            const i2 = start + h;
-            const i3 = start + t3;
-            const r0 = real[i0];
-            const m0 = imag[i0];
-            const r1 = real[i1];
-            const m1 = imag[i1];
-            const r2 = real[i2];
-            const m2 = imag[i2];
-            const r3 = real[i3];
-            const m3 = imag[i3];
-            const a0Re = r0 + r1;
-            const a0Im = m0 + m1;
-            const a1Re = r0 - r1;
-            const a1Im = m0 - m1;
-            const b0Re = r2 + r3;
-            const b0Im = m2 + m3;
-            const b1Re = r2 - r3;
-            const b1Im = m2 - m3;
-            real[i0] = a0Re + b0Re;
-            imag[i0] = a0Im + b0Im;
-            real[i1] = a1Re - b1Im;
-            imag[i1] = a1Im + b1Re;
-            real[i2] = a0Re - b0Re;
-            imag[i2] = a0Im - b0Im;
-            real[i3] = a1Re + b1Im;
-            imag[i3] = a1Im - b1Re;
-          }
-          for (
-            let j: i32 = 1, k1 = stride1, k2 = stride2;
-            j < q;
-            j++, k1 += stride1, k2 += stride2
-          ) {
-            const i0 = start + j;
-            const i1 = i0 + q;
-            const i2 = i0 + h;
-            const i3 = i0 + t3;
-
-            const w1Re = twRe[k1];
-            const w1Im = -twIm[k1];
-            const w2Re = twRe[k2];
-            const w2Im = -twIm[k2];
-            const w3Re = w1Re * w2Re - w1Im * w2Im;
-            const w3Im = w1Re * w2Im + w1Im * w2Re;
-
-            const r0 = real[i0];
-            const m0 = imag[i0];
-            const x1Re = real[i1];
-            const x1Im = imag[i1];
-            const x2Re = real[i2];
-            const x2Im = imag[i2];
-            const x3Re = real[i3];
-            const x3Im = imag[i3];
-
-            const p1Re = x1Re * w2Re - x1Im * w2Im;
-            const p1Im = x1Re * w2Im + x1Im * w2Re;
-            const p2Re = x2Re * w1Re - x2Im * w1Im;
-            const p2Im = x2Re * w1Im + x2Im * w1Re;
-            const p3Re = x3Re * w3Re - x3Im * w3Im;
-            const p3Im = x3Re * w3Im + x3Im * w3Re;
-
-            const a0Re = r0 + p1Re;
-            const a0Im = m0 + p1Im;
-            const a1Re = r0 - p1Re;
-            const a1Im = m0 - p1Im;
-            const b0Re = p2Re + p3Re;
-            const b0Im = p2Im + p3Im;
-            const b1Re = p2Re - p3Re;
-            const b1Im = p2Im - p3Im;
-
-            real[i0] = a0Re + b0Re;
-            imag[i0] = a0Im + b0Im;
-            real[i1] = a1Re - b1Im;
-            imag[i1] = a1Im + b1Re;
-            real[i2] = a0Re - b0Re;
-            imag[i2] = a0Im - b0Im;
-            real[i3] = a1Re + b1Im;
-            imag[i3] = a1Im - b1Re;
-          }
-        }
+        // Combine the half-blocks at offsets j and j + q.
+        const vr = cos[k];
+        const vi = sign * sin[k];
+        const ur = cos[k + n / 4];
+        const ui = sign * sin[k + n / 4];
+        const pr = (cr + dr) * vr - (ci + di) * vi;
+        const pi = (cr + dr) * vi + (ci + di) * vr;
+        const rr = (cr - dr) * ur - (ci - di) * ui;
+        const ri = (cr - dr) * ui + (ci - di) * ur;
+        real[a] = ar + br + pr;
+        imag[a] = ai + bi + pi;
+        real[c] = ar + br - pr;
+        imag[c] = ai + bi - pi;
+        real[b] = ar - br + rr;
+        imag[b] = ai - bi + ri;
+        real[d] = ar - br - rr;
+        imag[d] = ai - bi - ri;
       }
     }
   }

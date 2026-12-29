@@ -2,7 +2,7 @@
  * Isolated Node gate for #1157: rank(A) of a 100 x 100 matrix vs the full singular-value rule.
  * Limit and round counts: tools/test/wall-clock-gates.json ("rank-vs-svd").
  * The baseline arm counts the singular values above max(S) * max(m, n) * eps; the candidate arm
- * is rank(), which decides by a QR with column pivoting and uses the SVD only near the cutoff.
+ * is rank(), which uses shifted Cholesky or pivoted QR when they certify a rank, then SVD.
  * stdout: one JSON line, see reportGate.
  */
 import { rank } from '../../dist/index.js';

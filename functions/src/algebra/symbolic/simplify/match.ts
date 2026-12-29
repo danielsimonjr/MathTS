@@ -60,8 +60,10 @@ export function createMatcher(
     const cached = cache.get(node);
     if (cached !== undefined) return cached;
     let key: string;
+    // Quote text fields so punctuation inside a name or literal cannot act as
+    // structural delimiters, e.g. h("1,S:y") and h("1", y) must stay distinct.
     if (isSymbolNode(node)) {
-      key = `S:${(node as SymbolNode).name}`;
+      key = `S:${JSON.stringify(node.name)}`;
     } else if (isConstantAstNode(node)) {
       const v = (node as ConstantNode).value;
       if (typeof v === 'number') {
@@ -69,7 +71,7 @@ export function createMatcher(
       } else if (typeof v === 'bigint') {
         key = `Ci:${v}`;
       } else if (typeof v === 'string') {
-        key = `Cs:${v}`;
+        key = `Cs:${JSON.stringify(v)}`;
       } else {
         key = `Co:${JSON.stringify(v, replacer)}`;
       }
@@ -81,7 +83,7 @@ export function createMatcher(
         if (i > 0) parts += ',';
         parts += astKey(args[i], cache);
       }
-      key = `O:${op.op}:${op.fn}:${(op as NodeLike).implicit ? '1' : '0'}(${parts})`;
+      key = `O:${JSON.stringify(op.op)}:${JSON.stringify(op.fn)}:${(op as NodeLike).implicit ? '1' : '0'}(${parts})`;
     } else if (isFunctionNode(node)) {
       const args = node.args;
       let parts = '';
@@ -89,7 +91,7 @@ export function createMatcher(
         if (i > 0) parts += ',';
         parts += astKey(args[i], cache);
       }
-      key = `F:${node.name}(${parts})`;
+      key = `F:${JSON.stringify(node.name)}(${parts})`;
     } else {
       key = `X:${JSON.stringify(node, replacer)}`;
     }

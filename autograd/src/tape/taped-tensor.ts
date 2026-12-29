@@ -120,14 +120,19 @@ export class TapedTensor {
   relu(): TapedTensor {
     const primalData = this.primal;
     const out = new Float64Array(primalData.length);
+    // Both input and output buffers are public. Save only the forward activation mask.
+    const active = new Uint8Array(primalData.length);
     for (let i = 0; i < out.length; i++) {
       const x = primalData[i];
-      out[i] = x > 0 ? x : 0;
+      if (x > 0) {
+        out[i] = x;
+        active[i] = 1;
+      }
     }
     const thisGradSlot = this.inputSlot();
     const { id } = this.tape.record([this.id], out.length, (outputGrad) => {
       for (let i = 0; i < outputGrad.length; i++) {
-        if (primalData[i] > 0) thisGradSlot[i] += outputGrad[i];
+        if (active[i]) thisGradSlot[i] += outputGrad[i];
       }
     });
     return new TapedTensor(this.shape, out, this.tape, id);
@@ -669,8 +674,9 @@ export class TapedTensor {
     const batchShape = aShape.slice(0, rankA - 2);
     const yShape = [...batchShape, m, n];
 
-    const aPrimalData = this.primal;
-    const bPrimalData = other.primal;
+    // The adjoints need the forward values even if callers later write to .data.
+    const aPrimalData = new Float64Array(this.primal);
+    const bPrimalData = new Float64Array(other.primal);
     const yData = _batchedMatmul(aPrimalData, bPrimalData, aShape, bShape);
 
     const aGradSlot = this.inputSlot();
@@ -708,8 +714,8 @@ export class TapedTensor {
     for (let axis = 0; axis < rankA - 1; axis++) rows *= this.shape[axis];
     const aFlat = [rows, k];
     const yFlat = [rows, n];
-    const aPrimal = this.primal;
-    const bPrimal = other.primal;
+    const aPrimal = new Float64Array(this.primal);
+    const bPrimal = new Float64Array(other.primal);
     const yData = _batchedMatmul(aPrimal, bPrimal, aFlat, other.shape);
 
     const aGradSlot = this.inputSlot();

@@ -1,13 +1,11 @@
 # MathTS Scientific Workbook Format Specification
 
-> **Status:** Design draft (December 2025; revised December 28, 2026 to align rendering
-> with FourJS and SciEngJS). The shipped v1 runtime is the headless `mtsw` CLI and
-> `@danielsimonjr/mathts-workbook` library — YAML notebooks, MathTS expression cells,
-> SVG/TikZ charts via `@danielsimonjr/mathts-plot`, and no browser/WebGPU GUI, FourJS,
-> SciEngJS, or plugin registry in `workbook/src` (desktop UI and FourJS/SciEngJS
-> rendering live in `@danielsimonjr/mathts-workbench`; see
-> [MATHTS_WORKBENCH_SPECIFICATION.md](./MATHTS_WORKBENCH_SPECIFICATION.md) and
-> `workbook/README.md`).
+> **Status:** Design draft (December 2025, revised December 28, 2026). The
+> [Workbook library and `mtsw` CLI](../../../workbook/README.md) support v1.0 and
+> v2.0 YAML, MathTS expression cells and headless SVG/TikZ charts. The
+> [Workbench desktop app and Node API](../../../workbench/README.md) provide
+> FourJS scenes and SciEngJS rendering. Section 5 below distinguishes workbook
+> validation from rendering. Other portions of this draft describe design goals.
 
 ## `.mtsw` — MathTS Scientific Workbook
 
@@ -23,7 +21,7 @@
 The MathTS Scientific Workbook (`.mtsw`) is a YAML-based, human-readable, Git-friendly document format designed for scientific computing. It combines:
 
 - **Maple/Mathematica-style** symbolic and numeric computation
-- **FourJS** 3D visualization and **SciEngJS** 2D scientific graphics (with headless SVG/TikZ 2D charts via `@danielsimonjr/mathts-plot`)
+- **Scientific visualization** with headless SVG/TikZ charts via `@danielsimonjr/mathts-plot` and separate FourJS and SciEngJS rendering APIs in Workbench
 - **Reactive execution** (à la Observable/marimo)
 - **Publication-ready output** (LaTeX, PDF, HTML)
 - **TypeScript-native** runtime (no Python dependency)
@@ -140,7 +138,7 @@ outputs:
 
 ### 5. Visualization Cell (FourJS / SciEngJS / `@danielsimonjr/mathts-plot`)
 
-**Shipped v1 (2D charts via `@danielsimonjr/mathts-plot`):** Headless declarative YAML specs (`type: line | scatter | bar`, validated by `validateChartSpecs()`) rendered to inline SVG (HTML/Jupyter) or TikZ (LaTeX/PDF):
+**2D charts in v1.0 and v2.0.** A `visualization` cell contains a YAML mapping inside its text block. With `renderer: plot` or no renderer, choose `line`, `scatter` or `bar`. Set `x.data` and `y.data` to arrays or cell IDs. Headless exports use `@danielsimonjr/mathts-plot` for inline SVG in HTML and Jupyter, and TikZ in LaTeX and PDF. This excerpt uses the `lambdas` and `nus` cells from [the speed of light example](../../../examples/lightspeed.mtsw).
 
 ```yaml
 - visualization: |
@@ -152,28 +150,32 @@ outputs:
   depends_on: [lambdas, nus]
 ```
 
-**Target v2 (FourJS 3D scenes & SciEngJS scientific graphics):** As specified in the [Workbench v3.0.0 Specification](./MATHTS_WORKBENCH_SPECIFICATION.md) (§3.3, §7–§9, §14), future `visualization` cells select **FourJS** (`github.com/danielsimonjr/fourJS`, `@danielsimonjr/fourjs-*`) for interactive 3D scenes (WebGPU-first backend fallback and planned `.gltf`/`.glb`/`.usda` scene exports) and **SciEngJS** (`github.com/danielsimonjr/SciengJS`, `@danielsimonjr/sciengjs`) for 2D scientific graphics, Graphviz diagrams, and offline equation/figure rendering:
+**FourJS and SciEngJS specifications.** The following v2.0 workbook uses two forms accepted by `validateChartSpecs()`. Place `renderer` inside the `visualization` block. The outer `id` and `depends_on` fields belong to the workbook cell.
 
 ```yaml
-# Target 3D scene cell (renderer: fourjs; scene cell schema/API not yet finalized)
-- visualization: |
-    # FourJS 3D scene specification (surfaces, geodesics, vector fields, tensor glyphs)
-  id: viz-3d
-  renderer: fourjs
-  interactive: true
-  export_formats: [png, svg, gltf, glb, usda]
+version: '2.0'
+cells:
+  - data: '[[0, 1], [1, 2]]'
+    id: grid
+  - visualization: |
+      renderer: fourjs
+      sceneType: surface
+      data: { values: grid }
+      camera: { position: [3, 3, 3], target: [0, 0, 0] }
+      bounds: { x: [-1, 1], y: [-1, 1] }
+    id: surf
+    depends_on: [grid]
+  - visualization: |
+      renderer: sciengjs
+      engine: dot
+      source: 'digraph { a -> b }'
+    id: graph
 ```
 
-```yaml
-# Target 2D scientific graphic / diagram cell (renderer: sciengjs; cell schema not yet finalized)
-- visualization: |
-    # SciEngJS 2D scientific graphic or diagram specification (e.g., Graphviz DOT, plots, figures)
-  id: viz-2d
-  renderer: sciengjs
-  export_formats: [png, svg]
-```
+- **FourJS** requires `sceneType`. The validator accepts `surface`, `parametric`, `curve3d`, `vectorField`, `tensorGlyph`, `spacetime` and `custom`. It checks cell references and requires mappings for `camera` and `bounds` when supplied. Workbench’s `buildScientificScene()` implements the six named scene types. For the surface above, resolve the grid values and pass `kind: 'surface'`, coordinate arrays `x` and `y`, and the grid as `z`. There is no built-in `custom` builder.
+- **SciEngJS** accepts `engine` or `format` with `dot`, `smiles`, `mol`, `mathml` or `cad`. Supply nonempty `source` text or reference an existing cell with `data`. The Workbench API uses `type` for the input and `format` for the output, as in `renderSciEngDiagram({ type: 'dot', source: 'digraph { a -> b }', format: 'svg' })`.
 
-> **Implementation status:** `@danielsimonjr/mathts-workbench` currently ships `@danielsimonjr/fourjs-core` (command bus), `@danielsimonjr/fourjs-ui` (library tabs and scientific keypad), and `@danielsimonjr/sciengjs` (offline worker MathML → PNG equation previews). Interactive FourJS 3D viewports (`@danielsimonjr/fourjs-scene`, `@danielsimonjr/fourjs-render-webgpu`, `@danielsimonjr/fourjs-serialization`) and in-app SciEngJS diagram/2D graphic rendering remain target/planned.
+**What appears on screen.** Workbench renders equation previews and the workbook dependency graph offline with SciEngJS. **3D View** displays a FourJS sample surface. The desktop SVG, glTF, GLB and USDA scene exports use that sample, even when SVG is selected from **Graph**. Choose DOT to export the dependency graph. Connecting these views to an arbitrary `visualization` cell remains planned. Headless workbook exports render the classic charts described above. See the [Workbench rendering and export specification](./MATHTS_WORKBENCH_SPECIFICATION.md) for the available APIs.
 
 ### 6. Data Cell
 
@@ -300,15 +302,15 @@ mtsw serve workbook.mtsw --port 3000
 
 ## Comparison with Existing Formats
 
-| Feature           | `.mtsw`   | ipyaml  | Jupyter  | Maple     | Observable |
-| ----------------- | --------- | ------- | -------- | --------- | ---------- |
-| Human-readable    | ✅ YAML   | ✅ YAML | ❌ JSON  | ❌ Binary | ✅ JS      |
-| Git-friendly      | ✅        | ✅      | ❌       | ❌        | ✅         |
-| Reactive          | ✅        | ❌      | ❌       | Partial   | ✅         |
-| Tensor notation   | ✅ Native | ❌      | ❌       | ✅        | ❌         |
-| 3D Visualization  | ✅ FourJS | ❌      | Via libs | ✅        | Via libs   |
-| WASM/GPU accel    | ✅        | ❌      | ❌       | ❌        | ❌         |
-| TypeScript native | ✅        | ❌      | ❌       | ❌        | ✅         |
+| Feature           | `.mtsw`              | ipyaml  | Jupyter  | Maple     | Observable |
+| ----------------- | -------------------- | ------- | -------- | --------- | ---------- |
+| Human-readable    | ✅ YAML              | ✅ YAML | ❌ JSON  | ❌ Binary | ✅ JS      |
+| Git-friendly      | ✅                   | ✅      | ❌       | ❌        | ✅         |
+| Reactive          | ✅                   | ❌      | ❌       | Partial   | ✅         |
+| Tensor notation   | ✅ Native            | ❌      | ❌       | ✅        | ❌         |
+| 3D Visualization  | FourJS via Workbench | ❌      | Via libs | ✅        | Via libs   |
+| WASM/GPU accel    | ✅                   | ❌      | ❌       | ❌        | ❌         |
+| TypeScript native | ✅                   | ❌      | ❌       | ❌        | ✅         |
 
 ---
 
@@ -323,7 +325,9 @@ The scaffolding includes:
 - [x] **CLI tool** (`src/cli.ts`)
 - [x] **Example workbook** (`examples/schwarzschild-geodesics.mtsw`)
 - [ ] MathTS integration
-- [ ] FourJS 3D visualization viewport & expanded SciEngJS 2D/scientific graphics bindings (`@danielsimonjr/fourjs-core`/`fourjs-ui` and `@danielsimonjr/sciengjs` equation previews are shipped in `@danielsimonjr/mathts-workbench`; headless 2D SVG/TikZ charts via `@danielsimonjr/mathts-plot` are shipped in `@danielsimonjr/mathts-workbook`)
+- [x] Headless SVG/TikZ charts and validation of FourJS scene and SciEngJS diagram specifications in `@danielsimonjr/mathts-workbook`
+- [x] FourJS scene builders, interactive sample viewport and scene exports, plus SciEngJS equation previews and dependency graphs in `@danielsimonjr/mathts-workbench`
+- [ ] Display a selected workbook cell’s scene or diagram in the desktop visualization pane
 - [ ] Web UI (Monaco + reactive rendering)
 - [ ] LaTeX/PDF export
 
@@ -334,7 +338,7 @@ The scaffolding includes:
 1. **Review this spec** — Does it capture the vision?
 2. **Create the MathTS repo** — Integrate workbook package
 3. **Build tensor engine** — WASM-accelerated computation
-4. **Add visualization** — FourJS 3D viewport bindings and expanded SciEngJS 2D/scientific graphics integration (see [Workbench v3.0.0 Specification](./MATHTS_WORKBENCH_SPECIFICATION.md))
+4. **Connect visualization cells** — Resolve workbook data references, pass the resulting scene or diagram to the [Workbench rendering APIs](./MATHTS_WORKBENCH_SPECIFICATION.md) and export the selected result.
 5. **Build web UI** — Monaco editor + reactive cells
 
 ---

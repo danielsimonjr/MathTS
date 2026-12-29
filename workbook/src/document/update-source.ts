@@ -195,18 +195,15 @@ export function updateSourceDetailed(
   const additions = new Set(next.cells.filter(wasAdded).map((cell) => cell.id));
   let text: string | undefined;
   let document: Document | undefined;
-  let before: Workbook | undefined;
+  let before = prior?.workbook;
   let decodedValue: unknown;
   let hasDecodedValue = false;
 
   const ensureBeforeAndDocument = (needDoc: boolean): void => {
     if (before && (!needDoc || document)) return;
-    if (!before && prior) {
-      before = prior.workbook;
-      if (needDoc) {
-        document = prior.takeDocument?.();
-      }
-    }
+    // Comparing models does not consume the tree. Claim it only when an
+    // annotation check or edit needs the original YAML nodes.
+    if (needDoc) document ??= prior?.takeDocument?.();
     if (!before || (needDoc && !document)) {
       text ??= new TextDecoder('utf-8', { fatal: true }).decode(source);
       const decoded = decodeYaml(text);

@@ -845,8 +845,10 @@ export function histogram(
     edges[binCount] = hi;
     numBins = binCount;
     if (span > 0 && Number.isFinite(span)) {
-      isUniform = true;
       invWidth = binCount / span;
+      // Fall back to edge comparisons when the reciprocal overflows. At the
+      // first edge the arithmetic index would otherwise be 0 * Infinity.
+      isUniform = Number.isFinite(invWidth);
     }
   }
 

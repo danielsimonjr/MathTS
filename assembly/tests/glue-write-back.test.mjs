@@ -200,6 +200,23 @@ for (const [label, wasm] of [
     assert.deepEqual(Array.from(out), [8, 2]);
   });
 
+  t('radix sort writes back and keeps stable ranks for signed zeros and NaNs', () => {
+    const values = [NaN, 0, -0, -3, Infinity, -Infinity, 2, NaN, 1, Number.MIN_VALUE];
+    for (const length of [256, 259]) {
+      const input = Float64Array.from({ length }, (_, i) => values[i % values.length]);
+      const order = [...input.keys()].sort(
+        (i, j) => Number.isNaN(input[i]) - Number.isNaN(input[j]) || input[i] - input[j]
+      );
+      const ranks = new Int32Array(length);
+      order.forEach((index, rank) => (ranks[index] = rank));
+      assert.deepEqual([...wasm.argsort_f64(input)], order);
+      assert.deepEqual(wasm.rank_f64(input), ranks);
+      const expected = input.slice().sort();
+      assert.deepEqual(wasm.sort_f64(input), expected);
+      assert.deepEqual(input, expected);
+    }
+  });
+
   t('an input parameter is bit-equal after the call', () => {
     const a = f64(1, -0, 3, 4);
     const b = f64(5, 6, 7, NaN);

@@ -19,6 +19,22 @@ describe('core Unit — parsing & value', () => {
     expect(Unit.parse('4e2 cm/s^2').toString()).toContain('cm');
   });
 
+  it('preserves constructor property order when cloning or reusing a parsed unit', () => {
+    const expected = Object.getOwnPropertyNames(new Unit());
+    const reading = Unit.parse('5 cm');
+    expect(Object.getOwnPropertyNames(reading.clone())).toEqual(expected);
+    Unit.parse('cm');
+    expect(Object.getOwnPropertyNames(Unit.parse('cm'))).toEqual(expected);
+  });
+
+  it('keeps scale memoization off units, their definitions and prefixes', () => {
+    const reading = new Unit(2, 'cm');
+    const component = reading.units[0]!;
+    for (const object of [reading, component.unit, component.prefix]) {
+      expect(Object.getOwnPropertySymbols(object)).toEqual([]);
+    }
+  });
+
   it('reports numeric value in a requested unit', () => {
     expect(new Unit(2, 'km').toNumeric('m')).toBe(2000);
   });

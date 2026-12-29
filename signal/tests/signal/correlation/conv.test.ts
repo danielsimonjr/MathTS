@@ -108,6 +108,23 @@ describe('Convolution', () => {
     });
 
     describe('Direct vs FFT consistency', () => {
+      it('checks oversized FFT lengths before allocating or reading either input', () => {
+        const sparse = new Array<number>(2 ** 30 + 1);
+        expect(() => convFFT(sparse, [1])).toThrow(/convFFT: result too large/);
+        expect(convFFT([1], sparse, 'valid')).toEqual([]);
+      });
+
+      it('matches direct convolution after packing an uneven real input into the FFT', () => {
+        const x = Float64Array.from({ length: 89 }, (_, i) => Math.sin(i));
+        const h = [0.25, 1, -0.5, 0.125];
+        for (const mode of ['full', 'same', 'valid'] as const) {
+          const direct = convDirect(x, h, mode);
+          const actual = convFFT(x, h, mode);
+          expect(actual).toHaveLength(direct.length);
+          for (let i = 0; i < actual.length; i++) expect(actual[i]).toBeCloseTo(direct[i], 11);
+        }
+      });
+
       it('should produce same results with both methods', () => {
         const x = [1, 2, 3, 4, 5, 6, 7, 8];
         const h = [1, 2, 1];

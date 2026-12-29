@@ -301,6 +301,23 @@ describe('#1614 polynomial core (FN-POLY-1)', () => {
   // Rows 1 & 2: conv & deconv
   // =========================================================================
   describe('conv & deconv (Rows 1-2)', () => {
+    it('preserves small leading coefficients and exact zeros across the FFT threshold', () => {
+      const a = new Array<number>(64).fill(0);
+      a[0] = 1e14;
+      a[63] = 1;
+      const product = new Array<number>(127).fill(0);
+      product[0] = a[0] * a[0];
+      product[63] = 2e14;
+      product[126] = 1;
+      expect(polypow(a, 2)).toEqual(product);
+      expect(conv(a, a)).toEqual(product);
+      a[0] = 1;
+      product[0] = 1;
+      product[63] = 2;
+      expect(polypow(a, 2)).toEqual(product);
+      closeNested(conv(a, a), product, 1e-12);
+    });
+
     it('conv matches MATLAB full/same/valid shapes', () => {
       for (const tc of fixture.conv) {
         closeNested(conv(tc.u, tc.v, tc.shape), tc.expected, 1e-12);

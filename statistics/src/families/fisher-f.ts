@@ -1,6 +1,6 @@
 import { prefixedDomainError } from '@danielsimonjr/mathts-core/factory-substrate';
 import { _lgamma, betaincClosedScalar, digammaScalar } from '@danielsimonjr/mathts-core/special';
-import { fIsfCore, fQuantileCore } from './scalar-quantiles.js';
+import { fIsfCore, fQuantileCore } from './family-core/scalar-quantiles.js';
 import { type f64, type SampleNOptions, type Distribution } from './types.js';
 import { _sampleNDispatch } from './sampling.js';
 import { _noIgnoredOptions, _numberArg } from './arguments.js';

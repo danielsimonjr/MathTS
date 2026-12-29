@@ -21,7 +21,7 @@ import {
   normalQuantileScalar,
   studentTCdfScalar,
   studentTQuantileScalar,
-} from '../families/scalar-quantiles.js';
+} from '../families/family-core/scalar-quantiles.js';
 import { betaincClosedScalar, gammaincpScalar } from '@danielsimonjr/mathts-core/special';
 
 /** Standard (or general) normal quantile (inverse CDF). */

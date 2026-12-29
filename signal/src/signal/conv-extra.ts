@@ -154,7 +154,7 @@ function fullFftConvolveND(
   }
   assertAllocSize(fn, fullShape);
 
-  // Fast 1-D path: real-input radix-4 FFT + in-place frequency multiply + flat crop.
+  // Fast 1-D path: packed real FFT + in-place frequency multiply + flat crop.
   if (ndim === 1 && axes.length === 1) {
     const fullLen = fullShape[0];
     const fftLen = fftLens[0];

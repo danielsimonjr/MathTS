@@ -1,5 +1,6 @@
 import { factory, createEmptyMap, createMap } from '@danielsimonjr/mathts-core/internal';
 import {
+  configView,
   isParenthesisNode,
   type TypedFunction,
 } from '@danielsimonjr/mathts-core/factory-substrate';
@@ -267,6 +268,7 @@ const buildSimplify =
 
     const defaultRules = simplify.rules.slice();
     const defaultRulesJson = JSON.stringify(defaultRules);
+    const defaultContextJson = JSON.stringify(defaultContext);
 
     /** Snapshot of a rule entry so cached compiled rule lists detect any in-place mutation. */
     type RuleEntrySnapshot =
@@ -330,7 +332,6 @@ const buildSimplify =
 
     /** WeakMap cache for custom rule arrays (e.g. `rationalize`) keyed by array reference. */
     interface CustomRuleCacheEntry {
-      context: SimplifyContext | undefined;
       snapshot: RuleEntrySnapshot[];
       built: ParsedRule[];
     }
@@ -553,9 +554,16 @@ const buildSimplify =
       const selectedRules = rules || simplify.rules!;
       let res = removeParens(resolve(expr, scope));
       const usesDefaultRules = canonicalForms && (!rules || rules === simplify.rules);
+      // Parsed literals capture the active numeric type. Reuse only ordinary
+      // number rules, so a runWithConfig overlay cannot borrow or seed them.
+      // Associativity and commutativity also determine the expanded patterns.
+      const canCacheRules =
+        configView.number === 'number' &&
+        options.context === undefined &&
+        JSON.stringify(defaultContext) === defaultContextJson;
       const isUnmodifiedDefault =
         usesDefaultRules &&
-        options.context === undefined &&
+        canCacheRules &&
         snapshotMatchesRules(defaultRuleSnapshot, selectedRules);
       if (canonicalForms && !debug && isUnmodifiedDefault) {
         const sum = distinctSymbolSum(res);
@@ -589,19 +597,14 @@ const buildSimplify =
           cachedDefaultBuilt = _buildRules(effectiveRules, undefined);
         }
         builtRules = cachedDefaultBuilt;
-      } else if (!usesDefaultRules && Array.isArray(selectedRules)) {
+      } else if (!usesDefaultRules && canCacheRules && Array.isArray(selectedRules)) {
         const hit = customRulesCache.get(selectedRules);
-        if (
-          hit &&
-          hit.context === options.context &&
-          snapshotMatchesRules(hit.snapshot, selectedRules)
-        ) {
+        if (hit && snapshotMatchesRules(hit.snapshot, selectedRules)) {
           builtRules = hit.built;
         } else {
           _lastsym = 0;
           builtRules = _buildRules(selectedRules, options.context);
           customRulesCache.set(selectedRules, {
-            context: options.context,
             snapshot: selectedRules.map(snapshotRuleEntry),
             built: builtRules,
           });

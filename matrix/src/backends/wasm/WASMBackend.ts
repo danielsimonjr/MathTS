@@ -277,6 +277,9 @@ class AsAllocCache {
 }
 
 const MAX_AS_BYTE_LENGTH = 0x7fffffff;
+// AssemblyScript's wasm32 __new caps a single object at 1 GiB minus the
+// 4-byte block and 16-byte object headers (std/assembly/rt/common.ts).
+const MAX_AS_SCRATCH_BYTES = (1 << 30) - 20;
 
 function allocHeader<T extends Float64Array | Int32Array>(
   module: AsModule,
@@ -447,9 +450,11 @@ export class WASMBackend implements MatrixBackend {
     ) {
       return this.flatScratchPtr;
     }
-    const cap = Math.min(MAX_AS_BYTE_LENGTH, Math.max(needBytes, this.flatScratchCap * 2, 4096));
+    const doubled = this.flatScratchCap * 2;
+    const cap = Math.max(needBytes, doubled <= MAX_AS_SCRATCH_BYTES ? doubled : 0, 4096);
     const ptr = mod.__new(cap, 1) >>> 0;
     mod.__pin(ptr);
+    if (this.flatScratchPtr) mod.__unpin(this.flatScratchPtr);
     this.flatScratchPtr = ptr;
     this.flatScratchCap = cap;
     return ptr;
@@ -620,12 +625,15 @@ export class WASMBackend implements MatrixBackend {
     // matmul is the one op where the SIMD kernel wins (9–12×); opt into WASM explicitly.
     const { wasm } = getConfig().backends;
     const outElems = a.rows * b.cols;
+    // Align using number arithmetic. Signed bitwise alignment can wrap the
+    // combined input sizes before the single-allocation limit is checked.
+    const bOff = Math.ceil((a.rows * a.cols * 8) / 16) * 16;
+    const cOff = bOff + Math.ceil((b.rows * b.cols * 8) / 16) * 16;
+    const totalBytes = cOff + outElems * 8;
     if (
       !this.isReady() ||
       a.rows * a.cols * b.cols < (wasm.operationThresholds?.multiply ?? wasm.threshold) ||
-      a.rows * a.cols * 8 > MAX_AS_BYTE_LENGTH ||
-      b.rows * b.cols * 8 > MAX_AS_BYTE_LENGTH ||
-      outElems * 8 > MAX_AS_BYTE_LENGTH
+      totalBytes > MAX_AS_SCRATCH_BYTES
     ) {
       return jsBackend.multiply(a, b);
     }
@@ -633,19 +641,8 @@ export class WASMBackend implements MatrixBackend {
     const mod = this.wasmModule!;
     const aData = denseContiguousData(a);
     const bData = denseContiguousData(b);
-    const aBytes = aData.length * 8;
-    const bBytes = bData.length * 8;
-    const cBytes = outElems * 8;
-    // Align each sub-region to 16 bytes for v128 loads/stores.
-    const aOff = 0;
-    const bOff = (aBytes + 15) & ~15;
-    const cOff = (bOff + bBytes + 15) & ~15;
-    const totalBytes = cOff + cBytes;
-    if (totalBytes > MAX_AS_BYTE_LENGTH) {
-      return jsBackend.multiply(a, b);
-    }
     const base = this.ensureFlatScratch(mod, totalBytes);
-    const aPtr = base + aOff;
+    const aPtr = base;
     const bPtr = base + bOff;
     const cPtr = base + cOff;
     const buf = mod.memory.buffer;

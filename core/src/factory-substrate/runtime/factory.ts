@@ -1,3 +1,4 @@
+import { pickShallow } from '../../collections/object.js';
 import { MathError } from '../../error/MathError.js';
 import { formatErrorMessage } from '../../error/messages.js';
 
@@ -100,43 +101,14 @@ export function factory<TDeps extends object = Record<string, unknown>, TResult 
   create: CreateFunction<TDeps, TResult>,
   meta?: FactoryMeta
 ): FactoryFunction<TResult> {
-  // Precompute stripped and required dependency names once at factory definition time
-  // instead of re-allocating `.map()` / `.filter()` arrays on every factory instantiation.
-  const depCount = dependencies.length;
-  const strippedDeps: string[] = new Array(depCount);
-  const requiredDeps: string[] = [];
-  for (let i = 0; i < depCount; i++) {
-    const dep = dependencies[i];
-    if (dep.charCodeAt(0) === 63) {
-      strippedDeps[i] = dep.slice(1);
-    } else {
-      strippedDeps[i] = dep;
-      requiredDeps.push(dep);
-    }
-  }
-  const reqCount = requiredDeps.length;
+  // Reuse the stripped names while retaining pickShallow's dependency access
+  // order and mathjs-compatible diagnostics for a missing scope.
+  const strippedDeps = dependencies.map(stripOptionalNotation);
 
   function assertAndCreate(scope: Record<string, unknown>): TResult {
-    // we only pass the requested dependencies to the factory function
-    // to prevent functions to rely on dependencies that are not explicitly
-    // requested.
-    const deps: Record<string, unknown> = {};
-    for (let i = 0; i < depCount; i++) {
-      const key = strippedDeps[i];
-      const value = scope[key];
-      if (value !== undefined) {
-        deps[key] = value;
-      }
-    }
-
-    for (let i = 0; i < reqCount; i++) {
-      if (scope[requiredDeps[i]] === undefined) {
-        assertDependencies(name, dependencies, scope);
-        break;
-      }
-    }
-
-    return create(deps as TDeps);
+    const deps = pickShallow(scope, strippedDeps) as TDeps;
+    assertDependencies(name, dependencies, scope);
+    return create(deps);
   }
 
   assertAndCreate.isFactory = true as const;

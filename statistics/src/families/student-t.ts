@@ -6,7 +6,7 @@ import {
   betaincClosedScalar,
   digammaScalar,
 } from '@danielsimonjr/mathts-core/special';
-import { studentTPositiveTailQuantile } from './scalar-quantiles.js';
+import { studentTPositiveTailQuantile } from './family-core/scalar-quantiles.js';
 import { normalSampleRng } from '../probability-laws/gamma-sample.js';
 import { type f64, type SampleNOptions, type Distribution } from './types.js';
 import { _sampleNDispatch } from './sampling.js';

@@ -528,6 +528,36 @@ describe('compile - SymbolNode resolution', () => {
 
 // ── compileFunctionNode resolveFn + arities ──────────────────────────────────
 describe('compile - FunctionNode resolution', () => {
+  it.each([0, 1, 2, 3])('looks up a replaced function at arity %i for every scope', (arity) => {
+    const math: Record<string, unknown> = { f: () => 'original' };
+    const args = Array.from({ length: arity }, (_, i) => constantNode(i));
+    const result = compile(functionNode('f', args), math);
+    expect(result.evaluate()).toBe('original');
+    math.f = (...values: number[]) => values.length;
+    expect(result.evaluate()).toBe(arity);
+    expect(result.evaluate({})).toBe(arity);
+    expect(result.evaluate(new Map())).toBe(arity);
+    expect(result.evaluate({ f: () => 'local' })).toBe('local');
+    delete math.f;
+    expect(() => result.evaluate()).toThrow('Undefined function "f"');
+  });
+
+  it('observes functions added after compilation and live getters on frozen namespaces', () => {
+    const math: Record<string, unknown> = {};
+    const call = compile(functionNode('f', []), math);
+    math.f = () => 7;
+    expect(call.evaluate()).toBe(7);
+    const source = Object.freeze({
+      get f() {
+        return math.f;
+      },
+    });
+    const read = compile(functionNode('f', []), source);
+    expect(read.evaluate()).toBe(7);
+    math.f = () => 9;
+    expect(read.evaluate({})).toBe(9);
+  });
+
   it('resolves a function from scope', () => {
     const node = functionNode('triple', [constantNode(4)]);
     expect(compile(node, mathScope).evaluate({ triple: (x: number) => x * 3 })).toBe(12);

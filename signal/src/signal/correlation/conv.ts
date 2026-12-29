@@ -7,6 +7,7 @@
  */
 
 import { nativeMatrixRows, type NativeMatrixInput } from '@danielsimonjr/mathts-geometry/internal';
+import { assertAllocSize } from '../../shared/limits.js';
 import { fft2, ifft2, complex, type ComplexNumber } from '../transforms/fft.js';
 import { fftCoreFloat64, fftRealCoreFloat64 } from '../transforms/fft-core-f64.js';
 
@@ -108,9 +109,11 @@ export function convFFT(
   }
 
   // FFT length is the next power of 2 >= fullLength = n + m - 1
+  if (mode === 'valid' && m > n) return [];
   const fullLength = n + m - 1;
   let fftLen = 1;
-  while (fftLen < fullLength) fftLen <<= 1;
+  while (fftLen < fullLength) fftLen *= 2;
+  assertAllocSize('convFFT', [fftLen]);
 
   // Pack real signals directly into zero-padded Float64Arrays
   const xBuf = new Float64Array(fftLen);
@@ -155,9 +158,8 @@ export function convFFT(
     start = Math.floor((m - 1) / 2);
     outLen = n;
   } else if (mode === 'valid') {
-    if (m > n) return [];
     start = m - 1;
-    outLen = Math.max(0, n - m + 1);
+    outLen = n - m + 1;
   }
 
   const out = new Array<number>(outLen);

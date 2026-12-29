@@ -134,7 +134,9 @@ function snapshot(
       assertSupportedVersion(parsedResult.workbook?.version);
     }
   } else {
-    parsedResult = { success: true, workbook: mdz.workbook };
+    // The worker may edit its parsed snapshot. Keep the verified comparison
+    // model private so an in-place edit cannot look like a no-op on save.
+    parsedResult = { success: true, workbook: structuredClone(mdz.workbook) };
   }
   const sha256 = hash(bytes);
   const sourceSha256 = mdz ? hash(source) : sha256;
@@ -274,7 +276,12 @@ export function saveDocument(
   const originalSourceHash = original ? hash(original.source) : undefined;
   if (
     original &&
-    (originalBytesHash !== original.sha256 || originalSourceHash !== original.sourceSha256)
+    (originalBytesHash !== original.sha256 ||
+      originalSourceHash !== original.sourceSha256 ||
+      // Only cache canonical YAML derived from the actual source bytes.
+      (original.format === 'mtsw' &&
+        (originalSourceHash !== originalBytesHash ||
+          original.content !== new TextDecoder('utf-8', { fatal: true }).decode(original.source))))
   ) {
     throw new Error('Document snapshot was modified. Reopen the file.');
   }

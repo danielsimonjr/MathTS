@@ -8,7 +8,7 @@
  * fallback cannot pass as WASM. The presence test fails when the AS binary is missing.
  */
 
-import { describe, it, expect, beforeAll, afterEach } from 'vitest';
+import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -87,6 +87,20 @@ describe('#2677 one WASM multiply gate', () => {
     const a = rand(23, 23);
     const b = rand(23, 23);
     expect(await kernelCalls(wasm, () => wasm.multiply(a, b))).toBe(0);
+  });
+
+  it.skipIf(!asAvailable)('falls back before a packed product exceeds one AS object', () => {
+    // Small operands, but the result alone would require 1 GiB. Intercept JS
+    // dispatch so this check never has to materialize the result.
+    const a = rand(8192, 1);
+    const b = rand(1, 16384);
+    const marker = rand(1, 1);
+    const fallback = vi.spyOn(jsBackend, 'multiply').mockReturnValue(marker);
+    try {
+      expect(wasm.multiply(a, b)).toBe(marker);
+    } finally {
+      fallback.mockRestore();
+    }
   });
 
   it.skipIf(!asAvailable)(

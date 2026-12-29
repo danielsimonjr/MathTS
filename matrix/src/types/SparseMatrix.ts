@@ -757,14 +757,18 @@ export class SparseMatrix extends Matrix<number> {
         const aCol = aCi[aIdx];
         const bCol = bCi[bIdx];
         if (aCol < bCol) {
-          outCi[pos] = aCol;
-          outVal[pos] = aVal[aIdx];
-          pos++;
+          if (aVal[aIdx] !== 0) {
+            outCi[pos] = aCol;
+            outVal[pos] = aVal[aIdx];
+            pos++;
+          }
           aIdx++;
         } else if (bCol < aCol) {
-          outCi[pos] = bCol;
-          outVal[pos] = sign === 1 ? bVal[bIdx] : -bVal[bIdx];
-          pos++;
+          if (bVal[bIdx] !== 0) {
+            outCi[pos] = bCol;
+            outVal[pos] = sign === 1 ? bVal[bIdx] : -bVal[bIdx];
+            pos++;
+          }
           bIdx++;
         } else {
           const sum = sign === 1 ? aVal[aIdx] + bVal[bIdx] : aVal[aIdx] - bVal[bIdx];
@@ -778,15 +782,19 @@ export class SparseMatrix extends Matrix<number> {
         }
       }
       while (aIdx < aEnd) {
-        outCi[pos] = aCi[aIdx];
-        outVal[pos] = aVal[aIdx];
-        pos++;
+        if (aVal[aIdx] !== 0) {
+          outCi[pos] = aCi[aIdx];
+          outVal[pos] = aVal[aIdx];
+          pos++;
+        }
         aIdx++;
       }
       while (bIdx < bEnd) {
-        outCi[pos] = bCi[bIdx];
-        outVal[pos] = sign === 1 ? bVal[bIdx] : -bVal[bIdx];
-        pos++;
+        if (bVal[bIdx] !== 0) {
+          outCi[pos] = bCi[bIdx];
+          outVal[pos] = sign === 1 ? bVal[bIdx] : -bVal[bIdx];
+          pos++;
+        }
         bIdx++;
       }
       outRp[i + 1] = pos;
@@ -947,8 +955,10 @@ export class SparseMatrix extends Matrix<number> {
    */
   multiply(other: Matrix<number>): SparseMatrix {
     this.checkMultiplyDimensions(other);
+    if (this.nnz === 0 || other.cols === 0) return SparseMatrix.zeros(this.rows, other.cols);
 
     if (isSparseMatrix(other)) {
+      if (other.nnz === 0) return SparseMatrix.zeros(this.rows, other.cols);
       return this.multiplySparse(other);
     }
 
@@ -1004,7 +1014,7 @@ export class SparseMatrix extends Matrix<number> {
 
     // Sparse × Dense matrix (outCols > 1): accumulate each row into a flat buffer
     // using contiguous row-major reads on B, then write directly to CSR arrays.
-    let cap = Math.max(16, rows * Math.min(outCols, 8));
+    let cap = Math.max(16, Math.min(rows, aVal.length) * Math.min(outCols, 8));
     let outVal = new Float64Array(cap);
     let outCi = new Int32Array(cap);
     const outRp = new Int32Array(rows + 1);
@@ -1067,8 +1077,7 @@ export class SparseMatrix extends Matrix<number> {
   /**
    * Gustavson's CSR SpMM (`C = A · B`): uses a reusable dense `Float64Array`
    * accumulator with an `Int32Array` row-timestamp marker and per-row touched
-   * column list, emitting sorted CSR arrays directly with zero `Map` allocations
-   * and zero `fromCOO` global sorting.
+   * column list, emitting sorted CSR arrays directly without global sorting.
    */
   private multiplySparse(other: SparseMatrix): SparseMatrix {
     const rows = this.rows;
@@ -1077,12 +1086,23 @@ export class SparseMatrix extends Matrix<number> {
     const aCi = this._colIndices;
     const aVal = this._data;
     const bRp = other._rowPointers;
-    const bCi = other._colIndices;
+    let bCi = other._colIndices;
     const bVal = other._data;
 
-    const acc = new Float64Array(outCols);
-    const marker = new Int32Array(outCols).fill(-1);
-    const touched = new Int32Array(outCols);
+    // Each column costs 16 bytes of scratch. Above 1 MiB and with at most one
+    // stored entry per 16 columns, compress only the populated column indices.
+    // Their sorted ranks preserve CSR order when we map the output back.
+    let columns: Int32Array | undefined;
+    if (outCols > 65_536 && bVal.length * 16 <= outCols) {
+      columns = Int32Array.from(new Set(bCi)).sort();
+      const ranks = new Map<number, number>();
+      for (let i = 0; i < columns.length; i++) ranks.set(columns[i], i);
+      bCi = bCi.map((col) => ranks.get(col)!);
+    }
+    const width = columns?.length ?? outCols;
+    const acc = new Float64Array(width);
+    const marker = new Int32Array(width).fill(-1);
+    const touched = new Int32Array(width);
     const outRp = new Int32Array(rows + 1);
 
     let cap = Math.max(16, aVal.length + bVal.length);
@@ -1145,7 +1165,7 @@ export class SparseMatrix extends Matrix<number> {
         const c = touched[t];
         const v = acc[c];
         if (v !== 0) {
-          outCi[pos] = c;
+          outCi[pos] = columns ? columns[c] : c;
           outVal[pos] = v;
           pos++;
         }

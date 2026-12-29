@@ -111,10 +111,6 @@ function attachExactScale(def: UnitDef, exact: ExactScale, exactOffset: ExactSca
   });
 }
 
-/** Non-enumerable symbol caching `roundExactScale(unit._exactSI)` on exact-scale instances. */
-const EXACT_SI_NUM = Symbol('exactSINum');
-type ExactSIHolder = UnitInstance & { [EXACT_SI_NUM]?: number };
-
 /**
  * The exact SI quantity stored on `unit`, or `undefined` once `unit.value` no longer holds the
  * double that quantity rounds to. An edit to `value`, or an operation that changed it, makes the
@@ -123,8 +119,7 @@ type ExactSIHolder = UnitInstance & { [EXACT_SI_NUM]?: number };
 function liveExactSI(unit: UnitInstance): ExactScale | undefined {
   const exact = unit._exactSI;
   if (exact === undefined || typeof unit.value !== 'number') return undefined;
-  const cachedNum = (unit as ExactSIHolder)[EXACT_SI_NUM];
-  const expected = cachedNum !== undefined ? cachedNum : roundExactScale(exact);
+  const expected = roundExactScale(exact);
   return unit.value === expected ? exact : undefined;
 }
 
@@ -166,20 +161,13 @@ function prefixExactScale(prefix: PrefixDef): ExactScale | null {
  * A stable small id per unit or prefix definition object. Keys the unit-list scale memo by
  * identity, so a unit redefined under the same name (createUnit override) gets a fresh entry.
  */
-const DEF_ID = Symbol('defId');
 const definitionIds = new WeakMap<object, number>();
 let nextDefinitionId = 0;
 function identityOf(def: object): number {
-  const tagged = def as { [DEF_ID]?: number };
-  let id = tagged[DEF_ID];
-  if (id !== undefined) return id;
-  id = definitionIds.get(def);
+  let id = definitionIds.get(def);
   if (id === undefined) {
     id = nextDefinitionId++;
     definitionIds.set(def, id);
-    if (Object.isExtensible(def)) {
-      tagged[DEF_ID] = id;
-    }
   }
   return id;
 }
@@ -577,15 +565,8 @@ const buildUnitClass =
     // The compatibility class (`useExactScales === false`) must not grow the own
     // names `cycles` and `_exactSI`. mathjs 15.3.0 has neither. The exact-scale
     // class still stores both. Readers treat a missing value like `undefined`.
-    function storeExactSI(
-      unit: UnitInstance,
-      exact: UnitInstance['_exactSI'],
-      rounded?: number
-    ): void {
-      if (useExactScales) {
-        unit._exactSI = exact;
-        (unit as ExactSIHolder)[EXACT_SI_NUM] = exact === undefined ? undefined : rounded;
-      }
+    function storeExactSI(unit: UnitInstance, exact: UnitInstance['_exactSI']): void {
+      if (useExactScales) unit._exactSI = exact;
     }
     function storeCycles(unit: UnitInstance, cycles: number): void {
       if (useExactScales) unit.cycles = cycles;
@@ -727,7 +708,7 @@ const buildUnitClass =
         if (scale !== null) {
           const exactReading = multiplyExactScales(exactScaleOf(value), scale);
           const rounded = roundExactScale(exactReading);
-          storeExactSI(unit, exactReading, rounded);
+          storeExactSI(unit, exactReading);
           unit.value = rounded;
           return;
         }
@@ -1158,10 +1139,10 @@ const buildUnitClass =
           unit.fixPrefix = fixPrefixDefault;
           unit.skipAutomaticSimplification = skipAutomaticSimplificationDefault;
           storeCycles(unit, 0);
-          storeExactSI(unit, undefined);
-          unit.value = null;
           unit.units = cloneUnitComponents(cached.units);
           unit.dimensions = cached.dimensions.slice(0);
+          storeExactSI(unit, undefined);
+          unit.value = null;
           return unit;
         }
       }
@@ -1466,14 +1447,14 @@ const buildUnitClass =
     Unit.prototype.clone = function (this: UnitInstance): UnitInstance {
       const unit = Object.create(Unit.prototype) as UnitInstance;
 
+      // Match the constructor's property order, also observable on compatibility units.
       unit.fixPrefix = this.fixPrefix;
       unit.skipAutomaticSimplification = this.skipAutomaticSimplification;
-
-      unit.value = clone(this.value);
-      storeExactSI(unit, this._exactSI, (this as ExactSIHolder)[EXACT_SI_NUM]);
       storeCycles(unit, this.cycles);
-      unit.dimensions = this.dimensions.slice(0);
       unit.units = cloneUnitComponents(this.units);
+      unit.dimensions = this.dimensions.slice(0);
+      storeExactSI(unit, this._exactSI);
+      unit.value = clone(this.value);
 
       return unit;
     };
@@ -1705,9 +1686,7 @@ const buildUnitClass =
         // (reading × fromScale / toScale), not a second rounding of a SI double.
         // Ignore _exactSI when value was mutated (splitUnit, arithmetic, etc.).
         if (this._exactSI !== undefined && this._exactSI !== null) {
-          const cachedNum = (this as ExactSIHolder)[EXACT_SI_NUM];
-          const exactSiNumber =
-            cachedNum !== undefined ? cachedNum : roundExactScale(this._exactSI);
+          const exactSiNumber = roundExactScale(this._exactSI);
           if (typeof value === 'number' && value === exactSiNumber) {
             return roundExactScale(divideExactScales(this._exactSI, scale));
           }
@@ -2560,7 +2539,7 @@ const buildUnitClass =
         if (exact) {
           const exactReading = multiplyExactScales(exact, factor);
           const rounded = roundExactScale(exactReading);
-          storeExactSI(other, exactReading, rounded);
+          storeExactSI(other, exactReading);
           other.value = rounded;
         } else {
           other.value = value === null ? null : multiplyScalar(value, roundExactScale(factor));
@@ -2585,7 +2564,7 @@ const buildUnitClass =
           logarithmicKindOf(other)
         );
         const live = liveExactSI(this);
-        storeExactSI(other, live, live !== undefined ? (this.value as number) : undefined);
+        storeExactSI(other, live);
       } else {
         /* Need to adjust value by difference in offset to convert */
         // With exact scales on both units: value + scale_from × offset_from −
@@ -2598,7 +2577,7 @@ const buildUnitClass =
           const sum = addExactScales(exactSI, shift);
           if (sum !== null) {
             const rounded = roundExactScale(sum);
-            storeExactSI(other, sum, rounded);
+            storeExactSI(other, sum);
             other.value = rounded;
             other.fixPrefix = true;
             other.skipAutomaticSimplification = true;

@@ -11,7 +11,7 @@ import { type f64, type SampleNOptions, type Distribution } from './types.js';
 import { _sampleNDispatch } from './sampling.js';
 import { _noIgnoredOptions, _numberArg } from './arguments.js';
 import { _gammaRandom } from './random.js';
-import { gammaIsfStdCore, gammaQuantileStdCore } from './scalar-quantiles.js';
+import { gammaIsfStdCore, gammaQuantileStdCore } from './family-core/scalar-quantiles.js';
 import { buildDistribution } from './family-core/distribution-builder.js';
 import { SADDLE_POINT_FROM, logPoissonMass } from './shape-families/saddle-point.js';
 import { logGammaincScalar, logGammaincpScalar } from './family-core/tail-math.js';

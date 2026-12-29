@@ -72,8 +72,9 @@ export function csr_matvec_ptr(
     const end: i32 = load<i32>(rowPtr + ((<usize>(i + 1)) << 2));
     if (start < 0 || end < start || end > nnz) failBounds();
 
-    let s0: f64 = 0.0;
-    let s1: f64 = 0.0;
+    // Keep CSR order even in the unrolled loop. Independent partial sums can
+    // overflow before a cancelling term reaches the same accumulator.
+    let sum: f64 = 0.0;
     let k: i32 = start;
     const end4: i32 = start + ((end - start) & ~3);
     for (; k < end4; k += 4) {
@@ -91,12 +92,11 @@ export function csr_matvec_ptr(
       ) {
         failBounds();
       }
-      s0 += load<f64>(valPtr + vOff) * load<f64>(xPtr + ((<usize>c0) << 3));
-      s1 += load<f64>(valPtr + vOff + 8) * load<f64>(xPtr + ((<usize>c1) << 3));
-      s0 += load<f64>(valPtr + vOff + 16) * load<f64>(xPtr + ((<usize>c2) << 3));
-      s1 += load<f64>(valPtr + vOff + 24) * load<f64>(xPtr + ((<usize>c3) << 3));
+      sum += load<f64>(valPtr + vOff) * load<f64>(xPtr + ((<usize>c0) << 3));
+      sum += load<f64>(valPtr + vOff + 8) * load<f64>(xPtr + ((<usize>c1) << 3));
+      sum += load<f64>(valPtr + vOff + 16) * load<f64>(xPtr + ((<usize>c2) << 3));
+      sum += load<f64>(valPtr + vOff + 24) * load<f64>(xPtr + ((<usize>c3) << 3));
     }
-    let sum: f64 = s0 + s1;
     for (; k < end; k++) {
       const col: u32 = <u32>load<i32>(colPtr + ((<usize>k) << 2));
       if (col >= maxCols) failBounds();

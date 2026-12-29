@@ -170,6 +170,8 @@ test('worker supports incremental per-session caching without leaking across ses
   const r2 = await sendWorker(worker, {
     id: 'run-2',
     workbook: wbEdited,
+    // A stale snapshot must not override the worker's verified y = 20.
+    cachedOutputs: { y: -10 },
     sessionKey: 'tab-A',
     incremental: true,
   });
@@ -178,6 +180,21 @@ test('worker supports incremental per-session caching without leaking across ses
   assert.equal(r2.report.ok, true);
   assert.equal(r2.report.cachedCount, 2);
   assert.equal(r2.report.cells[2]?.value, 120);
+
+  // These coordinate lists have the same comma-joined text but distinct labels.
+  for (const coordinates of [
+    ['x,y', 'z'],
+    ['x', 'y,z'],
+  ]) {
+    const reply = await sendWorker(worker, {
+      id: 'coordinates',
+      workbook: { ...wbEdited, runtime: { ...wbEdited.runtime, coordinates } },
+      sessionKey: 'tab-A',
+      incremental: true,
+    });
+    assert.ok(reply.ok);
+    assert.equal(reply.report.cachedCount, 0);
+  }
 
   // Different sessionKey MUST NOT reuse tab-A cache
   const rOther = await sendWorker(worker, {

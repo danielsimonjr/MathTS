@@ -2,6 +2,7 @@ import { isFraction } from '@danielsimonjr/mathts-core';
 import { factory } from '@danielsimonjr/mathts-core/internal';
 import { medianInPlace, type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import { flattenForStatistics } from './numeric-data.js';
+import { hasNativeMedianKernel } from './median.js';
 import { madWithOptions, type MadOptions } from './descriptive-measures/reduction-extensions.js';
 import {
   isFloatTyped,
@@ -30,6 +31,10 @@ export const createMad = /* #__PURE__ */ factory(
   name,
   dependencies,
   ({ typed, abs, map, median, subtract }: MadDependencies) => {
+    // Other hosts (including MathJS compatibility) inject a median with their
+    // own ordering and midpoint rules. Use it for both selections in that case.
+    const useNumericKernel = hasNativeMedianKernel(median);
+
     /**
      * Compute the median absolute deviation (or mean absolute deviation via `{ center: 'mean' }`)
      * of a matrix or list of values. Pass `{ scale: 'normal' }` for SciPy normal-consistent scaling.
@@ -86,7 +91,7 @@ export const createMad = /* #__PURE__ */ factory(
      * @private
      */
     function _mad(array: unknown[] | MatrixType | FloatTyped): unknown {
-      if (isFloatTyped(array) || Array.isArray(array)) {
+      if (useNumericKernel && (isFloatTyped(array) || Array.isArray(array))) {
         const fast = madFlatNumbers(array);
         if (fast !== undefined) return fast;
       }
@@ -97,8 +102,10 @@ export const createMad = /* #__PURE__ */ factory(
         return NaN;
       }
 
-      const fastFlat = madFlatNumbers(flat);
-      if (fastFlat !== undefined) return fastFlat;
+      if (useNumericKernel) {
+        const fastFlat = madFlatNumbers(flat);
+        if (fastFlat !== undefined) return fastFlat;
+      }
 
       try {
         const med = median(flat);

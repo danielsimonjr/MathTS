@@ -7,7 +7,7 @@ import {
   gammaincScalar,
   gammaincpScalar,
 } from '@danielsimonjr/mathts-core/special';
-import { gammaIsfStdCore, gammaQuantileStdCore } from './scalar-quantiles.js';
+import { gammaIsfStdCore, gammaQuantileStdCore } from './family-core/scalar-quantiles.js';
 import { type f64, type SampleNOptions, type Distribution } from './types.js';
 import { _sampleNDispatch } from './sampling.js';
 import { _noIgnoredOptions, _numberArg } from './arguments.js';

@@ -17,6 +17,35 @@ const fdVector = (f: (x: Float64Array) => number, x: Float64Array, eps = 1e-6): 
   return g;
 };
 
+describe('backward uses the values from the forward pass', () => {
+  it('preserves the ReLU mask when input and output buffers change', () => {
+    const tape = new Tape();
+    const x = TapedTensor.fromTensorAsInput(new Tensor([3], Float64Array.of(-1, 0, 2)), tape);
+    const y = x.relu();
+    x.data.fill(1);
+    y.data.fill(0);
+    tape.backward(y.id, Float64Array.of(1, 2, 3));
+    expect([...tape.getInputGrad(x.id)!]).toEqual([0, 0, 3]);
+  });
+
+  for (const shape of [
+    [2, 1],
+    [2, 1, 1],
+  ]) {
+    it(`preserves both operands of rank-${shape.length} matmul with a weight matrix`, () => {
+      const tape = new Tape();
+      const x = TapedTensor.fromTensorAsInput(new Tensor(shape, Float64Array.of(2, 4)), tape);
+      const w = TapedTensor.fromTensorAsInput(new Tensor([1, 1], Float64Array.of(3)), tape);
+      const y = x.matmul(w);
+      x.data.fill(-5);
+      w.data.fill(9);
+      tape.backward(y.id, Float64Array.of(1, 2));
+      expect([...tape.getInputGrad(x.id)!]).toEqual([3, 6]);
+      expect([...tape.getInputGrad(w.id)!]).toEqual([10]);
+    });
+  }
+});
+
 describe('#756 second backward accumulates 2× not 3×', () => {
   it('issue exact repro', () => {
     const tape = new Tape();

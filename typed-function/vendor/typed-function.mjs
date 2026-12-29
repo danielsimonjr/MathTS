@@ -3756,8 +3756,33 @@ function classifyParamKind(param) {
     return allNonObject ? 'primitive' : 'other';
 }
 
+/**
+ * Preserve the original dispatcher's priority for fixed signatures in its first
+ * ten slots. Only mixed fixed/rest overloads need a separate dispatch order.
+ * Keep the public metadata and mismatch diagnostics in signature sort order.
+ */
+function dispatchOrder(signatures) {
+    const end = Math.min(signatures.length, FAST_PATH_SLOT_COUNT);
+    let firstRest = -1;
+    for (let i = 0; i < end; i++) {
+        const signature = signatures[i];
+        if (hasRestParam(signature.params)) {
+            if (firstRest === -1) firstRest = i;
+        }
+        else if (firstRest !== -1 && isFastPathEligible(signature)) {
+            const slots = signatures.slice(firstRest, end);
+            return signatures.slice(0, firstRest).concat(
+                slots.filter(isFastPathEligible),
+                slots.filter(s => !isFastPathEligible(s)),
+                signatures.slice(end)
+            );
+        }
+    }
+    return signatures;
+}
+
 function createTypedFunction(name, rawSignaturesMap, options) {
-    const { registry, conversions, warnAgainstDeprecatedThis = true, useWasm = false, registrySnapshot } = options;
+    const { registry, conversions, warnAgainstDeprecatedThis = true, useWasm = false } = options;
     // Create a wrapper that dynamically calls options.onMismatch
     // This allows the handler to be changed after function creation
     const onMismatch = (fnName, args, sigs) => options.onMismatch(fnName, args, sigs);
@@ -3804,18 +3829,9 @@ function createTypedFunction(name, rawSignaturesMap, options) {
     const publicSignaturesMap = {};
     // Create the typed function shell FIRST
     // This is the actual function that will be returned and passed to referToSelf
-    // Heavy conversion expansion, sorting, and dispatcher compilation are deferred until
-    // first invocation or first _typedFunctionData read, using the creation-time snapshot.
     let genericDispatch = null;
-    let fastPathReady = false;
-    let compiled = false;
-    let resolvedReady = false;
-    let compiledData = null;
-    let lazyParsedParams = parsedParams;
-    let lazyResolvedFunctions = null;
-    let lazySnapshot = registrySnapshot || null;
     const wasmDispatchEnabled = useWasm && isWasmAvailable();
-    // Arity-specialized compiled dispatch state (populated once in compileLazy)
+    // Arity-specialized dispatch state is compiled before the function is published.
     let fn0 = null;
     let num1Fn = null;
     let num2Fn = null;
@@ -3825,30 +3841,17 @@ function createTypedFunction(name, rawSignaturesMap, options) {
     let arity2ArrayGroups = null;
     let arity2NonArrayObjGroups = null;
     let compiledSignatures = null;
-    function compileLazy() {
-        if (compiled) {
-            return compiledData;
-        }
-        if (!resolvedReady) {
-            return { signatures: [], signatureMap: new Map() };
-        }
-        compiled = true;
-        const paramsList = lazyParsedParams;
-        const resolvedFns = lazyResolvedFunctions;
-        const compileReg = lazySnapshot || registry;
-        const maxTypeIndex = lazySnapshot ? lazySnapshot.maxTypeIndex : registry.typeCount - 1;
-        const maxConversionIndex = lazySnapshot ? lazySnapshot.maxConversionIndex : conversions.conversionCount;
-        lazyParsedParams = null;
-        lazyResolvedFunctions = null;
-        lazySnapshot = null;
+    function compileDispatch(typedFn) {
+        const maxTypeIndex = registry.typeCount - 1;
+        const maxConversionIndex = conversions.conversionCount;
         const preliminarySignatures = [];
         const prelimIndexByName = new Map();
         let hasNullPrelim = false;
-        for (let fnIdx = 0; fnIdx < paramsList.length; fnIdx++) {
-            const params = paramsList[fnIdx];
+        for (let fnIdx = 0; fnIdx < parsedParams.length; fnIdx++) {
+            const params = parsedParams[fnIdx];
             const conversionParams = new Array(params.length);
             for (let i = 0; i < params.length; i++) {
-                conversionParams[i] = expandParam(params[i], compileReg);
+                conversionParams[i] = expandParam(params[i], registry);
             }
             const splitList = splitParams(conversionParams);
             for (let i = 0; i < splitList.length; i++) {
@@ -3928,20 +3931,37 @@ function createTypedFunction(name, rawSignaturesMap, options) {
         let fn0Decided = false;
         for (let i = 0; i < sigCount; i++) {
             const s = uniquePrelims[i];
-            const resolvedFn = resolvedFns[s.fn] ?? null;
-            const impl = resolvedFn ? compileArgsPreprocessing(s.params, resolvedFn, compileReg) : null;
-            const compiledTest = compileTests(s.params, compileReg);
             const signature = {
                 params: s.params,
-                fn: resolvedFn,
-                test: compiledTest,
-                implementation: impl,
+                fn: null,
+                test: compileTests(s.params, registry),
+                implementation: null,
             };
             signatures[i] = signature;
             internalSignatureMap.set(s.name, signature);
+        }
+        // Publish a data property before referToSelf runs. No signature sorting or
+        // metadata mutation should be observable on the first invocation.
+        typedFn._typedFunctionData = { signatures, signatureMap: internalSignatureMap };
+        const resolvedFns = resolveReferences(originalFunctions, signaturesMap, typedFn);
+        for (let i = 0; i < sigCount; i++) {
+            const sig = signatures[i];
+            sig.fn = resolvedFns[uniquePrelims[i].fn] ?? null;
+            if (sig.fn) {
+                sig.implementation = compileArgsPreprocessing(sig.params, sig.fn, registry);
+            }
+        }
+        for (const key of Object.keys(signaturesMap)) {
+            const fn = resolvedFns[signaturesMap[key]];
+            if (fn) publicSignaturesMap[key] = fn;
+        }
+        const ordered = dispatchOrder(signatures);
+        for (let i = 0; i < sigCount; i++) {
+            const s = ordered[i];
+            const impl = s.implementation;
             if (!impl) continue;
             const pLen = s.params.length;
-            if (!s.hasRest) {
+            if (!hasRestParam(s.params)) {
                 if (pLen === 0) {
                     if (!fn0Decided) {
                         fn0 = impl;
@@ -3961,7 +3981,7 @@ function createTypedFunction(name, rawSignaturesMap, options) {
                     }
                     const entry = {
                         isRest: false,
-                        test: compileTest(s.params[0], compileReg),
+                        test: compileTest(s.params[0], registry),
                         fn: impl,
                     };
                     a1.push(entry);
@@ -3981,8 +4001,8 @@ function createTypedFunction(name, rawSignaturesMap, options) {
                             num2Decided = true;
                         }
                     }
-                    const t0 = compileTest(s.params[0], compileReg);
-                    const t1 = compileTest(s.params[1], compileReg);
+                    const t0 = compileTest(s.params[0], registry);
+                    const t1 = compileTest(s.params[1], registry);
                     const item = { test1: t1, kind1: k1, fn: impl };
                     const lastGrp = a2.length > 0 ? a2[a2.length - 1] : null;
                     if (lastGrp !== null && lastGrp.test0 === t0) {
@@ -4012,6 +4032,7 @@ function createTypedFunction(name, rawSignaturesMap, options) {
                 }
             }
             else {
+                const compiledTest = s.test;
                 // Rest parameter requires at least 1 argument in the rest slot (minArgs === pLen).
                 if (pLen === 1) {
                     num1Decided = true;
@@ -4041,8 +4062,8 @@ function createTypedFunction(name, rawSignaturesMap, options) {
         arity2ArrayGroups = a2Array;
         arity2NonArrayObjGroups = a2NonArrayObj;
         compiledSignatures = signatures;
-        genericDispatch = createGenericDispatcher(name, signatures, 0, onMismatch);
-        fastPathReady = true;
+        genericDispatch = createGenericDispatcher(name, ordered, 0,
+            ordered === signatures ? onMismatch : (fnName, args) => onMismatch(fnName, args, signatures));
         if (wasmDispatchEnabled) {
             try {
                 for (const sig of signatures) {
@@ -4063,26 +4084,10 @@ function createTypedFunction(name, rawSignaturesMap, options) {
                 typedFn._wasmEnabled = false;
             }
         }
-        compiledData = {
-            signatures,
-            signatureMap: internalSignatureMap,
-        };
-        Object.defineProperty(typedFn, '_typedFunctionData', {
-            value: compiledData,
-            enumerable: true,
-            writable: true,
-            configurable: true,
-        });
-        return compiledData;
     }
     function theTypedFn(arg0, arg1, _arg2) {
-        if (!fastPathReady) {
-            if (!compiled && resolvedReady) {
-                compileLazy();
-            }
-            else if (!genericDispatch) {
-                throw new Error('Typed function not initialized');
-            }
+        if (!genericDispatch) {
+            throw new Error('Typed function not initialized');
         }
         const argc = arguments.length;
         if (argc === 2) {
@@ -4172,41 +4177,7 @@ function createTypedFunction(name, rawSignaturesMap, options) {
     // Cast to TypedFunction and set initial properties
     const typedFn = theTypedFn;
     typedFn.signatures = publicSignaturesMap; // Will be filled in
-    Object.defineProperty(typedFn, '_typedFunctionData', {
-        get() {
-            return compileLazy();
-        },
-        set(val) {
-            Object.defineProperty(typedFn, '_typedFunctionData', {
-                value: val,
-                enumerable: true,
-                writable: true,
-                configurable: true,
-            });
-        },
-        enumerable: true,
-        configurable: true,
-    });
-    // Now resolve references with the actual function
-    // referToSelf callbacks will receive this exact function
-    const fullyResolvedFunctions = resolveReferences(originalFunctions, signaturesMap, typedFn);
-    lazyResolvedFunctions = fullyResolvedFunctions;
-    // Fill in the public signatures map with resolved functions
-    for (const s in signaturesMap) {
-        if (Object.prototype.hasOwnProperty.call(signaturesMap, s)) {
-            const idx = signaturesMap[s];
-            if (idx !== undefined) {
-                const fn = fullyResolvedFunctions[idx];
-                if (fn) {
-                    publicSignaturesMap[s] = fn;
-                }
-            }
-        }
-    }
-    resolvedReady = true;
-    if (wasmDispatchEnabled || !lazySnapshot) {
-        compileLazy();
-    }
+    compileDispatch(typedFn);
     return typedFn;
 }
 /**
@@ -4540,36 +4511,6 @@ function create() {
     const conversions = createConversionManager(registry);
     // Track creation count
     let createCount = 0;
-    // Copy-on-write immutable snapshot of registry types & conversions per mutation epoch.
-    // Every lazily-compiled typed function closes over its creation-time snapshot in O(1),
-    // so later addTypes/addConversion/clear calls invalidate the cache without flushing.
-    let currentRegistrySnapshot = null;
-    function getRegistrySnapshot() {
-        if (currentRegistrySnapshot === null) {
-            const typesByName = new Map();
-            for (const [typeName, typeDef] of registry) {
-                typesByName.set(typeName, {
-                    name: typeDef.name,
-                    test: typeDef.test,
-                    isAny: typeDef.isAny,
-                    index: typeDef.index,
-                    conversionsTo: typeDef.conversionsTo.slice(),
-                });
-            }
-            currentRegistrySnapshot = {
-                maxTypeIndex: registry.typeCount - 1,
-                maxConversionIndex: conversions.conversionCount,
-                findType(typeName) {
-                    const found = typesByName.get(typeName);
-                    if (!found) {
-                        throw new TypeError(`Unknown type "${typeName}"`);
-                    }
-                    return found;
-                },
-            };
-        }
-        return currentRegistrySnapshot;
-    }
     // Configuration state with defaults
     const configState = {
         warnOnBigIntCoercion: false,
@@ -4889,7 +4830,6 @@ function create() {
         return createTypedFunction(name || '', allSignatures, {
             registry,
             conversions,
-            registrySnapshot: getRegistrySnapshot(),
             // Use getter to always look up current onMismatch value
             get onMismatch() {
                 return typed.onMismatch;
@@ -4913,17 +4853,14 @@ function create() {
     typed.throwMismatchError = onMismatch;
     typed.createError = (fnName, args, signatures) => createError(fnName, Array.from(args), signatures, registry);
     typed.clear = () => {
-        currentRegistrySnapshot = null;
         // Truly clear the registry - allows creating custom type universes
         registry.clear();
         conversions.clearConversions();
     };
     typed.clearConversions = () => {
-        currentRegistrySnapshot = null;
         conversions.clearConversions();
     };
     typed.addTypes = (types, before) => {
-        currentRegistrySnapshot = null;
         registry.addTypes(types, before);
         // Auto-register WASM type masks and constructors for all new types
         for (const type of types) {
@@ -4942,15 +4879,12 @@ function create() {
         typed.addTypes([type], before);
     };
     typed.addConversion = (conversion, options) => {
-        currentRegistrySnapshot = null;
         conversions.addConversion(conversion, options);
     };
     typed.addConversions = (conversionList, options) => {
-        currentRegistrySnapshot = null;
         conversions.addConversions(conversionList, options);
     };
     typed.removeConversion = (conversion) => {
-        currentRegistrySnapshot = null;
         conversions.removeConversion(conversion);
     };
     typed.referTo = referTo;

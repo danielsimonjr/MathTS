@@ -232,87 +232,16 @@ export class Fraction implements IFraction {
       this.denominator = denominator as bigint;
       return;
     }
-    // Hot path: both arguments already integers. Every arithmetic method lands
-    // here, so skip the toRatio closure / type walk / cross-multiply / tuple alloc.
-    if (typeof numerator === 'bigint' && typeof denominator === 'bigint') {
-      if (denominator === 0n) throw new Error('Fraction denominator cannot be zero');
-      let num = numerator;
-      let den = denominator;
-      if (den < 0n) {
-        num = -num;
-        den = -den;
-      }
-      if (num === 0n) {
-        this.numerator = 0n;
-        this.denominator = 1n;
-        return;
-      }
-      if (den === 1n) {
-        this.numerator = num;
-        this.denominator = 1n;
-        return;
-      }
-      const g = gcd(num, den);
-      this.numerator = g === 1n ? num : num / g;
-      this.denominator = g === 1n ? den : den / g;
-      return;
-    }
-    if (typeof numerator === 'number' && Number.isInteger(numerator)) {
-      if (typeof denominator === 'bigint') {
-        if (denominator === 0n) throw new Error('Fraction denominator cannot be zero');
-        let num = BigInt(numerator);
-        let den = denominator;
-        if (den < 0n) {
-          num = -num;
-          den = -den;
-        }
-        if (num === 0n) {
-          this.numerator = 0n;
-          this.denominator = 1n;
-          return;
-        }
-        if (den === 1n) {
-          this.numerator = num;
-          this.denominator = 1n;
-          return;
-        }
-        const g = gcd(num, den);
-        this.numerator = g === 1n ? num : num / g;
-        this.denominator = g === 1n ? den : den / g;
-        return;
-      }
-      if (typeof denominator === 'number' && Number.isInteger(denominator)) {
-        if (denominator === 0) throw new Error('Fraction denominator cannot be zero');
-        let num = BigInt(numerator);
-        let den = BigInt(denominator);
-        if (den < 0n) {
-          num = -num;
-          den = -den;
-        }
-        if (num === 0n) {
-          this.numerator = 0n;
-          this.denominator = 1n;
-          return;
-        }
-        if (den === 1n) {
-          this.numerator = num;
-          this.denominator = 1n;
-          return;
-        }
-        const g = gcd(num, den);
-        this.numerator = g === 1n ? num : num / g;
-        this.denominator = g === 1n ? den : den / g;
-        return;
-      }
-    }
+    // Integer pairs share a single reduction path, with no intermediate ratio tuples.
     if (
-      typeof numerator === 'bigint' &&
-      typeof denominator === 'number' &&
-      Number.isInteger(denominator)
+      (typeof numerator === 'bigint' ||
+        (typeof numerator === 'number' && Number.isInteger(numerator))) &&
+      (typeof denominator === 'bigint' ||
+        (typeof denominator === 'number' && Number.isInteger(denominator)))
     ) {
-      if (denominator === 0) throw new Error('Fraction denominator cannot be zero');
-      let num = numerator;
-      let den = BigInt(denominator);
+      let num = typeof numerator === 'bigint' ? numerator : BigInt(numerator);
+      let den = typeof denominator === 'bigint' ? denominator : BigInt(denominator);
+      if (den === 0n) throw new Error('Fraction denominator cannot be zero');
       if (den < 0n) {
         num = -num;
         den = -den;
@@ -322,12 +251,7 @@ export class Fraction implements IFraction {
         this.denominator = 1n;
         return;
       }
-      if (den === 1n) {
-        this.numerator = num;
-        this.denominator = 1n;
-        return;
-      }
-      const g = gcd(num, den);
+      const g = den === 1n ? 1n : gcd(num, den);
       this.numerator = g === 1n ? num : num / g;
       this.denominator = g === 1n ? den : den / g;
       return;

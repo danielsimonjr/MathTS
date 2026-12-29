@@ -56,8 +56,7 @@ function scaledCopyForAbsoluteCutoff(A: number[][]): number[][] {
  * Rank of a matrix of finite entries by the singular values, and the cutoff that gave it: the
  * number of singular values above `max(S) * max(m, n) * eps` (NumPy `matrix_rank`). The cutoff
  * is relative to the matrix, so it is the same for a matrix and for any multiple of it (#1157).
- * The SVD costs about 15 times the elimination of the same matrix, so {@link rankAndCutoff}
- * calls it only when the cheaper QR decision is not certain.
+ * Use the SVD when the cheaper rank bounds are inconclusive.
  */
 function svdRankOf(M: number[][]): { rank: i32; cut: f64 } {
   const s = matrixSingularValues(M);
@@ -182,6 +181,114 @@ function rankAndCutoff(M: number[][]): { rank: i32; cut: f64 } {
   return qrcpRankOf(M) ?? svdRankOf(M);
 }
 
+/** Dot product of two row prefixes. Independent sums avoid a long dependency chain. */
+function rowDot(a: Float64Array, b: Float64Array, n: number): number {
+  let p = 0,
+    q = 0,
+    r = 0,
+    s = 0,
+    i = 0;
+  for (; i + 3 < n; i += 4) {
+    p += a[i] * b[i];
+    q += a[i + 1] * b[i + 1];
+    r += a[i + 2] * b[i + 2];
+    s += a[i + 3] * b[i + 3];
+  }
+  for (; i < n; i++) p += a[i] * b[i];
+  return p + q + (r + s);
+}
+
+/**
+ * A successful Cholesky factorization of A Aᵀ − shift I certifies full row rank.
+ * The shift covers dot product and Cholesky rounding (both of order n eps ||A||F²)
+ * and dominates the squared SVD cutoff, which is at most (n eps)² ||A||F².
+ * Near a rank boundary, or outside the safe range for squares, leave the decision
+ * to scaled pivoted QR and SVD. A failed pivot never establishes rank deficiency.
+ */
+function fullRowRank(A: number[][], m: number, n: number): boolean {
+  const rows = new Array<Float64Array>(m);
+  const lower = new Array<Float64Array>(m);
+  let norm2 = 0;
+  // Form only the lower triangle of the Gram matrix. The diagonal blocks
+  // supply its trace, so we can check the scale before the larger products.
+  for (let i = 0; i < m; i++) {
+    if (A[i].length !== n) return false;
+    const x = new Float64Array(A[i]);
+    rows[i] = x;
+    const li = new Float64Array(i + 1);
+    lower[i] = li;
+    for (let j = i - (i % 3); j <= i; j++) li[j] = rowDot(x, rows[j], n);
+    norm2 += li[i];
+  }
+  const shift = 32 * n * Number.EPSILON * norm2;
+  if (!(shift > Number.MIN_VALUE / Number.EPSILON && Number.isFinite(shift))) return false;
+  // Reuse the six input loads for nine products in each off-diagonal tile.
+  for (let i = 3; i < m; i += 3) {
+    if (i + 3 > m) {
+      for (let k = i; k < m; k++)
+        for (let j = 0; j < i; j++) lower[k][j] = rowDot(rows[k], rows[j], n);
+      break;
+    }
+    const a0 = rows[i];
+    const a1 = rows[i + 1];
+    const a2 = rows[i + 2];
+    for (let j = 0; j < i; j += 3) {
+      const b0 = rows[j];
+      const b1 = rows[j + 1];
+      const b2 = rows[j + 2];
+      let p00 = 0;
+      let p01 = 0;
+      let p02 = 0;
+      let p10 = 0;
+      let p11 = 0;
+      let p12 = 0;
+      let p20 = 0;
+      let p21 = 0;
+      let p22 = 0;
+      for (let k = 0; k < n; k++) {
+        const x0 = a0[k],
+          y0 = b0[k];
+        const x1 = a1[k],
+          y1 = b1[k];
+        const x2 = a2[k],
+          y2 = b2[k];
+        p00 += x0 * y0;
+        p01 += x0 * y1;
+        p02 += x0 * y2;
+        p10 += x1 * y0;
+        p11 += x1 * y1;
+        p12 += x1 * y2;
+        p20 += x2 * y0;
+        p21 += x2 * y1;
+        p22 += x2 * y2;
+      }
+      lower[i][j] = p00;
+      lower[i][j + 1] = p01;
+      lower[i][j + 2] = p02;
+      lower[i + 1][j] = p10;
+      lower[i + 1][j + 1] = p11;
+      lower[i + 1][j + 2] = p12;
+      lower[i + 2][j] = p20;
+      lower[i + 2][j + 1] = p21;
+      lower[i + 2][j + 2] = p22;
+    }
+  }
+  // Factor in place. Only the signs of the shifted pivots are needed.
+  for (let i = 0; i < m; i++) {
+    const li = lower[i];
+    let pivot = li[i] - shift;
+    for (let j = 0; j < i; j++) {
+      const lj = lower[j];
+      const v = (li[j] - rowDot(li, lj, j)) / lj[j];
+      li[j] = v;
+      pivot -= v * v;
+    }
+    if (!(pivot > 0)) return false;
+    li[i] = Math.sqrt(pivot);
+  }
+  return true;
+}
+
 /**
  * Numerical rank of a matrix.
  *
@@ -198,6 +305,7 @@ export function rank(AInput: NativeMatrixInput<number[][]>, tol?: f64): i32 {
   if (m === 0) return 0;
   const n = A[0].length;
   if (n === 0) return 0;
+  if (tol === undefined && m >= 32 && m <= n && fullRowRank(A, m, n)) return m;
   if (tol === undefined && entryRange(A).finite) {
     return rankAndCutoff(scaledCopyForAbsoluteCutoff(A)).rank;
   }

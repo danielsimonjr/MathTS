@@ -224,6 +224,18 @@ test('validation runs on both files and snapshots before writing or running them
   );
 });
 
+test('saving an oversized UTF-8 snapshot never replaces a readable workbook', async (t) => {
+  const { host, dir, dialog } = setup(t);
+  const path = (dialog.path = join(dir, 'original.mtsw'));
+  const source = serializeWorkbook(series());
+  writeFileSync(path, source);
+  const opened = await host.open();
+  assert.ok(opened);
+  opened.workbook.cells[0].content = 'π'.repeat(2 * 1024 * 1024);
+  await assert.rejects(host.save({ ...opened, saveAs: false }), /4 MiB/);
+  assert.equal(readFileSync(path, 'utf8'), source);
+});
+
 test('MDZ source stays inert until consent, with byte-preserving saves and authenticated handles', async (t) => {
   const { host, dir, dialog } = setup(t);
   const file = (dialog.path = join(dir, 'example.mdz'));

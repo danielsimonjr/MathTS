@@ -45,7 +45,9 @@ export function validatedParsedResult(
 
 // Both disk input and renderer snapshots go through the same hardened parser.
 export function validated(source: string): Workbook {
-  return validatedParsedResult(parseWorkbook(source), Buffer.byteLength(source));
+  const bytes = Buffer.byteLength(source);
+  if (bytes > sizeLimit) throw new Error('Workbook exceeds 4 MiB.');
+  return validatedParsedResult(parseWorkbook(source), bytes);
 }
 
 /**

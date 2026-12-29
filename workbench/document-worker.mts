@@ -9,6 +9,7 @@ import {
   type ParseResult,
 } from '@danielsimonjr/mathts-workbook';
 import {
+  sizeLimit,
   validated,
   validatedParsedResult,
   validatedWorkbook,
@@ -117,6 +118,9 @@ function processDocument(request: DocumentRequest) {
   const original = request.original && restore(request.original);
   if (request.kind === 'prepare') {
     const snapshot = validatedWorkbook(request.workbook);
+    // Apply the same UTF-8 limit as open before approving a replacement.
+    const serialized = serializeWorkbook(snapshot);
+    if (Buffer.byteLength(serialized) > sizeLimit) throw new Error('Workbook exceeds 4 MiB.');
     if (!original) return { snapshot, normalize: false };
     let meta = getOriginalMeta(original.sha256);
     if (!meta) {
@@ -128,7 +132,7 @@ function processDocument(request: DocumentRequest) {
       setOriginalMeta(original.sha256, meta);
     }
     if (meta.isCanonical) return { snapshot, normalize: false };
-    const normalize = meta.canonicalYaml !== serializeWorkbook(snapshot);
+    const normalize = meta.canonicalYaml !== serialized;
     return { snapshot, normalize };
   }
   applyCellChanges(request);

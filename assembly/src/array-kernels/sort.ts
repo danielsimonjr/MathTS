@@ -8,7 +8,11 @@
  *   - `argsort_f64` — return Int32Array of permutation indices (NaN-last, STABLE).
  *   - `rank_f64`    — return Int32Array of ranks (0-indexed, NaN-last, STABLE).
  *
- * Algorithm:
+ * For n >= 256, an eight-pass byte-wise radix sort skips constant bytes.
+ * The index sort maps both signed zeros to the same key and all NaNs to a
+ * single last key, preserving input order for ties.
+ *
+ * For smaller arrays:
  *   - `sort_f64` uses INTROSORT — a 3-way (Dutch-national-flag) quicksort with
  *     a median-of-three pivot, an insertion-sort cutoff for small ranges, and a
  *     heapsort fallback once the recursion depth exceeds 2·⌊log2 n⌋. The 3-way

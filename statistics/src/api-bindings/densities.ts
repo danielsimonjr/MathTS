@@ -16,7 +16,7 @@ import { mathTyped } from '@danielsimonjr/mathts-core';
 import { logNoncentralChi2Density } from '../families/shape-families/noncentral-kernels.js';
 import * as saddlePoint from '../families/shape-families/saddle-point.js';
 import { _lgamma, erfcSelfContained, normalCDFScalar } from '@danielsimonjr/mathts-core/special';
-import { gammaPdfScalar, resolveGammaParams } from '../families/scalar-quantiles.js';
+import { gammaPdfScalar, resolveGammaParams } from '../families/family-core/scalar-quantiles.js';
 import { type GammaDistOptions } from '../families/gamma.js';
 import { geometricFailuresOption } from '../families/parametric-families/counting-families.js';
 import { f64Unary } from '@danielsimonjr/mathts-matrix/internal';

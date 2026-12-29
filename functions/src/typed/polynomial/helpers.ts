@@ -258,10 +258,20 @@ export function evalAscendingComplex(
 /** FFT threshold for `convolveReal`: below this, direct summation is faster and 0-ULP exact. */
 const CONV_FFT_MIN_SIDE = 32;
 const CONV_FFT_MIN_WORK = 4096;
-/** Magnitudes above this could overflow intermediate products in the FFT path. */
-const CONV_FFT_MAX_MAG = 1e150;
+/** A global FFT error can swamp small coefficients when the signal spans many orders of magnitude. */
+function wellScaledSignal(data: readonly number[]): boolean {
+  let lo = Infinity;
+  let hi = 0;
+  for (const value of data) {
+    const magnitude = Math.abs(value);
+    if (!Number.isFinite(magnitude)) return false;
+    if (magnitude > 0 && magnitude < lo) lo = magnitude;
+    if (magnitude > hi) hi = magnitude;
+  }
+  return hi <= 1e140 && lo >= 1e-140 && hi <= lo * 1e6;
+}
 
-/** Real linear convolution of two arrays (uses radix-4 real FFT for large finite inputs). */
+/** Real linear convolution with a packed real FFT for large, well-scaled signals. */
 export function convolveReal(fn: string, a: readonly number[], b: readonly number[]): number[] {
   const na = a.length;
   const nb = b.length;
@@ -269,51 +279,42 @@ export function convolveReal(fn: string, a: readonly number[], b: readonly numbe
   const outLen = na + nb - 1;
   assertAllocSize(fn, [outLen]);
 
-  if (na >= CONV_FFT_MIN_SIDE && nb >= CONV_FFT_MIN_SIDE && na * nb >= CONV_FFT_MIN_WORK) {
+  // Polynomial operations rely on exact zero coefficients and on preserving the
+  // leading term. Only signal convolution opts into the approximate FFT path.
+  if (
+    fn === 'conv' &&
+    na >= CONV_FFT_MIN_SIDE &&
+    nb >= CONV_FFT_MIN_SIDE &&
+    na * nb >= CONV_FFT_MIN_WORK &&
+    wellScaledSignal(a) &&
+    wellScaledSignal(b)
+  ) {
     let fftLen = 1;
-    while (fftLen < outLen) fftLen <<= 1;
+    while (fftLen < outLen) fftLen *= 2;
+    assertAllocSize(fn, [fftLen]);
     const padA = new Float64Array(fftLen);
     const padB = new Float64Array(fftLen);
-    let safe = true;
-    for (let i = 0; i < na; i++) {
-      const v = a[i];
-      if (!Number.isFinite(v) || Math.abs(v) > CONV_FFT_MAX_MAG) {
-        safe = false;
-        break;
-      }
-      padA[i] = v;
+    padA.set(a);
+    padB.set(b);
+    const specA = fftRealCoreFloat64(padA);
+    const specB = fftRealCoreFloat64(padB);
+    const aRe = specA.real;
+    const aIm = specA.imag;
+    const bRe = specB.real;
+    const bIm = specB.imag;
+    for (let i = 0; i < fftLen; i++) {
+      const ar = aRe[i];
+      const ai = aIm[i];
+      const br = bRe[i];
+      const bi = bIm[i];
+      aRe[i] = ar * br - ai * bi;
+      aIm[i] = ar * bi + ai * br;
     }
-    if (safe) {
-      for (let i = 0; i < nb; i++) {
-        const v = b[i];
-        if (!Number.isFinite(v) || Math.abs(v) > CONV_FFT_MAX_MAG) {
-          safe = false;
-          break;
-        }
-        padB[i] = v;
-      }
-    }
-    if (safe) {
-      const specA = fftRealCoreFloat64(padA);
-      const specB = fftRealCoreFloat64(padB);
-      const aRe = specA.real;
-      const aIm = specA.imag;
-      const bRe = specB.real;
-      const bIm = specB.imag;
-      for (let i = 0; i < fftLen; i++) {
-        const ar = aRe[i];
-        const ai = aIm[i];
-        const br = bRe[i];
-        const bi = bIm[i];
-        aRe[i] = ar * br - ai * bi;
-        aIm[i] = ar * bi + ai * br;
-      }
-      const inv = fftCoreFloat64(aRe, aIm, true);
-      const realOut = inv.real;
-      const out = new Array<number>(outLen);
-      for (let i = 0; i < outLen; i++) out[i] = realOut[i];
-      return out;
-    }
+    const inv = fftCoreFloat64(aRe, aIm, true);
+    const realOut = inv.real;
+    const out = new Array<number>(outLen);
+    for (let i = 0; i < outLen; i++) out[i] = realOut[i];
+    return out;
   }
 
   const out = new Array<number>(outLen).fill(0);

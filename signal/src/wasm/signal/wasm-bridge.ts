@@ -188,7 +188,7 @@ export function welchPSDJS(
   while (start + frameLength <= n) {
     const offset = segmentOffset(samples, start, frameLength, options?.detrend ?? false);
     for (let i = 0; i < frameLength; i++) frameRe[i] = (samples[start + i] - offset) * win[i];
-    // `fftExactFloat64` uses the real radix-4 FFT for power-of-two lengths and cached-plan
+    // `fftExactFloat64` uses the packed real FFT for power-of-two lengths and cached-plan
     // Bluestein for non-power-of-two lengths.
     const spectrum = fftExactFloat64(frameRe, undefined, false);
     const sRe = spectrum.real;

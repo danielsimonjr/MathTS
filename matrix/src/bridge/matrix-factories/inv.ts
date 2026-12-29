@@ -93,7 +93,7 @@ const dependencies = [
 ];
 
 const buildInv =
-  (plainErrors: boolean) =>
+  (host: 'native' | 'compat') =>
   ({
     typed,
     matrix,
@@ -107,7 +107,7 @@ const buildInv =
   }: Dependencies) => {
     function failure(): Error {
       const message = 'Cannot calculate inverse, determinant is zero';
-      return plainErrors
+      return host === 'compat'
         ? new Error(message)
         : new NumericError({ reason: 'singular', fn: name, message });
     }
@@ -197,6 +197,10 @@ const buildInv =
      * and IEEE arithmetic.
      */
     function _invPlainNumbers(nums: number[][], n: number): number[][] {
+      // The compatibility factory accepts caller-supplied arithmetic, det and
+      // identity. Its number matrices must dispatch those dependencies too.
+      if (host === 'compat') return _inv(nums, n, n) as number[][];
+
       if (n === 1) {
         const v = nums[0][0];
         if (v === 0) throw failure();
@@ -430,6 +434,6 @@ const buildInv =
     }
   };
 
-export const createInv = /* #__PURE__ */ factory(name, dependencies, buildInv(false));
+export const createInv = /* #__PURE__ */ factory(name, dependencies, buildInv('native'));
 /** Build the compatibility solver with caller-supplied dependencies and plain numerical errors. */
-export const createInvForCompat = /* #__PURE__ */ factory(name, dependencies, buildInv(true));
+export const createInvForCompat = /* #__PURE__ */ factory(name, dependencies, buildInv('compat'));
