@@ -8,31 +8,34 @@
  * quantile symmetry the gap analysis flagged (`normalCDF` existed; `normalQuantile`
  * did not). No distribution math is re-implemented here.
  */
-import { normalDist as normal } from '../families/normal.js';
-import { tDist as studentT } from '../families/student-t.js';
-import { chiSquaredDist as chiSquared } from '../families/chi-squared.js';
-import { fDist as fisherF } from '../families/fisher-f.js';
-import { gammaDist as gammaD, type GammaDistOptions } from '../families/gamma.js';
-import { betaDist as betaD } from '../families/beta.js';
+import { type GammaDistOptions } from '../families/gamma.js';
+import {
+  betaCdfScalar,
+  betaQuantileScalar,
+  chiSquaredCdfScalar,
+  chiSquaredQuantileScalar,
+  fCdfScalar,
+  fQuantileScalar,
+  gammaCdfScalar,
+  gammaQuantileScalar,
+  normalQuantileScalar,
+  studentTCdfScalar,
+  studentTQuantileScalar,
+} from '../families/scalar-quantiles.js';
 import { betaincClosedScalar, gammaincpScalar } from '@danielsimonjr/mathts-core/special';
-
-/** True when any argument is NaN. The distribution constructors throw on a NaN parameter. */
-function nanIn(...xs: number[]): boolean {
-  return xs.some((x) => Number.isNaN(x));
-}
 
 /** Standard (or general) normal quantile (inverse CDF). */
 export const normalQuantile = (p: number, mu = 0, sigma = 1): number =>
-  normal(mu, sigma).quantile(p);
+  normalQuantileScalar(p, mu, sigma);
 
 /** Student-t CDF and quantile with `df` degrees of freedom. */
-export const studentTCDF = (x: number, df: number): number => studentT(df).cdf(x);
-export const studentTQuantile = (p: number, df: number): number =>
-  nanIn(p, df) ? NaN : studentT(df).quantile(p);
+export const studentTCDF = (x: number, df: number): number => studentTCdfScalar(x, df);
+export const studentTQuantile = (p: number, df: number): number => studentTQuantileScalar(p, df);
 
 /** Chi-squared PDF / CDF / quantile with `df` degrees of freedom. */
-export const chiSquaredCDF = (x: number, df: number): number => chiSquared(df).cdf(x);
-export const chiSquaredQuantile = (p: number, df: number): number => chiSquared(df).quantile(p);
+export const chiSquaredCDF = (x: number, df: number): number => chiSquaredCdfScalar(x, df);
+export const chiSquaredQuantile = (p: number, df: number): number =>
+  chiSquaredQuantileScalar(p, df);
 
 /**
  * Chi-square survival function P(X > x) with `df` degrees of freedom, computed directly
@@ -45,9 +48,8 @@ export const chiSquaredSF = (x: number, df: number): number => {
 };
 
 /** F-distribution CDF / quantile with `d1`, `d2` degrees of freedom. */
-export const fCDF = (x: number, d1: number, d2: number): number => fisherF(d1, d2).cdf(x);
-export const fQuantile = (p: number, d1: number, d2: number): number =>
-  nanIn(p, d1, d2) ? NaN : fisherF(d1, d2).quantile(p);
+export const fCDF = (x: number, d1: number, d2: number): number => fCdfScalar(x, d1, d2);
+export const fQuantile = (p: number, d1: number, d2: number): number => fQuantileScalar(p, d1, d2);
 
 /**
  * F survival function P(X > x) with `d1`, `d2` degrees of freedom, computed directly
@@ -68,21 +70,17 @@ export const fSF = (x: number, d1: number, d2: number): number => {
  * this free function keeps the plain-scalar NaN contract.
  */
 export const gammaCDF = (x: number, shape: number, rate: number | GammaDistOptions = 1): number =>
-  !Number.isFinite(shape) || (typeof rate === 'number' && !Number.isFinite(rate)) || Number.isNaN(x)
-    ? NaN
-    : gammaD(shape, rate).cdf(x);
+  gammaCdfScalar(x, shape, rate);
 export const gammaQuantile = (
   p: number,
   shape: number,
   rate: number | GammaDistOptions = 1
-): number =>
-  nanIn(p, shape) || (typeof rate === 'number' && Number.isNaN(rate))
-    ? NaN
-    : gammaD(shape, rate).quantile(p);
+): number => gammaQuantileScalar(p, shape, rate);
 
 /** Beta CDF / quantile with shape parameters `a`, `b`. */
-export const betaCDF = (x: number, a: number, b: number): number => betaD(a, b).cdf(x);
-export const betaQuantile = (p: number, a: number, b: number): number => betaD(a, b).quantile(p);
+export const betaCDF = (x: number, a: number, b: number): number => betaCdfScalar(x, a, b);
+export const betaQuantile = (p: number, a: number, b: number): number =>
+  betaQuantileScalar(p, a, b);
 
 // --- Distribution breadth (Wave D): closed-form heavy-tail / location families ---
 

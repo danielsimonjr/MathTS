@@ -11,7 +11,7 @@ import { type f64, type SampleNOptions, type Distribution } from './types.js';
 import { _sampleNDispatch } from './sampling.js';
 import { _noIgnoredOptions, _numberArg } from './arguments.js';
 import { _gammaRandom } from './random.js';
-import { gammaDist } from './gamma.js';
+import { gammaIsfStdCore, gammaQuantileStdCore } from './scalar-quantiles.js';
 import { buildDistribution } from './family-core/distribution-builder.js';
 import { SADDLE_POINT_FROM, logPoissonMass } from './shape-families/saddle-point.js';
 import { logGammaincScalar, logGammaincpScalar } from './family-core/tail-math.js';
@@ -87,8 +87,20 @@ export function chiSquaredDist(k: number): Distribution {
       if (x <= 0) return 0;
       return logGammaincpScalar(halfK, x / 2);
     },
-    quantile: (p: f64) => (Number.isNaN(k) ? NaN : gammaDist(halfK, { scale: 2 }).quantile(p)),
-    isf: (q: f64) => (Number.isNaN(k) ? NaN : gammaDist(halfK, { scale: 2 }).isf(q)),
+    quantile: (p: f64) => {
+      if (Number.isNaN(k)) return NaN;
+      if (!Number.isFinite(halfK) || halfK <= 0) {
+        throw new Error('gammaDist: shape must be finite and strictly positive');
+      }
+      return 2 * gammaQuantileStdCore(p, halfK, lgHalfK);
+    },
+    isf: (q: f64) => {
+      if (Number.isNaN(k)) return NaN;
+      if (!Number.isFinite(halfK) || halfK <= 0) {
+        throw new Error('gammaDist: shape must be finite and strictly positive');
+      }
+      return 2 * gammaIsfStdCore(q, halfK, lgHalfK);
+    },
     mean: k,
     variance: 2 * k,
     skewness: Math.sqrt(8 / k),

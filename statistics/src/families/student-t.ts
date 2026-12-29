@@ -6,7 +6,7 @@ import {
   betaincClosedScalar,
   digammaScalar,
 } from '@danielsimonjr/mathts-core/special';
-import { invertContinuousQuantile } from './scalars.js';
+import { studentTPositiveTailQuantile } from './scalar-quantiles.js';
 import { normalSampleRng } from '../probability-laws/gamma-sample.js';
 import { type f64, type SampleNOptions, type Distribution } from './types.js';
 import { _sampleNDispatch } from './sampling.js';
@@ -69,7 +69,9 @@ export function tDist(nu: f64): Distribution {
     if (p <= 0) return -Infinity;
     if (p >= 1) return Infinity;
     if (p === 0.5) return 0;
-    return invertContinuousQuantile(p, { cdf: cdfFn, sf: sfFn }, 'real', { lo: -1, hi: 1 });
+    const q = p > 0.5 ? 1 - p : p;
+    const t = studentTPositiveTailQuantile(q, nu, logCoeff, largeNu);
+    return p > 0.5 ? t : -t;
   };
 
   const mean = nu > 1 ? 0 : NaN;
