@@ -1,5 +1,13 @@
 # @danielsimonjr/mathts-parallel
 
+## 0.15.1
+
+### Patch Changes
+
+- db33d88: Speed up workbook previews and saves, expression evaluation, numeric kernels and WebAssembly operations. Preserve saved edits, dependency values and numeric behavior when reusing cached results.
+- Updated dependencies [db33d88]
+  - @danielsimonjr/mathts-core@0.33.4
+
 ## 0.15.0
 
 ### Minor Changes

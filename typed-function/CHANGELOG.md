@@ -1,5 +1,11 @@
 # @danielsimonjr/mathts-typed-function
 
+## 0.3.3
+
+### Patch Changes
+
+- db33d88: Speed up workbook previews and saves, expression evaluation, numeric kernels and WebAssembly operations. Preserve saved edits, dependency values and numeric behavior when reusing cached results.
+
 ## 0.3.2
 
 ### Patch Changes

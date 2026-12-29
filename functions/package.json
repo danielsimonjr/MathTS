@@ -1,6 +1,6 @@
 {
   "name": "@danielsimonjr/mathts-functions",
-  "version": "0.94.2",
+  "version": "0.94.3",
   "description": "Mathematical functions for MathTS - arithmetic, algebra, trigonometry, statistics, and more",
   "author": "Daniel Simon Jr.",
   "license": "MIT",
@@ -68,16 +68,16 @@
     "build:prod": "node scripts/gen-public-overloads.mjs && tsdown --minify && tsc -p tsconfig.dts.json && node scripts/copy-public-types.mjs && node scripts/copy-wasm.mjs && node ../tools/ensure-js-sourcemaps.mjs"
   },
   "dependencies": {
-    "@danielsimonjr/mathts-arithmetic": "^0.4.1",
-    "@danielsimonjr/mathts-core": "^0.33.3",
-    "@danielsimonjr/mathts-expression": "^0.16.1",
+    "@danielsimonjr/mathts-arithmetic": "^0.4.2",
+    "@danielsimonjr/mathts-core": "^0.33.4",
+    "@danielsimonjr/mathts-expression": "^0.16.2",
     "@danielsimonjr/mathts-geometry": "^0.3.1",
     "@danielsimonjr/mathts-gpu": "^0.5.2",
     "@danielsimonjr/mathts-image": "^0.2.0",
-    "@danielsimonjr/mathts-matrix": "^0.16.3",
-    "@danielsimonjr/mathts-parallel": "^0.15.0",
-    "@danielsimonjr/mathts-signal": "^0.3.2",
-    "@danielsimonjr/mathts-statistics": "^0.9.1",
+    "@danielsimonjr/mathts-matrix": "^0.16.4",
+    "@danielsimonjr/mathts-parallel": "^0.15.1",
+    "@danielsimonjr/mathts-signal": "^0.3.3",
+    "@danielsimonjr/mathts-statistics": "^0.9.2",
     "@danielsimonjr/mathts-trigonometry": "^0.3.1",
     "@danielsimonjr/mathts-units": "^0.10.1"
   },

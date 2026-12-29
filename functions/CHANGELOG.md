@@ -1,5 +1,19 @@
 # @danielsimonjr/mathts-functions
 
+## 0.94.3
+
+### Patch Changes
+
+- db33d88: Speed up workbook previews and saves, expression evaluation, numeric kernels and WebAssembly operations. Preserve saved edits, dependency values and numeric behavior when reusing cached results.
+- Updated dependencies [db33d88]
+  - @danielsimonjr/mathts-arithmetic@0.4.2
+  - @danielsimonjr/mathts-core@0.33.4
+  - @danielsimonjr/mathts-expression@0.16.2
+  - @danielsimonjr/mathts-matrix@0.16.4
+  - @danielsimonjr/mathts-parallel@0.15.1
+  - @danielsimonjr/mathts-signal@0.3.3
+  - @danielsimonjr/mathts-statistics@0.9.2
+
 ## 0.94.2
 
 ### Patch Changes
