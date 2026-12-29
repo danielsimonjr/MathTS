@@ -18,7 +18,7 @@ Workbench is a workspace package (`workbench/`) in the MathTS monorepo. It build
 - **`@danielsimonjr/mathts-workbook`** — `.mtsw` YAML parsing, serialization, dependency graph / cycle detection, verified MDZ archives and atomic saves (`readDocument`, `saveDocument`), reactive expression evaluation (`createExecutor`, `formatResult`), and static HTML report export.
 - **`@danielsimonjr/mathts-core`**, **`@danielsimonjr/mathts-expression`**, **`@danielsimonjr/mathts-functions`** — Unit conversions, expression parsing, and Presentation MathML generation.
 - **`@danielsimonjr/sciengjs`** — Offline rendering of equations, dependency graphs, chemical structures and CAD diagrams.
-- **`@danielsimonjr/fourjs-core`** and **`@danielsimonjr/fourjs-ui`** — Command events, library tabs, keypad, visualization pane, export picker and backend controls.
+- **`@danielsimonjr/fourjs-core`** and **`@danielsimonjr/fourjs-ui`** — Command events, library tabs, keypad, visualization pane, export picker and backend controls. Workbench bundles the editor from `@danielsimonjr/fourjs-ui/editor`, a subpath of FourJS UI 0.4.0.
 - **FourJS scenes and rendering** — Workbench imports `@danielsimonjr/fourjs-geometry`, `@danielsimonjr/fourjs-materials`, `@danielsimonjr/fourjs-math`, `@danielsimonjr/fourjs-scene` and `@danielsimonjr/fourjs-render` directly, alongside `@danielsimonjr/fourjs-render-webgpu`, `@danielsimonjr/fourjs-render-webgl`, `@danielsimonjr/fourjs-render-canvas` and `@danielsimonjr/fourjs-render-svg`.
 
 `@danielsimonjr/mathts-workbook` and its `mtsw` CLI operate independently for headless and terminal workflows. `@danielsimonjr/mathts-workbench` layers a desktop GUI and host bridge on top while keeping `electron` as an **optional** peer dependency so programmatic Node consumers never have to install Electron.
@@ -26,11 +26,12 @@ Workbench is a workspace package (`workbench/`) in the MathTS monorepo. It build
 ### Key Capabilities
 
 - **Multi-tab worksheet editor** supporting `.mtsw` v1.0 (`code`, `test`, `data`, `equation`, `markdown`, `visualization`) and `.mtsw` v2.0 (`tensor` Einstein summation, `import`, `export`) cells, explicit cell dependencies, transitive downstream invalidation (`Stale` indicators), and up to 100 steps of per-tab undo/redo history.
+- **Notebook and Source views** share the same cells, run controls and undo history. Notebook displays inline equations and formatted notes. Source provides a FourJS editor for the selected cell, with MathTS completions, hover help, find and replace. **Navigator** links direct inputs and dependents, searches the workbook and lists problems.
 - **Explicit, isolated, incremental execution** — Opening either format displays stored values without running any cells. Running a cell or whole sheet executes in a Node `worker_threads` worker with per-session incremental caching, compiled expression caching, zero-copy TypedArray transfers, selectable execution backend (`JS (f64)`, `WASM`, `WebGPU (f32)` via Settings), optional per-cell timing diagnostics, memory limits, and cancellation/timeout handling.
-- **Scientific tools & FourJS visualization** — Searchable **Functions**, **Constants**, and **Units** library, collapsible scientific keypad, allowlisted unit converter, and a collapsible **Visualize** pane (`Output | Graph | 3D View`) combining offline SciEngJS Graphviz dependency graph rendering with an interactive FourJS 3D viewport (`WebGPU → WebGL2 → Canvas 2D → SVG`) and `.gltf`/`.glb`/`.usda`/`.svg` scene export. **3D View** and these exports currently use a sample surface, independent of the selected cell. In **Graph**, choose SVG for the displayed dependency diagram or DOT for its Graphviz source.
+- **Scientific tools & FourJS visualization** — Searchable **Functions**, **Constants**, and **Units** library, scientific keypad (initially collapsed), allowlisted unit converter, and a collapsible pane opened with **Graph** (`Output | Graph | 3D View`) combining offline SciEngJS Graphviz dependency graph rendering with an interactive FourJS 3D viewport (`WebGPU → WebGL2 → Canvas 2D → SVG`) and `.gltf`/`.glb`/`.usda`/`.svg` scene export. **3D View** and these exports currently use a sample surface, independent of the selected cell. In **Graph**, choose SVG for the displayed dependency diagram or DOT for its Graphviz source.
 - **Offline SciEngJS rendering pool** — Warm persistent workers with SHA-256 LRU caching and zero-copy `ArrayBuffer` transfers render MathML equations (PNG/SVG), Graphviz `.dot` diagrams, SMILES/MOL chemistry, and Manifold CAD locally without evaluating expressions or touching the network.
 - **Multi-format I/O & local file handling** — Fast in-process static exports for HTML, LaTeX (standalone & fragment), Jupyter (`.ipynb`), JSON, Graphviz DOT, and Mermaid, plus PDF, Lean 4, `.mdz` archive conversion, and structured JSON/YAML workbook import.
-- **Hardened Electron sandbox** — Renderer runs with `sandbox: true`, `contextIsolation: true`, `nodeIntegration: false`, `webSecurity: true`, strict Content-Security-Policy, a minimal `window.workbench` preload bridge, and per-frame IPC sender validation.
+- **Hardened Electron sandbox** — Renderer runs with `sandbox: true`, `contextIsolation: true`, `nodeIntegration: false`, `webSecurity: true`, strict Content-Security-Policy, a minimal `window.workbench` preload bridge, and per-frame IPC sender validation. The renderer receives opaque file tokens. The build pins the editor's style element to the SHA-256 hash of `EDITOR_BASE_CSS`. The policy permits local scripts and inline style attributes for layout. Remote scripts and dynamic script evaluation remain blocked.
 
 ---
 
@@ -122,20 +123,21 @@ bun run --filter @danielsimonjr/mathts-workbench clean
 
 `build.mjs` runs `esbuild` and then invokes `tsc -p tsconfig.dts.json` to emit TypeScript declarations. It produces:
 
-| Artifact(s)                                                 | Source                          | Format / Target                                                                                                        |
-| ----------------------------------------------------------- | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `dist/index.js` (+ `.map`)                                  | `index.mts`                     | ESM, Node 22, external packages — programmatic Node API (`exports["."].import`)                                        |
-| `dist/cli.js` (+ `.map`)                                    | `cli.mts`                       | ESM, Node 22, external packages, `#!/usr/bin/env node` banner (`bin.mathts-workbench`)                                 |
-| `dist/main.mjs` (+ `.map`)                                  | `main.mts`                      | ESM, Node 22, external packages — Electron main process                                                                |
-| `dist/document-worker.mjs` (+ `.map`)                       | `document-worker.mts`           | ESM, Node 22, external packages — workbook I/O, snapshot validation and archive processing                             |
-| `dist/worker.mjs` (+ `.map`)                                | `worker.mts`                    | ESM, Node 22, external packages — calculation `worker_threads` entry                                                   |
-| `dist/preview-worker.mjs` (+ `.map`)                        | `preview-worker.mts`            | ESM, Node 22, external packages — warm SciEngJS equation preview worker                                                |
-| `dist/scieng-worker.mjs` (+ `.map`)                         | `scieng-worker.mts`             | ESM, Node 22, external packages — warm SciEngJS multi-format worker (MathML, Graphviz DOT, SMILES/MOL, CAD)            |
-| `dist/*.test.mjs` (+ `.map`)                                | `*.test.mts`                    | ESM, Node 22 — compiled unit test files (excluded from published package)                                              |
-| `dist/preload.cjs` (+ `.map`)                               | `preload.mts`                   | CJS, Node 22 — Electron sandboxed preload bridge                                                                       |
-| `dist/renderer.js` (+ `.map`)                               | `renderer.mts`                  | ESM, Chrome 130, bundled — browser renderer script                                                                     |
-| `dist/index.html`, `dist/workbench.css`, `dist/library.css` | Copied from `workbench/`        | Static renderer shell and stylesheets                                                                                  |
-| `dist/*.d.ts`                                               | Emitted via `tsconfig.dts.json` | Type declarations with `./*.js` specifiers for NodeNext and bundler resolution. `dist/index.d.ts` is the public entry. |
+| Artifact(s)                           | Source                                                          | Format / Target                                                                                                        |
+| ------------------------------------- | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `dist/index.js` (+ `.map`)            | `index.mts`                                                     | ESM, Node 22, external packages — programmatic Node API (`exports["."].import`)                                        |
+| `dist/cli.js` (+ `.map`)              | `cli.mts`                                                       | ESM, Node 22, external packages, `#!/usr/bin/env node` banner (`bin.mathts-workbench`)                                 |
+| `dist/main.mjs` (+ `.map`)            | `main.mts`                                                      | ESM, Node 22, external packages — Electron main process                                                                |
+| `dist/document-worker.mjs` (+ `.map`) | `document-worker.mts`                                           | ESM, Node 22, external packages — workbook I/O, snapshot validation and archive processing                             |
+| `dist/worker.mjs` (+ `.map`)          | `worker.mts`                                                    | ESM, Node 22, external packages — calculation `worker_threads` entry                                                   |
+| `dist/preview-worker.mjs` (+ `.map`)  | `preview-worker.mts`                                            | ESM, Node 22, external packages — warm SciEngJS equation preview worker                                                |
+| `dist/scieng-worker.mjs` (+ `.map`)   | `scieng-worker.mts`                                             | ESM, Node 22, external packages — warm SciEngJS multi-format worker (MathML, Graphviz DOT, SMILES/MOL, CAD)            |
+| `dist/*.test.mjs` (+ `.map`)          | `*.test.mts`                                                    | ESM, Node 22 — compiled unit test files (excluded from published package)                                              |
+| `dist/preload.cjs` (+ `.map`)         | `preload.mts`                                                   | CJS, Node 22 — Electron sandboxed preload bridge                                                                       |
+| `dist/renderer.js` (+ `.map`)         | `renderer.mts`                                                  | ESM, Chrome 130, bundled — browser renderer script                                                                     |
+| `dist/index.html`                     | `index.html`                                                    | Renderer shell with the FourJS stylesheet hash inserted at build time                                                  |
+| `dist/*.css`                          | `workbench.css`, `library.css`, `notebook.css`, `navigator.css` | Local stylesheets copied from `workbench/`                                                                             |
+| `dist/*.d.ts`                         | Emitted via `tsconfig.dts.json`                                 | Type declarations with `./*.js` specifiers for NodeNext and bundler resolution. `dist/index.d.ts` is the public entry. |
 
 Type declaration generation runs automatically as part of `node build.mjs` (there is no separate `build:types` script).
 
@@ -179,6 +181,12 @@ node workbench/dist/cli.js
 - `main.mts` does **not** define custom flags (such as `--help` or `--version`) or open positional workbook paths from `process.argv`. Any extra arguments passed to `mathts-workbench` are forwarded directly to the Electron/Chromium executable (for example, `--user-data-dir=/tmp/workbench-profile` or `--ozone-platform=headless` on Linux).
 - The desktop window always launches with the built-in **Getting started** starter workbook (with cached outputs). Open local `.mtsw` or `.mdz` files (such as [`examples/lightspeed.mtsw`](https://github.com/danielsimonjr/MathTS/blob/main/examples/lightspeed.mtsw)) via **Open** (`Ctrl/⌘ + O`).
 
+### Explore the starter notebook
+
+In **Getting started**, select `sum` and open **Source**. Hover over `n` to see its role as a cell input. Use **Suggest** to insert a catalog function or a declared input. In a quantity such as `12 m/s to` followed by a space, suggestions include compatible targets such as `km/h`. These hints and the offline equation preview leave the workbook unevaluated.
+
+Choose **Navigator** and follow **Used by** to `root`. Its expression `sqrt(sum)` can use `sum` because **Cell settings → Depends on** lists it. To use `n` directly too, change the list to `sum, n`. Entering an identifier never adds a dependency. **Run cell** visits all prerequisites, while only direct inputs are in scope. **Problems** shows missing inputs, evaluation errors and failed tests.
+
 ### Opening and sharing MDZ workbooks
 
 New tabs suggest a v1.0 MDZ archive on first save. To restore YAML as the default, set `MATHTS_WORKBOOK_DEFAULT_FORMAT=mtsw` before launching Workbench. **Save** retains the linked format. Use the arrow beside **Save** and choose **Save as MDZ (.mdz)…** to create a v1.0 workbook archive or **Save as YAML (.mtsw)…** to recover the source in a new file. Both options keep the original on disk and link the tab to the new file.
@@ -191,14 +199,19 @@ Before sharing a copy, review comments, metadata, errors, outputs and cell conte
 
 ### Quick Keyboard Shortcuts
 
-| Shortcut                   | Action                                                      |
-| -------------------------- | ----------------------------------------------------------- |
-| `Ctrl/⌘ + N, O, S, W`      | New, open, save, or close tab                               |
-| `Ctrl/⌘ + Shift + S`       | Save a copy in the current format                           |
-| `Ctrl/⌘ + Enter`           | Run selected cell and its prerequisites                     |
-| `Ctrl/⌘ + Shift + Enter`   | Run all cells                                               |
-| `Ctrl/⌘ + Z, Shift + Z, Y` | Undo or redo a worksheet edit                               |
-| `Escape`                   | Dismiss a dialog or library drawer, or stop the current run |
+| Shortcut                   | Action                                                                                                                                |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `Ctrl/⌘ + N, O, S, W`      | New, open, save, or close tab                                                                                                         |
+| `Ctrl/⌘ + Shift + S`       | Save a copy in the current format                                                                                                     |
+| `Ctrl/⌘ + E`               | Switch between Notebook and Source for the selected cell                                                                              |
+| `Ctrl/⌘ + P`               | Search Navigator by ID, cell type, source, diagnostic or row (e.g. `#3`)                                                              |
+| `Ctrl + Space`             | Request suggestions in a MathTS expression in Source                                                                                  |
+| `Ctrl + F`, `Ctrl + H`     | Find or replace text within the current Source cell                                                                                   |
+| `F1`, `F6`                 | Open the Source command palette or focus the Source toolbar                                                                           |
+| `Ctrl/⌘ + Enter`           | Run selected cell and its prerequisites                                                                                               |
+| `Ctrl/⌘ + Shift + Enter`   | Run all cells                                                                                                                         |
+| `Ctrl/⌘ + Z, Shift + Z, Y` | Undo or redo a worksheet edit                                                                                                         |
+| `Escape`                   | Clear Navigator search or close the panel when focused there. Elsewhere, dismiss a dialog or library drawer, or stop the current run. |
 
 See the [GUI User Guide](https://github.com/danielsimonjr/MathTS/blob/main/workbench/USER_GUIDE.md) for the full desktop walkthrough.
 
@@ -214,17 +227,20 @@ bunx turbo run typecheck test --filter=@danielsimonjr/mathts-workbench
 
 Both `test` and `test:coverage` in `workbench/package.json` execute `node run-tests.mjs`. `run-tests.mjs` discovers all compiled `dist/*.test.mjs` files (build first) and runs them via Node's built-in test runner (`node --test`):
 
-| Test file               | Coverage                                                                                                                                                                                      |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `host.test.mts`         | File worker concurrency and timeouts, token release, disk conflicts, YAML normalization, v2.0 workbooks, multi-format export, structured import, Graphviz & 3D scene export, backend controls |
-| `model.test.mts`        | Tab state, stale and cancelled runs, typed outputs, MDZ test verdicts, undo and redo                                                                                                          |
-| `compute-v2.test.mts`   | `.mtsw` v2.0 validation, `validatedWorkbook`, incremental per-session worker caching, tensor/import/export execution, zero-copy `Float64Array` transfer                                       |
-| `diagram.test.mts`      | Warm `SciEngRenderPool`, inline SVG/PNG equations, live dependency graph DOT rendering, SMILES/MOL chemistry, Manifold CAD, SVG/PNG sanitization                                              |
-| `export-io.test.mts`    | Fast in-process HTML/TeX/Jupyter/JSON/DOT/Mermaid exports, CLI PDF/Lean exports, MDZ trust enforcement, structured JSON/YAML import, `AbortSignal`                                            |
-| `scene3d.test.mts`      | FourJS backend negotiation (`WebGPU→WebGL→Canvas→SVG`), 6 scientific 3D scene builders (`surface`, `parametric`, `curve3d`, `vectorField`, `tensorGlyph`, `spacetime`), headless SVG          |
-| `scene-export.test.mts` | Canonical `.gltf` 2.0 JSON, `.glb` binary glTF, `.usda` OpenUSD ASCII, and `.svg` scene exporters plus canonical format decision tree                                                         |
-| `library.test.mts`      | `catalog`, `unitGroups`, `validPair`, `conversionValue`, `keypadRows`, `insertion`, and evaluation of every offered library example against the real executor                                 |
-| `preview.test.mts`      | `preview` validation, concurrency guard, warm worker + LRU cache, non-evaluating MathML-to-PNG rendering, and external workspace resolution checks                                            |
+| Test file                  | Coverage                                                                                                                                                                                      |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `host.test.mts`            | File worker concurrency and timeouts, token release, disk conflicts, YAML normalization, v2.0 workbooks, multi-format export, structured import, Graphviz & 3D scene export, backend controls |
+| `model.test.mts`           | Tab state, stale and cancelled runs, typed outputs, MDZ test verdicts, undo and redo                                                                                                          |
+| `compute-v2.test.mts`      | `.mtsw` v2.0 validation, `validatedWorkbook`, incremental per-session worker caching, tensor/import/export execution, zero-copy `Float64Array` transfer                                       |
+| `diagram.test.mts`         | Warm `SciEngRenderPool`, inline SVG/PNG equations, live dependency graph DOT rendering, SMILES/MOL chemistry, Manifold CAD, SVG/PNG sanitization                                              |
+| `export-io.test.mts`       | Fast in-process HTML/TeX/Jupyter/JSON/DOT/Mermaid exports, CLI PDF/Lean exports, MDZ trust enforcement, structured JSON/YAML import, `AbortSignal`                                            |
+| `scene3d.test.mts`         | FourJS backend negotiation (`WebGPU→WebGL→Canvas→SVG`), 6 scientific 3D scene builders (`surface`, `parametric`, `curve3d`, `vectorField`, `tensorGlyph`, `spacetime`), headless SVG          |
+| `scene-export.test.mts`    | Canonical `.gltf` 2.0 JSON, `.glb` binary glTF, `.usda` OpenUSD ASCII, and `.svg` scene exporters plus canonical format decision tree                                                         |
+| `library.test.mts`         | `catalog`, `unitGroups`, `validPair`, `conversionValue`, `keypadRows`, `insertion`, and evaluation of every offered library example against the real executor                                 |
+| `preview.test.mts`         | `preview` validation, concurrency guard, warm worker + LRU cache, non-evaluating MathML-to-PNG rendering, and external workspace resolution checks                                            |
+| `mathts-language.test.mts` | MathTS tokenization, scoped completions, contextual units and hover help                                                                                                                      |
+| `outline.test.mts`         | Navigator search, dependency links, missing inputs, stale results and MDZ test status                                                                                                         |
+| `typeset.test.mts`         | Preview ordering, cancellation and recovery from rendering errors                                                                                                                             |
 
 To run a single compiled test file directly after building:
 
@@ -655,12 +671,20 @@ workbench/
 ├── model.mts             # `Sheet`, `blank`, `starter` (per-tab state, invalidation, undo/redo)
 ├── catalog.mts           # Static library (`catalog`), `unitGroups`, `keypadRows`, `validPair`, `insertion`
 ├── renderer.mts          # Browser renderer entry point (tabs, commands, shortcuts, local preferences)
-├── worksheet.mts         # WorksheetView, syntax highlighting, cell settings & result/preview dialogs
+├── worksheet.mts         # Notebook rows, view switching, settings and result dialogs
+├── source-editor.mts     # FourJS editor for the selected cell
+├── editor-clipboard.mts  # Native Cut and Copy commands and keyboard paste guidance
+├── mathts-language.mts   # Tokenization, completion and hover providers
+├── typeset.mts           # Formatted notes and queued, non-evaluating previews
+├── navigator.mts         # Cell search, outline, problems and dependency navigation
+├── outline.mts           # Read-only index of direct dependencies and diagnostics
 ├── library.mts           # Scientific library sidebar, collapsible FourJS UI keypad, unit converter
 ├── controls.mts          # getControl, shared DOM helpers, icons, error cleanup & native dialog
 ├── index.html            # Trusted HTML shell with strict Content-Security-Policy
 ├── workbench.css         # Core application layout, worksheet grid, typography, and dialog styles
 ├── library.css           # Library drawer, keypad, and converter strip styles
+├── notebook.css          # Notebook rows and Source editor layout
+├── navigator.css         # Navigator lists and dependency links
 ├── build.mjs             # esbuild + `tsc` build script producing `dist/` bundles, assets, and `.d.ts`
 ├── run-tests.mjs         # Runs compiled `dist/*.test.mjs` suites under `node --test`
 ├── smoke.mjs             # Playwright end-to-end Electron smoke suite
@@ -670,6 +694,9 @@ workbench/
 ├── model.test.mts        # Unit tests for `Sheet`, `blank`, `starter`, and run reconciliation
 ├── library.test.mts      # Unit tests for `catalog`, conversions, keypad rows, and `insertion`
 ├── preview.test.mts      # Unit tests for `preview` and external workspace bundle resolution
+├── mathts-language.test.mts # Editor language provider tests
+├── outline.test.mts      # Workbook outline and search tests
+├── typeset.test.mts      # Preview queue tests
 ├── package.json          # Package metadata, scripts, exports, `mathts-workbench` bin, dependencies
 ├── tsconfig.json         # Strict TypeScript typechecking config for `*.mts`
 ├── tsconfig.dts.json     # Declaration emit config for the public Node API

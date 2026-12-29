@@ -1,6 +1,6 @@
 # MathTS Workbench User Guide
 
-**MathTS Workbench** (`@danielsimonjr/mathts-workbench`) is the desktop editor and runner for MathTS scientific workbooks (`.mtsw` and `.mdz`). It combines a multi-tab reactive worksheet, an isolated off-thread MathTS evaluator, local SciEngJS equation previews, a searchable function/constant/unit library, a scientific keypad, an inline unit converter, a dependency graph, a sample 3D viewport and offline exports inside a sandboxed Electron window.
+**MathTS Workbench** (`@danielsimonjr/mathts-workbench`) opens and runs scientific workbooks (`.mtsw` and `.mdz`). Use **Notebook** to read equations and results together, **Source** to edit a single cell, and **Navigator** to follow dependencies and find problems. Opening, editing and previewing a workbook never runs its cells.
 
 ## Contents
 
@@ -63,52 +63,33 @@ When the desktop window opens, it displays one tab titled **Getting started** wi
 
 The status bar initially reads **`Ready · Stored results`** and **`Active cell · sum`**.
 
+### Try a change in the starter workbook
+
+1. Press `Ctrl+P` (`⌘+P` on macOS) to search the **Navigator**. Type `#1` and press `Enter` to jump to `n`.
+2. Replace `10` with `11`. The results of `n`, `sum`, `root` and `check` become **Stale**. The independent angle and storage calculations keep their values.
+3. Choose **Run all**. The new sum is `66`, so the test `sum == 55` fails.
+4. Open the Navigator again, clear the search and choose **Problems**. Select `check`. Press `Ctrl+E` (`⌘+E`) for **Source**, change the expected value to `66` and choose **Run cell**. Workbench recalculates `n` and `sum` before checking the assertion. The test now shows **✓ Passed**.
+5. Switch back to **Notebook** with the same shortcut. In the Navigator, choose **Outline** to see every cell again.
+
 ### Window Dimensions & Security Posture
 
 - **Initial size:** up to `1360 × 940` content pixels (clamped to the primary display's work area), minimum `820 × 620`.
 - **Window title:** `<Workbook Title> — MathTS Workbench`, switching to `<Workbook Title> • MathTS Workbench` whenever the active tab has unsaved changes.
-- **Sandboxed renderer:** The UI runs with `contextIsolation: true`, `nodeIntegration: false`, `sandbox: true`, `webSecurity: true`, and a strict Content Security Policy (`default-src 'none'`). External navigation, pop-up windows, and webviews are denied, and the renderer never sees raw local file paths—only opaque document tokens managed by the main process.
+- **Sandboxed renderer.** Electron runs with `contextIsolation: true`, `nodeIntegration: false`, `sandbox: true` and `webSecurity: true`. The Content Security Policy blocks resources by default, allows local scripts and permits the bundled editor stylesheet by its hash. Workbench denies external navigation, pop-ups and webviews. The renderer receives opaque document tokens in place of raw file paths.
 
 ### Window Anatomy
 
-```text
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ [Σ MathTS Workbench] [📖*] [New] [Open] [Save|▾] [Export]  [▶ Run all] [▶ Run cell / ■ Stop] [⚙] │  ← Top Command Bar (#commands)
-├────────────────────┬─────────────────────────────────────────────────────────┤
-│ Library            │ [📄 Getting started ×] [+]                              │  ← Tab Strip (#tabs)
-│ [🔍 Search library]├─────────────────────────────────────────────────────────┤
-│ Functions|Const|Un │ Getting started   6 cells         [+ Add cell] [↶] [↷] │  ← Worksheet Toolbar (#toolbar)
-│ ▾ ARITHMETIC       ├─────────────────────────────────────────────────────────┤
-│   ƒ(x) abs(x)      │ # │ Cell        │ Expression             │ Result  │ …  │  ← Sticky Column Header
-│   ƒ(x) sqrt(x)     │ 1 │ # n         │ 10                     │      10 │ …  │  ← Worksheet Canvas (.sheet)
-│ ...                │ 2 │ Σ sum       │ n * (n + 1) / 2        │      55 │ …  │
-│ ┌────────────────┐ │ ...                                                     │
-│ │ sqrt(x)        │ ├─────────────────────────────────────────────────────────┤
-│ │ Description    │ │ ⊞ Keypad                                              ⌃ │  ← Collapsible Keypad (#keypad)
-│ │ sqrt(9) → 3    │ │ [sin][cos][tan]...[7][8][9] ... [0] [▶ Run]             │
-│ │       [+Insert]│ ├─────────────────────────────────────────────────────────┤
-│ └────────────────┘ │ ⇄ Convert [1    ] [KiB ▾] [⇄] [B ▾] → 1,024 B [+Insert] │  ← Unit Converter (#convert)
-├────────────────────┴─────────────────────────────────────────────────────────┤
-│ ✓ Ready · Stored results │ Active cell · sum   [5 significant digits ▾] [Radians ▾] │  ← Status Bar (<footer>)
-└──────────────────────────────────────────────────────────────────────────────┘
-  * [📖] Toggle library button appears only on compact windows (≤ 1020 px wide).
-```
-
-### Responsive Layout Breakpoints
-
-- **Wide viewports (`> 1150 px`):** Full brand text (`Σ MathTS Workbench`), full text+icon buttons in the command bar, and a docked left **Library** sidebar (`256 px`–`340 px` wide).
-- **Medium viewports (`≤ 1150 px`):** The `Workbench` word in the brand badge hides, command bar and cell columns tighten, and keypad rows expand to 100% width.
-- **Compact viewports (`≤ 1020 px`):**
-  - The **Library** sidebar switches to a slide-over drawer (`min(330px, 93vw)`), toggled by the **Toggle library** book button (`#library-toggle`) in the command bar.
-  - Clicking outside the drawer, pressing `Escape`, or inserting an item automatically closes the drawer.
-  - Text labels on **New**, **Open**, **Save**, and **Export** collapse to icon-only buttons (tooltips and `aria-label` attributes remain intact).
-- **Short viewports (`≤ 790 px` height):** Padding and row/keypad heights compact vertically so more worksheet rows remain visible.
+- The **command bar** contains file, export and run actions. The **tabs** below it switch workbooks.
+- The **Library** sits on the left. At widths up to 1,020 px, use the book button to open it as a drawer.
+- The **worksheet toolbar** switches between Notebook and Source. **Graph** opens the output, dependency graph and 3D pane. Narrow layouts show some commands as icons.
+- The **Navigator** sits on the right. At widths up to 1,210 px it starts closed and overlays the worksheet when opened. Choosing a cell dismisses the overlay.
+- **Keypad** starts collapsed below the worksheet. The **converter** and the **status bar** provide unit conversion, run status, active cell, precision and keypad angle controls.
 
 ---
 
 ## 2. Tabs & Multi-Workbook Workflow
 
-Each open workbook lives in its own tab in the **Tab Strip** (`#tabs`) with independent cell contents, selection, undo/redo history, execution state, stale markers, and file linkage.
+Each workbook tab has its own cells, selection, Notebook or Source view, undo history, execution state, stale markers and file association. The editor view is remembered while the tab stays open.
 
 ### Creating, Opening & Switching Tabs
 
@@ -179,14 +160,16 @@ There is no native Reload menu item (preventing accidental reloads that would by
 
 ### Worksheet Toolbar (`#toolbar`)
 
-| Control                       | Label / Tooltip                                                   | Enabled State                                      | Behavior                                                                                                                                                                                                                                             |
-| ----------------------------- | ----------------------------------------------------------------- | -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Workbook title** (`#title`) | Displays `metadata.title` (or tab name) / `Rename workbook`       | Always enabled                                     | Opens the **Rename workbook** dialog (`Title` field + **Cancel** / **Apply**). Updates `metadata.title`, window title, and undo history.                                                                                                             |
-| **Cell count** (`#count`)     | `<N> cell` / `<N> cells`                                          | Read-only indicator                                | Live count of cells in the active workbook.                                                                                                                                                                                                          |
-| **Visualize** (`#viz-toggle`) | `Visualize` / `Toggle dependency graph and 3D visualization pane` | Always enabled                                     | Opens or closes the docked FourJS-UI Visualization Pane with **Output**, **Graph** (live SciEngJS `@viz-js/viz` dependency graph), and **3D View** (interactive FourJS sample surface with orbit/pan/zoom and `.gltf`/`.glb`/`.usda`/`.svg` export). |
-| **Add cell** (`#add`)         | `Add cell`                                                        | Always enabled                                     | Opens the **Add cell** dialog with the 6 v1.0 cell types (plus `tensor`, `import`, and `export` once upgraded to `.mtsw` v2.0 in Settings).                                                                                                          |
-| **Undo** (`#undo`)            | `Undo`                                                            | Disabled when the active tab's undo stack is empty | Reverts the last worksheet edit and focuses the restored active cell.                                                                                                                                                                                |
-| **Redo** (`#redo`)            | `Redo`                                                            | Disabled when the active tab's redo stack is empty | Re-applies the last undone edit and focuses the restored active cell.                                                                                                                                                                                |
+| Control                                    | Label / Tooltip                                             | Enabled State                                      | Behavior                                                                                                                                    |
+| ------------------------------------------ | ----------------------------------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Workbook title** (`#title`)              | Displays `metadata.title` (or tab name) / `Rename workbook` | Always enabled                                     | Opens the **Rename workbook** dialog (`Title` field + **Cancel** / **Apply**). Updates `metadata.title`, window title, and undo history.    |
+| **Cell count** (`#count`)                  | `<N> cell` / `<N> cells`                                    | Read-only indicator                                | Live count of cells in the active workbook.                                                                                                 |
+| **Notebook** / **Source**                  | `Ctrl/⌘+E`                                                  | Source requires a selected cell                    | Switch between the whole notebook and the selected cell's source.                                                                           |
+| **Graph** (`#viz-toggle`)                  | `Toggle dependency graph and 3D visualization pane`         | Always enabled                                     | Toggle the pane with **Output**, **Graph** and **3D View**.                                                                                 |
+| **Toggle navigator** (`#navigator-toggle`) | `Ctrl/⌘+P` to find cells                                    | Always enabled                                     | Show or hide the outline, problems and dependency links.                                                                                    |
+| **Add cell** (`#add`)                      | `Add cell`                                                  | Always enabled                                     | Opens the **Add cell** dialog with the 6 v1.0 cell types (plus `tensor`, `import`, and `export` once upgraded to `.mtsw` v2.0 in Settings). |
+| **Undo** (`#undo`)                         | `Undo`                                                      | Disabled when the active tab's undo stack is empty | Reverts the last worksheet edit and focuses the restored active cell.                                                                       |
+| **Redo** (`#redo`)                         | `Redo`                                                      | Disabled when the active tab's redo stack is empty | Re-applies the last undone edit and focuses the restored active cell.                                                                       |
 
 ### Bottom Status Bar (`<footer>`)
 
@@ -205,23 +188,32 @@ Global workbook shortcuts are disabled while a modal dialog is open, during IME 
 
 ### Workbook & Execution Shortcuts
 
-| Action                                   | Windows / Linux            | macOS                | Notes                                                                                                                                                                                     |
-| ---------------------------------------- | -------------------------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| New workbook tab                         | `Ctrl+N`                   | `⌘+N`                | Opens a blank `Untitled N` tab.                                                                                                                                                           |
-| Open workbook                            | `Ctrl+O`                   | `⌘+O`                | Opens the native file dialog.                                                                                                                                                             |
-| Save workbook                            | `Ctrl+S`                   | `⌘+S`                | Saves to current file or opens Save dialog.                                                                                                                                               |
-| Save as… (copy)                          | `Ctrl+Shift+S`             | `⌘+Shift+S`          | Copies in the current format. Use **Save options** to convert.                                                                                                                            |
-| Close active tab                         | `Ctrl+W`                   | `⌘+W`                | Prompts if the tab has unsaved changes.                                                                                                                                                   |
-| Run active cell (+ prerequisites)        | `Ctrl+Enter`               | `⌘+Enter`            | Runs selected cell and its transitive dependencies.                                                                                                                                       |
-| Run all cells                            | `Ctrl+Shift+Enter`         | `⌘+Shift+Enter`      | Runs the entire workbook in dependency order.                                                                                                                                             |
-| Undo worksheet edit                      | `Ctrl+Z`                   | `⌘+Z`                | Works inside cell expression textareas too. Ignored inside `<input>` and `<select>` fields (such as Library search, Convert value, and dialog inputs), where native text undo applies.    |
-| Redo worksheet edit                      | `Ctrl+Shift+Z` or `Ctrl+Y` | `⌘+Shift+Z` or `⌘+Y` | Same `<input>` / `<select>` exception as Undo.                                                                                                                                            |
-| Dismiss dialog / close drawer / stop run | `Escape`                   | `Escape`             | Priority order: (1) closes an open modal dialog, (2) closes the compact-mode Library drawer and restores focus to **Toggle library**, (3) stops an active calculation in the current tab. |
+| Action                                   | Windows / Linux            | macOS                | Notes                                                                                                          |
+| ---------------------------------------- | -------------------------- | -------------------- | -------------------------------------------------------------------------------------------------------------- |
+| New workbook tab                         | `Ctrl+N`                   | `⌘+N`                | Opens a blank `Untitled N` tab.                                                                                |
+| Open workbook                            | `Ctrl+O`                   | `⌘+O`                | Opens the native file dialog.                                                                                  |
+| Save workbook                            | `Ctrl+S`                   | `⌘+S`                | Saves to current file or opens Save dialog.                                                                    |
+| Save as… (copy)                          | `Ctrl+Shift+S`             | `⌘+Shift+S`          | Copies in the current format. Use **Save options** to convert.                                                 |
+| Close active tab                         | `Ctrl+W`                   | `⌘+W`                | Prompts if the tab has unsaved changes.                                                                        |
+| Toggle Notebook / Source                 | `Ctrl+E`                   | `⌘+E`                | Select a cell first.                                                                                           |
+| Find workbook cells                      | `Ctrl+P`                   | `⌘+P`                | Open Navigator and focus its search field.                                                                     |
+| Run active cell (+ prerequisites)        | `Ctrl+Enter`               | `⌘+Enter`            | Runs selected cell and its transitive dependencies.                                                            |
+| Run all cells                            | `Ctrl+Shift+Enter`         | `⌘+Shift+Enter`      | Runs the entire workbook in dependency order.                                                                  |
+| Undo worksheet edit                      | `Ctrl+Z`                   | `⌘+Z`                | Notebook and Source share one worksheet history. Native inputs and dropdowns keep their own editing shortcuts. |
+| Redo worksheet edit                      | `Ctrl+Shift+Z` or `Ctrl+Y` | `⌘+Shift+Z` or `⌘+Y` | Same scope as Undo.                                                                                            |
+| Dismiss dialog / close drawer / stop run | `Escape`                   | `Escape`             | Dismiss a dialog or the compact Library first. Outside Navigator, Escape can stop a running calculation.       |
 
 ### Panel, Dialog & Native Editing Shortcuts
 
 | Context                                              | Shortcut                                                      | Action                                                                               |
 | ---------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| **Source**                                           | `Ctrl+Space`                                                  | Suggest direct inputs, functions, constants or units for the current expression.     |
+| **Source**                                           | `Ctrl+F` / `Ctrl+H`                                           | Find / replace text within this cell.                                                |
+| **Source**                                           | `F1`                                                          | Open the editor command palette.                                                     |
+| **Source**                                           | `Tab` / `F6`                                                  | Indent in the editor / move focus to **Find** in the Source toolbar.                 |
+| **Navigator** search                                 | `Enter` / `↓` / `↑`                                           | Jump to the first match / focus the first or last match.                             |
+| **Navigator** results                                | `↑` / `↓`, `Home` / `End`, `Enter`                            | Move between matches, go to either end, or open the focused cell.                    |
+| **Navigator**                                        | `Escape`                                                      | Clear the query. With an empty query, close the panel.                               |
 | **Search library** input                             | `Enter`                                                       | Moves focus to the Library **Insert** button (when a preview entry is shown).        |
 | **Library** item list                                | Double-click item                                             | Immediately inserts the entry into the active cell expression.                       |
 | **Convert** value input (`#convert-value`)           | `Enter`                                                       | Moves focus to the converter's **Insert** button (when a valid conversion is ready). |
@@ -236,7 +228,7 @@ Global workbook shortcuts are disabled while a modal dialog is open, during IME 
 
 Both workbook versions support the following six cell types.
 
-| Type                | Evaluation Behavior                                                                                                              | Result Column in Editor                                                                                     | HTML Export Appearance                                                              |
+| Type                | Evaluation Behavior                                                                                                              | Displayed result                                                                                            | HTML Export Appearance                                                              |
 | ------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | **`code`**          | Evaluated as a MathTS expression in the scope of its direct `dependsOn` cells.                                                   | Formatted result (numbers respect **Result precision**; click to inspect/copy full value).                  | Source code block + output (or error) box.                                          |
 | **`test`**          | Evaluated as a MathTS boolean assertion in the scope of its direct `dependsOn` cells. Non-boolean results produce an error.      | `✓ Passed` (green) for `true`, `Failed` (red) for `false`, or `Error · …` (red). Clickable to inspect/copy. | YAML uses ✓ or ✗ for Boolean outputs. Stored errors alone and all MDZ tests show ○. |
@@ -256,33 +248,37 @@ Version 2.0 YAML adds three cell types. **Tensor** evaluates tensor expressions,
 > y: { label: 'frequency ν (Hz)', data: nus }
 > ```
 
-### Visual Anatomy of a Cell Row
+### Notebook
 
-Each row in the worksheet canvas has five columns:
+A row shows its position (`In [1]`, `In [2]`, …), cell ID, expression and result. The `:=` and `=` marks are part of the layout. For example, the first row binds `n` to `10`. Enter just `10` in its expression field. **Uses** lists the declared inputs.
 
-1. **`#`** — 1-based row number.
-2. **`Cell`** — Clickable button displaying a **type/content badge**, the bold **Cell ID**, and a subtitle showing `Uses <dep1>, <dep2>` (when `dependsOn` is set) or the cell type (for `data`, `equation`, `markdown`, and `visualization` cells).
-   - **Row badges:**
-     - `✓` (green): `test` cell
-     - `∫` (violet): `equation` cell
-     - `⊗`, `↙` and `↗`: `tensor`, `import` and `export` cells in v2.0 YAML
-     - `¶` (blue): `markdown` cell
-     - `▥` (blue): `visualization` cell
-     - `≡` (blue): `data` cell, or a `code` cell containing a `to` unit conversion (e.g., `1 KiB to B`)
-     - `√` (violet): `code` cell starting with `sqrt(`
-     - `∿` (blue): `code` cell starting with `sin(`, `cos(`, or `tan(`
-     - `Σ` (green): `code` cell with one or more dependencies
-     - `#` (blue): standalone `code` cell with no dependencies
-3. **`Expression`** — Multi-line monospace editor. When unfocused, numeric literals are highlighted in **blue** and function names (identifiers followed by `(`) in **teal**. When focused, the plain textarea activates with a teal outline for clean editing.
-4. **`Result`** — Interactive output button (value, `✓ Passed`, `Failed`, `Error · …`, `Stale`, `—`, or `Preview equation`).
-5. **`…`** — **Options for `<id>`** button (opens **Cell settings**).
+Click an expression to edit the source. Visible formulas can show an offline [equation preview](#7-equation-preview-sciengjs). Markdown notes support headings, bullets, bold and inline code. HTML, links and images remain inert text. Notes over 8,192 characters stay in plain text.
+
+### Source
+
+Select a cell and choose **Source**. The FourJS UI 0.4.0 editor (`@danielsimonjr/fourjs-ui/editor`) edits that cell's content. Use the arrow buttons for the previous or next cell and the cell ID for **Cell settings**. Below the editor, check the declared inputs, cursor line and column, preview and result. Switching views preserves the selection and shares the same worksheet history. Use **Cell settings** to change the ID, type or dependencies. Source does not expose the full workbook YAML.
+
+- **Suggest** (`Ctrl+Space`) offers MathTS catalog functions, constants and direct cell inputs with valid identifier names. A direct input takes precedence over a catalog entry with the same name. Completing a function adds parentheses if needed. For a runnable example with sample arguments, use the Library.
+- **Units** appear after a number and a space. Try typing `12 m/s to` followed by a space, then request suggestions. For a recognized source unit, the suggested target units after `to` or `in` are limited to the same dimension, such as `km/h`.
+- **Hover** over a known name or unit in an expression to see local help. Suggestions and hover skip strings and comments. Neither changes dependencies or runs cells.
+- **Find** and **Replace** search the selected cell. **Navigator** searches the workbook. Open the **Command palette** with F1 to run a cell, run all, save, add a cell, toggle the graph or return to Notebook. Undo and Redo share the workbook history.
+- Run errors can mark the first line of a cell. This marker identifies the affected cell and may not pinpoint the failing token.
+- **Cut** and **Copy** use the system clipboard. When you choose **Paste** in the Source menu, Workbench focuses the editor and prompts you to press Ctrl+V or ⌘V. The renderer has no permission to read the clipboard on its own.
+
+### Navigator
+
+Choose **Toggle navigator** or press `Ctrl/⌘+P`. **Outline** follows worksheet order. Search matches literal text in IDs, types, content and diagnostics without regard to case. A query like `#3` selects by row number. Press `Enter` to jump to the first match in the current view.
+
+**Problems** lists missing inputs, evaluation errors and failed assertions. Its count covers the whole sheet even during a search. Editing a cell clears obsolete verdicts. Stored MDZ tests remain **Not run** until you explicitly run them.
+
+Under the selected ID, choose a **Depends on** link to visit a direct input or a **Used by** link to visit a direct dependent. Following links leaves the calculation state unchanged.
 
 ### Creating, Selecting, Reordering & Deleting Cells
 
 - **Add a cell:** Click **Add cell** in the worksheet toolbar (or **Add your first cell** on an empty worksheet) and choose one of the cell types available for the workbook version. Workbench assigns the lowest unused `cellN` ID (`cell1`, `cell2`, …), appends the row to the bottom, selects it, and focuses its editor.
   - _Tip:_ Inserting from the Library, Keypad, or Converter while a worksheet has `0` cells automatically creates `cell1` (`code`) first.
-- **Select a cell:** Click anywhere on a row or focus its textarea. The active row highlights in mint green with a 5 px teal left accent bar, and the footer updates to `Active cell · <id>`.
-- **Configure, rename, reorder, or delete a cell:** Click the cell's **name/badge** button or its **`…`** button to open **Cell settings**:
+- **Select a cell.** Click its row in Notebook, use the Source arrows or jump from Navigator. The active row is highlighted and the footer shows `Active cell · <id>`.
+- **Configure, rename, reorder or delete a cell.** Choose the cell ID in either view or the `…` button in Notebook to open **Cell settings**.
   - **Cell ID:** Must start with a letter or underscore and contain only letters, digits, or underscores (`/^[A-Za-z_][A-Za-z_0-9]*$/`). Must be unique across the workbook. You cannot rename a cell while another cell lists it in `Depends on` (remove that dependency first). Renaming does **not** rewrite expression text in other cells.
   - **Cell type:** Choose among the six standard types or, in v2.0 YAML, `tensor`, `import` and `export`.
   - **Depends on:** Comma-separated list of upstream cell IDs (for example, `eps0, mu0`). Every listed ID must exist and cannot introduce a self-reference or cycle.
@@ -292,9 +288,9 @@ Each row in the worksheet canvas has five columns:
 
 ### Dependencies & Stale-Cell Propagation
 
-- **Explicit, direct scope:** A cell can only reference variables for cell IDs explicitly listed in its **Depends on** field. Variable injection is **non-transitive** (a cell receives its direct dependencies, not its dependencies' dependencies), while execution order resolves the full transitive ancestor graph.
+- **Explicit inputs.** List every cell ID used in an expression under **Depends on**. For example, `root` can use `sqrt(sum)` with `sum` as its only input. To use `sqrt(sum) + n`, enter `sum, n`. The calculation already visits `n` through `sum`, but only direct inputs are in scope. Typing a name or accepting a completion leaves this list unchanged.
 - **Automatic invalidation:** Editing a cell's expression or changing its settings (`Cell ID`, `Cell type`, or `Depends on`) immediately marks that cell **and all of its transitive dependents** (including both branches of diamond dependency graphs) as **Stale** and clears their cached outputs.
-- **Visual stale state:** Stale cells display muted **`Stale`** in the Result column (except `markdown`/`visualization`, which show `—`, and non-empty `equation` cells without errors, which keep **`Preview equation`**).
+- **Visual stale state:** Stale cells display muted **`Stale`** in the result area (except `markdown`/`visualization`, which show `—`, and non-empty `equation` cells without errors, which keep **`Preview equation`**).
 - **Partial-run invalidation:** When you run a single cell (**Run cell**), if any computed cell's status or value changes compared to its previous stored result, downstream dependents that were not part of that partial run are automatically marked **`Stale`** and stripped of their outdated outputs.
 - **Edits during execution:** If you edit the sheet while a calculation is in flight, Workbench discards the stale worker reply when it returns and displays **`Edited during run · Run again for current results`**.
 
@@ -310,7 +306,7 @@ For an MDZ workbook, **Run cell** and **Run all** ask for confirmation every tim
   - When all cells succeed/pass, the status bar reports **`Completed · <N> cells`**.
   - If any cell errors or any `test` cell fails, the status bar highlights in red: **`Check failed tests and cell errors`**.
 - **Run cell** (`Ctrl+Enter` / `⌘+Enter`, or the teal **Run** key on the Scientific Keypad): Evaluates the currently selected cell **along with all of its transitive prerequisite cells** in dependency order.
-- **Stop** (red **Stop** button replacing **Run cell** during execution, or press `Escape` when no dialog or compact library drawer is open): Immediately cancels the active run, terminates the worker thread, and sets the status bar to **`Stopped`**.
+- **Stop** (red **Stop** button replacing **Run cell** during execution, or press `Escape` outside Navigator when no dialog or compact library drawer is open): Immediately cancels the active run, terminates the worker thread, and sets the status bar to **`Stopped`**.
 - If you decline **Run once** for an MDZ workbook, the status reads **`Run cancelled`**. A late reply from an earlier run cannot replace **`Stopped`** or change the status of a newer run.
 
 > Workbench exposes **Run all**, **Run cell**, and **Stop**—there is no separate "Run Stale" or "Run From Here" command.
@@ -345,24 +341,24 @@ Calculations never run on the UI thread:
 
 ## 7. Equation Preview (SciEngJS)
 
-Workbench includes an **on-demand, offline equation renderer** powered by **SciEngJS** (`@danielsimonjr/sciengjs`) that typesets MathTS expressions as high-DPI PNG images **without evaluating them**.
+Workbench uses **SciEngJS** (`@danielsimonjr/sciengjs`) to typeset visible, non-empty `equation`, `code` and `test` expressions locally in Notebook and Source. The preview is a picture of the expression. Only a run computes a new result. Unsupported, incomplete or oversized expressions keep their source text.
 
-### How to Trigger Equation Preview
+### Open a Larger Preview
 
-- **For `equation` cells:** Click **`Preview equation`** directly in the cell's **Result** column (available whenever the cell has non-empty text and no error).
+- **For `equation` cells:** Click **`Preview equation`** in the result area (available whenever the cell has non-empty text and no error).
 - **For `code`, `test`, or `equation` cells:** Open **Cell settings** (click the cell name or `…`) and click **`Preview equation`** at the bottom of the dialog (shown whenever the cell has non-empty content).
 
 ### How Rendering Works
 
 1. The **Equation preview** dialog opens immediately, showing the raw expression and the status **`Rendering equation locally…`**.
-2. The main process spawns a dedicated, single-use `worker_threads` worker (`preview-worker.mts`, **384 MiB** heap cap), completely independent of calculation workers.
+2. The main process reuses a dedicated `worker_threads` worker (`preview-worker.mts`, **384 MiB** heap limit) and a local cache. Calculation workers run separately.
 3. The worker parses the expression with `@danielsimonjr/mathts-functions` (`parse`), converts the AST to MathML via `@danielsimonjr/mathts-expression` (`mathMLDocument`), and renders a 2×-scaled PNG via SciEngJS with `allowNetwork: 'none'`.
 4. Once complete, the PNG replaces the status text inside the dialog.
 
 ### Limits & Error Handling
 
 - **Expression length:** Non-empty and at most **2,048 characters** (`Enter a MathTS expression of up to 2,048 characters to preview.`).
-- **Single preview at a time:** Closing the dialog hides the preview. The worker continues until it finishes or times out. Wait before starting another preview.
+- **One preview at a time.** A dialog request goes ahead of waiting inline previews once the current render finishes. Closing the dialog hides it while a running request finishes or times out.
 - **Timeouts & size caps:** SciEngJS render timeout is **12 seconds** (outer worker timeout **30 seconds**); MathML source caps at `32,768` math chars / `65,536` bytes and `192 MiB` renderer memory; rendered PNGs must be `≤ 1 MiB` and `≤ 4,000,000` pixels (`Equation preview is too large. Try a shorter expression.`).
 - **Fallback on error:** Syntax or rendering errors appear in red inside the preview dialog; the cell's expression text is never modified.
 
@@ -370,7 +366,7 @@ Workbench includes an **on-demand, offline equation renderer** powered by **SciE
 
 ## 8. Scientific Tools: Library, Keypad & Unit Converter
 
-The three scientific tools mount once per window and persist as you switch across workbook tabs. Every **Insert** action places text at the active cell's cursor position (replacing any highlighted selection) and focuses the cell editor.
+The Library, Keypad and converter work in both Notebook and Source. **Insert** replaces the current selection or inserts at the caret and returns focus to the active cell. The tools remain available when you switch tabs.
 
 ### Library Sidebar (`#library`)
 
@@ -402,7 +398,7 @@ The Library is docked on the left on viewports wider than `1020 px` and acts as 
 
 ### Scientific Keypad (`#keypad`)
 
-Located directly beneath the worksheet canvas, the **Keypad** starts expanded and can be collapsed or expanded by clicking the **`Keypad`** header bar (`#keypad-toggle`).
+The **Keypad** starts collapsed below the worksheet. Click the **Keypad** header (`#keypad-toggle`) to expand or collapse it. Workbench remembers the choice locally.
 
 | Row       | Keys (Label → Inserted Syntax)                                                                                                                                                                                          |
 | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -528,7 +524,7 @@ Click **Export** in the top command bar for an offline HTML report. The chevron 
 
 ### What the 3D View exports
 
-Choose **Visualize** and open **3D View** to orbit, pan or zoom around a sample surface. The surface is independent of the selected worksheet cell. SVG, glTF, GLB and USDA exports use this sample. In **Graph**, **.svg** saves the displayed dependency diagram and **.dot** saves its Graphviz source. The **Output** tab disables both buttons. It follows your selected cell. After editing a calculation, run it again to refresh stale results.
+Choose **Graph** and open **3D View** to orbit, pan or zoom around a sample surface. The surface is independent of the selected worksheet cell. SVG, glTF, GLB and USDA exports use this sample. In **Graph**, **.svg** saves the displayed dependency diagram and **.dot** saves its Graphviz source. The **Output** tab disables both buttons. It follows your selected cell. After editing a calculation, run it again to refresh stale results.
 
 On machines without WebGPU or WebGL2, the sample surface uses SVG so the color scale and guide lines remain visible. Double-click to reset the camera. Switching to another visualization tab and back retains the view. The projected SVG uses the active camera. glTF and GLB include the camera position and rotation. USDA stores geometry and colors only.
 
@@ -557,7 +553,7 @@ On machines without WebGPU or WebGL2, the sample surface uses SVG so the color s
 
 Click the **Settings** gear icon (`#settings`) in the top command bar to adjust:
 
-- **Result precision:** `5 significant digits` (default), `8 significant digits`, `12 significant digits`, or `Full precision`. Affects display only—underlying values and stored outputs are unchanged.
+- **Result precision** offers `5 significant digits` (default), `8 significant digits`, `12 significant digits`, or `Full precision`. It rounds numbers and live numeric quantities for display. The inspector and saved outputs keep the full value. A unit saved as text displays literally until you run the cell again.
 - **Keypad angles:** `Radians` (default) or `Degrees`. Controls only the explicit angle units inserted by Keypad trigonometric buttons (`sin`, `cos`, `tan`); existing expressions retain their units.
 - **Execution backend & timing (§15.2)** lets you choose `JS (f64)`, `WASM` or `WebGPU (f32)`, view diagnostics and turn on **Cell timing**. The calculation backend is independent of the 3D viewport renderer. After a run, check the active backend and any reason for fallback. Selecting a preference alone does not confirm hardware availability.
 - **Upgrade workbook to .mtsw v2.0** enables `tensor`, `import` and `export` cells in a v1.0 YAML tab. This action is hidden for MDZ archives. First choose **Save options → Save as YAML (.mtsw)…**, then open **Settings** in the v1.0 YAML copy and upgrade it. The original MDZ file stays intact.
@@ -568,7 +564,7 @@ Workbench stores precision, angle, execution backend and timing preferences loca
 
 - **Per-tab history:** Each open tab maintains its own undo and redo stacks with up to **100 undo frames**.
 - **What is recorded:**
-  - Expression text edits (consecutive edits inside the same cell coalesce into a single undo step until you leave the textarea, edit another cell, rename the workbook, run, or save).
+  - Expression text edits (consecutive edits inside the same cell coalesce into a single undo step until you leave the editor, edit another cell, rename the workbook, run, or save).
   - Adding, deleting, and reordering (**Move up** / **Move down**) cells.
   - Modifying cell settings (**Cell ID**, **Cell type**, **Depends on**).
   - Renaming the workbook title or upgrading a YAML workbook to v2.0.
@@ -579,10 +575,10 @@ Workbench stores precision, angle, execution backend and timing preferences loca
 
 ## 12. Troubleshooting & Error States
 
-Workbench surfaces errors in four places depending on context:
+To investigate a failure, start with **Navigator → Problems**. Select a cell to inspect it. Check these other areas for details.
 
 1. **Status bar (red alert) + `Could not finish` dialog:** Host, file I/O, export, worker, or command errors.
-2. **Cell Result column (`Error · <message>` in red):** Per-cell syntax, runtime, or assertion type errors (click the red result button to read or copy the full error text).
+2. **Cell result (`Error · <message>` in red):** Per-cell syntax, runtime, or assertion type errors (click the red result button to read or copy the full error text).
 3. **Inline dialog alerts:** Validation errors inside **Cell settings** or **Equation preview** (leaves cell source untouched).
 4. **Converter output (`Enter a number` / `Unavailable`):** Invalid numeric input or out-of-range unit conversion.
 

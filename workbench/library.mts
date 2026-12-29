@@ -176,9 +176,11 @@ function keypad(host: HTMLElement, actions: Actions) {
   const keys = el('div', '', 'math-keys');
   keys.id = 'keypad-keys';
   toggle.setAttribute('aria-controls', keys.id);
-  toggle.setAttribute('aria-expanded', 'true');
+  keys.hidden = localStorage.getItem('keypad-open') !== 'true';
+  toggle.setAttribute('aria-expanded', String(!keys.hidden));
   toggle.onclick = () => {
     keys.hidden = !keys.hidden;
+    localStorage.setItem('keypad-open', String(!keys.hidden));
     toggle.setAttribute('aria-expanded', String(!keys.hidden));
   };
   host.append(toggle, keys);

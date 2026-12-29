@@ -10,7 +10,8 @@ import {
   File,
   FileText,
   FolderOpen,
-  GitFork,
+  ChartNoAxesCombined,
+  PanelRight,
   Play,
   Plus,
   Redo2,
@@ -33,7 +34,8 @@ import {
   type VisualizationPaneHandle,
 } from './fourjs-shell.mjs';
 import { WorksheetView } from './worksheet.mjs';
-import { blank, Sheet, starter } from './model.mjs';
+import { NavigatorPanel } from './navigator.mjs';
+import { blank, displayResult, Sheet, starter } from './model.mjs';
 import { mountTools } from './library.mjs';
 import { mountSceneViewport, type Scene3DSpec, type SceneViewportHandle } from './scene3d.mjs';
 
@@ -45,7 +47,8 @@ const icons = {
   ExternalLink,
   File,
   FolderOpen,
-  GitFork,
+  ChartNoAxesCombined,
+  PanelRight,
   Play,
   Plus,
   Redo2,
@@ -119,6 +122,49 @@ const sheets = [current];
 const saving = new Set<Sheet>();
 let view: WorksheetView;
 let serial = 0;
+const sourceSheets = new WeakSet<Sheet>();
+const inspector = getControl('inspector');
+const navigatorToggle = getControl('navigator-toggle');
+const floating = matchMedia('(max-width: 1210px)');
+const panel = new NavigatorPanel(
+  inspector,
+  (id) => {
+    if (floating.matches) showNavigator(false);
+    view.focusCell(id);
+  },
+  () => {
+    showNavigator(false);
+    navigatorToggle.focus();
+  }
+);
+
+function showNavigator(show: boolean) {
+  inspector.hidden = !show;
+  navigatorToggle.setAttribute('aria-expanded', String(show));
+  if (show) {
+    reveal(false);
+    panel.update(current);
+  }
+}
+showNavigator(!floating.matches);
+floating.onchange = () => showNavigator(!floating.matches);
+document.addEventListener('focusin', (event) => {
+  if (
+    floating.matches &&
+    !inspector.hidden &&
+    event.target instanceof Element &&
+    event.target.closest('.sheet')
+  )
+    showNavigator(false);
+});
+document.addEventListener('pointerdown', (event) => {
+  if (
+    floating.matches &&
+    event.target instanceof Element &&
+    !event.target.closest('#inspector,#navigator-toggle')
+  )
+    showNavigator(false);
+});
 
 // Docked FourJS-UI Visualization & Dependency Graph Pane (mounted lazily on first toggle).
 const vizDrawer = getControl('viz-drawer');
@@ -342,7 +388,9 @@ function toggleVizPane(tab?: 'Output' | 'Graph' | '3D View') {
   }
 }
 
+let runSnapshot: Sheet['workbook'] | undefined;
 function message(text: string, error = false) {
+  runSnapshot = undefined;
   const state = getControl('state');
   state.replaceChildren(icon(error ? CircleAlert : CircleCheck), text);
   state.classList.toggle('error', error);
@@ -356,6 +404,10 @@ let resumeRunButton = runCellButton;
 
 function update() {
   const { cells, metadata } = current.workbook;
+  if (runSnapshot && runSnapshot !== current.workbook) {
+    message(current.stale.size ? 'Edited · Run again for current results' : 'Ready');
+  }
+  if (!inspector.hidden) panel.update(current);
   const title = metadata.title || current.name;
   getControl('selection').textContent = current.selected
     ? 'Active cell  ·  ' + current.selected
@@ -420,9 +472,20 @@ function renderTabs(keepFocus = true) {
 }
 
 function show(sheet: Sheet, focus = false) {
+  if (view) {
+    if (view.inSource) sourceSheets.add(current);
+    else sourceSheets.delete(current);
+    view.dispose();
+  }
   current = sheet;
   renderTabs(false);
-  view = new WorksheetView(sheet, update, () => showTiming);
+  view = new WorksheetView(
+    sheet,
+    update,
+    (id) => commands.emit('command', id),
+    () => showTiming,
+    sourceSheets.has(sheet)
+  );
   view.draw(focus);
   message(
     sheet.running
@@ -597,7 +660,10 @@ async function run(sheet: Sheet, only?: string) {
       let completed =
         'Completed · ' + reply.cells.length + (reply.cells.length === 1 ? ' cell' : ' cells');
       const selected = reply.cells.find((cell) => cell.id === (only ?? sheet.selected));
-      const answer = selected?.status === 'pass' ? 'Passed' : selected?.output;
+      const answer =
+        selected?.status === 'pass'
+          ? 'Passed'
+          : selected && displayResult(selected, Number(precision.value));
       if (
         selected &&
         answer &&
@@ -609,6 +675,7 @@ async function run(sheet: Sheet, only?: string) {
       if (reply.backend?.fallbackReason) completed += ' · ' + reply.backend.fallbackReason;
       message(completed);
     }
+    if (applied) runSnapshot = sheet.workbook;
   } catch (error) {
     if (!sheet.stop(id)) return;
     if (current === sheet) {
@@ -768,6 +835,13 @@ async function command(id: string) {
       return openExportOptions();
     case 'viz-toggle':
       return toggleVizPane();
+    case 'navigator-toggle':
+      showNavigator(Boolean(inspector.hidden));
+      if (!inspector.hidden) panel.focusSearch();
+      return;
+    case 'notebook-mode':
+    case 'source-mode':
+      return view.switchMode(id === 'source-mode');
     case 'close':
       return closeTab(current);
     case 'run-all':
@@ -779,8 +853,7 @@ async function command(id: string) {
       return stop(current);
     case 'undo':
     case 'redo':
-      current[id]();
-      return view.draw(true);
+      return view.history(id);
     case 'settings':
       return settings();
     case 'add':
@@ -807,35 +880,60 @@ for (const button of document.querySelectorAll<HTMLButtonElement>(
 )) {
   button.onclick = () => commands.emit('command', button.id);
 }
-window.addEventListener('keydown', (event) => {
-  if (modal.open || event.isComposing) return;
-  if (event.key === 'Escape') {
-    if (drawer.classList.contains('reveal')) {
-      reveal(false);
-      getControl('library-toggle').focus();
-    } else stop(current);
-    return;
-  }
-  if (!(event.ctrlKey || event.metaKey) || event.altKey) return;
-  const key = event.key.toLowerCase();
-  if (
-    (event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement) &&
-    (key === 'z' || key === 'y')
-  )
-    return;
-  const shortcuts: Record<string, string> = {
-    n: 'new',
-    o: 'open',
-    s: event.shiftKey ? 'save-as' : 'save',
-    w: 'close',
-    z: event.shiftKey ? 'redo' : 'undo',
-    y: 'redo',
-    enter: event.shiftKey ? 'run-all' : 'run-cell',
-  };
-  if (!Object.hasOwn(shortcuts, key)) return;
-  event.preventDefault();
-  commands.emit('command', shortcuts[key]);
-});
+// Reserve workbook commands before the editor handles indentation, search and completion.
+window.addEventListener(
+  'keydown',
+  (event) => {
+    if (modal.open || event.isComposing || event.defaultPrevented) return;
+    if (event.key === 'Escape') {
+      if (event.target instanceof Element && event.target.closest('#inspector')) return;
+      // Let FourJS dismiss its open popup before interpreting Escape as Stop.
+      if (
+        event.target instanceof Element &&
+        event.target.closest('.code-surface') &&
+        Array.from(
+          document.querySelectorAll<HTMLElement>('.code-surface [data-four-editor-widget]')
+        ).some((widget) => widget.checkVisibility())
+      )
+        return;
+      if (drawer.classList.contains('reveal')) {
+        reveal(false);
+        getControl('library-toggle').focus();
+      } else if (current.running) stop(current);
+      return;
+    }
+    if (!(event.ctrlKey || event.metaKey) || event.altKey) return;
+    const key = event.key.toLowerCase();
+    if (!event.shiftKey && key === 'p') {
+      event.preventDefault();
+      event.stopPropagation();
+      showNavigator(true);
+      panel.focusSearch();
+      return;
+    }
+    if (event.shiftKey && key === 'p') return;
+    if (
+      (event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement) &&
+      (key === 'z' || key === 'y')
+    )
+      return;
+    const shortcuts: Record<string, string> = {
+      n: 'new',
+      o: 'open',
+      s: event.shiftKey ? 'save-as' : 'save',
+      w: 'close',
+      e: view.inSource ? 'notebook-mode' : 'source-mode',
+      z: event.shiftKey ? 'redo' : 'undo',
+      y: 'redo',
+      enter: event.shiftKey ? 'run-all' : 'run-cell',
+    };
+    if (!Object.hasOwn(shortcuts, key)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    commands.emit('command', shortcuts[key]);
+  },
+  { capture: true }
+);
 mountTools(
   { library: drawer, keypad: getControl('keypad'), convert: getControl('convert') },
   {

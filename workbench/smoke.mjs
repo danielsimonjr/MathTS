@@ -72,6 +72,9 @@ try {
   const focused = (locator) => locator.evaluate((element) => element === document.activeElement);
   await result('sum', /^55$/);
   await result('check', /Passed/);
+  const displayedSum = row('sum').locator('img.typeset-equation');
+  await displayedSum.waitFor();
+  assert.equal(await displayedSum.getAttribute('alt'), await editor('sum').inputValue());
   await page.locator('#convert-result').filter({ hasText: '1,024 B' }).waitFor();
   assert.ok(
     await page.evaluate(() => {
@@ -114,6 +117,10 @@ try {
   await result('check', /Stale/);
   await click('#run-all');
   await result('check', /Failed/);
+  await page.keyboard.press('Control+p');
+  await page.getByRole('button', { name: 'Problems (1)' }).click();
+  await click('#inspector [data-cell="check"]');
+  assert.ok(await focused(editor('check')));
 
   // Ctrl+S while editing preserves active textarea focus.
   await editor('sum').focus();
@@ -133,10 +140,11 @@ try {
   await state(/exported/i);
   assert.match(await readFile(html, 'utf8'), /66/);
   // File shortcuts such as Ctrl+S still work when focus is inside the library search box.
-  await page.getByRole('searchbox').focus();
+  const librarySearch = page.locator('#library').getByRole('searchbox');
+  await librarySearch.focus();
   await page.keyboard.press('Control+s');
   await state(/saved/i);
-  assert.ok(await focused(page.getByRole('searchbox')));
+  assert.ok(await focused(librarySearch));
   await click('#tabs .tab.current .close');
   await click('#open');
   await result('sum', /^66$/);
@@ -242,13 +250,14 @@ try {
   assert.ok(await focused(input));
   await input.fill('1 + ');
   await input.press('End');
-  await page.getByRole('searchbox').fill('abs(x)');
+  await librarySearch.fill('abs(x)');
   await page.keyboard.press('Enter');
   assert.equal(await page.evaluate(() => document.activeElement?.id), 'library-insert');
   assert.equal(await input.inputValue(), '1 + ');
   await click('#library-insert');
   assert.equal(await input.inputValue(), '1 + abs(-12)');
   // Library insertion selects the first argument for replacement by the keypad.
+  await click('#keypad-toggle');
   await page.locator('#keypad [data-digit]').filter({ hasText: /^7$/ }).click();
   assert.equal(await input.inputValue(), '1 + abs(7)');
   await input.press('Control+Enter');
@@ -485,11 +494,85 @@ try {
     BrowserWindow.getAllWindows()[0].setContentSize(820, 620)
   );
   await click('#library-toggle');
-  await page.getByRole('searchbox').waitFor();
+  await librarySearch.waitFor();
   await click('#library-toggle');
-  await page.getByRole('searchbox').waitFor({ state: 'hidden' });
+  await librarySearch.waitFor({ state: 'hidden' });
   await editor('sum').click();
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+
+  // The compact Navigator yields to the editor when a shortcut switches workbooks or modes.
+  const press = (key) => page.keyboard.press(key);
+  const inspector = page.locator('#inspector');
+  await press('Control+p');
+  await inspector.getByRole('searchbox').fill('#3');
+  await press('Enter');
+  await inspector.waitFor({ state: 'hidden' });
+  assert.ok(await focused(editor('root')));
+  await press('Control+p');
+  await press('Control+e');
+  await inspector.waitFor({ state: 'hidden' });
+  const surface = page.locator('.code-surface');
+  const sourceInput = surface.locator('[data-four-editor="input"]');
+  assert.ok(await focused(sourceInput));
+  await press('F6');
+  assert.ok(await focused(page.getByRole('button', { name: 'Find (Ctrl+F)' })));
+  await click('#notebook-mode');
+  assert.equal(await surface.count(), 0);
+  await app.evaluate(({ BrowserWindow }) =>
+    BrowserWindow.getAllWindows()[0].setContentSize(1340, 910)
+  );
+  await inspector.waitFor();
+
+  // Accept a real MathTS completion and run through the workbook command palette.
+  await press('Control+n');
+  await press('Control+e');
+  await page.keyboard.type('sq');
+  await press('Control+Space');
+  await surface.getByRole('option').filter({ hasText: 'sqrt' }).first().waitFor();
+  await press('Enter');
+  await page.keyboard.type('16');
+  const palette = async (name) => {
+    await press('F1');
+    const search = surface.getByLabel('Type a command');
+    await search.fill(name);
+    await search.press('Enter');
+  };
+  await palette('Run cell');
+  await state(/Completed .*cell1 = 4$/);
+  await page.locator('.source-output img[alt="sqrt(16)"]').waitFor();
+  await palette('Paste');
+  assert.ok(await focused(sourceInput));
+  assert.match(await page.locator('.source-status').innerText(), /Press (Ctrl\+|⌘)V/);
+  await press('Control+h');
+  await surface.getByLabel('Replace', { exact: true }).first().waitFor();
+  await press('Escape');
+  await press('Control+e');
+  assert.equal(await input.inputValue(), 'sqrt(16)');
+  await result('cell1', /^4$/);
+  await input.selectText();
+  await press('Control+e');
+  await page.keyboard.type('5 + 3');
+  await state(/Run again/);
+  await palette('Undo');
+  await press('Control+y');
+  await press('Home');
+  await press('Shift+ArrowRight');
+  const tab = await page.locator('#tabs .current button').first().getAttribute('aria-label');
+  await press('Control+n');
+  await page.getByRole('button', { name: tab, exact: true }).click();
+  await press('4');
+  await press('Control+Enter');
+  await state(/Completed .*cell1 = 7$/);
+  await press('Control+e');
+  assert.equal(await input.inputValue(), '4 + 3');
+  await click('#add');
+  await modal.getByRole('button', { name: 'Markdown', exact: true }).click();
+  await editor('cell2').fill('# Results\n- **Total** <img src="bad">');
+  await input.focus();
+  const note = row('cell2').locator('.math-display');
+  assert.equal(await note.locator('h2').textContent(), 'Results');
+  assert.equal(await note.locator('li strong').textContent(), 'Total');
+  assert.equal(await note.locator('img').count(), 0);
   assert.deepEqual(errors, []);
   console.log('Workbench desktop smoke passed');
 } finally {
