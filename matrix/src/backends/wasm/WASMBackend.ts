@@ -758,14 +758,14 @@ export class WASMBackend implements MatrixBackend {
         };
       }
       // Reconstruct the combined LU storage the JS contract returns: the L
-      // factor below the diagonal, U on/above. The new AS kernel emits L
-      // and U separately, so we recombine here to keep callers stable.
-      const lFlat = readAsFloat64Array(mod, lAlloc);
-      const uFlat = readAsFloat64Array(mod, uAlloc);
-      const combined = new Float64Array(n * n);
-      for (let i = 0; i < n; i++) {
-        for (let j = 0; j < n; j++) {
-          combined[i * n + j] = i > j ? lFlat[i * n + j] : uFlat[i * n + j];
+      // factor below the diagonal, U on/above. Start from a single copy of U
+      // and overlay only the strictly-lower triangle from L's linear-memory view.
+      const combined = readAsFloat64Array(mod, uAlloc);
+      const lView = new Float64Array(mod.memory.buffer, lAlloc.bufferPtr, n * n);
+      for (let i = 1; i < n; i++) {
+        const rowOff = i * n;
+        for (let j = 0; j < i; j++) {
+          combined[rowOff + j] = lView[rowOff + j]!;
         }
       }
       const perm = readAsInt32Array(mod, permAlloc);

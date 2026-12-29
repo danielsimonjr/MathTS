@@ -237,15 +237,12 @@ function applyHouseholderRowMajorPtr(
     for (; j < cEnd4; j += 4) {
       const off: usize = (<usize>j) << 3;
       const w0 = f64x2.add(
-        v128.load(wPtr + off),
-        f64x2.add(f64x2.mul(vv0, v128.load(r0 + off)), f64x2.mul(vv1, v128.load(r1 + off)))
+        f64x2.add(v128.load(wPtr + off), f64x2.mul(vv0, v128.load(r0 + off))),
+        f64x2.mul(vv1, v128.load(r1 + off))
       );
       const w1 = f64x2.add(
-        v128.load(wPtr + off + 16),
-        f64x2.add(
-          f64x2.mul(vv0, v128.load(r0 + off + 16)),
-          f64x2.mul(vv1, v128.load(r1 + off + 16))
-        )
+        f64x2.add(v128.load(wPtr + off + 16), f64x2.mul(vv0, v128.load(r0 + off + 16))),
+        f64x2.mul(vv1, v128.load(r1 + off + 16))
       );
       v128.store(wPtr + off, w0);
       v128.store(wPtr + off + 16, w1);
@@ -253,14 +250,17 @@ function applyHouseholderRowMajorPtr(
     for (; j < cEnd2; j += 2) {
       const off: usize = (<usize>j) << 3;
       const w0 = f64x2.add(
-        v128.load(wPtr + off),
-        f64x2.add(f64x2.mul(vv0, v128.load(r0 + off)), f64x2.mul(vv1, v128.load(r1 + off)))
+        f64x2.add(v128.load(wPtr + off), f64x2.mul(vv0, v128.load(r0 + off))),
+        f64x2.mul(vv1, v128.load(r1 + off))
       );
       v128.store(wPtr + off, w0);
     }
     if (j < cols) {
       const off: usize = (<usize>j) << 3;
-      store<f64>(wPtr + off, load<f64>(wPtr + off) + v0 * load<f64>(r0 + off) + v1 * load<f64>(r1 + off));
+      store<f64>(
+        wPtr + off,
+        load<f64>(wPtr + off) + v0 * load<f64>(r0 + off) + v1 * load<f64>(r1 + off)
+      );
     }
   }
   if (i < rows) {
@@ -278,7 +278,26 @@ function applyHouseholderRowMajorPtr(
     }
   }
 
-  // Pass 2: M[k+i, colStart..ncols-1] -= (tau * v[i]) * w[0..cols-1] (4 rows at a time).
+  // Scale w[0..cols-1] by tau once (preserves bit-exact `(tau * vDotCol) * v[i]` order).
+  {
+    const vTau = f64x2.splat(tau);
+    let j: i32 = 0;
+    for (; j < cEnd4; j += 4) {
+      const off: usize = (<usize>j) << 3;
+      v128.store(wPtr + off, f64x2.mul(vTau, v128.load(wPtr + off)));
+      v128.store(wPtr + off + 16, f64x2.mul(vTau, v128.load(wPtr + off + 16)));
+    }
+    for (; j < cEnd2; j += 2) {
+      const off: usize = (<usize>j) << 3;
+      v128.store(wPtr + off, f64x2.mul(vTau, v128.load(wPtr + off)));
+    }
+    if (j < cols) {
+      const off: usize = (<usize>j) << 3;
+      store<f64>(wPtr + off, tau * load<f64>(wPtr + off));
+    }
+  }
+
+  // Pass 2: M[k+i, colStart..ncols-1] -= w[0..cols-1] * v[i] (4 rows at a time).
   let r: i32 = 0;
   const rEnd4: i32 = rows & ~3;
   for (; r < rEnd4; r += 4) {
@@ -286,10 +305,10 @@ function applyHouseholderRowMajorPtr(
     const r1: usize = r0 + stride;
     const r2: usize = r1 + stride;
     const r3: usize = r2 + stride;
-    const t0: f64 = tau * load<f64>(vPtr + ((<usize>r) << 3));
-    const t1: f64 = tau * load<f64>(vPtr + ((<usize>(r + 1)) << 3));
-    const t2: f64 = tau * load<f64>(vPtr + ((<usize>(r + 2)) << 3));
-    const t3: f64 = tau * load<f64>(vPtr + ((<usize>(r + 3)) << 3));
+    const t0: f64 = load<f64>(vPtr + ((<usize>r) << 3));
+    const t1: f64 = load<f64>(vPtr + ((<usize>(r + 1)) << 3));
+    const t2: f64 = load<f64>(vPtr + ((<usize>(r + 2)) << 3));
+    const t3: f64 = load<f64>(vPtr + ((<usize>(r + 3)) << 3));
     const vt0 = f64x2.splat(t0);
     const vt1 = f64x2.splat(t1);
     const vt2 = f64x2.splat(t2);
@@ -300,52 +319,52 @@ function applyHouseholderRowMajorPtr(
       const off: usize = (<usize>j) << 3;
       const w0 = v128.load(wPtr + off);
       const w1 = v128.load(wPtr + off + 16);
-      v128.store(r0 + off, f64x2.sub(v128.load(r0 + off), f64x2.mul(vt0, w0)));
-      v128.store(r0 + off + 16, f64x2.sub(v128.load(r0 + off + 16), f64x2.mul(vt0, w1)));
-      v128.store(r1 + off, f64x2.sub(v128.load(r1 + off), f64x2.mul(vt1, w0)));
-      v128.store(r1 + off + 16, f64x2.sub(v128.load(r1 + off + 16), f64x2.mul(vt1, w1)));
-      v128.store(r2 + off, f64x2.sub(v128.load(r2 + off), f64x2.mul(vt2, w0)));
-      v128.store(r2 + off + 16, f64x2.sub(v128.load(r2 + off + 16), f64x2.mul(vt2, w1)));
-      v128.store(r3 + off, f64x2.sub(v128.load(r3 + off), f64x2.mul(vt3, w0)));
-      v128.store(r3 + off + 16, f64x2.sub(v128.load(r3 + off + 16), f64x2.mul(vt3, w1)));
+      v128.store(r0 + off, f64x2.sub(v128.load(r0 + off), f64x2.mul(w0, vt0)));
+      v128.store(r0 + off + 16, f64x2.sub(v128.load(r0 + off + 16), f64x2.mul(w1, vt0)));
+      v128.store(r1 + off, f64x2.sub(v128.load(r1 + off), f64x2.mul(w0, vt1)));
+      v128.store(r1 + off + 16, f64x2.sub(v128.load(r1 + off + 16), f64x2.mul(w1, vt1)));
+      v128.store(r2 + off, f64x2.sub(v128.load(r2 + off), f64x2.mul(w0, vt2)));
+      v128.store(r2 + off + 16, f64x2.sub(v128.load(r2 + off + 16), f64x2.mul(w1, vt2)));
+      v128.store(r3 + off, f64x2.sub(v128.load(r3 + off), f64x2.mul(w0, vt3)));
+      v128.store(r3 + off + 16, f64x2.sub(v128.load(r3 + off + 16), f64x2.mul(w1, vt3)));
     }
     for (; j < cEnd2; j += 2) {
       const off: usize = (<usize>j) << 3;
       const w0 = v128.load(wPtr + off);
-      v128.store(r0 + off, f64x2.sub(v128.load(r0 + off), f64x2.mul(vt0, w0)));
-      v128.store(r1 + off, f64x2.sub(v128.load(r1 + off), f64x2.mul(vt1, w0)));
-      v128.store(r2 + off, f64x2.sub(v128.load(r2 + off), f64x2.mul(vt2, w0)));
-      v128.store(r3 + off, f64x2.sub(v128.load(r3 + off), f64x2.mul(vt3, w0)));
+      v128.store(r0 + off, f64x2.sub(v128.load(r0 + off), f64x2.mul(w0, vt0)));
+      v128.store(r1 + off, f64x2.sub(v128.load(r1 + off), f64x2.mul(w0, vt1)));
+      v128.store(r2 + off, f64x2.sub(v128.load(r2 + off), f64x2.mul(w0, vt2)));
+      v128.store(r3 + off, f64x2.sub(v128.load(r3 + off), f64x2.mul(w0, vt3)));
     }
     if (j < cols) {
       const off: usize = (<usize>j) << 3;
       const w: f64 = load<f64>(wPtr + off);
-      store<f64>(r0 + off, load<f64>(r0 + off) - t0 * w);
-      store<f64>(r1 + off, load<f64>(r1 + off) - t1 * w);
-      store<f64>(r2 + off, load<f64>(r2 + off) - t2 * w);
-      store<f64>(r3 + off, load<f64>(r3 + off) - t3 * w);
+      store<f64>(r0 + off, load<f64>(r0 + off) - w * t0);
+      store<f64>(r1 + off, load<f64>(r1 + off) - w * t1);
+      store<f64>(r2 + off, load<f64>(r2 + off) - w * t2);
+      store<f64>(r3 + off, load<f64>(r3 + off) - w * t3);
     }
   }
   for (; r < rows; r++) {
     const r0: usize = basePtr + (<usize>r) * stride;
-    const t0: f64 = tau * load<f64>(vPtr + ((<usize>r) << 3));
+    const t0: f64 = load<f64>(vPtr + ((<usize>r) << 3));
     const vt0 = f64x2.splat(t0);
     let j: i32 = 0;
     for (; j < cEnd4; j += 4) {
       const off: usize = (<usize>j) << 3;
-      v128.store(r0 + off, f64x2.sub(v128.load(r0 + off), f64x2.mul(vt0, v128.load(wPtr + off))));
+      v128.store(r0 + off, f64x2.sub(v128.load(r0 + off), f64x2.mul(v128.load(wPtr + off), vt0)));
       v128.store(
         r0 + off + 16,
-        f64x2.sub(v128.load(r0 + off + 16), f64x2.mul(vt0, v128.load(wPtr + off + 16)))
+        f64x2.sub(v128.load(r0 + off + 16), f64x2.mul(v128.load(wPtr + off + 16), vt0))
       );
     }
     for (; j < cEnd2; j += 2) {
       const off: usize = (<usize>j) << 3;
-      v128.store(r0 + off, f64x2.sub(v128.load(r0 + off), f64x2.mul(vt0, v128.load(wPtr + off))));
+      v128.store(r0 + off, f64x2.sub(v128.load(r0 + off), f64x2.mul(v128.load(wPtr + off), vt0)));
     }
     if (j < cols) {
       const off: usize = (<usize>j) << 3;
-      store<f64>(r0 + off, load<f64>(r0 + off) - t0 * load<f64>(wPtr + off));
+      store<f64>(r0 + off, load<f64>(r0 + off) - load<f64>(wPtr + off) * t0);
     }
   }
 }
