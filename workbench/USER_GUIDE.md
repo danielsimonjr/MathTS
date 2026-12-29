@@ -2,6 +2,8 @@
 
 **MathTS Workbench** (`@danielsimonjr/mathts-workbench`) opens and runs scientific workbooks (`.mtsw` and `.mdz`). Use **Notebook** to read equations and results together, **Source** to edit a single cell, and **Navigator** to follow dependencies and find problems. Opening, editing and previewing a workbook never runs its cells.
 
+[Open Workbench in your browser](https://danielsimonjr.com/MathTS/Workbench/) · [Install the web app](#install-the-web-app) · [Download the desktop app](#desktop-downloads) · [Try the starter workbook](#try-a-change-in-the-starter-workbook)
+
 ## Contents
 
 1. [Getting Started & Window Layout](#1-getting-started--window-layout)
@@ -22,9 +24,40 @@
 
 ## 1. Getting Started & Window Layout
 
-### Launching MathTS Workbench
+### Install the web app
 
-MathTS Workbench requires **Node.js ≥ 22.12** and **Electron** (declared as an optional peer dependency).
+1. Open [MathTS Workbench](https://danielsimonjr.com/MathTS/Workbench/) online in a modern browser. You can start with **Getting started** immediately. Files, calculations and previews stay on your device.
+2. To add the progressive web app (PWA) to your device, select **Install** in the command bar and choose **Install web app** if offered. On Android and desktop, your browser may offer **Install app** or **Add to Home screen** in its own menu. On iPhone or iPad, open the page in Safari and choose **Share → Add to Home Screen**.
+3. In the window you plan to use offline, open **Install** and wait for **Ready offline**. This caches the editor, calculation engine and tools. [Save your workbook](#browser-file-handling) separately before closing the page. **Reference** opens the online function reference.
+
+If offline preparation fails, reopen Workbench online. Clearing site data or running low on storage can remove the cached app. To pick up a new version, save your work, close all Workbench windows and browser tabs, then reopen online.
+
+On narrow screens, use **File** for new, open, save, export and import actions. Tap **Convert** to expand the unit converter. Open **Settings** to change precision or keypad angles when the status bar controls are hidden. Browser menus and keyboard shortcuts vary by device.
+
+### Desktop downloads
+
+In the web app, open **Install** and find **Desktop app**. If it shows a releases link, look for a [Workbench release](https://github.com/danielsimonjr/MathTS/releases?q=mathts-workbench) with the asset for your system. Download that file and `SHA256SUMS` from the **same release**. The desktop builds include Electron.
+
+| System                   | Download                            | After verifying the file                                                                                                        |
+| ------------------------ | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Windows x64              | `MathTS-Workbench-Setup-x64.exe`    | Run the installer for your account, then launch MathTS Workbench from Start.                                                    |
+| Mac with Apple silicon   | `MathTS-Workbench-arm64.dmg`        | Open the disk image and drag MathTS Workbench to Applications.                                                                  |
+| Mac with Intel processor | `MathTS-Workbench-x64.dmg`          | Open the disk image and drag MathTS Workbench to Applications.                                                                  |
+| Linux x64                | `MathTS-Workbench-linux-x64.tar.gz` | Extract the archive, keep the directory together and launch `MathTS-Workbench-linux-x64/mathts-workbench` as your regular user. |
+
+Before opening the installer or archive, calculate its SHA-256 digest in the download folder. Use the command for your system and compare the full result with the line for that filename in `SHA256SUMS`. Letter case does not matter. If the digests differ, discard the file.
+
+- **Windows PowerShell** — `Get-FileHash -Algorithm SHA256 .\MathTS-Workbench-Setup-x64.exe`
+- **macOS Terminal** — `shasum -a 256 MathTS-Workbench-arm64.dmg` or `shasum -a 256 MathTS-Workbench-x64.dmg`
+- **Linux terminal** — `sha256sum MathTS-Workbench-linux-x64.tar.gz`
+
+Checksums detect a different file. Publisher verification is separate. Windows builds are unsigned. macOS builds use an ad hoc signature and lack Apple notarization. If your system blocks installation or launch, use the [web app](https://danielsimonjr.com/MathTS/Workbench/).
+
+On Linux, the extracted app needs the system libraries and sandbox support required by Electron. Some distributions restrict unprivileged user namespaces for downloaded applications. If you see a sandbox error, keep sandboxing enabled and use the web app or ask your administrator about the distribution's application policy.
+
+### Launch from source or npm
+
+The developer launcher requires **Node.js ≥ 22.12** and **Electron**. See the [package installation instructions](README.md#standalone--package-installation) for npm commands.
 
 **From a MathTS monorepo checkout** (run from the repository root):
 
@@ -50,7 +83,7 @@ If Electron is not installed when invoking `mathts-workbench`, the CLI exits wit
 
 ### Default Startup Workbook (`Getting started`)
 
-When the desktop window opens, it displays one tab titled **Getting started** with cell `sum` pre-selected and six pre-populated cells carrying stored results (opening a workbook never executes code automatically):
+When Workbench opens, it displays one tab titled **Getting started** with cell `sum` pre-selected and six pre-populated cells carrying stored results (opening a workbook never executes code automatically):
 
 | #   | Cell ID   | Type   | Expression        | Depends on | Stored output                                                        |
 | --- | --------- | ------ | ----------------- | ---------- | -------------------------------------------------------------------- |
@@ -65,13 +98,13 @@ The status bar initially reads **`Ready · Stored results`** and **`Active cell 
 
 ### Try a change in the starter workbook
 
-1. Press `Ctrl+P` (`⌘+P` on macOS) to search the **Navigator**. Type `#1` and press `Enter` to jump to `n`.
+1. Open **Navigator** using the toolbar or `Ctrl+P` (`⌘+P` on macOS). Type `#1` and press `Enter` to jump to `n`.
 2. Replace `10` with `11`. The results of `n`, `sum`, `root` and `check` become **Stale**. The independent angle and storage calculations keep their values.
 3. Choose **Run all**. The new sum is `66`, so the test `sum == 55` fails.
-4. Open the Navigator again, clear the search and choose **Problems**. Select `check`. Press `Ctrl+E` (`⌘+E`) for **Source**, change the expected value to `66` and choose **Run cell**. Workbench recalculates `n` and `sum` before checking the assertion. The test now shows **✓ Passed**.
-5. Switch back to **Notebook** with the same shortcut. In the Navigator, choose **Outline** to see every cell again.
+4. Open the Navigator again, clear the search and choose **Problems**. Select `check`. Choose **Source** (`Ctrl+E` or `⌘+E`), change the expected value to `66` and choose **Run cell**. Workbench recalculates `n` and `sum` before checking the assertion. The test now shows **✓ Passed**.
+5. Switch back to **Notebook**. In the Navigator, choose **Outline** to see every cell again.
 
-### Window Dimensions & Security Posture
+### Desktop window dimensions and security
 
 - **Initial size:** up to `1360 × 940` content pixels (clamped to the primary display's work area), minimum `820 × 620`.
 - **Window title:** `<Workbook Title> — MathTS Workbench`, switching to `<Workbook Title> • MathTS Workbench` whenever the active tab has unsaved changes.
@@ -120,9 +153,11 @@ You can switch to another tab while a calculation is running; the background run
   > _Choose Cancel to return to your workbooks and save your changes._
   > Buttons: **Cancel** (default) | **Discard changes**.
 
-Wait for **Saved** before closing the window. Closing can interrupt a file read or the preparation of a save. Once a write has begun, it can finish even after the window closes.
+In a browser, save before navigating away, reloading or closing. The browser may suppress exit warnings, especially on mobile. When you see **Download requested**, check for the new file in your downloads before leaving.
 
-### Duplicate-File Handling
+On desktop, wait for **Saved** before closing the window. Closing can interrupt a file read or the preparation of a save. Once a write has begun, it can finish even after the window closes.
+
+### Duplicate files on desktop
 
 Workbench allows opening the same `.mtsw` or `.mdz` file in more than one tab (each tab receives its own document token and records the file's SHA-256 digest at open/save time). Save conflict protection depends on whether the target path is the tab's own already-linked file:
 
@@ -134,7 +169,7 @@ Workbench allows opening the same `.mtsw` or `.mdz` file in more than one tab (e
 
 ## 3. Application Menus & Toolbar Reference
 
-### Native Application Menu
+### Desktop application menu
 
 Workbench deliberately installs a minimal native Electron menu (`autoHideMenuBar: true` on Windows/Linux, where the menu bar stays hidden unless toggled with `Alt`):
 
@@ -183,6 +218,8 @@ There is no native Reload menu item (preventing accidental reloads that would by
 ---
 
 ## 4. Keyboard Shortcuts Reference
+
+A browser or operating system may reserve shortcuts such as `Ctrl/⌘+W` to close the entire page. Use the worksheet tab’s **×** to close just that workbook. For other commands, use the corresponding toolbar or **File** menu control.
 
 Global workbook shortcuts are disabled while a modal dialog is open, during IME text composition, or when `Alt` is held.
 
@@ -330,8 +367,8 @@ Clicking any enabled result button (other than `Preview equation`) opens the **`
 
 Calculations never run on the UI thread:
 
-- **Isolated Node.js worker (`worker.mts`):** Runs with a **512 MiB** V8 old-generation heap limit (`maxOldGenerationSizeMb: 512`).
-- **Fresh scope per run:** One idle worker may be reused between successful runs to keep MathTS loaded, but every run creates a brand-new `WorkbookExecutor`, so tabs never leak state into each other.
+- **Desktop** uses a Node.js worker with a **512 MiB** V8 old-generation heap limit. The **browser** manages its own worker memory. A large calculation can exhaust memory earlier on a mobile device.
+- **Incremental execution** can reuse unchanged calculations within a workbook. Sessions are separate across workbooks. Stopping a worker clears its cache. See [browser worker behavior](web/RUNTIME.md) for backend availability and fallback.
 - **Timeout:** Each run is capped at **30 seconds** (`The calculation timed out.`).
 - **Concurrency:** At most **2 runs** can execute simultaneously across tabs in one window (`Wait for a running calculation to finish.`).
 - **Payload limit:** Serialized run results cannot exceed **4 MiB** (`Results exceed 4 MiB. Run a smaller selection.`).
@@ -351,15 +388,15 @@ Workbench uses **SciEngJS** (`@danielsimonjr/sciengjs`) to typeset visible, non-
 ### How Rendering Works
 
 1. The **Equation preview** dialog opens immediately, showing the raw expression and the status **`Rendering equation locally…`**.
-2. The main process reuses a dedicated `worker_threads` worker (`preview-worker.mts`, **384 MiB** heap limit) and a local cache. Calculation workers run separately.
-3. The worker parses the expression with `@danielsimonjr/mathts-functions` (`parse`), converts the AST to MathML via `@danielsimonjr/mathts-expression` (`mathMLDocument`), and renders a 2×-scaled PNG via SciEngJS with `allowNetwork: 'none'`.
+2. On desktop, the main process reuses a dedicated `worker_threads` worker (`preview-worker.mts`, **384 MiB** heap limit) and a local cache. Calculation workers run separately.
+3. The worker parses the expression with `@danielsimonjr/mathts-functions` (`parse`), converts the AST to MathML via `@danielsimonjr/mathts-expression` (`mathMLDocument`), and passes the MathML to SciEngJS. Desktop renders a 2× PNG directly. In the web app the browser converts the sanitized SVG image to a 2× PNG.
 4. Once complete, the PNG replaces the status text inside the dialog.
 
 ### Limits & Error Handling
 
 - **Expression length:** Non-empty and at most **2,048 characters** (`Enter a MathTS expression of up to 2,048 characters to preview.`).
 - **One preview at a time.** A dialog request goes ahead of waiting inline previews once the current render finishes. Closing the dialog hides it while a running request finishes or times out.
-- **Timeouts & size caps:** SciEngJS render timeout is **12 seconds** (outer worker timeout **30 seconds**); MathML source caps at `32,768` math chars / `65,536` bytes and `192 MiB` renderer memory; rendered PNGs must be `≤ 1 MiB` and `≤ 4,000,000` pixels (`Equation preview is too large. Try a shorter expression.`).
+- **Desktop timeouts & size caps:** SciEngJS render timeout is **12 seconds** (outer worker timeout **30 seconds**); MathML source caps at `32,768` math chars / `65,536` bytes and `192 MiB` renderer memory; rendered PNGs must be `≤ 1 MiB` and `≤ 4,000,000` pixels (`Equation preview is too large. Try a shorter expression.`).
 - **Fallback on error:** Syntax or rendering errors appear in red inside the preview dialog; the cell's expression text is never modified.
 
 ---
@@ -426,24 +463,31 @@ Located along the bottom of the main workspace (above the footer), **Convert** l
 
 ### Opening a workbook
 
-Use **Open** (`Ctrl/⌘+O`) to choose a regular `.mtsw` or `.mdz` file. Workbench rejects symbolic links and directories. It checks UTF-8 source, cell IDs and dependencies, and limits decoded source to **4 MiB**.
+Use **Open** (`Ctrl/⌘+O`) to choose a regular `.mtsw` or `.mdz` file. The desktop app rejects symbolic links and directories. It checks UTF-8 source, cell IDs and dependencies, and limits decoded source to **4 MiB**.
 
 - **YAML (`.mtsw`)** keeps your workbook in a text file for source review and Git diffs. The parser defaults to version 1.0 if you omit `version`. Use `version: '1.0'` with quotes for compatibility with both formats. YAML also supports `version: '2.0'`.
 - **MDZ (`.mdz`)** is the default for new version 1 tabs. It stores the editable YAML and a static preview. Workbench checks the MathTS workbook v1 profile, file structure, digests and preview. A generic ZIP or a renamed YAML file will fail these checks.
 
 Opening a file does not run any cells. An MDZ tab displays **MDZ · Stored values may be stale** and suppresses stored test verdicts. Integrity checks cannot identify the author. Review the source before running it, including after conversion to YAML.
 
+### Browser file handling
+
+- **Open** uses the browser's local file chooser. Use a UTF-8 workbook with unique mapping keys and no YAML aliases. The web app accepts up to **4 MiB** of source, including source inside an MDZ archive. The archive itself can be up to **32 MiB**.
+- **Saved** means the browser gave Workbench write access and the write finished. Workbench keeps the file handle for this session. The browser may ask for permission before writing. If another app changed the file or permission is denied, use **Save as** and choose a fresh filename. Workbench rejects an existing nonempty destination for **Save as**.
+- **Download requested** means the browser handles the save as a new copy. The original stays unchanged. Workbench keeps the unsaved marker because it cannot tell whether your browser completed the download. When closing the workbook tab, verify the file in your downloads before choosing **I have the copy · Close workbook**. If it is missing, choose **Keep editing** and save again. Reopen the newest copy next time. Repeated saves may add a number to the filename.
+- On a phone, choose **File → Save workbook** or **File → Save as…**. The installed web app uses the same browser file permissions. Closing the page ends the editing session.
+
 ### Saving & Save As
 
-- **Save** (`Ctrl/⌘+S`) keeps the current format. For a new v1 tab it suggests an MDZ filename. To start new tabs in YAML, set `MATHTS_WORKBOOK_DEFAULT_FORMAT=mtsw` before launching Workbench. Remove the setting and restart to switch back. Saving unchanged content preserves the original bytes.
+- **Save** (`Ctrl/⌘+S`) keeps the current format. For a new v1 tab it suggests an MDZ filename. To start new desktop tabs in YAML, set `MATHTS_WORKBOOK_DEFAULT_FORMAT=mtsw` before launching Workbench. Remove the setting and restart to switch back. Saving unchanged content preserves the original bytes.
 - **Save as** (`Ctrl/⌘+Shift+S`) saves a copy in the current format. To convert a v1.0 workbook, use the arrow beside **Save** and choose **Save as MDZ (.mdz)…** or **Save as YAML (.mtsw)…**. Version 2.0 workbooks can only be saved as YAML.
-- Choose a new filename. After a successful save, the tab follows the new file and the original stays untouched. If saving fails, the tab retains the previous file and your edits.
+- Choose a new filename. After **Save as** writes a linked file, the tab follows the new file and the original stays untouched. If saving fails, the tab retains the previous file and your edits.
 
 Workbench saves the state of the tab when you click **Save**. You can keep editing. If the **•** remains after the save, save again to include those later edits.
 
 When a calculation returns a typed numeric vector, Workbench saves its elements as a YAML sequence. For example, a vector of three numbers reopens as a list such as `[1, 2, 3]`.
 
-Each window has one file worker. Opening a workbook, saving and writing temporary workbooks for PDF or Lean export use it. If you see **`Wait for the current file operation to finish.`**, wait and retry the command. **Stop** cancels a calculation only.
+Each desktop window has one file worker. Opening a workbook, saving and writing temporary workbooks for PDF or Lean export use it. If you see **`Wait for the current file operation to finish.`**, wait and retry the command. **Stop** cancels a calculation only.
 
 ### Recovery and sharing
 
@@ -458,7 +502,7 @@ If verification fails, keep the damaged file and restore a known good copy. Rena
 
 The archive may include private comments, metadata, errors and cached outputs that the preview omits. Use `mtsw pack recovered.mtsw --redact -o shared.mdz` to omit those fields. Review all cell contents and dependencies before sharing, including code comments and embedded data.
 
-### The YAML Normalization Confirmation Dialog
+### Desktop YAML normalization confirmation
 
 If an edit would overwrite a noncanonical `.mtsw` original, rewriting its YAML can lose comments, custom fields or formatting.
 
@@ -515,12 +559,20 @@ See [`examples/lightspeed.mtsw`](../examples/lightspeed.mtsw) in the repository 
 
 ## 10. Multi-Format Export, 3D Scenes & Structured Import
 
-Click **Export** in the top command bar for an offline HTML report. The chevron beside **Export** opens **Export & I/O formats**.
+Click **Export** in the top command bar for an offline HTML report. The chevron beside **Export** opens **Export & I/O formats**. On a phone, use **File → Export and import…**.
 
-- **Document formats:** Static HTML (`.html`), standalone LaTeX (`.tex`), LaTeX `\input` fragment (`.tex`), PDF (`.pdf` via local LaTeX), Jupyter Notebook (`.ipynb`, nbformat 4.5), JSON execution/status report (`.json`), and Lean 4 identity preview (`.lean`).
+- **Document formats:** Static HTML (`.html`), standalone LaTeX (`.tex`), LaTeX `\input` fragment (`.tex`), PDF (browser printing or desktop LaTeX), Jupyter Notebook (`.ipynb`, nbformat 4.5), JSON execution/status report (`.json`), and Lean 4 identity preview (`.lean`).
 - **Dependency graph formats** include Graphviz DOT (`.dot`) and Mermaid (`.mmd`).
 - **3D scientific scene formats (FourJS):** Diffable glTF 2.0 JSON (`.gltf`), compact binary GLB (`.glb`), OpenUSD ASCII (`.usda`), and projected vector `.svg`.
 - **Structured import:** Choose **Import structured JSON / YAML workbook…** to open a structured `mtsw import` document directly into a new tab.
+
+### Print or export in the web app
+
+Choose **Print / Save as PDF** to print the report. Select **Save as PDF** in your browser or system print dialog if available. Desktop PDF export uses a local LaTeX installation, so the layout may differ.
+
+The web app downloads other reports as files. **Lean 4** generates unchecked proposals from supported standalone equalities in equation and test cells. For example, try `x + 0 = x` in an equation cell. Check the generated file for skipped IDs and verify the proposals separately in Lean. The browser accepts up to 64 identities and 1 MiB of Lean output.
+
+**Export never runs cells.** Reports use your current edits and stored results. Run a reviewed workbook first if you need fresh results. Use the desktop app for standalone scientific diagrams.
 
 ### What the 3D View exports
 
@@ -528,7 +580,7 @@ Choose **Graph** and open **3D View** to orbit, pan or zoom around a sample surf
 
 On machines without WebGPU or WebGL2, the sample surface uses SVG so the color scale and guide lines remain visible. Double-click to reset the camera. Switching to another visualization tab and back retains the view. The projected SVG uses the active camera. glTF and GLB include the camera position and rotation. USDA stores geometry and colors only.
 
-### How workbook export works
+### How desktop workbook export works
 
 1. Workbench validates a snapshot of the active tab's **current in-memory state—including unsaved edits**.
 2. A native save dialog opens with the appropriate extension filter.

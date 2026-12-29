@@ -70,9 +70,11 @@ export type SceneExportFormat = 'gltf' | 'glb' | 'usda' | 'svg';
 
 /** The only operations the sandboxed window can request. */
 export interface Workbench {
+  /** Browser-only capabilities. Desktop uses the preload bridge. */
+  readonly browser?: boolean;
   preview(source: string): Promise<string>;
   open(): Promise<OpenFile | null>;
-  save(file: SaveFile): Promise<{ token: string; name: string } | null>;
+  save(file: SaveFile): Promise<{ token: string; name: string; downloaded?: boolean } | null>;
   exportHtml(workbook: Workbook, token?: string): Promise<boolean>;
   exportFormat(
     workbook: Workbook,

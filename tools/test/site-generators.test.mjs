@@ -104,6 +104,7 @@ test('landing shows the public API index counts and one card per indexed surface
     assert.equal(r.status, 0, r.stderr);
     const html = readFileSync(join(out, 'index.html'), 'utf8');
     const { entries, surfaces } = countsFromApiIndex();
+    assert.match(html, /<a class="workbench" href="Workbench\/">Open Workbench<\/a>/);
     assert.equal(statValue(html, 'Exports'), entries.toLocaleString('en-US'));
     assert.equal(statValue(html, 'Packages'), String(surfaces));
     // One card per indexed surface, matching the API index section headings.
@@ -431,6 +432,7 @@ test('API guide summaries render complete paragraphs with links relative to the 
     for (const target of [
       'index.html',
       'API.html',
+      'Workbench/',
       'functions/assembly.html',
       'functions/parallel.html',
     ]) {

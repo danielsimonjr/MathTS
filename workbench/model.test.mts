@@ -4,6 +4,15 @@ import { parseWorkbook, serializeWorkbook } from '@danielsimonjr/mathts-workbook
 import { DesktopHost } from './host.mjs';
 import { Sheet, blank, starter } from './model.mjs';
 
+test('two imported drafts with the same title have independent calculation sessions', () => {
+  const first = new Sheet(starter(), 'Experiment');
+  const other = new Sheet(starter(), 'Experiment');
+  const initial = first.draftId;
+  assert.notEqual(initial, other.draftId);
+  first.rename('Renamed');
+  assert.equal(first.draftId, initial);
+});
+
 test('a cancelled request cannot take over the status of a stopped or newer run', () => {
   const sheet = new Sheet(starter(), 'Series');
   sheet.start('old');

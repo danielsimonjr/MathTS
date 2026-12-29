@@ -227,6 +227,8 @@ h1 span { color: var(--accent); }
 .install { margin-top: 1.25rem; display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
 .install code { font-size: 0.95rem; padding: 0.5rem 0.9rem; border: 1px solid var(--border); }
 .install a { font-size: 0.9rem; }
+.install .workbench { padding: 0.55rem 1rem; border-radius: 0.6rem; background: var(--accent); color: var(--bg); font-weight: 700; }
+.install .workbench:focus-visible { outline-offset: 3px; }
 .categories { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 350px), 1fr)); gap: 1rem; }
 .cat-card { background: var(--bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 1.25rem; transition: border-color 0.2s; }
 .cat-card:hover { border-color: var(--accent); background: var(--surface); }
@@ -424,6 +426,7 @@ ${stats.map(([v, l]) => `    <div class="stat"><div class="stat-value">${esc(v)}
   </div>
   <div class="install">
     <code>npm install ${esc(packageName)}</code>
+    <a class="workbench" href="Workbench/">Open Workbench</a>
     <a href="${GITHUB}/blob/${REF}/docs/getting-started.md">Getting started</a>
     <a href="${GITHUB}/blob/${REF}/docs/migration-guide.md">Migrating from mathjs</a>
     <a href="api/index.html">Package documentation</a>

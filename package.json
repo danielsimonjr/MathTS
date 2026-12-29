@@ -94,7 +94,7 @@
     "check:duplicates:fast": "node tools/create-dependency-graph/check-duplicates.mjs --no-regen",
     "docs:functions": "bun tools/run-docs-functions.mjs",
     "docs:landing": "node tools/generate-landing-site.mjs",
-    "docs:site": "node tools/generate-landing-site.mjs && node tools/generate-api-index.mjs --out=site/api && node tools/generate-public-api-index.mjs --out=site --html-only && node tools/site-redirects.mjs",
+    "docs:site": "node tools/generate-landing-site.mjs && node tools/generate-api-index.mjs --out=site/api && node tools/generate-public-api-index.mjs --out=site --html-only && node workbench/web/build.mjs --out=site/Workbench && node tools/site-redirects.mjs",
     "docs:roadmap-check": "node tools/roadmap-check/roadmap-check.mjs",
     "docs:roadmap-check:test": "bun test ./tools/roadmap-check/roadmap-check.test.mjs",
     "docs:code-check": "node tools/test/check-code-docs.mjs",

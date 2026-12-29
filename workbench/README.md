@@ -1,11 +1,11 @@
 # @danielsimonjr/mathts-workbench
 
-Desktop scientific workbook editor, runner, and headless Node API for MathTS (`.mtsw` and `.mdz`).
+[Open MathTS Workbench](https://danielsimonjr.com/MathTS/Workbench/) · [Desktop releases](https://github.com/danielsimonjr/MathTS/releases?q=mathts-workbench) · [Installation guide](https://github.com/danielsimonjr/MathTS/blob/main/workbench/USER_GUIDE.md#1-getting-started--window-layout)
 
-`@danielsimonjr/mathts-workbench` provides an Electron desktop application for authoring, running, inspecting, and exporting local YAML (`.mtsw`) and MathTS MDZ (`.mdz`) workbooks, alongside a pure-Node programmatic API that can be imported without Electron.
+Edit and run scientific workbooks on your device in a browser, as an installed web app or in the Electron desktop app. Open the same YAML (`.mtsw`) and MDZ (`.mdz`) files in each. Review the stored results and source before choosing **Run cell** or **Run all**. The npm package also provides a headless Node API.
 
-- **[GUI User Guide](https://github.com/danielsimonjr/MathTS/blob/main/workbench/USER_GUIDE.md)** — Walkthrough of the desktop interface, cells, scientific tools, keyboard shortcuts, and export workflow.
-- **[Architecture Specification](https://github.com/danielsimonjr/MathTS/blob/main/docs/Architecture/Workbook/MATHTS_WORKBENCH_SPECIFICATION.md)** — Architecture specification covering `.mtsw`/`.mdz` formats, FourJS UI/rendering, SciEngJS integration, and desktop runtime.
+- **[GUI User Guide](https://github.com/danielsimonjr/MathTS/blob/main/workbench/USER_GUIDE.md)** — Walkthrough of the browser and desktop interfaces, cells, scientific tools, keyboard shortcuts, and export workflow.
+- **[Architecture Specification](https://github.com/danielsimonjr/MathTS/blob/main/docs/Architecture/Workbook/MATHTS_WORKBENCH_SPECIFICATION.md)** — File formats, FourJS UI, SciEngJS rendering and the two runtime hosts.
 - **[Design Notes](https://github.com/danielsimonjr/MathTS/blob/main/workbench/DESIGN.md)** — UI layout, safety boundaries, and implementation plan ([tracking issue #3172](https://github.com/danielsimonjr/MathTS/issues/3172)).
 - **[Workbook Library & CLI](https://github.com/danielsimonjr/MathTS/blob/main/workbook/README.md)** — Independent headless `@danielsimonjr/mathts-workbook` runtime and `mtsw` CLI.
 
@@ -21,21 +21,23 @@ Workbench is a workspace package (`workbench/`) in the MathTS monorepo. It build
 - **`@danielsimonjr/fourjs-core`** and **`@danielsimonjr/fourjs-ui`** — Command events, library tabs, keypad, visualization pane, export picker and backend controls. Workbench bundles the editor from `@danielsimonjr/fourjs-ui/editor`, a subpath of FourJS UI 0.4.0.
 - **FourJS scenes and rendering** — Workbench imports `@danielsimonjr/fourjs-geometry`, `@danielsimonjr/fourjs-materials`, `@danielsimonjr/fourjs-math`, `@danielsimonjr/fourjs-scene` and `@danielsimonjr/fourjs-render` directly, alongside `@danielsimonjr/fourjs-render-webgpu`, `@danielsimonjr/fourjs-render-webgl`, `@danielsimonjr/fourjs-render-canvas` and `@danielsimonjr/fourjs-render-svg`.
 
-`@danielsimonjr/mathts-workbook` and its `mtsw` CLI operate independently for headless and terminal workflows. `@danielsimonjr/mathts-workbench` layers a desktop GUI and host bridge on top while keeping `electron` as an **optional** peer dependency so programmatic Node consumers never have to install Electron.
+`@danielsimonjr/mathts-workbook` and its `mtsw` CLI operate independently for headless and terminal workflows. `@danielsimonjr/mathts-workbench` provides the shared editor and host interfaces while keeping `electron` as an **optional** peer dependency so programmatic Node consumers never have to install Electron.
 
 ### Key Capabilities
 
 - **Multi-tab worksheet editor** supporting `.mtsw` v1.0 (`code`, `test`, `data`, `equation`, `markdown`, `visualization`) and `.mtsw` v2.0 (`tensor` Einstein summation, `import`, `export`) cells, explicit cell dependencies, transitive downstream invalidation (`Stale` indicators), and up to 100 steps of per-tab undo/redo history.
 - **Notebook and Source views** share the same cells, run controls and undo history. Notebook displays inline equations and formatted notes. Source provides a FourJS editor for the selected cell, with MathTS completions, hover help, find and replace. **Navigator** links direct inputs and dependents, searches the workbook and lists problems.
-- **Explicit, isolated, incremental execution** — Opening either format displays stored values without running any cells. Running a cell or whole sheet executes in a Node `worker_threads` worker with per-session incremental caching, compiled expression caching, zero-copy TypedArray transfers, selectable execution backend (`JS (f64)`, `WASM`, `WebGPU (f32)` via Settings), optional per-cell timing diagnostics, memory limits, and cancellation/timeout handling.
-- **Scientific tools & FourJS visualization** — Searchable **Functions**, **Constants**, and **Units** library, scientific keypad (initially collapsed), allowlisted unit converter, and a collapsible pane opened with **Graph** (`Output | Graph | 3D View`) combining offline SciEngJS Graphviz dependency graph rendering with an interactive FourJS 3D viewport (`WebGPU → WebGL2 → Canvas 2D → SVG`) and `.gltf`/`.glb`/`.usda`/`.svg` scene export. **3D View** and these exports currently use a sample surface, independent of the selected cell. In **Graph**, choose SVG for the displayed dependency diagram or DOT for its Graphviz source.
-- **Offline SciEngJS rendering pool** — Warm persistent workers with SHA-256 LRU caching and zero-copy `ArrayBuffer` transfers render MathML equations (PNG/SVG), Graphviz `.dot` diagrams, SMILES/MOL chemistry, and Manifold CAD locally without evaluating expressions or touching the network.
-- **Multi-format I/O & local file handling** — Fast in-process static exports for HTML, LaTeX (standalone & fragment), Jupyter (`.ipynb`), JSON, Graphviz DOT, and Mermaid, plus PDF, Lean 4, `.mdz` archive conversion, and structured JSON/YAML workbook import.
+- **Explicit, isolated, incremental execution** — Opening either format displays stored values without running any cells. A browser worker or desktop Node worker runs the selection and its prerequisites or the whole workbook. Both hosts support incremental execution, per-cell timings, cancellation and backend preferences (`JS (f64)`, `WASM` and `WebGPU (f32)`). Hardware and browser support determine the active backend.
+- **Scientific tools & FourJS visualization** — Searchable **Functions**, **Constants**, and **Units** library, scientific keypad (initially collapsed), allowlisted unit converter, and a collapsible pane opened with **Graph** (`Output | Graph | 3D View`) combining local Graphviz dependency diagrams with an interactive FourJS 3D viewport (`WebGPU → WebGL2 → Canvas 2D → SVG`) and `.gltf`/`.glb`/`.usda`/`.svg` scene export. **3D View** and these exports currently use a sample surface, independent of the selected cell. In **Graph**, choose SVG for the displayed dependency diagram or DOT for its Graphviz source.
+- **Desktop SciEngJS rendering pool** — Warm persistent workers with SHA-256 LRU caching and zero-copy `ArrayBuffer` transfers render MathML equations (PNG/SVG), Graphviz `.dot` diagrams, SMILES/MOL chemistry, and Manifold CAD locally without evaluating expressions or touching the network.
+- **Multi-format I/O & local file handling** — Export static HTML, LaTeX (standalone or fragment), Jupyter (`.ipynb`), JSON, Graphviz DOT, Mermaid and Lean 4. Print a report to PDF in the browser or compile PDF with LaTeX on desktop. Convert v1 workbooks to MDZ and import structured JSON/YAML workbooks.
 - **Hardened Electron sandbox** — Renderer runs with `sandbox: true`, `contextIsolation: true`, `nodeIntegration: false`, `webSecurity: true`, strict Content-Security-Policy, a minimal `window.workbench` preload bridge, and per-frame IPC sender validation. The renderer receives opaque file tokens. The build pins the editor's style element to the SHA-256 hash of `EDITOR_BASE_CSS`. The policy permits local scripts and inline style attributes for layout. Remote scripts and dynamic script evaluation remain blocked.
 
 ---
 
 ## Prerequisites
+
+The [web app](https://danielsimonjr.com/MathTS/Workbench/) requires a modern browser with JavaScript enabled. Desktop downloads include Electron. The following requirements apply to developers and npm users.
 
 - **Node.js** `>=22.12` (CI runs Node 24).
 - **Bun** `>=1.4.2` (the monorepo pins `bun@1.4.2` in the root `package.json`) — required when developing inside the MathTS monorepo checkout.
@@ -46,11 +48,21 @@ Workbench is a workspace package (`workbench/`) in the MathTS monorepo. It build
 - **Windows & macOS**: Requires a standard desktop session supported by Electron. Launching the app or running `smoke` opens a native window.
 - **Linux**: Desktop sessions require GTK 3, NSS, and the standard Electron runtime libraries, running as an ordinary user with Chromium sandbox support.
   - **Headless / CI**: On Linux (`process.platform === 'linux'`), `smoke.mjs` automatically launches Electron with `--ozone-platform=headless` and `--screen-info={1360x940}`. No `xvfb-run` wrapper is required (see [`.github/workflows/workbench.yml`](https://github.com/danielsimonjr/MathTS/blob/main/.github/workflows/workbench.yml)).
-- **Electron download** — The first launch downloads the pinned Electron binary if needed. If interrupted, run `bunx install-electron` from the workspace with Electron installed.
+- **Electron download for developers** — The first launch downloads the pinned Electron binary if needed. If interrupted, run `bunx install-electron` from the workspace with Electron installed.
 
 ---
 
 ## Installation
+
+### Browser and offline web app
+
+Open [MathTS Workbench](https://danielsimonjr.com/MathTS/Workbench/) and choose **Install**. Select **Install web app** when offered. On iPhone or iPad, use **Share → Add to Home Screen** in Safari. Wait for **Ready offline** before disconnecting. The offline cache holds the application. Save each workbook to keep your changes.
+
+Workbench processes local files and calculations on your device. If **Save** reports **Download requested**, check your downloads for the new copy. See [browser file handling](https://github.com/danielsimonjr/MathTS/blob/main/workbench/USER_GUIDE.md#browser-file-handling) for save permissions, conflicts and limits.
+
+### Desktop downloads
+
+Choose **Install → Desktop app** in the web app or visit [Workbench releases](https://github.com/danielsimonjr/MathTS/releases?q=mathts-workbench). Select the Windows x64 installer (`.exe`), the Apple silicon or Intel macOS disk image (`.dmg`), or the Linux x64 archive (`.tar.gz`). Compare the file's SHA-256 digest with `SHA256SUMS` from the same release. Windows builds are unsigned and macOS builds lack notarization. If your system blocks the app, use the web app. The [installation guide](https://github.com/danielsimonjr/MathTS/blob/main/workbench/USER_GUIDE.md#desktop-downloads) lists the files and verification commands.
 
 ### Monorepo Checkout
 
@@ -103,6 +115,19 @@ bunx turbo run build --filter=@danielsimonjr/mathts-workbench
 # Minified production build
 bunx turbo run build:prod --filter=@danielsimonjr/mathts-workbench
 ```
+
+### Build and serve the web app
+
+After building the workspace dependencies as above, run these commands from the repository root. This local server example uses Python 3.
+
+```sh
+cd workbench
+bun run build:web
+bun run test:web
+python3 -m http.server 8080 --bind 127.0.0.1 --directory web/dist
+```
+
+Open `http://127.0.0.1:8080/` in your browser. For deployment, serve all of `workbench/web/dist/` under one HTTPS directory so the workers, WebAssembly, manifest and service worker resolve together. The reference site build (`bun run docs:site` from the repository root) places the app under `site/Workbench/`. See [browser runtime notes](https://github.com/danielsimonjr/MathTS/blob/main/workbench/web/RUNTIME.md) for worker tests, backend support and limits.
 
 ### Direct Build Script (`workbench/`)
 
@@ -189,7 +214,7 @@ Choose **Navigator** and follow **Used by** to `root`. Its expression `sqrt(sum)
 
 ### Opening and sharing MDZ workbooks
 
-New tabs suggest a v1.0 MDZ archive on first save. To restore YAML as the default, set `MATHTS_WORKBOOK_DEFAULT_FORMAT=mtsw` before launching Workbench. **Save** retains the linked format. Use the arrow beside **Save** and choose **Save as MDZ (.mdz)…** to create a v1.0 workbook archive or **Save as YAML (.mtsw)…** to recover the source in a new file. Both options keep the original on disk and link the tab to the new file.
+New tabs suggest a v1.0 MDZ archive on first save. To default to YAML on desktop, set `MATHTS_WORKBOOK_DEFAULT_FORMAT=mtsw` before launching Workbench. **Save** retains the linked format. Use the arrow beside **Save** and choose **Save as MDZ (.mdz)…** to create a v1.0 workbook archive or **Save as YAML (.mtsw)…** to recover the source in a new file. Both options preserve the original. Where the browser only offers downloads, each save requests a fresh copy.
 
 Existing MDZ archives use the workbook v1 profile. To enable `tensor`, `import` and `export` cells, save a v1.0 YAML copy first and choose **Upgrade workbook to .mtsw v2.0** in **Settings**. The upgrade action is hidden for MDZ tabs. Version 2.0 workbooks can only be saved as YAML.
 
@@ -198,6 +223,8 @@ Opening an archive checks its profile, digests and static preview. Anyone can cr
 Before sharing a copy, review comments, metadata, errors, outputs and cell contents. See the [file and recovery guide](https://github.com/danielsimonjr/MathTS/blob/main/workbench/USER_GUIDE.md#9-opening-and-saving-workbooks) for exact extraction and reduced copies.
 
 ### Quick Keyboard Shortcuts
+
+Some browser and system shortcuts take precedence. Use the on-screen controls or the **File** menu on small screens.
 
 | Shortcut                   | Action                                                                                                                                |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
@@ -213,11 +240,19 @@ Before sharing a copy, review comments, metadata, errors, outputs and cell conte
 | `Ctrl/⌘ + Z, Shift + Z, Y` | Undo or redo a worksheet edit                                                                                                         |
 | `Escape`                   | Clear Navigator search or close the panel when focused there. Elsewhere, dismiss a dialog or library drawer, or stop the current run. |
 
-See the [GUI User Guide](https://github.com/danielsimonjr/MathTS/blob/main/workbench/USER_GUIDE.md) for the full desktop walkthrough.
+See the [GUI User Guide](https://github.com/danielsimonjr/MathTS/blob/main/workbench/USER_GUIDE.md) for the full walkthrough.
 
 ---
 
 ## Testing & Smoke Tests
+
+### Web app tests
+
+Run `bun run build:web` followed by `bun run test:web` from `workbench/`. The test script checks the browser TypeScript sources, runs the worker and file-handling tests, and uses Playwright with Electron's Chromium for a smoke test under `/MathTS/Workbench/`. The smoke test exercises the web app without the desktop preload bridge. Electron is a test dependency here. Visitors only need a browser.
+
+### Desktop installer checks
+
+The [installer workflow](https://github.com/danielsimonjr/MathTS/blob/main/.github/workflows/workbench-installers.yml) prepares the application and its dependencies, then builds and launches each package on its target platform. Pull requests produce test artifacts. The release workflow uses the tagged Workbench source for the four downloads and `SHA256SUMS`. The website displays direct links after all five files are available for its Workbench version.
 
 ### Typecheck and Unit Tests
 
@@ -651,6 +686,9 @@ insertion('sin(pi / 2)', true); // ['sin(30 deg)', 4, 6]
 
 ```text
 workbench/
+├── web/                  # Browser host, worker bundles, offline cache, manifest and mobile styles
+├── desktop/              # Installer preparation, platform packaging and packaged app smoke tests
+├── calculation.mts       # Calculation logic shared by desktop and web workers
 ├── index.mts             # Public pure-Node API entry point
 ├── cli.mts               # `mathts-workbench` CLI launcher spawning Electron on dist/main.mjs
 ├── main.mts              # Electron main process (window, security policy, dialogs, IPC)

@@ -120,6 +120,9 @@ let current = new Sheet(starter(), 'Getting started');
 current.selected = 'sum';
 const sheets = [current];
 const saving = new Set<Sheet>();
+// A browser download has no completion signal. Keep the exit warning until the user verifies it.
+const pendingDownloads = new WeakSet<Sheet>();
+const needsAttention = (sheet: Sheet) => sheet.dirty || pendingDownloads.has(sheet);
 let view: WorksheetView;
 let serial = 0;
 const sourceSheets = new WeakSet<Sheet>();
@@ -262,9 +265,7 @@ async function refreshVisualizationPane() {
       return;
     }
     vizPane.setBackendBadge('Rendering…');
-    vizPane.graphHost.replaceChildren(
-      el('p', 'Rendering dependency graph via SciEngJS…', 'viz-meta')
-    );
+    vizPane.graphHost.replaceChildren(el('p', 'Rendering dependency graph…', 'viz-meta'));
     try {
       const reply = await host.renderGraph(cells, statuses, 'svg');
       if (revision !== visualizationRevision) return;
@@ -279,7 +280,7 @@ async function refreshVisualizationPane() {
       await img.decode();
       if (revision !== visualizationRevision) return;
       vizPane.graphHost.replaceChildren(meta, img);
-      vizPane.setBackendBadge('SciEngJS DOT');
+      vizPane.setBackendBadge(host.browser ? 'Graphviz DOT' : 'SciEngJS DOT');
       vizPane.setAvailableExports(['dot', 'svg']);
     } catch (error) {
       if (revision === visualizationRevision) {
@@ -413,7 +414,7 @@ function update() {
     ? 'Active cell  ·  ' + current.selected
     : 'No selection';
   getControl('title').textContent = title;
-  document.title = title + (current.dirty ? ' • ' : ' — ') + 'MathTS Workbench';
+  document.title = title + (needsAttention(current) ? ' • ' : ' — ') + 'MathTS Workbench';
   getControl('count').textContent = cells.length + (cells.length === 1 ? ' cell' : ' cells');
   getControl<HTMLButtonElement>('undo').disabled = !current.canUndo;
   getControl<HTMLButtonElement>('redo').disabled = !current.canRedo;
@@ -432,7 +433,7 @@ function update() {
   const labels = getControl('tabs').querySelectorAll('.tab span');
   let changes = 0;
   sheets.forEach((sheet, i) => {
-    const dirty = sheet.dirty;
+    const dirty = needsAttention(sheet);
     if (dirty) changes++;
     labels[i].textContent = sheet.name + (dirty ? ' •' : '') + (sheet.running ? ' …' : '');
   });
@@ -526,12 +527,19 @@ async function save(sheet: Sheet, saveAs = false, format?: 'mdz' | 'mtsw') {
       return false;
     }
     sheet.saved(file.token, file.name, workbook);
+    if (file.downloaded) pendingDownloads.add(sheet);
+    else pendingDownloads.delete(sheet);
     if (sheet === current) view.results();
     renderTabs();
     update();
     const dirty = sheet.dirty;
-    if (sheet === current) message('Saved ' + file.name + (dirty ? ' · Newer edits unsaved' : ''));
-    return !dirty;
+    if (sheet === current)
+      message(
+        (file.downloaded ? 'Download requested · ' : 'Saved ') +
+          file.name +
+          (dirty ? ' · Newer edits unsaved' : '')
+      );
+    return !dirty && !file.downloaded;
   } finally {
     saving.delete(sheet);
   }
@@ -543,12 +551,29 @@ async function exportWithFormat(format: ExportFormat) {
   message(`Exporting ${format.toUpperCase()}…`);
   const exported = await host.exportFormat(snapshot, format, sheet.token);
   if (sheet === current)
-    message(exported ? `Exported ${format.toUpperCase()}` : 'Export cancelled');
+    message(
+      !exported
+        ? 'Export cancelled'
+        : host.browser && format === 'pdf'
+          ? 'Print requested'
+          : `Exported ${format.toUpperCase()}`
+    );
 }
 
 function openExportOptions() {
   const pickerHost = el('div', '', 'export-picker');
-  const picker = mountExportPicker(pickerHost, CANONICAL_EXPORT_FORMATS, (option) => {
+  const formats = host.browser
+    ? CANONICAL_EXPORT_FORMATS.map((option) =>
+        option.id === 'pdf'
+          ? {
+              ...option,
+              label: 'Print / Save as PDF',
+              description: 'Choose Save as PDF in the print dialog if available.',
+            }
+          : option
+      )
+    : CANONICAL_EXPORT_FORMATS;
+  const picker = mountExportPicker(pickerHost, formats, (option) => {
     modal.close();
     picker.dispose();
     if (
@@ -603,7 +628,27 @@ function closeTab(sheet: Sheet) {
       update();
     }
   }
-  if (!sheet.dirty) return discard();
+  if (!sheet.dirty) {
+    if (!pendingDownloads.has(sheet)) return discard();
+    return dialog('Check your download', [
+      el(
+        'p',
+        'Make sure ' +
+          sheet.name +
+          ' is in your downloads. If the copy is missing, keep editing and save again.'
+      ),
+      action('Keep editing', () => modal.close(), 'outline'),
+      action(
+        'I have the copy · Close workbook',
+        () => {
+          modal.close();
+          if (!sheet.dirty) discard();
+          else closeTab(sheet);
+        },
+        'primary'
+      ),
+    ]);
+  }
   const buttons = el('div', '', 'pair-tools');
   buttons.append(
     action('Cancel', () => modal.close()),
@@ -621,6 +666,7 @@ function closeTab(sheet: Sheet) {
         modal.close();
         try {
           if (await save(sheet)) discard();
+          else if (pendingDownloads.has(sheet) && !sheet.dirty && !modal.open) closeTab(sheet);
         } catch (error) {
           report(error);
         }
@@ -641,7 +687,7 @@ async function run(sheet: Sheet, only?: string) {
     ...sheet.start(id, only),
     backend: activeBackend,
     incremental: true,
-    sessionKey: sheet.token ?? sheet.name,
+    sessionKey: sheet.token ?? sheet.draftId,
   };
   update();
   message('Running ' + (only ?? 'all cells') + '…');
@@ -893,7 +939,7 @@ window.addEventListener(
         event.target.closest('.code-surface') &&
         Array.from(
           document.querySelectorAll<HTMLElement>('.code-surface [data-four-editor-widget]')
-        ).some((widget) => widget.checkVisibility())
+        ).some((widget) => widget.checkVisibility?.() ?? widget.getClientRects().length > 0)
       )
         return;
       if (drawer.classList.contains('reveal')) {

@@ -2,10 +2,9 @@ name: Site
 
 # Deploys the static site to the gh-pages branch, which GitHub Pages serves (legacy
 # build from the branch root, so no Pages setting changes with this workflow). The site
-# has two parts: the function reference at the root (tools/generate-landing-site.mjs)
-# and the API index at /api/ (tools/generate-api-index.mjs). The build job builds the
-# packages and regenerates docs/reference from their dist, so the version and the export
-# count come from the packages, never from a literal.
+# serves the function reference at the root, the API index at /api/ and the browser
+# Workbench at /Workbench/. The build job regenerates docs/reference from the
+# built packages, which supply the version and export count.
 #
 # Triggers:
 # - workflow_call: publish.yml calls this workflow after a successful publish. The site
@@ -24,8 +23,7 @@ name: Site
 # Checks in the deploy job:
 # - Before the push, the version in the site must equal the latest version of the package
 #   on npm. This keeps an unpublished version off the site.
-# - After the push, the live site must show that version at the root and the API index
-#   title at /api/. The check polls, because Pages needs time to build.
+# - After the push, verify the version, launcher, API title and exact Workbench build.
 #
 # Auth is the default GITHUB_TOKEN. No PAT and no repository secret are used.
 
@@ -37,6 +35,12 @@ on:
 env:
   # Public base URL of the site. The post-deploy check reads it. Change it here when the site moves.
   SITE_URL: https://danielsimonjr.com/MathTS
+  # Only these fixed filenames may be published under Workbench/. The build job
+  # cannot extend this list through its artifact.
+  WORKBENCH_FILES: >-
+    index.html app.js app.css engine.js converter.js files.js math.js graph.js sw.js
+    manifest.webmanifest icon-192.png icon-512.png icon-180.png mathts-as.wasm wasm-manifest.json
+  WORKBENCH_MARKER: '<meta name="workbench-build" content="[a-f0-9]{16}"( /)?>'
   # Bounded waits, WAIT_SECONDS apart. NPM_WAIT_ATTEMPTS bounds the npm check: npm can
   # take over 8 minutes to serve a new version after a publish. WAIT_ATTEMPTS bounds the
   # post-deploy poll (Pages build time).
@@ -101,11 +105,44 @@ jobs:
         id: identity
         run: node tools/site-config.mjs >> "$GITHUB_OUTPUT"
 
-      - name: Generate the site (function reference and API index)
+      # The package release can precede its installers. Until all downloads
+      # are available, the app links to the Workbench releases page.
+      - name: Check Workbench release downloads
+        id: installers
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag=$(node -p "const pkg = require('./workbench/package.json'); pkg.name + '@' + pkg.version")
+          ready=false
+          if assets=$(gh release view "$tag" --repo "$GH_REPO" --json assets,isDraft \
+            --jq 'select(.isDraft == false) | .assets[] | select(.state == "uploaded" and .size > 0) | .name'); then
+            ready=true
+            for file in MathTS-Workbench-Setup-x64.exe MathTS-Workbench-arm64.dmg \
+                        MathTS-Workbench-x64.dmg MathTS-Workbench-linux-x64.tar.gz SHA256SUMS; do
+              if ! grep -Fxq -- "$file" <<< "$assets"; then ready=false; break; fi
+            done
+          fi
+          echo "Desktop downloads ready for $tag: $ready"
+          echo "ready=$ready" >> "$GITHUB_OUTPUT"
+
+      - name: Generate the reference, API index and browser Workbench
+        env:
+          WORKBENCH_INSTALLERS: ${{ steps.installers.outputs.ready }}
         run: bun run docs:site
 
-      - name: Check the site has both parts
-        run: test -f site/index.html && test -f site/api/index.html && test -f site/API.html && test -d site/functions && test -d site/reference/exports
+      - name: Check generated site entry points
+        run: |
+          set -euo pipefail
+          cd site
+          [[ -f index.html && -f api/index.html && -f API.html && -d functions && -d reference/exports ]]
+          grep -qF 'href="Workbench/"' index.html
+          grep -qF 'href="Workbench/"' API.html
+          grep -qF 'href="../Workbench/"' api/index.html
+          for file in $WORKBENCH_FILES; do
+            [[ -s Workbench/$file ]] || { echo "::error::Missing or empty Workbench/$file"; exit 1; }
+          done
 
       - name: Upload the site
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -149,8 +186,10 @@ jobs:
           # Only this legacy workspace had an extra directory level.
           typed_path='reference/functions/packages/typed-function/\(root\)(/b-p)?'
           page_dir="(reference/exports/$slug|$category_path|$typed_path)"
-          allowed_file="^\./(index\.html|API\.html|api/index\.html|functions/$slug\.html|$page_dir/[A-Za-z0-9_-]+\.html)$"
-          allowed_dir="^\./(api|functions|reference(/exports|/functions)?|$package_path|$category_path|$typed_path)$"
+          # Escape dots and turn the workflow's own filenames into exact regex alternatives.
+          workbench=${WORKBENCH_FILES//./\\.}
+          allowed_file="^\./(index\.html|API\.html|api/index\.html|Workbench/(${workbench// /|})|functions/$slug\.html|$page_dir/[A-Za-z0-9_-]+\.html)$"
+          allowed_dir="^\./(api|functions|Workbench|reference(/exports|/functions)?|$package_path|$category_path|$typed_path)$"
           cd site-out
           bad=0
           while IFS= read -r -d '' path; do
@@ -167,6 +206,10 @@ jobs:
           [[ $bad -eq 0 ]] || exit 1
           [[ -f index.html && -f api/index.html ]] || { echo "::error::index.html or api/index.html is missing"; exit 1; }
           compgen -G 'functions/*.html' > /dev/null || { echo "::error::no function page in the site artifact"; exit 1; }
+          for file in $WORKBENCH_FILES; do
+            [[ -s Workbench/$file ]] || { echo "::error::Missing or empty Workbench/$file"; exit 1; }
+          done
+          grep -qE "$WORKBENCH_MARKER" Workbench/index.html || { echo "::error::Missing Workbench build marker"; exit 1; }
 
       # The site shows the version of main. npm must have it as latest, or the site would
       # show a version that users cannot install. A publish takes a short time to appear
@@ -203,14 +246,15 @@ jobs:
         run: |
           set -euo pipefail
           cd pages
-          rm -rf index.html functions api reference
-          mkdir functions api
+          rm -rf index.html functions api reference Workbench
+          mkdir functions api Workbench
           cp ../site-out/index.html index.html
           cp ../site-out/API.html API.html
           cp ../site-out/api/index.html api/index.html
           cp ../site-out/functions/*.html functions/
+          for file in $WORKBENCH_FILES; do cp "../site-out/Workbench/$file" Workbench/; done
           if [[ -d ../site-out/reference ]]; then cp -R ../site-out/reference reference; fi
-          git add --all -- index.html API.html functions api
+          git add --all -- index.html API.html functions api Workbench
           if [[ -d reference ]]; then git add --all -- reference; fi
           if git diff --cached --quiet; then
             echo "gh-pages already has this site; nothing to push."
@@ -230,21 +274,24 @@ jobs:
           base="${SITE_URL%/}"
           api_title=$(sed -n 's:.*<title>\(.*\)</title>.*:\1:p' site-out/api/index.html | head -n 1)
           [[ -n $api_title ]] || { echo "::error::the API index has no <title>"; exit 1; }
-          has() { # url, text that the page must contain
-            local body
-            body=$(curl --fail --silent --show-error --location --max-time 30 "$1?run=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${attempt}") || return 1
-            grep -qF -- "$2" <<< "$body"
+          workbench_marker=$(grep -oE "$WORKBENCH_MARKER" site-out/Workbench/index.html)
+          has() { # url followed by strings that must all occur in the same response
+            local body expected
+            body=$(curl --fail --silent --show-error --location --max-time 20 "$1?run=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${attempt}") || return 1
+            shift
+            for expected in "$@"; do grep -qF -- "$expected" <<< "$body" || return 1; done
           }
           for attempt in $(seq 1 "$WAIT_ATTEMPTS"); do
-            root_ok=0; api_ok=0
-            has "${base}/" ">v${SITE_VERSION}<" && root_ok=1
+            root_ok=0; api_ok=0; workbench_ok=0
+            has "${base}/" ">v${SITE_VERSION}<" 'href="Workbench/"' && root_ok=1
             has "${base}/api/" "<title>${api_title}</title>" && api_ok=1
-            if [[ $root_ok -eq 1 && $api_ok -eq 1 ]]; then
-              echo "${base}/ shows v${SITE_VERSION} and ${base}/api/ shows '${api_title}'."
+            has "${base}/Workbench/" "$workbench_marker" && workbench_ok=1
+            if [[ $root_ok -eq 1 && $api_ok -eq 1 && $workbench_ok -eq 1 ]]; then
+              echo "${base}/ shows v${SITE_VERSION} and ${base}/api/ shows '${api_title}'. Verified ${base}/Workbench/."
               exit 0
             fi
-            echo "Attempt $attempt of $WAIT_ATTEMPTS: root shows v${SITE_VERSION}=$root_ok, api title=$api_ok."
+            echo "Attempt $attempt of $WAIT_ATTEMPTS: root and launcher=$root_ok, api title=$api_ok, Workbench build=$workbench_ok."
             if [[ $attempt -lt $WAIT_ATTEMPTS ]]; then sleep "$WAIT_SECONDS"; fi
           done
-          echo "::error::The live site at ${base}/ does not show v${SITE_VERSION} and the '${api_title}' page at /api/. See the Pages build history for the gh-pages push."
+          echo "::error::The live site at ${base}/ does not show v${SITE_VERSION}, the '${api_title}' page at /api/ and the current build at /Workbench/. See the Pages build history for the gh-pages push."
           exit 1

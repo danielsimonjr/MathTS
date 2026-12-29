@@ -119,6 +119,7 @@ const items = entries
 const inSite = existsSync(resolve(OUT, '../index.html'));
 const nav = [
   inSite && '<a href="../index.html">MathTS Reference</a>',
+  inSite && '<a href="../Workbench/">Open Workbench</a>',
   (inSite || existsSync(resolve(OUT, '../API.html'))) &&
     '<a href="../API.html">Public API index</a>',
   existsSync(join(API_DIR, 'API.md')) &&

@@ -28,6 +28,62 @@ const sources = {
   'src/shim.d.ts': "declare module 'x' {}\n",
 };
 
+test('browser roots are literal entry and adapter filenames in the build directory', () => {
+  withPackage(
+    {
+      'package.json': JSON.stringify({ scripts: { 'build:web': 'node ./browser/build.mjs' } }),
+      'browser/build.mjs': "throw new Error('must never execute');",
+      'browser/entries.json': JSON.stringify({
+        entryPoints: [
+          'app.mts',
+          'app.mts',
+          'missing.mts',
+          'ambient.d.mts',
+          'app.test.mts',
+          'vitest.config.mts',
+          './helper.mts',
+          '../unused.mts',
+          '*.mts',
+          { in: 'helper.mts' },
+        ],
+        adapters: { functions: 'functions.mts', invalid: ['helper.mts'] },
+        unrelated: 'helper.mts',
+      }),
+      'browser/app.mts': '',
+      'browser/functions.mts': '',
+      'browser/helper.mts': '',
+      'browser/ambient.d.mts': '',
+      'browser/app.test.mts': '',
+      'browser/vitest.config.mts': '',
+      'unused.mts': '',
+    },
+    (entries) => assert.deepEqual(entries, ['p/browser/app.mts', 'p/browser/functions.mts'])
+  );
+});
+
+test('browser manifests require a direct build:web command, a build file and valid entries', () => {
+  const pkg = (script) => JSON.stringify({ scripts: { 'build:web': script } });
+  const files = {
+    'package.json': pkg('node web/build.mjs'),
+    'web/entries.json': JSON.stringify({ entryPoints: ['app.mts'] }),
+    'web/app.mts': '',
+  };
+  const noEntries = (entries) => assert.deepEqual(entries, []);
+  withPackage(files, noEntries);
+  const complete = { ...files, 'web/build.mjs': '' };
+  withPackage(complete, (entries) => assert.deepEqual(entries, ['p/web/app.mts']));
+  for (const script of [
+    'echo node web/build.mjs',
+    'node web/build.mjs && more',
+    'node web/../web/build.mjs',
+  ]) {
+    withPackage({ ...complete, 'package.json': pkg(script) }, noEntries);
+  }
+  for (const json of ['{', 'null', '{"entryPoints":"app.mts"}']) {
+    withPackage({ ...complete, 'web/entries.json': json }, noEntries);
+  }
+});
+
 test('a secondary `tsc -p` build seeds its includes as build roots', () => {
   withPackage(
     {

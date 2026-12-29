@@ -28,6 +28,8 @@
   "scripts": {
     "build": "node build.mjs",
     "build:prod": "node build.mjs --minify",
+    "build:web": "node web/build.mjs",
+    "test:web": "tsc -p web/tsconfig.json && node --test web/*.test.mjs && node web/smoke.mjs",
     "typecheck": "tsc -p tsconfig.json",
     "lint": "oxlint .",
     "lint:fix": "oxlint --fix .",
@@ -65,9 +67,15 @@
     }
   },
   "devDependencies": {
+    "@danielsimonjr/mathts-plot": "^0.6.2",
+    "@noble/hashes": "2.0.1",
     "@types/node": "^26.4.0",
+    "@types/pako": "2.0.4",
+    "@viz-js/viz": "3.32.0",
+    "buffer": "6.0.3",
     "electron": "45.8.2",
     "esbuild": "^0.28.1",
+    "pako": "2.1.0",
     "playwright": "^1.62.1",
     "typescript": "^7.0.2"
   },
@@ -89,7 +97,7 @@
     "mtsw",
     "mdz"
   ],
-  "homepage": "https://github.com/danielsimonjr/MathTS#readme",
+  "homepage": "https://danielsimonjr.com/MathTS/Workbench/",
   "bugs": {
     "url": "https://github.com/danielsimonjr/MathTS/issues"
   },

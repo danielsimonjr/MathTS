@@ -1,11 +1,11 @@
 # MathTS Scientific Workbench Design Specification
 
-## `.mtsw` / `.mdz` Formats, Desktop Host & Rendering Architecture
+## `.mtsw` / `.mdz` Formats, Desktop and Web Hosts & Rendering Architecture
 
 - **Version**: 3.0.0
 - **Packages**: `@danielsimonjr/mathts-workbench` (`workbench/`) · `@danielsimonjr/mathts-workbook` (`workbook/`)
 - **Author**: Daniel Simon Jr. (@danielsimonjr)
-- **Status**: Living Architecture Specification (Shipped v3.0.0 Desktop & Headless Runtime)
+- **Status**: Living Architecture Specification (desktop, browser and headless runtimes)
 
 > **Related Documentation**
 >
@@ -37,14 +37,14 @@ This specification strictly separates **what is shipped in the repository today*
 
 ## 1. Executive Summary
 
-The **MathTS Scientific Workbench** (`@danielsimonjr/mathts-workbench`, located at `workbench/`) is the desktop scientific workbook editor and runner built on top of the headless **MathTS Workbook** runtime (`@danielsimonjr/mathts-workbook`, located at `workbook/`).
+The **MathTS Scientific Workbench** (`@danielsimonjr/mathts-workbench`, located at `workbench/`) provides a desktop and browser editor for scientific workbooks. Both hosts use the headless **MathTS Workbook** runtime (`@danielsimonjr/mathts-workbook`, located at `workbook/`).
 
 The architecture combines four pillars:
 
-1. **Portable workbooks** — The workbook runtime and desktop host default to MathTS MDZ 2.0.0 archives (`.mdz`) for new v1 documents. YAML (`.mtsw`) supports both v1 and v2.
+1. **Portable workbooks** — The workbook runtime and both Workbench hosts default to MathTS MDZ 2.0.0 archives (`.mdz`) for new v1 documents. YAML (`.mtsw`) supports both v1 and v2.
 2. **Sandboxed Reactive Computation** — Explicit dependency graphs, deterministic execution ordering, stale-result invalidation, and worker-thread isolation using the MathTS expression engine (**Shipped**).
-3. **FourJS desktop and scene rendering** — `@danielsimonjr/fourjs-core` dispatches commands. `@danielsimonjr/fourjs-ui` supplies widgets for the library, keypad, visualization pane, export picker and backend controls. The scene and rendering packages power the interactive 3D viewport and scene exports (**Shipped**).
-4. **SciEngJS Scientific Rendering Engine (`@danielsimonjr/sciengjs`)** — Offline, zero-network scientific rendering via a persistent warm worker pool with SHA-256 LRU caching and zero-copy `ArrayBuffer` transfer (`preview-worker.mts`, `scieng-worker.mts`, `diagram.mts`) covering MathML equations (SVG/PNG), Graphviz `.dot` dependency graphs and diagrams, SMILES/MOL chemistry, and Manifold CAD (**Shipped**).
+3. **FourJS editor and scene rendering** — `@danielsimonjr/fourjs-core` dispatches commands. `@danielsimonjr/fourjs-ui` supplies widgets for the library, keypad, visualization pane, export picker and backend controls. The scene and rendering packages power the interactive 3D viewport and scene exports (**Shipped**).
+4. **SciEngJS Scientific Rendering Engine (`@danielsimonjr/sciengjs`)** — On desktop, offline scientific rendering via a persistent warm worker pool with SHA-256 LRU caching and zero-copy `ArrayBuffer` transfer (`preview-worker.mts`, `scieng-worker.mts`, `diagram.mts`) covering MathML equations (SVG/PNG), Graphviz `.dot` dependency graphs and diagrams, SMILES/MOL chemistry, and Manifold CAD (**Shipped**).
 
 ### Design Philosophy
 
@@ -118,6 +118,17 @@ flowchart TD
   Host --> SciWorker
   Host --> ExportProc
 ```
+
+### Browser architecture (`workbench/web/`)
+
+The [browser application](https://danielsimonjr.com/MathTS/Workbench/) uses the same `Workbench` contract, renderer, FourJS editor and worksheet state as the desktop app. [The web entry point](../../../workbench/web/app.mts) binds the interface before importing the renderer. Supported browsers can install the app as a PWA.
+
+- **Files** — The page holds user-selected file handles and snapshots for the current session. The files worker validates YAML, verifies the MDZ profile and generates static reports. A linked save compares the on-disk bytes with the last snapshot. Where the browser provides downloads only, the UI reports that a download was requested.
+- **Calculation and preview** — Dedicated [browser workers](../../../workbench/web/RUNTIME.md) isolate calculations, formula previews, Graphviz and conversion from each other. Shared execution code handles dependencies and incremental results. Opening, previewing and exporting remain independent of execution. Every MDZ run requires confirmation.
+- **Reports** — PDF uses the browser print dialog with the static HTML report. The Lean exporter emits unchecked proposals from supported equation and test cells. The browser host downloads reports and FourJS scene exports locally.
+- **Deployment** — `web/build.mjs` creates a directory of static assets. The reference site serves that directory under `/MathTS/Workbench/`. The service worker checks the integrity of the application assets during installation and scopes its versioned cache to the app. User files and unsaved edits stay outside the cache.
+
+See [installation and file handling](../../../workbench/USER_GUIDE.md#1-getting-started--window-layout) for desktop packages, browser permissions and offline setup.
 
 ### Package & Dependency Boundaries
 
@@ -859,7 +870,7 @@ Exported from `workbook/src/index.ts` (`@danielsimonjr/mathts-workbook`):
 
 ## 13. Verification & Test Architecture (**Shipped**)
 
-The Workbook desktop workflow checks three parts of `@danielsimonjr/mathts-workbench`. See [Workbench testing and smoke tests](../../../workbench/README.md#testing--smoke-tests).
+The Workbench workflow checks four parts of `@danielsimonjr/mathts-workbench`. See [Workbench testing and smoke tests](../../../workbench/README.md#testing--smoke-tests).
 
 1. **Unit & Integration Suite (`bunx turbo run typecheck test --filter=@danielsimonjr/mathts-workbench`)** — runs `workbench/run-tests.mjs` against compiled `dist/*.test.mjs`:
    - `model.test.mts` covers tab state, undo and redo, dependency validation, cancellation races, stored verdicts and typed results.
@@ -871,6 +882,7 @@ The Workbook desktop workflow checks three parts of `@danielsimonjr/mathts-workb
    - Exercises real SciEngJS equation preview modal, live editing, stale invalidation, single-cell and full-sheet runs, failed test assertions, `Ctrl+S` focus preservation, YAML and MDZ saves, MDZ consent and cancellation, and static HTML export.
    - Supports `WORKBENCH_SCREENSHOT=/abs/path.png` for deterministic window captures.
 3. **Installed packages** — `workbench/installed-workbook.mjs` and `workbench/installed-workbench.mjs` run against packed installations on Linux, macOS and Windows. The Workbench check creates and edits an MDZ archive through `DesktopHost`, reopens it and verifies the title and document ID.
+4. **Browser app** — Run `bun run build:web` and `bun run test:web` in `workbench/`. The suite type-checks the browser source, exercises bundled workers and file operations, and loads the built site under `/MathTS/Workbench/` in Chromium to check the mobile layout and offline use.
 
 ---
 

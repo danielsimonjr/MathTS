@@ -159,7 +159,11 @@ test(
           name: '@fixture/desktop',
           exports: { '.': './dist/index.js', './extra': './dist/extra.mjs' },
           bin: { desktop: 'dist/cli.js' },
-          scripts: { build: 'node build.mjs', typecheck: 'tsc -p tsconfig.json' },
+          scripts: {
+            build: 'node build.mjs',
+            'build:web': 'node web/build.mjs',
+            typecheck: 'tsc -p tsconfig.json',
+          },
         })
       );
       put(
@@ -186,6 +190,24 @@ test(
       put('helper.mts', 'export const helper = 3;');
       put('global.d.mts', 'declare const ambient: string;');
       put('vitest.config.mts', 'export default {};');
+      mkdirSync(join(dir, 'web'));
+      put('web/build.mjs', "throw new Error('the graph must never execute a web build script');");
+      put(
+        'web/entries.json',
+        JSON.stringify({
+          entryPoints: ['app.mts', 'engine.mts'],
+          adapters: { functions: 'functions.mts', codec: 'file-codec.mts', plot: 'file-plot.mts' },
+        })
+      );
+      put('web/app.mts', "import './toolbar.mjs';");
+      put('web/toolbar.mts', 'export const button = 1;');
+      put('web/engine.mts', 'export const engine = 2;');
+      put('web/functions.mts', "import './adapter-helper.mjs';");
+      put('web/adapter-helper.mts', 'export const fn = 3;');
+      put('web/file-codec.mts', 'export const codec = 4;');
+      put('web/file-plot.mts', 'export const plot = 5;');
+      put('web/browser.spec.mts', "import './helper.mjs';");
+      put('web/helper.mts', 'export const browserHelper = 6;');
 
       generate(root, false, '--include-tests');
       const load = (name) =>
@@ -195,7 +217,7 @@ test(
       const disposition = Object.fromEntries(
         load('file-inventory')
           .files.filter((row) => row.package === '@fixture/desktop')
-          .map((row) => [row.file.split('/').at(-1), row.disposition])
+          .map((row) => [row.file.slice('packages/desktop/'.length), row.disposition])
       );
       assert.deepEqual(disposition, {
         'index.mts': 'build-entry',
@@ -208,6 +230,15 @@ test(
         'host.test.mts': 'test',
         'render.spec.mts': 'test',
         'vitest.config.mts': 'config',
+        'web/app.mts': 'build-entry',
+        'web/engine.mts': 'build-entry',
+        'web/functions.mts': 'build-entry',
+        'web/file-codec.mts': 'build-entry',
+        'web/file-plot.mts': 'build-entry',
+        'web/toolbar.mts': 'reachable',
+        'web/adapter-helper.mts': 'reachable',
+        'web/browser.spec.mts': 'test',
+        'web/helper.mts': 'test-only',
       });
       assert.deepEqual(load('test-coverage').coverageMap['packages/desktop/host.mts'], [
         'packages/desktop/host.test.mts',
@@ -220,12 +251,14 @@ test(
       );
 
       put('unused.mts', 'export const orphan = 0;');
+      put('web/unwired.mts', 'export const unwired = 0;');
       const orphan = spawnSync(bunBinary, [generator, `--root=${root}`], {
         encoding: 'utf8',
         timeout: GENERATOR_TIMEOUT_MS,
       });
       assert.equal(orphan.status, 1);
       assert.match(orphan.stderr, /packages\/desktop\/unused\.mts/);
+      assert.match(orphan.stderr, /packages\/desktop\/web\/unwired\.mts/);
     } finally {
       rmSync(root, { recursive: true, force: true });
     }
