@@ -59,12 +59,16 @@ level, so `require()` of it throws `ERR_REQUIRE_ASYNC_MODULE`; use `import()` fo
 
 ```bash
 npm install @danielsimonjr/mathts-compat
+# or
+bun add @danielsimonjr/mathts-compat
 ```
 
 ### Typed-function API (recommended for new projects)
 
 ```bash
 npm install @danielsimonjr/mathts-core @danielsimonjr/mathts-functions
+# or
+bun add @danielsimonjr/mathts-core @danielsimonjr/mathts-functions
 ```
 
 Add optional packages as needed:
@@ -74,6 +78,11 @@ npm install @danielsimonjr/mathts-matrix   # DenseMatrix, SparseMatrix
 npm install @danielsimonjr/mathts-parallel  # ComputePool, parallel ops
 npm install @danielsimonjr/mathts-tensor    # rank-N tensors
 npm install @danielsimonjr/mathts-autograd  # forward + reverse-mode AD
+# or
+bun add @danielsimonjr/mathts-matrix   # DenseMatrix, SparseMatrix
+bun add @danielsimonjr/mathts-parallel  # ComputePool, parallel ops
+bun add @danielsimonjr/mathts-tensor    # rank-N tensors
+bun add @danielsimonjr/mathts-autograd  # forward + reverse-mode AD
 ```
 
 Or install a single focused domain package:
@@ -96,6 +105,24 @@ npm install @danielsimonjr/mathts-fusion        # fusion rings and modular data
 npm install @danielsimonjr/mathts-knots         # oriented diagrams and link polynomials
 npm install @danielsimonjr/mathts-lie           # root systems and Lie characters
 npm install @danielsimonjr/mathts-topology      # finite complexes, homology and persistence
+# or
+bun add @danielsimonjr/mathts-numbers       # Complex, Fraction, BigNumber
+bun add @danielsimonjr/mathts-units         # Unit / dimensional analysis
+bun add @danielsimonjr/mathts-matrix @danielsimonjr/mathts-linalg  # matrices + decompositions
+bun add @danielsimonjr/mathts-arithmetic    # add, multiply, sqrt, …
+bun add @danielsimonjr/mathts-trigonometry  # sin, cos, tan, …
+bun add @danielsimonjr/mathts-statistics    # mean, variance, quantile, …
+bun add @danielsimonjr/mathts-signal        # FFT, convolution, filters, …
+bun add @danielsimonjr/mathts-image         # Image filtering, morphology, transforms, …
+bun add @danielsimonjr/mathts-parser        # expression parser
+bun add @danielsimonjr/mathts-ast           # expression AST nodes
+bun add @danielsimonjr/mathts-evaluator     # compile / evaluate expressions
+bun add @danielsimonjr/mathts-geometry      # distances, hulls, transforms
+bun add @danielsimonjr/mathts-algebra       # exact algebra, tableaux, groups and posets
+bun add @danielsimonjr/mathts-fusion        # fusion rings and modular data
+bun add @danielsimonjr/mathts-knots         # oriented diagrams and link polynomials
+bun add @danielsimonjr/mathts-lie           # root systems and Lie characters
+bun add @danielsimonjr/mathts-topology      # finite complexes, homology and persistence
 ```
 
 ---
