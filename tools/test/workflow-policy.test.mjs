@@ -566,12 +566,26 @@ test('Linux builds, source checks and test matrices share the fork-safe runner s
     assert.equal(ci.jobs[id]['runs-on'], selector, id);
   }
   assert.equal(ci.jobs['package-checks']['runs-on'], 'ubuntu-latest');
-  assert.equal(
-    ci.jobs['package-checks'].env?.MATHTS_CONSUMER_TARBALLS_DIR,
-    '${{ runner.temp }}/mathts-consumer-tarballs'
+  const pkgSteps = ci.jobs['package-checks'].steps;
+  const prepIdx = pkgSteps.findIndex(
+    (step) => step.name === 'Prepare shared consumer tarball folder'
+  );
+  const packedIdx = pkgSteps.findIndex((step) => step.id === 'packed_consumer');
+  assert.ok(prepIdx >= 0 && prepIdx < packedIdx);
+  assert.match(
+    pkgSteps[prepIdx].run,
+    /RUNNER_TEMP\/mathts-consumer-tarballs[\s\S]*MATHTS_CONSUMER_TARBALLS_DIR=\$dir.*GITHUB_ENV/
   );
   assert.equal(ci.env.TURBO_CONCURRENCY, '2');
   for (const { name, doc } of WORKFLOWS) {
+    for (const [k, v] of Object.entries(doc.env ?? {})) {
+      assert.doesNotMatch(String(v), /\$\{\{[^}]*\brunner\./, `${name} env.${k}`);
+    }
+    for (const [jobId, job] of Object.entries(doc.jobs ?? {})) {
+      for (const [k, v] of Object.entries(job.env ?? {})) {
+        assert.doesNotMatch(String(v), /\$\{\{[^}]*\brunner\./, `${name} job ${jobId} env.${k}`);
+      }
+    }
     if (['workflows/site.yml', 'workflows/workbench-installers.yml'].includes(name)) {
       for (const job of Object.values(doc.jobs ?? {})) {
         assert.doesNotMatch(String(job['runs-on']), /vars\.CI_RUNNER/, name);

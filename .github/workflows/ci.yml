@@ -453,7 +453,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
-      MATHTS_CONSUMER_TARBALLS_DIR: ${{ runner.temp }}/mathts-consumer-tarballs
       npm_config_prefer_offline: 'true'
     steps:
       - *build-checkout
@@ -488,8 +487,12 @@ jobs:
           node tools/test/check-export-lock.mjs
 
       # Pack once and share the tarballs across the three packed-consumer steps below.
+      # Job-level `env:` cannot read the `runner` context, so export the path via GITHUB_ENV.
       - name: Prepare shared consumer tarball folder
-        run: rm -rf "$MATHTS_CONSUMER_TARBALLS_DIR" && mkdir -p "$MATHTS_CONSUMER_TARBALLS_DIR"
+        run: |
+          dir="$RUNNER_TEMP/mathts-consumer-tarballs"
+          rm -rf "$dir" && mkdir -p "$dir"
+          echo "MATHTS_CONSUMER_TARBALLS_DIR=$dir" >> "$GITHUB_ENV"
 
       # Pack every published package, install the tarballs into a fresh consumer project and
       # type-check every public entry point with skipLibCheck: false. The repo's own typecheck
