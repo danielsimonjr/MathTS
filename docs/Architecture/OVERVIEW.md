@@ -15,69 +15,67 @@ It maintains API compatibility with math.js through a dedicated compatibility la
 - **Modularity**: Tree-shakeable ESM packages -- use only what you need
 - **Parallelism**: First-class Web Worker support for large-scale computation
 
-## Key Metrics
+## Repository reports
 
-The figures below come from `docs/Architecture/dependency-graph.json` (`statistics`). They cover the `src/` tree of every workspace package. Regenerate them with `bun run docs:deps`.
+Start with the [compact summary](repo-tools/dependency-summary.compact.json).
+Use the [inventory](repo-tools/FILE_INVENTORY.md) to find the area and disposition of a file.
+The [graph](repo-tools/DEPENDENCY_GRAPH.md) records imports from the TypeScript and JavaScript census.
+The graph groups files into `src`, `tests`, `tools`, `config`, `examples` and `docs`.
+The [workspace list](../../package.json) defines packages independently.
+The [Workbench build](../../workbench/build.mjs) names its `.mts` entries, which the repository inventory omits.
 
-The active graph starts at the workspace build entries.
+| Question                               | Report                                                     |
+| -------------------------------------- | ---------------------------------------------------------- |
+| Which files form a layer?              | [Dependency layers](repo-tools/dependency-layers.json)     |
+| Which names does a package expose?     | [Export surfaces](repo-tools/package-export-surfaces.json) |
+| Which tests import a file?             | [Test imports](repo-tools/TEST_COVERAGE.md)                |
+| Which names have several definitions?  | [Duplicate symbols](repo-tools/duplicate-symbols.md)       |
+| Which exports need an importer review? | [Unused analysis](repo-tools/unused-analysis.md)           |
 
-| Metric                       | Value                                                           |
-| ---------------------------- | --------------------------------------------------------------- |
-| TypeScript Files             | 3,440 (0 unused)                                                |
-| Lines of Code                | 1,017,888                                                       |
-| Total Exports                | 41,138 (25,069 re-exports)                                      |
-| Modules                      | 192                                                             |
-| Circular Dependencies        | 1 runtime (1 type-only)                                         |
-| Classes / Interfaces / Funcs | 310 / 4,088 / 13,481 (501 type guards, 3,280 constants, 1 enum) |
-
-`repo-tools map` counts type-only cycles differently and reports 1 runtime and
-2 type-only circular dependencies. The Verification table at the end of this
-file uses the `repo-tools` figures.
+The [regeneration guide](../README.md#architecture-reports) distinguishes these reports from the local MathTS graph.
 
 ## Packages
 
-The monorepo has **31 workspace packages**, all under the
-`@danielsimonjr/mathts-*` scope. AssemblyScript (`assembly/`) is the sole WASM
-toolchain. The Active Files column counts the `src/` files of each package, per
-`dependency-graph.json` (3,440 `src/` files in total); regenerate with
-`bun run docs:deps`.
+Each directory below has a package manifest. The package name uses the `@danielsimonjr/mathts-` prefix.
 
-| Package                                | Directory         | Description                                                                      | Active Files |
-| -------------------------------------- | ----------------- | -------------------------------------------------------------------------------- | ------------ |
-| `@danielsimonjr/mathts-typed-function` | `typed-function/` | Typed dispatch, conversions, guards and the vendored dispatcher                  | 7            |
-| `@danielsimonjr/mathts-gpu`            | `gpu/`            | Shared WebGPU device, buffer pool and shader manager                             | 23           |
-| `@danielsimonjr/mathts-wasm`           | `assembly/`       | WASM backend (AssemblyScript), the sole WASM toolchain                           | 38           |
-| `@danielsimonjr/mathts-core`           | `core/`           | Types, dispatch bindings, factory substrate, seeded RNG                          | 209          |
-| `@danielsimonjr/mathts-matrix`         | `matrix/`         | DenseMatrix, SparseMatrix, backends                                              | 207          |
-| `@danielsimonjr/mathts-tensor`         | `tensor/`         | Rank-N Float64Array-backed dense Tensor (einsum/contraction)                     | 40           |
-| `@danielsimonjr/mathts-autograd`       | `autograd/`       | Forward + reverse-mode automatic differentiation over Tensor                     | 14           |
-| `@danielsimonjr/mathts-arithmetic`     | `arithmetic/`     | Typed arithmetic and factories                                                   | 83           |
-| `@danielsimonjr/mathts-trigonometry`   | `trigonometry/`   | Typed trigonometry and factories                                                 | 38           |
-| `@danielsimonjr/mathts-topology`       | `topology/`       | Finite complexes, homology and persistence                                       | 11           |
-| `@danielsimonjr/mathts-lie`            | `lie/`            | Root systems and exact Lie characters                                            | 5            |
-| `@danielsimonjr/mathts-knots`          | `knots/`          | Oriented diagrams and link polynomials                                           | 15           |
-| `@danielsimonjr/mathts-fusion`         | `fusion/`         | Fusion rings, modular data and invariants                                        | 5            |
-| `@danielsimonjr/mathts-algebra`        | `algebra/`        | Polynomials, tableaux, posets, groups, modules and diagram algebras              | 9            |
-| `@danielsimonjr/mathts-geometry`       | `geometry/`       | Distances, hulls, triangulations, intersections, spatial transforms              | 107          |
-| `@danielsimonjr/mathts-functions`      | `functions/`      | Math functions via typed dispatch                                                | 1166         |
-| `@danielsimonjr/mathts-parallel`       | `parallel/`       | ComputePool, WebWorker operations, `MathWorkerPool` (in `src/workerpool/`)       | 36           |
-| `@danielsimonjr/mathts-expression`     | `expression/`     | Parser, AST, compiler and evaluator                                              | 519          |
-| `@danielsimonjr/mathts-plot`           | `plot/`           | Headless SVG 2D/3D plotting for MathTS                                           | 26           |
-| `@danielsimonjr/mathts-workbook`       | `workbook/`       | .mtsw notebook runtime + CLI                                                     | 44           |
-| `@danielsimonjr/mathts-compat`         | `compat/`         | Thin mathjs compatibility shim that delegates to the native packages             | 182          |
-| `@danielsimonjr/mathts-statistics`     | `statistics/`     | Statistics, probability, distributions, inference and regression                 | 433          |
-| `@danielsimonjr/mathts-numbers`        | `numbers/`        | Complex, Fraction, BigNumber; owns the decimal power and trig kernels for compat | 5            |
-| `@danielsimonjr/mathts-linalg`         | `linalg/`         | Focused re-export of matrix decompositions                                       | 1            |
-| `@danielsimonjr/mathts-signal`         | `signal/`         | Signal processing, transforms and filters                                        | 172          |
-| `@danielsimonjr/mathts-image`          | `image/`          | Image filtering, transforms, morphology and feature measurements                 | 85           |
-| `@danielsimonjr/mathts-lean`           | `lean/`           | [Optional Lean integration](lean.md), private workspace                          | 19           |
-| `@danielsimonjr/mathts-units`          | `units/`          | Focused re-export of the core unit system                                        | 4            |
-| `@danielsimonjr/mathts-parser`         | `parser/`         | Focused re-export of the expression parser                                       | 1            |
-| `@danielsimonjr/mathts-ast`            | `ast/`            | Focused re-export of the AST node constructors                                   | 1            |
-| `@danielsimonjr/mathts-evaluator`      | `evaluator/`      | Focused re-export of compile and evaluate                                        | 1            |
+| Package                                | Directory         | Description                                                                      |
+| -------------------------------------- | ----------------- | -------------------------------------------------------------------------------- |
+| `@danielsimonjr/mathts-typed-function` | `typed-function/` | Typed dispatch, conversions, guards and the vendored dispatcher                  |
+| `@danielsimonjr/mathts-gpu`            | `gpu/`            | Shared WebGPU device, buffer pool and shader manager                             |
+| `@danielsimonjr/mathts-wasm`           | `assembly/`       | WASM backend (AssemblyScript), the sole WASM toolchain                           |
+| `@danielsimonjr/mathts-core`           | `core/`           | Types, dispatch bindings, factory substrate, seeded RNG                          |
+| `@danielsimonjr/mathts-matrix`         | `matrix/`         | DenseMatrix, SparseMatrix, backends                                              |
+| `@danielsimonjr/mathts-tensor`         | `tensor/`         | Rank-N Float64Array-backed dense Tensor (einsum/contraction)                     |
+| `@danielsimonjr/mathts-autograd`       | `autograd/`       | Forward + reverse-mode automatic differentiation over Tensor                     |
+| `@danielsimonjr/mathts-arithmetic`     | `arithmetic/`     | Typed arithmetic and factories                                                   |
+| `@danielsimonjr/mathts-trigonometry`   | `trigonometry/`   | Typed trigonometry and factories                                                 |
+| `@danielsimonjr/mathts-topology`       | `topology/`       | Finite complexes, homology and persistence                                       |
+| `@danielsimonjr/mathts-lie`            | `lie/`            | Root systems and exact Lie characters                                            |
+| `@danielsimonjr/mathts-knots`          | `knots/`          | Oriented diagrams and link polynomials                                           |
+| `@danielsimonjr/mathts-fusion`         | `fusion/`         | Fusion rings, modular data and invariants                                        |
+| `@danielsimonjr/mathts-algebra`        | `algebra/`        | Polynomials, tableaux, posets, groups, modules and diagram algebras              |
+| `@danielsimonjr/mathts-geometry`       | `geometry/`       | Distances, hulls, triangulations, intersections, spatial transforms              |
+| `@danielsimonjr/mathts-functions`      | `functions/`      | Math functions via typed dispatch                                                |
+| `@danielsimonjr/mathts-parallel`       | `parallel/`       | ComputePool, WebWorker operations, `MathWorkerPool` (in `src/workerpool/`)       |
+| `@danielsimonjr/mathts-expression`     | `expression/`     | Parser, AST, compiler and evaluator                                              |
+| `@danielsimonjr/mathts-plot`           | `plot/`           | Headless SVG 2D/3D plotting for MathTS                                           |
+| `@danielsimonjr/mathts-workbook`       | `workbook/`       | .mtsw notebook runtime + CLI                                                     |
+| `@danielsimonjr/mathts-compat`         | `compat/`         | Thin mathjs compatibility shim that delegates to the native packages             |
+| `@danielsimonjr/mathts-statistics`     | `statistics/`     | Statistics, probability, distributions, inference and regression                 |
+| `@danielsimonjr/mathts-numbers`        | `numbers/`        | Complex, Fraction, BigNumber; owns the decimal power and trig kernels for compat |
+| `@danielsimonjr/mathts-linalg`         | `linalg/`         | Focused re-export of matrix decompositions                                       |
+| `@danielsimonjr/mathts-signal`         | `signal/`         | Signal processing, transforms and filters                                        |
+| `@danielsimonjr/mathts-image`          | `image/`          | Image filtering, transforms, morphology and feature measurements                 |
+| `@danielsimonjr/mathts-lean`           | `lean/`           | [Optional Lean integration](lean.md), private workspace                          |
+| `@danielsimonjr/mathts-units`          | `units/`          | Focused re-export of the core unit system                                        |
+| `@danielsimonjr/mathts-parser`         | `parser/`         | Focused re-export of the expression parser                                       |
+| `@danielsimonjr/mathts-ast`            | `ast/`            | Focused re-export of the AST node constructors                                   |
+| `@danielsimonjr/mathts-evaluator`      | `evaluator/`      | Focused re-export of compile and evaluate                                        |
+| `@danielsimonjr/mathts-cas`            | `cas/`            | Symbolic algebra through the functions host                                      |
+| `@danielsimonjr/mathts-workbench`      | `workbench/`      | Desktop host, document model, rendering and export                               |
 
 Versions are not listed here. Each package's `package.json` gives its version.
-The published packages' only third-party runtime dependency is `yaml` (`workbook`); `@webgpu/types` is a peer of `gpu` and `matrix`; dev tooling is intentionally external.
+The workbook package reads YAML. Workbench uses SciEngJS, FourJS and Lucide. See the [Workbench manifest](../../workbench/package.json).
 
 ## Single Active Code Graph
 
@@ -86,12 +84,12 @@ graph roots. Run `bun run docs:deps` for current reachability counts.
 The mathjs-derived factories are wired into the graph via
 `functions/src/factories/index.ts`. Highlights:
 
-- **3 numeric types**: Complex (83 methods), Fraction (61 methods), BigNumber (96 methods including 22 math functions)
+- **Numeric types** include `Complex`, `Fraction` and `BigNumber`.
 - **`@danielsimonjr/mathts-functions`**: the typed-dispatch source dir (`functions/src/typed/`) includes `factorization/`. Its barrels re-export arithmetic, trigonometry, geometry, image, signal and statistics. Local modules span special, algebra, CAS, numeric/optimization, bitwise, relational, and set domains.
 - **mathjs factory layer**: the mathjs-derived factory functions are wired into the graph via `functions/src/factories/index.ts` (reachable from `functions/src/index.ts`).
-- **Matrix system**: DenseMatrix / SparseMatrix methods and public `lu`/`qr`/`cholesky` stay JS; WASM GEMM is `backendManager` (GPU is opt-in, not registered)
-- **Parallel**: ComputePool with 40+ parallel operations
-- **WASM**: see `wasm-pairing.md` › _WASM binary exports_ (generated by `bun run docs:deps`, not committed) for function and total export counts (315 / 327 at last regen)
+- **Matrix system** uses a synchronous hook for dense multiplication. See [backend selection](DATAFLOW.md#2-matrix-backend-selection-flow).
+- **Parallel execution** uses `ComputePool` and operation-specific thresholds.
+- **WASM** binary exports appear in `wasm-pairing.md` after `bun run docs:deps`.
 
 ### ScalarNode toolkit, batch compile, and Pareto front (Sprint 1R)
 
@@ -137,8 +135,7 @@ WebGPU paths in `@danielsimonjr/mathts-functions` / `@danielsimonjr/mathts-gpu`:
 | AssemblyScript WASM | `assembly/`                              | **Sole WASM backend** | counts in `wasm-pairing.md` (generated); SIMD where measured                                                                                |
 | WebGPU (opt-in)     | `gpu/src/`, `functions/src/gpu-kernels/` | Per-kernel f32 gates  | Fused ops: `enableGpu()` + `GPU_MIN_ELEMENTS` (65,536); GPU FFT: 262,144; explicit `gpuMatmul` without `enableGpu()` — not `BackendManager` |
 
-The AssemblyScript backend compiles `assembly/src/` (27 `.ts` sources per
-`wasm-pairing.md`) to a single `mathts-as.wasm` binary,
+The AssemblyScript backend compiles `assembly/src/` to a single `mathts-as.wasm` binary,
 bundled into both `matrix/dist/wasm/` and `functions/dist/wasm/`. There is no
 backend-selection step — AssemblyScript is the sole WASM toolchain.
 
@@ -182,17 +179,15 @@ math.add(1, 2);
 | Tensor     | Active      | Rank-N Float64Array-backed dense Tensor with einsum/contraction                                                                                                                                                                                 |
 | Autograd   | Active      | Forward + reverse-mode automatic differentiation over Tensor                                                                                                                                                                                    |
 | Functions  | Active      | typed dispatch (`typed/`) plus the mathjs factory layer, all in one live graph (arithmetic, trig, stats, signal, special, distributions, combinatorics, geometry, algebra, CAS, graph theory, hypothesis tests, numerical/optimizers, and more) |
-| Parallel   | Active      | ComputePool, 57 named operations (`OpName`), 7 threshold categories                                                                                                                                                                             |
-| Workbook   | Active      | YAML parsing, dep graphs, executor; `executeCode()` evaluates cells via `evaluate()` from functions                                                                                                                                             |
-| Expression | Active      | Parser (15 node classes), compiler, and evaluator fully functional; sandbox-hardened                                                                                                                                                            |
+| Parallel   | Active      | ComputePool, worker operations and per-operation thresholds                                                                                                                                                                                     |
+| Workbook   | Active      | YAML parser, dependency graph and execution reports                                                                                                                                                                                             |
+| Expression | Active      | Parser, compiler, evaluator and sandbox                                                                                                                                                                                                         |
 | Compat     | Active      | mathjs-compatible shims wired to real implementations                                                                                                                                                                                           |
-| Assembly   | **Primary** | Sole WASM backend — export counts in `wasm-pairing.md` (generated); `matrix` SIMD matmul via `backendManager` (public `DenseMatrix.multiply` / `lu`/`qr`/`cholesky` stay JS); `functions` kernels (AS → JS dispatch)                            |
+| Assembly   | **Primary** | AssemblyScript SIMD matrix multiply and functions kernels                                                                                                                                                                                       |
 
 ## Integration Status
 
-The mathjs-derived factory layer is wired into the graph via
-`functions/src/factories/index.ts` (reachable from `functions/src/index.ts`). The
-codebase is one active graph of 1,166 files (0 unused).
+`functions/src/index.ts` exposes the factory layer through `functions/src/factories/index.ts`.
 
 ### Bridges in Place
 
@@ -209,16 +204,11 @@ Some factory subsystems still carry integration seams from the porting era:
 
 ## Verification
 
-`repo-tools map` generates these values.
-Regenerate: `repo-tools map . --out=<dir>` · Check: `repo-tools check . --docs=docs/Architecture`
+Run `bun run tools:deps` to update the [repository reports](repo-tools/).
+Run `repo-tools check . --docs=docs/Architecture` to verify the table against a fresh graph.
 
-> **No table here claims a file, export, line or reachability count.** The tables give
-> structure and cycle counts only. The generated `FILE_INVENTORY.md` and `unused-analysis.md`
-> give the file, export and reachability figures: run `bun run docs:deps` to produce them.
-> The repository does not commit them, and the gate does not check them.
-
-| Claim                | Value | Source                                                                                                       |
-| -------------------- | ----- | ------------------------------------------------------------------------------------------------------------ |
-| totalModules         | 6     | `repo-tools map . --out=<tmp>`, `statistics` of its dependency-graph.json; `repo-tools check` fails on drift |
-| runtimeCircularDeps  | 1     | `repo-tools map . --out=<tmp>`, `statistics` of its dependency-graph.json; `repo-tools check` fails on drift |
-| typeOnlyCircularDeps | 2     | `repo-tools map . --out=<tmp>`, `statistics` of its dependency-graph.json; `repo-tools check` fails on drift |
+| Claim                | Value | Source                                               |
+| -------------------- | ----- | ---------------------------------------------------- |
+| totalModules         | 6     | [Repository graph](repo-tools/dependency-graph.json) |
+| runtimeCircularDeps  | 1     | [Repository graph](repo-tools/dependency-graph.json) |
+| typeOnlyCircularDeps | 2     | [Repository graph](repo-tools/dependency-graph.json) |

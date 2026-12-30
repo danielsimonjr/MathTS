@@ -1,13 +1,20 @@
 # MathTS API Reference
 
-Hand-maintained aggregate API reference for all 27 workspace packages. Signatures
-below are verified against the built `dist/*.d.ts` declarations (or, for the
-AssemblyScript `assembly/` package, against `src/index.ts`). WASM loads go through
-the functions `WasmLoader` and matrix `WASMBackend`. Both use SHA-384 verification from `core/src/platform/wasm-loader.ts`.
-Per-package deep-dives live in `docs/api/<pkg>.md`; this file is the
-cross-package overview.
+Use the [package surfaces](repo-tools/package-export-surfaces.json) to look up names from source.
+Read each package manifest for the subpaths and files that ship.
+The [package references](../api/) give details for individual functions.
+The AssemblyScript entry exports WASM bindings. See [the WASM section](#wasm-modules) for the binary.
 
-Each package is versioned independently, in its own `package.json`.
+## Symbolic, desktop and proof entries
+
+| Entry                                            | Operations                                                     | Source                                                                                    |
+| ------------------------------------------------ | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `@danielsimonjr/mathts-cas`                      | `worksheet`, `symbolicEvaluate`, `solveBlock` and `DSolve`     | [Package root](../../cas/src/index.ts) and [shared domain](../../cas/src/domain/index.ts) |
+| `@danielsimonjr/mathts-workbench`                | `Sheet`, `DesktopHost`, `preview` and `exportWorkbookInMemory` | [Node entry](../../workbench/index.mts) and [build](../../workbench/build.mjs)            |
+| `@danielsimonjr/mathts-lean` (private workspace) | `leanCertificate` and `readLean`                               | [Integration API](../../lean/src/api.ts)                                                  |
+
+The [functions host](../../functions/src/index.ts) also exposes the symbolic domain.
+Workbench builds its Node entry from `index.mts`. The map omits `.mts` files. Check the linked entry and built exports for Workbench.
 
 ---
 
@@ -595,11 +602,9 @@ count before a GPU dispatch's upload/readback cost pays off).
 
 ## @danielsimonjr/mathts-functions
 
-`functions/src/index.ts` re-exports three layers plus ~35 explicit
-named-export blocks — the `functions/src/` tree has 1,166 files (per `dependency-graph.json`; regenerate with `bun run docs:deps`), all reachable
-from a package `src/index.ts` (one active graph). The build is `tsdown` for the JS bundle
-plus a separate `tsc -p tsconfig.dts.json` declaration tree (`dist/index.d.ts` is
-a thin file that re-exports from its sibling `.d.ts` files).
+The [functions entry](../../functions/src/index.ts) re-exports the typed barrel and symbolic domain.
+The build bundles JavaScript with `tsdown`. The declaration step runs `tsc -p tsconfig.dts.json`.
+The generated `dist/index.d.ts` re-exports declarations from sibling files.
 
 **The three layers** (per `CLAUDE.md`): `typed/` (parallel-first implementations
 on core's `mathTyped` dispatch), `factories/` (activated mathjs-derived factory
@@ -607,28 +612,15 @@ functions), `wasm/` (JS-side `*Dispatch`/`wasm-bridge.ts` plumbing over the
 `assembly/` binary). CAS is re-exported directly from the entry point (not the
 `typed/` barrel) to keep the graph acyclic.
 
-> **Factory-layer name collision** (verified quirk): the mathjs-derived factory
-> `sum`/`mean`/`variance`/`std` are exported as **`factory_sum`, `factory_mean`,
-> `factory_variance`, `factory_std`** — the un-prefixed names would collide with
-> the typed-layer parallel stats (`parallelStatSum`/etc., the actual public names
-> for basic descriptive stats). Other factory-layer names (`mode`, `prod`,
-> `median`, `quantileSeq`, `corr`, `mad`, `qr`, `lup`, `slu`, `invmod`,
-> `derivative`) have no collision and keep their plain names.
+The `factory_*` aliases live on the internal factories entry. For public names, inspect
+[the functions entry](../../functions/src/index.ts) and the [typed barrel](../../functions/src/typed/index.ts).
 
 ### Arithmetic
 
 `add`, `subtract`, `multiply`, `divide`, `unaryMinus`, `unaryPlus`, `abs`, `sign`,
 `pow`, `sqrt`, `square`, `cube`, `cbrt`, `nthRoot`, `exp`, `log`, `log10`, `log2`,
 `log1p`, `expm1`, plus factory-layer `addScalar`/`multiplyScalar`/`subtractScalar`/`invmod`.
-Each is a single `mathTyped` function resolving ~20 overloads spanning
-`number`/`bigint`, `Complex`/`Fraction`/`BigNumber`/`Unit`/`Dual`, `Float64Array`
-(parallel via `computePool`), broadcasting nested arrays, dense/sparse matrix
-element-wise ops, and variadic `any, any, ...any` forms.
-
-### Arithmetic
-
-`@danielsimonjr/mathts-arithmetic` depends on core, matrix and parallel. Its 46 root bindings are
-`add`/`subtract`/`multiply`/`divide`/`unaryMinus`/`unaryPlus`, `abs`/`sign`/`pow`/`sqrt`/`square`/`cube`/`cbrt`/`nthRoot`, `exp`/`log`/`log10`/`log2`/`log1p`/`expm1`, `round`/`floor`/`ceil`/`fix`, `mod`/`gcd`/`lcm`/`xgcd`, `norm`, `sinh`/`cosh`/`tanh`, comparisons, `min`/`max`/`sum`/`mean`/`variance`/`std`/`dot`, `typedArithmetic`. Functions shares the same bindings and imports the factory creators through `/internal`.
+The signatures depend on the operation. See the [arithmetic entry](../../arithmetic/src/index.ts) for the shared bindings.
 
 ## Trigonometry
 
@@ -1077,12 +1069,12 @@ plot itself): they coerce workbook value types and delegate rendering to plot's
 
 ## Arithmetic
 
-`@danielsimonjr/mathts-arithmetic` depends on core, matrix and parallel. Its 46 root bindings are
+`@danielsimonjr/mathts-arithmetic` depends on core, matrix and parallel. Its root bindings include
 `add`/`subtract`/`multiply`/`divide`/`unaryMinus`/`unaryPlus`, `abs`/`sign`/`pow`/`sqrt`/`square`/`cube`/`cbrt`/`nthRoot`, `exp`/`log`/`log10`/`log2`/`log1p`/`expm1`, `round`/`floor`/`ceil`/`fix`, `mod`/`gcd`/`lcm`/`xgcd`, `norm`, `sinh`/`cosh`/`tanh`, comparisons, `min`/`max`/`sum`/`mean`/`variance`/`std`/`dot`, `typedArithmetic`. Functions shares the same bindings and imports the factory creators through `/internal`.
 
 ## Trigonometry
 
-`@danielsimonjr/mathts-trigonometry` depends on core and matrix. Its 20 root bindings include the typed functions and `typedTrigonometry`. The functions package imports those bindings and uses the factory creators from `/internal`.
+`@danielsimonjr/mathts-trigonometry` depends on core and matrix. Its root bindings include the typed functions and `typedTrigonometry`. The functions package imports those bindings and uses the factory creators from `/internal`.
 
 ## Geometry
 
@@ -1117,7 +1109,7 @@ decimal kernels that compat calls. Per-package detail: `docs/api/numbers.md`.
 
 ## Image processing
 
-The [image package](../api/image.md) provides 370 runtime exports. Import image operators and types directly from `@danielsimonjr/mathts-image` or through `@danielsimonjr/mathts-functions`. The standalone package accepts nested numeric arrays and needs no browser or image codec.
+The [image package](../api/image.md) exposes image operations. Import image operators and types directly from `@danielsimonjr/mathts-image` or through `@danielsimonjr/mathts-functions`. The standalone package accepts nested numeric arrays and needs no browser or image codec.
 
 ## Signal and unit conversion
 
@@ -1133,12 +1125,12 @@ for the callable signatures, activation sequence and package dependencies.
 
 These packages re-export a focused selection from their parent package.
 
-| Package                    | Re-exports from | Surface                                                                                                                                                                                                                                                                                                                             |
-| -------------------------- | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `mathts-parser` (0.2.2)    | expression      | Parser factories (`createParse`/`createParserClass`/`createParser`), all 15 `create*Node` constructors, operator/keyword metadata (`keywords`, `properties`, `getPrecedence`, `getAssociativity`, `isAssociativeWith`, `getOperator`), full type surface. Superset of `ast`                                                         |
-| `mathts-ast` (0.2.2)       | expression      | The same 15 `create*Node` constructors + full type surface. No parser/operator metadata — for building/walking/transforming trees                                                                                                                                                                                                   |
-| `mathts-evaluator` (0.2.2) | expression      | `compile`, `createEvaluate`, `compileExpression`; types `CompiledExpression`, `Scope`. The evaluation half only                                                                                                                                                                                                                     |
-| `mathts-linalg` (0.3.2)    | matrix          | `eig`/`eigvals`/`powerIteration`, `svd`/`singularValues`/`pinv`/`lowRankApprox`/`cond`/`norm2`/`normFro`, WASM-shim variants (`eigWasm`/`svdWasm`/…), DenseMatrix primitives (`matrixPinv`/`qr`/`lu`/`cholesky`), matrix functions (`matrixExpm`/`Logm`/`Sqrtm`/`Schur`), + decomposition types. The maintained oracle-pinned layer |
+| Package            | Re-exports from | Surface                                                                                                                                                                                                                                                                                                                             |
+| ------------------ | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `mathts-parser`    | expression      | Parser factories (`createParse`/`createParserClass`/`createParser`), all 15 `create*Node` constructors, operator/keyword metadata (`keywords`, `properties`, `getPrecedence`, `getAssociativity`, `isAssociativeWith`, `getOperator`), full type surface. Superset of `ast`                                                         |
+| `mathts-ast`       | expression      | The same 15 `create*Node` constructors + full type surface. No parser/operator metadata — for building/walking/transforming trees                                                                                                                                                                                                   |
+| `mathts-evaluator` | expression      | `compile`, `createEvaluate`, `compileExpression`; types `CompiledExpression`, `Scope`. The evaluation half only                                                                                                                                                                                                                     |
+| `mathts-linalg`    | matrix          | `eig`/`eigvals`/`powerIteration`, `svd`/`singularValues`/`pinv`/`lowRankApprox`/`cond`/`norm2`/`normFro`, WASM-shim variants (`eigWasm`/`svdWasm`/…), DenseMatrix primitives (`matrixPinv`/`qr`/`lu`/`cholesky`), matrix functions (`matrixExpm`/`Logm`/`Sqrtm`/`Schur`), + decomposition types. The maintained oracle-pinned layer |
 
 ---
 
@@ -1161,28 +1153,31 @@ AssemblyScript source-file count) are in the generated
 `wasm-pairing.md` report (`bun run docs:deps` writes it; the repository does not commit it) — not
 hand-maintained here:
 
-| Category (by export-name prefix) | Function exports | Examples                                                                                                                                                                                                                              |
-| -------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Scalar & special (f64)           | 134              | `add_f64`, `sin_f64`, `exp_f64`, `log_f64`, `cbrt_f64`, `nthRoot_f64`, `lgamma_f64`, `bessel_j0_f64`, `airy_ai_f64`, `elliptic_k_f64`, `carlson_rf_f64`, `poly_mul_f64`, `sort_f64`, `argsort_f64`, `powerSpectrum`, `windowFunction` |
-| Array                            | 54               | `array_add`, `array_dot`, `array_norm`, `array_sum`, `array_mean`                                                                                                                                                                     |
-| Matrix                           | 46               | `matrix_multiply`, `matrix_transpose`, `matrix_gemm`, `matrix_lu_decompose`                                                                                                                                                           |
-| Complex scalar                   | 46               | `complex_add`, `complex_sin`, `complex_exp`, `complex_sqrt`                                                                                                                                                                           |
-| Complex array                    | 33               | `complex_array_add`, `complex_array_dot`, `complex_array_norm`                                                                                                                                                                        |
-| FFT                              | 2                | `fft`, `rfft` (radix-2 Cooley-Tukey)                                                                                                                                                                                                  |
+| Category (by export-name prefix) | Examples                                                                                                                                                                                                                              |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Scalar & special (f64)           | `add_f64`, `sin_f64`, `exp_f64`, `log_f64`, `cbrt_f64`, `nthRoot_f64`, `lgamma_f64`, `bessel_j0_f64`, `airy_ai_f64`, `elliptic_k_f64`, `carlson_rf_f64`, `poly_mul_f64`, `sort_f64`, `argsort_f64`, `powerSpectrum`, `windowFunction` |
+| Array                            | `array_add`, `array_dot`, `array_norm`, `array_sum`, `array_mean`                                                                                                                                                                     |
+| Matrix                           | `matrix_multiply`, `matrix_transpose`, `matrix_gemm`, `matrix_lu_decompose`                                                                                                                                                           |
+| Complex scalar                   | `complex_add`, `complex_sin`, `complex_exp`, `complex_sqrt`                                                                                                                                                                           |
+| Complex array                    | `complex_array_add`, `complex_array_dot`, `complex_array_norm`                                                                                                                                                                        |
+| FFT                              | `fft`, `rfft` (radix-2 Cooley-Tukey)                                                                                                                                                                                                  |
 
-Additional grouped surface: dense decompositions (LU/QR/Cholesky/inverse/determinant
-— the kernels `matrix`'s `WASMBackend` calls), special functions
-(`bessel_j0_f64`/…/`airy_ai_f64`/`elliptic_k_f64`/`lgamma_f64`/`carlson_r*_f64`),
-number theory + polynomial algebra (`poly_div_mod_f64`, `poly_fit_f64`,
-`poly_resultant_f64`, `poly_discriminant_f64`), signal windowing/spectral
-(`resample`, `medfilt`, `windowFunction`, Welch/Bartlett PSD, Goertzel, CZT),
-extra linalg (`rowReduce`, `characteristicPolynomial`), curve fitting
-(`expfit`/`logfit`/`powerfit`), optimization (`quadprog`/`linprog`/`nullspace`),
-rational approximation (`residue`/`padeApproximant`), `tensorTranspose`, bitwise
-Int32Array elementwise ops, 18-op elementwise transcendental array kernels
-(`array_<op>_ptr`), `tridiag_solve_f64`, `divided_difference_f64`, and complex array
-creation/arithmetic. Note the AS binary holds no eig/SVD kernels (they measured slower than the JS path); only matmul +
-only manager-driven matmul is WASM-accelerated on the public `matrix` API today; dense factored decompositions on `WASMBackend` are opt-in.
+Additional examples from the compiled binary include the following exports.
+
+| Group                       | Examples                                                                                                |
+| --------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Decompositions              | `matrix_lu_decompose`, `matrix_qr_decompose`, `matrix_cholesky`, `matrix_inverse`, `matrix_determinant` |
+| Special functions           | `bessel_j0_f64`, `airy_ai_f64`, `elliptic_k_f64`, `lgamma_f64`                                          |
+| Polynomial algebra          | `poly_div_mod_f64`, `poly_fit_f64`, `poly_resultant_f64`, `poly_discriminant_f64`                       |
+| Signal processing           | `resample`, `medfilt`, `windowFunction`, `goertzel_f64`                                                 |
+| Linear algebra              | `rowReduce`, `characteristicPolynomial`, `tridiag_solve_f64`                                            |
+| Fitting and interpolation   | `expfit`, `logfit`, `powerfit`, `divided_difference_f64`                                                |
+| Optimization                | `quadprog`, `linprog`, `nullspace`                                                                      |
+| Rational approximations     | `residue`, `padeApproximant`                                                                            |
+| Tensor and array operations | `tensorTranspose`, `array_sin_ptr`, `array_exp_ptr`, `complex_array_add`                                |
+
+For dense products, read the [matrix dispatch flow](DATAFLOW.md#2-matrix-backend-selection-flow).
+Direct callers can request dense decompositions from `WASMBackend`.
 
 > **Security invariant — WASM SHA-384 manifest verification.** Canonical logic is
 > `core/src/platform/wasm-loader.ts` (`sha384OfBuffer` / `verifyWasmIntegrity`). The
@@ -1225,20 +1220,6 @@ is present. `@danielsimonjr/mathts-functions` loads the same binary only after
 to dispatch to WASM or stay on JS. The GPU tier is off by default (`enableGpu()`
 opt-in) because it is f32-only.
 
-## Verification
-
-`repo-tools map` generates these values.
-Regenerate: `repo-tools map . --out=<dir>` · Check: `repo-tools check . --docs=docs/Architecture`
-
-> **No table here claims a file, export, line or reachability count.** The tables give
-> structure and cycle counts only. The generated `FILE_INVENTORY.md` and `unused-analysis.md`
-> give the file, export and reachability figures: run `bun run docs:deps` to produce them.
-> The repository does not commit them, and the gate does not check them.
-
-| Claim        | Value | Source                                                                                                       |
-| ------------ | ----- | ------------------------------------------------------------------------------------------------------------ |
-| totalModules | 6     | `repo-tools map . --out=<tmp>`, `statistics` of its dependency-graph.json; `repo-tools check` fails on drift |
-
 ## Algebra
 
 The [algebra package](../api/algebra.md) exposes exact Laurent arithmetic, symmetric quantum numbers, Young tableaux, Schur polynomials, finite posets, cyclotomic numbers, integer modules, group presentations, exact character tables, Temperley–Lieb diagrams and Hecke algebras. Import it directly from `@danielsimonjr/mathts-algebra`.
@@ -1258,3 +1239,12 @@ See the [knots package](../api/knots.md) and import from `@danielsimonjr/mathts-
 ## Fusion rings, modular data and invariants
 
 See the [fusion package](../api/fusion.md) and import from `@danielsimonjr/mathts-fusion`.
+
+## Verification
+
+Run `bun run tools:deps` to update the [repository reports](repo-tools/).
+Run `repo-tools check . --docs=docs/Architecture` to verify the table against a fresh graph.
+
+| Claim        | Value | Source                                               |
+| ------------ | ----- | ---------------------------------------------------- |
+| totalModules | 6     | [Repository graph](repo-tools/dependency-graph.json) |

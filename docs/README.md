@@ -26,14 +26,55 @@ reference). Looking for something? Skim the group headers, then the table.
 
 ## 2. Architecture & Reference (current) ✅
 
-A file name in code style with no link is a generated report. `bun run build` and then
-`bun run docs:deps` write it, and the repository does not commit it.
+### Architecture reports
+
+The [architecture folder](Architecture/) contains the guides and two sets of reports.
+
+- **Repository reports.** The [repo-tools folder](Architecture/repo-tools/) covers tracked TypeScript and JavaScript files.
+  The map selects the TypeScript reader by file count.
+  The inventory includes `.ts`, `.js`, `.mjs` and `.cjs` files. It omits Python and Workbench `.mts` files.
+  Inspect the [Workbench build](../workbench/build.mjs) and [Node entry](../workbench/index.mts) for the desktop API.
+  Open the [dependency graph](Architecture/repo-tools/DEPENDENCY_GRAPH.md), [file inventory](Architecture/repo-tools/FILE_INVENTORY.md),
+  [test imports](Architecture/repo-tools/TEST_COVERAGE.md), [duplicate names](Architecture/repo-tools/duplicate-symbols.md)
+  or [unused symbols](Architecture/repo-tools/unused-analysis.md).
+  Test imports describe static references. For runtime coverage, run `bun run test:coverage`.
+- **Local reports.** The MathTS generator also checks backend pairings, browser safety and package-specific policies.
+  Run `bun run build` and then `bun run docs:deps`. The unlinked filenames in the table refer to these local outputs.
+  Keep the two output paths separate. The tools use different graph schemas and scopes.
+
+To refresh the repository reports, install `@danielsimonjr/repo-tools@2.17.0` on the command path.
+Run the following commands at the repository root after `bun install --frozen-lockfile`.
+
+```sh
+bun run tools:deps
+repo-tools check . --docs=docs/Architecture
+repo-tools docs check .
+```
+
+The [map configuration](../repo-tools.config.json) directs `repo-tools map` to the repository reports folder.
+The [test report](Architecture/repo-tools/test-coverage.json) stores repeated paths once to limit file size.
+The keys in `coverageMap` and `testToSourceMap` keep their original file names.
+Each value is an array of zero-based indexes into the shared `paths` array.
+The script leaves inventory and test tables unpadded. Workspace Prettier formats the remaining reports.
+`bun run tools:deps:full` runs the same command. The map already includes tests.
+The architecture check reads a fresh graph. The source comment check reads the tracked files.
+
+To restore the original report in memory, run the following code from the repository root in Node.js.
+
+```js
+const { paths, ...report } = require('./docs/Architecture/repo-tools/test-coverage.json');
+for (const map of [report.coverageMap, report.testToSourceMap]) {
+  for (const key of Object.keys(map)) map[key] = map[key].map((i) => paths[i]);
+}
+```
+
+### Guides and local reports
 
 | Doc                                                                    | What it covers                                                                                                                                                                                                                                                     |
 | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | [Architecture/OVERVIEW.md](Architecture/OVERVIEW.md)                   | High-level system overview.                                                                                                                                                                                                                                        |
 | [Architecture/ARCHITECTURE.md](Architecture/ARCHITECTURE.md)           | Detailed architecture.                                                                                                                                                                                                                                             |
-| [Architecture/COMPONENTS.md](Architecture/COMPONENTS.md)               | Per-package component reference — purpose, key exported types, and dependencies for all 24 public packages.                                                                                                                                                        |
+| [Architecture/COMPONENTS.md](Architecture/COMPONENTS.md)               | Per-package component reference — purpose, key exported types, and dependencies for the workspace packages.                                                                                                                                                        |
 | [Architecture/API.md](Architecture/API.md)                             | Architectural API surface.                                                                                                                                                                                                                                         |
 | [Architecture/DATAFLOW.md](Architecture/DATAFLOW.md)                   | Data-flow through packages.                                                                                                                                                                                                                                        |
 | `Architecture/DEPENDENCY_GRAPH.md`                                     | Package dependency graph (see also the generated `dependency-graph.json/.yaml`).                                                                                                                                                                                   |
