@@ -11,7 +11,7 @@ This document describes how data flows through the MathTS system — from user i
 ```text
 User call: add(a, b)
   1. mathTyped (typed-function instance) receives arguments
-  2. Inspects runtime types via instanceof checks (15 registered types)
+  2. Tests arguments with the registered type guards
   3. Matches against registered signatures:
        (number, number)       -> number
        (Complex, Complex)     -> Complex
@@ -27,9 +27,9 @@ User call: add(a, b)
   6. Returns typed result
 ```
 
-The `mathTyped` instance lives in `@danielsimonjr/mathts-core`. It uses `instanceof`-based checks
-(not duck-typing). This is incompatible with the synced mathjs `createTyped` instance,
-which uses 40+ duck-typed type checks.
+[Core](../../core/src/typed.ts) passes its numeric classes and guards into `createTypedIntegration`.
+The integration comes from the internal entry of `@danielsimonjr/mathts-typed-function`.
+The [package surfaces](repo-tools/package-export-surfaces.json) list the entry exports.
 
 ---
 
@@ -68,40 +68,28 @@ directly (pinned fixtures). `seedProbabilityRng` / `createRng` remain seedrandom
 
 ## 2. Matrix Backend Selection Flow
 
-```text
-DenseMatrix.multiply(other) uses arithmetic.multiply (JS ikj). It does not
-call BackendManager. Public lu / qr / cholesky are also JS (operations/*).
+[DenseMatrix.multiply](../../matrix/src/types/DenseMatrix.ts) handles scalar multiplication separately.
+For a matrix product, [dense arithmetic](../../matrix/src/types/dense/arithmetic.ts) calls `tryDenseMultiply`.
+The [registration module](../../matrix/src/backends/register-backends.ts) installs the hook.
 
-backendManager.multiply(a, b)   // WASM GEMM path after initialize()
-  1. elementCount = a.rows * b.cols * a.cols, then
-     selectBackend(elementCount, 'multiply') — not rows * cols alone.
-  2. Registered backends are js + wasm only (no 'gpu' in backendRegistry):
-       multiply: WASM when elementCount >= 256 (operation threshold), else JS
-       transpose: BackendManager still stores transpose: { wasm: 2000 }, but
-       WASMBackend.transpose always delegates to JS (WASMBackend.ts)
-       default wasm hint 1000 for ops with no per-op entry; WASMBackend
-       minElements 100 for decomposition kernels
-  3. GPUBackend thresholds in BackendManager are dormant. Explicit exports
-     (`gpuMatmul`, `gpuAdd`, `gpuTranspose`, `gpuScale`) call gpuMatrixBackend
-     directly (minElements 65,536) and do not require enableGpu(). enableGpu()
-     gates implicit fused GPU paths in functions/src/gpu-kernels/ (element-wise, FFT).
-  4. executeWithFallback(op, backend):
-       - Tries selected backend
-       - On failure or unavailability, falls back to next lower backend
-       - Final fallback: JSBackend (always succeeds)
-  5. Adaptive tuning (if enabled):
-       - maybeAdjustThresholds() samples execution time per operation
-       - recordSample() updates rolling performance stats
-       - getAdaptiveThresholds() returns current dynamic cutoffs
-  6. Returns result as DenseMatrix
-```
+1. Compute the work estimate as `rows(A) × cols(A) × cols(B)`.
+2. Compare the estimate with the [configured threshold](../../matrix/src/backends/config.ts). The default is 13,824.
+3. Use WASM only for dense operands with a ready, enabled backend outside deterministic mode.
+4. Return `null` from the hook when a condition fails. The caller then runs `gemmF64`.
+5. On the WASM path, [WASMBackend](../../matrix/src/backends/wasm/WASMBackend.ts) checks dimensions and the scratch memory limit.
+   An oversized allocation sends the product to the JavaScript backend.
 
-| Backend         | Threshold                                                              | Key Ops                                                                                                                                                            |
-| --------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `JSBackend`     | Default                                                                | All ops, pure TypeScript, Float64Array                                                                                                                             |
-| `WASMBackend`   | Manager multiply ≥256 flop count (`config.ts`); public decomp stays JS | SIMD matmul via manager; LU/QR/Cholesky/inverse/det on `WASMBackend` only for direct callers                                                                       |
-| WebGPU (opt-in) | f32, per kernel                                                        | Explicit `gpuMatmul` et al. (65,536); fused ops after `enableGpu()` at `GPU_MIN_ELEMENTS` 65,536; GPU FFT at 262,144 (`FFT_GPU_MIN_ELEMENTS`) — not BackendManager |
-| `ComputePool`   | Per-op map                                                             | `matmul` at 4,096; most element-wise ops `'never'`; global fallback 50,000                                                                                         |
+The [backend manager](../../matrix/src/backends/BackendManager.ts) also accepts direct calls to `multiply`.
+The manager uses the same work estimate and supports a JavaScript fallback on errors.
+Call `await backendManager.initialize()` to load the matrix backend before multiplication.
+The registry installs JavaScript and WASM. Explicit GPU functions use a separate path.
+
+| Backend         | Threshold                               | Key Ops                                                                                                                                                            |
+| --------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `JSBackend`     | Default                                 | All ops, pure TypeScript, Float64Array                                                                                                                             |
+| `WASMBackend`   | Default product work estimate of 13,824 | SIMD matrix multiplication. Public `lu`, `qr` and `cholesky` use JavaScript.                                                                                       |
+| WebGPU (opt-in) | f32, per kernel                         | Explicit `gpuMatmul` et al. (65,536); fused ops after `enableGpu()` at `GPU_MIN_ELEMENTS` 65,536; GPU FFT at 262,144 (`FFT_GPU_MIN_ELEMENTS`) — not BackendManager |
+| `ComputePool`   | Per-op map                              | `matmul` at 4,096; most element-wise ops `'never'`; global fallback 50,000                                                                                         |
 
 ---
 
@@ -332,30 +320,22 @@ the tree (see CLAUDE.md's "Syncing from mathjs" section).
 
 ## 5. Workbook Execution Flow
 
-```text
-workbook.mtsw  (YAML file)
-  1. parseWorkbook(yaml):
-       YAML string -> Workbook object with typed Cell records
-  2. buildDependencyGraph(cells):
-       Analyzes cell references (e.g. =A1 + B2)
-       Builds directed acyclic graph of cell dependencies
-  3. detectCycles(graph):
-       Validates no circular references exist
-  4. topologicalSort(graph):
-       Computes execution order respecting all dependencies
-  5. WorkbookExecutor.execute(mode):
-       reactive:   re-execute all downstream cells on any change
-       sequential: execute all cells once in topological order
-       manual:     execute only on explicit trigger
-  6. Per cell: executeCode(cell.code, context)
-       -> calls evaluate() from @danielsimonjr/mathts-functions
-       -> expression parser -> compiler -> evaluator -> result
-  7. Results written to cell.output fields
-```
+1. [parseWorkbook](../../workbook/src/document/parser.ts) reads YAML and validates the document. Parse failures return errors.
+2. [buildDependencyGraph](../../workbook/src/document/graph.ts) reads each cell ID and its `dependsOn` list.
+   The function records reverse edges and computes the execution order.
+3. [WorkbookExecutor.runReport](../../workbook/src/execution/executor.ts) checks the graph before it evaluates cells.
+   Graph errors produce a workbook error and `ok: false`.
+4. With `only`, the executor keeps the requested cell and its ancestors in dependency order.
+   The optional `runIds` set further limits execution.
+5. The executor loads functions for code, test and tensor cells as needed. The report contains the cell results.
 
-The expression evaluator (`compiler/` and `evaluator/` in
-`@danielsimonjr/mathts-expression`) is fully functional, so workbook cell
-execution works end-to-end.
+### Desktop execution
+
+[DesktopHost.run](../../workbench/host.mts) validates the request and snapshots the workbook.
+The host posts the snapshot to an idle or new [worker](../../workbench/worker.mts).
+The worker can use `runReport` to calculate results.
+The host resolves the request with the report or rejects the request on failure.
+A timeout terminates the worker.
 
 ---
 
@@ -420,14 +400,9 @@ typed-function (@danielsimonjr/mathts-core)
 
 ## Verification
 
-`repo-tools map` generates these values.
-Regenerate: `repo-tools map . --out=<dir>` · Check: `repo-tools check . --docs=docs/Architecture`
+Run `bun run tools:deps` to update the [repository reports](repo-tools/).
+Run `repo-tools check . --docs=docs/Architecture` to verify the table against a fresh graph.
 
-> **No table here claims a file, export, line or reachability count.** The tables give
-> structure and cycle counts only. The generated `FILE_INVENTORY.md` and `unused-analysis.md`
-> give the file, export and reachability figures: run `bun run docs:deps` to produce them.
-> The repository does not commit them, and the gate does not check them.
-
-| Claim        | Value | Source                                                                                                       |
-| ------------ | ----- | ------------------------------------------------------------------------------------------------------------ |
-| totalModules | 6     | `repo-tools map . --out=<tmp>`, `statistics` of its dependency-graph.json; `repo-tools check` fails on drift |
+| Claim        | Value | Source                                               |
+| ------------ | ----- | ---------------------------------------------------- |
+| totalModules | 6     | [Repository graph](repo-tools/dependency-graph.json) |

@@ -2,53 +2,56 @@
 
 ## System Overview
 
-MathTS is an npm workspaces monorepo with **31 workspace packages**, all ESM-only (ES2022).
-Turborepo orchestrates builds across the workspace. tsdown bundles each package
-(`functions` emits its `.d.ts` tree via `tsc`). AssemblyScript (`assembly/`,
-the `@danielsimonjr/mathts-wasm` package) is the **sole WASM backend**.
+The [root manifest](../../package.json) defines the workspace packages.
+Turborepo orders builds and type checks. AssemblyScript builds the shared WASM binary.
+The matrix and functions packages copy the binary into their distributions.
+Workbench uses [its own build script](../../workbench/build.mjs) for the Node API, desktop host, preload and renderer.
 
-The figures in this section come from `docs/Architecture/dependency-graph.json` (`statistics`). They cover the `src/` tree of every workspace package. Regenerate them with `bun run docs:deps`.
-
-- **3,440 TypeScript files**, all reachable from package entry points (0 unused files)
-- **1,017,888 lines of code**
-- **41,138 total exports** (25,069 re-exports) — 310 classes, 4,088 interfaces, 13,481 functions, 501 type guards, 3,280 constants, 1 enum and 1,494 type-only imports
-- Test-coverage figures are in the generated `TEST_COVERAGE.md`
-- **1 runtime circular dependency** and **1 type-only circular dependency** in the dependency-graph `statistics`; `repo-tools map` counts 1 runtime and 2 type-only (see the Verification table)
-- All 31 packages have a `build` script. 30 packages have a `typecheck` script. Each one runs `tsc --noEmit`, then `tsc -p tsconfig.test.json`. `assembly` has no `typecheck` script.
-- The CI workflow (`.github/workflows/ci.yml`) runs `bun run build` and `bun run typecheck`.
-- `tsconfig.base.json` sets `strict: true`. The six packages `ast`, `evaluator`, `linalg`, `numbers`, `parser` and `units` set `strict: false` in their own `tsconfig.json`; the other TypeScript packages inherit or set `strict: true`.
-- `assembly` is AssemblyScript. Its `asbuild` script runs `asc`.
-- `functions` ships TypeScript declarations (emitted via `tsc`).
+The [inventory](repo-tools/FILE_INVENTORY.md) covers tracked TypeScript and JavaScript files.
+The [test report](repo-tools/TEST_COVERAGE.md) shows direct imports from tests.
+The [package surfaces](repo-tools/package-export-surfaces.json) describe exports that the static analysis resolves.
+Check the package manifest for subpath conditions and runtime files.
+The `functions` build also emits TypeScript declarations with `tsc`.
 
 ## Package Dependency Graph
 
-```
-typed-function (workspace) --> core
-workerpool (npm alias) --> parallel --> core
-gpu, parallel --> matrix
-algebra, matrix, geometry --> topology
-algebra, core --> lie
-algebra --> knots
-algebra --> fusion
-core, matrix --> algebra
-core --> expression
-core, matrix --> trigonometry --> geometry
-core, matrix, parallel --> arithmetic
-arithmetic, core (including /special), geometry, matrix, parallel --> statistics
-core --> units
-core, matrix, parallel, gpu, arithmetic, trigonometry, geometry, statistics --> signal
-core, geometry, matrix, signal --> image
-core, matrix, expression, parallel, gpu, arithmetic, trigonometry, geometry, statistics, signal, image, units --> functions
-matrix --> tensor --> autograd
-core, expression, functions --> plot
-core, expression, functions, plot --> workbook
-core, expression, functions, geometry, matrix, numbers, parallel, statistics --> compat
+The diagram shows selected runtime dependencies from the workspace manifests.
+Each arrow points from a package to a dependency.
 
-Other focused packages
-               core       --> numbers (root re-exports core types; ./internal owns decimal kernels)
-               expression --> parser, ast, evaluator
-               matrix     --> linalg
+```mermaid
+flowchart TD
+  workbench --> workbook
+  workbook --> plot
+  plot --> functions
+  cas --> functions
+  lean --> functions
+  compat --> functions
+  functions --> expression
+  functions --> statistics
+  statistics --> arithmetic
+  arithmetic --> matrix
+  functions --> image
+  image --> signal
+  signal --> geometry
+  geometry --> trigonometry
+  trigonometry --> matrix
+  autograd --> tensor
+  tensor --> matrix
+  matrix --> parallel
+  matrix --> gpu
+  parallel --> core
+  expression --> core
+  core --> typed-function
+  knots --> topology
+  topology --> algebra
+  fusion --> algebra
+  lie --> algebra
+  algebra --> matrix
 ```
+
+The [CAS entry](../../cas/src/index.ts) re-exports `@danielsimonjr/mathts-functions/internal/cas`.
+The [functions entry](../../functions/src/index.ts) imports the [domain code](../../cas/src/domain/index.ts) directly.
+The shared build keeps both entries on the same constructors and assumption store.
 
 Arithmetic and trigonometry own typed operations and share their factory
 creators with functions through their internal entries. `geometry` owns the native geometry
@@ -65,10 +68,8 @@ calls through `@danielsimonjr/mathts-numbers/internal`. The four focused re-expo
 
 ### Circular Dependencies
 
-The workspace package graph is acyclic across runtime, optional, peer and development dependencies. See the generated [dependency graph](DEPENDENCY_GRAPH.md)
-for runtime and type-only cycles within individual packages.
-
-The module boundaries below keep the file-level graph free of these cycles.
+Use the [repository graph](repo-tools/DEPENDENCY_GRAPH.md) to inspect runtime and type-only edges.
+The following boundaries prevent specific cycles.
 
 | Modules                                                                                       | Boundary                                                                                                                                                                                                                                                                                                       |
 | --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -104,7 +105,7 @@ Three native numeric types with full method sets:
 | BigNumber | 96      | Arithmetic, comparison, rounding, **22 math methods** (sin, cos, exp, ln, etc. via Taylor series) |
 | Fraction  | 61      | Arithmetic, comparison, rounding, GCD/LCM                                                         |
 
-Type guards: `isNumber`, `isComplex`, `isFraction`, `isBigNumber`, `isMatrix`, etc. (160 total in the `src/` tree of every workspace package, per `dependency-graph.json`).
+[Core dispatch](../../core/src/typed.ts) exposes guards including `isNumber`, `isComplex`, `isFraction`, `isBigNumber` and `isMatrix`.
 
 **Seeded RNG (`core/src/numeric/rng.ts`).** `createSeededRng` wraps Mulberry32 with
 `next`, `nextInt`, Box–Muller `normal` (pair cached per instance), and `fork(label)` for
@@ -161,11 +162,11 @@ dependencies, and the `math` singleton provides the fully configured instance.
 `BackendManager` selects **JS and WASM** from size and operation type (GPU is not
 registered in `backendRegistry` — only js + wasm in `register-backends.ts`):
 
-| Backend     | Implementation         | Threshold                                                                                                                                                                             |
-| ----------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| JSBackend   | Pure TypeScript        | Always (default)                                                                                                                                                                      |
-| WASMBackend | AssemblyScript + SIMD  | Manager path: `multiply` ≥256 flop count (`DEFAULT_CONFIG` in `config.ts`). Public `DenseMatrix.multiply` / `lu`/`qr`/`cholesky` are JS; `WASMBackend` decomp methods are opt-in only |
-| GPUBackend  | WebGPU compute shaders | Dormant in `BackendManager`; use explicit `gpuMatmul` / `gpuMatrixBackend` or `enableGpu()` fused paths in functions                                                                  |
+| Backend     | Implementation         | Threshold                                                                                                                         |
+| ----------- | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| JSBackend   | Pure TypeScript        | Always (default)                                                                                                                  |
+| WASMBackend | AssemblyScript + SIMD  | The [default multiply threshold](../../matrix/src/backends/config.ts) is 13,824. Public `lu`, `qr` and `cholesky` use JavaScript. |
+| GPUBackend  | WebGPU compute shaders | Dormant in `BackendManager`; use explicit `gpuMatmul` / `gpuMatrixBackend` or `enableGpu()` fused paths in functions              |
 
 BackendManager applies per-operation WASM thresholds, backend availability, and
 optional adaptive tuning — not automatic GPU selection.
@@ -234,13 +235,11 @@ verified to <1e-9 vs mpmath for the special-function kernels (see
 
 #### 6b. WASM Bridge Layer
 
-- **`matrix/src/backends/wasm/WASMBackend.ts`**: The sole WASM matrix backend. It
-  decides JS vs. WASM per operation (manager multiply uses flop count ≥256 from
-  `DEFAULT_CONFIG`; `WASMBackend.multiply` also requires stored-element count ≥100)
-  and falls back to `JSBackend` transparently on WASM failure. It hosts the AS
-  kernels only where SIMD wins: SIMD multiply/gemm on the manager path; dense
-  inverse/determinant/LU/QR/Cholesky exist on `WASMBackend` but are not reached by
-  public `lu`/`qr`/`cholesky`.
+- **[WASMBackend](../../matrix/src/backends/wasm/WASMBackend.ts)** checks the live multiplication threshold and the scratch allocation size.
+  [Dense arithmetic](../../matrix/src/types/dense/arithmetic.ts) reaches the backend through `tryDenseMultiply`.
+  [BackendManager](../../matrix/src/backends/BackendManager.ts) also exposes multiplication directly.
+  Both paths measure work as `rows(A) × cols(A) × cols(B)`.
+  See the [dispatch flow](DATAFLOW.md#2-matrix-backend-selection-flow).
   Element-wise ops, transpose, reductions, and `eig`/`svd` were
   measured slower on WASM and run on JS; FFT/IFFT is not a matrix-backend op.
 - **`functions/src/wasm/`**: The `functions` package's own AS bridges
@@ -265,12 +264,9 @@ to choose between.)
 
 #### 6c. Three-Tier Performance Model
 
-For matrix operations via `BackendManager`:
-
-```
-JS fallback (always)
-  --> WASM acceleration (SIMD matmul at multiply threshold 256; dense decompositions at WASMBackend minElements 100)
-```
+The matrix package falls back to JavaScript for multiplication when WASM is unavailable.
+The [registration module](../../matrix/src/backends/register-backends.ts) installs the synchronous dense product hook.
+Deterministic mode keeps multiplication on JavaScript.
 
 `ComputePool` parallelizes only the ops listed in `parallel-pairing.md` (for example
 `matmul` at 4,096 elements). It is not an automatic third tier on top of WASM matrix
@@ -338,29 +334,21 @@ native type instances.
 `initTypeBridge()` connects the native `mathTyped` dispatch system with the synced
 mathjs `createTyped` instance, enabling factories from both layers to interoperate.
 
-### Integration Status
-
-| Metric                              | Value                     |
-| ----------------------------------- | ------------------------- |
-| Reachable files (from entry points) | 1,190                     |
-| Unused files                        | 0                         |
-| Synced mathjs factories             | Activated into live graph |
-| Synced categories                   | 19                        |
-| Type bridge                         | In place                  |
-| Factory bridge                      | In place                  |
+The [functions entry](../../functions/src/index.ts) exposes activated factories and typed functions.
+Inspect [the repository graph](repo-tools/DEPENDENCY_GRAPH.md) to follow imports from a particular entry.
 
 ## Build Pipeline
 
-Most packages run `tsdown src/index.ts --format esm`, then `tsc -p tsconfig.dts.json` to emit declarations. Exceptions:
+The package manifests define the build commands. Examples include the following steps.
 
-| Package                  | Build Variation                                       |
-| ------------------------ | ----------------------------------------------------- |
-| arithmetic, trigonometry | Root and internal entries                             |
-| core, plot               | No entry argument for `tsdown`                        |
-| functions, matrix        | Also runs `scripts/copy-wasm.mjs`                     |
-| workerpool               | Two entries, then `scripts/postbuild.mjs`             |
-| workbook                 | Three entries (`index.ts`, `cli.ts`, `run-worker.ts`) |
-| assembly                 | AssemblyScript (`asc`) only                           |
+| Package                  | Build Variation                                                             |
+| ------------------------ | --------------------------------------------------------------------------- |
+| arithmetic, trigonometry | Root and internal entries                                                   |
+| core, plot               | No entry argument for `tsdown`                                              |
+| functions, matrix        | Also runs `scripts/copy-wasm.mjs`                                           |
+| workbench                | Bundles `index.mts`, `cli.mts`, worker and desktop entries with `build.mjs` |
+| workbook                 | Three entries (`index.ts`, `cli.ts`, `run-worker.ts`)                       |
+| assembly                 | AssemblyScript (`asc`) only                                                 |
 
 Turbo tasks: `test` and `typecheck` depend on `["^build", "build"]` (upstream packages
 and each package's own `build` — tests import built `dist/`). `expression#typecheck`
@@ -374,16 +362,11 @@ their respective packages. Shared collection kernels count toward matrix.
 
 ## Verification
 
-`repo-tools map` generates these values.
-Regenerate: `repo-tools map . --out=<dir>` · Check: `repo-tools check . --docs=docs/Architecture`
+Run `bun run tools:deps` to update the [repository reports](repo-tools/).
+Run `repo-tools check . --docs=docs/Architecture` to verify the table against a fresh graph.
 
-> **No table here claims a file, export, line or reachability count.** The tables give
-> structure and cycle counts only. The generated `FILE_INVENTORY.md` and `unused-analysis.md`
-> give the file, export and reachability figures: run `bun run docs:deps` to produce them.
-> The repository does not commit them, and the gate does not check them.
-
-| Claim                | Value | Source                                                                                                       |
-| -------------------- | ----- | ------------------------------------------------------------------------------------------------------------ |
-| totalModules         | 6     | `repo-tools map . --out=<tmp>`, `statistics` of its dependency-graph.json; `repo-tools check` fails on drift |
-| runtimeCircularDeps  | 1     | `repo-tools map . --out=<tmp>`, `statistics` of its dependency-graph.json; `repo-tools check` fails on drift |
-| typeOnlyCircularDeps | 2     | `repo-tools map . --out=<tmp>`, `statistics` of its dependency-graph.json; `repo-tools check` fails on drift |
+| Claim                | Value | Source                                               |
+| -------------------- | ----- | ---------------------------------------------------- |
+| totalModules         | 6     | [Repository graph](repo-tools/dependency-graph.json) |
+| runtimeCircularDeps  | 1     | [Repository graph](repo-tools/dependency-graph.json) |
+| typeOnlyCircularDeps | 2     | [Repository graph](repo-tools/dependency-graph.json) |
