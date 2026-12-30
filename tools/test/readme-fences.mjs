@@ -128,23 +128,49 @@ export function fenceProblems(consumer, packageNames) {
     );
   }
 
-  // 2. Run every node fence: transpile with esbuild, run with node.
+  // 2. Run every node fence: transpile all in one esbuild pass, then run each in a fresh node.
+  const nodeFences = typed.filter((x) => x.tag === 'node');
+  if (nodeFences.length === 0) return { problems, counts };
   const driver = join(dir, 'run.mjs');
+  const transpileJobs = join(dir, 'transpile-jobs.json');
+  const transpileResults = join(dir, 'transpile-results.json');
+  writeFileSync(
+    transpileJobs,
+    JSON.stringify(nodeFences.map((t) => ({ file: t.file, js: join(dir, `${t.base}.run.mjs`) })))
+  );
   writeFileSync(
     driver,
     [
       'import { transformSync } from "esbuild";',
       'import { readFileSync, writeFileSync } from "node:fs";',
-      'const [src, dest] = process.argv.slice(2);',
-      'writeFileSync(dest, transformSync(readFileSync(src, "utf8"), { loader: "ts", format: "esm", target: "esnext" }).code);',
+      'const [jobsPath, resultsPath] = process.argv.slice(2);',
+      'const out = [];',
+      'for (const { file, js } of JSON.parse(readFileSync(jobsPath, "utf8"))) {',
+      '  try {',
+      '    writeFileSync(js, transformSync(readFileSync(file, "utf8"), { loader: "ts", format: "esm", target: "esnext" }).code);',
+      '    out.push({ ok: true, js });',
+      '  } catch (err) {',
+      '    out.push({ ok: false, error: String(err.message ?? err) });',
+      '  }',
+      '}',
+      'writeFileSync(resultsPath, JSON.stringify(out));',
     ].join('\n')
   );
-  for (const t of typed.filter((x) => x.tag === 'node')) {
-    const js = join(dir, `${t.base}.run.mjs`);
+  execFileSync(process.execPath, [driver, transpileJobs, transpileResults], {
+    cwd: consumer,
+    stdio: 'pipe',
+  });
+  const transpiled = JSON.parse(readFileSync(transpileResults, 'utf8'));
+  for (let i = 0; i < nodeFences.length; i++) {
+    const t = nodeFences[i];
+    const item = transpiled[i];
+    if (!item.ok) {
+      problems.push(`${t.where} throws on Node: ${item.error.trim().slice(0, 240)}`);
+      continue;
+    }
     try {
-      execFileSync(process.execPath, [driver, t.file, js], { cwd: consumer, stdio: 'pipe' });
       // A fence that opens worker threads may leave the process alive; the fence must end it.
-      execFileSync(process.execPath, [js], { cwd: consumer, stdio: 'pipe', timeout: 90_000 });
+      execFileSync(process.execPath, [item.js], { cwd: consumer, stdio: 'pipe', timeout: 90_000 });
     } catch (err) {
       const msg =
         `${err.stderr ?? ''}`.split(/\r?\n/).filter((l) => /Error|error/.test(l))[0] ??

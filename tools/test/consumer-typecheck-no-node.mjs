@@ -21,7 +21,7 @@ import {
   installedVersion,
   makeScratch,
   mathtsTarballProblems,
-  packWorkspace,
+  prepareWorkspaceTarballs,
   publicPackages,
   readEntryPolicy,
   run,
@@ -58,7 +58,7 @@ function assertMathtsInstalledFromTarballs(consumerDir, packedNames) {
 
 let exitCode = 1;
 try {
-  const tgz = packWorkspace(packages, join(work, 'tarballs'));
+  const tgz = prepareWorkspaceTarballs(packages, join(work, 'tarballs'));
   const specifiers = entrySpecifiers(packages, { types: true }).filter(
     (s) => !(s in policy.nodeOnly)
   );

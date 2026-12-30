@@ -41,7 +41,7 @@
  */
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import { repoRoot, workspaceDirs } from './workspaces.mjs';
 import { browserBundleProblems, loadProblems } from './consumer-checks.mjs';
@@ -49,6 +49,7 @@ import {
   entrySpecifiers,
   installInto,
   makeScratch,
+  prepareWorkspaceTarballs,
   readEntryPolicy,
   runTsc,
 } from './consumer-env.mjs';
@@ -316,19 +317,10 @@ if (packages.length === 0) {
 if (!flag('skip-build')) run('bun', ['run', 'build'], repoRoot);
 
 const work = makeScratch('mathts-consumer-', { keep: flag('keep') });
-const tarballs = join(work, 'tarballs');
 const consumer = join(work, 'consumer');
 let exitCode = 1;
-mkdirSync(tarballs);
 try {
-  for (const { dir } of packages) {
-    run(
-      'npm',
-      ['pack', '--ignore-scripts', '--silent', '--pack-destination', tarballs],
-      join(repoRoot, dir)
-    );
-  }
-  const tgz = readdirSync(tarballs).filter((f) => f.endsWith('.tgz'));
+  const tgz = prepareWorkspaceTarballs(packages, join(work, 'tarballs'));
   const installedVersion = (name) =>
     JSON.parse(readFileSync(join(repoRoot, 'node_modules', name, 'package.json'), 'utf8')).version;
   const tsVersion = installedVersion('typescript');
@@ -410,7 +402,7 @@ try {
     `typescript@${tsVersion}`,
     `@types/node@${nodeTypesVersion}`,
     `esbuild@${installedVersion('esbuild')}`,
-    ...tgz.map((f) => join(tarballs, f)),
+    ...tgz,
   ]);
 
   console.log(

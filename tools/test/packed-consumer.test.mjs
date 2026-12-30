@@ -17,7 +17,7 @@ import {
   installInto,
   installedVersion,
   makeScratch,
-  packWorkspace,
+  prepareWorkspaceTarballs,
   publicPackages,
   readEntryPolicy,
   runTsc,
@@ -195,7 +195,7 @@ describe('packed consumer', () => {
   let webgpuDirs = [];
   before(
     () => {
-      const tgz = packWorkspace(packages, join(work, 'tarballs'));
+      const tgz = prepareWorkspaceTarballs(packages, join(work, 'tarballs'));
       strictDir = writeStrictProject();
       mkdirSync(consumer, { recursive: true });
       writeFileSync(
