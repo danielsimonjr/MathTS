@@ -12,6 +12,7 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { reportErrorText as errMessage } from './report-error.mjs';
 import { extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
@@ -313,10 +314,6 @@ export function isExportFormat(value: string): value is ExportFormat {
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
-function errMessage(error: unknown): string {
-  return error instanceof Error ? error.message : String(error);
 }
 
 function findPollutionKeys(
