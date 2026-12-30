@@ -49,8 +49,11 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      # The core tests import ../src, so no build is needed. The test log prints the sample
-      # size against the corpus size on a `[unit-oracle]` line.
+      # core/src/typed.ts imports the internal export from typed-function/dist.
+      - name: Build the typed-function dependency
+        working-directory: typed-function
+        run: bun run build
+
       - name: Full oracle (Bun runtime)
         working-directory: core
         env:

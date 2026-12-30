@@ -292,6 +292,19 @@ test('a global npm install in a workflow runs no install script', () => {
   assert.ok(found >= 1, 'the Architecture docs job installs repo-tools globally');
 });
 
+test('the full unit oracle builds the internal typed-function export before either runtime', () => {
+  const file = WORKFLOWS.find(({ name }) => name === 'workflows/unit-oracle-full.yml');
+  const steps = file.doc.jobs['full-oracle'].steps;
+  const install = steps.findIndex((step) => step.run === 'bun install --frozen-lockfile');
+  const build = steps.findIndex(
+    (step) => step['working-directory'] === 'typed-function' && step.run === 'bun run build'
+  );
+  const oracles = steps.filter((step) => step.env?.UNIT_ORACLE_FULL === '1');
+  assert.equal(oracles.length, 2);
+  assert.ok(install >= 0 && install < build);
+  for (const step of oracles) assert.ok(build < steps.indexOf(step));
+});
+
 test('Node 22 documentation tests install the same pinned repo-tools as architecture checks', () => {
   assert.match(ci.env.REPO_TOOLS_VERSION, /^\d+\.\d+\.\d+$/);
   const steps = ci.jobs['test-22'].steps;

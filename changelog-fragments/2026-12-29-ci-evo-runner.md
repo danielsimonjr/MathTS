@@ -1,3 +1,4 @@
 ### Changed
 
-- **CI runners:** CI jobs that ran on `ubuntu-latest` now run on the runner named by the `CI_RUNNER` repository variable (the EVO-X2 self-hosted runners, label `evo-x2`), falling back to `ubuntu-latest` when the variable is unset. Pull requests from forks always use GitHub-hosted runners. Release and publish workflows are unchanged.
+- Most Linux CI jobs use the runner selected by `CI_RUNNER` and fall back to GitHub-hosted runners. Fork pull requests always use GitHub-hosted runners. The full Node and coverage jobs that measure workbook deadlines use dedicated GitHub-hosted runners. Browser tests load one page at a time. Release and publish workflows are unchanged.
+- The full unit oracle builds the internal typed-function export before testing the core package on Bun and Node.

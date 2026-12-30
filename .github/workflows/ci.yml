@@ -666,7 +666,9 @@ jobs:
     name: ${{ matrix.check }}
     needs: test-plan
     if: needs.test-plan.outputs.expected_22 == 'success'
-    runs-on: ${{ github.event.pull_request.head.repo.full_name && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    # The full-suite 'others' lane measures workbook and workbench deadlines.
+    # Give these tests a dedicated VM on both Node versions.
+    runs-on: ${{ (matrix.lane == 'others' || (github.event.pull_request.head.repo.full_name && github.event.pull_request.head.repo.full_name != github.repository)) && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     # Runs in parallel with Compile & Lint: this job builds everything it needs itself.
     # The full tier has four lanes on each Node version (tools/test/plan-node-test-lanes.mjs):
     # the functions suite, the two halves of the compat suite, and every other item. As one job
@@ -799,7 +801,7 @@ jobs:
     name: ${{ matrix.check }}
     needs: test-plan
     if: needs.test-plan.outputs.expected_24 == 'success'
-    runs-on: ${{ github.event.pull_request.head.repo.full_name && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ${{ (matrix.lane == 'others' || (github.event.pull_request.head.repo.full_name && github.event.pull_request.head.repo.full_name != github.repository)) && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 50
     strategy:
       fail-fast: false
@@ -851,7 +853,8 @@ jobs:
     name: Coverage (${{ matrix.part }})
     needs: test-plan
     if: needs.test-plan.outputs.expected_coverage == 'success'
-    runs-on: ${{ github.event.pull_request.head.repo.full_name && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    # Only the packages shard runs the workbook timing tests under Bun.
+    runs-on: ${{ (matrix.part == 'packages' || (github.event.pull_request.head.repo.full_name && github.event.pull_request.head.repo.full_name != github.repository)) && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -1132,7 +1135,9 @@ jobs:
 
       - name: Browser smoke tests (WebGPU + WebGL2)
         if: needs.test-plan.outputs.non_code != 'true'
-        run: bun run test:browser
+        # Vite serves a large shared module graph while Chromium renders in software.
+        # Load one test page at a time on the shared runner.
+        run: bun run test:browser --maxWorkers=1
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
           GALLIUM_DRIVER: llvmpipe
