@@ -73,6 +73,8 @@
     "bench:backends:build": "bunx esbuild tools/benchmark/gpu/bench-3way.entry.ts --bundle --platform=browser --format=esm --outfile=tools/benchmark/gpu/bench-3way.bundle.js --external:fs --external:util --external:url --external:node:url --external:crypto --external:path --external:node:fs --external:node:path --external:node:crypto --external:node:util",
     "bench:backends:serve": "bun run bench:backends:build && bunx http-server . -p 8099 -c-1 -s -o /tools/benchmark/gpu/bench-3way.html",
     "check:functions-layers": "node tools/test/functions-layers.mjs --enforce",
+    "tools:deps": "repo-tools map . && node -e \"const fs = require('node:fs'), file = 'docs/Architecture/repo-tools/test-coverage.json'; const report = JSON.parse(fs.readFileSync(file, 'utf8')), index = new Map(); for (const map of [report.coverageMap, report.testToSourceMap]) for (const key of Object.keys(map)) map[key] = map[key].map(path => { if (!index.has(path)) index.set(path, index.size); return index.get(path) }); report.paths = [...index.keys()]; fs.writeFileSync(file, JSON.stringify(report) + '\\n')\" && prettier --write docs/Architecture/repo-tools",
+    "tools:deps:full": "bun run tools:deps",
     "docs:deps": "bun tools/create-dependency-graph/create-dependency-graph.ts --root=. --include-tests && bun run docs:deps:derive",
     "docs:deps:full": "bun run docs:deps",
     "docs:deps:derive": "node tools/query-dependency-graph/query-dependency-graph.mjs --emit",
