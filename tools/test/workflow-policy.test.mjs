@@ -687,3 +687,36 @@ test('oracle issue: it opens an issue with the full text, and updates an open on
   assert.equal(updated[1][1].issue_number, 12);
   assert.equal(updated[1][1].body, created.body);
 });
+
+test('forks, deployments and workbook timings stay on hosted runners', () => {
+  for (const { name, doc } of WORKFLOWS) {
+    if (['workflows/site.yml', 'workflows/workbench-installers.yml'].includes(name)) {
+      for (const job of Object.values(doc.jobs)) {
+        assert.doesNotMatch(String(job['runs-on']), /vars\.CI_RUNNER/, name);
+      }
+    }
+    if (name === 'workflows/workbench.yml') {
+      assert.equal(doc.jobs.workbench['runs-on'], 'ubuntu-latest');
+    }
+    if (!Object.hasOwn(doc.on, 'pull_request')) continue;
+    for (const job of Object.values(doc.jobs)) {
+      const runner = String(job['runs-on']);
+      if (!runner.includes('vars.CI_RUNNER')) continue;
+      assert.match(
+        runner,
+        /github\.event_name == 'pull_request' && github\.event\.pull_request\.head\.repo\.full_name != github\.repository && '(ubuntu-[^']+)' \|\| vars\.CI_RUNNER \|\| '\1'/,
+        name
+      );
+    }
+  }
+});
+
+test('the package coverage job gets a dedicated runner without dropping either functions shard', () => {
+  const workflow = WORKFLOWS.find(({ name }) => name === 'workflows/ci.yml');
+  const job = workflow.doc.jobs['coverage-packages'];
+  assert.match(job['runs-on'], /matrix\.part == 'packages' && 'ubuntu-latest' \|\|/);
+  assert.deepEqual(
+    job.strategy.matrix.include.map(({ part }) => part),
+    ['packages', 'functions-1', 'functions-2']
+  );
+});

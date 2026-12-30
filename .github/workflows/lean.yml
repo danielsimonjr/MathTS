@@ -62,7 +62,7 @@ jobs:
           python3 -B lean/tools/quantum/compare_english.py --proof "$RUNNER_TEMP/r0338/proof.json"
   mathlib-cost:
     if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mathlib_spike)
-    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -87,7 +87,7 @@ jobs:
           python3 -B lean/tools/mathlib-spike/measure.py --reader "${args[@]}"
   paths:
     if: github.event_name != 'workflow_dispatch' || (!inputs.mathlib_spike && !inputs.quantum_spike)
-    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     outputs:
       needed: ${{ steps.filter.outputs.needed }}
     steps:

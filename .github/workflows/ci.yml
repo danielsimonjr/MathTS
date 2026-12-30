@@ -42,7 +42,7 @@ env:
 jobs:
   compile:
     name: Compile & Lint
-    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     # Cold runners can exceed 15 minutes while building and checking packed consumers.
     timeout-minutes: 25
     steps:
@@ -526,7 +526,7 @@ jobs:
     name: Benchmark baseline
     needs: test-plan
     if: needs.test-plan.outputs.non_code != 'true' && needs.test-plan.outputs.compat_test_only != 'true'
-    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 45
     permissions:
       contents: read
@@ -612,7 +612,7 @@ jobs:
   # parallel. The named rollups require each matrix to match this plan exactly.
   test-plan:
     name: Select Node test lanes
-    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     outputs:
       non_code: ${{ steps.changes.outputs.non_code }}
       docs_gates: ${{ steps.changes.outputs.docs_gates }}
@@ -666,7 +666,7 @@ jobs:
     name: ${{ matrix.check }}
     needs: test-plan
     if: needs.test-plan.outputs.expected_22 == 'success'
-    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     # Runs in parallel with Compile & Lint: this job builds everything it needs itself.
     # The full tier has four lanes on each Node version (tools/test/plan-node-test-lanes.mjs):
     # the functions suite, the two halves of the compat suite, and every other item. As one job
@@ -799,7 +799,7 @@ jobs:
     name: ${{ matrix.check }}
     needs: test-plan
     if: needs.test-plan.outputs.expected_24 == 'success'
-    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 50
     strategy:
       fail-fast: false
@@ -810,7 +810,7 @@ jobs:
     name: Test (24.x)
     needs: [test-plan, test-24]
     if: always()
-    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     steps:
       - name: Require the complete planned matrix
         env:
@@ -825,7 +825,7 @@ jobs:
     name: Test (22.x)
     needs: [test-plan, test-22]
     if: always()
-    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     steps:
       - name: Require the complete planned matrix
         env:
@@ -851,7 +851,9 @@ jobs:
     name: Coverage (${{ matrix.part }})
     needs: test-plan
     if: needs.test-plan.outputs.expected_coverage == 'success'
-    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    # The geometry coverage tests share a five-second budget per case.
+    # Keep the packages job on an isolated VM when the other shards share a host.
+    runs-on: ${{ matrix.part == 'packages' && 'ubuntu-latest' || github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -931,7 +933,7 @@ jobs:
     name: Coverage (compat shard ${{ matrix.shard }}/3)
     needs: test-plan
     if: needs.test-plan.outputs.expected_coverage == 'success'
-    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -988,7 +990,7 @@ jobs:
     name: Coverage
     needs: [test-plan, coverage-packages, coverage-compat]
     if: always()
-    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 15
 
     steps:
@@ -1080,7 +1082,7 @@ jobs:
     name: Browser (WebGPU smoke)
     needs: test-plan
     # Noble package list in playwright-chromium-apt-packages.mjs; ubuntu-latest may be >24.04.
-    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-24.04' }}
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-24.04' || vars.CI_RUNNER || 'ubuntu-24.04' }}
     # Runs in parallel with Compile & Lint: this job builds everything it needs itself.
     timeout-minutes: 20
 
@@ -1139,7 +1141,7 @@ jobs:
 
   architecture-docs:
     name: Architecture docs
-    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 10
 
     env:
