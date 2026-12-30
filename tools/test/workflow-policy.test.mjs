@@ -720,3 +720,13 @@ test('the package coverage job gets a dedicated runner without dropping either f
     ['packages', 'functions-1', 'functions-2']
   );
 });
+
+test('wall-clock benchmarks run on an isolated hosted runner', () => {
+  const workflow = WORKFLOWS.find(({ name }) => name === 'workflows/ci.yml');
+  const job = workflow.doc.jobs['benchmark-baseline'];
+  assert.equal(job['runs-on'], 'ubuntu-latest');
+  assert.ok(
+    job.steps.some(({ run }) => run === 'node --test tools/test/wall-clock-perf-gate.test.mjs')
+  );
+  assert.ok(job.steps.some(({ run }) => run === 'node tools/test/run-wall-clock-gates.mjs'));
+});

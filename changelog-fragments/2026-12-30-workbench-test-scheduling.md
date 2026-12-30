@@ -2,3 +2,4 @@
 
 - Run Workbench test files one at a time to prevent render workers from competing with the 3D benchmark on shared runners (#3197).
 - Run package coverage on a dedicated runner to avoid contention during geometry tests (#3197).
+- Run wall-clock benchmarks on an isolated runner to keep other jobs from affecting the control measurements (#3197).
