@@ -16,7 +16,9 @@ if (tests.length === 0) {
   process.exit(1);
 }
 
-const result = spawnSync(process.execPath, ['--test', ...tests], {
+// Each test file can start several workers. Run files in series so worker startup
+// and the surface benchmark do not compete for CPU on shared runners.
+const result = spawnSync(process.execPath, ['--test', '--test-concurrency=1', ...tests], {
   cwd: root,
   stdio: 'inherit',
 });
