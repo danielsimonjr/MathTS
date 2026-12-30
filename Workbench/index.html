@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'self'; manifest-src 'self'; frame-src 'self'; style-src 'self' 'sha256-GicOukxZfglpNB6f34K126yq3UymfoywZFM/8IJvYEg=' 'sha256-fXCw0YAdryycIB06AVB6YZUtEFCpugbMpoOj49o+JXc='; style-src-attr 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>MathTS Workbench</title>
+    <meta name="theme-color" content="#006b60" />
+    <meta name="apple-mobile-web-app-title" content="MathTS" />
+    <meta name="workbench-build" content="729b265ef3c44748" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-180.png" />
+    <link rel="stylesheet" href="./app.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body class="web"><noscript>MathTS Workbench requires JavaScript to edit and run workbooks on this device.</noscript>
+    <header id="commands">
+      <div class="brand">
+        <b aria-hidden="true">Σ</b><strong>MathTS</strong> <span>Workbench</span>
+      </div>
+      <button
+        id="library-toggle"
+        title="Toggle library"
+        aria-label="Toggle library"
+        aria-controls="library"
+        aria-expanded="true"
+        data-icon="BookOpen"
+      ></button>
+      <button id="new" title="New workbook" data-icon="File"><span>New</span></button>
+      <button id="open" title="Open workbook" data-icon="FolderOpen"><span>Open</span></button>
+      <div class="split">
+        <button id="save" title="Save workbook" data-icon="Save"><span>Save</span></button>
+        <button
+          id="save-options"
+          data-icon="ChevronDown"
+          aria-label="Save options"
+          title="Save options"
+        ></button>
+      </div>
+      <div class="split">
+        <button
+          id="export"
+          data-icon="ExternalLink"
+          title="Export static HTML with available results"
+        >
+          <span>Export</span>
+        </button>
+        <button
+          id="export-options"
+          data-icon="ChevronDown"
+          aria-label="Export formats"
+          title="Export as HTML, LaTeX, PDF, Jupyter, JSON, Lean, DOT, Mermaid, or 3D"
+        ></button>
+      </div>
+      <div class="spacer"></div>
+      <button
+        id="run-all"
+        class="primary"
+        data-icon="Play"
+        title="Run all (Ctrl or Command + Shift + Enter)"
+      >
+        Run all
+      </button>
+      <button
+        id="run-cell"
+        class="outline"
+        data-icon="Play"
+        title="Run cell (Ctrl or Command + Enter)"
+      >
+        Run cell
+      </button>
+      <button id="stop" class="danger" data-icon="Square" hidden>Stop</button>
+      <button id="settings" data-icon="Settings" aria-label="Settings" title="Settings"></button>
+    </header>
+    <div class="workspace">
+      <aside id="library" aria-label="Library"></aside>
+      <main>
+        <nav aria-label="Open workbooks" id="tabs"></nav>
+        <section id="toolbar" aria-label="Worksheet commands">
+          <h1><button id="title" title="Rename workbook"></button></h1>
+          <span id="count"></span>
+          <div class="spacer"></div>
+          <div class="mode" role="group" aria-label="Editor view">
+            <button
+              id="notebook-mode"
+              aria-pressed="true"
+              title="Show notebook (Ctrl or Command + E)"
+            >
+              Notebook
+            </button>
+            <button
+              id="source-mode"
+              aria-pressed="false"
+              title="Edit selected cell in FourJS (Ctrl or Command + E)"
+            >
+              Source
+            </button>
+          </div>
+          <button
+            class="outline"
+            id="viz-toggle"
+            data-icon="ChartNoAxesCombined"
+            title="Toggle dependency graph and 3D visualization pane"
+            aria-expanded="false"
+            aria-controls="viz-drawer"
+          >
+            <span>Graph</span>
+          </button>
+          <button class="outline" id="add" title="Add cell" data-icon="Plus">
+            <span>Add cell</span>
+          </button>
+          <button id="undo" title="Undo" aria-label="Undo" data-icon="Undo2"></button>
+          <button id="redo" title="Redo" aria-label="Redo" data-icon="Redo2"></button>
+          <button
+            id="navigator-toggle"
+            data-icon="PanelRight"
+            title="Toggle navigator (Ctrl or Command + P to find cells)"
+            aria-label="Toggle navigator"
+            aria-expanded="true"
+            aria-controls="inspector"
+          ></button>
+        </section>
+        <section class="sheet" aria-label="Worksheet">
+          <div id="rows"></div>
+          <div id="source-space" hidden></div>
+        </section>
+        <section id="viz-drawer" aria-label="Visualization pane" hidden></section>
+        <div id="keypad"></div>
+        <div id="convert"></div>
+      </main>
+      <aside id="inspector" aria-label="Workbook navigator"></aside>
+    </div>
+    <footer>
+      <span id="state" role="status"></span><span id="selection"></span>
+      <div class="spacer"></div>
+      <label><select id="precision" aria-label="Result precision"></select></label>
+      <label
+        ><select id="angle" aria-label="Keypad angle units" title="Applies to keypad trigonometry">
+          <option>Radians</option>
+          <option>Degrees</option>
+        </select></label
+      >
+    </footer>
+    <dialog id="modal" aria-labelledby="heading">
+      <div class="dialog-head">
+        <h2 id="heading"></h2>
+        <button id="dismiss" aria-label="Close dialog" data-icon="X"></button>
+      </div>
+      <form id="fields" method="dialog"></form>
+    </dialog>
+  </body>
+</html>
