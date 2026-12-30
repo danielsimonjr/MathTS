@@ -667,7 +667,9 @@ jobs:
     name: ${{ matrix.check }}
     needs: test-plan
     if: needs.test-plan.outputs.expected_22 == 'success'
-    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    # The full-suite "others" lane budgets workers against the entire CPU count.
+    # Keep the timing and export tests off hosts shared with other jobs.
+    runs-on: ${{ matrix.lane == 'others' && 'ubuntu-latest' || github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     # Runs in parallel with Compile & Lint: this job builds everything it needs itself.
     # The full tier has four lanes on each Node version (tools/test/plan-node-test-lanes.mjs):
     # the functions suite, the two halves of the compat suite, and every other item. As one job
@@ -800,7 +802,7 @@ jobs:
     name: ${{ matrix.check }}
     needs: test-plan
     if: needs.test-plan.outputs.expected_24 == 'success'
-    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ${{ matrix.lane == 'others' && 'ubuntu-latest' || github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 50
     strategy:
       fail-fast: false

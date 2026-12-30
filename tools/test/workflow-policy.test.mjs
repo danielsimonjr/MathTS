@@ -730,3 +730,15 @@ test('wall-clock benchmarks run on an isolated hosted runner', () => {
   );
   assert.ok(job.steps.some(({ run }) => run === 'node tools/test/run-wall-clock-gates.mjs'));
 });
+
+test('Node 22 and 24 isolate the full-suite lane with the timing and export tests', () => {
+  const workflow = WORKFLOWS.find(({ name }) => name === 'workflows/ci.yml');
+  for (const key of ['test-22', 'test-24']) {
+    const job = workflow.doc.jobs[key];
+    assert.match(job['runs-on'], /matrix\.lane == 'others' && 'ubuntu-latest' \|\|/, key);
+    assert.ok(
+      job.steps.some(({ env }) => env?.RUN_VITEST_NODE_LANE === '${{ matrix.lane }}'),
+      key
+    );
+  }
+});
