@@ -11,7 +11,7 @@ ESM-only npm workspaces monorepo. It accelerates computation through an Assembly
 WASM backend, a WebWorker parallel-execution layer (`ComputePool`), and optional
 WebGPU paths (caller opt-in, f32). Each kernel picks JS, workers, WASM, or GPU
 from measured thresholds — not one fixed cascade.
-Of the **32 workspace packages**, **30 are on npm** under the `@danielsimonjr/mathts-*` scope.
+The [workspace manifest](./package.json) lists packages in the `@danielsimonjr/mathts-*` scope.
 The [CAS workspace](cas/README.md) is available from source. The [Lean workspace](lean/README.md)
 is private. See the [package guides](docs/api/README.md) for imports and examples.
 
@@ -59,12 +59,16 @@ level, so `require()` of it throws `ERR_REQUIRE_ASYNC_MODULE`; use `import()` fo
 
 ```bash
 npm install @danielsimonjr/mathts-compat
+# or
+bun add @danielsimonjr/mathts-compat
 ```
 
 ### Typed-function API (recommended for new projects)
 
 ```bash
 npm install @danielsimonjr/mathts-core @danielsimonjr/mathts-functions
+# or
+bun add @danielsimonjr/mathts-core @danielsimonjr/mathts-functions
 ```
 
 Add optional packages as needed:
@@ -74,6 +78,11 @@ npm install @danielsimonjr/mathts-matrix   # DenseMatrix, SparseMatrix
 npm install @danielsimonjr/mathts-parallel  # ComputePool, parallel ops
 npm install @danielsimonjr/mathts-tensor    # rank-N tensors
 npm install @danielsimonjr/mathts-autograd  # forward + reverse-mode AD
+# or
+bun add @danielsimonjr/mathts-matrix   # DenseMatrix, SparseMatrix
+bun add @danielsimonjr/mathts-parallel  # ComputePool, parallel ops
+bun add @danielsimonjr/mathts-tensor    # rank-N tensors
+bun add @danielsimonjr/mathts-autograd  # forward + reverse-mode AD
 ```
 
 Or install a single focused domain package:
@@ -96,6 +105,24 @@ npm install @danielsimonjr/mathts-fusion        # fusion rings and modular data
 npm install @danielsimonjr/mathts-knots         # oriented diagrams and link polynomials
 npm install @danielsimonjr/mathts-lie           # root systems and Lie characters
 npm install @danielsimonjr/mathts-topology      # finite complexes, homology and persistence
+# or
+bun add @danielsimonjr/mathts-numbers       # Complex, Fraction, BigNumber
+bun add @danielsimonjr/mathts-units         # Unit / dimensional analysis
+bun add @danielsimonjr/mathts-matrix @danielsimonjr/mathts-linalg  # matrices + decompositions
+bun add @danielsimonjr/mathts-arithmetic    # add, multiply, sqrt, …
+bun add @danielsimonjr/mathts-trigonometry  # sin, cos, tan, …
+bun add @danielsimonjr/mathts-statistics    # mean, variance, quantile, …
+bun add @danielsimonjr/mathts-signal        # FFT, convolution, filters, …
+bun add @danielsimonjr/mathts-image         # Image filtering, morphology, transforms, …
+bun add @danielsimonjr/mathts-parser        # expression parser
+bun add @danielsimonjr/mathts-ast           # expression AST nodes
+bun add @danielsimonjr/mathts-evaluator     # compile / evaluate expressions
+bun add @danielsimonjr/mathts-geometry      # distances, hulls, transforms
+bun add @danielsimonjr/mathts-algebra       # exact algebra, tableaux, groups and posets
+bun add @danielsimonjr/mathts-fusion        # fusion rings and modular data
+bun add @danielsimonjr/mathts-knots         # oriented diagrams and link polynomials
+bun add @danielsimonjr/mathts-lie           # root systems and Lie characters
+bun add @danielsimonjr/mathts-topology      # finite complexes, homology and persistence
 ```
 
 ---
@@ -265,7 +292,7 @@ override is merged over the defaults per op (set an op to `undefined` to send it
 
 ## Architecture
 
-### Packages
+### Selected packages
 
 | Package                                | Role                                                                                                                                                              |
 | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -287,6 +314,7 @@ override is merged over the defaults per op (set an op to `undefined` to send it
 | `@danielsimonjr/mathts-parallel`       | ComputePool; 40+ parallel ops; Int32Array bitwise dispatch                                                                                                        |
 | `@danielsimonjr/mathts-expression`     | Expression parser, compiler, sandboxed evaluator (15 node classes + `Node` base)                                                                                  |
 | `@danielsimonjr/mathts-workbook`       | `.mtsw` YAML and [`.mdz` workbooks](workbook/README.md#native-mdz-workbooks), reactive runtime and CLI                                                            |
+| `@danielsimonjr/mathts-workbench`      | [Workbench](./workbench/README.md), desktop host, document model, preview and export                                                                              |
 | `@danielsimonjr/mathts-compat`         | mathjs API compatibility shim (`create(all)`)                                                                                                                     |
 | `@danielsimonjr/mathts-wasm`           | AssemblyScript WASM kernels — the sole WASM backend (functions + matrix)                                                                                          |
 | `@danielsimonjr/mathts-plot`           | 2D/3D plotting; SVG/TikZ + PNG/PDF render bridge; workbook chart adapter                                                                                          |
@@ -308,16 +336,16 @@ core, functions, expression, plot <- workbook
 core, matrix, functions, parallel <- compat
 ```
 
-Zero circular dependencies (verified by `tools/create-dependency-graph`).
+The [package diagram](./docs/Architecture/ARCHITECTURE.md#package-dependency-graph) shows selected manifest dependencies.
+The [repository graph](./docs/Architecture/repo-tools/DEPENDENCY_GRAPH.md) also shows file-level cycles.
 
 ### Acceleration tiers (per kernel, not one cascade)
 
 Dispatch is **measured per operation**, not a single JS → WASM → worker ladder:
 
-- **Matrix** (`BackendManager`): JS and WASM only (per-op thresholds — e.g.
-  `multiply` uses `rows * cols * inner >= 256` for WASM; decompositions use
-  WASMBackend `minElements` 100). No GPU backend in the manager; explicit
-  `gpuMatmul` / related exports call `gpuMatrixBackend` directly (see below).
+- **Matrix** uses JavaScript and WASM through `BackendManager`.
+  The [default multiply threshold](./matrix/src/backends/config.ts) is 13,824 for `rows(A) × cols(A) × cols(B)`.
+  See [backend selection](./docs/Architecture/DATAFLOW.md#2-matrix-backend-selection-flow) for the dense path and separate GPU entry points.
 - **Workers** (`ComputePool`): global fallback threshold 50,000 elements, but most
   element-wise ops and reductions are `'never'`; `matmul` engages at 4,096 elements
   (defaults in `parallel/src/ComputePool.ts`).
@@ -340,9 +368,9 @@ the AssemblyScript stub runtime, which never frees: the `functions` bridges rese
 heap after each call and the matrix kernels work in caller-provided buffers, so
 repeated calls do not grow memory.
 
-| Backend       | Class | Source          | Binary           | Use                                                                                                     |
-| ------------- | ----- | --------------- | ---------------- | ------------------------------------------------------------------------------------------------------- |
-| `WASMBackend` | AS    | `assembly/src/` | `mathts-as.wasm` | SIMD matmul (≥256 elems) + LU/QR/Cholesky/inverse/determinant; element-wise/transpose/eig/svd run on JS |
+| Backend       | Class | Source          | Binary           | Use                                                                                                                     |
+| ------------- | ----- | --------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `WASMBackend` | AS    | `assembly/src/` | `mathts-as.wasm` | SIMD matmul and direct backend methods for LU/QR/Cholesky/inverse/determinant; element-wise/transpose/eig/svd run on JS |
 
 SHA-384 integrity verification of the AS binary is enforced before instantiation.
 
@@ -417,7 +445,7 @@ cd functions && bunx vitest run
 
 ## Status
 
-MathTS is an actively developed monorepo of 32 workspace packages.
+The [workspace guide](./docs/Architecture/OVERVIEW.md#packages) maps each package to its source directory.
 The dependency graph has **1 runtime circular dependency** (verified by
 `tools/create-dependency-graph` and `repo-tools check`; see
 `docs/Architecture/DEPENDENCY_GRAPH.md`, which `bun run docs:deps` generates and the
@@ -473,10 +501,13 @@ message conventions (Conventional Commits), and the pre-commit hook setup.
 
 ## Documentation
 
+Open the [architecture folder](./docs/Architecture/) for the design guides and [repo-tools reports](./docs/Architecture/repo-tools/).
+See the [regeneration instructions](./docs/README.md#architecture-reports) for the two graph generators.
+
 | Document                                                                               | Contents                                                                  |
 | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
 | [`CHANGELOG.md`](./CHANGELOG.md)                                                       | Full change history                                                       |
-| [`docs/Architecture/OVERVIEW.md`](./docs/Architecture/OVERVIEW.md)                     | Package metrics, two-layer code architecture                              |
+| [`docs/Architecture/OVERVIEW.md`](./docs/Architecture/OVERVIEW.md)                     | Workspace packages and execution paths                                    |
 | [`docs/Architecture/ARCHITECTURE.md`](./docs/Architecture/ARCHITECTURE.md)             | Component design, circular-dependency audit                               |
 | `docs/Architecture/DEPENDENCY_GRAPH.md` (generated, not committed)                     | Generated dependency graph                                                |
 | `docs/Architecture/TEST_COVERAGE.md` (generated, not committed)                        | Per-file coverage report                                                  |

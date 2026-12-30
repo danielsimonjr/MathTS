@@ -1,10 +1,8 @@
 # MathTS — Component Reference
 
-A TypeScript rewrite of mathjs with WASM / WebGPU / WebWorker acceleration, organized as a Turborepo
-monorepo of 31 ESM-only workspaces. This document is the component-level map: what each package is for, its
-key exported types, and how the packages depend on one another. For the always-current dependency data see
-the generated `DEPENDENCY_GRAPH.md` (`bun run docs:deps` writes it; the repository does not commit it); for the higher-level narrative see
-[`ARCHITECTURE.md`](./ARCHITECTURE.md).
+The [workspace guide](OVERVIEW.md#packages) lists package names and directories.
+Use the [repository graph](repo-tools/DEPENDENCY_GRAPH.md) for imports and the [design guide](ARCHITECTURE.md) for the build.
+The [source inventory](repo-tools/FILE_INVENTORY.md) also covers tests and tools.
 
 ## Table of Contents
 
@@ -29,30 +27,15 @@ in the middle, the large `functions` and `expression` graphs above them, and app
 (`workbook`, `compat`, `plot`) at the top. Acceleration is a three-tier model — pure JS everywhere, an
 AssemblyScript WASM backend where SIMD wins, and an experimental WebGPU tier — selected per operation.
 
-```
-┌────────────────────────────────────────────────────────────────────────────┐
-│  App / adapters   │  workbook (43) · compat (182) · plot (22)              │
-├────────────────────────────────────────────────────────────────────────────┤
-│  Function graph   │  functions (535)          expression (487)             │
-│                   │  statistics (133)                                      │
-├────────────────────────────────────────────────────────────────────────────┤
-│  Domain kernels   │  arithmetic (74) · trigonometry (33) · geometry (41)   │
-│                   │  numbers (5)                                           │
-├────────────────────────────────────────────────────────────────────────────┤
-│  Numeric / accel  │  matrix (118) · tensor (27) · autograd (14) ·          │
-│                   │  parallel (13)                                         │
-├────────────────────────────────────────────────────────────────────────────┤
-│  Core             │  core (209)  — types · typed bindings · factory        │
-├────────────────────────────────────────────────────────────────────────────┤
-│  Shared leaves    │  gpu (9, WebGPU foundation) · assembly (33, AS/WASM)   │
-├────────────────────────────────────────────────────────────────────────────┤
-│  Forked runtime   │  typed-function (7) · workerpool (22)                  │
-└────────────────────────────────────────────────────────────────────────────┘
-   (parenthesised numbers are src/*.ts file counts)
-
-   Focused re-export surfaces (1 file each): parser · ast · evaluator · units ·
-   linalg
-```
+| Role                                 | Components                                                                |
+| ------------------------------------ | ------------------------------------------------------------------------- |
+| Interactive documents                | `workbench`, `workbook`, `plot`                                           |
+| Expressions and symbolic computation | `expression`, `functions`, `cas` and the private `lean` integration       |
+| Domain libraries                     | `arithmetic`, `trigonometry`, `geometry`, `statistics`, `signal`, `image` |
+| Discrete and exact mathematics       | `algebra`, `topology`, `lie`, `knots`, `fusion`                           |
+| Numeric storage and execution        | `core`, `numbers`, `matrix`, `tensor`, `autograd`, `parallel`             |
+| Shared runtime and acceleration      | `typed-function`, `gpu`, `assembly`                                       |
+| Focused entries and compatibility    | `parser`, `ast`, `evaluator`, `units`, `linalg`, `compat`                 |
 
 ---
 
@@ -100,9 +83,9 @@ for back-compat.
 ### @danielsimonjr/mathts-wasm (`assembly/`)
 
 **Purpose**: The AssemblyScript source for the **sole** WASM backend of the repo (`mathts-as.wasm`) — SIMD
-`f64x2` matrix multiply (reached via `backendManager` / `wasmBackend` / `Tensor.matMul`; public
-`DenseMatrix.multiply` and `lu`/`qr`/`cholesky` stay JS) plus dense LU/QR/Cholesky/inverse/determinant
-kernels on `WASMBackend` for direct callers, and the `functions` special/FFT kernels.
+`f64x2` matrix multiplication through `backendManager` and the [dense multiply hook](../../matrix/src/backends/register-backends.ts).
+Direct callers can use `WASMBackend` for LU, QR, Cholesky, inverse and determinant calculations.
+The `functions` package also uses special function and FFT kernels.
 
 ```
 asc src/index.ts  →  mathts-as.wasm   (built by `bun run build:wasm`)
@@ -241,14 +224,14 @@ kernels. The middle tier of the acceleration model.
 ```typescript
 export class ComputePool          // the pool `functions` parallel ops use (matmul/transpose/matvec/outer)
 export class ThresholdDispatcher  // decides serial vs parallel by size
-export class WorkerPool           // execute(task, { timeoutMs }) — terminates + replaces hung workers
+// Internal WorkerPool executes tasks and replaces workers that time out.
 export const computePool          // shared instance
 
 // worker kernels: parallelAdd/parallelCos/… + bitwise (bitAnd/bitOr/bitXor/leftShift/…) over Int32Array
 export function chunkArray, calculateOptimalChunks, mergeFloat64Chunks, dispatch
 ```
 
-Depends on `workerpool` and `core` (core only for stable numeric primitives — still **not** `matrix`). The
+The package depends on `core` and keeps worker management in `parallel/src/workerpool/`. The
 `WorkerPool` timeout/replacement plumbing is a security invariant — do not remove it. Tensordot walks
 `forEachMultiIndex` from `src/workerpool/` (no local `_forEachIndex`). `dot` / `distance` share `gatedBinary`
 (`pairwiseDot` / `scaledDistance` sequential; worker methods parallel); `bitAnd` / `bitOr` / `bitXor`
@@ -359,7 +342,7 @@ installed without the functions package. The functions entry forwards the same b
 
 **Batch compile / gradients / fitting / Pareto / node bridge / numeric equivalence** live in `functions` (`scalar-compile.ts` for `compileScalar` and `compileScalarGradient`, `fit-scalar.ts` for `fitScalarParameters`, `scalar-node-bridge.ts`, `pareto-front.ts`, `numeric-equivalence.ts`). `numericallyEquivalent` samples with `SeededRng.next`, evaluates via `compileScalar`, and compares with core `nearlyEqual` (`consistent` is evidence, not proof).
 
-Depends on `core`. The 477-file graph includes the full evaluator; `sandbox/sandbox.test.ts` is the
+The evaluator depends on `core`. `sandbox/sandbox.test.ts` is the
 regression guard for safe-access. `RelationalNode` `_toString` / `_toTex` share `renderRelational`
 (one precedence walk; string joins `' ' + op + ' '`, TeX uses `latexOperators` and `\left(\right)`
 wraps). `filterTransform` / `forEachTransform` share `prepareTransformArrayAndCallback` for collection
@@ -428,7 +411,7 @@ Depends on `core`, `functions`, `expression`.
 
 ## Arithmetic
 
-`@danielsimonjr/mathts-arithmetic` depends on core, matrix and parallel. Its root re-exports 46 bindings, including `typedArithmetic`. The functions host shares these bindings, factory creators and the activated scope through `/internal`.
+`@danielsimonjr/mathts-arithmetic` depends on core, matrix and parallel. Its root exports `typedArithmetic`. The functions host shares these bindings, factory creators and the activated scope through `/internal`.
 
 Arithmetic uses the matrix factories for division, powers, norms and dot products.
 Its typed reductions handle numeric data directly and use scalar folds for exact inputs
@@ -438,15 +421,14 @@ the identity of the typed exports across both entry points.
 
 ## Trigonometry
 
-`@danielsimonjr/mathts-trigonometry` depends on core and matrix. Its 20 root bindings include the typed functions and `typedTrigonometry`. The functions package imports those bindings and uses the factory creators from `/internal`.
+`@danielsimonjr/mathts-trigonometry` depends on core and matrix. Its root bindings include the typed functions and `typedTrigonometry`. The functions package imports those bindings and uses the factory creators from `/internal`.
 
 ## Geometry
 
-`@danielsimonjr/mathts-geometry` (`geometry/`, 39 src files) depends on `core`, `matrix`, `parallel` and
-`trigonometry`. It owns the native geometry kernels: distances and nearest-neighbour queries, convex
-hulls and tessellations (Delaunay, Voronoi), polygon predicates and mass properties, intersections,
-shapes, and spatial transforms including quaternions (`geometry/src/transforms/quaternion.ts`).
-`functions`, `compat` and the native statistics kernels in `statistics` depend on it.
+`@danielsimonjr/mathts-geometry` depends on `core`, `matrix`, `parallel` and `trigonometry`.
+The package provides distances, nearest-neighbour queries, convex hulls, Delaunay triangulations and Voronoi diagrams.
+Other kernels cover polygon predicates, mass properties, intersections, shapes and [quaternion transforms](../../geometry/src/transforms/quaternion.ts).
+The `functions`, `compat` and `statistics` packages depend on geometry.
 
 ## Statistics
 
@@ -485,67 +467,32 @@ These entry points expose a subset of a parent package. Signal and units also ow
 
 ## Component Dependencies
 
-Per-package edges (source of truth: each `package.json`; generated form:
-`DEPENDENCY_GRAPH.md`, not committed). `dependency-graph.json` reports
-1 runtime circular dependency and 1 type-only circular dependency; `repo-tools map` reports
-1 runtime and 2 type-only (see the Verification table).
+The [package diagram](ARCHITECTURE.md#package-dependency-graph) shows selected dependency chains.
+Use [the export report](repo-tools/package-export-surfaces.json) to check which package entry exposes a name.
 
-```
-typed-function
-    └── core
-
-workerpool
-    └── parallel ── core
-
-core
-    ├── expression ─────────────── (parser · ast · evaluator re-export expression)
-    ├── matrix ── parallel · gpu ─ (linalg re-exports matrix)
-    │     ├── tensor
-    │     │     └── autograd ── (also → core)
-    │     ├── arithmetic ── parallel
-    │     └── trigonometry ── geometry ── parallel
-    │             └── statistics ── arithmetic · core/special · geometry · matrix · parallel
-    ├── topology ── algebra, matrix, geometry
-    ├── lie ── algebra, core
-    ├── knots ── algebra
-    ├── fusion ── algebra
-    ├── algebra ── core, matrix
-    ├── image ── geometry · matrix · signal
-    ├── signal ── arithmetic · geometry · gpu · matrix · parallel · statistics · trigonometry
-    ├── functions ── arithmetic · trigonometry · geometry · statistics
-    │     │            · matrix · parallel · expression · gpu · signal · image · units
-    │     ├── plot ── expression ── (also → core)
-    │     └── workbook ── expression · plot ── (also → core)
-    ├── numbers · units          (numbers re-exports core types; ./internal owns decimal kernels)
-    └── compat ── expression · functions · geometry · matrix · numbers · parallel · statistics
-
-gpu          ← matrix                 (shared WebGPU foundation)
-assembly     → mathts-as.wasm         (built artifact loaded by functions + matrix)
-```
-
-Read the arrows as "depends on / is built on": `core → typed-function`; `functions → core · matrix ·
-parallel · expression · gpu`; `workbook → core · functions · expression · plot`. Cross-package duplication is held
-at zero by the `check:duplicates` pre-commit gate (see [`ARCHITECTURE.md`](./ARCHITECTURE.md) and the
-`duplicate-symbols` report).
+- [CAS](../../cas/src/index.ts) imports the functions host's symbolic entry.
+  [The domain](../../cas/src/domain/index.ts) includes `worksheet`, `symbolicEvaluate` and `solveBlock`.
+- The [private Lean entry](../../lean/src/index.ts) joins certificate and witness writers with the reader.
+  See [Lean integration](lean.md) for usage.
+- [Workbench](../../workbench/index.mts) exposes `Sheet` for document state and `DesktopHost` for file and worker operations.
+  The [host](../../workbench/host.mts) sends validated snapshots to the [worker](../../workbench/worker.mts).
+  The worker uses the workbook executor. See [desktop execution](DATAFLOW.md#desktop-execution).
+- The [parallel workspace](../../parallel/package.json) depends on core.
+  The worker pool lives inside the package. Matrix depends on parallel.
 
 ---
 
 **Maintained By**: Daniel Simon Jr.
 
-## Verification
-
-`repo-tools map` generates these values.
-Regenerate: `repo-tools map . --out=<dir>` · Check: `repo-tools check . --docs=docs/Architecture`
-
-> **No table here claims a file, export, line or reachability count.** The tables give
-> structure and cycle counts only. The generated `FILE_INVENTORY.md` and `unused-analysis.md`
-> give the file, export and reachability figures: run `bun run docs:deps` to produce them.
-> The repository does not commit them, and the gate does not check them.
-
-| Claim        | Value | Source                                                                                                       |
-| ------------ | ----- | ------------------------------------------------------------------------------------------------------------ |
-| totalModules | 6     | `repo-tools map . --out=<tmp>`, `statistics` of its dependency-graph.json; `repo-tools check` fails on drift |
-
 ## Exact algebra and combinatorics
 
 `@danielsimonjr/mathts-algebra` uses core for Fraction and matrix for exact Hermite and Smith forms. Group abelianization uses integer cokernels. Character tables use the cyclotomic field operations. Diagram and Hecke products use exact Laurent coefficients. Schur functions use sparse Laurent polynomials. Young tableaux and finite orders need no external dependencies. The existing functions factories stay in their own package. See the [API](../api/algebra.md).
+
+## Verification
+
+Run `bun run tools:deps` to update the [repository reports](repo-tools/).
+Run `repo-tools check . --docs=docs/Architecture` to verify the table against a fresh graph.
+
+| Claim        | Value | Source                                               |
+| ------------ | ----- | ---------------------------------------------------- |
+| totalModules | 6     | [Repository graph](repo-tools/dependency-graph.json) |

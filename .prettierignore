@@ -68,3 +68,9 @@ docs/Architecture/function-inventory.json
 docs/Architecture/FUNCTION_INVENTORY.md
 
 lean/lake/.lake/
+
+# Keep the generated test report compact. Prettier
+# expands JSON indentation and pads inventory and test tables to the longest row.
+docs/Architecture/repo-tools/FILE_INVENTORY.md
+docs/Architecture/repo-tools/test-coverage.json
+docs/Architecture/repo-tools/TEST_COVERAGE.md
