@@ -551,7 +551,7 @@ test('Linux builds, source checks and test matrices share the fork-safe runner s
   const selector = ci.jobs.compile['runs-on'];
   assert.match(
     selector,
-    /head\.repo\.full_name != github\.repository && 'ubuntu-latest' \|\| vars\.CI_RUNNER/
+    /github\.event_name == 'pull_request' && github\.event\.pull_request\.head\.repo\.full_name != github\.repository && 'ubuntu-latest' \|\| vars\.CI_RUNNER \|\| 'ubuntu-latest'/
   );
   for (const id of [
     'test-22',
@@ -559,11 +559,35 @@ test('Linux builds, source checks and test matrices share the fork-safe runner s
     'coverage-packages',
     'source-checks',
     'compile-result',
-    ...builtChecks,
+    'surface-checks',
+    'site-checks',
+    'production-checks',
   ]) {
     assert.equal(ci.jobs[id]['runs-on'], selector, id);
   }
+  assert.equal(ci.jobs['package-checks']['runs-on'], 'ubuntu-latest');
+  assert.equal(
+    ci.jobs['package-checks'].env?.MATHTS_CONSUMER_TARBALLS_DIR,
+    '${{ runner.temp }}/mathts-consumer-tarballs'
+  );
   assert.equal(ci.env.TURBO_CONCURRENCY, '2');
+  for (const { name, doc } of WORKFLOWS) {
+    if (['workflows/site.yml', 'workflows/workbench-installers.yml'].includes(name)) {
+      for (const job of Object.values(doc.jobs ?? {})) {
+        assert.doesNotMatch(String(job['runs-on']), /vars\.CI_RUNNER/, name);
+      }
+    }
+    if (!Object.hasOwn(doc.on ?? {}, 'pull_request')) continue;
+    for (const job of Object.values(doc.jobs ?? {})) {
+      const runner = String(job['runs-on']);
+      if (!runner.includes('vars.CI_RUNNER')) continue;
+      assert.match(
+        runner,
+        /github\.event_name == 'pull_request' && github\.event\.pull_request\.head\.repo\.full_name != github\.repository && '(ubuntu-[^']+)' \|\| vars\.CI_RUNNER \|\| '\1'/,
+        name
+      );
+    }
+  }
 });
 
 bashTest('Compile & Lint requires the build, source checks and all planned checks', () => {

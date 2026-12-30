@@ -44,7 +44,7 @@ env:
 jobs:
   compile:
     name: Development build, typecheck and lint
-    runs-on: ${{ github.event.pull_request.head.repo.full_name && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 25
     outputs:
       non_code: ${{ steps.changes.outputs.non_code }}
@@ -180,7 +180,7 @@ jobs:
     name: Published package comparison
     needs: compile
     if: needs.compile.outputs.non_code != 'true'
-    runs-on: ${{ github.event.pull_request.head.repo.full_name && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 25
     steps:
       - *build-checkout
@@ -233,7 +233,7 @@ jobs:
     name: Dependency graph, site and bundle checks
     needs: compile
     if: needs.compile.outputs.non_code != 'true'
-    runs-on: ${{ github.event.pull_request.head.repo.full_name && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 25
     steps:
       - *build-checkout
@@ -318,7 +318,7 @@ jobs:
     name: Production build and tool checks
     needs: compile
     if: needs.compile.outputs.non_code != 'true'
-    runs-on: ${{ github.event.pull_request.head.repo.full_name && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 25
     steps:
       - *build-checkout
@@ -450,8 +450,11 @@ jobs:
     name: Release and consumer checks
     needs: compile
     if: needs.compile.outputs.non_code != 'true'
-    runs-on: ${{ github.event.pull_request.head.repo.full_name && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 25
+    env:
+      MATHTS_CONSUMER_TARBALLS_DIR: ${{ runner.temp }}/mathts-consumer-tarballs
+      npm_config_prefer_offline: 'true'
     steps:
       - *build-checkout
       - *build-bun
@@ -483,6 +486,10 @@ jobs:
           node tools/test/check-compat-clones.mjs
           node --test tools/test/check-export-lock.test.mjs
           node tools/test/check-export-lock.mjs
+
+      # Pack once and share the tarballs across the three packed-consumer steps below.
+      - name: Prepare shared consumer tarball folder
+        run: rm -rf "$MATHTS_CONSUMER_TARBALLS_DIR" && mkdir -p "$MATHTS_CONSUMER_TARBALLS_DIR"
 
       # Pack every published package, install the tarballs into a fresh consumer project and
       # type-check every public entry point with skipLibCheck: false. The repo's own typecheck
@@ -517,7 +524,7 @@ jobs:
   source-checks:
     name: Formatting and repository checks
     needs: test-plan
-    runs-on: ${{ github.event.pull_request.head.repo.full_name && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 25
     steps:
       - name: Checkout
@@ -571,7 +578,7 @@ jobs:
     name: Compile & Lint
     needs: [compile, source-checks, surface-checks, site-checks, production-checks, package-checks]
     if: always()
-    runs-on: ${{ github.event.pull_request.head.repo.full_name && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     steps:
       - name: Require every planned check
         env:
@@ -692,7 +699,7 @@ jobs:
   # parallel. The named rollups require each matrix to match this plan exactly.
   test-plan:
     name: Select Node test lanes
-    runs-on: ${{ github.event.pull_request.head.repo.full_name && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     outputs:
       non_code: ${{ steps.changes.outputs.non_code }}
       docs_gates: ${{ steps.changes.outputs.docs_gates }}
@@ -746,10 +753,10 @@ jobs:
     name: ${{ matrix.check }}
     needs: test-plan
     if: needs.test-plan.outputs.expected_22 == 'success'
-    runs-on: ${{ github.event.pull_request.head.repo.full_name && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     # Runs in parallel with Compile & Lint: this job builds everything it needs itself.
-    # The full tier has eight lanes per Node version (tools/test/plan-node-test-lanes.mjs).
-    # Four run compat, two run functions and two divide the rest. As one job
+    # The full tier has ten lanes per Node version (tools/test/plan-node-test-lanes.mjs).
+    # Four run compat, four run functions and two divide the rest. As one job
     # it took 37 to more than 50 minutes on a 4-core runner, and on 2026-12-23 it was cancelled
     # at the limit with no failed test.
     # The limit is a hang guard, not a performance budget: runner speed varies by 1.75x.
@@ -764,7 +771,7 @@ jobs:
       # Coverage job. The packaging checks run once, in the Compile & Lint job (#1356).
       fail-fast: false
       # On the shared runner, start one job per Node version at a time.
-      max-parallel: ${{ vars.CI_RUNNER && (!github.event.pull_request.head.repo.full_name || github.event.pull_request.head.repo.full_name == github.repository) && 1 || 8 }}
+      max-parallel: ${{ vars.CI_RUNNER && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && 1 || 8 }}
       matrix: ${{ fromJSON(needs.test-plan.outputs.matrix) }}
 
     steps: &node-test-steps
@@ -893,11 +900,11 @@ jobs:
     name: ${{ matrix.check }}
     needs: test-plan
     if: needs.test-plan.outputs.expected_24 == 'success'
-    runs-on: ${{ github.event.pull_request.head.repo.full_name && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 50
     strategy:
       fail-fast: false
-      max-parallel: ${{ vars.CI_RUNNER && (!github.event.pull_request.head.repo.full_name || github.event.pull_request.head.repo.full_name == github.repository) && 1 || 8 }}
+      max-parallel: ${{ vars.CI_RUNNER && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && 1 || 8 }}
       matrix: ${{ fromJSON(needs.test-plan.outputs.matrix24) }}
     steps: *node-test-steps
 
@@ -905,7 +912,7 @@ jobs:
     name: Test (24.x)
     needs: [test-plan, test-24]
     if: always()
-    runs-on: ${{ github.event.pull_request.head.repo.full_name && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     steps:
       - name: Require the complete planned matrix
         env:
@@ -920,7 +927,7 @@ jobs:
     name: Test (22.x)
     needs: [test-plan, test-22]
     if: always()
-    runs-on: ${{ github.event.pull_request.head.repo.full_name && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     steps:
       - name: Require the complete planned matrix
         env:
@@ -945,7 +952,7 @@ jobs:
     name: Coverage (${{ matrix.part }})
     needs: test-plan
     if: needs.test-plan.outputs.expected_coverage == 'success'
-    runs-on: ${{ github.event.pull_request.head.repo.full_name && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -1027,7 +1034,7 @@ jobs:
     name: Coverage (compat shard ${{ matrix.shard }}/3)
     needs: test-plan
     if: needs.test-plan.outputs.expected_coverage == 'success'
-    runs-on: ${{ github.event.pull_request.head.repo.full_name && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -1081,7 +1088,7 @@ jobs:
     name: Coverage
     needs: [test-plan, coverage-packages, coverage-compat]
     if: always()
-    runs-on: ${{ github.event.pull_request.head.repo.full_name && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 15
 
     steps:
@@ -1175,7 +1182,7 @@ jobs:
     name: Browser (WebGPU smoke)
     needs: test-plan
     # Noble package list in playwright-chromium-apt-packages.mjs; ubuntu-latest may be >24.04.
-    runs-on: ${{ github.event.pull_request.head.repo.full_name && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-24.04' || vars.CI_RUNNER || 'ubuntu-24.04' }}
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-24.04' || vars.CI_RUNNER || 'ubuntu-24.04' }}
     # Runs in parallel with Compile & Lint: this job builds everything it needs itself.
     timeout-minutes: 20
 
@@ -1236,7 +1243,7 @@ jobs:
 
   architecture-docs:
     name: Architecture docs
-    runs-on: ${{ github.event.pull_request.head.repo.full_name && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 10
 
     env:

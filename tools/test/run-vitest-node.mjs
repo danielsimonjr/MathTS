@@ -78,16 +78,19 @@ const changedFlags =
   changedSince === undefined ? [] : [`--changed=${changedSince}`, '--passWithNoTests'];
 const FUNCTION_SHARDS = 4;
 const lane = process.env.RUN_VITEST_NODE_LANE ?? 'all';
-const splitFunctions = lane === 'functions-first' || lane === 'functions-last';
+const singleFunctionsShard = /^functions-[1-4]$/.test(lane);
+const splitFunctions =
+  lane === 'functions-first' || lane === 'functions-last' || singleFunctionsShard;
 const singleCompatShard = /^compat-[1-4]$/.test(lane);
+const singleShard = singleFunctionsShard || singleCompatShard;
 const defaultConcurrency =
   splitFunctions || lane === 'compat-first' || lane === 'compat-last' ? 2 : 4;
 const machineCpus = availableParallelism();
 const requested = Number(process.env.RUN_VITEST_NODE_CPUS);
 const budget =
   Number.isSafeInteger(requested) && requested > 0 ? Math.min(requested, machineCpus) : machineCpus;
-// A single compat shard can use the full worker budget of its job.
-const concurrency = singleCompatShard
+// A single functions or compat shard can use the full worker budget of its job.
+const concurrency = singleShard
   ? 1
   : Math.min(
       budget,
@@ -304,6 +307,7 @@ const LANES = {
   others: (item) => !inFunctions(item) && !inCompat(item) && !inLargePackage(item),
 };
 for (const index of [1, 2, 3, 4]) {
+  LANES[`functions-${index}`] = (item) => inFunctions(item) && shardNumber(item) === index;
   LANES[`compat-${index}`] = (item) => inCompat(item) && shardNumber(item) === index;
 }
 if (!Object.hasOwn(LANES, lane)) throw new Error(`Unknown Node test lane "${lane}"`);

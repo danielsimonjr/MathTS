@@ -225,6 +225,27 @@ test('the CPU budget also limits every functions worker on both Node versions', 
   }
 });
 
+test('each full functions job gives its single shard the job budget', async () => {
+  const { root, argvLog, cleanup } = makeFixture(['core', 'compat', 'functions']);
+  try {
+    for (const index of [1, 2, 3, 4]) {
+      writeFileSync(argvLog, '');
+      assert.equal(
+        await runRunner(root, {
+          RUN_VITEST_NODE_LANE: `functions-${index}`,
+          RUN_VITEST_NODE_CPUS: '2',
+        }),
+        0
+      );
+      const argvs = readArgvs(argvLog);
+      assert.deepEqual(argvs.map(shardOf), [`--shard=${index}/4`]);
+      assert.equal(workerCapFrom(argvs[0]), Math.min(2, availableParallelism()));
+    }
+  } finally {
+    cleanup();
+  }
+});
+
 test('the two full functions lanes partition all four shards under the shared CPU budget', async () => {
   for (const [lane, expected] of [
     ['functions-first', ['--shard=1/4', '--shard=2/4']],
@@ -449,8 +470,10 @@ test('the plan splits the full tier on both Node versions and changed PRs by pac
         [
           'others',
           'large-packages',
-          'functions-first',
-          'functions-last',
+          'functions-1',
+          'functions-2',
+          'functions-3',
+          'functions-4',
           'compat-1',
           'compat-2',
           'compat-3',
@@ -458,7 +481,7 @@ test('the plan splits the full tier on both Node versions and changed PRs by pac
         ]
       );
       assert.ok(full[key].every((item) => item['node-version'] === node));
-      assert.equal(new Set(full[key].map((item) => item.check)).size, 8);
+      assert.equal(new Set(full[key].map((item) => item.check)).size, 10);
     }
   } finally {
     rmSync(root, { recursive: true, force: true });
