@@ -308,8 +308,8 @@ jobs:
       # Test (24.x) run for the whole suite. These checks pin it with fixtures, before any
       # test runs: the summary and a failing item's output survive a multi-megabyte dump on
       # a pipe, its children carry a worker cap so concurrency x workers fits the runner,
-      # functions is sharded on Node 22 (mixed with other packages) and unsharded-first on
-      # Node 24+, compat is four shards in the pool on every Node; the shards of each package
+      # the full matrix divides functions into four shards on both Node versions. Outside
+      # the matrix, Node 24 runs functions first. The shards of each package
       # partition every test file exactly once, the coverage suite
       # covers every package the plain suite covers, and prepush never reports a skipped
       # gate as passing.
@@ -700,8 +700,8 @@ jobs:
     if: needs.test-plan.outputs.expected_22 == 'success'
     runs-on: ${{ github.event.pull_request.head.repo.full_name && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     # Runs in parallel with Compile & Lint: this job builds everything it needs itself.
-    # The full tier has four lanes on each Node version (tools/test/plan-node-test-lanes.mjs):
-    # the functions suite, the two halves of the compat suite, and every other item. As one job
+    # The full tier has five lanes on each Node version (tools/test/plan-node-test-lanes.mjs):
+    # two halves each of functions and compat, and every other item. As one job
     # it took 37 to more than 50 minutes on a 4-core runner, and on 2026-12-23 it was cancelled
     # at the limit with no failed test.
     # The limit is a hang guard, not a performance budget: runner speed varies by 1.75x.
@@ -827,7 +827,7 @@ jobs:
       # Import each published package by name (Node resolves its `exports`) and call
       # one representative function from the built dist.
       - name: Smoke test dist on Node ${{ matrix.node-version }}
-        if: needs.test-plan.outputs.non_code != 'true' && matrix.lane != 'functions' && !startsWith(matrix.lane, 'compat-')
+        if: needs.test-plan.outputs.non_code != 'true' && !startsWith(matrix.lane, 'functions') && !startsWith(matrix.lane, 'compat-')
         run: node tools/test/smoke-dist-node.mjs
 
   test-24:

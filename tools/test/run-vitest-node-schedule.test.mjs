@@ -187,6 +187,29 @@ test('the CPU budget also limits every functions worker on both Node versions', 
   }
 });
 
+test('the two full functions lanes partition all four shards under the shared CPU budget', async () => {
+  for (const [lane, expected] of [
+    ['functions-first', ['--shard=1/4', '--shard=2/4']],
+    ['functions-last', ['--shard=3/4', '--shard=4/4']],
+  ]) {
+    const { root, argvLog, cleanup } = makeFixture(['functions', 'compat', 'core']);
+    try {
+      assert.equal(
+        await runRunner(root, {
+          RUN_VITEST_NODE_CPUS: '2',
+          RUN_VITEST_NODE_LANE: lane,
+        }),
+        0
+      );
+      const argvs = readArgvs(argvLog);
+      assert.deepEqual(argvs.map(shardOf).sort(), expected);
+      for (const args of argvs) assert.equal(workerCapFrom(args), 1);
+    } finally {
+      cleanup();
+    }
+  }
+});
+
 test('a malformed RUN_VITEST_NODE_POOL_SHARDS fails the run', async () => {
   const { root, argvLog, cleanup } = makeFixture(['core', 'compat']);
   try {
@@ -299,7 +322,7 @@ appendFileSync(${JSON.stringify(argvLog)}, JSON.stringify([process.cwd(), ...pro
     assert.equal(last.length, 2);
     assert.ok([...first, ...last].every((cmd) => JSON.parse(cmd)[0] === join(root, 'compat')));
     assert.deepEqual([...remaining, ...first, ...last].sort(), expected);
-    // The full tier splits the same way, without the flags of the changed-files mode.
+    // The original single functions lane remains available outside the full matrix.
     const wholeSuite = await commands('all', []);
     const lanes = [];
     for (const lane of ['others', 'functions', 'compat-first', 'compat-last']) {
@@ -385,10 +408,10 @@ test('the plan splits the full tier on both Node versions and changed PRs by pac
     ]) {
       assert.deepEqual(
         full[key].map((item) => item.lane),
-        ['others', 'functions', 'compat-first', 'compat-last']
+        ['others', 'functions-first', 'functions-last', 'compat-first', 'compat-last']
       );
       assert.ok(full[key].every((item) => item['node-version'] === node));
-      assert.equal(new Set(full[key].map((item) => item.check)).size, 4);
+      assert.equal(new Set(full[key].map((item) => item.check)).size, 5);
     }
   } finally {
     rmSync(root, { recursive: true, force: true });

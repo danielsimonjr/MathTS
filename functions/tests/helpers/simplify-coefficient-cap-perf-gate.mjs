@@ -16,13 +16,14 @@ const gate = loadGateConfig('simplify-coefficient-cap');
 
 let checksum = 0;
 
+// Measure equal batches so a single scheduling delay has less effect on the arm ratio.
+function measure(expression) {
+  for (let i = 0; i < 32; i++) checksum += String(simplify(expression)).length;
+}
+
 const result = wallClockAbGate(
-  () => {
-    checksum += String(simplify('x^2 + 2')).length;
-  },
-  () => {
-    checksum += String(simplify('x^2 + 2000000000')).length;
-  },
+  () => measure('x^2 + 2'),
+  () => measure('x^2 + 2000000000'),
   { ...gate, warmup: { minPairs: 4, maxPairs: 8 } }
 );
 

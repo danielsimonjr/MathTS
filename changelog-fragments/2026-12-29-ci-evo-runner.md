@@ -4,5 +4,6 @@
 - Compile & Lint requires both the build and packaging checks and the separate formatting and repository checks.
 - CI limits concurrent package tasks and coverage workers. Four functions coverage shards build only their dependencies.
 - The full unit oracle builds the internal typed-function export before testing the core package on Bun and Node.
-- Self-hosted Node jobs limit Vitest to two workers per job. Each job still runs every selected test.
+- Self-hosted Node jobs limit Vitest to two workers per job. Two jobs per Node version share the full functions suite. Each selected test runs once.
+- Site tests wait for Git maintenance before cleanup. The coefficient benchmark measures equal batches to reduce timing noise.
 - The unit constructor isolation test uses file URLs for fresh Node processes on Windows.
