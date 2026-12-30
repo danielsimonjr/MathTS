@@ -2,6 +2,7 @@
 
 - Linux test and coverage jobs use `CI_RUNNER` when configured. External pull requests use GitHub-hosted runners. Browser tests load one page at a time. Release and publish workflows are unchanged.
 - Wall-clock benchmarks use a dedicated GitHub-hosted runner to avoid contention with other jobs.
+- The workbook job uses a GitHub-hosted runner. Workbench test files run in sequence to keep worker startup from affecting timed tests.
 - Compile & Lint requires the development build and repository checks. The registry, site, production and consumer checks reuse the development build in separate jobs.
 - CI limits concurrent package tasks and coverage workers. Four functions coverage shards build only their dependencies.
 - The full unit oracle builds the internal typed-function export before testing the core package on Bun and Node.

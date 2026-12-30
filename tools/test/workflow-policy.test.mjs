@@ -413,6 +413,19 @@ test('wall-clock benchmarks run on an isolated hosted runner', () => {
   assert.ok(commands.includes('node tools/test/run-wall-clock-gates.mjs'));
 });
 
+test('timed workbook tests and Electron smoke run on an isolated hosted runner', () => {
+  const workflow = WORKFLOWS.find(({ name }) => name === 'workflows/workbench.yml');
+  const job = workflow.doc.jobs.workbench;
+  assert.equal(job['runs-on'], 'ubuntu-latest');
+  const commands = job.steps.map((step) => step.run);
+  assert.ok(
+    commands.includes(
+      'bunx turbo run build typecheck test --filter=@danielsimonjr/mathts-workbench'
+    )
+  );
+  assert.ok(commands.includes('bun run --filter @danielsimonjr/mathts-workbench smoke'));
+});
+
 test('Dependabot waits at least a week before it proposes a release of an action', () => {
   const config = parse(readFileSync(join(GITHUB_DIR, 'dependabot.yml'), 'utf8'));
   const actions = config.updates.filter((entry) => entry['package-ecosystem'] === 'github-actions');
