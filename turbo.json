@@ -113,6 +113,7 @@
     },
     "@danielsimonjr/mathts-statistics#test:coverage": {
       "dependsOn": ["^build", "build", "@danielsimonjr/mathts-functions#build"],
+      "passThroughEnv": ["VITEST_MAX_WORKERS"],
       "outputs": ["coverage/**"]
     },
     "@danielsimonjr/mathts-workbench#test": {

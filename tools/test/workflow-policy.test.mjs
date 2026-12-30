@@ -436,10 +436,85 @@ function runCiScript(script, env, cwd) {
   });
 }
 
+test('CI bounds coverage workers and builds only the graph each functions shard needs', () => {
+  const coverage = ci.jobs['coverage-packages'];
+  const parts = coverage.strategy.matrix.include;
+  const build = coverage.steps.find((step) => step.run === 'bun run build');
+  assert.equal(build.if, "matrix.part == 'packages'");
+  assert.deepEqual(
+    parts.map(({ part }) => part),
+    ['packages', 'functions-1', 'functions-2', 'functions-3', 'functions-4']
+  );
+  const merge = ci.jobs.coverage.steps.find((step) => step.name === 'Merge package coverage');
+  assert.deepEqual(
+    merge.run.split(/\s+/).slice(3),
+    parts.map(({ part }) => `package-parts/coverage-packages-${part}`)
+  );
+  for (const [i, shard] of parts.slice(1).entries()) {
+    assert.equal(
+      shard.run,
+      'bunx turbo run test:coverage --filter=@danielsimonjr/mathts-functions -- ' +
+        `--shard=${i + 1}/4 --maxWorkers=2`
+    );
+  }
+  const run = coverage.steps.find((step) => step.run?.includes('matrix.run'));
+  assert.equal(run.env.VITEST_MAX_WORKERS, '2');
+  const turbo = JSON.parse(readFileSync(join(repoRoot, 'turbo.json'), 'utf8'));
+  assert.ok(
+    turbo.tasks['@danielsimonjr/mathts-statistics#test:coverage'].passThroughEnv.includes(
+      'VITEST_MAX_WORKERS'
+    )
+  );
+});
+
+test('site tests use the full development build and source checks require no build', () => {
+  const { steps } = ci.jobs.compile;
+  const build = steps.findIndex((step) => step.run === 'bun run build');
+  const site = steps.findIndex((step) => step.run?.includes('tools/test/site-generators.test.mjs'));
+  const prod = steps.findIndex((step) => step.run === 'bun run build:prod');
+  assert.ok(build >= 0 && build < site && site < prod);
+  for (const index of [build, site]) {
+    assert.equal(steps[index].if, "steps.changes.outputs.non_code != 'true'");
+  }
+  assert.ok(!ci.jobs['source-checks'].steps.some((step) => step.run?.includes('run build')));
+});
+
+test('Linux builds, source checks and test matrices share the fork-safe runner selector', () => {
+  const selector = ci.jobs.compile['runs-on'];
+  assert.match(
+    selector,
+    /head\.repo\.full_name != github\.repository && 'ubuntu-latest' \|\| vars\.CI_RUNNER/
+  );
+  for (const id of ['test-22', 'test-24', 'coverage-packages', 'source-checks', 'compile-result']) {
+    assert.equal(ci.jobs[id]['runs-on'], selector, id);
+  }
+  assert.equal(ci.env.TURBO_CONCURRENCY, '2');
+});
+
+bashTest('Compile & Lint requires both build and source checks to succeed', () => {
+  const gate = ci.jobs['compile-result'];
+  assert.equal(gate.name, 'Compile & Lint');
+  assert.equal(gate.if, 'always()');
+  assert.deepEqual(gate.needs, ['compile', 'source-checks']);
+  const [step] = gate.steps;
+  assert.deepEqual(step.env, {
+    BUILD: '${{ needs.compile.result }}',
+    SOURCE: '${{ needs.source-checks.result }}',
+  });
+  for (const BUILD of ['success', 'failure', 'cancelled', 'skipped', '']) {
+    for (const SOURCE of ['success', 'failure', 'cancelled', 'skipped', '']) {
+      const result = runCiScript(step.run, { BUILD, SOURCE });
+      assert.equal(result.status === 0, BUILD === 'success' && SOURCE === 'success');
+    }
+  }
+});
+
 bashTest('format checks use the changed files only on a positive non-code verdict', () => {
-  const step = ci.jobs.compile.steps.find((step) => step.id === 'format');
+  const source = ci.jobs['source-checks'];
+  assert.equal(source.needs, 'test-plan');
+  const step = source.steps.find((step) => step.id === 'format');
   assert.equal(step.if, undefined);
-  assert.deepEqual(step.env, { ...diffEnv, NON_CODE: '${{ steps.changes.outputs.non_code }}' });
+  assert.deepEqual(step.env, { ...diffEnv, NON_CODE: '${{ needs.test-plan.outputs.non_code }}' });
   const stubs = 'node() { echo node "$@"; }\nbun() { echo bun "$@"; }\n';
   for (const NON_CODE of ['true', 'false', '']) {
     const result = runCiScript(stubs + step.run, { NON_CODE });

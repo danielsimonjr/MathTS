@@ -36,12 +36,14 @@ permissions:
 
 env:
   TURBO_TELEMETRY_DISABLED: '1'
+  # Several jobs share one CPU set. Limit the number of simultaneous package tasks.
+  TURBO_CONCURRENCY: '2'
   # Keep the Node 22 documentation tests and the architecture checks on the same version.
   REPO_TOOLS_VERSION: 2.2.4
 
 jobs:
   compile:
-    name: Compile & Lint
+    name: Build, lint and package checks
     runs-on: ${{ github.event.pull_request.head.repo.full_name && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     # Cold runners can exceed 15 minutes while building and checking packed consumers.
     timeout-minutes: 25
@@ -161,41 +163,6 @@ jobs:
         if: steps.changes.outputs.non_code != 'true'
         run: bun run lint
 
-      # Code changes and main keep the repository-wide check for formatting drift.
-      - name: Format check
-        id: format
-        env:
-          NON_CODE: ${{ steps.changes.outputs.non_code }}
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: |
-          if [[ "$NON_CODE" == true ]]; then
-            node tools/ci/run-docs-only-tests.mjs --format
-          else
-            bun run format:check
-          fi
-
-      - name: Docs-only classifier and manifest guard
-        run: |
-          node --test tools/test/classify-pr-changes.test.mjs
-          node --test tools/test/detect-changes-full-suite.test.mjs
-          node --test tools/test/docs-only-ci-guard.test.mjs
-          node --test tools/test/run-docs-only-runner.test.mjs tools/test/select-docs-gates.test.mjs
-
-      # Rules for the files under .github: action pins, expressions in program text, token
-      # permissions and checkout credentials. The file also runs the steps of the mathjs
-      # oracle check. It reads .github only, so it needs no build.
-      - name: Workflow rules
-        run: node --test tools/test/workflow-policy.test.mjs
-
-      # challenger-pr1753 fails on any runtime import cycle in compat/src (and pins the
-      # docs-only manifest guard and the bundle-record checks). It reads source files only.
-      - name: Tracked directory layout
-        run: |
-          node --test tools/test/check-layout.test.mjs
-          node tools/test/check-layout.mjs
-          node --test tools/test/challenger-pr1753.test.mjs
-
       # The dependency-graph reports in docs/Architecture are generated and not committed
       # (.gitignore names them), so a clean checkout has none of them. This step writes them and
       # holds two gates that read them: the file census (`docs:deps` fails when a tracked .ts is
@@ -259,12 +226,9 @@ jobs:
         if: steps.changes.outputs.non_code != 'true'
         run: node --test tools/test/sync-readme-functions-stats.test.mjs
 
-      # The generators, the Site workflow, the Publish workflow, and the Dependabot lock
-      # workflow. The deploy, publish, and lockfile steps run in bash against stub programs,
-      # so a bad artifact or a ref that is not on the default branch is shown to stop the job.
       - name: Site generators and Site workflow
         if: steps.changes.outputs.non_code != 'true'
-        run: node --test tools/test/site-generators.test.mjs tools/test/site-workflow.test.mjs tools/test/release-workflow.test.mjs tools/test/publish-workflow.test.mjs tools/test/dependabot-lock-workflow.test.mjs
+        run: node --test --test-concurrency=2 tools/test/site-generators.test.mjs tools/test/site-workflow.test.mjs tools/test/release-workflow.test.mjs tools/test/publish-workflow.test.mjs tools/test/dependabot-lock-workflow.test.mjs
 
       # Domain derivation of the generated functions export index: a name the curated
       # reference text lists in two sections needs an explicit DOMAIN_SUPPLEMENT home.
@@ -511,6 +475,74 @@ jobs:
         run: |
           jq -r 'to_entries[] | select(.value.outcome == "failure") | "::error title=CI step failed::\(.key)"' <<<"$STEP_OUTCOMES"
 
+  # These checks use tracked files and need no package build.
+  source-checks:
+    name: Formatting and repository checks
+    needs: test-plan
+    runs-on: ${{ github.event.pull_request.head.repo.full_name && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # The non-code format check compares the pull request base and head.
+          fetch-depth: 0
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+      - name: Check Bun matches the packageManager pin
+        run: node tools/test/check-bun-version.mjs
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      - name: Format check
+        id: format
+        env:
+          NON_CODE: ${{ needs.test-plan.outputs.non_code }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [[ "$NON_CODE" == true ]]; then
+            node tools/ci/run-docs-only-tests.mjs --format
+          else
+            bun run format:check
+          fi
+      - name: Docs-only classifier and manifest guard
+        run: |
+          node --test tools/test/classify-pr-changes.test.mjs
+          node --test tools/test/detect-changes-full-suite.test.mjs
+          node --test tools/test/docs-only-ci-guard.test.mjs
+          node --test tools/test/run-docs-only-runner.test.mjs tools/test/select-docs-gates.test.mjs
+
+      # Rules for the files under .github: action pins, expressions in program text, token
+      # permissions and checkout credentials. The file also runs the steps of the mathjs
+      # oracle check. It reads .github only, so it needs no build.
+      - name: Workflow rules
+        run: node --test tools/test/workflow-policy.test.mjs
+
+      # challenger-pr1753 fails on any runtime import cycle in compat/src (and pins the
+      # docs-only manifest guard and the bundle-record checks). It reads source files only.
+      - name: Tracked directory layout
+        run: |
+          node --test tools/test/check-layout.test.mjs
+          node tools/test/check-layout.mjs
+          node --test tools/test/challenger-pr1753.test.mjs
+
+  compile-result:
+    name: Compile & Lint
+    needs: [compile, source-checks]
+    if: always()
+    runs-on: ${{ github.event.pull_request.head.repo.full_name && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    steps:
+      - name: Require both checks
+        env:
+          BUILD: ${{ needs.compile.result }}
+          SOURCE: ${{ needs.source-checks.result }}
+        run: |
+          echo "Build=$BUILD Source=$SOURCE"
+          [[ "$BUILD" == success && "$SOURCE" == success ]]
+
   # This job also runs the wall-clock perf gates (tools/test/wall-clock-gates.json) and the
   # self-test of the gates. A wall-clock verdict does not belong in the Test or Coverage jobs:
   # `bun run test` runs about 48 package processes at once, and each of them shares the two
@@ -666,9 +698,7 @@ jobs:
     name: ${{ matrix.check }}
     needs: test-plan
     if: needs.test-plan.outputs.expected_22 == 'success'
-    # The full-suite 'others' lane measures workbook and workbench deadlines.
-    # Give these tests a dedicated VM on both Node versions.
-    runs-on: ${{ (matrix.lane == 'others' || (github.event.pull_request.head.repo.full_name && github.event.pull_request.head.repo.full_name != github.repository)) && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ${{ github.event.pull_request.head.repo.full_name && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     # Runs in parallel with Compile & Lint: this job builds everything it needs itself.
     # The full tier has four lanes on each Node version (tools/test/plan-node-test-lanes.mjs):
     # the functions suite, the two halves of the compat suite, and every other item. As one job
@@ -804,7 +834,7 @@ jobs:
     name: ${{ matrix.check }}
     needs: test-plan
     if: needs.test-plan.outputs.expected_24 == 'success'
-    runs-on: ${{ (matrix.lane == 'others' || (github.event.pull_request.head.repo.full_name && github.event.pull_request.head.repo.full_name != github.repository)) && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ${{ github.event.pull_request.head.repo.full_name && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 50
     strategy:
       fail-fast: false
@@ -850,14 +880,12 @@ jobs:
   # so compat fell from 95.31% to 91.88% (floor 95) on the same tests. CI runs each of the
   # 3 batches on its own runner, beside the coverage of every other package, and the
   # Coverage job merges the shard reports and logs before the skip budget and the floors.
-  # `functions` runs in two vitest shards on their own runners: its suite took 26 of the
-  # 29 minutes of one job for every package on 2026-12-23, one minute below the limit.
+  # Each functions shard has two workers. Use the same four-way partition as Node 22.
   coverage-packages:
     name: Coverage (${{ matrix.part }})
     needs: test-plan
     if: needs.test-plan.outputs.expected_coverage == 'success'
-    # Only the packages shard runs the workbook timing tests under Bun.
-    runs-on: ${{ (matrix.part == 'packages' || (github.event.pull_request.head.repo.full_name && github.event.pull_request.head.repo.full_name != github.repository)) && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ${{ github.event.pull_request.head.repo.full_name && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -869,9 +897,13 @@ jobs:
               --filter='!@danielsimonjr/mathts-compat' --filter='!@danielsimonjr/mathts-functions'
               && bunx vitest run
           - part: functions-1
-            run: bunx turbo run test:coverage --filter=@danielsimonjr/mathts-functions -- --shard=1/2
+            run: bunx turbo run test:coverage --filter=@danielsimonjr/mathts-functions -- --shard=1/4 --maxWorkers=2
           - part: functions-2
-            run: bunx turbo run test:coverage --filter=@danielsimonjr/mathts-functions -- --shard=2/2
+            run: bunx turbo run test:coverage --filter=@danielsimonjr/mathts-functions -- --shard=2/4 --maxWorkers=2
+          - part: functions-3
+            run: bunx turbo run test:coverage --filter=@danielsimonjr/mathts-functions -- --shard=3/4 --maxWorkers=2
+          - part: functions-4
+            run: bunx turbo run test:coverage --filter=@danielsimonjr/mathts-functions -- --shard=4/4 --maxWorkers=2
 
     steps:
       - name: Checkout
@@ -890,11 +922,10 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      # `bun run build` compiles the AssemblyScript wasm itself: turbo.json orders
-      # matrix#build and functions#build after @danielsimonjr/mathts-wasm#build, and their
-      # copy-wasm.mjs steps fail when the binary is missing. (A separate `build:wasm` step
-      # used to paper over a race between that copy and `asc`.)
+      # The root suite needs the full build. Each functions shard builds its own
+      # dependencies through the test:coverage graph, including the Wasm binary.
       - name: Build
+        if: matrix.part == 'packages'
         run: bun run build
 
       - name: Setup Node.js 22
@@ -902,16 +933,15 @@ jobs:
         with:
           node-version: 22.x
 
-      # The three parts together run every package except compat, with coverage, and the root
+      # The five parts together run every package except compat, with coverage, and the root
       # vitest suites: the same suites the single `bun run test:coverage` ran, minus compat.
       # `shell: bash` makes GitHub run this with `-eo pipefail`, so `tee` cannot mask a failure.
-      # TURBO_CONCURRENCY=2: ubuntu-latest (26.04) once aborted this job with SIGABRT /
-      # "Out of memory" (exit 137) when Turbo ran every package's coverage task at once.
+      # Turbo limits package tasks. Also cap the root and statistics Vitest pools.
       - name: Test with coverage (Bun runtime)
         shell: bash
         run: (${{ matrix.run }}) 2>&1 | tee packages-coverage.log
         env:
-          TURBO_CONCURRENCY: '2'
+          VITEST_MAX_WORKERS: '2'
 
       - name: Collect package coverage reports
         run: |
@@ -1034,6 +1064,8 @@ jobs:
           package-parts/coverage-packages-packages
           package-parts/coverage-packages-functions-1
           package-parts/coverage-packages-functions-2
+          package-parts/coverage-packages-functions-3
+          package-parts/coverage-packages-functions-4
 
       - name: Download compat coverage shards
         if: needs.test-plan.outputs.expected_coverage == 'success'
