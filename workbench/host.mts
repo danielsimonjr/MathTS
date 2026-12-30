@@ -2,7 +2,6 @@ import { randomUUID } from 'node:crypto';
 import { lstatSync, readFileSync } from 'node:fs';
 import { basename, extname, resolve } from 'node:path';
 import { Worker } from 'node:worker_threads';
-import { Unit } from '@danielsimonjr/mathts-core';
 import {
   capabilitiesInfo,
   configureBackend,
@@ -15,7 +14,7 @@ import {
   type Workbook,
 } from '@danielsimonjr/mathts-workbook';
 import { DocumentWorker, type Snapshot, sizeLimit, validatedWorkbook } from './documents.mjs';
-import { validPair } from './catalog.mjs';
+import { convertUnit } from './conversion.mjs';
 import type {
   DiagramRenderReply,
   GraphRenderReply,
@@ -462,12 +461,7 @@ export class DesktopHost implements Workbench {
   }
 
   async convert(value: number, from: string, to: string): Promise<number> {
-    if (!Number.isFinite(value) || !validPair(from, to))
-      throw new Error('Choose compatible units and a finite value.');
-    const answer = new Unit(value, from).toNumeric(to);
-    if (typeof answer !== 'number' || !Number.isFinite(answer))
-      throw new Error('Conversion out of range.');
-    return answer;
+    return convertUnit(value, from, to);
   }
 
   dispose(): void {

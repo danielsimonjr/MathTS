@@ -17,6 +17,12 @@ The engineer can use **Problems** to jump to the failed assertion, inspect its d
 - A collapsible scientific keypad and conversion strip insert editable MathTS syntax at the last selection. A status strip shows the active cell, run state and preferences. When space is limited preserve the editor first and keep tools reachable by scrolling or disclosure.
 - Use deep blue-black text on white with pale gray dividing lines. Reserve dark teal for actions, light mint for the current row, blue for numeric syntax, purple for results and contrasting text for exceptions. Use system UI type, monospace expressions, tabular numbers, restrained corner rounding and line icons. All controls need a label, a visible focus state and keyboard activation. Keyboard and pointer edits share the same mutation path.
 
+## Web and desktop hosts
+
+The [web app](https://danielsimonjr.com/MathTS/Workbench/) and Electron share the worksheet, editor, commands and `Workbench` interface. A browser opens `web/app.mts`, which binds browser file and worker operations before loading the shared renderer. Electron supplies the interface through its preload bridge. Browser builds keep the file chooser and permission prompts in the page, with decoding and validation in a worker. Calculations, preview, graph rendering and conversion each have separate workers.
+
+On small screens the **File** menu groups document actions and **Convert** expands the conversion strip. The offline cache holds a versioned set of application assets. An open worksheet stays in memory until saved. A requested download needs a distinct status because only the browser can confirm that the file reached its destination.
+
 ## Shared document model
 
 Each tab owns a `Sheet`. Its workbook, selection, history, results and stale markers are shared by both views. Edits go through the model, including library, keypad and unit insertions. The editor buffer contains the selected cell's source. The workbook serializer alone handles file metadata, stored outputs and MDZ packaging.
@@ -37,15 +43,16 @@ The navigator indexes cells in document order. Search accepts an ID, cell type, 
 
 ## Responsibilities and safety
 
-1. The desktop workspace declares the editor and Electron dependencies separately from the Workbook runtime. Headless Workbook clients can read, edit and execute documents without the desktop UI.
+1. The Workbench workspace declares the editor and Electron dependencies separately from the Workbook runtime. Headless Workbook clients can read, edit and execute documents without the desktop UI.
 2. The renderer content security policy allows local scripts and stylesheets. FourJS creates an editor style element at runtime. The build hashes the exact bytes of its `EDITOR_BASE_CSS` with SHA-256 and inserts that digest into the stylesheet policy. Style attributes remain available for layout. Workbook content cannot supply arbitrary stylesheets or executable scripts.
-3. A sandboxed renderer calls a small, context-isolated preload bridge. The main process chooses paths, checks the sender, tracks document handles, reports external changes and delegates to the public workbook runtime. A timed worker isolates expensive runs. Export uses the existing workbook exporter. No untrusted paths, HTML, commands or general IPC API cross into the renderer.
+3. On desktop a sandboxed renderer calls a small, context-isolated preload bridge. The main process chooses paths, checks the sender, tracks document handles, reports external changes and delegates to the public workbook runtime. A timed worker isolates expensive runs. Export uses the existing workbook exporter. No untrusted paths, HTML, commands or general IPC API cross into the renderer.
 4. Only an explicit calculation may execute workbook cells. The host owns a byte snapshot for each file token. Open and save use the workbook library to verify archives, check for concurrent edits and preserve unchanged source bytes. Each MDZ run requires fresh consent in a native prompt. [New version 1 documents default to MDZ](https://github.com/danielsimonjr/MathTS/issues/3168). Existing YAML files retain their format, and version 2 requires YAML. Edited legacy YAML can lose comments or formatting during serialization. Save As preserves the original.
-5. FourJS routes keyboard and toolbar commands through one event emitter. FourJS UI provides the library's category selector and the keypad. SciEngJS handles the optional rendering step. A separate worker parses a MathTS expression without evaluating it, generates Presentation MathML and requests an offline PNG. Validate the MIME type, signature, byte size and pixel count before returning a data URL for a native image with a source-text alternative. Leave static HTML exports on the workbook CLI so readers keep the existing document structure, accessible mathematics and supported charts.
+5. FourJS routes keyboard and toolbar commands through one event emitter. FourJS UI provides the library's category selector and the keypad. SciEngJS handles the optional rendering step. A separate worker parses a MathTS expression without evaluating it, generates Presentation MathML and requests an offline PNG. Validate the MIME type, signature, byte size and pixel count before returning a data URL for a native image with a source-text alternative. Use the shared workbook HTML renderer for static reports. The browser also prints the report, preserving its accessible mathematics and chart data.
 
 ## Verification
 
 1. Test dialogs, serialization, worker cancellation, export and conflict handling. Check that stale previews cannot replace newer source.
 2. Exercise navigation, dependency scope and diagnostics with forward references, missing IDs, stale results and shared workbooks. Check selection and undo history across views and tabs.
 3. Check completion and scientific insertions against the real engine. Exercise decimal and binary unit prefixes. Test keyboard navigation and narrow layouts.
-4. Build the desktop app, run the integration and desktop smoke suites, check the headless build, then publish launch instructions and CI evidence. Merge the implementation only with green checks. Signed distribution, updates and remote collaboration are outside this release.
+4. Build both applications, run the integration and smoke suites, and verify the headless API against packed installations. Exercise the web app at its deployment path, including offline reopening and phone layouts.
+5. The [installation guide](USER_GUIDE.md#desktop-downloads) lists supported desktop targets, checksum verification and signing status. Desktop updates require a new download. The browser can activate a new cached build after the previous windows close.

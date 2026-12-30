@@ -1,0 +1,8 @@
+{
+  "entryPoints": ["app.mts", "engine.mts", "converter.mts", "graph.mts", "math.mts", "files.mts"],
+  "adapters": {
+    "functions": "functions.mts",
+    "codec": "file-codec.mts",
+    "plot": "file-plot.mts"
+  }
+}

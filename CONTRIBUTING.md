@@ -284,11 +284,15 @@ Version bumps go through Changesets. Add a changeset with the change, and the Re
 
 npm publish runs in the Publish workflow. The pack job builds with `bun run build`, then `changeset pack` writes the versions that npm does not have. The publish job holds the repository secret `NPM` (`NODE_AUTH_TOKEN`) and runs `npm publish` on those tarballs, with public access. It does not use OIDC or provenance. The pack job builds only a commit that is on the default branch. Merging a version PR publishes those new versions in the same workflow run when releases are enabled. `publish.yml` checks the same variable on `workflow_call`, `workflow_dispatch`, and `release: published`. Versions that are already on `main` without having been published are shipped by running the Publish workflow from the Actions tab (`workflow_dispatch`) after setting `RELEASES_ENABLED=true`.
 
-The Site workflow (`.github/workflows/site.yml`) deploys the public site to <https://danielsimonjr.com/MathTS/>. The site has the function reference and the API index at `/api/`. The Publish workflow calls the Site workflow after a successful publish, so the site shows only a version that npm has. A push to `main` does not deploy the site.
+The Site workflow (`.github/workflows/site.yml`) deploys the [function reference](https://danielsimonjr.com/MathTS/), [API index](https://danielsimonjr.com/MathTS/api/) and [browser Workbench](https://danielsimonjr.com/MathTS/Workbench/). The Publish workflow calls it after a successful publish. A push to `main` does not deploy the site.
 
 To deploy without a release, run the Site workflow from the Actions tab (`workflow_dispatch`) on the default branch. Do this when `RELEASES_ENABLED` is off, or after a docs fix. A run on another branch does nothing.
 
-Before the workflow pushes `gh-pages`, it compares the site version with the `latest` version on npm. The run fails when they differ, for example when a version is on `main` but not yet published. After the push, the workflow polls the live site until it shows that version and the API index. `bun run docs:site` writes the same pages into the git-ignored `site/` folder.
+Before pushing `gh-pages`, the workflow checks that the site version matches `latest` on npm. After the push, it polls the live site for the version, Workbench launch link, API title and Workbench build ID.
+
+The web app links directly to desktop downloads once the current Workbench release contains the Windows installer, both macOS disk images, the Linux archive and `SHA256SUMS`. Until then, the Install dialog links to GitHub releases. Run Site again after the files arrive to refresh those links.
+
+After building the packages, run `bun run docs:site` to generate the git-ignored `site/` directory. Serve it over HTTP and open `Workbench/` with a capital W and a trailing slash. Keep the app's URLs relative so that its service worker stays under the project's Workbench path. When adding or removing a browser asset, update `WORKBENCH_FILES` in the Site workflow and run `node --test tools/test/site-generators.test.mjs tools/test/site-workflow.test.mjs`.
 
 ## Questions?
 

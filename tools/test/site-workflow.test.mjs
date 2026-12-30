@@ -16,6 +16,7 @@ import {
   mkdtempSync,
   readdirSync,
   readFileSync,
+  renameSync,
   rmSync,
   symlinkSync,
   writeFileSync,
@@ -195,6 +196,7 @@ function runStep(sb, text, env = {}) {
     maxBuffer: 8 * 1024 * 1024,
     env: {
       ...process.env,
+      ...site.env,
       [PATH_KEY]: `${sb.bin}${delimiter}${process.env[PATH_KEY]}`,
       NPM_WAIT_ATTEMPTS: '3',
       WAIT_ATTEMPTS: '3',
@@ -207,14 +209,60 @@ function runStep(sb, text, env = {}) {
   });
 }
 
-const PAGE = (v) => `<html><body><div class="stat-value">v${v}</div></body></html>\n`;
+const PAGE = (v) =>
+  `<html><body><div class="stat-value">v${v}</div><a href="Workbench/">Open Workbench</a></body></html>\n`;
 const API = '<html><head><title>MathTS API Index</title></head><body></body></html>\n';
+const WORKBENCH = '<meta name="workbench-build" content="1a2b3c4d5e6f7890">';
+const workbenchFiles = site.env.WORKBENCH_FILES.split(' ')
+  .map((name) => 'Workbench/' + name)
+  .sort();
+
+bashTest('only a complete Workbench release enables the direct installer links', () => {
+  const sb = sandbox();
+  try {
+    const { name, version } = packageIdentity(join(REPO, 'workbench/package.json'));
+    mkdirSync(join(sb.dir, 'workbench'));
+    writeFileSync(join(sb.dir, 'workbench/package.json'), JSON.stringify({ name, version }));
+    const downloads = readFileSync(join(REPO, 'workbench/web/install.mts'), 'utf8');
+    const names = [...downloads.matchAll(/['"](MathTS-Workbench-[\w.-]+)['"]/g)].map((m) => m[1]);
+    assert.equal(names.length, 4);
+    const all = [...names, 'SHA256SUMS'];
+    writeStub(
+      sb.bin,
+      'gh',
+      [
+        '[[ "$*" == "release view $TAG --repo $GH_REPO --json assets,isDraft --jq "* ]] || exit 2',
+        '[[ -n $ASSETS ]] || exit 1',
+        'printf "%s\\n" "$ASSETS"',
+      ].join('\n')
+    );
+    const build = site.jobs.build.steps.find((step) => step.run === 'bun run docs:site');
+    assert.equal(build.env.WORKBENCH_INSTALLERS, '${{ steps.installers.outputs.ready }}');
+    for (const files of [[], ...all.map((missing) => all.filter((f) => f !== missing)), all]) {
+      const output = join(sb.dir, 'output');
+      writeFileSync(output, '');
+      const r = runStep(sb, runOf('build', 'Check Workbench release downloads'), {
+        GITHUB_OUTPUT: output,
+        GH_REPO: 'example/project',
+        TAG: `${name}@${version}`,
+        ASSETS: files.join('\n'),
+      });
+      assert.equal(r.status, 0, r.stdout + r.stderr);
+      assert.equal(readFileSync(output, 'utf8').trim(), 'ready=' + (files === all));
+    }
+  } finally {
+    sb.done();
+  }
+});
 
 /** Lay out a site artifact in <dir>/site-out. */
 function writeSite(dir, { version = '1.2.3', extra = {} } = {}) {
   const root = join(dir, 'site-out');
   mkdirSync(join(root, 'functions'), { recursive: true });
   mkdirSync(join(root, 'api'));
+  mkdirSync(join(root, 'Workbench'));
+  for (const file of workbenchFiles)
+    writeFileSync(join(root, file), file.endsWith('.html') ? WORKBENCH : 'asset');
   writeFileSync(join(root, 'index.html'), PAGE(version));
   writeFileSync(join(root, 'api', 'index.html'), API);
   writeFileSync(join(root, 'API.html'), '<html><body>the public API page</body></html>\n');
@@ -227,7 +275,7 @@ function writeSite(dir, { version = '1.2.3', extra = {} } = {}) {
   return root;
 }
 
-bashTest('allowlist: accepts the three kinds of file', () => {
+bashTest('allowlist: accepts the reference, API and Workbench', () => {
   const sb = sandbox();
   try {
     writeSite(sb.dir);
@@ -281,6 +329,12 @@ for (const [label, rel, pattern] of [
   ['a page outside a package', 'reference/exports/extra.html', /unexpected file/],
   ['a script in a reference directory', 'reference/exports/core/run.js', /unexpected file/],
   ['a script at the top', 'evil.js', /unexpected file: \.\/evil\.js/],
+  ['a second service worker', 'Workbench/extra.js', /unexpected file/],
+  ['a renamed app script', 'Workbench/appXjs', /unexpected file/],
+  ['a Workbench source map', 'Workbench/app.js.map', /unexpected file/],
+  ['a nested asset', 'Workbench/sub/app.js', /unexpected directory/],
+  ['a desktop preload', 'Workbench/preload.cjs', /unexpected file/],
+  ['a malformed build marker', 'Workbench/index.html', /Missing Workbench build marker/],
   ['a workflow file', '.github/workflows/x.yml', /unexpected directory: \.\/\.github/],
   ['a CNAME', 'CNAME', /unexpected file: \.\/CNAME/],
   ['a script in functions', 'functions/run.js', /unexpected file: \.\/functions\/run\.js/],
@@ -320,10 +374,14 @@ bashTest('allowlist: rejects a link', (t) => {
   }
 });
 
-bashTest('allowlist: rejects a site without the API index or without a function page', () => {
+bashTest('allowlist: rejects missing site pages and Workbench assets', () => {
   for (const [rel, pattern] of [
     ['api/index.html', /index\.html or api\/index\.html is missing/],
     ['functions/algebra.html', /no function page|unexpected/],
+    ['Workbench/index.html', /Missing or empty Workbench\/index\.html/],
+    ['Workbench/graph.js', /Missing or empty Workbench\/graph\.js/],
+    ['Workbench/sw.js', /Missing or empty Workbench\/sw\.js/],
+    ['Workbench/mathts-as.wasm', /Missing or empty Workbench\/mathts-as\.wasm/],
   ]) {
     const sb = sandbox();
     try {
@@ -463,6 +521,8 @@ function pagesRepo(sb) {
   writeFileSync(join(seed, 'index.html'), 'old\n');
   mkdirSync(join(seed, 'functions'));
   writeFileSync(join(seed, 'functions', 'gone.html'), 'old\n');
+  mkdirSync(join(seed, 'Workbench'));
+  writeFileSync(join(seed, 'Workbench', 'old.js'), 'obsolete\n');
   git(seed, 'add', '--all');
   git(seed, 'commit', '-q', '-m', 'seed');
   git(seed, 'push', '-q', 'origin', 'gh-pages');
@@ -481,13 +541,16 @@ bashTest('push: replaces the generated paths, keeps .nojekyll, copies only the n
   const sb = sandbox();
   try {
     // Files that the allowlist step would reject. The copy step must not carry them either.
-    writeSite(sb.dir, { extra: { 'evil.js': 'x', 'functions/run.js': 'x', CNAME: 'x' } });
+    writeSite(sb.dir, {
+      extra: { 'evil.js': 'x', 'functions/run.js': 'x', 'Workbench/extra.js': 'x', CNAME: 'x' },
+    });
     const repo = pagesRepo(sb);
     const r = runStep(sb, runOf('deploy', PUSH));
     assert.equal(r.status, 0, r.stdout + r.stderr);
     assert.deepEqual(repo.tree(), [
       '.nojekyll',
       'API.html',
+      ...workbenchFiles,
       'api/index.html',
       'functions/algebra.html',
       'functions/type-checking-and-utilities.html',
@@ -640,6 +703,10 @@ function checkSiteLinks(root) {
       assert.ok(url.href.startsWith(base.href), context);
       const path = decodeURIComponent(url.pathname.slice(base.pathname.length));
       const target = path.endsWith('/') || !path ? path + 'index.html' : path;
+      if (!target.endsWith('.html') && workbenchFiles.includes(target)) {
+        assert.ok(existsSync(join(root, target)), context);
+        continue;
+      }
       assert.ok(pages.has(target), context);
       if (url.hash)
         assert.ok(pages.get(target).ids.has(decodeURIComponent(url.hash.slice(1))), context);
@@ -657,17 +724,27 @@ bashTest('the deploy steps accept the output of the real generators', () => {
   const sb = sandbox();
   try {
     // The workflow regex and the generators' slug rule are two places. This ties them.
-    const root = join(sb.dir, 'site-out');
+    const root = join(sb.dir, 'site');
     const gen = (script, args) =>
       spawnSync(process.execPath, [join(REPO, 'tools', script), ...args], {
         cwd: REPO,
         encoding: 'utf8',
       });
-    // The docs:site order: the landing site (reference + package pages), then the API
-    // index, then the public API page. The artifact must carry all three outputs.
+    // Follow docs:site, checking canonical pages before writing the legacy redirects.
     assert.equal(gen('generate-landing-site.mjs', [`--out=${root}`]).status, 0);
     assert.equal(gen('generate-api-index.mjs', [`--out=${join(root, 'api')}`]).status, 0);
     assert.equal(gen('generate-public-api-index.mjs', [`--out=${root}`, '--html-only']).status, 0);
+    const workbench = gen('../workbench/web/build.mjs', [`--out=${join(root, 'Workbench')}`]);
+    assert.equal(workbench.status, 0, workbench.stdout + workbench.stderr);
+    const manifest = JSON.parse(readFileSync(join(root, 'Workbench/manifest.webmanifest'), 'utf8'));
+    for (const key of ['id', 'scope', 'start_url']) assert.equal(manifest[key], './', key);
+    for (const icon of manifest.icons) {
+      const url = new URL(icon.src, 'https://example.test/project/Workbench/');
+      assert.ok(url.href.startsWith('https://example.test/project/Workbench/'), icon.src);
+      assert.ok(workbenchFiles.includes(url.pathname.slice('/project/'.length)), icon.src);
+    }
+    const buildCheck = runStep(sb, runOf('build', 'Check generated site entry points'));
+    assert.equal(buildCheck.status, 0, buildCheck.stdout + buildCheck.stderr);
     assert.match(readFileSync(join(root, 'index.html'), 'utf8'), /href="api\/index\.html"/);
     checkSiteLinks(root);
     // The package search box must leave this fragment for the exported function.
@@ -737,6 +814,8 @@ bashTest('the deploy steps accept the output of the real generators', () => {
     const pages = readdirSync(join(root, 'functions')).sort();
     assert.ok(pages.length > 20, `only ${pages.length} function pages`);
 
+    const artifact = join(sb.dir, 'site-out');
+    renameSync(root, artifact);
     const allow = runStep(sb, runOf('deploy', ALLOW));
     assert.equal(allow.status, 0, allow.stdout + allow.stderr);
 
@@ -751,10 +830,11 @@ bashTest('the deploy steps accept the output of the real generators', () => {
     assert.deepEqual(repo.tree(), [
       '.nojekyll',
       'API.html',
+      ...workbenchFiles,
       'api/index.html',
       ...pages.map((p) => `functions/${p}`),
       'index.html',
-      ...referenceTree(root),
+      ...referenceTree(artifact),
     ]);
   } finally {
     sb.done();
@@ -790,15 +870,22 @@ function stubCurl(sb, live, lag) {
 }
 const LIVE_ENV = { SITE_URL: 'https://example.test/MathTS/', ...ID };
 
-function writeLive(sb, { version = '1.2.3', title = 'MathTS API Index', api = true } = {}) {
+function writeLive(
+  sb,
+  { version = '1.2.3', title = 'MathTS API Index', api = true, workbench = WORKBENCH } = {}
+) {
   const live = join(sb.dir, 'live');
   mkdirSync(join(live, 'api'), { recursive: true });
   writeFileSync(join(live, 'index.html'), PAGE(version));
   if (api) writeFileSync(join(live, 'api', 'index.html'), API.replace('MathTS API Index', title));
+  if (workbench) {
+    mkdirSync(join(live, 'Workbench'));
+    writeFileSync(join(live, 'Workbench/index.html'), workbench);
+  }
   return live;
 }
 
-bashTest('live check: passes when the root shows the version and /api/ shows the title', () => {
+bashTest('live check: verifies the root, API title and exact Workbench build', () => {
   const sb = sandbox();
   try {
     writeSite(sb.dir);
@@ -815,6 +902,7 @@ bashTest('live check: passes when the root shows the version and /api/ shows the
     assert.deepEqual(urls, [
       'https://example.test/MathTS/?run=42-2-1',
       'https://example.test/MathTS/api/?run=42-2-1',
+      'https://example.test/MathTS/Workbench/?run=42-2-1',
     ]);
   } finally {
     sb.done();
@@ -826,8 +914,8 @@ bashTest('live check: waits for the Pages build, within the bound', () => {
   try {
     writeSite(sb.dir);
     const live = writeLive(sb);
-    // 2 calls per attempt, so a lag of 2 calls is one failed attempt.
-    const r = runStep(sb, runOf('deploy', LIVE), { ...LIVE_ENV, ...stubCurl(sb, live, 2) });
+    // The root, API and Workbench are checked once per attempt.
+    const r = runStep(sb, runOf('deploy', LIVE), { ...LIVE_ENV, ...stubCurl(sb, live, 3) });
     assert.equal(r.status, 0, r.stdout + r.stderr);
     assert.match(r.stdout, /Attempt 1 of 3/);
   } finally {
@@ -863,6 +951,24 @@ bashTest('live check: fails when /api/ is missing or has another title', () => {
     }
   }
 });
+
+bashTest(
+  'live check: a missing Workbench or stale build fails even at the same npm version',
+  () => {
+    for (const workbench of [null, WORKBENCH.replace('1a2b', 'dead')]) {
+      const sb = sandbox();
+      try {
+        writeSite(sb.dir);
+        const live = writeLive(sb, { workbench });
+        const r = runStep(sb, runOf('deploy', LIVE), { ...LIVE_ENV, ...stubCurl(sb, live, 0) });
+        assert.notEqual(r.status, 0);
+        assert.match(r.stdout, /Workbench build=0/);
+      } finally {
+        sb.done();
+      }
+    }
+  }
+);
 
 bashTest('live check: the base URL comes from SITE_URL', () => {
   const sb = sandbox();

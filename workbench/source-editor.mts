@@ -9,6 +9,7 @@ import {
 import { ArrowDown, ArrowUp, Braces, Command, Search, Settings2, WandSparkles } from 'lucide';
 import { action, el } from './controls.mjs';
 import { installEditorClipboard } from './editor-clipboard.mjs';
+import { installEditorTouch } from './editor-touch.mjs';
 import { createMathTSLanguages, MATHTS_LANGUAGE } from './mathts-language.mjs';
 import { renderCell } from './typeset.mjs';
 import type { Sheet } from './model.mjs';
@@ -31,6 +32,7 @@ export class SourceEditor {
   private readonly observer: ResizeObserver;
   private readonly preview = el('div', '', 'math-display');
   private stopPreview?: () => void;
+  private stopTouch?: () => void;
   private error?: string;
 
   constructor(
@@ -89,6 +91,9 @@ export class SourceEditor {
     );
     const editor = this.editor;
     installEditorClipboard(editor, label);
+    const input = editor.domRenderer?.getInputElement();
+    if (input instanceof HTMLTextAreaElement)
+      this.stopTouch = installEditorTouch(editor, host, input);
     // Palette actions must travel through the same history as the toolbar and shortcuts.
     for (const [id, label] of Object.entries({
       undo: 'Undo',
@@ -211,6 +216,7 @@ export class SourceEditor {
 
   dispose() {
     this.observer.disconnect();
+    this.stopTouch?.();
     this.stopPreview?.();
     this.diagnostic();
     this.editor.dispose();

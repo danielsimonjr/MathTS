@@ -1,0 +1,577 @@
+body.web {
+  height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}
+.web button,
+.web select,
+.web a {
+  touch-action: manipulation;
+}
+.web-install,
+.web-reference {
+  color: var(--teal);
+}
+.web-reference,
+.install-options a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--teal);
+  font-weight: 650;
+  text-decoration: none;
+}
+.web-reference {
+  font-size: 14px;
+  padding: 7px;
+}
+.web-reference:hover,
+.install-options a:hover {
+  text-decoration: underline;
+}
+.web-reference svg,
+.install-options svg {
+  width: 18px;
+  height: 18px;
+}
+.install-options {
+  display: grid;
+  gap: 8px;
+  line-height: 1.55;
+}
+.install-options + .install-options {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.install-options h3 {
+  color: var(--ink);
+  font-size: 18px;
+  margin: 0;
+}
+.install-options p {
+  color: var(--muted);
+}
+.install-options a {
+  justify-content: space-between;
+  min-height: 38px;
+}
+.install-options a + a {
+  border-top: 1px solid var(--line);
+}
+.install-options .offline-state {
+  color: var(--teal);
+  font-weight: 600;
+}
+button.web-file,
+button.convert-toggle {
+  display: none;
+}
+@media (max-width: 1380px) {
+  #commands {
+    gap: 5px;
+    padding-inline: 10px;
+  }
+  .web-reference span {
+    display: none;
+  }
+}
+@media (max-width: 1190px) {
+  #commands button span {
+    display: none;
+  }
+  #commands .brand {
+    margin-right: 0;
+    padding-right: 9px;
+  }
+  #commands .brand span {
+    display: inline;
+  }
+  #commands .web-install span {
+    display: inline;
+  }
+}
+@media (max-width: 900px) {
+  #commands .brand span {
+    display: none;
+  }
+  #commands button:not(#run-all, #run-cell, #stop) {
+    padding-inline: 6px;
+  }
+  #commands .web-install span {
+    display: none;
+  }
+  #commands {
+    gap: 3px;
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 760px) {
+  #commands {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+    gap: 3px 6px;
+    padding: 4px 10px 6px;
+  }
+  #commands .brand {
+    grid-row: 1;
+    grid-column: 1/3;
+    padding: 0;
+    border: 0;
+    font-size: 16px;
+    gap: 4px;
+  }
+  #commands .brand b {
+    width: 30px;
+    height: 30px;
+    font-size: 21px;
+    border-radius: 6px;
+    margin-right: 3px;
+  }
+  #commands .brand span,
+  #commands .web-install span,
+  #commands .web-file span {
+    display: inline;
+  }
+  #commands .web-reference {
+    grid-row: 1;
+    grid-column: 3;
+    justify-content: center;
+    min-height: 40px;
+  }
+  #commands .web-install {
+    grid-row: 1;
+    grid-column: 4;
+    justify-content: center;
+    font-size: 14px;
+  }
+  #commands #settings {
+    grid-row: 1;
+    grid-column: 5;
+  }
+  #commands button {
+    min-width: 40px;
+    min-height: 40px;
+    padding: 6px 8px;
+    gap: 5px;
+  }
+  #commands .split,
+  #commands #new,
+  #commands #open,
+  #commands .spacer {
+    display: none;
+  }
+  #commands .web-file {
+    display: inline-flex;
+    justify-self: start;
+    align-items: center;
+  }
+  #commands #run-all {
+    grid-column: 3;
+    min-width: 84px;
+  }
+  #commands #run-cell,
+  #commands #stop {
+    grid-column: 4/6;
+    min-width: 89px;
+  }
+  .workspace main {
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .web #tabs {
+    min-height: 42px;
+    padding: 0 5px;
+    gap: 2px;
+  }
+  #tabs .tab {
+    padding: 0 3px;
+  }
+  #tabs .tab button {
+    min-height: 38px;
+    font-size: 13px;
+  }
+  .web #toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) repeat(3, 42px);
+    gap: 2px;
+    padding: 5px 10px 8px;
+    flex: none;
+  }
+  #toolbar .spacer,
+  #toolbar #count {
+    display: none;
+  }
+  #toolbar h1 {
+    grid-area: 1/1/2/2;
+    min-width: 0;
+    max-width: 100%;
+  }
+  #toolbar #title {
+    font-size: 21px;
+    max-width: 100%;
+    padding: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #toolbar #viz-toggle {
+    grid-area: 1/2;
+  }
+  #toolbar #add {
+    grid-area: 1/3;
+    margin-right: 0;
+  }
+  #toolbar #navigator-toggle {
+    grid-area: 1/4;
+  }
+  #toolbar .mode {
+    grid-area: 2/1/3/3;
+    justify-self: start;
+    margin: 0;
+  }
+  #toolbar #undo {
+    grid-area: 2/3;
+  }
+  #toolbar #redo {
+    grid-area: 2/4;
+  }
+  #toolbar button:not(#title) {
+    min-height: 38px;
+    justify-content: center;
+  }
+  #toolbar .mode button:not(#title) {
+    padding-inline: 14px;
+  }
+  .sheet {
+    min-height: 190px;
+    padding-inline: 7px;
+  }
+  .row {
+    grid-template-columns: 48px minmax(0, 1fr) minmax(78px, 31%) 35px;
+    min-height: 82px;
+    row-gap: 0;
+    padding: 3px 0 7px;
+    margin: 2px 0;
+  }
+  .row .number {
+    grid-column: 1;
+    font-size: 11px;
+  }
+  .row .name {
+    grid-column: 2;
+    justify-content: flex-start;
+    min-height: 40px;
+    font-size: 16px;
+  }
+  .row .name .binding {
+    font-size: 14px;
+  }
+  .row .name small {
+    display: none;
+  }
+  .row .result {
+    grid-column: 3;
+    padding: 5px 7px 5px 16px;
+    min-height: 40px;
+    line-height: 1.35;
+    font-size: 15px;
+    max-height: 88px;
+  }
+  .row .result.good {
+    font-size: 13px;
+  }
+  .row button:last-child {
+    grid-column: 4;
+    min-height: 40px;
+  }
+  .row::after {
+    top: 9px;
+    bottom: 9px;
+    right: 34px;
+    width: 4px;
+    opacity: 0.65;
+  }
+  .row .editor {
+    grid-area: 2/1/3/4;
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+  .row .math-display {
+    font-size: 16px;
+    padding: 4px 9px;
+  }
+  .row .typeset-equation {
+    zoom: 1.1;
+  }
+  .row .editor textarea,
+  .row .editor pre {
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  .sheet:has(#source-space:not([hidden])) {
+    min-height: 270px;
+  }
+  #source-space {
+    grid-template-rows: auto minmax(120px, 1fr) auto auto;
+  }
+  .source-header {
+    gap: 0;
+    padding: 2px 3px;
+  }
+  .source-header span {
+    display: none;
+  }
+  .source-header button {
+    padding-inline: 5px;
+    min-width: 35px;
+    min-height: 39px;
+  }
+  .source-status {
+    font-size: 11px;
+    padding: 6px 9px;
+  }
+  .source-status span:first-child {
+    max-width: 66%;
+  }
+  .source-output {
+    padding: 4px 7px;
+    min-height: 54px;
+    gap: 4px;
+  }
+  .source-output .math-display {
+    padding-inline: 3px;
+    max-height: 98px;
+  }
+  .web .code-surface [data-four-editor-widget] {
+    max-width: calc(100vw - 18px);
+  }
+  .code-surface .four-editor-find-row {
+    flex-wrap: wrap;
+  }
+  .code-surface .four-editor-suggest-docs {
+    max-width: 40vw;
+  }
+  #keypad {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #f7f9fb;
+  }
+  #keypad-toggle,
+  #keypad .convert-toggle {
+    min-height: 42px;
+    justify-content: center;
+    font-size: 15px;
+  }
+  #keypad-toggle svg:last-child {
+    margin: 0;
+  }
+  #keypad .convert-toggle {
+    display: flex;
+    border-left: 1px solid var(--line);
+    border-radius: 0;
+  }
+  #keypad button[aria-expanded='true'] {
+    color: var(--teal);
+    background: var(--mint);
+  }
+  #keypad-keys {
+    grid-column: 1/-1;
+    max-height: 33dvh;
+    overflow: auto;
+    background: white;
+  }
+  .math-keys [role='group'] {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .math-keys [role='group'] > div {
+    display: contents;
+  }
+  .math-keys button {
+    font-size: 14px;
+    min-height: 40px;
+  }
+  #convert:not(.expanded) {
+    display: none;
+  }
+  #convert.expanded {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 40px minmax(0, 1fr);
+    gap: 5px;
+    padding: 7px 8px;
+  }
+  #convert .convert-title,
+  #convert > svg {
+    display: none;
+  }
+  #convert #convert-value,
+  #convert select {
+    width: 100%;
+    min-width: 0;
+    font-size: 16px;
+  }
+  #convert #convert-result {
+    grid-column: 1/4;
+    padding: 0 4px;
+  }
+  #convert #convert-insert {
+    grid-column: 4;
+    padding-inline: 3px;
+  }
+  #convert #convert-insert svg {
+    display: none;
+  }
+  footer {
+    padding: 5px 9px;
+    min-height: 37px;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  footer #selection,
+  footer label {
+    display: none;
+  }
+  footer #state {
+    font-size: 12px;
+  }
+  #library {
+    width: min(360px, 95vw);
+  }
+  #library input,
+  #inspector input,
+  #modal input,
+  #modal select {
+    font-size: 16px;
+  }
+  #modal {
+    width: min(95vw, 560px);
+    max-width: 95vw;
+    max-height: 92dvh;
+    padding: 0;
+  }
+  #modal[open] {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  #modal .dialog-head {
+    padding: 12px 14px 6px;
+    margin: 0;
+  }
+  #modal #fields button {
+    white-space: normal;
+    min-height: 40px;
+    height: auto;
+    overflow-wrap: anywhere;
+  }
+  #modal #heading {
+    font-size: 19px;
+  }
+  #modal #fields {
+    padding: 14px;
+    min-height: 0;
+    overflow: auto;
+  }
+  .pair-tools {
+    flex-wrap: wrap;
+  }
+  .viz-header {
+    padding: 5px;
+    gap: 3px;
+  }
+  .viz-toolbar [role='toolbar'] {
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+  #viz-drawer {
+    max-height: 58dvh;
+  }
+  .viz-body {
+    padding: 6px;
+  }
+  .viz-body img,
+  .viz-body canvas,
+  .viz-body svg {
+    max-width: 100%;
+  }
+}
+@media (max-width: 480px) {
+  #commands .web-install span {
+    display: none;
+  }
+  #commands .web-reference {
+    justify-self: end;
+    min-width: 40px;
+  }
+  #commands .web-reference {
+    grid-column: 3;
+  }
+  #commands {
+    grid-template-columns: 40px minmax(0, 1fr) 46px 40px 40px;
+  }
+  #commands #run-all {
+    grid-column: 3;
+    justify-self: end;
+  }
+}
+@media (max-width: 360px) {
+  #toolbar #title {
+    font-size: 18px;
+  }
+  .math-keys button {
+    padding-inline: 1px;
+    font-size: 13px;
+  }
+  #commands .brand span {
+    display: none;
+  }
+  #commands {
+    column-gap: 4px;
+    padding-inline: 6px;
+  }
+  #commands #run-all {
+    min-width: 76px;
+  }
+  #commands #run-all,
+  #commands #run-cell {
+    padding-inline: 6px;
+    font-size: 13px;
+  }
+  #commands .web-file svg {
+    display: none;
+  }
+  #toolbar .mode button:not(#title) {
+    padding-inline: 9px;
+  }
+  .source-header button {
+    min-width: 31px;
+    padding: 4px;
+  }
+}
+@media (max-height: 525px) and (min-width: 530px) and (max-width: 760px) {
+  #commands {
+    display: flex;
+    padding-block: 0;
+  }
+  #commands .brand,
+  #commands .web-install span {
+    display: none;
+  }
+  #commands .web-file {
+    margin-right: auto;
+  }
+}
+@media (max-height: 525px) and (max-width: 1024px) {
+  .workspace main {
+    overflow: auto;
+  }
+  .web #toolbar {
+    padding-block: 2px;
+  }
+}
+.print-report {
+  position: fixed;
+  left: -1px;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  border: 0;
+}

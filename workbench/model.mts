@@ -141,6 +141,8 @@ function assertType(type: Cell['type'], version: string) {
 
 /** One tab. History shares immutable documents and never retains a worker or a file handle. */
 export class Sheet {
+  /** A filename can be shared by different imports. Never share their cached calculations. */
+  readonly draftId = crypto.randomUUID();
   workbook: Workbook;
   name: string;
   token?: string;

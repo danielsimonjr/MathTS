@@ -1015,7 +1015,7 @@ h1 span { color: var(--accent); }
   <p class="subtitle">${totals.entries.toLocaleString('en-US')} entries across ${totals.packages} indexed surfaces. Excluded: ${totals.createDiFactories.toLocaleString('en-US')} <code>create*</code> DI factories, ${totals.namespaces} namespace aggregates, ${totals.defaults} <code>default</code> re-exports. The maintainer copy is the <a href="${esc(
     githubApi
   )}">generated API.md</a> in the repository.</p>
-  <p class="nav"><a href="index.html">Function reference</a></p>
+  <p class="nav"><a href="index.html">Function reference</a> · <a href="Workbench/">Open Workbench</a></p>
 </header>
 <input type="text" class="search-box" id="search" placeholder="Search exports... (e.g. DenseMatrix, fft, quartiles)" oninput="filterRows()">
 ${sections}

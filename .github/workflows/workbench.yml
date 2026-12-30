@@ -35,6 +35,13 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bunx turbo run build typecheck test --filter=@danielsimonjr/mathts-workbench
       - run: bun run --filter @danielsimonjr/mathts-workbench smoke
+      - name: Browser Workbench build, tests and offline smoke
+        working-directory: workbench
+        run: |
+          node web/build.mjs
+          ../node_modules/.bin/tsc -p web/tsconfig.json
+          node --test web/*.test.mjs
+          node web/smoke.mjs
       - name: Pack Workbook and Workbench for isolated installs
         run: |
           node --input-type=module <<'JS'

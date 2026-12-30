@@ -29,6 +29,7 @@
 
 import {
   existsSync,
+  lstatSync,
   mkdirSync,
   readdirSync,
   readFileSync,
@@ -190,6 +191,7 @@ interface WorkspacePackage {
   directory: string; // relative dir, e.g., "core"
   srcDir: string; // relative src dir, e.g., "core/src"
   mainEntry: string;
+  webDir?: string; // relative directory of a separate browser build
   // Source files of package.json `exports` subpath entries other than "." —
   // e.g. core's `"./internal"` → "core/src/internal.ts". These are PUBLIC roots
   // exactly like src/index.ts; without them every symbol reachable only through
@@ -359,6 +361,46 @@ function esbuildEntries(path: string): string[] {
   return entries;
 }
 
+/** Recognize a single, explicit child build directory. Never run the script. */
+function browserDirectory(rootDir: string, pkgDir: string, script?: string): string | undefined {
+  if (typeof script !== 'string') return;
+  const name = /^node\s+(?:\.\/)?([\w-]+)\/build\.mjs$/.exec(script.trim())?.[1];
+  if (!name || /^(?:node_modules|dist|src|tests)$/i.test(name)) return;
+  const dir = join(rootDir, pkgDir, name);
+  if (
+    lstatSync(dir, { throwIfNoEntry: false })?.isDirectory() &&
+    lstatSync(join(dir, 'build.mjs'), { throwIfNoEntry: false })?.isFile()
+  ) {
+    return join(pkgDir, name).replace(/\\/g, '/');
+  }
+  return undefined;
+}
+
+/** Read the browser bundle roots and esbuild adapter targets from its input manifest. */
+function browserEntries(rootDir: string, webDir: string): string[] {
+  const dir = join(rootDir, webDir);
+  const path = join(dir, 'entries.json');
+  if (!lstatSync(path, { throwIfNoEntry: false })?.isFile()) return [];
+  let manifest: { entryPoints?: unknown; adapters?: unknown } | null;
+  try {
+    manifest = JSON.parse(readFileSync(path, 'utf8'));
+  } catch {
+    return [];
+  }
+  if (!Array.isArray(manifest?.entryPoints)) return [];
+  const { adapters } = manifest;
+  const targets = new Set<unknown>(manifest.entryPoints);
+  if (adapters && typeof adapters === 'object' && !Array.isArray(adapters)) {
+    for (const file of Object.values(adapters)) targets.add(file);
+  }
+  // Intersect with actual source filenames. No globs, traversal, symlinks,
+  // config files, tests, or ambient declarations become entry points.
+  return rootModules(dir, false)
+    .map((file) => basename(file))
+    .filter((name) => /^[\w-][\w.-]*\.mts$/.test(name) && targets.has(name))
+    .map((name) => join(webDir, name));
+}
+
 /**
  * Bundler entry points declared in a package's config-driven
  * `tsdown.config.ts` (or `tsup.config.ts`)
@@ -433,6 +475,10 @@ export function exportsSubpathEntries(
   const buildFile = join(rootDir, pkgDir, 'build.mjs');
   if (/\bnode\s+(?:\.\/)?build\.mjs\b/.test(pkg.scripts?.build ?? '') && existsSync(buildFile)) {
     for (const file of esbuildEntries(buildFile)) addIfExists(join(pkgDir, file));
+  }
+  const webDir = browserDirectory(rootDir, pkgDir, pkg.scripts?.['build:web']);
+  if (webDir) {
+    for (const file of browserEntries(rootDir, webDir)) addIfExists(file);
   }
   // Bundler entry points declared in the `build`/`dev` scripts — e.g.
   // `tsdown src/index.ts src/worker.ts` or `... src/cli.ts`. Each additional
@@ -581,6 +627,7 @@ function detectWorkspaces(rootDir: string): Map<string, WorkspacePackage> {
                   name: pkg.name,
                   directory: pkgDir.replace(/\\/g, '/'),
                   mainEntry: packageEntry(rootDir, pkgDir, 'index'),
+                  webDir: browserDirectory(rootDir, pkgDir, pkg.scripts?.['build:web']),
                   srcDir: srcDir.replace(/\\/g, '/'),
                   extraEntries: exportsSubpathEntries(rootDir, pkgDir, pkg),
                 });
@@ -602,6 +649,7 @@ function detectWorkspaces(rootDir: string): Map<string, WorkspacePackage> {
                 name: pkg.name,
                 directory: pattern.replace(/\\/g, '/'),
                 mainEntry: packageEntry(rootDir, pattern, 'index'),
+                webDir: browserDirectory(rootDir, pattern, pkg.scripts?.['build:web']),
                 srcDir: srcDir.replace(/\\/g, '/'),
                 extraEntries: exportsSubpathEntries(rootDir, pattern, pkg),
               });
@@ -631,6 +679,12 @@ function rootModules(dir: string, tests: boolean): string[] {
     )
     .filter((entry) => entry.isFile())
     .map(({ name }) => join(dir, name));
+}
+
+/** Scan all sibling modules so undeclared and unreferenced helpers stay visible. */
+function workspaceModules(ws: WorkspacePackage, tests: boolean): string[] {
+  const dirs = ws.webDir ? [ws.directory, ws.webDir] : [ws.directory];
+  return dirs.flatMap((dir) => rootModules(join(ROOT_DIR, dir), tests));
 }
 
 /** Recursively get all TypeScript files in a directory. */
@@ -4862,10 +4916,7 @@ async function main(): Promise<void> {
     tsFiles = [];
     for (const [, ws] of workspaceMap) {
       const srcDir = join(ROOT_DIR, ws.srcDir);
-      const pkgFiles = [
-        ...getAllTsFiles(srcDir),
-        ...rootModules(join(ROOT_DIR, ws.directory), false),
-      ];
+      const pkgFiles = [...getAllTsFiles(srcDir), ...workspaceModules(ws, false)];
       tsFiles.push(...pkgFiles);
       console.log(`  ${ws.directory}: ${pkgFiles.length} files`);
     }
@@ -4961,7 +5012,7 @@ async function main(): Promise<void> {
       const srcDir = join(ROOT_DIR, ws.srcDir);
       testFilePaths.push(...getAllTestFiles(testDir));
       testFilePaths.push(...getAllTestFiles(srcDir));
-      testFilePaths.push(...rootModules(join(ROOT_DIR, ws.directory), true));
+      testFilePaths.push(...workspaceModules(ws, true));
     }
     const rootTestDir = join(ROOT_DIR, 'tests');
     testFilePaths.push(...getAllTestFiles(rootTestDir));
