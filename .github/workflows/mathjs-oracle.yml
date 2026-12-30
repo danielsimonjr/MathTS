@@ -160,9 +160,11 @@ jobs:
 
       - name: Build MathTS
         if: steps.scope.outputs.run == 'true'
+        env:
+          TURBO_CONCURRENCY: '2'
         run: |
           bun install --frozen-lockfile
-          bun run build
+          bun run build --filter=@danielsimonjr/mathts-compat
 
       - name: Check out MathJS v15.3.0
         if: steps.scope.outputs.run == 'true'

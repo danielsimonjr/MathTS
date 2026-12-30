@@ -307,12 +307,13 @@ test('Node 22 documentation tests install the same pinned repo-tools as architec
   );
 });
 
-test('the docs build decision and gates use the same diff, and code always builds', () => {
+test('the docs build decision and gates use the same diff, and code restores the shared build', () => {
   const steps = ci.jobs['test-22'].steps;
   const plan = steps.findIndex((step) => step.id === 'docs_plan');
+  const restore = steps.findIndex((step) => step.name === 'Restore development build');
   const build = steps.findIndex((step) => step.run === 'bun run build');
   const gate = steps.findIndex((step) => step.run === 'node tools/ci/run-docs-only-tests.mjs');
-  assert.ok(plan >= 0 && plan < build && build < gate);
+  assert.ok(plan >= 0 && plan < restore && restore < build && build < gate);
   assert.equal(
     steps[plan].run,
     'node tools/ci/run-docs-only-tests.mjs --build-required >> "$GITHUB_OUTPUT"'
@@ -322,9 +323,10 @@ test('the docs build decision and gates use the same diff, and code always build
     assert.equal(step.if, docs);
     assert.deepEqual(step.env, diffEnv);
   }
+  assert.equal(steps[restore].if, "needs.test-plan.outputs.non_code != 'true'");
   assert.equal(
     steps[build].if,
-    `needs.test-plan.outputs.non_code != 'true' || (${docs} && steps.docs_plan.outputs.build_required != 'false')`
+    `needs.test-plan.outputs.non_code == 'true' && ${docs} && steps.docs_plan.outputs.build_required != 'false'`
   );
   assert.equal(
     ciStepProblem(
@@ -349,7 +351,7 @@ test('CI schedules workers before checkout and keeps the named checks', () => {
     const expected = 'expected_' + key;
     assert.equal(plan.outputs[expected], '${{ steps.schedule.outputs.' + expected + ' }}');
     for (const worker of workers) {
-      assert.equal(jobs[worker].needs, 'test-plan');
+      assert.deepEqual(jobs[worker].needs, ['test-plan', 'compile']);
       assert.equal(jobs[worker].if, `needs.test-plan.outputs.${expected} == 'success'`);
     }
     const result = jobs[id];
@@ -361,9 +363,20 @@ test('CI schedules workers before checkout and keeps the named checks', () => {
     assert.equal(result.steps[0].env.EXPECTED, '${{ needs.test-plan.outputs.' + expected + ' }}');
     for (const step of result.steps.slice(1)) assert.equal(step.if, jobs[workers[0]].if);
   }
+  const compileResult = jobs['compile-result'];
+  assert.equal(compileResult.name, 'Compile & Lint');
+  assert.deepEqual(compileResult.needs, [
+    'compile',
+    'source-checks',
+    'typecheck-surface-checks',
+    'site-checks',
+    'production-checks',
+    'package-checks',
+  ]);
+  assert.equal(compileResult.if, 'always()');
   assert.equal(jobs.browser.name, 'Browser (WebGPU smoke)');
   assert.equal(jobs.browser.if, undefined);
-  assert.equal(jobs.browser.needs, 'test-plan');
+  assert.deepEqual(jobs.browser.needs, ['test-plan', 'compile']);
   for (const step of jobs.browser.steps.slice(1)) {
     assert.equal(step.if, "needs.test-plan.outputs.non_code != 'true'");
   }
@@ -424,9 +437,9 @@ function runCiScript(script, env, cwd) {
 }
 
 bashTest('format checks use the changed files only on a positive non-code verdict', () => {
-  const step = ci.jobs.compile.steps.find((step) => step.id === 'format');
+  const step = ci.jobs['source-checks'].steps.find((step) => step.id === 'format');
   assert.equal(step.if, undefined);
-  assert.deepEqual(step.env, { ...diffEnv, NON_CODE: '${{ steps.changes.outputs.non_code }}' });
+  assert.deepEqual(step.env, { ...diffEnv, NON_CODE: '${{ needs.test-plan.outputs.non_code }}' });
   const stubs = 'node() { echo node "$@"; }\nbun() { echo bun "$@"; }\n';
   for (const NON_CODE of ['true', 'false', '']) {
     const result = runCiScript(stubs + step.run, { NON_CODE });
@@ -437,6 +450,29 @@ bashTest('format checks use the changed files only on a positive non-code verdic
         ? 'node tools/ci/run-docs-only-tests.mjs --format'
         : 'bun run format:check'
     );
+  }
+});
+
+bashTest('Compile & Lint rollup requires every split compile check to match non_code', () => {
+  const step = ci.jobs['compile-result'].steps[0];
+  for (const [BUILD, SOURCE, NON_CODE, rest, pass] of [
+    ['success', 'success', 'false', 'success', true],
+    ['success', 'success', 'true', 'skipped', true],
+    ['success', 'success', 'false', 'skipped', false],
+    ['success', 'success', 'false', 'cancelled', false],
+    ['success', 'failure', 'false', 'success', false],
+    ['failure', 'success', 'false', 'skipped', false],
+  ]) {
+    const env = {
+      BUILD,
+      SOURCE,
+      NON_CODE,
+      TYPECHECK_SURFACE: rest,
+      SITE: rest,
+      PRODUCTION: rest,
+      PACKAGES: rest,
+    };
+    assert.equal(runCiScript(step.run, env).status === 0, pass, JSON.stringify(env));
   }
 });
 
@@ -711,14 +747,17 @@ test('forks, deployments and workbook timings stay on hosted runners', () => {
   }
 });
 
-test('the package coverage job gets a dedicated runner without dropping either functions shard', () => {
+test('the package coverage job gets a dedicated runner and shards functions four ways', () => {
   const workflow = WORKFLOWS.find(({ name }) => name === 'workflows/ci.yml');
   const job = workflow.doc.jobs['coverage-packages'];
   assert.match(job['runs-on'], /matrix\.part == 'packages' && 'ubuntu-latest' \|\|/);
   assert.deepEqual(
     job.strategy.matrix.include.map(({ part }) => part),
-    ['packages', 'functions-1', 'functions-2']
+    ['packages', 'functions-1', 'functions-2', 'functions-3', 'functions-4']
   );
+  assert.equal(workflow.doc.jobs['coverage-compat']['runs-on'], 'ubuntu-latest');
+  assert.equal(workflow.doc.jobs['source-checks']['runs-on'], 'ubuntu-latest');
+  assert.equal(workflow.doc.jobs['package-checks']['runs-on'], 'ubuntu-latest');
 });
 
 test('wall-clock benchmarks run on an isolated hosted runner', () => {
@@ -731,13 +770,17 @@ test('wall-clock benchmarks run on an isolated hosted runner', () => {
   assert.ok(job.steps.some(({ run }) => run === 'node tools/test/run-wall-clock-gates.mjs'));
 });
 
-test('Node 22 and 24 isolate the full-suite lane with the timing and export tests', () => {
+test('Node 22 and 24 isolate the full-suite lane with the timing and export tests and cap self-hosted workers', () => {
   const workflow = WORKFLOWS.find(({ name }) => name === 'workflows/ci.yml');
   for (const key of ['test-22', 'test-24']) {
     const job = workflow.doc.jobs[key];
     assert.match(job['runs-on'], /matrix\.lane == 'others' && 'ubuntu-latest' \|\|/, key);
     assert.ok(
-      job.steps.some(({ env }) => env?.RUN_VITEST_NODE_LANE === '${{ matrix.lane }}'),
+      job.steps.some(
+        ({ env }) =>
+          env?.RUN_VITEST_NODE_LANE === '${{ matrix.lane }}' &&
+          env?.RUN_VITEST_NODE_CPUS === "${{ runner.environment == 'self-hosted' && '2' || '' }}"
+      ),
       key
     );
   }

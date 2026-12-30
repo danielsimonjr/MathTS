@@ -83,12 +83,12 @@ function makeFixture() {
 }
 
 /** Runs the fixture's runner, discarding stdout. */
-function runRunner(root) {
+function runRunner(root, env = {}) {
   return new Promise((resolve, reject) => {
     const child = spawn(process.execPath, [join(root, 'tools', 'test', 'run-vitest-node.mjs')], {
       cwd: root,
       stdio: ['ignore', 'ignore', 'ignore'],
-      env: { ...process.env, RUN_VITEST_NODE_CONCURRENCY: String(CONCURRENCY) },
+      env: { ...process.env, RUN_VITEST_NODE_CONCURRENCY: String(CONCURRENCY), ...env },
     });
     child.on('error', reject);
     child.on('close', (code) => resolve(code));
@@ -141,6 +141,27 @@ test('the runner bounds total vitest workers to the machine parallelism', async 
       assert.ok(
         slots <= cpus,
         `${CONCURRENCY} concurrent items x ${cap} workers = ${slots} worker slots on ${cpus} CPUs`
+      );
+    }
+  } finally {
+    cleanup();
+  }
+});
+
+test('RUN_VITEST_NODE_CPUS caps both pool concurrency and per-item workers', async () => {
+  const { root, argvLog, cleanup } = makeFixture();
+  try {
+    assert.equal(await runRunner(root, { RUN_VITEST_NODE_CPUS: '2' }), 0);
+    const argvs = readFileSync(argvLog, 'utf8')
+      .split('\n')
+      .filter(Boolean)
+      .map((line) => JSON.parse(line));
+    assert.equal(argvs.length, PACKAGES.length + 1);
+    for (const argv of argvs) {
+      assert.equal(
+        workerCapFrom(argv),
+        1,
+        `expected 1 worker per item, got ${JSON.stringify(argv)}`
       );
     }
   } finally {

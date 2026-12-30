@@ -3,7 +3,7 @@
  * `matrix24` (Node 24). The lanes of one matrix run every work item of `run-vitest-node.mjs`
  * exactly once.
  *
- * - Full tier (`FULL_SUITE=true`): four lanes on each Node version.
+ * - Full tier (`FULL_SUITE=true`): seven lanes on each Node version.
  * - Changed files of a pull request (`CHANGED_PR=true`): lanes on Node 22 by changed package.
  * - Otherwise one lane.
  */
@@ -45,8 +45,9 @@ function changedLanes() {
 
 const fullLanes = (node) => [
   entry(node, 'others'),
-  entry(node, 'functions', 'functions'),
-  ...compatLanes(node),
+  entry(node, 'functions-first', 'functions-first'),
+  entry(node, 'functions-last', 'functions-last'),
+  ...[1, 2, 3, 4].map((index) => entry(node, `compat-${index}`, `compat-${index}`)),
 ];
 
 const full = process.env.FULL_SUITE === 'true';

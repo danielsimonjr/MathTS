@@ -274,6 +274,49 @@ appendFileSync(${JSON.stringify(argvLog)}, JSON.stringify([process.cwd(), ...pro
       lanes.push(...own);
     }
     assert.deepEqual(lanes.sort(), wholeSuite);
+    // The 7-lane full tier runs functions-first/last (4 shards) and compat-1..4 (1 shard each)
+    // alongside others, covering every workspace item exactly once.
+    const fullSeven = [];
+    for (const lane of [
+      'others',
+      'functions-first',
+      'functions-last',
+      'compat-1',
+      'compat-2',
+      'compat-3',
+      'compat-4',
+    ]) {
+      writeFileSync(argvLog, '');
+      assert.equal(
+        await runRunnerWith(root, [], {
+          RUN_VITEST_NODE_LANE: lane,
+          RUN_VITEST_NODE_CPUS: '2',
+        }),
+        0
+      );
+      const own = readArgvs(argvLog);
+      assert.ok(own.length > 0, lane);
+      if (lane.startsWith('compat-')) {
+        assert.equal(own.length, 1, `${lane} runs one compat shard`);
+        assert.equal(workerCapFrom(own[0].slice(1)), Math.min(2, availableParallelism()));
+      } else if (lane.startsWith('functions-')) {
+        assert.equal(own.length, 2, `${lane} runs two functions shards`);
+        assert.ok(own.every((entry) => workerCapFrom(entry.slice(1)) === 1));
+      }
+      fullSeven.push(...own.map((entry) => JSON.stringify([entry[0], entry[1], shardOf(entry)])));
+    }
+    const compatShards = fullSeven
+      .map((row) => JSON.parse(row))
+      .filter(([cwd]) => cwd === join(root, 'compat'))
+      .map(([, , shard]) => shard)
+      .sort();
+    assert.deepEqual(compatShards, ['--shard=1/4', '--shard=2/4', '--shard=3/4', '--shard=4/4']);
+    const functionShards = fullSeven
+      .map((row) => JSON.parse(row))
+      .filter(([cwd]) => cwd === join(root, 'functions'))
+      .map(([, , shard]) => shard)
+      .sort();
+    assert.deepEqual(functionShards, ['--shard=1/4', '--shard=2/4', '--shard=3/4', '--shard=4/4']);
     assert.equal(
       await runRunnerWith(root, ['--changed', 'same-base'], {
         RUN_VITEST_NODE_LANE: 'misspelled',
@@ -351,10 +394,18 @@ test('the plan splits the full tier on both Node versions and changed PRs by pac
     ]) {
       assert.deepEqual(
         full[key].map((item) => item.lane),
-        ['others', 'functions', 'compat-first', 'compat-last']
+        [
+          'others',
+          'functions-first',
+          'functions-last',
+          'compat-1',
+          'compat-2',
+          'compat-3',
+          'compat-4',
+        ]
       );
       assert.ok(full[key].every((item) => item['node-version'] === node));
-      assert.equal(new Set(full[key].map((item) => item.check)).size, 4);
+      assert.equal(new Set(full[key].map((item) => item.check)).size, 7);
     }
   } finally {
     rmSync(root, { recursive: true, force: true });

@@ -4,3 +4,4 @@
 - Run package coverage on a dedicated runner to avoid contention during geometry tests (#3197).
 - Run wall-clock benchmarks on an isolated runner to keep other jobs from affecting the control measurements (#3197).
 - Isolate the Node 22 and 24 jobs that run the full suite of timing and export tests (#3197).
+- Share a single development build artifact across CI jobs, split `Compile & Lint` checks and Node/coverage shards, cap self-hosted Turbo and Vitest concurrency, and keep heavy formatting, consumer packaging, and compat coverage shards on `ubuntu-latest` so every CI job completes well within its timeout (#3197).

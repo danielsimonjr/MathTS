@@ -9,8 +9,9 @@
  *
  * 1. `vitest run` in every workspace package that has a `vitest.config.ts`. The package config
  *    supplies the vitest equivalent of its Bun-only setup (`define` for `__PKG_VERSION__`, and
- *    a separate snapshot path in `plot`). On Node 24+ `functions` runs first as one unsharded
- *    process with `--maxWorkers` equal to machine parallelism (CI Test 24.x: 234 s). On Node 22
+ *    a separate snapshot path in `plot`). The full CI matrix uses four shards each for functions
+ *    and compat. Outside that matrix on Node 24+, `functions` runs first as one unsharded
+ *    process with `--maxWorkers` equal to the job's CPU budget. On Node 22
  *    it is four `--shard=k/4` runs mixed with the other packages at the same concurrency (do
  *    not fill every slot with shards first: that serializes the rest of the suite). Every test
  *    file still runs exactly once. `compat`, the longest item (CI Test 24.x: 1320 s as one
@@ -21,9 +22,10 @@
  * 3. The standalone Node test scripts of packages without a vitest config (`assembly`): every
  *    `node <file>` command in its `test` and `test:diff` scripts.
  *
+ * `RUN_VITEST_NODE_CPUS` limits the job to part of the runner's available CPUs.
  * After `functions`, remaining items run CONCURRENTLY, capped by RUN_VITEST_NODE_CONCURRENCY
  * (default 4 on CI). Those vitest children get `--maxWorkers` so
- * `concurrency × workers ≤ os.availableParallelism()`. Each child's output is captured to a
+ * `concurrency × workers ≤ budget`. Each child's output is captured to a
  * temp file and printed inside its `::group::` when the batch completes, in item order, with
  * stdout drain so CI pipes never truncate the summary.
  *
@@ -76,15 +78,29 @@ const changedFlags =
   changedSince === undefined ? [] : [`--changed=${changedSince}`, '--passWithNoTests'];
 const FUNCTION_SHARDS = 4;
 const lane = process.env.RUN_VITEST_NODE_LANE ?? 'all';
-const defaultConcurrency = lane === 'compat-first' || lane === 'compat-last' ? 2 : 4;
-const concurrency = Math.max(
-  1,
-  Number.parseInt(process.env.RUN_VITEST_NODE_CONCURRENCY ?? '', 10) || defaultConcurrency
-);
+const splitFunctions = lane === 'functions-first' || lane === 'functions-last';
+const singleCompatShard = /^compat-[1-4]$/.test(lane);
+const defaultConcurrency =
+  splitFunctions || lane === 'compat-first' || lane === 'compat-last' ? 2 : 4;
 const machineCpus = availableParallelism();
-const vitestWorkersPerItem = Math.max(1, Math.floor(machineCpus / concurrency));
+const requestedCpus = Number(process.env.RUN_VITEST_NODE_CPUS);
+const budget =
+  Number.isSafeInteger(requestedCpus) && requestedCpus > 0
+    ? Math.min(requestedCpus, machineCpus)
+    : machineCpus;
+// A single compat shard can use the full worker budget of its job.
+const concurrency = singleCompatShard
+  ? 1
+  : Math.min(
+      budget,
+      Math.max(
+        1,
+        Number.parseInt(process.env.RUN_VITEST_NODE_CONCURRENCY ?? '', 10) || defaultConcurrency
+      )
+    );
+const vitestWorkersPerItem = Math.max(1, Math.floor(budget / concurrency));
 const nodeMajor = Number.parseInt(process.versions.node, 10);
-const shardFunctions = nodeMajor < 24;
+const shardFunctions = nodeMajor < 24 || splitFunctions;
 /** Packages cut into shards in the concurrent pool on every Node: workspace dir -> count. */
 const DEFAULT_POOL_SHARDS = { compat: 4 };
 
@@ -159,7 +175,7 @@ function collectItems() {
         items.push({
           label: `vitest ${dir}`,
           cwd,
-          args: [vitestBin, 'run', `--maxWorkers=${machineCpus}`, ...changedFlags],
+          args: [vitestBin, 'run', `--maxWorkers=${budget}`, ...changedFlags],
           isVitest: true,
         });
       } else if ((shardsByDir[dir] ?? 1) > 1) {
@@ -253,34 +269,40 @@ function formatDuration(ms) {
 
 console.log(
   `[runtime-probe] runner process.version=${process.version} typeof Bun=${typeof globalThis.Bun} ` +
-    `cpus=${machineCpus} concurrency=${concurrency} vitestWorkersPerItem=${vitestWorkersPerItem} ` +
+    `cpus=${machineCpus} budget=${budget} concurrency=${concurrency} vitestWorkersPerItem=${vitestWorkersPerItem} ` +
     `shardFunctions=${shardFunctions} changedSince=${changedSince ?? 'none (every test file)'}`
 );
 
 const inFunctions = (item) => item.cwd === join(repoRoot, 'functions');
 const inCompat = (item) => item.cwd === join(repoRoot, 'compat');
-/** True for the compat shards 1 and 2, false for 3 and 4. */
-function isFirstCompatHalf(item) {
+/** Returns the 1-based shard index of a 4-way sharded item. */
+function shardNumber(item) {
   const shard = item.args.find((arg) => arg.startsWith('--shard='));
-  if (!['--shard=1/4', '--shard=2/4', '--shard=3/4', '--shard=4/4'].includes(shard))
-    throw new Error('Split compat lanes require the four compat shards');
-  return shard === '--shard=1/4' || shard === '--shard=2/4';
+  const match = /^--shard=([1-4])\/4$/.exec(shard ?? '');
+  if (!match) throw new Error('Split lanes require four shards');
+  return Number(match[1]);
 }
+const isFirstHalf = (item) => shardNumber(item) <= 2;
 /**
  * The work items of each lane. A job matrix (`plan-node-test-lanes.mjs`) combines lanes that
  * together run every item once: `rest` + `functions`, `without-compat` + the two compat lanes, or
- * `others` + `functions` + the two compat lanes.
+ * `others` + both functions lanes + all four individual compat shards.
  * @type {Record<string, (item: Item) => boolean>}
  */
 const LANES = {
   all: () => true,
   functions: inFunctions,
+  'functions-first': (item) => inFunctions(item) && isFirstHalf(item),
+  'functions-last': (item) => inFunctions(item) && !isFirstHalf(item),
   rest: (item) => !inFunctions(item),
   'without-compat': (item) => !inCompat(item),
-  'compat-first': (item) => inCompat(item) && isFirstCompatHalf(item),
-  'compat-last': (item) => inCompat(item) && !isFirstCompatHalf(item),
+  'compat-first': (item) => inCompat(item) && isFirstHalf(item),
+  'compat-last': (item) => inCompat(item) && !isFirstHalf(item),
   others: (item) => !inFunctions(item) && !inCompat(item),
 };
+for (const index of [1, 2, 3, 4]) {
+  LANES[`compat-${index}`] = (item) => inCompat(item) && shardNumber(item) === index;
+}
 if (!Object.hasOwn(LANES, lane)) throw new Error(`Unknown Node test lane "${lane}"`);
 const items = collectItems().filter(LANES[lane]);
 if (items.length === 0) throw new Error(`No test work items in lane ${lane}`);
