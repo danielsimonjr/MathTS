@@ -700,8 +700,8 @@ jobs:
     if: needs.test-plan.outputs.expected_22 == 'success'
     runs-on: ${{ github.event.pull_request.head.repo.full_name && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     # Runs in parallel with Compile & Lint: this job builds everything it needs itself.
-    # The full tier has five lanes on each Node version (tools/test/plan-node-test-lanes.mjs):
-    # two halves each of functions and compat, and every other item. As one job
+    # The full tier has eight lanes per Node version (tools/test/plan-node-test-lanes.mjs).
+    # Four run compat, two run functions and two divide the rest. As one job
     # it took 37 to more than 50 minutes on a 4-core runner, and on 2026-12-23 it was cancelled
     # at the limit with no failed test.
     # The limit is a hang guard, not a performance budget: runner speed varies by 1.75x.
@@ -715,6 +715,8 @@ jobs:
       # ([run] bun = true), so the matrix Node does not change it: it runs once, in the
       # Coverage job. The packaging checks run once, in the Compile & Lint job (#1356).
       fail-fast: false
+      # On the shared runner, start one job per Node version at a time.
+      max-parallel: ${{ vars.CI_RUNNER && (!github.event.pull_request.head.repo.full_name || github.event.pull_request.head.repo.full_name == github.repository) && 1 || 8 }}
       matrix: ${{ fromJSON(needs.test-plan.outputs.matrix) }}
 
     steps: &node-test-steps
@@ -774,7 +776,16 @@ jobs:
         if: >-
           needs.test-plan.outputs.non_code != 'true' ||
           (needs.test-plan.outputs.docs_gates == 'true' && matrix.node-version == '22.x' && steps.docs_plan.outputs.build_required != 'false')
-        run: bun run build
+        # Compat includes statistics and units. Functions tests also import cas.
+        # The documentation and smoke tests still need the full workspace.
+        env:
+          LANE: ${{ needs.test-plan.outputs.docs_gates == 'true' && matrix.node-version == '22.x' && 'all' || matrix.lane }}
+        run: |
+          case "$LANE" in
+            compat-*) bun run build --filter=@danielsimonjr/mathts-compat ;;
+            functions-*) bun run build --filter=@danielsimonjr/mathts-compat --filter=@danielsimonjr/mathts-cas ;;
+            *) bun run build ;;
+          esac
 
       # A tools-only diff can select all tools/test suites, including check-code-docs.
       - name: Install repo-tools for documentation tests
@@ -827,7 +838,7 @@ jobs:
       # Import each published package by name (Node resolves its `exports`) and call
       # one representative function from the built dist.
       - name: Smoke test dist on Node ${{ matrix.node-version }}
-        if: needs.test-plan.outputs.non_code != 'true' && !startsWith(matrix.lane, 'functions') && !startsWith(matrix.lane, 'compat-')
+        if: needs.test-plan.outputs.non_code != 'true' && matrix.lane != 'large-packages' && !startsWith(matrix.lane, 'functions') && !startsWith(matrix.lane, 'compat-')
         run: node tools/test/smoke-dist-node.mjs
 
   test-24:
@@ -838,6 +849,7 @@ jobs:
     timeout-minutes: 50
     strategy:
       fail-fast: false
+      max-parallel: ${{ vars.CI_RUNNER && (!github.event.pull_request.head.repo.full_name || github.event.pull_request.head.repo.full_name == github.repository) && 1 || 8 }}
       matrix: ${{ fromJSON(needs.test-plan.outputs.matrix24) }}
     steps: *node-test-steps
 
@@ -991,12 +1003,9 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      # `bun run build` compiles the AssemblyScript wasm itself: turbo.json orders
-      # matrix#build and functions#build after @danielsimonjr/mathts-wasm#build, and their
-      # copy-wasm.mjs steps fail when the binary is missing. (A separate `build:wasm` step
-      # used to paper over a race between that copy and `asc`.)
+      # Turbo builds the compat graph, including functions and the Wasm binary.
       - name: Build
-        run: bun run build
+        run: bun run build --filter=@danielsimonjr/mathts-compat
 
       - name: Setup Node.js 22
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0

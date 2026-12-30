@@ -9,7 +9,8 @@
  *
  * 1. `vitest run` in every workspace package that has a `vitest.config.ts`. The package config
  *    supplies the vitest equivalent of its Bun-only setup (`define` for `__PKG_VERSION__`, and
- *    a separate snapshot path in `plot`). On Node 24+ `functions` runs first as one unsharded
+ *    a separate snapshot path in `plot`). The full CI matrix uses four shards each for functions
+ *    and compat. Outside that matrix on Node 24+, `functions` runs first as one unsharded
  *    process with `--maxWorkers` equal to the job's CPU budget. On Node 22
  *    it is four `--shard=k/4` runs mixed with the other packages at the same concurrency (do
  *    not fill every slot with shards first: that serializes the rest of the suite). Every test
@@ -78,19 +79,23 @@ const changedFlags =
 const FUNCTION_SHARDS = 4;
 const lane = process.env.RUN_VITEST_NODE_LANE ?? 'all';
 const splitFunctions = lane === 'functions-first' || lane === 'functions-last';
+const singleCompatShard = /^compat-[1-4]$/.test(lane);
 const defaultConcurrency =
   splitFunctions || lane === 'compat-first' || lane === 'compat-last' ? 2 : 4;
 const machineCpus = availableParallelism();
 const requested = Number(process.env.RUN_VITEST_NODE_CPUS);
 const budget =
   Number.isSafeInteger(requested) && requested > 0 ? Math.min(requested, machineCpus) : machineCpus;
-const concurrency = Math.min(
-  budget,
-  Math.max(
-    1,
-    Number.parseInt(process.env.RUN_VITEST_NODE_CONCURRENCY ?? '', 10) || defaultConcurrency
-  )
-);
+// A single compat shard can use the full worker budget of its job.
+const concurrency = singleCompatShard
+  ? 1
+  : Math.min(
+      budget,
+      Math.max(
+        1,
+        Number.parseInt(process.env.RUN_VITEST_NODE_CONCURRENCY ?? '', 10) || defaultConcurrency
+      )
+    );
 const vitestWorkersPerItem = Math.max(1, Math.floor(budget / concurrency));
 const nodeMajor = Number.parseInt(process.versions.node, 10);
 const shardFunctions = nodeMajor < 24 || splitFunctions;
@@ -268,17 +273,22 @@ console.log(
 
 const inFunctions = (item) => item.cwd === join(repoRoot, 'functions');
 const inCompat = (item) => item.cwd === join(repoRoot, 'compat');
-/** True for shards 1 and 2, false for 3 and 4. */
-function isFirstHalf(item) {
+// These four packages account for about half the files outside functions and compat.
+const largePackages = new Set(
+  ['core', 'matrix', 'expression', 'statistics'].map((dir) => join(repoRoot, dir))
+);
+const inLargePackage = (item) => largePackages.has(item.cwd);
+function shardNumber(item) {
   const shard = item.args.find((arg) => arg.startsWith('--shard='));
-  if (!['--shard=1/4', '--shard=2/4', '--shard=3/4', '--shard=4/4'].includes(shard))
-    throw new Error('Split lanes require the four compat shards');
-  return shard === '--shard=1/4' || shard === '--shard=2/4';
+  const match = /^--shard=([1-4])\/4$/.exec(shard ?? '');
+  if (!match) throw new Error('Split lanes require four shards');
+  return Number(match[1]);
 }
+const isFirstHalf = (item) => shardNumber(item) <= 2;
 /**
  * The work items of each lane. A job matrix (`plan-node-test-lanes.mjs`) combines lanes that
  * together run every item once: `rest` + `functions`, `without-compat` + the two compat lanes, or
- * `others` + both functions lanes + both compat lanes.
+ * `others` + `large-packages` + both functions lanes + all four individual compat shards.
  * @type {Record<string, (item: Item) => boolean>}
  */
 const LANES = {
@@ -290,8 +300,12 @@ const LANES = {
   'without-compat': (item) => !inCompat(item),
   'compat-first': (item) => inCompat(item) && isFirstHalf(item),
   'compat-last': (item) => inCompat(item) && !isFirstHalf(item),
-  others: (item) => !inFunctions(item) && !inCompat(item),
+  'large-packages': inLargePackage,
+  others: (item) => !inFunctions(item) && !inCompat(item) && !inLargePackage(item),
 };
+for (const index of [1, 2, 3, 4]) {
+  LANES[`compat-${index}`] = (item) => inCompat(item) && shardNumber(item) === index;
+}
 if (!Object.hasOwn(LANES, lane)) throw new Error(`Unknown Node test lane "${lane}"`);
 const items = collectItems().filter(LANES[lane]);
 if (items.length === 0) throw new Error(`No test work items in lane ${lane}`);

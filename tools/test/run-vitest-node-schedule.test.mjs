@@ -170,6 +170,34 @@ test('the shared runner limits workers without losing either compat shard', asyn
   }
 });
 
+test('each full compat job gives its single shard the job budget', async () => {
+  const { root, argvLog, cleanup } = makeFixture(['core', 'compat', 'functions']);
+  try {
+    for (const index of [1, 2, 3, 4]) {
+      writeFileSync(argvLog, '');
+      assert.equal(
+        await runRunner(root, {
+          RUN_VITEST_NODE_LANE: `compat-${index}`,
+          RUN_VITEST_NODE_CPUS: '2',
+        }),
+        0
+      );
+      const argvs = readArgvs(argvLog);
+      assert.deepEqual(argvs.map(shardOf), [`--shard=${index}/4`]);
+      assert.equal(workerCapFrom(argvs[0]), Math.min(2, availableParallelism()));
+    }
+    assert.equal(
+      await runRunner(root, {
+        RUN_VITEST_NODE_LANE: 'compat-1',
+        RUN_VITEST_NODE_POOL_SHARDS: 'compat=3',
+      }),
+      1
+    );
+  } finally {
+    cleanup();
+  }
+});
+
 test('the CPU budget also limits every functions worker on both Node versions', async () => {
   const { root, argvLog, cleanup } = makeFixture(['functions']);
   try {
@@ -325,7 +353,7 @@ appendFileSync(${JSON.stringify(argvLog)}, JSON.stringify([process.cwd(), ...pro
     // The original single functions lane remains available outside the full matrix.
     const wholeSuite = await commands('all', []);
     const lanes = [];
-    for (const lane of ['others', 'functions', 'compat-first', 'compat-last']) {
+    for (const lane of ['others', 'large-packages', 'functions', 'compat-first', 'compat-last']) {
       const own = await commands(lane, []);
       assert.ok(own.length > 0, lane);
       lanes.push(...own);
@@ -408,10 +436,19 @@ test('the plan splits the full tier on both Node versions and changed PRs by pac
     ]) {
       assert.deepEqual(
         full[key].map((item) => item.lane),
-        ['others', 'functions-first', 'functions-last', 'compat-first', 'compat-last']
+        [
+          'others',
+          'large-packages',
+          'functions-first',
+          'functions-last',
+          'compat-1',
+          'compat-2',
+          'compat-3',
+          'compat-4',
+        ]
       );
       assert.ok(full[key].every((item) => item['node-version'] === node));
-      assert.equal(new Set(full[key].map((item) => item.check)).size, 5);
+      assert.equal(new Set(full[key].map((item) => item.check)).size, 8);
     }
   } finally {
     rmSync(root, { recursive: true, force: true });

@@ -323,7 +323,7 @@ test('Node 22 documentation tests install the same pinned repo-tools as architec
 test('the docs build decision and gates use the same diff, and code always builds', () => {
   const steps = ci.jobs['test-22'].steps;
   const plan = steps.findIndex((step) => step.id === 'docs_plan');
-  const build = steps.findIndex((step) => step.run === 'bun run build');
+  const build = steps.findIndex((step) => step.name === 'Build');
   const gate = steps.findIndex((step) => step.run === 'node tools/ci/run-docs-only-tests.mjs');
   assert.ok(plan >= 0 && plan < build && build < gate);
   assert.equal(
@@ -331,6 +331,25 @@ test('the docs build decision and gates use the same diff, and code always build
     'node tools/ci/run-docs-only-tests.mjs --build-required >> "$GITHUB_OUTPUT"'
   );
   const docs = "needs.test-plan.outputs.docs_gates == 'true' && matrix.node-version == '22.x'";
+  assert.equal(steps[build].env.LANE, '${{ ' + docs + " && 'all' || matrix.lane }}");
+  const compatBuild = 'bun run build --filter=@danielsimonjr/mathts-compat';
+  assert.equal(
+    ci.jobs['coverage-compat'].steps.find((step) => step.name === 'Build').run,
+    compatBuild
+  );
+  assert.deepEqual(
+    steps[build].run
+      .trim()
+      .split('\n')
+      .map((line) => line.trim()),
+    [
+      'case "$LANE" in',
+      'compat-*) ' + compatBuild + ' ;;',
+      'functions-*) ' + compatBuild + ' --filter=@danielsimonjr/mathts-cas ;;',
+      '*) bun run build ;;',
+      'esac',
+    ]
+  );
   for (const step of [steps[plan], steps[gate]]) {
     assert.equal(step.if, docs);
     assert.deepEqual(step.env, diffEnv);
