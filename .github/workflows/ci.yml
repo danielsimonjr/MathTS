@@ -780,8 +780,8 @@ jobs:
     # The full-suite "others" lane budgets workers against the entire CPU count.
     # Keep the timing and export tests off hosts shared with other jobs.
     runs-on: ${{ matrix.lane == 'others' && 'ubuntu-latest' || github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
-    # The full tier has seven lanes per Node version (tools/test/plan-node-test-lanes.mjs):
-    # `others` on ubuntu-latest, two functions halves and four single compat shards on the
+    # The full tier has nine lanes per Node version (tools/test/plan-node-test-lanes.mjs):
+    # `others` on ubuntu-latest, four single functions shards and four single compat shards on the
     # configured runner, reusing the shared development build from `compile`.
     # The limit is a hang guard, not a performance budget: runner speed varies by 1.75x.
     timeout-minutes: 50
@@ -795,7 +795,7 @@ jobs:
       # Coverage job. The packaging checks run once, in the Compile & Lint job (#1356).
       fail-fast: false
       # Allow `others` on ubuntu-latest and one self-hosted lane per Node version in flight.
-      max-parallel: ${{ vars.CI_RUNNER && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && 2 || 7 }}
+      max-parallel: ${{ vars.CI_RUNNER && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && 2 || 9 }}
       matrix: ${{ fromJSON(needs.test-plan.outputs.matrix) }}
 
     steps: &node-test-steps
@@ -930,7 +930,7 @@ jobs:
     timeout-minutes: 50
     strategy:
       fail-fast: false
-      max-parallel: ${{ vars.CI_RUNNER && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && 2 || 7 }}
+      max-parallel: ${{ vars.CI_RUNNER && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && 2 || 9 }}
       matrix: ${{ fromJSON(needs.test-plan.outputs.matrix24) }}
     steps: *node-test-steps
 

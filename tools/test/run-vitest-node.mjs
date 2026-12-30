@@ -78,8 +78,11 @@ const changedFlags =
   changedSince === undefined ? [] : [`--changed=${changedSince}`, '--passWithNoTests'];
 const FUNCTION_SHARDS = 4;
 const lane = process.env.RUN_VITEST_NODE_LANE ?? 'all';
-const splitFunctions = lane === 'functions-first' || lane === 'functions-last';
+const singleFunctionsShard = /^functions-[1-4]$/.test(lane);
+const splitFunctions =
+  lane === 'functions-first' || lane === 'functions-last' || singleFunctionsShard;
 const singleCompatShard = /^compat-[1-4]$/.test(lane);
+const singleShard = singleFunctionsShard || singleCompatShard;
 const defaultConcurrency =
   splitFunctions || lane === 'compat-first' || lane === 'compat-last' ? 2 : 4;
 const machineCpus = availableParallelism();
@@ -88,8 +91,8 @@ const budget =
   Number.isSafeInteger(requestedCpus) && requestedCpus > 0
     ? Math.min(requestedCpus, machineCpus)
     : machineCpus;
-// A single compat shard can use the full worker budget of its job.
-const concurrency = singleCompatShard
+// A single functions or compat shard can use the full worker budget of its job.
+const concurrency = singleShard
   ? 1
   : Math.min(
       budget,
@@ -286,7 +289,7 @@ const isFirstHalf = (item) => shardNumber(item) <= 2;
 /**
  * The work items of each lane. A job matrix (`plan-node-test-lanes.mjs`) combines lanes that
  * together run every item once: `rest` + `functions`, `without-compat` + the two compat lanes, or
- * `others` + both functions lanes + all four individual compat shards.
+ * `others` + all four individual functions shards + all four individual compat shards.
  * @type {Record<string, (item: Item) => boolean>}
  */
 const LANES = {
@@ -301,6 +304,7 @@ const LANES = {
   others: (item) => !inFunctions(item) && !inCompat(item),
 };
 for (const index of [1, 2, 3, 4]) {
+  LANES[`functions-${index}`] = (item) => inFunctions(item) && shardNumber(item) === index;
   LANES[`compat-${index}`] = (item) => inCompat(item) && shardNumber(item) === index;
 }
 if (!Object.hasOwn(LANES, lane)) throw new Error(`Unknown Node test lane "${lane}"`);

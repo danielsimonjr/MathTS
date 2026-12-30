@@ -284,13 +284,15 @@ appendFileSync(${JSON.stringify(argvLog)}, JSON.stringify([process.cwd(), ...pro
       lanes.push(...own);
     }
     assert.deepEqual(lanes.sort(), wholeSuite);
-    // The 7-lane full tier runs functions-first/last (4 shards) and compat-1..4 (1 shard each)
+    // The 9-lane full tier runs functions-1..4 and compat-1..4 (1 shard each)
     // alongside others, covering every workspace item exactly once.
-    const fullSeven = [];
+    const fullNine = [];
     for (const lane of [
       'others',
-      'functions-first',
-      'functions-last',
+      'functions-1',
+      'functions-2',
+      'functions-3',
+      'functions-4',
       'compat-1',
       'compat-2',
       'compat-3',
@@ -306,22 +308,19 @@ appendFileSync(${JSON.stringify(argvLog)}, JSON.stringify([process.cwd(), ...pro
       );
       const own = readArgvs(argvLog);
       assert.ok(own.length > 0, lane);
-      if (lane.startsWith('compat-')) {
-        assert.equal(own.length, 1, `${lane} runs one compat shard`);
+      if (lane.startsWith('compat-') || lane.startsWith('functions-')) {
+        assert.equal(own.length, 1, `${lane} runs one shard`);
         assert.equal(workerCapFrom(own[0].slice(1)), Math.min(2, availableParallelism()));
-      } else if (lane.startsWith('functions-')) {
-        assert.equal(own.length, 2, `${lane} runs two functions shards`);
-        assert.ok(own.every((entry) => workerCapFrom(entry.slice(1)) === 1));
       }
-      fullSeven.push(...own.map((entry) => JSON.stringify([entry[0], entry[1], shardOf(entry)])));
+      fullNine.push(...own.map((entry) => JSON.stringify([entry[0], entry[1], shardOf(entry)])));
     }
-    const compatShards = fullSeven
+    const compatShards = fullNine
       .map((row) => JSON.parse(row))
       .filter(([cwd]) => cwd === join(root, 'compat'))
       .map(([, , shard]) => shard)
       .sort();
     assert.deepEqual(compatShards, ['--shard=1/4', '--shard=2/4', '--shard=3/4', '--shard=4/4']);
-    const functionShards = fullSeven
+    const functionShards = fullNine
       .map((row) => JSON.parse(row))
       .filter(([cwd]) => cwd === join(root, 'functions'))
       .map(([, , shard]) => shard)
@@ -406,8 +405,10 @@ test('the plan splits the full tier on both Node versions and changed PRs by pac
         full[key].map((item) => item.lane),
         [
           'others',
-          'functions-first',
-          'functions-last',
+          'functions-1',
+          'functions-2',
+          'functions-3',
+          'functions-4',
           'compat-1',
           'compat-2',
           'compat-3',
@@ -415,7 +416,7 @@ test('the plan splits the full tier on both Node versions and changed PRs by pac
         ]
       );
       assert.ok(full[key].every((item) => item['node-version'] === node));
-      assert.equal(new Set(full[key].map((item) => item.check)).size, 7);
+      assert.equal(new Set(full[key].map((item) => item.check)).size, 9);
     }
   } finally {
     rmSync(root, { recursive: true, force: true });
