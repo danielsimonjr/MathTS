@@ -405,6 +405,14 @@ test('CI schedules workers before checkout and keeps the named checks', () => {
   );
 });
 
+test('wall-clock benchmarks run on an isolated hosted runner', () => {
+  const job = ci.jobs['benchmark-baseline'];
+  assert.equal(job['runs-on'], 'ubuntu-latest');
+  const commands = job.steps.map((step) => step.run);
+  assert.ok(commands.includes('node --test tools/test/wall-clock-perf-gate.test.mjs'));
+  assert.ok(commands.includes('node tools/test/run-wall-clock-gates.mjs'));
+});
+
 test('Dependabot waits at least a week before it proposes a release of an action', () => {
   const config = parse(readFileSync(join(GITHUB_DIR, 'dependabot.yml'), 'utf8'));
   const actions = config.updates.filter((entry) => entry['package-ecosystem'] === 'github-actions');

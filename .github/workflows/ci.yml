@@ -605,7 +605,8 @@ jobs:
     name: Benchmark baseline
     needs: test-plan
     if: needs.test-plan.outputs.non_code != 'true' && needs.test-plan.outputs.compat_test_only != 'true'
-    runs-on: ${{ github.event.pull_request.head.repo.full_name && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    # Concurrent jobs on a shared host distort the wall-clock measurements.
+    runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
       contents: read
