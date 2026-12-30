@@ -7,6 +7,7 @@
 - CI limits concurrent package tasks and coverage workers. Four functions coverage shards build only their dependencies.
 - The full unit oracle builds the internal typed-function export before testing the core package on Bun and Node.
 - Self-hosted Node jobs limit Vitest to two workers per job. Two jobs per Node version share the full functions suite. Each selected test runs once.
+- The Node 22 scheduling test verifies shard worker counts for the host CPU count and a four-CPU budget.
 - The EVO runs one matrix job per Node version at a time. Each compat shard builds only its dependencies. Four large packages run separately from the other packages.
 - Site tests wait for Git maintenance before cleanup. The coefficient benchmark measures equal batches to reduce timing noise.
 - The unit constructor isolation test uses file URLs for fresh Node processes on Windows.
