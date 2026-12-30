@@ -153,6 +153,40 @@ test('RUN_VITEST_NODE_POOL_SHARDS overrides the shard count of a package', async
   }
 });
 
+test('the shared runner limits workers without losing either compat shard', async () => {
+  const { root, argvLog, cleanup } = makeFixture(['compat']);
+  try {
+    const status = await runRunner(root, {
+      RUN_VITEST_NODE_CPUS: '2',
+      RUN_VITEST_NODE_LANE: 'compat-last',
+      RUN_VITEST_NODE_CONCURRENCY: '2',
+    });
+    assert.equal(status, 0);
+    const argvs = readArgvs(argvLog);
+    assert.deepEqual(argvs.map(shardOf).sort(), ['--shard=3/4', '--shard=4/4']);
+    for (const args of argvs) assert.equal(workerCapFrom(args), 1);
+  } finally {
+    cleanup();
+  }
+});
+
+test('the CPU budget also limits every functions worker on both Node versions', async () => {
+  const { root, argvLog, cleanup } = makeFixture(['functions']);
+  try {
+    const status = await runRunner(root, {
+      RUN_VITEST_NODE_CPUS: '2',
+      RUN_VITEST_NODE_LANE: 'functions',
+    });
+    assert.equal(status, 0);
+    const argvs = readArgvs(argvLog);
+    assert.equal(argvs.length, nodeMajor < 24 ? 4 : 1);
+    const workers = nodeMajor < 24 ? 1 : Math.min(2, availableParallelism());
+    for (const args of argvs) assert.equal(workerCapFrom(args), workers);
+  } finally {
+    cleanup();
+  }
+});
+
 test('a malformed RUN_VITEST_NODE_POOL_SHARDS fails the run', async () => {
   const { root, argvLog, cleanup } = makeFixture(['core', 'compat']);
   try {

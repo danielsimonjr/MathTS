@@ -10,7 +10,7 @@
  * 1. `vitest run` in every workspace package that has a `vitest.config.ts`. The package config
  *    supplies the vitest equivalent of its Bun-only setup (`define` for `__PKG_VERSION__`, and
  *    a separate snapshot path in `plot`). On Node 24+ `functions` runs first as one unsharded
- *    process with `--maxWorkers` equal to machine parallelism (CI Test 24.x: 234 s). On Node 22
+ *    process with `--maxWorkers` equal to the job's CPU budget. On Node 22
  *    it is four `--shard=k/4` runs mixed with the other packages at the same concurrency (do
  *    not fill every slot with shards first: that serializes the rest of the suite). Every test
  *    file still runs exactly once. `compat`, the longest item (CI Test 24.x: 1320 s as one
@@ -21,6 +21,7 @@
  * 3. The standalone Node test scripts of packages without a vitest config (`assembly`): every
  *    `node <file>` command in its `test` and `test:diff` scripts.
  *
+ * `RUN_VITEST_NODE_CPUS` limits the job to part of the runner's available CPUs.
  * After `functions`, remaining items run CONCURRENTLY, capped by RUN_VITEST_NODE_CONCURRENCY
  * (default 4 on CI). Those vitest children get `--maxWorkers` so
  * `concurrency × workers ≤ os.availableParallelism()`. Each child's output is captured to a
@@ -77,12 +78,18 @@ const changedFlags =
 const FUNCTION_SHARDS = 4;
 const lane = process.env.RUN_VITEST_NODE_LANE ?? 'all';
 const defaultConcurrency = lane === 'compat-first' || lane === 'compat-last' ? 2 : 4;
-const concurrency = Math.max(
-  1,
-  Number.parseInt(process.env.RUN_VITEST_NODE_CONCURRENCY ?? '', 10) || defaultConcurrency
-);
 const machineCpus = availableParallelism();
-const vitestWorkersPerItem = Math.max(1, Math.floor(machineCpus / concurrency));
+const requested = Number(process.env.RUN_VITEST_NODE_CPUS);
+const budget =
+  Number.isSafeInteger(requested) && requested > 0 ? Math.min(requested, machineCpus) : machineCpus;
+const concurrency = Math.min(
+  budget,
+  Math.max(
+    1,
+    Number.parseInt(process.env.RUN_VITEST_NODE_CONCURRENCY ?? '', 10) || defaultConcurrency
+  )
+);
+const vitestWorkersPerItem = Math.max(1, Math.floor(budget / concurrency));
 const nodeMajor = Number.parseInt(process.versions.node, 10);
 const shardFunctions = nodeMajor < 24;
 /** Packages cut into shards in the concurrent pool on every Node: workspace dir -> count. */
@@ -159,7 +166,7 @@ function collectItems() {
         items.push({
           label: `vitest ${dir}`,
           cwd,
-          args: [vitestBin, 'run', `--maxWorkers=${machineCpus}`, ...changedFlags],
+          args: [vitestBin, 'run', `--maxWorkers=${budget}`, ...changedFlags],
           isVitest: true,
         });
       } else if ((shardsByDir[dir] ?? 1) > 1) {
@@ -253,7 +260,7 @@ function formatDuration(ms) {
 
 console.log(
   `[runtime-probe] runner process.version=${process.version} typeof Bun=${typeof globalThis.Bun} ` +
-    `cpus=${machineCpus} concurrency=${concurrency} vitestWorkersPerItem=${vitestWorkersPerItem} ` +
+    `cpus=${machineCpus} budget=${budget} concurrency=${concurrency} vitestWorkersPerItem=${vitestWorkersPerItem} ` +
     `shardFunctions=${shardFunctions} changedSince=${changedSince ?? 'none (every test file)'}`
 );
 
@@ -288,7 +295,7 @@ const tempDir = mkdtempSync(join(tmpdir(), 'run-vitest-node-'));
 /** @type {{ label: string, ok: boolean, status: number | string, durationMs: number }[]} */
 const results = new Array(items.length);
 /**
- * Node 24+: `functions` first (one process, all CPUs), then the rest at concurrency.
+ * Node 24+: `functions` first (one process, full job budget), then the rest at concurrency.
  * Node 22: every item in one pool so shards overlap short packages (workflow wall is max(22,24)).
  */
 const isFunctionsItem = (item) => item.label.startsWith('vitest functions');

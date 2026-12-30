@@ -771,6 +771,8 @@ jobs:
         if: needs.test-plan.outputs.non_code != 'true' && needs.test-plan.outputs.full_suite == 'true'
         env:
           RUN_VITEST_NODE_LANE: ${{ matrix.lane }}
+          # The self-hosted services share the same CPUs. Limit each job's worker pool.
+          RUN_VITEST_NODE_CPUS: ${{ runner.environment == 'self-hosted' && '2' || '' }}
         run: node tools/test/run-vitest-node.mjs
 
       # The fast tier, for every other pull request: the test files that the changes
@@ -782,6 +784,7 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           RUN_VITEST_NODE_LANE: ${{ matrix.lane }}
+          RUN_VITEST_NODE_CPUS: ${{ runner.environment == 'self-hosted' && '2' || '' }}
         run: node tools/test/run-vitest-node.mjs --changed "$BASE_SHA"
 
       # The compat bundle is consumed through dist, so changed-file selection
