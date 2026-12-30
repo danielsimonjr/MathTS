@@ -97,6 +97,31 @@ const statValue = (html, label) =>
     new RegExp(`<div class="stat-value">([^<]*)</div><div class="stat-label">${label}</div>`)
   )?.[1];
 
+test('the landing footer and the API index nav carry the Buy Me a Coffee link', () => {
+  // The sponsor link opens in a new tab (rel="noopener") and sits with the project links.
+  const link =
+    '<a href="https://buymeacoffee.com/danielsimonjr" target="_blank" rel="noopener">Buy me a coffee</a>';
+  const landingOut = scratch();
+  const apiOut = scratch();
+  try {
+    assert.equal(run(LANDING, [`--out=${landingOut}`]).status, 0);
+    const index = readFileSync(join(landingOut, 'index.html'), 'utf8');
+    assert.ok(index.includes(link), 'the landing footer links Buy Me a coffee');
+    assert.ok(
+      readFileSync(join(landingOut, 'functions', 'core.html'), 'utf8').includes(link),
+      'the package page footer links Buy Me a coffee'
+    );
+    assert.equal(run(API, [`--out=${apiOut}`]).status, 0);
+    assert.ok(
+      readFileSync(join(apiOut, 'index.html'), 'utf8').includes(link),
+      'the API index nav links Buy Me a coffee'
+    );
+  } finally {
+    rmSync(landingOut, { recursive: true, force: true });
+    rmSync(apiOut, { recursive: true, force: true });
+  }
+});
+
 test('landing shows the public API index counts and one card per indexed surface', () => {
   const out = scratch();
   try {

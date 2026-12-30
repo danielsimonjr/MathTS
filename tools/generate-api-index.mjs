@@ -18,7 +18,7 @@ import { existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync } from 
 import { THEME_CSS } from './site-theme.mjs';
 import { dirname, basename, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DEFAULT_REF, DEFAULT_REPO_FILE, repositoryUrl } from './site-config.mjs';
+import { BUY_ME_A_COFFEE_PAGE, DEFAULT_REF, DEFAULT_REPO_FILE, repositoryUrl } from './site-config.mjs';
 import { escapeHtml as esc, renderInline } from './site-function-pages.mjs';
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -124,6 +124,7 @@ const nav = [
   existsSync(join(API_DIR, 'API.md')) &&
     `<a href="${esc(GITHUB_BLOB)}/API.md">API index on GitHub</a>`,
   `<a href="${esc(GITHUB)}/blob/${esc(REF)}/docs/getting-started.md">Getting started</a>`,
+  `<a href="${BUY_ME_A_COFFEE_PAGE}" target="_blank" rel="noopener">Buy me a coffee</a>`,
 ]
   .filter(Boolean)
   .join(' · ');
