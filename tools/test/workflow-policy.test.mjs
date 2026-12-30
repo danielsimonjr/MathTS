@@ -486,15 +486,43 @@ test('CI bounds coverage workers and builds only the graph each functions shard 
   );
 });
 
-test('site tests use the full development build and source checks require no build', () => {
+const builtChecks = ['surface-checks', 'site-checks', 'production-checks', 'package-checks'];
+
+test('all built checks restore the full development build in separate checkouts', () => {
   const { steps } = ci.jobs.compile;
   const build = steps.findIndex((step) => step.run === 'bun run build');
-  const site = steps.findIndex((step) => step.run?.includes('tools/test/site-generators.test.mjs'));
-  const prod = steps.findIndex((step) => step.run === 'bun run build:prod');
-  assert.ok(build >= 0 && build < site && site < prod);
-  for (const index of [build, site]) {
+  const archive = steps.findIndex((step) => step.name === 'Archive development build');
+  const upload = steps.findIndex((step) => step.name === 'Upload development build');
+  assert.ok(build >= 0 && build < archive && archive < upload);
+  for (const index of [build, archive, upload]) {
     assert.equal(steps[index].if, "steps.changes.outputs.non_code != 'true'");
   }
+  assert.equal(
+    steps[archive].run,
+    'tar -cf "$RUNNER_TEMP/mathts-dev.tar" -- assembly/build */dist'
+  );
+  assert.equal(steps[upload].with['if-no-files-found'], 'error');
+  assert.equal(steps[upload].with.name, 'mathts-dev');
+  assert.equal(ci.jobs.compile.outputs.non_code, '${{ steps.changes.outputs.non_code }}');
+  for (const id of builtChecks) {
+    const job = ci.jobs[id];
+    assert.equal(job.needs, 'compile');
+    assert.equal(job.if, "needs.compile.outputs.non_code != 'true'");
+    assert.equal(job['timeout-minutes'], 25);
+    const [checkout, , , install, download, restore] = job.steps;
+    assert.equal(checkout.with['persist-credentials'], false);
+    assert.equal(install.run, 'bun install --frozen-lockfile');
+    assert.equal(download.with.name, steps[upload].with.name);
+    assert.equal(restore.run, 'tar -xmf "$RUNNER_TEMP/mathts-dev.tar"');
+    assert.ok(job.steps.slice(6).some((step) => step.run && !step.if));
+  }
+  const site = ci.jobs['site-checks'].steps;
+  assert.ok(
+    site.findIndex((step) => step.run?.includes('tools/test/site-generators.test.mjs')) >= 6
+  );
+  assert.ok(!site.some((step) => step.run === 'bun run build:prod'));
+  assert.equal(ci.jobs['production-checks'].steps[6].run, 'bun run build:prod');
+  assert.ok(!ci.jobs['package-checks'].steps.some((step) => step.run?.includes('bun run build')));
   assert.ok(!ci.jobs['source-checks'].steps.some((step) => step.run?.includes('run build')));
 });
 
@@ -504,25 +532,54 @@ test('Linux builds, source checks and test matrices share the fork-safe runner s
     selector,
     /head\.repo\.full_name != github\.repository && 'ubuntu-latest' \|\| vars\.CI_RUNNER/
   );
-  for (const id of ['test-22', 'test-24', 'coverage-packages', 'source-checks', 'compile-result']) {
+  for (const id of [
+    'test-22',
+    'test-24',
+    'coverage-packages',
+    'source-checks',
+    'compile-result',
+    ...builtChecks,
+  ]) {
     assert.equal(ci.jobs[id]['runs-on'], selector, id);
   }
   assert.equal(ci.env.TURBO_CONCURRENCY, '2');
 });
 
-bashTest('Compile & Lint requires both build and source checks to succeed', () => {
+bashTest('Compile & Lint requires the build, source checks and all planned checks', () => {
   const gate = ci.jobs['compile-result'];
   assert.equal(gate.name, 'Compile & Lint');
   assert.equal(gate.if, 'always()');
-  assert.deepEqual(gate.needs, ['compile', 'source-checks']);
+  assert.deepEqual(gate.needs, ['compile', 'source-checks', ...builtChecks]);
   const [step] = gate.steps;
   assert.deepEqual(step.env, {
     BUILD: '${{ needs.compile.result }}',
     SOURCE: '${{ needs.source-checks.result }}',
+    NON_CODE: '${{ needs.compile.outputs.non_code }}',
+    SURFACE: '${{ needs.surface-checks.result }}',
+    SITE: '${{ needs.site-checks.result }}',
+    PRODUCTION: '${{ needs.production-checks.result }}',
+    PACKAGES: '${{ needs.package-checks.result }}',
   });
+  const code = { SURFACE: 'success', SITE: 'success', PRODUCTION: 'success', PACKAGES: 'success' };
+  for (const NON_CODE of ['true', 'false', '']) {
+    const expected = NON_CODE === 'true' ? 'skipped' : 'success';
+    const planned = { BUILD: 'success', SOURCE: 'success', NON_CODE };
+    for (const key of Object.keys(code)) planned[key] = expected;
+    assert.equal(runCiScript(step.run, planned).status, 0);
+    for (const key of Object.keys(code)) {
+      for (const value of [
+        'failure',
+        'cancelled',
+        '',
+        expected === 'success' ? 'skipped' : 'success',
+      ]) {
+        assert.notEqual(runCiScript(step.run, { ...planned, [key]: value }).status, 0);
+      }
+    }
+  }
   for (const BUILD of ['success', 'failure', 'cancelled', 'skipped', '']) {
     for (const SOURCE of ['success', 'failure', 'cancelled', 'skipped', '']) {
-      const result = runCiScript(step.run, { BUILD, SOURCE });
+      const result = runCiScript(step.run, { BUILD, SOURCE, ...code });
       assert.equal(result.status === 0, BUILD === 'success' && SOURCE === 'success');
     }
   }
