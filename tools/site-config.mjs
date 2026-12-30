@@ -23,6 +23,9 @@ export const DEFAULT_REF = 'main';
 /** Base of an npm package page. */
 export const NPM_PACKAGE_PAGE = 'https://www.npmjs.com/package/';
 
+/** Buy Me a coffee page, linked from the generated site footers and nav. */
+export const BUY_ME_A_COFFEE_PAGE = 'https://buymeacoffee.com/danielsimonjr';
+
 // Add unpublished workspace keys here until their first npm release.
 // Keep reference generation reproducible without registry access.
 const sourceOnly = new Set(['cas']);
