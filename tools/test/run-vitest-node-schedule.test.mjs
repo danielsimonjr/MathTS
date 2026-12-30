@@ -83,14 +83,24 @@ function workerCapFrom(argv) {
 test('functions starts first with the Node-major worker layout', async () => {
   const { root, argvLog, cleanup } = makeFixture();
   try {
-    await runRunner(root);
-    const argvs = readFileSync(argvLog, 'utf8')
-      .split('\n')
-      .filter(Boolean)
-      .map((line) => JSON.parse(line));
+    assert.equal(await runRunner(root, { RUN_VITEST_NODE_CPUS: '' }), 0);
+    const argvs = readArgvs(argvLog);
     if (nodeMajor < 24) {
-      assert.ok(argvs.length >= 5, `expected core + 4 shards + root, got ${argvs.length}`);
-      const shardArgvs = argvs.filter((argv) => argv.some((a) => String(a).startsWith('--shard=')));
+      assert.equal(argvs.length, 6, 'core + 4 shards + root');
+      const hostShards = argvs.filter(shardOf);
+      assert.deepEqual(hostShards.map(shardOf).sort(), [
+        '--shard=1/4',
+        '--shard=2/4',
+        '--shard=3/4',
+        '--shard=4/4',
+      ]);
+      const workers = Math.max(1, Math.floor(availableParallelism() / 4));
+      for (const argv of hostShards) assert.equal(workerCapFrom(argv), workers);
+
+      // Four concurrent items get one worker each on a four-CPU budget, even on larger hosts.
+      writeFileSync(argvLog, '');
+      assert.equal(await runRunner(root, { RUN_VITEST_NODE_CPUS: '4' }), 0);
+      const shardArgvs = readArgvs(argvLog).filter(shardOf);
       assert.equal(shardArgvs.length, 4, 'Node 22 must spawn four functions shards');
       assert.ok(
         shardArgvs.every((argv) => workerCapFrom(argv) === 1),
