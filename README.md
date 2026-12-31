@@ -6,6 +6,8 @@
 [![Bun](https://img.shields.io/badge/Bun-%3E%3D1.4.2-fbf0df.svg)](https://bun.sh/)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22.12-green.svg)](https://nodejs.org/)
 
+[Website](https://danielsimonjr.com/MathTS/) · [API reference](https://danielsimonjr.com/MathTS/api/) · [Buy me a coffee](https://buymeacoffee.com/danielsimonjr)
+
 MathTS is a ground-up TypeScript rewrite of [mathjs](https://mathjs.org) packaged as an
 ESM-only npm workspaces monorepo. It accelerates computation through an AssemblyScript
 WASM backend, a WebWorker parallel-execution layer (`ComputePool`), and optional
