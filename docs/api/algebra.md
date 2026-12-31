@@ -1,4 +1,4 @@
-# Algebra
+# @danielsimonjr/mathts-algebra API Reference
 
 Import from `@danielsimonjr/mathts-algebra`. Coefficients are exact. For rationals, use `Fraction` from `@danielsimonjr/mathts-core`.
 
