@@ -12,3 +12,4 @@
 - The EVO runs one matrix job per Node version at a time. Each compat and functions shard builds only its dependencies. Four large packages run separately from the other packages.
 - Site tests wait for Git maintenance before cleanup. The coefficient benchmark measures equal batches to reduce timing noise.
 - The unit constructor isolation test uses file URLs for fresh Node processes on Windows.
+- The Vitest browser devDependency `ws` is pinned to 8.23.4. Versions before 8.23.2 fail the high audit (GHSA-rx28-c24h-x234, GHSA-w7p6-25gg-jppr). 8.23.4 also includes the later frame-inflation fix.
