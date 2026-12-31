@@ -7,6 +7,43 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- Updated `tar` from 8.1.8 to 8.2.3 in the lockfiles of `tools/chunking-for-files` and `tools/create-dependency-graph` to fix four Dependabot alerts.
+
+### Changed
+
+- The `compress-for-context` tool now uses `tar` 8.2.3 in place of 8.1.8 (#3196).
+
+### Added
+
+- **MathTS Workbench** opens directly from the MathTS home page with an editable starter workbook. Edit and run cells on a phone or computer, install the web app for offline use, or choose an Electron download for Windows x64, macOS on Apple silicon or Intel, or Linux x64.
+
+### Added
+
+- **Buy Me a coffee links on the site:** the generated landing footer and the API index nav now carry a "Buy me a coffee" link to <https://buymeacoffee.com/danielsimonjr> that opens in a new tab, and `.github/FUNDING.yml` adds the `buy_me_a_coffee` key so the repository Sponsor button offers it too.
+
+### Changed
+
+- Every CI job uses a GitHub-hosted runner, and a workflow test fails on any other runner label.
+- Compile & Lint requires the development build and repository checks. The registry, site, production and consumer checks reuse the development build in separate parallel jobs.
+- Full Node runs split functions and compat into four single-shard lanes each. Four large packages run separately from the other packages. Each compat and functions shard builds only its dependencies. Each selected test runs once.
+- Four functions coverage shards build only their dependencies. Coverage jobs use at most two Vitest workers in each package.
+- Packed-consumer checks reuse a single set of packed workspace tarballs via `MATHTS_CONSUMER_TARBALLS_DIR` and batch esbuild bundling and fence transpilation per pass instead of repacking 32 packages three times.
+- The published package comparison always revalidates registry metadata, so a stale npm cache cannot hide a new release.
+- A test compares the Chromium package list of the browser smoke job with the installed Playwright. The job loads one test page at a time.
+- `RUN_VITEST_NODE_CPUS` limits the Node test runner to part of the available CPUs. The scheduling test verifies shard worker counts for the host CPU count and a four-CPU budget.
+- The full unit oracle builds the internal typed-function export before testing the core package on Bun and Node.
+- Workbench test files run in sequence to keep worker startup from affecting timed tests.
+- Site tests wait for Git maintenance before cleanup. The coefficient benchmark measures equal batches to reduce timing noise.
+- The unit constructor isolation test uses file URLs for fresh Node processes on Windows.
+- The Vitest browser devDependency `ws` is pinned to 8.23.4. Versions before 8.23.2 fail the high audit (GHSA-rx28-c24h-x234, GHSA-w7p6-25gg-jppr). 8.23.4 also includes the later frame-inflation fix.
+
+### Documented
+
+- **Architecture reports.** Run `bun run tools:deps` to refresh the repository graph, inventory, test imports and package surfaces. The architecture guides link to the reports and describe the workspace entry points.
+- **Test imports.** Both test maps use a shared path index to reduce file size. The documentation explains how to restore the full report.
+
 ### Added
 
 - **MathTS Workbench** now pairs a notebook with a FourJS source editor. Switch views with Ctrl or Command + E, find cells with Ctrl or Command + P, and follow inputs, dependents and failed checks in Navigator. Inline math previews and formatted notes work offline without running the workbook.

@@ -489,7 +489,7 @@
     },
     "workbench": {
       "name": "@danielsimonjr/mathts-workbench",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "bin": {
         "mathts-workbench": "dist/cli.js",
       },

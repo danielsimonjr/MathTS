@@ -1,5 +1,11 @@
 # @danielsimonjr/mathts-workbench
 
+## 0.5.0
+
+### Minor Changes
+
+- ab49169: Open the editable starter workbook on the MathTS site, install the web app for offline use, or download the Electron app for Windows x64, macOS on Apple silicon or Intel, and Linux x64. The browser edition shares the notebook and source editor with the desktop app and adds a compact layout for phones.
+
 ## 0.4.0
 
 ### Minor Changes
