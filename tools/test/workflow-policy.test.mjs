@@ -413,6 +413,26 @@ test('wall-clock benchmarks run on an isolated hosted runner', () => {
   assert.ok(commands.includes('node tools/test/run-wall-clock-gates.mjs'));
 });
 
+test('the published package comparison always revalidates registry metadata', () => {
+  // A self-hosted runner keeps its npm cache. With prefer-offline, a stale package index gives
+  // ETARGET for a new release, and the check then skips that package as unpublished.
+  const job = ci.jobs['surface-checks'];
+  const step = job.steps.find((s) => s.run === 'node tools/test/check-unpublished-surface.mjs');
+  assert.ok(step);
+  for (const env of [ci.env, job.env, step.env]) {
+    const keys = Object.keys(env ?? {}).map((key) => key.toLowerCase().replaceAll('-', '_'));
+    assert.ok(!keys.includes('npm_config_prefer_offline'));
+    assert.ok(!keys.includes('npm_config_offline'));
+  }
+  // The setting is safe only where the npm cache starts empty.
+  for (const { name, doc } of WORKFLOWS) {
+    for (const [id, other] of Object.entries(doc.jobs ?? {})) {
+      if (!JSON.stringify(other).includes('prefer_offline')) continue;
+      assert.equal(other['runs-on'], 'ubuntu-latest', `${name} ${id}`);
+    }
+  }
+});
+
 test('timed workbook tests and Electron smoke run on an isolated hosted runner', () => {
   const workflow = WORKFLOWS.find(({ name }) => name === 'workflows/workbench.yml');
   const job = workflow.doc.jobs.workbench;

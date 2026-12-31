@@ -5,6 +5,7 @@
 - The workbook job uses a GitHub-hosted runner. Workbench test files run in sequence to keep worker startup from affecting timed tests.
 - Compile & Lint requires the development build and repository checks. The registry, site, production and consumer checks reuse the development build in separate jobs.
 - Packed-consumer checks reuse a single set of packed workspace tarballs via `MATHTS_CONSUMER_TARBALLS_DIR` and batch esbuild bundling and fence transpilation per pass instead of repacking 32 packages three times.
+- The published package comparison always revalidates registry metadata, so a stale npm cache on a persistent runner cannot hide a new release.
 - CI limits concurrent package tasks and coverage workers. Four functions coverage shards build only their dependencies.
 - The full unit oracle builds the internal typed-function export before testing the core package on Bun and Node.
 - Self-hosted Node jobs limit Vitest to two workers per job. Full Node runs split functions into four single-shard lanes matching compat. Each selected test runs once.
