@@ -35,7 +35,7 @@ function playwrightPackages(platform) {
   return [entry[1], entry[2]].flatMap((list) => [...list.matchAll(/"([^"]+)"/g)].map((m) => m[1]));
 }
 
-for (const version of ['22.04', '24.04', '26.04']) {
+for (const version of ['24.04', '26.04']) {
   test(`Ubuntu ${version} gets the Chromium packages of the installed Playwright`, (t) => {
     const result = run(t, `NAME="Ubuntu"\nVERSION_ID="${version}"\n`);
     assert.equal(result.status, 0, result.stderr);
@@ -47,15 +47,12 @@ for (const version of ['22.04', '24.04', '26.04']) {
 
 test('an unsupported or unreadable release fails and prints no package', (t) => {
   for (const [osRelease, got] of [
-    ['VERSION_ID="20.04"\n', '20.04'],
+    ['VERSION_ID="22.04"\n', '22.04'],
     [undefined, 'unknown'],
   ]) {
     const result = run(t, osRelease);
     assert.equal(result.status, 1);
     assert.equal(result.stdout, '');
-    assert.match(
-      result.stderr,
-      new RegExp(`expected Ubuntu 22\\.04, 24\\.04, 26\\.04; got ${got}`)
-    );
+    assert.match(result.stderr, new RegExp(`expected Ubuntu 24\\.04, 26\\.04; got ${got}`));
   }
 });

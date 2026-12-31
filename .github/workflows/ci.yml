@@ -36,15 +36,13 @@ permissions:
 
 env:
   TURBO_TELEMETRY_DISABLED: '1'
-  # Several jobs share one CPU set. Limit the number of simultaneous package tasks.
-  TURBO_CONCURRENCY: '2'
   # Keep the Node 22 documentation tests and the architecture checks on the same version.
   REPO_TOOLS_VERSION: 2.2.4
 
 jobs:
   compile:
     name: Development build, typecheck and lint
-    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 25
     outputs:
       non_code: ${{ steps.changes.outputs.non_code }}
@@ -180,7 +178,7 @@ jobs:
     name: Published package comparison
     needs: compile
     if: needs.compile.outputs.non_code != 'true'
-    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
       - *build-checkout
@@ -223,8 +221,8 @@ jobs:
           github.event_name == 'pull_request' &&
           steps.changes.outputs.non_code != 'true' &&
           github.head_ref != 'changeset-release/main'
-        # Do not set prefer-offline here. A stale package index on a persistent runner hides a
-        # new release, and the check then skips that package.
+        # Do not set prefer-offline here. A stale package index in the npm cache hides a new
+        # release, and the check then skips that package.
         run: node tools/test/check-unpublished-surface.mjs
       - *annotate-build
 
@@ -232,7 +230,7 @@ jobs:
     name: Dependency graph, site and bundle checks
     needs: compile
     if: needs.compile.outputs.non_code != 'true'
-    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
       - *build-checkout
@@ -317,7 +315,7 @@ jobs:
     name: Production build and tool checks
     needs: compile
     if: needs.compile.outputs.non_code != 'true'
-    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
       - *build-checkout
@@ -526,7 +524,7 @@ jobs:
   source-checks:
     name: Formatting and repository checks
     needs: test-plan
-    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
       - name: Checkout
@@ -580,7 +578,7 @@ jobs:
     name: Compile & Lint
     needs: [compile, source-checks, surface-checks, site-checks, production-checks, package-checks]
     if: always()
-    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     steps:
       - name: Require every planned check
         env:
@@ -614,7 +612,6 @@ jobs:
     name: Benchmark baseline
     needs: test-plan
     if: needs.test-plan.outputs.non_code != 'true' && needs.test-plan.outputs.compat_test_only != 'true'
-    # Concurrent jobs on a shared host distort the wall-clock measurements.
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
@@ -701,7 +698,7 @@ jobs:
   # parallel. The named rollups require each matrix to match this plan exactly.
   test-plan:
     name: Select Node test lanes
-    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     outputs:
       non_code: ${{ steps.changes.outputs.non_code }}
       docs_gates: ${{ steps.changes.outputs.docs_gates }}
@@ -755,7 +752,7 @@ jobs:
     name: ${{ matrix.check }}
     needs: test-plan
     if: needs.test-plan.outputs.expected_22 == 'success'
-    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     # Runs in parallel with Compile & Lint: this job builds everything it needs itself.
     # The full tier has ten lanes per Node version (tools/test/plan-node-test-lanes.mjs).
     # Four run compat, four run functions and two divide the rest. As one job
@@ -772,8 +769,6 @@ jobs:
       # ([run] bun = true), so the matrix Node does not change it: it runs once, in the
       # Coverage job. The packaging checks run once, in the Compile & Lint job (#1356).
       fail-fast: false
-      # On the shared runner, start one job per Node version at a time.
-      max-parallel: ${{ vars.CI_RUNNER && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && 1 || 8 }}
       matrix: ${{ fromJSON(needs.test-plan.outputs.matrix) }}
 
     steps: &node-test-steps
@@ -869,8 +864,6 @@ jobs:
         if: needs.test-plan.outputs.non_code != 'true' && needs.test-plan.outputs.full_suite == 'true'
         env:
           RUN_VITEST_NODE_LANE: ${{ matrix.lane }}
-          # The self-hosted services share the same CPUs. Limit each job's worker pool.
-          RUN_VITEST_NODE_CPUS: ${{ runner.environment == 'self-hosted' && '2' || '' }}
         run: node tools/test/run-vitest-node.mjs
 
       # The fast tier, for every other pull request: the test files that the changes
@@ -882,7 +875,6 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           RUN_VITEST_NODE_LANE: ${{ matrix.lane }}
-          RUN_VITEST_NODE_CPUS: ${{ runner.environment == 'self-hosted' && '2' || '' }}
         run: node tools/test/run-vitest-node.mjs --changed "$BASE_SHA"
 
       # The compat bundle is consumed through dist, so changed-file selection
@@ -902,11 +894,10 @@ jobs:
     name: ${{ matrix.check }}
     needs: test-plan
     if: needs.test-plan.outputs.expected_24 == 'success'
-    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 50
     strategy:
       fail-fast: false
-      max-parallel: ${{ vars.CI_RUNNER && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && 1 || 8 }}
       matrix: ${{ fromJSON(needs.test-plan.outputs.matrix24) }}
     steps: *node-test-steps
 
@@ -914,7 +905,7 @@ jobs:
     name: Test (24.x)
     needs: [test-plan, test-24]
     if: always()
-    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     steps:
       - name: Require the complete planned matrix
         env:
@@ -929,7 +920,7 @@ jobs:
     name: Test (22.x)
     needs: [test-plan, test-22]
     if: always()
-    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     steps:
       - name: Require the complete planned matrix
         env:
@@ -954,7 +945,7 @@ jobs:
     name: Coverage (${{ matrix.part }})
     needs: test-plan
     if: needs.test-plan.outputs.expected_coverage == 'success'
-    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -1005,11 +996,14 @@ jobs:
       # The five parts together run every package except compat, with coverage, and the root
       # vitest suites: the same suites the single `bun run test:coverage` ran, minus compat.
       # `shell: bash` makes GitHub run this with `-eo pipefail`, so `tee` cannot mask a failure.
-      # Turbo limits package tasks. Also cap the root and statistics Vitest pools.
+      # TURBO_CONCURRENCY=2: ubuntu-latest (26.04) once aborted this job with SIGABRT /
+      # "Out of memory" (exit 137) when Turbo ran every package's coverage task at once.
+      # VITEST_MAX_WORKERS caps the root and statistics Vitest pools.
       - name: Test with coverage (Bun runtime)
         shell: bash
         run: (${{ matrix.run }}) 2>&1 | tee packages-coverage.log
         env:
+          TURBO_CONCURRENCY: '2'
           VITEST_MAX_WORKERS: '2'
 
       - name: Collect package coverage reports
@@ -1036,7 +1030,7 @@ jobs:
     name: Coverage (compat shard ${{ matrix.shard }}/3)
     needs: test-plan
     if: needs.test-plan.outputs.expected_coverage == 'success'
-    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -1090,7 +1084,7 @@ jobs:
     name: Coverage
     needs: [test-plan, coverage-packages, coverage-compat]
     if: always()
-    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 15
 
     steps:
@@ -1183,9 +1177,8 @@ jobs:
   browser:
     name: Browser (WebGPU smoke)
     needs: test-plan
-    # playwright-chromium-apt-packages.mjs holds the package lists for Ubuntu 22.04, 24.04 and
-    # 26.04 and fails on any other version, so the hosted fallback is pinned.
-    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-24.04' || vars.CI_RUNNER || 'ubuntu-24.04' }}
+    # Noble package list in playwright-chromium-apt-packages.mjs; ubuntu-latest may be >24.04.
+    runs-on: ubuntu-24.04
     # Runs in parallel with Compile & Lint: this job builds everything it needs itself.
     timeout-minutes: 20
 
@@ -1238,7 +1231,7 @@ jobs:
       - name: Browser smoke tests (WebGPU + WebGL2)
         if: needs.test-plan.outputs.non_code != 'true'
         # Vite serves a large shared module graph while Chromium renders in software.
-        # Load one test page at a time on the shared runner.
+        # Load one test page at a time.
         run: bun run test:browser --maxWorkers=1
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
@@ -1246,7 +1239,7 @@ jobs:
 
   architecture-docs:
     name: Architecture docs
-    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 10
 
     env:

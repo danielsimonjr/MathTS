@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * Apt packages Playwright needs for Chromium on Ubuntu 22.04, 24.04 and 26.04 x64.
+ * Apt packages Playwright needs for Chromium on Ubuntu 24.04 and 26.04 x64.
  * Derived from playwright@1.62.1 nativeDeps. ubuntu26.04-x64 chromium + tools
- * is the same list as ubuntu24.04-x64. Ubuntu 22.04 has no t64 package names.
- * tools/test/playwright-chromium-apt-packages.test.mjs compares the lists with
+ * is the same list as ubuntu24.04-x64.
+ * tools/test/playwright-chromium-apt-packages.test.mjs compares the list with
  * the installed Playwright.
  *
  * MATHTS_OS_RELEASE names another os-release file (default /etc/os-release).
@@ -23,31 +23,6 @@ const TOOLS = [
   'fonts-wqy-zenhei',
   'fonts-tlwg-loma-otf',
   'fonts-freefont-ttf',
-];
-
-const JAMMY_CHROMIUM = [
-  'libasound2',
-  'libatk-bridge2.0-0',
-  'libatk1.0-0',
-  'libatspi2.0-0',
-  'libcairo2',
-  'libcups2',
-  'libdbus-1-3',
-  'libdrm2',
-  'libgbm1',
-  'libglib2.0-0',
-  'libnspr4',
-  'libnss3',
-  'libpango-1.0-0',
-  'libwayland-client0',
-  'libx11-6',
-  'libxcb1',
-  'libxcomposite1',
-  'libxdamage1',
-  'libxext6',
-  'libxfixes3',
-  'libxkbcommon0',
-  'libxrandr2',
 ];
 
 const NOBLE_CHROMIUM = [
@@ -75,7 +50,6 @@ const NOBLE_CHROMIUM = [
 ];
 
 const CHROMIUM_BY_VERSION = new Map([
-  ['22.04', JAMMY_CHROMIUM],
   ['24.04', NOBLE_CHROMIUM],
   ['26.04', NOBLE_CHROMIUM],
 ]);

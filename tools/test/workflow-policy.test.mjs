@@ -414,8 +414,8 @@ test('wall-clock benchmarks run on an isolated hosted runner', () => {
 });
 
 test('the published package comparison always revalidates registry metadata', () => {
-  // A self-hosted runner keeps its npm cache. With prefer-offline, a stale package index gives
-  // ETARGET for a new release, and the check then skips that package as unpublished.
+  // With prefer-offline, a stale package index in the npm cache gives ETARGET for a new
+  // release, and the check then skips that package as unpublished.
   const job = ci.jobs['surface-checks'];
   const step = job.steps.find((s) => s.run === 'node tools/test/check-unpublished-surface.mjs');
   assert.ok(step);
@@ -518,6 +518,7 @@ test('CI bounds coverage workers and builds only the graph each functions shard 
     );
   }
   const run = coverage.steps.find((step) => step.run?.includes('matrix.run'));
+  assert.equal(run.env.TURBO_CONCURRENCY, '2');
   assert.equal(run.env.VITEST_MAX_WORKERS, '2');
   const turbo = JSON.parse(readFileSync(join(repoRoot, 'turbo.json'), 'utf8'));
   assert.ok(
@@ -567,59 +568,49 @@ test('all built checks restore the full development build in separate checkouts'
   assert.ok(!ci.jobs['source-checks'].steps.some((step) => step.run?.includes('run build')));
 });
 
-test('Linux builds, source checks and test matrices share the fork-safe runner selector', () => {
-  const selector = ci.jobs.compile['runs-on'];
-  assert.match(
-    selector,
-    /github\.event_name == 'pull_request' && github\.event\.pull_request\.head\.repo\.full_name != github\.repository && 'ubuntu-latest' \|\| vars\.CI_RUNNER \|\| 'ubuntu-latest'/
-  );
-  for (const id of [
-    'test-22',
-    'test-24',
-    'coverage-packages',
-    'source-checks',
-    'compile-result',
-    'surface-checks',
-    'site-checks',
-    'production-checks',
-  ]) {
-    assert.equal(ci.jobs[id]['runs-on'], selector, id);
+test('every job runs on a GitHub-hosted runner', () => {
+  const hosted = /^(ubuntu|windows|macos)-(latest|slim|\d+(\.\d+)?)(-(arm|intel|xlarge|large))?$/;
+  let found = 0;
+  for (const { name, doc } of WORKFLOWS) {
+    for (const [id, job] of Object.entries(doc.jobs ?? {})) {
+      if (job.uses) continue;
+      const label = job['runs-on'];
+      const matrix = job.strategy?.matrix;
+      const labels =
+        label === '${{ matrix.os }}'
+          ? (matrix.os ?? matrix.include.map((entry) => entry.os))
+          : [label];
+      assert.ok(labels.length > 0, `${name} ${id}`);
+      for (const value of labels) assert.match(String(value), hosted, `${name} ${id}`);
+      found++;
+    }
   }
-  assert.equal(ci.jobs['package-checks']['runs-on'], 'ubuntu-latest');
-  const pkgSteps = ci.jobs['package-checks'].steps;
-  const prepIdx = pkgSteps.findIndex(
-    (step) => step.name === 'Prepare shared consumer tarball folder'
-  );
-  const packedIdx = pkgSteps.findIndex((step) => step.id === 'packed_consumer');
-  assert.ok(prepIdx >= 0 && prepIdx < packedIdx);
+  assert.ok(found > 20);
+  // The package list of the browser job is for a fixed Ubuntu version.
+  assert.equal(ci.jobs.browser['runs-on'], 'ubuntu-24.04');
+});
+
+test('the packed-consumer checks share one tarball folder', () => {
+  const steps = ci.jobs['package-checks'].steps;
+  const prepare = steps.findIndex((step) => step.name === 'Prepare shared consumer tarball folder');
+  const packed = steps.findIndex((step) => step.id === 'packed_consumer');
+  assert.ok(prepare >= 0 && prepare < packed);
   assert.match(
-    pkgSteps[prepIdx].run,
+    steps[prepare].run,
     /RUNNER_TEMP\/mathts-consumer-tarballs[\s\S]*MATHTS_CONSUMER_TARBALLS_DIR=\$dir.*GITHUB_ENV/
   );
-  assert.equal(ci.env.TURBO_CONCURRENCY, '2');
+});
+
+test('workflow and job env blocks do not read the runner context', () => {
   for (const { name, doc } of WORKFLOWS) {
-    for (const [k, v] of Object.entries(doc.env ?? {})) {
-      assert.doesNotMatch(String(v), /\$\{\{[^}]*\brunner\./, `${name} env.${k}`);
-    }
-    for (const [jobId, job] of Object.entries(doc.jobs ?? {})) {
-      for (const [k, v] of Object.entries(job.env ?? {})) {
-        assert.doesNotMatch(String(v), /\$\{\{[^}]*\brunner\./, `${name} job ${jobId} env.${k}`);
+    const scopes = [
+      ['workflow', doc.env],
+      ...Object.entries(doc.jobs ?? {}).map(([id, job]) => [id, job.env]),
+    ];
+    for (const [scope, env] of scopes) {
+      for (const [key, value] of Object.entries(env ?? {})) {
+        assert.doesNotMatch(String(value), /\$\{\{[^}]*\brunner\./, `${name} ${scope} env.${key}`);
       }
-    }
-    if (['workflows/site.yml', 'workflows/workbench-installers.yml'].includes(name)) {
-      for (const job of Object.values(doc.jobs ?? {})) {
-        assert.doesNotMatch(String(job['runs-on']), /vars\.CI_RUNNER/, name);
-      }
-    }
-    if (!Object.hasOwn(doc.on ?? {}, 'pull_request')) continue;
-    for (const job of Object.values(doc.jobs ?? {})) {
-      const runner = String(job['runs-on']);
-      if (!runner.includes('vars.CI_RUNNER')) continue;
-      assert.match(
-        runner,
-        /github\.event_name == 'pull_request' && github\.event\.pull_request\.head\.repo\.full_name != github\.repository && '(ubuntu-[^']+)' \|\| vars\.CI_RUNNER \|\| '\1'/,
-        name
-      );
     }
   }
 });
