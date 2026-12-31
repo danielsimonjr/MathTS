@@ -394,7 +394,7 @@ jobs:
         run: node --test tools/test/bun-audit-retry.test.mjs
 
       - name: Apt install fallback tests
-        run: node --test tools/test/apt-install.test.mjs
+        run: node --test tools/test/apt-install.test.mjs tools/test/playwright-chromium-apt-packages.test.mjs
 
       - name: Scratch folder tests
         run: node --test tools/test/make-scratch.test.mjs
@@ -1183,7 +1183,8 @@ jobs:
   browser:
     name: Browser (WebGPU smoke)
     needs: test-plan
-    # Noble package list in playwright-chromium-apt-packages.mjs; ubuntu-latest may be >24.04.
+    # playwright-chromium-apt-packages.mjs holds the package lists for Ubuntu 22.04, 24.04 and
+    # 26.04 and fails on any other version, so the hosted fallback is pinned.
     runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-24.04' || vars.CI_RUNNER || 'ubuntu-24.04' }}
     # Runs in parallel with Compile & Lint: this job builds everything it needs itself.
     timeout-minutes: 20
