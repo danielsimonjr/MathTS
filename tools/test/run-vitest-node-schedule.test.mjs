@@ -83,14 +83,24 @@ function workerCapFrom(argv) {
 test('functions starts first with the Node-major worker layout', async () => {
   const { root, argvLog, cleanup } = makeFixture();
   try {
-    await runRunner(root);
-    const argvs = readFileSync(argvLog, 'utf8')
-      .split('\n')
-      .filter(Boolean)
-      .map((line) => JSON.parse(line));
+    assert.equal(await runRunner(root, { RUN_VITEST_NODE_CPUS: '' }), 0);
+    const argvs = readArgvs(argvLog);
     if (nodeMajor < 24) {
-      assert.ok(argvs.length >= 5, `expected core + 4 shards + root, got ${argvs.length}`);
-      const shardArgvs = argvs.filter((argv) => argv.some((a) => String(a).startsWith('--shard=')));
+      assert.equal(argvs.length, 6, 'core + 4 shards + root');
+      const hostShards = argvs.filter(shardOf);
+      assert.deepEqual(hostShards.map(shardOf).sort(), [
+        '--shard=1/4',
+        '--shard=2/4',
+        '--shard=3/4',
+        '--shard=4/4',
+      ]);
+      const workers = Math.max(1, Math.floor(availableParallelism() / 4));
+      for (const argv of hostShards) assert.equal(workerCapFrom(argv), workers);
+
+      // Four concurrent items get one worker each on a four-CPU budget, even on larger hosts.
+      writeFileSync(argvLog, '');
+      assert.equal(await runRunner(root, { RUN_VITEST_NODE_CPUS: '4' }), 0);
+      const shardArgvs = readArgvs(argvLog).filter(shardOf);
       assert.equal(shardArgvs.length, 4, 'Node 22 must spawn four functions shards');
       assert.ok(
         shardArgvs.every((argv) => workerCapFrom(argv) === 1),
@@ -150,6 +160,112 @@ test('RUN_VITEST_NODE_POOL_SHARDS overrides the shard count of a package', async
     assert.deepEqual(shards, ['--shard=1/2', '--shard=2/2'], 'compat unsharded, core in two');
   } finally {
     cleanup();
+  }
+});
+
+test('the shared runner limits workers without losing either compat shard', async () => {
+  const { root, argvLog, cleanup } = makeFixture(['compat']);
+  try {
+    const status = await runRunner(root, {
+      RUN_VITEST_NODE_CPUS: '2',
+      RUN_VITEST_NODE_LANE: 'compat-last',
+      RUN_VITEST_NODE_CONCURRENCY: '2',
+    });
+    assert.equal(status, 0);
+    const argvs = readArgvs(argvLog);
+    assert.deepEqual(argvs.map(shardOf).sort(), ['--shard=3/4', '--shard=4/4']);
+    for (const args of argvs) assert.equal(workerCapFrom(args), 1);
+  } finally {
+    cleanup();
+  }
+});
+
+test('each full compat job gives its single shard the job budget', async () => {
+  const { root, argvLog, cleanup } = makeFixture(['core', 'compat', 'functions']);
+  try {
+    for (const index of [1, 2, 3, 4]) {
+      writeFileSync(argvLog, '');
+      assert.equal(
+        await runRunner(root, {
+          RUN_VITEST_NODE_LANE: `compat-${index}`,
+          RUN_VITEST_NODE_CPUS: '2',
+        }),
+        0
+      );
+      const argvs = readArgvs(argvLog);
+      assert.deepEqual(argvs.map(shardOf), [`--shard=${index}/4`]);
+      assert.equal(workerCapFrom(argvs[0]), Math.min(2, availableParallelism()));
+    }
+    assert.equal(
+      await runRunner(root, {
+        RUN_VITEST_NODE_LANE: 'compat-1',
+        RUN_VITEST_NODE_POOL_SHARDS: 'compat=3',
+      }),
+      1
+    );
+  } finally {
+    cleanup();
+  }
+});
+
+test('the CPU budget also limits every functions worker on both Node versions', async () => {
+  const { root, argvLog, cleanup } = makeFixture(['functions']);
+  try {
+    const status = await runRunner(root, {
+      RUN_VITEST_NODE_CPUS: '2',
+      RUN_VITEST_NODE_LANE: 'functions',
+    });
+    assert.equal(status, 0);
+    const argvs = readArgvs(argvLog);
+    assert.equal(argvs.length, nodeMajor < 24 ? 4 : 1);
+    const workers = nodeMajor < 24 ? 1 : Math.min(2, availableParallelism());
+    for (const args of argvs) assert.equal(workerCapFrom(args), workers);
+  } finally {
+    cleanup();
+  }
+});
+
+test('each full functions job gives its single shard the job budget', async () => {
+  const { root, argvLog, cleanup } = makeFixture(['core', 'compat', 'functions']);
+  try {
+    for (const index of [1, 2, 3, 4]) {
+      writeFileSync(argvLog, '');
+      assert.equal(
+        await runRunner(root, {
+          RUN_VITEST_NODE_LANE: `functions-${index}`,
+          RUN_VITEST_NODE_CPUS: '2',
+        }),
+        0
+      );
+      const argvs = readArgvs(argvLog);
+      assert.deepEqual(argvs.map(shardOf), [`--shard=${index}/4`]);
+      assert.equal(workerCapFrom(argvs[0]), Math.min(2, availableParallelism()));
+    }
+  } finally {
+    cleanup();
+  }
+});
+
+test('the two full functions lanes partition all four shards under the shared CPU budget', async () => {
+  for (const [lane, expected] of [
+    ['functions-first', ['--shard=1/4', '--shard=2/4']],
+    ['functions-last', ['--shard=3/4', '--shard=4/4']],
+  ]) {
+    const { root, argvLog, cleanup } = makeFixture(['functions', 'compat', 'core']);
+    try {
+      assert.equal(
+        await runRunner(root, {
+          RUN_VITEST_NODE_CPUS: '2',
+          RUN_VITEST_NODE_LANE: lane,
+        }),
+        0
+      );
+      const argvs = readArgvs(argvLog);
+      assert.deepEqual(argvs.map(shardOf).sort(), expected);
+      for (const args of argvs) assert.equal(workerCapFrom(args), 1);
+    } finally {
+      cleanup();
+    }
   }
 });
 
@@ -265,10 +381,10 @@ appendFileSync(${JSON.stringify(argvLog)}, JSON.stringify([process.cwd(), ...pro
     assert.equal(last.length, 2);
     assert.ok([...first, ...last].every((cmd) => JSON.parse(cmd)[0] === join(root, 'compat')));
     assert.deepEqual([...remaining, ...first, ...last].sort(), expected);
-    // The full tier splits the same way, without the flags of the changed-files mode.
+    // The original single functions lane remains available outside the full matrix.
     const wholeSuite = await commands('all', []);
     const lanes = [];
-    for (const lane of ['others', 'functions', 'compat-first', 'compat-last']) {
+    for (const lane of ['others', 'large-packages', 'functions', 'compat-first', 'compat-last']) {
       const own = await commands(lane, []);
       assert.ok(own.length > 0, lane);
       lanes.push(...own);
@@ -351,10 +467,21 @@ test('the plan splits the full tier on both Node versions and changed PRs by pac
     ]) {
       assert.deepEqual(
         full[key].map((item) => item.lane),
-        ['others', 'functions', 'compat-first', 'compat-last']
+        [
+          'others',
+          'large-packages',
+          'functions-1',
+          'functions-2',
+          'functions-3',
+          'functions-4',
+          'compat-1',
+          'compat-2',
+          'compat-3',
+          'compat-4',
+        ]
       );
       assert.ok(full[key].every((item) => item['node-version'] === node));
-      assert.equal(new Set(full[key].map((item) => item.check)).size, 4);
+      assert.equal(new Set(full[key].map((item) => item.check)).size, 10);
     }
   } finally {
     rmSync(root, { recursive: true, force: true });

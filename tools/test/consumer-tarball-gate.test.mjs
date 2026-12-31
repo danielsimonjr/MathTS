@@ -13,7 +13,11 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, describe, it } from 'node:test';
-import { mathtsTarballProblems } from './consumer-env.mjs';
+import {
+  expectedTarballName,
+  mathtsTarballProblems,
+  prepareWorkspaceTarballs,
+} from './consumer-env.mjs';
 
 const scratch = [];
 after(() => {
@@ -92,5 +96,68 @@ describe('mathtsTarballProblems', () => {
       },
     });
     assert.deepEqual(mathtsTarballProblems(dir, packed), []);
+  });
+});
+
+describe('prepareWorkspaceTarballs', () => {
+  const samplePackages = [
+    { dir: 'core', pkg: { name: '@danielsimonjr/mathts-core', version: '0.33.2' } },
+    { dir: 'matrix', pkg: { name: '@danielsimonjr/mathts-matrix', version: '0.12.0' } },
+  ];
+
+  it('formats scoped and unscoped npm pack filenames', () => {
+    assert.equal(
+      expectedTarballName({ name: '@danielsimonjr/mathts-core', version: '0.33.2' }),
+      'danielsimonjr-mathts-core-0.33.2.tgz'
+    );
+    assert.equal(expectedTarballName({ name: 'plain', version: '1.0.0' }), 'plain-1.0.0.tgz');
+  });
+
+  it('packs into fallbackDest when MATHTS_CONSUMER_TARBALLS_DIR is unset', () => {
+    const fallback = mkdtempSync(join(tmpdir(), 'mathts-tarball-fallback-'));
+    scratch.push(fallback);
+    const calls = [];
+    const fakePack = (pkgs, dest) => {
+      calls.push({ dirs: pkgs.map((p) => p.dir), dest });
+      return pkgs.map(({ pkg }) => {
+        const file = join(dest, expectedTarballName(pkg));
+        writeFileSync(file, 'tarball');
+        return file;
+      });
+    };
+    const result = prepareWorkspaceTarballs(samplePackages, fallback, {}, fakePack);
+    assert.deepEqual(calls, [{ dirs: ['core', 'matrix'], dest: fallback }]);
+    assert.deepEqual(result, [
+      join(fallback, 'danielsimonjr-mathts-core-0.33.2.tgz'),
+      join(fallback, 'danielsimonjr-mathts-matrix-0.12.0.tgz'),
+    ]);
+  });
+
+  it('reuses existing tarballs, packs only missing ones, and ignores unrelated .tgz files', () => {
+    const shared = mkdtempSync(join(tmpdir(), 'mathts-tarball-shared-'));
+    const fallback = mkdtempSync(join(tmpdir(), 'mathts-tarball-unused-'));
+    scratch.push(shared, fallback);
+    writeFileSync(join(shared, 'unrelated-9.9.9.tgz'), 'extra');
+    writeFileSync(join(shared, 'danielsimonjr-mathts-core-0.33.2.tgz'), 'existing');
+    const calls = [];
+    const fakePack = (pkgs, dest) => {
+      calls.push({ dirs: pkgs.map((p) => p.dir), dest });
+      return pkgs.map(({ pkg }) => {
+        const file = join(dest, expectedTarballName(pkg));
+        writeFileSync(file, 'packed');
+        return file;
+      });
+    };
+    const env = { MATHTS_CONSUMER_TARBALLS_DIR: shared };
+    const first = prepareWorkspaceTarballs(samplePackages, fallback, env, fakePack);
+    assert.deepEqual(calls, [{ dirs: ['matrix'], dest: shared }]);
+    assert.deepEqual(first, [
+      join(shared, 'danielsimonjr-mathts-core-0.33.2.tgz'),
+      join(shared, 'danielsimonjr-mathts-matrix-0.12.0.tgz'),
+    ]);
+
+    const second = prepareWorkspaceTarballs(samplePackages, fallback, env, fakePack);
+    assert.equal(calls.length, 1, 'second call must reuse all cached tarballs without repacking');
+    assert.deepEqual(second, first);
   });
 });

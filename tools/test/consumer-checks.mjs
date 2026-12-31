@@ -98,40 +98,52 @@ export function loadProblems(consumer, specifiers, policy) {
 export function browserBundleProblems(consumer, specifiers, outRoot = join(consumer, '.bundles')) {
   mkdirSync(outRoot, { recursive: true });
   const driver = join(outRoot, 'bundle.mjs');
+  const jobsFile = join(outRoot, 'bundle-jobs.json');
+  const resultsFile = join(outRoot, 'bundle-results.json');
+  const jobs = specifiers.map((spec) => ({
+    spec,
+    outfile: join(outRoot, `${spec.replace(/[^\w]/g, '_')}.js`),
+  }));
+  writeFileSync(jobsFile, JSON.stringify(jobs));
   writeFileSync(
     driver,
     [
       'import { buildSync } from "esbuild";',
-      'import { statSync } from "node:fs";',
-      'const [spec, outfile] = process.argv.slice(2);',
-      'const contents = "import * as m from " + JSON.stringify(spec) + "; globalThis.__keep = m;";',
-      'try {',
-      '  buildSync({ stdin: { contents, resolveDir: process.cwd(), loader: "js" }, bundle: true, format: "esm", platform: "browser", outfile, logLevel: "silent" });',
-      '  console.log(JSON.stringify({ ok: true, size: statSync(outfile).size }));',
-      '} catch (e) {',
-      '  console.log(JSON.stringify({ ok: false, errors: (e.errors ?? [{ text: String(e.message) }]).map((x) => x.text) }));',
+      'import { readFileSync, statSync, writeFileSync } from "node:fs";',
+      'const [jobsPath, resultsPath] = process.argv.slice(2);',
+      'const results = [];',
+      'for (const { spec, outfile } of JSON.parse(readFileSync(jobsPath, "utf8"))) {',
+      '  const contents = "import * as m from " + JSON.stringify(spec) + "; globalThis.__keep = m;";',
+      '  try {',
+      '    buildSync({ stdin: { contents, resolveDir: process.cwd(), loader: "js" }, bundle: true, format: "esm", platform: "browser", outfile, logLevel: "silent" });',
+      '    results.push({ spec, outfile, ok: true, size: statSync(outfile).size });',
+      '  } catch (e) {',
+      '    results.push({ spec, outfile, ok: false, errors: (e.errors ?? [{ text: String(e.message) }]).map((x) => x.text) });',
+      '  }',
       '}',
+      'writeFileSync(resultsPath, JSON.stringify(results));',
     ].join('\n')
   );
+  execFileSync(process.execPath, [driver, jobsFile, resultsFile], {
+    cwd: consumer,
+    stdio: 'pipe',
+  });
+  const results = JSON.parse(readFileSync(resultsFile, 'utf8'));
   const problems = [];
   const sizes = {};
-  for (const spec of specifiers) {
-    const outfile = join(outRoot, `${spec.replace(/[^\w]/g, '_')}.js`);
-    const stdout = execFileSync(process.execPath, [driver, spec, outfile], {
-      cwd: consumer,
-      encoding: 'utf8',
-    });
-    const result = JSON.parse(stdout.trim().split(/\r?\n/).pop());
+  for (const result of results) {
     if (!result.ok) {
       problems.push(
-        `browser bundle of '${spec}' failed: ${[...new Set(result.errors)].join('; ').slice(0, 300)}`
+        `browser bundle of '${result.spec}' failed: ${[...new Set(result.errors)].join('; ').slice(0, 300)}`
       );
       continue;
     }
-    sizes[spec] = result.size;
-    for (const found of staticImports(readFileSync(outfile, 'utf8'))) {
+    sizes[result.spec] = result.size;
+    for (const found of staticImports(readFileSync(result.outfile, 'utf8'))) {
       if (isBuiltin(found)) {
-        problems.push(`browser bundle of '${spec}' imports the Node builtin '${found}' statically`);
+        problems.push(
+          `browser bundle of '${result.spec}' imports the Node builtin '${found}' statically`
+        );
       }
     }
   }

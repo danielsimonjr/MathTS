@@ -292,6 +292,19 @@ test('a global npm install in a workflow runs no install script', () => {
   assert.ok(found >= 1, 'the Architecture docs job installs repo-tools globally');
 });
 
+test('the full unit oracle builds the internal typed-function export before either runtime', () => {
+  const file = WORKFLOWS.find(({ name }) => name === 'workflows/unit-oracle-full.yml');
+  const steps = file.doc.jobs['full-oracle'].steps;
+  const install = steps.findIndex((step) => step.run === 'bun install --frozen-lockfile');
+  const build = steps.findIndex(
+    (step) => step['working-directory'] === 'typed-function' && step.run === 'bun run build'
+  );
+  const oracles = steps.filter((step) => step.env?.UNIT_ORACLE_FULL === '1');
+  assert.equal(oracles.length, 2);
+  assert.ok(install >= 0 && install < build);
+  for (const step of oracles) assert.ok(build < steps.indexOf(step));
+});
+
 test('Node 22 documentation tests install the same pinned repo-tools as architecture checks', () => {
   assert.match(ci.env.REPO_TOOLS_VERSION, /^\d+\.\d+\.\d+$/);
   const steps = ci.jobs['test-22'].steps;
@@ -310,7 +323,7 @@ test('Node 22 documentation tests install the same pinned repo-tools as architec
 test('the docs build decision and gates use the same diff, and code always builds', () => {
   const steps = ci.jobs['test-22'].steps;
   const plan = steps.findIndex((step) => step.id === 'docs_plan');
-  const build = steps.findIndex((step) => step.run === 'bun run build');
+  const build = steps.findIndex((step) => step.name === 'Build');
   const gate = steps.findIndex((step) => step.run === 'node tools/ci/run-docs-only-tests.mjs');
   assert.ok(plan >= 0 && plan < build && build < gate);
   assert.equal(
@@ -318,6 +331,25 @@ test('the docs build decision and gates use the same diff, and code always build
     'node tools/ci/run-docs-only-tests.mjs --build-required >> "$GITHUB_OUTPUT"'
   );
   const docs = "needs.test-plan.outputs.docs_gates == 'true' && matrix.node-version == '22.x'";
+  assert.equal(steps[build].env.LANE, '${{ ' + docs + " && 'all' || matrix.lane }}");
+  const compatBuild = 'bun run build --filter=@danielsimonjr/mathts-compat';
+  assert.equal(
+    ci.jobs['coverage-compat'].steps.find((step) => step.name === 'Build').run,
+    compatBuild
+  );
+  assert.deepEqual(
+    steps[build].run
+      .trim()
+      .split('\n')
+      .map((line) => line.trim()),
+    [
+      'case "$LANE" in',
+      'compat-*) ' + compatBuild + ' ;;',
+      'functions-*) ' + compatBuild + ' --filter=@danielsimonjr/mathts-cas ;;',
+      '*) bun run build ;;',
+      'esac',
+    ]
+  );
   for (const step of [steps[plan], steps[gate]]) {
     assert.equal(step.if, docs);
     assert.deepEqual(step.env, diffEnv);
@@ -373,6 +405,47 @@ test('CI schedules workers before checkout and keeps the named checks', () => {
   );
 });
 
+test('wall-clock benchmarks run on an isolated hosted runner', () => {
+  const job = ci.jobs['benchmark-baseline'];
+  assert.equal(job['runs-on'], 'ubuntu-latest');
+  const commands = job.steps.map((step) => step.run);
+  assert.ok(commands.includes('node --test tools/test/wall-clock-perf-gate.test.mjs'));
+  assert.ok(commands.includes('node tools/test/run-wall-clock-gates.mjs'));
+});
+
+test('the published package comparison always revalidates registry metadata', () => {
+  // With prefer-offline, a stale package index in the npm cache gives ETARGET for a new
+  // release, and the check then skips that package as unpublished.
+  const job = ci.jobs['surface-checks'];
+  const step = job.steps.find((s) => s.run === 'node tools/test/check-unpublished-surface.mjs');
+  assert.ok(step);
+  for (const env of [ci.env, job.env, step.env]) {
+    const keys = Object.keys(env ?? {}).map((key) => key.toLowerCase().replaceAll('-', '_'));
+    assert.ok(!keys.includes('npm_config_prefer_offline'));
+    assert.ok(!keys.includes('npm_config_offline'));
+  }
+  // The setting is safe only where the npm cache starts empty.
+  for (const { name, doc } of WORKFLOWS) {
+    for (const [id, other] of Object.entries(doc.jobs ?? {})) {
+      if (!JSON.stringify(other).includes('prefer_offline')) continue;
+      assert.equal(other['runs-on'], 'ubuntu-latest', `${name} ${id}`);
+    }
+  }
+});
+
+test('timed workbook tests and Electron smoke run on an isolated hosted runner', () => {
+  const workflow = WORKFLOWS.find(({ name }) => name === 'workflows/workbench.yml');
+  const job = workflow.doc.jobs.workbench;
+  assert.equal(job['runs-on'], 'ubuntu-latest');
+  const commands = job.steps.map((step) => step.run);
+  assert.ok(
+    commands.includes(
+      'bunx turbo run build typecheck test --filter=@danielsimonjr/mathts-workbench'
+    )
+  );
+  assert.ok(commands.includes('bun run --filter @danielsimonjr/mathts-workbench smoke'));
+});
+
 test('Dependabot waits at least a week before it proposes a release of an action', () => {
   const config = parse(readFileSync(join(GITHUB_DIR, 'dependabot.yml'), 'utf8'));
   const actions = config.updates.filter((entry) => entry['package-ecosystem'] === 'github-actions');
@@ -423,10 +496,171 @@ function runCiScript(script, env, cwd) {
   });
 }
 
+test('CI bounds coverage workers and builds only the graph each functions shard needs', () => {
+  const coverage = ci.jobs['coverage-packages'];
+  const parts = coverage.strategy.matrix.include;
+  const build = coverage.steps.find((step) => step.run === 'bun run build');
+  assert.equal(build.if, "matrix.part == 'packages'");
+  assert.deepEqual(
+    parts.map(({ part }) => part),
+    ['packages', 'functions-1', 'functions-2', 'functions-3', 'functions-4']
+  );
+  const merge = ci.jobs.coverage.steps.find((step) => step.name === 'Merge package coverage');
+  assert.deepEqual(
+    merge.run.split(/\s+/).slice(3),
+    parts.map(({ part }) => `package-parts/coverage-packages-${part}`)
+  );
+  for (const [i, shard] of parts.slice(1).entries()) {
+    assert.equal(
+      shard.run,
+      'bunx turbo run test:coverage --filter=@danielsimonjr/mathts-functions -- ' +
+        `--shard=${i + 1}/4 --maxWorkers=2`
+    );
+  }
+  const run = coverage.steps.find((step) => step.run?.includes('matrix.run'));
+  assert.equal(run.env.TURBO_CONCURRENCY, '2');
+  assert.equal(run.env.VITEST_MAX_WORKERS, '2');
+  const turbo = JSON.parse(readFileSync(join(repoRoot, 'turbo.json'), 'utf8'));
+  assert.ok(
+    turbo.tasks['@danielsimonjr/mathts-statistics#test:coverage'].passThroughEnv.includes(
+      'VITEST_MAX_WORKERS'
+    )
+  );
+});
+
+const builtChecks = ['surface-checks', 'site-checks', 'production-checks', 'package-checks'];
+
+test('all built checks restore the full development build in separate checkouts', () => {
+  const { steps } = ci.jobs.compile;
+  const build = steps.findIndex((step) => step.run === 'bun run build');
+  const archive = steps.findIndex((step) => step.name === 'Archive development build');
+  const upload = steps.findIndex((step) => step.name === 'Upload development build');
+  assert.ok(build >= 0 && build < archive && archive < upload);
+  for (const index of [build, archive, upload]) {
+    assert.equal(steps[index].if, "steps.changes.outputs.non_code != 'true'");
+  }
+  assert.equal(
+    steps[archive].run,
+    'tar -cf "$RUNNER_TEMP/mathts-dev.tar" -- assembly/build */dist'
+  );
+  assert.equal(steps[upload].with['if-no-files-found'], 'error');
+  assert.equal(steps[upload].with.name, 'mathts-dev');
+  assert.equal(ci.jobs.compile.outputs.non_code, '${{ steps.changes.outputs.non_code }}');
+  for (const id of builtChecks) {
+    const job = ci.jobs[id];
+    assert.equal(job.needs, 'compile');
+    assert.equal(job.if, "needs.compile.outputs.non_code != 'true'");
+    assert.equal(job['timeout-minutes'], 25);
+    const [checkout, , , install, download, restore] = job.steps;
+    assert.equal(checkout.with['persist-credentials'], false);
+    assert.equal(install.run, 'bun install --frozen-lockfile');
+    assert.equal(download.with.name, steps[upload].with.name);
+    assert.equal(restore.run, 'tar -xmf "$RUNNER_TEMP/mathts-dev.tar"');
+    assert.ok(job.steps.slice(6).some((step) => step.run && !step.if));
+  }
+  const site = ci.jobs['site-checks'].steps;
+  assert.ok(
+    site.findIndex((step) => step.run?.includes('tools/test/site-generators.test.mjs')) >= 6
+  );
+  assert.ok(!site.some((step) => step.run === 'bun run build:prod'));
+  assert.equal(ci.jobs['production-checks'].steps[6].run, 'bun run build:prod');
+  assert.ok(!ci.jobs['package-checks'].steps.some((step) => step.run?.includes('bun run build')));
+  assert.ok(!ci.jobs['source-checks'].steps.some((step) => step.run?.includes('run build')));
+});
+
+test('every job runs on a GitHub-hosted runner', () => {
+  const hosted = /^(ubuntu|windows|macos)-(latest|slim|\d+(\.\d+)?)(-(arm|intel|xlarge|large))?$/;
+  let found = 0;
+  for (const { name, doc } of WORKFLOWS) {
+    for (const [id, job] of Object.entries(doc.jobs ?? {})) {
+      if (job.uses) continue;
+      const label = job['runs-on'];
+      const matrix = job.strategy?.matrix;
+      const labels =
+        label === '${{ matrix.os }}'
+          ? (matrix.os ?? matrix.include.map((entry) => entry.os))
+          : [label];
+      assert.ok(labels.length > 0, `${name} ${id}`);
+      for (const value of labels) assert.match(String(value), hosted, `${name} ${id}`);
+      found++;
+    }
+  }
+  assert.ok(found > 20);
+  // The package list of the browser job is for a fixed Ubuntu version.
+  assert.equal(ci.jobs.browser['runs-on'], 'ubuntu-24.04');
+});
+
+test('the packed-consumer checks share one tarball folder', () => {
+  const steps = ci.jobs['package-checks'].steps;
+  const prepare = steps.findIndex((step) => step.name === 'Prepare shared consumer tarball folder');
+  const packed = steps.findIndex((step) => step.id === 'packed_consumer');
+  assert.ok(prepare >= 0 && prepare < packed);
+  assert.match(
+    steps[prepare].run,
+    /RUNNER_TEMP\/mathts-consumer-tarballs[\s\S]*MATHTS_CONSUMER_TARBALLS_DIR=\$dir.*GITHUB_ENV/
+  );
+});
+
+test('workflow and job env blocks do not read the runner context', () => {
+  for (const { name, doc } of WORKFLOWS) {
+    const scopes = [
+      ['workflow', doc.env],
+      ...Object.entries(doc.jobs ?? {}).map(([id, job]) => [id, job.env]),
+    ];
+    for (const [scope, env] of scopes) {
+      for (const [key, value] of Object.entries(env ?? {})) {
+        assert.doesNotMatch(String(value), /\$\{\{[^}]*\brunner\./, `${name} ${scope} env.${key}`);
+      }
+    }
+  }
+});
+
+bashTest('Compile & Lint requires the build, source checks and all planned checks', () => {
+  const gate = ci.jobs['compile-result'];
+  assert.equal(gate.name, 'Compile & Lint');
+  assert.equal(gate.if, 'always()');
+  assert.deepEqual(gate.needs, ['compile', 'source-checks', ...builtChecks]);
+  const [step] = gate.steps;
+  assert.deepEqual(step.env, {
+    BUILD: '${{ needs.compile.result }}',
+    SOURCE: '${{ needs.source-checks.result }}',
+    NON_CODE: '${{ needs.compile.outputs.non_code }}',
+    SURFACE: '${{ needs.surface-checks.result }}',
+    SITE: '${{ needs.site-checks.result }}',
+    PRODUCTION: '${{ needs.production-checks.result }}',
+    PACKAGES: '${{ needs.package-checks.result }}',
+  });
+  const code = { SURFACE: 'success', SITE: 'success', PRODUCTION: 'success', PACKAGES: 'success' };
+  for (const NON_CODE of ['true', 'false', '']) {
+    const expected = NON_CODE === 'true' ? 'skipped' : 'success';
+    const planned = { BUILD: 'success', SOURCE: 'success', NON_CODE };
+    for (const key of Object.keys(code)) planned[key] = expected;
+    assert.equal(runCiScript(step.run, planned).status, 0);
+    for (const key of Object.keys(code)) {
+      for (const value of [
+        'failure',
+        'cancelled',
+        '',
+        expected === 'success' ? 'skipped' : 'success',
+      ]) {
+        assert.notEqual(runCiScript(step.run, { ...planned, [key]: value }).status, 0);
+      }
+    }
+  }
+  for (const BUILD of ['success', 'failure', 'cancelled', 'skipped', '']) {
+    for (const SOURCE of ['success', 'failure', 'cancelled', 'skipped', '']) {
+      const result = runCiScript(step.run, { BUILD, SOURCE, ...code });
+      assert.equal(result.status === 0, BUILD === 'success' && SOURCE === 'success');
+    }
+  }
+});
+
 bashTest('format checks use the changed files only on a positive non-code verdict', () => {
-  const step = ci.jobs.compile.steps.find((step) => step.id === 'format');
+  const source = ci.jobs['source-checks'];
+  assert.equal(source.needs, 'test-plan');
+  const step = source.steps.find((step) => step.id === 'format');
   assert.equal(step.if, undefined);
-  assert.deepEqual(step.env, { ...diffEnv, NON_CODE: '${{ steps.changes.outputs.non_code }}' });
+  assert.deepEqual(step.env, { ...diffEnv, NON_CODE: '${{ needs.test-plan.outputs.non_code }}' });
   const stubs = 'node() { echo node "$@"; }\nbun() { echo bun "$@"; }\n';
   for (const NON_CODE of ['true', 'false', '']) {
     const result = runCiScript(stubs + step.run, { NON_CODE });

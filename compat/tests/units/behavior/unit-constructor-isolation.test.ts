@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { Unit } from '@danielsimonjr/mathts-core';
@@ -24,8 +24,8 @@ function nativeUnitSnapshot(): {
 }
 
 function snapshotFromFreshProcess(): ReturnType<typeof nativeUnitSnapshot> {
-  const core = resolve(repoRoot, 'core/dist/index.js');
-  const functions = resolve(repoRoot, 'functions/dist/index.js');
+  const core = pathToFileURL(resolve(repoRoot, 'core/dist/index.js')).href;
+  const functions = pathToFileURL(resolve(repoRoot, 'functions/dist/index.js')).href;
   const script = `
     import { Unit } from ${JSON.stringify(core)};
     import { evaluate } from ${JSON.stringify(functions)};

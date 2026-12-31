@@ -528,6 +528,11 @@ function pagesRepo(sb) {
   git(seed, 'push', '-q', 'origin', 'gh-pages');
   git(sb.dir, 'clone', '-q', '--branch', 'gh-pages', origin, join(sb.dir, 'pages'));
   git(join(sb.dir, 'pages'), 'config', 'core.autocrlf', 'false');
+  // The generated site can trigger Git housekeeping. Wait for it before removing the fixture.
+  for (const repo of [join(sb.dir, 'pages'), origin]) {
+    git(repo, 'config', 'gc.autoDetach', 'false');
+    git(repo, 'config', 'maintenance.autoDetach', 'false');
+  }
   return {
     tree: () =>
       git(sb.dir, '--git-dir', origin, 'ls-tree', '-r', '--name-only', 'gh-pages')

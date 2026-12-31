@@ -130,6 +130,15 @@ export function entrySpecifiers(packages, { types = false } = {}) {
 }
 
 /**
+ * The filename `npm pack` emits for a package manifest.
+ * @param {{ name: string, version: string }} pkg
+ * @returns {string}
+ */
+export function expectedTarballName(pkg) {
+  return `${pkg.name.replace(/^@/, '').replace(/\//g, '-')}-${pkg.version}.tgz`;
+}
+
+/**
  * `npm pack` every given package into a folder.
  * @param {{ dir: string }[]} packages
  * @param {string} dest absolute destination folder
@@ -147,6 +156,44 @@ export function packWorkspace(packages, dest) {
   return readdirSync(dest)
     .filter((f) => f.endsWith('.tgz'))
     .map((f) => join(dest, f));
+}
+
+/**
+ * Return tarballs for `packages`, reusing existing non-empty `.tgz` files from
+ * `MATHTS_CONSUMER_TARBALLS_DIR` when set and packing only missing packages there.
+ * Falls back to packing into `fallbackDest` when `MATHTS_CONSUMER_TARBALLS_DIR` is unset.
+ * @param {{ dir: string, pkg: { name: string, version: string } }[]} packages
+ * @param {string} fallbackDest absolute folder used when `MATHTS_CONSUMER_TARBALLS_DIR` is unset
+ * @param {Record<string, string | undefined>} [env]
+ * @param {(pkgs: { dir: string, pkg: { name: string, version: string } }[], dest: string) => string[]} [pack]
+ * @returns {string[]} absolute tarball paths for `packages`
+ */
+export function prepareWorkspaceTarballs(
+  packages,
+  fallbackDest,
+  env = process.env,
+  pack = packWorkspace
+) {
+  const shared = env.MATHTS_CONSUMER_TARBALLS_DIR?.trim();
+  if (!shared) return pack(packages, fallbackDest);
+  mkdirSync(shared, { recursive: true });
+  const hasTarball = (target) => {
+    try {
+      const info = statSync(target);
+      return info.isFile() && info.size > 0;
+    } catch {
+      return false;
+    }
+  };
+  const missing = packages.filter(({ pkg }) => !hasTarball(join(shared, expectedTarballName(pkg))));
+  if (missing.length > 0) pack(missing, shared);
+  return packages.map(({ pkg }) => {
+    const target = join(shared, expectedTarballName(pkg));
+    if (!hasTarball(target)) {
+      throw new Error(`prepareWorkspaceTarballs: expected packed tarball ${target}`);
+    }
+    return target;
+  });
 }
 
 /**

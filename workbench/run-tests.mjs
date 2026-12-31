@@ -16,7 +16,9 @@ if (tests.length === 0) {
   process.exit(1);
 }
 
-const result = spawnSync(process.execPath, ['--test', ...tests], {
+// Test files launch their own workers. Keep their startup costs out of other
+// files' render deadlines and the surface benchmark.
+const result = spawnSync(process.execPath, ['--test', '--test-concurrency=1', ...tests], {
   cwd: root,
   stdio: 'inherit',
 });

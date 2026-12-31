@@ -82,16 +82,28 @@ function makeFixture() {
   return { root, argvLog, cleanup: () => rmSync(root, { recursive: true, force: true }) };
 }
 
-/** Runs the fixture's runner, discarding stdout. */
+/** Read the number of concurrent items the runner actually schedules. */
 function runRunner(root) {
   return new Promise((resolve, reject) => {
     const child = spawn(process.execPath, [join(root, 'tools', 'test', 'run-vitest-node.mjs')], {
       cwd: root,
-      stdio: ['ignore', 'ignore', 'ignore'],
-      env: { ...process.env, RUN_VITEST_NODE_CONCURRENCY: String(CONCURRENCY) },
+      stdio: ['ignore', 'pipe', 'inherit'],
+      env: {
+        ...process.env,
+        RUN_VITEST_NODE_CONCURRENCY: String(CONCURRENCY),
+        RUN_VITEST_NODE_CPUS: '',
+      },
+    });
+    let output = '';
+    child.stdout.setEncoding('utf8');
+    child.stdout.on('data', (chunk) => {
+      output += chunk;
     });
     child.on('error', reject);
-    child.on('close', (code) => resolve(code));
+    child.on('close', (code) => {
+      if (code !== 0) return reject(new Error(`runner exited with ${code}`));
+      resolve(Number(output.match(/\bconcurrency=(\d+)\b/)?.[1]));
+    });
   });
 }
 
@@ -114,7 +126,7 @@ function workerCapFrom(argv) {
 test('the runner bounds total vitest workers to the machine parallelism', async () => {
   const { root, argvLog, cleanup } = makeFixture();
   try {
-    await runRunner(root);
+    const concurrency = await runRunner(root);
     const argvs = readFileSync(argvLog, 'utf8')
       .split('\n')
       .filter(Boolean)
@@ -126,6 +138,7 @@ test('the runner bounds total vitest workers to the machine parallelism', async 
     assert.equal(argvs.length, PACKAGES.length + 1, 'every fixture package plus the root must run');
 
     const cpus = availableParallelism();
+    assert.equal(concurrency, Math.min(CONCURRENCY, cpus));
     for (const argv of argvs) {
       const cap = workerCapFrom(argv);
       assert.equal(
@@ -137,10 +150,10 @@ test('the runner bounds total vitest workers to the machine parallelism', async 
         Number.isFinite(cap) && cap >= 1,
         `bad worker cap ${cap} in ${JSON.stringify(argv)}`
       );
-      const slots = CONCURRENCY * cap;
+      const slots = concurrency * cap;
       assert.ok(
         slots <= cpus,
-        `${CONCURRENCY} concurrent items x ${cap} workers = ${slots} worker slots on ${cpus} CPUs`
+        `${concurrency} concurrent items x ${cap} workers = ${slots} worker slots on ${cpus} CPUs`
       );
     }
   } finally {
