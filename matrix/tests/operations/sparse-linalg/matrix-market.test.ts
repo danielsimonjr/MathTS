@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'bun:test';
+import { describe, expect, it } from 'vitest';
 import { DenseMatrix } from '../../../src/types/DenseMatrix.js';
 import { SparseMatrix } from '../../../src/types/SparseMatrix.js';
 import { lu, luSolve } from '../../../src/operations/triangular/lu.js';
