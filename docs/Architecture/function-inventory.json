@@ -2,21 +2,21 @@
   "schemaVersion": 1,
   "note": "One record per (name, sourceFile, canonicalName) on any user surface. signatures holds at most 8 rendered call/constructor signatures (each capped at 240 chars); a constant has none. sourceFile is null when the checker cannot tie a name to a declaration (the kind then comes from runtime typeof). surfaces.packageRoot is true when a public entry point that docs/api/README.md lists exports the name. Classification: function = a callable whose surface name is its own declaration name; alias = a re-export of a differently named declaration; helper = a class, constant or unresolved name.",
   "summary": {
-    "records": 9167,
+    "records": 9170,
     "surfaces": {
       "functionsExport": 7006,
       "expressionScope": 1441,
       "compatAll": 402,
-      "packageRoot": 8412
+      "packageRoot": 8415
     },
     "byClassification": {
-      "function": 7677,
+      "function": 7679,
       "alias": 461,
-      "helper": 1029
+      "helper": 1030
     },
     "byKind": {
-      "function": 7925,
-      "class": 337,
+      "function": 7927,
+      "class": 338,
       "constant": 782,
       "type-guard": 123
     },
@@ -37,7 +37,7 @@
       "image": 372,
       "knots": 39,
       "lie": 13,
-      "matrix": 474,
+      "matrix": 477,
       "parallel": 98,
       "plot": 25,
       "signal": 681,
@@ -1082,11 +1082,11 @@
       {
         "package": "matrix",
         "category": "operations",
-        "total": 334,
+        "total": 337,
         "byClassification": {
-          "function": 326,
+          "function": 328,
           "alias": 2,
-          "helper": 6
+          "helper": 7
         }
       },
       {
@@ -29394,6 +29394,25 @@
         "packageRoot": true
       },
       "classification": "function"
+    },
+    {
+      "name": "SparseLDLT",
+      "package": "matrix",
+      "category": "operations",
+      "sourceFile": "matrix/src/operations/sparse-linalg/sparse-ldlt.ts",
+      "kind": "class",
+      "canonicalName": "SparseLDLT",
+      "aliasOf": null,
+      "signatures": [
+        "new (n: number, L: SparseMatrix, D: SparseMatrix, perm: Int32Array, inertia: SparseInertia, blocks: PivotBlock[], lCols: Map<number, number>[])"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "helper"
     },
     {
       "name": "SparseMatrix",
@@ -165059,6 +165078,25 @@
       "classification": "function"
     },
     {
+      "name": "spldlt",
+      "package": "matrix",
+      "category": "operations",
+      "sourceFile": "matrix/src/operations/sparse-linalg/sparse-ldlt.ts",
+      "kind": "function",
+      "canonicalName": "spldlt",
+      "aliasOf": null,
+      "signatures": [
+        "(A: SparseMatrixInput, options?: SparseLdltOptions): SparseLDLT"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "splev",
       "package": "functions",
       "category": "numeric",
@@ -165583,6 +165621,25 @@
       ],
       "surfaces": {
         "functionsExport": true,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "spsolveSymmetric",
+      "package": "matrix",
+      "category": "operations",
+      "sourceFile": "matrix/src/operations/sparse-linalg/sparse-ldlt.ts",
+      "kind": "function",
+      "canonicalName": "spsolveSymmetric",
+      "aliasOf": null,
+      "signatures": [
+        "(A: SparseMatrixInput, b: SparseRhs, options?: SparseLdltOptions): number[] | number[][]"
+      ],
+      "surfaces": {
+        "functionsExport": false,
         "expressionScope": false,
         "compatAll": false,
         "packageRoot": true

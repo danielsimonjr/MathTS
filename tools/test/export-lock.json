@@ -4969,10 +4969,22 @@
       "SparseFormatBase": {
         "kind": "type"
       },
+      "SparseInertia": {
+        "kind": "type"
+      },
       "SparseKrylovOptions": {
         "kind": "type"
       },
       "SparseKrylovResult": {
+        "kind": "type"
+      },
+      "SparseLDLT": {
+        "kind": "function"
+      },
+      "SparseLdltOptions": {
+        "kind": "type"
+      },
+      "SparseLdltOrdering": {
         "kind": "type"
       },
       "SparseMatrix": {
@@ -6046,6 +6058,9 @@
       "spilu": {
         "kind": "function"
       },
+      "spldlt": {
+        "kind": "function"
+      },
       "splu": {
         "kind": "function"
       },
@@ -6068,6 +6083,9 @@
         "kind": "function"
       },
       "spsolve": {
+        "kind": "function"
+      },
+      "spsolveSymmetric": {
         "kind": "function"
       },
       "spsolveTriangular": {

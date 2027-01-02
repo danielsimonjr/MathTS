@@ -148,3 +148,6 @@ export type {
   EigsSparseOptions,
   EigsSparseResult,
 } from './matrix-action-and-eigen.js';
+
+export { SparseLDLT, spldlt, spsolveSymmetric } from './sparse-ldlt.js';
+export type { SparseLdltOrdering, SparseLdltOptions, SparseInertia } from './sparse-ldlt.js';

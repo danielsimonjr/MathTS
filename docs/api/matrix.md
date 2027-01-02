@@ -274,7 +274,7 @@ package exports only `.`, and `transpose` is taken.
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-matrix` (472 exports).
+> `@danielsimonjr/mathts-matrix` (475 exports).
 
 ### Functions by category
 
@@ -310,7 +310,7 @@ package exports only `.`, and `transpose` is taken.
 `unaryMinus`
 `zeros`
 
-**Factory / uncategorized** (403):
+**Factory / uncategorized** (405):
 `adjugate`
 `Adjugate`
 `AntihermitianMatrixQ`
@@ -649,6 +649,7 @@ package exports only `.`, and `transpose` is taken.
 `spectralRadiusWasm`
 `spfun`
 `spilu`
+`spldlt`
 `splu`
 `spnorm`
 `spones`
@@ -657,6 +658,7 @@ package exports only `.`, and `transpose` is taken.
 `sprandsym`
 `sprank`
 `spsolve`
+`spsolveSymmetric`
 `spsolveTriangular`
 `SquareMatrixQ`
 `svd`
@@ -730,7 +732,7 @@ package exports only `.`, and `transpose` is taken.
 `parallelMatrixOperations`
 `wasmBackend`
 
-### Classes & types (26)
+### Classes & types (27)
 
 `BackendManager`
 `BackendRegistry`
@@ -754,6 +756,7 @@ package exports only `.`, and `transpose` is taken.
 `MatrixDecomposition`
 `ParallelBackend`
 `ShaderManager`
+`SparseLDLT`
 `SparseMatrix`
 `SuperLU`
 `SyncManager`
