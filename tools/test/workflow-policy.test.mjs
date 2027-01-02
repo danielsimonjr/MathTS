@@ -428,6 +428,8 @@ test('the published package comparison always revalidates registry metadata', ()
   for (const { name, doc } of WORKFLOWS) {
     for (const [id, other] of Object.entries(doc.jobs ?? {})) {
       if (!JSON.stringify(other).includes('prefer_offline')) continue;
+      // The next test pins the empty cache of the one job that a variable can move.
+      if (name === 'workflows/ci.yml' && id === 'package-checks') continue;
       assert.equal(other['runs-on'], 'ubuntu-latest', `${name} ${id}`);
     }
   }
@@ -568,13 +570,51 @@ test('all built checks restore the full development build in separate checkouts'
   assert.ok(!ci.jobs['source-checks'].steps.some((step) => step.run?.includes('run build')));
 });
 
-test('every job runs on a GitHub-hosted runner', () => {
+// A pull request from a fork must never reach a self-hosted runner. The first branch of the
+// expression sends it to a GitHub-hosted runner. It also does so when the head repository is
+// unknown (a deleted fork), because the comparison with an empty name is then true.
+const runnerFromVariable = (variable) =>
+  `\${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.${variable} || 'ubuntu-latest' }}`;
+
+// The jobs of ci.yml that a repository variable can move to self-hosted runners.
+const SWITCHABLE_JOBS = {
+  CI_RUNNER: [
+    'compile',
+    'surface-checks',
+    'site-checks',
+    'production-checks',
+    'package-checks',
+    'source-checks',
+    'test-22',
+    'test-24',
+    'coverage-packages',
+    'coverage-compat',
+    'coverage',
+    'architecture-docs',
+  ],
+  CI_GATE_RUNNER: ['test-plan', 'compile-result', 'test-22-result', 'test-24-result'],
+};
+const SWITCHED = new Map(
+  Object.entries(SWITCHABLE_JOBS).flatMap(([variable, ids]) =>
+    ids.map((id) => [`workflows/ci.yml ${id}`, runnerFromVariable(variable)])
+  )
+);
+
+test('a job runs on a GitHub-hosted runner, or a variable moves it with the fork rule', () => {
   const hosted = /^(ubuntu|windows|macos)-(latest|slim|\d+(\.\d+)?)(-(arm|intel|xlarge|large))?$/;
   let found = 0;
+  const switched = new Set();
   for (const { name, doc } of WORKFLOWS) {
     for (const [id, job] of Object.entries(doc.jobs ?? {})) {
       if (job.uses) continue;
+      found++;
       const label = job['runs-on'];
+      const expected = SWITCHED.get(`${name} ${id}`);
+      if (expected) {
+        assert.equal(label, expected, `${name} ${id}`);
+        switched.add(`${name} ${id}`);
+        continue;
+      }
       const matrix = job.strategy?.matrix;
       const labels =
         label === '${{ matrix.os }}'
@@ -582,12 +622,24 @@ test('every job runs on a GitHub-hosted runner', () => {
           : [label];
       assert.ok(labels.length > 0, `${name} ${id}`);
       for (const value of labels) assert.match(String(value), hosted, `${name} ${id}`);
-      found++;
     }
   }
   assert.ok(found > 20);
+  assert.deepEqual([...switched].sort(), [...SWITCHED.keys()].sort());
   // The package list of the browser job is for a fixed Ubuntu version.
   assert.equal(ci.jobs.browser['runs-on'], 'ubuntu-24.04');
+});
+
+// A self-hosted runner keeps the npm cache between runs. A job that prefers the cached package
+// index must then start with an empty cache.
+test('a switchable job that prefers the offline npm cache starts with an empty cache', () => {
+  const steps = ci.jobs['package-checks'].steps;
+  const empty = steps.findIndex((step) =>
+    step.run?.includes('echo "npm_config_cache=$RUNNER_TEMP/npm-cache" >> "$GITHUB_ENV"')
+  );
+  const firstNpmUser = steps.findIndex((step) => step.name === 'Release script tests');
+  assert.ok(empty >= 0 && empty < firstNpmUser);
+  assert.equal(steps[empty].if, undefined);
 });
 
 test('the packed-consumer checks share one tarball folder', () => {
