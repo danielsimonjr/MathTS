@@ -33,7 +33,7 @@ Counts and percentages are computed from the area tables below.
 
 | Area                                     |   Rows |    Yes | Partial |     No | Percentage |
 | ---------------------------------------- | -----: | -----: | ------: | -----: | ---------: |
-| 1. Files (Matrix Market)                 |      5 |      0 |       0 |      5 |       0.0% |
+| 1. Files (Matrix Market)                 |      5 |      5 |       0 |      0 |     100.0% |
 | 2. Direct solvers                        |     13 |      2 |       6 |      5 |      38.5% |
 | 3. Orderings                             |      5 |      2 |       3 |      0 |      70.0% |
 | 4. Iterative solvers and preconditioners |     12 |      5 |       2 |      5 |      50.0% |
@@ -41,17 +41,17 @@ Counts and percentages are computed from the area tables below.
 | 6. Eigenvalues                           |      5 |      2 |       2 |      1 |      60.0% |
 | 7. Sparse products and formats           |      4 |      4 |       0 |      0 |     100.0% |
 | 8. Speed                                 |      7 |      0 |       3 |      4 |      21.4% |
-| **Total**                                | **55** | **17** |  **18** | **20** |  **47.3%** |
+| **Total**                                | **55** | **22** |  **18** | **15** |  **56.4%** |
 
 ## 1. Files (Matrix Market)
 
-| Capability                                                             | Status | Evidence (Source & Test)                                                                                                            | What is missing                                                                                  | Priority |
-| ---------------------------------------------------------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | -------- |
-| Coordinate format read/write                                           | no     | In-memory COO only (`matrix/src/types/sparse-formats/formats.ts`, `matrix/tests/types/sparse-formats/sparse-formats-1706.test.ts`). | `.mtx` coordinate header, comment, dimension, and 1-based triplet parser and writer.             | 1        |
-| Array format read/write                                                | no     | Dense JSON/PRN helpers only (`matrix/src/types/DenseMatrix.ts`, `functions/src/support/delimited-text.ts`).                         | `.mtx` column-major array parser and writer.                                                     | 1        |
-| Value types (`real`, `complex`, `integer`, `pattern`)                  | no     | `SparseMatrix.fromJSON` rejects pattern matrices; native sparse types store `Float64Array` only.                                    | Value-type dispatch for `real`, `complex`, `integer`, and `pattern` `.mtx` files.                | 1        |
-| Symmetry types (`general`, `symmetric`, `skew-symmetric`, `hermitian`) | no     | Structural predicates only (`matrix/src/operations/special-matrices/matrix-predicates.ts`).                                         | Header symmetry handling, lower-triangle expansion on read, and half-storage filtering on write. | 1        |
-| Streaming large Matrix Market files                                    | no     | `readCsv`/`readPrn` buffer entire strings in memory.                                                                                | Line/chunk streaming reader (`AsyncIterable` / Web `ReadableStream`) and streaming writer.       | 2        |
+| Capability                                                             | Status | Evidence (Source & Test)                                                                                                                                                     | What is missing | Priority |
+| ---------------------------------------------------------------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- | -------- |
+| Coordinate format read/write                                           | yes    | `matrix/src/operations/sparse-linalg/matrix-market.ts` (`readMatrixMarket`, `writeMatrixMarket`); `matrix/tests/operations/sparse-linalg/matrix-market.test.ts`.             | -               | -        |
+| Array format read/write                                                | yes    | `matrix/src/operations/sparse-linalg/matrix-market.ts` (`readMatrixMarket`, `writeMatrixMarket`); `matrix/tests/operations/sparse-linalg/matrix-market.test.ts`.             | -               | -        |
+| Value types (`real`, `complex`, `integer`, `pattern`)                  | yes    | `matrix/src/operations/sparse-linalg/matrix-market.ts` (`readMatrixMarket`, `writeMatrixMarket`); `matrix/tests/operations/sparse-linalg/matrix-market.test.ts`.             | -               | -        |
+| Symmetry types (`general`, `symmetric`, `skew-symmetric`, `hermitian`) | yes    | `matrix/src/operations/sparse-linalg/matrix-market.ts` (`readMatrixMarket`, `writeMatrixMarket`); `matrix/tests/operations/sparse-linalg/matrix-market.test.ts`.             | -               | -        |
+| Streaming large Matrix Market files                                    | yes    | `matrix/src/operations/sparse-linalg/matrix-market.ts` (`readMatrixMarketStream`, `writeMatrixMarketStream`); `matrix/tests/operations/sparse-linalg/matrix-market.test.ts`. | -               | -        |
 
 ## 2. Direct Solvers
 
@@ -149,7 +149,7 @@ Counts and percentages are computed from the area tables below.
 
 ## Ranked Work List
 
-1. **Matrix Market files** (Area 1): read and write coordinate and array formats; `real`, `complex`, `integer`, `pattern`; `general`, `symmetric`, `skew-symmetric`, `hermitian`; streaming.
+1. **Matrix Market files** (Area 1, done in this PR, closes #3202, #3203): read and write coordinate and array formats; `real`, `complex`, `integer`, `pattern`; `general`, `symmetric`, `skew-symmetric`, `hermitian`; streaming.
 2. **Sparse `LDL^T` for symmetric indefinite systems** (Area 2): 1x1/2x2 pivoting and inertia `(n+, n-, n0)` counts.
 3. **New factorization with the same sparsity pattern** (Area 2): split `analyzePattern` / `factorize` / `refactor` API for `splu` and sparse `LDL^T`/`LL^T`.
 4. **Complex sparse linear systems** (Area 2): complex sparse storage, direct solvers (`splu`, `spsolve`, `spsolveTriangular`), and conjugate-transpose `'H'`.

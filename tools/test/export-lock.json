@@ -4153,6 +4153,9 @@
       "ComplexEntry": {
         "kind": "type"
       },
+      "ComplexMatrixMarketData": {
+        "kind": "type"
+      },
       "ComplexMatrixParts": {
         "kind": "type"
       },
@@ -4610,6 +4613,27 @@
         "kind": "type"
       },
       "MatrixIndex": {
+        "kind": "type"
+      },
+      "MatrixMarketField": {
+        "kind": "type"
+      },
+      "MatrixMarketFormat": {
+        "kind": "type"
+      },
+      "MatrixMarketHeader": {
+        "kind": "type"
+      },
+      "MatrixMarketReadOptions": {
+        "kind": "type"
+      },
+      "MatrixMarketReadResult": {
+        "kind": "type"
+      },
+      "MatrixMarketSymmetry": {
+        "kind": "type"
+      },
+      "MatrixMarketWriteOptions": {
         "kind": "type"
       },
       "MatrixNormOptions": {
@@ -5884,6 +5908,9 @@
       "parallelZeros": {
         "kind": "function"
       },
+      "parseMatrixMarketHeader": {
+        "kind": "function"
+      },
       "pcg": {
         "kind": "function"
       },
@@ -5951,6 +5978,12 @@
         "kind": "function"
       },
       "rcond": {
+        "kind": "function"
+      },
+      "readMatrixMarket": {
+        "kind": "function"
+      },
+      "readMatrixMarketStream": {
         "kind": "function"
       },
       "readRightHandSide": {
@@ -6206,6 +6239,12 @@
         "kind": "object"
       },
       "wilkinson": {
+        "kind": "function"
+      },
+      "writeMatrixMarket": {
+        "kind": "function"
+      },
+      "writeMatrixMarketStream": {
         "kind": "function"
       },
       "zeros": {

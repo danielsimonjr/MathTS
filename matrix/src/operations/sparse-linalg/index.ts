@@ -148,3 +148,21 @@ export type {
   EigsSparseOptions,
   EigsSparseResult,
 } from './matrix-action-and-eigen.js';
+
+export {
+  parseMatrixMarketHeader,
+  readMatrixMarket,
+  readMatrixMarketStream,
+  writeMatrixMarket,
+  writeMatrixMarketStream,
+} from './matrix-market.js';
+export type {
+  MatrixMarketFormat,
+  MatrixMarketField,
+  MatrixMarketSymmetry,
+  MatrixMarketHeader,
+  ComplexMatrixMarketData,
+  MatrixMarketReadOptions,
+  MatrixMarketReadResult,
+  MatrixMarketWriteOptions,
+} from './matrix-market.js';
