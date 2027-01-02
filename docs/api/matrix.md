@@ -274,7 +274,7 @@ package exports only `.`, and `transpose` is taken.
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-matrix` (472 exports).
+> `@danielsimonjr/mathts-matrix` (477 exports).
 
 ### Functions by category
 
@@ -310,7 +310,7 @@ package exports only `.`, and `transpose` is taken.
 `unaryMinus`
 `zeros`
 
-**Factory / uncategorized** (403):
+**Factory / uncategorized** (408):
 `adjugate`
 `Adjugate`
 `AntihermitianMatrixQ`
@@ -580,6 +580,7 @@ package exports only `.`, and `transpose` is taken.
 `parallelRandom`
 `parallelUnaryMinus`
 `parallelZeros`
+`parseMatrixMarketHeader`
 `pcg`
 `permanent`
 `Permanent`
@@ -613,6 +614,8 @@ package exports only `.`, and `transpose` is taken.
 `RangeSpace`
 `RankDecomposition`
 `rcond`
+`readMatrixMarket`
+`readMatrixMarketStream`
 `readRightHandSide`
 `ReflectionMatrix`
 `registerPageTensorBoxer`
@@ -714,6 +717,8 @@ package exports only `.`, and `transpose` is taken.
 `VectorSymbol`
 `vhlookup`
 `wilkinson`
+`writeMatrixMarket`
+`writeMatrixMarketStream`
 
 ### Constants & values (12)
 
